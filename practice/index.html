@@ -1390,14 +1390,17 @@ function bestOf(g){ const b = P.best[`${g}|${cfg.lv}`] || {}; return {today: b.d
 
 /* ---------- screens ---------- */
 function show(id){ ["scrSetup","scrMenu","scrGame","scrEnd","scrBoard","scrSync","scrLb","scrBuzz"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
-function setLevel(i){ cfg = {...cfg, ...SUBS[i], lv:i, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2)}; P.lv = i; psave(); }
+function setLevel(i){ cfg = {...cfg, ...SUBS[i], lv:i, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), restMode: P.rests ? "lots" : "normal"}; P.lv = i; psave(); }
 function menu(){
   stopAll(); game = null;
   $("who").textContent = `${P.nick}${P.cls ? " · CLASS " + P.cls : ""}`;
   $("lvl").innerHTML = LEVELS.map((L, i) => `<optgroup label="${tierOf(i)} · Level ${i + 1} · ${esc(L.n)}">${[0,1,2].map(j => { const k = i*3 + j, S = SUBS[k]; return `<option value="${k}">${S.id} ${S.stage} · ${esc(L.n)}</option>`; }).join("")}</optgroup>`).join("");
   $("lvl").value = String(cfg.lv);
   $("toLb").hidden = false; $("toLb").textContent = P.cls && P.cls.length >= 4 ? "🏆 Leaderboards" : "🏅 My bests";
+  if ($("restRow")) $("restRow").remove();
   $("diffRow").innerHTML = `<span>Difficulty</span>${Object.keys(DIFF).map(k => `<button type="button" data-df="${k}" aria-pressed="${diff() === k}" title="${DIFF[k].d}">${DIFF[k].n}</button>`).join("")}<small class="${diff() === "expert" ? "dwarn" : ""}">${DIFF[diff()].d}</small>`;
+  $("diffRow").insertAdjacentHTML("afterend", `<div class="row diff" id="restRow"><span>Rests</span><button type="button" id="restTog" aria-pressed="${!!P.rests}" title="Only 3 or 4 notes in two bars: count every rest!">${P.rests ? "🤫 Lots of rests: ON" : "🤫 Lots of rests: off"}</button><small>${P.rests ? "Only 3 or 4 notes in two bars. Count every rest! (Daily Challenge stays the same for everyone.)" : "Turn on for tricky lines with only 3 or 4 notes in two bars."}</small></div>`);
+  $("restTog").onclick = () => { P.rests = !P.rests; psave(); setLevel(cfg.lv); menu(); };
   document.querySelectorAll("[data-df]").forEach(b => b.onclick = () => { P.diff = b.dataset.df; psave(); menu(); if (P.diff === "expert") flashWarn("👀 EXPERT = MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); });
   $("tiles").innerHTML = Object.keys(GAMES).map(g => { const b = bestOf(g); return `<button class="tile" data-g="${g}"><b>${GAMES[g].n}</b><span>${GAMES[g].d}</span><i>TODAY ${b.today} · WEEK ${b.week} · BEST ${b.all}</i></button>`; }).join("");
   if (P.assigned && GAMES[P.assigned.g] && SUBS[P.assigned.lv]){ const A = P.assigned; $("tiles").insertAdjacentHTML("afterbegin", `<button class="tile assigned" id="doAssigned"><b>📌 YOUR DIRECTOR SET</b><span>${esc(SUBS[A.lv].id)} ${esc(SUBS[A.lv].stage)} · ${esc(SUBS[A.lv].n)} · ${GAMES[A.g].n}</span><i>TAP TO START</i></button>`); $("doAssigned").onclick = () => { setLevel(A.lv); startGame(A.g); }; }
@@ -1435,7 +1438,7 @@ function onsetsOf(line){ const T = TS[cfg.ts], out = []; let last = null; line.b
   if (e.tc){ if (last) last.ties.push(key); return; } if (e.rest){ last = null; return; } last = {pos: b * T.len + e.start, key, ties:[]}; out.push(last); })); return out; }
 function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.maxLives = G.lives; G.bpm = cfg.bpm; G.lvCur = cfg.lv; G.tries = 0; G.best = 0;
   G.hud = () => kind === "daily" ? `DAILY ${dayKey()} · TRY ${G.tries + 1} · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm} · LINE ${G.round + 1}`; srNew(); }
-function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i], lv: cfg.lv, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), ...keep}; G.bpm = SUBS[i].bpm + (G.diff === "expert" ? 10 : 0); }
+function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i], lv: cfg.lv, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), restMode: P.rests ? "lots" : "normal", ...keep}; G.bpm = SUBS[i].bpm + (G.diff === "expert" ? 10 : 0); }
 function srNew(){ if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
   else G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `${QN()} ${G.bpm}` : GAMES[game].n, G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`);
   if (G.diff === "expert"){ say("👀 MEMORISE IT", `Expert: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("👀 MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
