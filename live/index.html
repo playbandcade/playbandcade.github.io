@@ -753,14 +753,14 @@ function genSnare(cfg, r){
 
 /* count labels for rule 68 counting row */
 function countLabel(ts, pos){
-  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "ta" : ["1","&","a","2","&","a"][(k / 2) % 6]; }
+  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "e" : ["1","&","a","2","&","a"][(k / 2) % 6]; }
   const b = Math.floor(pos + 1e-6), f = +(pos - b).toFixed(3);
   return f === 0 ? String(b + 1) : f === .5 ? "&" : f === .25 ? "e" : f === .75 ? "a" : f === .333 ? "trip" : f === .667 ? "let" : "";
 }
-const SOLF_MIN = ["la","ti","do","re","mi","fa","sol"];
+const SOLF_MIN = ["do","re","me","fa","sol","le","te"]; /* do-based minor (Tyler 30 Nov) */
 function degLabel(n, style, scale){
   const i = ((n - 1) % 7 + 7) % 7;
-  if (style === "solfege") return scaleOf(scale).minor ? (scale === "harm" && i === 6 ? "si" : SOLF_MIN[i]) : SOLF[i];
+  if (style === "solfege") return scaleOf(scale).minor ? (scale === "harm" && i === 6 ? "ti" : SOLF_MIN[i]) : SOLF[i];
   return String(n === 8 ? 8 : i + 1);
 }
 
@@ -1640,7 +1640,7 @@ function drone(midis, t, dur, vol = .16){
 }
 const TUNE_NOTES = {Bb:{m:58, w:{C:"B♭", Bb:"C", Eb:"G", F:"F", bass:"B♭"}}, F:{m:53, w:{C:"F", Bb:"G", Eb:"D", F:"C", bass:"F"}}, A:{m:57, w:{C:"A", Bb:"B", Eb:"F♯", F:"E", bass:"A"}}, Eb:{m:51, w:{C:"E♭", Bb:"F", Eb:"C", F:"B♭", bass:"E♭"}}};
 const CHORDS_MAJ = {I:[1,3,5], ii:[2,4,6], iii:[3,5,7], IV:[4,6,8], V:[5,7,9], vi:[6,8,10], V7:[5,7,9,11]};
-/* minor keys: i iv V VI III V7, with the raised 7th (si) in V and V7 as bands play them */
+/* minor keys: i iv V VI III V7, with the raised 7th (ti, do-based) in V and V7 as bands play them */
 const CHORDS_MIN = {i:[1,3,5], iv:[4,6,8], V:[5,7,9], VI:[6,8,10], III:[3,5,7], V7:[5,7,9,11]};
 const CHORDS_RAISED = {V:1, V7:1};
 function tuneChords(){ return scaleOf(cfg.scale).minor ? CHORDS_MIN : CHORDS_MAJ; }
@@ -1670,7 +1670,7 @@ function tuneDraw(){
   const off = state.toneOff || {}, cell = (v, d) => any ? anyWritten(v, d) : noteName(v, ((d - 1) % 7) + 1, cfg.key, tp);
   const cellH = x => { const [a, e] = String(x).split("|"); return nl(a) + (e ? `<small class="enh">= ${e}</small>` : ""); };
   const famRow = ([v, who]) => ch ? `<tr><th>${who}</th>${ch.map((d, i) => `<td class="${off[i] ? "toff" : ""}">${cellH(cell(v, d))}</td>`).join("")}</tr>` : `<tr><th>${who}</th><td>${nl(n.w[v])}</td></tr>`;
-  const head = ch ? `<tr><th></th>${ch.map((d, i) => `<th><button type="button" class="tone ${off[i] ? "" : "on"}" data-tone="${i}" title="Leave this chord tone in or out">${off[i] ? "☐" : "☑"} ${(aT === "sus4" && any ? ["ROOT","4TH","5TH"] : ["ROOT","3RD","5TH","7TH"])[i]}${any ? "" : " · " + degLabel(((d - 1) % 7) + 1, "solfege", tsc)}</button></th>`).join("")}${!any && scaleOf(cfg.scale).minor ? `<th class="solnote">la-based minor</th>` : ""}</tr>` : `<tr><th></th><th>PLAY</th></tr>`;
+  const head = ch ? `<tr><th></th>${ch.map((d, i) => `<th><button type="button" class="tone ${off[i] ? "" : "on"}" data-tone="${i}" title="Leave this chord tone in or out">${off[i] ? "☐" : "☑"} ${(aT === "sus4" && any ? ["ROOT","4TH","5TH"] : ["ROOT","3RD","5TH","7TH"])[i]}${any ? "" : " · " + degLabel(((d - 1) % 7) + 1, "solfege", tsc)}</button></th>`).join("")}${!any && scaleOf(cfg.scale).minor ? `<th class="solnote">do-based minor</th>` : ""}</tr>` : `<tr><th></th><th>PLAY</th></tr>`;
   let tip = "Tuning tip: start soft, listen for the 'wobble' (beats) and move until it disappears.";
   if (ch && !any){ const P0 = tp || scaleOf(cfg.scale).pat, r = P0[(ch[0] - 1) % 7], th = P0[(ch[1] - 1) % 7], q = ((th - r) % 12 + 12) % 12; tip = `Balance like a pyramid: root loudest (low brass), 5th next, 3rd softest. This is a <b>${q === 4 ? "MAJOR" : "MINOR"} chord</b>: its 3rd sits a hair ${q === 4 ? "LOW" : "HIGH"} (players on the 3rd, ${q === 4 ? "lower" : "raise"} it slightly).`; }
   if (any){ const iv = (ANY_TYPES[aT] || ANY_TYPES.maj).iv; const third = iv[1][1]; tip = `${ANY_TYPES[aT].n} chord on concert ${accName(parseKey(aR))}. Root loudest, 5th next${iv.length > 3 ? ", 7th softest" : ""}.${aT !== "sus4" ? ` The 3rd sits a hair ${third === 4 ? "LOW" : "HIGH"}${iv.length > 3 && iv[3][1] === 10 ? "; the minor 7th a little low" : ""}.` : ""}`; }
@@ -2184,7 +2184,7 @@ function spell(dia, midi){ const L0 = ((dia % 7) + 7) % 7, al = midi - (12*(Math
 function writtenRange(lines, view){ if (view === "perc") return null; const k = tonicKey(cfg.key, view, cfg.scale), pat = scaleOf(cfg.scale).pat, oc = viewOctave(view, cfg.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);
   let lo = null, hi = null; lines.forEach(L => lineNotes(L).forEach(e => { const p = degPitch(k, e.deg, oc, pat); if (!lo || p.midi < lo.midi) lo = p; if (!hi || p.midi > hi.midi) hi = p; })); return lo ? `${spell(lo.dia, lo.midi)} – ${spell(hi.dia, hi.midi)}` : null; }
 function printPack(){
-  const box = $("setupBox"), P0 = cfg.printOpts || {}, o = {n: P0.n || 8, grade: P0.grade || (cfg.custom ? "" : GRADE_OF(Math.floor(cfg.lv / 3))), band: P0.band || "", notes: P0.notes || "", parts: P0.parts || "current", counts: P0.counts ?? false, labels: P0.labels || "none", key: P0.key ?? true, src: P0.src || "new"};
+  const box = $("setupBox"), P0 = cfg.printOpts || {}, o = {n: P0.n || 8, grade: P0.grade || (cfg.custom ? "" : GRADE_OF(Math.floor(cfg.lv / 3))), band: P0.band || "", notes: P0.notes || "", parts: P0.parts || "current", counts: P0.counts ?? false, labels: P0.labels || "none", key: P0.key ?? true, src: P0.src || "new", kit: P0.kit ?? true};
   box.innerHTML = `<h2>🖨 PRINT / PDF</h2><p>Makes a sheet you can print or save as a PDF (in the print window choose <b>Save as PDF</b>).</p>
     <div class="pgrid">
      <label>Lines<select id="poN">${[4,6,8,12].map(v => `<option ${+o.n === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>
@@ -2196,12 +2196,15 @@ function printPack(){
      <label>Under the notes<select id="poLab">${[["none","Nothing"],["letters","Letter names"],["numbers","Scale numbers"],["solfege","Solfège"]].map(([v, l]) => `<option value="${v}" ${o.labels === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
      <label class="ck"><input type="checkbox" id="poCnt" ${o.counts ? "checked" : ""}> Counting on the student copy</label>
      <label class="ck"><input type="checkbox" id="poKey" ${o.key ? "checked" : ""}> Answer key with counting</label>
+     <label class="ck wide"><input type="checkbox" id="poKit" ${o.kit ? "checked" : ""}> Footer: free teacher pack link + QR (for other directors who see the sheet)</label>
     </div>
+    <p class="hint">📧 Free teacher pack + new levels by email: <a href="${KIT_URL}" target="_blank" rel="noopener">bandcade.kit.com</a></p>
     <div class="row"><button class="btn" id="poGo">Open printable sheet ▶</button><button class="btn alt" id="poClose">Cancel</button></div>`;
   $("setup").hidden = false; $("poClose").onclick = () => { $("setup").hidden = true; };
-  $("poGo").onclick = () => { const q = {n:+$("poN").value, src:$("poSrc").value, grade:$("poGrade").value.trim(), band:$("poBand").value.trim(), notes:$("poNotes").value.trim(), parts:$("poParts").value, labels:$("poLab").value, counts:$("poCnt").checked, key:$("poKey").checked};
+  $("poGo").onclick = () => { const q = {n:+$("poN").value, src:$("poSrc").value, grade:$("poGrade").value.trim(), band:$("poBand").value.trim(), notes:$("poNotes").value.trim(), parts:$("poParts").value, labels:$("poLab").value, counts:$("poCnt").checked, key:$("poKey").checked, kit:$("poKit").checked};
     cfg.printOpts = q; save(); $("setup").hidden = true; makePrint(q); };
 }
+const KIT_URL = "https://bandcade.kit.com/8ae303e27d";
 async function makePrint(o){
   const saved = [cfg.counts, cfg.labels, cfg.faces, cfg.palette, cfg.theme];
   const lines = Array.from({length:o.n}, (_, i) => i === 0 && o.src === "screen" && (state.line || (state.duet && state.duet.A)) ? (state.line || state.duet.A) : genLine(cfg, RNG));
@@ -2213,9 +2216,10 @@ async function makePrint(o){
     return `<div class="hd"><div><h1>${ans ? "Answer key" : "Bandcade sight-reading"}${o.band ? " · " + esc(o.band) : ""}</h1><h2>${esc(who)}</h2></div><div class="tag">${o.grade ? `<b>${esc(o.grade)}</b>` : ""}<span>${date}</span></div></div>
       <p class="meta">${meta}${rg ? ` · <b>written range on this page: ${rg}</b>` : ""}${o.labels === "numbers" && v !== "perc" ? " · numbers under the notes = scale degrees (1 = do)" : o.labels === "solfege" && v !== "perc" ? " · solfège under the notes" : o.labels === "letters" && v !== "perc" ? " · letter names = your written notes" : ""}</p>${!ans && o.notes ? `<p class="notes">${esc(o.notes)}</p>` : ""}${!ans ? `<p class="nm">Name: ______________________</p>` : ""}`; };
   const block = (v, counts, labels) => lines.map((L, i) => `<div class="ln"><b>${i + 1}</b>${svgOf(L, i, v, counts, labels)}</div>`).join("");
-  let pages = fams.map(([v, who]) => `<div class="page">${head(v, who, false)}${block(v, o.counts, o.labels)}<p class="foot">Count it, clap it, then play it · Bandcade Live (free) · playbandcade.github.io/live</p></div>`).join("");
+  const foot = o.kit !== false ? `<div class="foot kit"><div><b>Count it, clap it, then play it.</b> Made with Bandcade Live (free) · playbandcade.github.io/live<br>Band directors: free teacher pack + new levels by email · bandcade.kit.com/8ae303e27d</div><div class="kq">${qrSvg(KIT_URL, 2)}</div></div>` : `<p class="foot">Count it, clap it, then play it · Bandcade Live (free) · playbandcade.github.io/live</p>`;
+  let pages = fams.map(([v, who]) => `<div class="page">${head(v, who, false)}${block(v, o.counts, o.labels)}${foot}</div>`).join("");
   if (o.key) pages += `<div class="page">${head(fams[0][0], fams[0][1] + " · with counting", true)}${block(fams[0][0], true, o.labels)}</div>`;
-  const css = `@font-face{font-family:Brav;src:url(data:font/woff2;base64,${BRAV64}) format('woff2')}@page{margin:14mm}body{font:13px Arial,sans-serif;color:#111;margin:0}h1{font-size:19px;margin:0}h2{font-size:13px;margin:2px 0 0;color:#444;font-weight:600}.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111;padding-bottom:4px}.tag{text-align:right;display:grid}.tag b{font-size:15px;border:2px solid #111;border-radius:6px;padding:2px 8px}.tag span{font-size:11px;color:#666;margin-top:3px}.meta{margin:4px 0;color:#333;font-size:12px}.notes{margin:4px 0;padding:6px 10px;border-left:4px solid #111;background:#f3f3f3;font-size:13px}.nm{margin:4px 0 2px}.ln{display:grid;grid-template-columns:26px 1fr;align-items:start;break-inside:avoid;margin:0}.ln b{font-size:17px;margin-top:7mm}svg{width:100%;height:auto}svg text{fill:#111}svg rect{fill:#111}svg path{fill:#111}svg path.tupb{fill:none;stroke:#111}.mg,.nh{font-family:Brav;font-size:80px}.slab,.mnum{font:20px Arial}.cnt{font:30px Arial;text-anchor:middle;fill:#333}.cnt.grid{fill:#888}.cnt.rc{fill:#555}.deg{font:bold 32px Arial;text-anchor:middle;fill:#111}.page{page-break-after:always}.page:last-child{page-break-after:auto}.foot{font-size:10px;color:#666;margin-top:4mm}`;
+  const css = `@font-face{font-family:Brav;src:url(data:font/woff2;base64,${BRAV64}) format('woff2')}@page{margin:14mm}body{font:13px Arial,sans-serif;color:#111;margin:0}h1{font-size:19px;margin:0}h2{font-size:13px;margin:2px 0 0;color:#444;font-weight:600}.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111;padding-bottom:4px}.tag{text-align:right;display:grid}.tag b{font-size:15px;border:2px solid #111;border-radius:6px;padding:2px 8px}.tag span{font-size:11px;color:#666;margin-top:3px}.meta{margin:4px 0;color:#333;font-size:12px}.notes{margin:4px 0;padding:6px 10px;border-left:4px solid #111;background:#f3f3f3;font-size:13px}.nm{margin:4px 0 2px}.ln{display:grid;grid-template-columns:26px 1fr;align-items:start;break-inside:avoid;margin:0}.ln b{font-size:17px;margin-top:7mm}svg{width:100%;height:auto}svg text{fill:#111}svg rect{fill:#111}svg path{fill:#111}svg path.tupb{fill:none;stroke:#111}.mg,.nh{font-family:Brav;font-size:80px}.slab,.mnum{font:20px Arial}.cnt{font:30px Arial;text-anchor:middle;fill:#333}.cnt.grid{fill:#888}.cnt.rc{fill:#555}.deg{font:bold 32px Arial;text-anchor:middle;fill:#111}.page{page-break-after:always}.page:last-child{page-break-after:auto}.foot{font-size:10px;color:#666;margin-top:4mm}.foot.kit{display:flex;justify-content:space-between;align-items:center;gap:4mm;border-top:1px solid #bbb;padding-top:2mm;break-inside:avoid}.foot.kit b{color:#333}.kq svg{width:17mm;height:17mm;display:block}.kq svg rect{fill:#fff}.kq svg path{fill:#000}`;
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bandcade sight-reading · ${esc(lvName)}</title><style>${css}</style></head><body>${pages}<script>setTimeout(()=>print(),500)<\/script></body></html>`;
   const fname = `bandcade-sight-reading-${(cfg.custom ? "custom" : SUBS[cfg.lv].id)}-${new Date().toISOString().slice(0, 10)}.html`;
   printPack.lastHtml = html;

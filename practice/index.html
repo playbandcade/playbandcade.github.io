@@ -583,14 +583,14 @@ function genSnare(cfg, r){
 
 /* count labels for rule 68 counting row */
 function countLabel(ts, pos){
-  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "ta" : ["1","&","a","2","&","a"][(k / 2) % 6]; }
+  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "e" : ["1","&","a","2","&","a"][(k / 2) % 6]; }
   const b = Math.floor(pos + 1e-6), f = +(pos - b).toFixed(3);
   return f === 0 ? String(b + 1) : f === .5 ? "&" : f === .25 ? "e" : f === .75 ? "a" : f === .333 ? "trip" : f === .667 ? "let" : "";
 }
-const SOLF_MIN = ["la","ti","do","re","mi","fa","sol"];
+const SOLF_MIN = ["do","re","me","fa","sol","le","te"]; /* do-based minor (Tyler 30 Nov) */
 function degLabel(n, style, scale){
   const i = ((n - 1) % 7 + 7) % 7;
-  if (style === "solfege") return scaleOf(scale).minor ? (scale === "harm" && i === 6 ? "si" : SOLF_MIN[i]) : SOLF[i];
+  if (style === "solfege") return scaleOf(scale).minor ? (scale === "harm" && i === 6 ? "ti" : SOLF_MIN[i]) : SOLF[i];
   return String(n === 8 ? 8 : i + 1);
 }
 
@@ -1506,7 +1506,7 @@ window.addEventListener("resize", () => { if (SPEEDLIKE.has(game) && !G.armed &&
 
 /* ---------- COUNT IT: which count is the lit-up note? ---------- */
 function posName(ts, pos){ const T = TS[ts];
-  if (ts === "6/8"){ const big = pos < 1.5 - 1e-9 ? 1 : 2, l = countLabel(ts, pos); if (l === "ta"){ const pl = countLabel(ts, pos - .25); return `${/^\d$/.test(pl) ? pl : big + " " + pl} ta`; } return /^\d$/.test(l) ? l : `${big} ${l}`; }
+  if (ts === "6/8"){ const big = pos < 1.5 - 1e-9 ? 1 : 2, l = countLabel(ts, pos); if (l === "e"){ const pl = countLabel(ts, pos - .25); return `${/^\d$/.test(pl) ? pl : big + " " + pl} e`; } return /^\d$/.test(l) ? l : `${big} ${l}`; }
   const b = Math.floor(pos + 1e-6) + 1, l = countLabel(ts, pos); return /^\d+$/.test(l) ? l : `${b} ${l}`; }
 function ctStart(){ G.hud = () => `NOTE ${Math.min(G.round + 1, 10)}/10 · STREAK ${G.streak}`; G.right = 0; ctNew(); }
 function ctNew(){ G.line = genLine({...cfg, bars: Math.min(cfg.bars, 2)}, RNG); const T = TS[cfg.ts], cand = [];
