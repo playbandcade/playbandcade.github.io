@@ -1039,7 +1039,9 @@ async function sbBoard(cls, period){
   Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, 10)); return out; }
 function newClassCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 </script>
-<script>/* ===== Bandcade Practice: solo games, local bests, class codes, score codes ===== */
+<script>/* touch phones/tablets: don't mention keys */
+const TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches, KEYS = TOUCH ? '' : ' (or any key)';
+/* ===== Bandcade Practice: solo games, local bests, class codes, score codes ===== */
 const P = {nick:"", cls:"", sync:0, lv:0, best:{}, board:[], boardCls:"BAND"};
 try { Object.assign(P, JSON.parse(localStorage.getItem("bandcade-practice-me") || "{}")); } catch(_){}
 function psave(){ try { localStorage.setItem("bandcade-practice-me", JSON.stringify(P)); } catch(_){} }
@@ -1121,8 +1123,8 @@ function endGame(extra){
 /* ---------- SPEED RUN: tap the rhythm ---------- */
 function onsetsOf(line){ const T = TS[cfg.ts], out = []; line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { if (!e.rest) out.push({pos: b * T.len + e.start, key:`m0-${b}-${i}`}); })); return out; }
 function srStart(){ G.lives = 2; G.bpm = cfg.bpm; G.hud = () => `♩ ${G.bpm} · ${"♥".repeat(G.lives)}${"♡".repeat(2 - G.lives)} · LINE ${G.round + 1}`; srNew(); }
-function srNew(){ G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `♩ ${G.bpm}` : "SPEED RUN", G.round ? "Faster! Same idea: tap every note, not the rests." : "Tap the pad (or any key) to start. After the count-in, tap every note in time."); }
-function srDraw(){ hud(); $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = "TAP HERE TO START (or any key)"; $("pad").classList.add("start");
+function srNew(){ G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `♩ ${G.bpm}` : "SPEED RUN", G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`); }
+function srDraw(){ hud(); $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
   controls(`<button class="btn alt" data-go id="hear">Hear it first (−10) ▶</button>`);
   $("hear").onclick = () => { cfg.bpm = G.bpm; G.hearing = true; perform([{line:G.line, tag:"m0", inst:"trumpet", sound:true}], {onEnd: () => { G.hearing = false; }}); G.score = Math.max(0, G.score - 10); hud(); $("hear").blur(); }; }
 function srGo(){
@@ -1252,6 +1254,8 @@ async function lbDraw(){
 }
 $("toLb").onclick = () => { show("scrLb"); lbDraw(); }; $("lbBack").onclick = menu; $("lbPer").onchange = lbDraw; $("lbRef").onclick = lbDraw;
 try { const qc = new URLSearchParams(location.search).get("c"); if (qc){ P.cls = cleanCls(qc); psave(); if (P.nick) menu(); else { $("cls").value = P.cls; } } } catch(_){}
+
+if (TOUCH){ const sp = document.getElementById('syncPad'); if (sp) sp.textContent = 'TAP HERE ON EVERY CLICK'; const pd = document.getElementById('pad'); if (pd) pd.textContent = 'TAP HERE'; }
 </script>
 </body>
 </html>
