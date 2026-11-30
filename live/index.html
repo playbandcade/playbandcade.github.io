@@ -753,7 +753,7 @@ function genSnare(cfg, r){
 
 /* count labels for rule 68 counting row */
 function countLabel(ts, pos){
-  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "e" : ["1","&","a","2","&","a"][(k / 2) % 6]; }
+  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "&" : String((k / 2) % 6 + 1); } /* 6/8 counted in six: 1 & 2 & 3 & 4 & 5 & 6 & (Tyler 30 Nov 6:48am) */
   const b = Math.floor(pos + 1e-6), f = +(pos - b).toFixed(3);
   return f === 0 ? String(b + 1) : f === .5 ? "&" : f === .25 ? "e" : f === .75 ? "a" : f === .333 ? "trip" : f === .667 ? "let" : "";
 }
@@ -1162,7 +1162,7 @@ function noteColor(n){ const i = ((n - 1) % 7 + 7) % 7; if (cfg.palette === "rai
 function sigCount(k){ const v = KEYSIG[keyName(k)]; return v === undefined ? 0 : v; }
 
 function gridStep(){ return cfg.ts === "6/8" ? .5 : 1; }
-function cntL(pos){ const l = countLabel(cfg.ts, pos); if (cfg.countStyle !== "beats") return l; return cfg.ts === "6/8" ? (l === "1" || l === "2" ? l : "") : (/^\d+$/.test(l) ? l : ""); }
+function cntL(pos){ const l = countLabel(cfg.ts, pos); if (cfg.countStyle !== "beats") return l; return cfg.ts === "6/8" ? (l === "1" || l === "4" ? l : "") : (/^\d+$/.test(l) ? l : ""); }
 /* staves: [{line, view, key, label, tag}] sharing one bar grid. Returns svg markup. */
 function renderMusic(staves, o = {}){
   const T = TS[cfg.ts], nb = staves[0].line.bars.length;
@@ -1602,7 +1602,7 @@ function musicPanel(){
    <div class="prow">From ${sel("mLo", [1,2,3].map(n => [n, deg(n)]), cfg.lo)} to ${sel("mHi", [3,4,5,6,8].map(n => [n, deg(n)]), cfg.hi)}</div>
    <div class="prow">${sel("mKey", ["Bb","Eb","F","Ab","C"].map(k => [k, "Concert " + keyLabel(k)]), cfg.key)}${sel("mSc", Object.keys(SCALES).map(k => [k, SCALES[k].label]), cfg.scale)}</div>
    <label class="mm"><input type="checkbox" id="mHold" ${cfg.holdNew ? "checked" : ""}> New note: everyone plays it together first</label>
-   <h4>COUNTING ROW</h4>${sel("mCnt", [["full","Every beat (1 & 2 &, 6/8: 1 & a 2 & a)"],["notes","Only under the notes"],["beats","Beat numbers only"],["off","Off"]], cfg.counts ? (cfg.countStyle || "full") : "off")}
+   <h4>COUNTING ROW</h4>${sel("mCnt", [["full","Every beat (1 & 2 &, 6/8 in six: 1 & 2 & 3 & 4 & 5 & 6 &)"],["notes","Only under the notes"],["beats","Beat numbers only"],["off","Off"]], cfg.counts ? (cfg.countStyle || "full") : "off")}
    <h4>UNDER THE NOTES (WRITTEN PARTS)</h4>${sel("mLab", [["numbers","Scale numbers"],["solfege","Solfège"],["letters","Letter names (written)"],["none","Nothing"]], cfg.labels)}
    <h4>LAYOUT + GAME</h4><div class="prow">${sel("mPer", [["auto","Bars per line: auto"],[1,"1 bar a line"],[2,"2 bars a line"],[4,"4 bars a line"]], cfg.per)}${sel("mRounds", [[0,"No rounds"],[3,"3 rounds"],[5,"5 rounds"],[8,"8 rounds"]], cfg.rounds)}</div>
    ${mode === "movedo" ? `<h4>SCALE CLIMB</h4><div class="prow">${sel("mGap", [[1,"1 bar to get ready"],[2,"2 bars to get ready"]], cfg.climbGap)}</div><label class="mm"><input type="checkbox" id="mNew" ${cfg.climbNew ? "checked" : ""}> New rhythm on every note</label><div class="prow">Climb music ${sel("mCm", Object.keys(BACKING).map(k => [k, k === "none" ? "Off (click + drone)" : BACKING[k].n]), cfg.climbMusic || "band_arcade")}</div>` : ""}

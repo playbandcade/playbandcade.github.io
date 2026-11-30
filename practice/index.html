@@ -583,7 +583,7 @@ function genSnare(cfg, r){
 
 /* count labels for rule 68 counting row */
 function countLabel(ts, pos){
-  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "e" : ["1","&","a","2","&","a"][(k / 2) % 6]; }
+  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "&" : String((k / 2) % 6 + 1); } /* 6/8 counted in six: 1 & 2 & 3 & 4 & 5 & 6 & (Tyler 30 Nov 6:48am) */
   const b = Math.floor(pos + 1e-6), f = +(pos - b).toFixed(3);
   return f === 0 ? String(b + 1) : f === .5 ? "&" : f === .25 ? "e" : f === .75 ? "a" : f === .333 ? "trip" : f === .667 ? "let" : "";
 }
@@ -908,7 +908,7 @@ function noteColor(n){ const i = ((n - 1) % 7 + 7) % 7; if (cfg.palette === "rai
 function sigCount(k){ const v = KEYSIG[keyName(k)]; return v === undefined ? 0 : v; }
 
 function gridStep(){ return cfg.ts === "6/8" ? .5 : 1; }
-function cntL(pos){ const l = countLabel(cfg.ts, pos); if (cfg.countStyle !== "beats") return l; return cfg.ts === "6/8" ? (l === "1" || l === "2" ? l : "") : (/^\d+$/.test(l) ? l : ""); }
+function cntL(pos){ const l = countLabel(cfg.ts, pos); if (cfg.countStyle !== "beats") return l; return cfg.ts === "6/8" ? (l === "1" || l === "4" ? l : "") : (/^\d+$/.test(l) ? l : ""); }
 /* staves: [{line, view, key, label, tag}] sharing one bar grid. Returns svg markup. */
 function renderMusic(staves, o = {}){
   const T = TS[cfg.ts], nb = staves[0].line.bars.length;
@@ -1506,7 +1506,7 @@ window.addEventListener("resize", () => { if (SPEEDLIKE.has(game) && !G.armed &&
 
 /* ---------- COUNT IT: which count is the lit-up note? ---------- */
 function posName(ts, pos){ const T = TS[ts];
-  if (ts === "6/8"){ const big = pos < 1.5 - 1e-9 ? 1 : 2, l = countLabel(ts, pos); if (l === "e"){ const pl = countLabel(ts, pos - .25); return `${/^\d$/.test(pl) ? pl : big + " " + pl} e`; } return /^\d$/.test(l) ? l : `${big} ${l}`; }
+  if (ts === "6/8"){ const l = countLabel(ts, pos); return l === "&" ? `${countLabel(ts, pos - .25)} &` : l; }
   const b = Math.floor(pos + 1e-6) + 1, l = countLabel(ts, pos); return /^\d+$/.test(l) ? l : `${b} ${l}`; }
 function ctStart(){ G.hud = () => `NOTE ${Math.min(G.round + 1, 10)}/10 · STREAK ${G.streak}`; G.right = 0; ctNew(); }
 function ctNew(){ G.line = genLine({...cfg, bars: Math.min(cfg.bars, 2)}, RNG); const T = TS[cfg.ts], cand = [];
