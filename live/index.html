@@ -243,6 +243,21 @@ body[data-mode=duet] .notes .fam span em{font-size:9px}
 /* phones: the note chips fold into one compact row so the music gets the screen */
 @media(max-width:700px){.notes{gap:4px;align-items:center}.notes .fam{display:flex!important;flex-direction:row;align-items:center;gap:4px;padding:2px 6px;min-width:0!important}.notes .fam{flex:0 0 auto!important}.notes .fam span{display:flex;flex-wrap:wrap;gap:2px;max-width:150px;white-space:normal!important}.notes .fam span em{display:inline-block;white-space:nowrap}.notes .fam b{font-size:20px!important}.notes .fam.perc b{font-size:18px!important}.notes .fam span{font-size:8px!important}
  .notes .big{padding:2px 8px}.notes .big b{font-size:22px!important}.notes .big span{font-size:8px}.notes .edit{padding:2px 6px}#music svg{max-height:none}}
+
+/* SIMPLE MENU preview (Look > Menu layout, or ?menu=simple) */
+.ibtn.more{display:none}
+body.simplemenu .ibtn.more{display:flex;background:var(--gold);color:#181A22}
+body.simplemenu #wuBtn,body.simplemenu #clsBtn,body.simplemenu #disp,body.simplemenu #gear,body.simplemenu #prBtn,body.simplemenu #fbBtn,body.simplemenu #helpBtn,body.simplemenu #fs{display:none}
+body.simplemenu .hright .ibtn span{display:inline!important}
+body.simplemenu .hud{flex-wrap:nowrap}body.simplemenu nav{margin:0 auto 0 12px}
+@media(max-width:1100px){body.simplemenu .hud{flex-wrap:wrap}}
+#moreBody{padding:0 14px 14px}#moreBody h3{font:12px PS2,monospace;color:var(--gold);margin:14px 0 6px}body[data-theme=light] #moreBody h3{color:#8A5600}
+.mtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mtile{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;background:var(--panel2);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 12px;cursor:pointer}
+.mtile:hover{border-color:var(--gold)}.mtile i{grid-row:1/3;font-style:normal;font-size:28px;display:grid;place-items:center}.mtile b{font:400 20px Lilita,sans-serif}.mtile span{font-size:13px;color:var(--muted)}
+
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;text-align:left}.pgrid label{display:grid;gap:4px;font-size:14px;font-weight:600}.pgrid .wide{grid-column:1/-1}.pgrid textarea{min-height:64px}.pgrid .ck{display:flex;align-items:center;gap:8px}.pgrid .ck input{width:20px;height:20px;accent-color:var(--gold)}
+@media(max-width:700px){.pgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -270,6 +285,7 @@ body[data-mode=duet] .notes .fam span em{font-size:9px}
   <button class="ibtn" id="fbBtn" title="Send feedback" aria-label="Feedback">💬<span>Feedback</span></button>
   <button class="ibtn" id="helpBtn" title="How to run it" aria-label="Help">?<span>Help</span></button>
   <button class="ibtn" id="fs" title="Full screen (F)" aria-label="Full screen">⛶<span>Full screen</span></button>
+  <button class="ibtn more" id="moreBtn" title="Everything else">☰<span>More</span></button>
  </div>
 </header>
 <div class="wubar" id="wubar" hidden></div>
@@ -295,13 +311,14 @@ body[data-mode=duet] .notes .fam span em{font-size:9px}
 <div class="splash" id="splash" hidden></div>
 <div class="overlay spin" id="spinner" hidden><div class="box" id="spinBox"></div></div>
 <div class="overlay win" id="win" hidden><div class="box"><div class="wt">GAME OVER</div><div id="winName"></div><div id="winSub"></div><div class="row"><button class="btn" id="winNext">NEXT LEVEL ▶</button><button class="btn alt" id="winOk">PLAY AGAIN</button></div></div></div>
+<dialog id="moreDlg" class="side"><div class="dlg-head"><h2>☰ More</h2><button class="btn alt" id="moreClose">Close</button></div><div id="moreBody"></div></dialog>
 <dialog id="dispDlg" class="side"><div class="dlg-head"><h2>Display</h2><button class="btn alt" id="dispClose">Done</button></div><div id="dispBody"></div></dialog>
 <div class="overlay help" id="help" hidden><div class="box">
  <h2>Use it your way</h2>
  <ol>
   <li><b>Pick a game</b> at the top, or press <b>▶ Warm-up</b> and it runs everything for you.</li>
   <li><b>Pick a level</b>, or type what you're working on in <b>Tell it what to practise</b> at the bottom.</li>
-  <li>Change tempo, sounds, notes and counting in <b>🔊 Sound</b> and <b>🎵 Music</b>. Everything else is optional.</li>
+  <li>Change tempo, sounds, notes and counting in <b>🔊 Sound</b> and <b>🎼 Notes + counting</b>. Everything else is optional.</li>
  </ol>
  <div class="keys"><span><kbd>Space</kbd> GO</span><span><kbd>L</kbd> listen</span><span><kbd>N</kbd> next</span><span><kbd>F</kbd> full screen</span><span><kbd>Esc</kbd> stop</span></div>
  <button class="btn" id="helpOk">GOT IT</button>
@@ -1130,11 +1147,11 @@ function renderMusic(staves, o = {}){
             const end = g ? g.by : (u ? p.y - len : p.y + len);
             if (u) r += `<rect x="${x + hw - sw}" y="${Math.min(end, p.y)}" width="${sw}" height="${Math.abs(p.y - .15*SP - end)}" fill="${col}" class="stem"/>`;
             else r += `<rect x="${x}" y="${p.y + .15*SP}" width="${sw}" height="${Math.abs(end - p.y - .15*SP)}" fill="${col}" class="stem"/>`;
-            if (!g && (e.tok === "8" || e.tok === "16" || e.tok === "d8")) r += `<text x="${u ? x + hw - sw : x}" y="${end}" fill="${col}" class="nh">${e.tok !== "16" ? (u ? GL.f8u : GL.f8d) : (u ? GL.f16u : GL.f16d)}</text>`;
+            if (!g && (e.tok === "8" || e.tok === "16" || e.tok === "d8" || e.tok === "t")) r += `<text x="${u ? x + hw - sw : x}" y="${end}" fill="${col}" class="nh">${e.tok !== "16" ? (u ? GL.f8u : GL.f8d) : (u ? GL.f16u : GL.f16d)}</text>`;
           }
           out += `<g class="ev" data-k="${key}">${r}</g>`;
           /* rows: clear of the staff (rule 68) */
-          if (cfg.labels !== "none" && !perc && !e.tc) out += `<text x="${x + hw/2}" y="${rowY1}" class="deg" fill="${col}">${degLabel(e.deg, cfg.labels, cfg.scale)}</text>${e.deg < 1 && cfg.labels === "numbers" ? `<circle cx="${x + hw/2}" cy="${rowY1 + .45*SP}" r="${.16*SP}" fill="${col}"/>` : ""}${e.deg > 7 && cfg.labels === "numbers" && false ? "" : ""}`;
+          if (cfg.labels !== "none" && !perc && !e.tc) out += `<text x="${x + hw/2}" y="${rowY1}" class="deg" fill="${col}">${cfg.labels === "letters" ? (() => { const L0 = ((p.dia % 7) + 7) % 7, al = p.midi - (12*(Math.floor(p.dia / 7) + 1) + LSEMI[L0]); return LET[L0] + (al > 0 ? "♯" : al < 0 ? "♭" : ""); })() : degLabel(e.deg, cfg.labels, cfg.scale)}</text>${e.deg < 1 && cfg.labels === "numbers" ? `<circle cx="${x + hw/2}" cy="${rowY1 + .45*SP}" r="${.16*SP}" fill="${col}"/>` : ""}${e.deg > 7 && cfg.labels === "numbers" && false ? "" : ""}`;
           if (cfg.counts) out += `<text x="${x + hw/2}" y="${cfg.labels !== "none" && !perc ? rowY2 : rowY1}" class="cnt${e.tc ? " rc" : ""}">${e.tc && cntL(e.start) ? "(" + cntL(e.start) + ")" : cntL(e.start)}</text>`;
         });
         if (cfg.counts && cfg.countStyle === "full"){ const on = new Set(ev.map(e => +e.start.toFixed(3)));
@@ -1189,7 +1206,7 @@ function renderMusic(staves, o = {}){
     if (staves.length > 1) out += `<rect x="${x0 - 14}" y="${sysTop + 3.4*SP}" width="5" height="${y - sysTop - 6.6*SP}" class="brk"/>`;
     y += 0.8*SP;
   }
-  if (o.crop && nsys === 1 && staves.length === 1){ const perc = staves[0].view === "perc", y0 = (perc ? 1.4 : 0.9) * SP, y1 = y - (perc ? 1.2 : 0.4) * SP; return `<svg viewBox="0 ${y0} ${W} ${y1 - y0}" role="img" aria-label="music">${out}</svg>`; }
+  if (o.crop && nsys === 1 && staves.length === 1){ const perc = staves[0].view === "perc", tup = staves[0].line.bars.some(b => b.ev.some(e => e.tok === "t" || e.tok === "tq")), y0 = (tup ? (perc ? 0.2 : -0.6) : (perc ? 1.4 : 0.9)) * SP, y1 = y - (perc ? 1.2 : 0.4) * SP; return `<svg viewBox="0 ${y0} ${W} ${y1 - y0}" role="img" aria-label="music">${out}</svg>`; }
   return `<svg viewBox="0 -10 ${W} ${y + 10}" role="img" aria-label="music">${out}</svg>`;
 }
 
@@ -1424,7 +1441,7 @@ function musicPanel(){
    <div class="prow">${sel("mKey", ["Bb","Eb","F","Ab","C"].map(k => [k, "Concert " + keyLabel(k)]), cfg.key)}${sel("mSc", Object.keys(SCALES).map(k => [k, SCALES[k].label]), cfg.scale)}</div>
    <label class="mm"><input type="checkbox" id="mHold" ${cfg.holdNew ? "checked" : ""}> New note: everyone plays it together first</label>
    <h4>COUNTING ROW</h4>${sel("mCnt", [["full","Every beat (1 & 2 &, 6/8: 1 & a 2 & a)"],["notes","Only under the notes"],["beats","Beat numbers only"],["off","Off"]], cfg.counts ? (cfg.countStyle || "full") : "off")}
-   <h4>UNDER THE NOTES (WRITTEN PARTS)</h4>${sel("mLab", [["numbers","Scale numbers"],["solfege","Solfège"],["none","Nothing"]], cfg.labels)}
+   <h4>UNDER THE NOTES (WRITTEN PARTS)</h4>${sel("mLab", [["numbers","Scale numbers"],["solfege","Solfège"],["letters","Letter names (written)"],["none","Nothing"]], cfg.labels)}
    <h4>LAYOUT + GAME</h4><div class="prow">${sel("mPer", [["auto","Bars per line: auto"],[1,"1 bar a line"],[2,"2 bars a line"],[4,"4 bars a line"]], cfg.per)}${sel("mRounds", [[0,"No rounds"],[3,"3 rounds"],[5,"5 rounds"],[8,"8 rounds"]], cfg.rounds)}</div>
    ${mode === "movedo" ? `<h4>SCALE CLIMB</h4><div class="prow">${sel("mGap", [[1,"1 bar to get ready"],[2,"2 bars to get ready"]], cfg.climbGap)}</div><label class="mm"><input type="checkbox" id="mNew" ${cfg.climbNew ? "checked" : ""}> New rhythm on every note</label><div class="prow">Climb music ${sel("mCm", Object.keys(BACKING).map(k => [k, k === "none" ? "Off (click + drone)" : BACKING[k].n]), cfg.climbMusic || "band_arcade")}</div>` : ""}
    <button class="btn alt sm" id="mMore" type="button">More: rhythms, time signature, markings ⚙</button>`;
@@ -1875,7 +1892,7 @@ let DICT = null, dictOn = false, dictBase = "";
 
 /* ---------- display options (apply live) ---------- */
 function applyDisplay(){
-  document.body.dataset.theme = cfg.theme;
+  document.body.dataset.theme = cfg.theme; document.body.classList.toggle("simplemenu", cfg.menu === "simple");
   $("player").style.display = cfg.drummer ? "" : "none";
 }
 function buildDisplay(){
@@ -1889,7 +1906,8 @@ function buildDisplay(){
    <div class="dgrp"><span>While it plays</span>${seg("hilite", [[true,"Notes light up"],[false,"No lighting up"]])}${seg("newNoteCue", [[true,"Flash + ding on a new note"],[false,"No new-note cue"]])}</div>
    <div class="dgrp"><span>Show</span>${seg("showNotes", [[true,"PLAY ON panel"],[false,"Hide it"]])}${seg("drummer", [[true,"Drummer"],[false,"No drummer"]])}</div>
    <div class="dgrp"><span>Your band (the PLAY ON panel shows only these)</span><div class="instk">${INSTR.map(([c, n]) => `<button type="button" data-ins="${c}" aria-pressed="${(cfg.insts || []).includes(c)}" title="${n}">${c}</button>`).join("")}</div></div>
-   <p class="hint">Sound, tempo and volumes are under 🔊 Sound. Notes, counting and rounds are under 🎵 Music. Everything is remembered on this computer.</p>`;
+   <div class="dgrp"><span>Menu layout (preview)</span>${seg("menu", [["classic","Classic (all buttons)"],["simple","Simple (☰ More)"]])}</div>
+   <p class="hint">Sound, tempo and volumes are under 🔊 Sound. Notes, counting and rounds are under 🎼 Notes + counting. Everything is remembered on this computer.</p>`;
   $("palSel").onchange = e => { cfg.palette = e.target.value; save(); if (!isBusy) draw(); };
   $("dispBody").querySelectorAll(".seg button").forEach(b => b.onclick = () => {
     const k = b.parentElement.dataset.k, raw = b.dataset.v, v = raw === "true" ? true : raw === "false" ? false : raw;
@@ -1971,18 +1989,49 @@ async function runWarmup(len, blocks){
 }
 
 /* ---------- printable sight-reading pack ---------- */
-async function printPack(){
-  const n = 8, saved = [cfg.counts, cfg.labels, cfg.faces, cfg.palette, cfg.theme];
-  const lines = Array.from({length:n}, () => genLine(cfg, RNG));
-  const svgOf = (L, i, counts) => { cfg.counts = counts; cfg.labels = "none"; cfg.faces = "off"; cfg.palette = "cream"; cfg.theme = "light"; try { return renderMusic([{line:L, view:cfg.view, key:cfg.key, tag:"p" + i}], {per: L.bars.length > 2 ? 2 : L.bars.length, W: 1500}); } finally { [cfg.counts, cfg.labels, cfg.faces, cfg.palette, cfg.theme] = saved; } };
-  const title = `${cfg.custom ? "Custom" : subName(cfg.lv)} · ${cfg.ts} · ♩ ${cfg.bpm}`, date = new Date().toLocaleDateString();
-  const block = counts => lines.map((L, i) => `<div class="ln"><b>${i + 1}</b>${svgOf(L, i, counts)}</div>`).join("");
-  const css = `@font-face{font-family:Brav;src:url(data:font/woff2;base64,${BRAV64}) format('woff2')}body{font:14px Arial,sans-serif;color:#111;margin:18mm}h1{font-size:20px;margin:0}h2{font-size:15px;margin:2px 0 10px;color:#444}.ln{display:grid;grid-template-columns:28px 1fr;align-items:center;break-inside:avoid;margin:2mm 0}.ln b{font-size:18px}svg{width:100%;height:auto}svg text{fill:#111}svg rect{fill:#111}.mg,.nh{font-family:Brav;font-size:80px}.slab,.mnum{font:20px Arial}.cnt{font:22px Arial;text-anchor:middle;fill:#444}.cnt.grid{fill:#999}.page{page-break-after:always}.foot{font-size:11px;color:#666;margin-top:6mm}`;
-  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bandcade sight-reading · ${esc(title)}</title><style>${css}</style></head><body>
-    <div class="page"><h1>Bandcade sight-reading</h1><h2>${esc(title)} · ${esc(date)} · Name: ____________________</h2><p>Count each line out loud, clap it, then play it on the note your director gives.</p>${block(false)}<p class="foot">Made with Bandcade Live · new games daily: YouTube @Bandcade</p></div>
-    <div><h1>Answer key (with counting)</h1><h2>${esc(title)}</h2>${block(true)}</div><script>setTimeout(()=>print(),400)<\/script></body></html>`;
+/* PRINT / PDF (v3.22): options dialog -> printable sheet (browser Print -> Save as PDF). Grade band + teacher notes on the sheet, one page per family with the written range used, answer key with counting */
+const GRADE_OF = i => i < 5 ? "Grade ½–1" : i < 10 ? "Grade 1–1½" : i < 15 ? "Grade 2–2½" : i < 19 ? "Grade 3" : "Grade 3+ (challenge)";
+const FAM_PAGES = [["C","Flute · Oboe · Mallets"],["Bb","Clarinet · Trumpet · Tenor Sax · Baritone T.C."],["Eb","Alto Sax · Bari Sax"],["F","Horn in F"],["bass","Trombone · Euphonium · Bassoon · Tuba"],["perc","Percussion (snare or any drum)"]];
+function spell(dia, midi){ const L0 = ((dia % 7) + 7) % 7, al = midi - (12*(Math.floor(dia / 7) + 1) + LSEMI[L0]); return LET[L0] + (al > 0 ? "♯" : al < 0 ? "♭" : "") + Math.floor(dia / 7); }
+function writtenRange(lines, view){ if (view === "perc") return null; const k = tonicKey(cfg.key, view, cfg.scale), pat = scaleOf(cfg.scale).pat, oc = viewOctave(view, cfg.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);
+  let lo = null, hi = null; lines.forEach(L => lineNotes(L).forEach(e => { const p = degPitch(k, e.deg, oc, pat); if (!lo || p.midi < lo.midi) lo = p; if (!hi || p.midi > hi.midi) hi = p; })); return lo ? `${spell(lo.dia, lo.midi)} – ${spell(hi.dia, hi.midi)}` : null; }
+function printPack(){
+  const box = $("setupBox"), P0 = cfg.printOpts || {}, o = {n: P0.n || 8, grade: P0.grade || (cfg.custom ? "" : GRADE_OF(Math.floor(cfg.lv / 3))), band: P0.band || "", notes: P0.notes || "", parts: P0.parts || "current", counts: P0.counts ?? false, labels: P0.labels || "none", key: P0.key ?? true, src: P0.src || "new"};
+  box.innerHTML = `<h2>🖨 PRINT / PDF</h2><p>Makes a sheet you can print or save as a PDF (in the print window choose <b>Save as PDF</b>).</p>
+    <div class="pgrid">
+     <label>Lines<select id="poN">${[4,6,8,12].map(v => `<option ${+o.n === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+     <label>Use<select id="poSrc"><option value="new" ${o.src === "new" ? "selected" : ""}>New lines at this level</option><option value="screen" ${o.src === "screen" ? "selected" : ""}>The line on screen first</option></select></label>
+     <label>Band / grade (printed on the sheet)<input type="text" id="poGrade" maxlength="40" value="${esc(o.grade)}" placeholder="e.g. Grade 1½ · 7th grade band"></label>
+     <label>Ensemble name<input type="text" id="poBand" maxlength="40" value="${esc(o.band)}" placeholder="e.g. 7th Grade Concert Band"></label>
+     <label class="wide">Notes for the players (printed under the title)<textarea id="poNotes" maxlength="400" placeholder="e.g. Count out loud first. Watch the ties in lines 5-8.">${esc(o.notes)}</textarea></label>
+     <label>Parts<select id="poParts"><option value="current" ${o.parts === "current" ? "selected" : ""}>This view only</option><option value="all" ${o.parts === "all" ? "selected" : ""}>Every family (one page each, with written ranges)</option></select></label>
+     <label>Under the notes<select id="poLab">${[["none","Nothing"],["letters","Letter names"],["numbers","Scale numbers"],["solfege","Solfège"]].map(([v, l]) => `<option value="${v}" ${o.labels === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+     <label class="ck"><input type="checkbox" id="poCnt" ${o.counts ? "checked" : ""}> Counting on the student copy</label>
+     <label class="ck"><input type="checkbox" id="poKey" ${o.key ? "checked" : ""}> Answer key with counting</label>
+    </div>
+    <div class="row"><button class="btn" id="poGo">Open printable sheet ▶</button><button class="btn alt" id="poClose">Cancel</button></div>`;
+  $("setup").hidden = false; $("poClose").onclick = () => { $("setup").hidden = true; };
+  $("poGo").onclick = () => { const q = {n:+$("poN").value, src:$("poSrc").value, grade:$("poGrade").value.trim(), band:$("poBand").value.trim(), notes:$("poNotes").value.trim(), parts:$("poParts").value, labels:$("poLab").value, counts:$("poCnt").checked, key:$("poKey").checked};
+    cfg.printOpts = q; save(); $("setup").hidden = true; makePrint(q); };
+}
+async function makePrint(o){
+  const saved = [cfg.counts, cfg.labels, cfg.faces, cfg.palette, cfg.theme];
+  const lines = Array.from({length:o.n}, (_, i) => i === 0 && o.src === "screen" && (state.line || (state.duet && state.duet.A)) ? (state.line || state.duet.A) : genLine(cfg, RNG));
+  const fams = o.parts === "all" ? FAM_PAGES : [[cfg.view, cfg.view === "perc" ? "Everyone (rhythm)" : `${VIEWS[cfg.view].name} · ${VIEWS[cfg.view].who}`]];
+  const svgOf = (L, i, v, counts, labels) => { cfg.counts = counts; cfg.labels = v === "perc" ? "none" : labels; cfg.faces = "off"; cfg.palette = "cream"; cfg.theme = "light"; try { return renderMusic([{line:L, view:v, key:cfg.key, tag:"p" + i}], {per: Math.min(4, L.bars.length), W: L.bars.length >= 4 ? 2400 : 1700}); } finally { [cfg.counts, cfg.labels, cfg.faces, cfg.palette, cfg.theme] = saved; } };
+  const lvName = cfg.custom ? "Custom: " + describeShort() : subName(cfg.lv), date = new Date().toLocaleDateString();
+  const meta = `${esc(lvName)} · ${cfg.ts} · ♩ ${cfg.bpm} · concert ${keyLabel(cfg.key)} ${esc(scaleOf(cfg.scale).label.toLowerCase())}`;
+  const head = (v, who, ans) => { const rg = writtenRange(lines, v);
+    return `<div class="hd"><div><h1>${ans ? "Answer key" : "Bandcade sight-reading"}${o.band ? " · " + esc(o.band) : ""}</h1><h2>${esc(who)}</h2></div><div class="tag">${o.grade ? `<b>${esc(o.grade)}</b>` : ""}<span>${date}</span></div></div>
+      <p class="meta">${meta}${rg ? ` · <b>written range on this page: ${rg}</b>` : ""}</p>${!ans && o.notes ? `<p class="notes">${esc(o.notes)}</p>` : ""}${!ans ? `<p class="nm">Name: ______________________</p>` : ""}`; };
+  const block = (v, counts, labels) => lines.map((L, i) => `<div class="ln"><b>${i + 1}</b>${svgOf(L, i, v, counts, labels)}</div>`).join("");
+  let pages = fams.map(([v, who]) => `<div class="page">${head(v, who, false)}${block(v, o.counts, o.labels)}<p class="foot">Count it, clap it, then play it · Bandcade Live (free) · playbandcade.github.io/live</p></div>`).join("");
+  if (o.key) pages += `<div class="page">${head(fams[0][0], fams[0][1] + " · with counting", true)}${block(fams[0][0], true, o.labels)}</div>`;
+  const css = `@font-face{font-family:Brav;src:url(data:font/woff2;base64,${BRAV64}) format('woff2')}@page{margin:14mm}body{font:13px Arial,sans-serif;color:#111;margin:0}h1{font-size:19px;margin:0}h2{font-size:13px;margin:2px 0 0;color:#444;font-weight:600}.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111;padding-bottom:4px}.tag{text-align:right;display:grid}.tag b{font-size:15px;border:2px solid #111;border-radius:6px;padding:2px 8px}.tag span{font-size:11px;color:#666;margin-top:3px}.meta{margin:4px 0;color:#333;font-size:12px}.notes{margin:4px 0;padding:6px 10px;border-left:4px solid #111;background:#f3f3f3;font-size:13px}.nm{margin:4px 0 2px}.ln{display:grid;grid-template-columns:26px 1fr;align-items:start;break-inside:avoid;margin:0}.ln b{font-size:17px;margin-top:7mm}svg{width:100%;height:auto}svg text{fill:#111}svg rect{fill:#111}svg path{fill:#111}svg path.tupb{fill:none;stroke:#111}.mg,.nh{font-family:Brav;font-size:80px}.slab,.mnum{font:20px Arial}.cnt{font:22px Arial;text-anchor:middle;fill:#444}.cnt.grid{fill:#999}.deg{font:bold 22px Arial;text-anchor:middle;fill:#111}.page{page-break-after:always}.page:last-child{page-break-after:auto}.foot{font-size:10px;color:#666;margin-top:4mm}`;
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bandcade sight-reading · ${esc(lvName)}</title><style>${css}</style></head><body>${pages}<script>setTimeout(()=>print(),500)<\/script></body></html>`;
   const fname = `bandcade-sight-reading-${(cfg.custom ? "custom" : SUBS[cfg.lv].id)}-${new Date().toISOString().slice(0, 10)}.html`;
-  try { const dl = typeof claude !== "undefined" && claude.use ? await claude.use("downloads") : null; if (dl){ await dl.save({filename: fname, data: html}); splash("PRINT PACK SAVED", "Open the file: it prints 8 lines + an answer key.", 2600); return; } } catch(e){ if (e && e.code === "declined") return; }
+  printPack.lastHtml = html;
+  try { const dl = typeof claude !== "undefined" && claude.use ? await claude.use("downloads") : null; if (dl){ await dl.save({filename: fname, data: html}); splash("PRINT PACK SAVED", "Open the file: it prints your sheet.", 2600); return; } } catch(e){ if (e && e.code === "declined") return; }
   const url = URL.createObjectURL(new Blob([html], {type:"text/html"})), w = window.open(url, "_blank");
   if (!w){ const a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); }
 }
@@ -2081,6 +2130,18 @@ document.addEventListener("keydown", e => {
 fillLevels(); applyDisplay();
 let rzT = 0; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (!isBusy) draw(); }, 200); });
 newGame();
+
+/* v3.22 SIMPLE MENU (preview for Tyler): games + Sound + Notes + level stay up top; everything else lives behind ☰ More */
+const MORE_TILES = [["THIS LESSON", [["wuBtn","▶","Warm-up autopilot","Runs 5, 10 or 15 minutes for you"],["clsBtn","👥","Classes","Codes, progress, leaderboard"]]],
+  ["SET UP", [["gear","⚙","Level builder","Rhythms, time signature, bars, range"],["disp","🎨","Look","Theme, colours, rests, your band"]]],
+  ["SHARE", [["prBtn","🖨","Print / PDF","Sight-reading sheets with notes + answer key"],["fbBtn","💬","Feedback","Tell the maker what to fix"]]],
+  ["HELP", [["helpBtn","?","How to run it","Keys and quick start"],["fs","⛶","Full screen","Best on a projector (F)"]]]];
+function openMore(){ const d = $("moreDlg"); if (!d) return;
+  $("moreBody").innerHTML = MORE_TILES.map(([h, ts]) => `<h3>${h}</h3><div class="mtiles">${ts.map(([id, ic, n, sub]) => `<button type="button" class="mtile" data-mt="${id}"><i>${ic}</i><b>${n}</b><span>${sub}</span></button>`).join("")}</div>`).join("");
+  $("moreBody").querySelectorAll("[data-mt]").forEach(b => b.onclick = () => { d.close(); const t = $(b.dataset.mt); if (t) t.click(); });
+  d.showModal(); }
+(function(){ try { const q = new URLSearchParams(location.search).get("menu"); if (q === "simple" || q === "classic"){ cfg.menu = q; save(); applyDisplay(); } } catch(_){}
+  const mb = $("moreBtn"); if (mb) mb.onclick = openMore; const mc = $("moreClose"); if (mc) mc.onclick = () => $("moreDlg").close(); applyDisplay(); })();
 </script>
 </body>
 </html>

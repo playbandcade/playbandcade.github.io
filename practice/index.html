@@ -969,11 +969,11 @@ function renderMusic(staves, o = {}){
             const end = g ? g.by : (u ? p.y - len : p.y + len);
             if (u) r += `<rect x="${x + hw - sw}" y="${Math.min(end, p.y)}" width="${sw}" height="${Math.abs(p.y - .15*SP - end)}" fill="${col}" class="stem"/>`;
             else r += `<rect x="${x}" y="${p.y + .15*SP}" width="${sw}" height="${Math.abs(end - p.y - .15*SP)}" fill="${col}" class="stem"/>`;
-            if (!g && (e.tok === "8" || e.tok === "16" || e.tok === "d8")) r += `<text x="${u ? x + hw - sw : x}" y="${end}" fill="${col}" class="nh">${e.tok !== "16" ? (u ? GL.f8u : GL.f8d) : (u ? GL.f16u : GL.f16d)}</text>`;
+            if (!g && (e.tok === "8" || e.tok === "16" || e.tok === "d8" || e.tok === "t")) r += `<text x="${u ? x + hw - sw : x}" y="${end}" fill="${col}" class="nh">${e.tok !== "16" ? (u ? GL.f8u : GL.f8d) : (u ? GL.f16u : GL.f16d)}</text>`;
           }
           out += `<g class="ev" data-k="${key}">${r}</g>`;
           /* rows: clear of the staff (rule 68) */
-          if (cfg.labels !== "none" && !perc && !e.tc) out += `<text x="${x + hw/2}" y="${rowY1}" class="deg" fill="${col}">${degLabel(e.deg, cfg.labels, cfg.scale)}</text>${e.deg < 1 && cfg.labels === "numbers" ? `<circle cx="${x + hw/2}" cy="${rowY1 + .45*SP}" r="${.16*SP}" fill="${col}"/>` : ""}${e.deg > 7 && cfg.labels === "numbers" && false ? "" : ""}`;
+          if (cfg.labels !== "none" && !perc && !e.tc) out += `<text x="${x + hw/2}" y="${rowY1}" class="deg" fill="${col}">${cfg.labels === "letters" ? (() => { const L0 = ((p.dia % 7) + 7) % 7, al = p.midi - (12*(Math.floor(p.dia / 7) + 1) + LSEMI[L0]); return LET[L0] + (al > 0 ? "♯" : al < 0 ? "♭" : ""); })() : degLabel(e.deg, cfg.labels, cfg.scale)}</text>${e.deg < 1 && cfg.labels === "numbers" ? `<circle cx="${x + hw/2}" cy="${rowY1 + .45*SP}" r="${.16*SP}" fill="${col}"/>` : ""}${e.deg > 7 && cfg.labels === "numbers" && false ? "" : ""}`;
           if (cfg.counts) out += `<text x="${x + hw/2}" y="${cfg.labels !== "none" && !perc ? rowY2 : rowY1}" class="cnt${e.tc ? " rc" : ""}">${e.tc && cntL(e.start) ? "(" + cntL(e.start) + ")" : cntL(e.start)}</text>`;
         });
         if (cfg.counts && cfg.countStyle === "full"){ const on = new Set(ev.map(e => +e.start.toFixed(3)));
@@ -1028,7 +1028,7 @@ function renderMusic(staves, o = {}){
     if (staves.length > 1) out += `<rect x="${x0 - 14}" y="${sysTop + 3.4*SP}" width="5" height="${y - sysTop - 6.6*SP}" class="brk"/>`;
     y += 0.8*SP;
   }
-  if (o.crop && nsys === 1 && staves.length === 1){ const perc = staves[0].view === "perc", y0 = (perc ? 1.4 : 0.9) * SP, y1 = y - (perc ? 1.2 : 0.4) * SP; return `<svg viewBox="0 ${y0} ${W} ${y1 - y0}" role="img" aria-label="music">${out}</svg>`; }
+  if (o.crop && nsys === 1 && staves.length === 1){ const perc = staves[0].view === "perc", tup = staves[0].line.bars.some(b => b.ev.some(e => e.tok === "t" || e.tok === "tq")), y0 = (tup ? (perc ? 0.2 : -0.6) : (perc ? 1.4 : 0.9)) * SP, y1 = y - (perc ? 1.2 : 0.4) * SP; return `<svg viewBox="0 ${y0} ${W} ${y1 - y0}" role="img" aria-label="music">${out}</svg>`; }
   return `<svg viewBox="0 -10 ${W} ${y + 10}" role="img" aria-label="music">${out}</svg>`;
 }
 
