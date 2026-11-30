@@ -220,7 +220,7 @@ main{grid-template-columns:minmax(0,1fr)!important}
 .codebox{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;background:var(--panel);border-radius:16px;padding:12px 16px}.codebox small{display:block;font:9px PS2,monospace;color:var(--muted)}.codebox > div > b{font:22px PS2,monospace;color:var(--gold);letter-spacing:3px}.codebox .u{font-weight:700;color:var(--gold)}
 .lbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.lbcol{background:var(--panel);border-radius:16px;padding:12px}.lbcol h3{margin:0 0 8px}.lbcol ol{margin:0;padding-left:26px;display:grid;gap:4px;font-size:22px}.lbcol li{display:flex;justify-content:space-between;gap:8px}.lbcol b{font:16px PS2,monospace;color:var(--gold)}
 body[data-theme=light] kbd{background:#E4DDCD;color:#1B1D26}body[data-theme=light] .help .box{background:#F8F4EA;color:#1B1D26}
-.notes:not([hidden]){display:flex!important;flex-wrap:wrap;gap:8px}.notes .fam{flex:1 1 0;min-width:110px!important;padding:6px 8px;align-content:start}.notes .fam span{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:center;font:700 14px/1.2 Fred,sans-serif!important;color:var(--ink)}.notes .fam em{font-style:normal;background:var(--panel2);border-radius:6px;padding:1px 6px}.notes .instrow{flex-basis:100%}.notes .edit{flex:0 0 auto}
+.notes:not([hidden]){display:flex!important;flex-wrap:wrap;gap:8px}.notes .fam{flex:1 1 0;min-width:110px!important;max-width:280px;padding:6px 8px;align-content:center}.notes .fam span{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:center;font:700 14px/1.2 Fred,sans-serif!important;color:var(--ink)}.notes .fam em{font-style:normal;background:var(--panel2);border-radius:6px;padding:1px 6px}.notes .instrow{flex-basis:100%}.notes .edit{flex:0 0 auto}
 .fsopt{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:16px}.fsopt input{width:20px;height:20px;accent-color:var(--gold)}
 @media(min-width:1200px){#wuBtn span,.hpop .ibtn span{display:inline!important}.hright .ibtn{font-size:15px;padding:6px 9px}}
 .nl{position:relative;display:inline-block}.nl i{position:absolute;left:100%;top:0;font-style:normal;font-size:.8em}.tune td{min-width:96px}.tune td.toff{opacity:.25}.tune .tone{font:10px PS2,monospace;background:transparent;border:0;color:var(--gold);cursor:pointer}.tune .tone:not(.on){color:var(--muted)}
@@ -268,6 +268,26 @@ body.simplemenu .hud{flex-wrap:nowrap}body.simplemenu nav{margin:0 auto 0 12px}
 @media(max-width:700px){.pgrid{grid-template-columns:1fr}}
 
 #bzBtn.live,.ibtn.bzc{background:#2E8B57;color:#fff}
+#rmBtn.live{background:#2E8B57;color:#fff}
+.lvlpop{position:fixed;z-index:60;overflow-y:auto;background:var(--panel2);border:2px solid var(--gold);border-radius:14px;padding:6px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}.lvlpop h4{margin:10px 0 4px;font:10px PS2,monospace;color:var(--gold)}.lprow{display:grid;grid-template-columns:1fr repeat(3,auto);gap:5px;align-items:center;padding:2px 0}.lprow span{font-size:14px;line-height:1.15}.lprow button{border:2px solid transparent;background:var(--panel);color:var(--ink);border-radius:9px;padding:3px 8px;font:700 14px Fredoka,Arial,sans-serif;display:grid;justify-items:center;min-width:62px;cursor:pointer}.lprow button small{font:600 10px Fredoka,Arial,sans-serif;color:var(--muted)}.lprow button.on{border-color:var(--gold);background:var(--gold);color:#181A22}.lprow button.on small{color:#181A22}.lprow button:hover{border-color:var(--gold)}
+.notes .big .pickn{display:grid;gap:2px;justify-items:start;cursor:pointer}.notes .big .pickn select{font:600 13px Fredoka,Arial,sans-serif;border-radius:8px;border:2px solid #181A22;background:#FFF6E4;color:#181A22;padding:1px 4px;max-width:150px}.notes .big span{line-height:1.2}
+.bpmin{width:64px;font:600 17px Fredoka,Arial,sans-serif;padding:4px 6px;border-radius:8px;border:2px solid var(--gold);background:var(--panel);color:var(--ink,inherit);text-align:center}.bpmpre{display:flex;flex-wrap:wrap;gap:5px}.bpmpre .ibtn{min-width:44px;justify-content:center;background:var(--panel);border:2px solid var(--gold);border-radius:10px;padding:4px 8px;font-weight:700}.bpmpre .ibtn[aria-pressed=true]{background:var(--gold);color:#181A22}
+.judge .whyl{font:10px PS2,monospace;color:var(--gold);align-self:center;margin:0 2px 0 8px}.judge .fix{font-size:15px;padding:8px 10px}
+.remgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 12px;margin:8px 0;max-height:46vh;overflow:auto}.remgrid .mine{font-weight:700}.remgrid .mine .btn{min-height:24px;padding:0 8px;margin-left:4px}
+#rmNew{flex:1;min-width:200px}
+body.rmphone{background:#181A22;color:#FFF6E4;margin:0;font-family:Fredoka,Arial,sans-serif;overflow:auto;height:auto}
+.rmw{max-width:560px;margin:0 auto;padding:10px 12px 40px}
+.rmw header{display:flex;align-items:center;gap:10px;padding:4px 0 10px;border-bottom:2px solid #333}.rmw header b{font:16px PS2,monospace;color:#FFF6E4}.rmw header b i{font-style:normal;color:#FFC42E}.rmw header span{font:10px PS2,monospace;color:#F06E5A}.rmw header em{margin-left:auto;font-style:normal;color:#888}.rmw header em.on{color:#3DDC84}.rmw header em.err{color:#F06E5A}
+.rmw h4{font:10px PS2,monospace;color:#FFC42E;margin:16px 0 6px}
+.rpmsg{background:#232633;border-radius:14px;padding:12px 14px;margin:12px 0;display:grid;gap:4px}.rpmsg b{font:22px Lilita,sans-serif;line-height:1.1}.rpmsg span{color:#cfc6b4;font-size:15px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rgrid.main .rb.pri{grid-column:1/-1;min-height:84px;font-size:24px}
+.rb{min-height:58px;border:0;border-radius:14px;background:#2E3242;color:#FFF6E4;font:600 17px Fredoka,Arial,sans-serif;padding:8px 10px;touch-action:manipulation}.rb:active{transform:scale(.97);filter:brightness(1.2)}.rb.pri{background:#FFC42E;color:#181A22;font-family:Lilita,sans-serif}.rb:disabled{opacity:.35}.rb.on{outline:3px solid #FFC42E}
+.rb.stopb{width:100%;background:#F06E5A;color:#181A22;font:26px Lilita,sans-serif;min-height:80px;margin-bottom:8px}
+.rpgrade{background:#1F3A2B;border-radius:14px;padding:4px 10px 12px;margin-bottom:8px}.rpgrade h4{margin-top:10px}
+.rgrid.rem .rb{min-height:48px;font-size:15px}
+.rplv{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:center}.rplv span{text-align:center;font-size:15px}
+.rpwait{font-size:18px;text-align:center;margin:40px 10px;line-height:1.5}.rpwait small{color:#aaa}
+.rpask{display:grid;gap:12px;margin:30px 10px;text-align:center}.rpask input{font:28px PS2,monospace;text-align:center;letter-spacing:6px;padding:12px;border-radius:12px;border:2px solid #FFC42E;background:#232633;color:#FFF6E4;text-transform:uppercase}.rpask .err{color:#F06E5A}
 .bzjoin{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;justify-content:center;background:var(--panel2);border-radius:18px;padding:14px 22px;margin:8px 0}.bzjoin div:first-child{display:grid;text-align:left;gap:2px}.bzjoin b{font:400 clamp(20px,2.2vw,30px) Lilita,sans-serif;color:var(--gold);word-break:break-all}.bzjoin span{font-size:15px;color:var(--muted)}
 .bzcode{font:400 clamp(44px,6vw,92px)/1 PS2,monospace;white-space:nowrap;color:var(--gold);letter-spacing:.08em;background:#181A22;border-radius:16px;padding:14px 20px}
 body[data-theme=light] .bzjoin b{color:#8A5600}.bzst{font-size:17px}.beta{font:10px PS2,monospace;background:var(--coral);color:#181A22;border-radius:6px;padding:3px 6px;vertical-align:middle}
@@ -325,6 +345,7 @@ body[data-mode=copycat] .notes{gap:5px}body[data-mode=copycat] .notes .fam{grid-
   <button class="ibtn wu" id="wuBtn" title="Run a hands-free warm-up">▶<span>Warm-up</span></button>
   <button class="ibtn" id="clsBtn" title="Your classes and their progress">👥<span>Class</span></button>
   <button class="ibtn" id="bzBtn" title="Students buzz in on their phones">📱<span>Buzzers</span></button>
+  <button class="ibtn" id="rmBtn" title="Run this screen from your phone">🎮<span>Remote</span></button>
   <label class="lvlpick"><span class="sr">Level</span><select id="lvlSel" aria-label="level"></select></label>
   <button class="ibtn" id="disp" title="Colours and what you see" aria-label="Look">🎨<span>Look</span></button>
   <button class="ibtn" id="gear" title="Level builder" aria-label="Level builder">⚙<span>Builder</span></button>
@@ -358,7 +379,7 @@ body[data-mode=copycat] .notes{gap:5px}body[data-mode=copycat] .notes .fam{grid-
 <div class="overlay setup" id="setup" hidden><div class="box" id="setupBox"></div></div>
 <div class="splash" id="splash" hidden></div>
 <div class="overlay spin" id="spinner" hidden><div class="box" id="spinBox"></div></div>
-<div class="overlay win" id="win" hidden><div class="box"><div class="wt">GAME OVER</div><div id="winName"></div><div id="winSub"></div><div class="row"><button class="btn" id="winNext">NEXT LEVEL ▶</button><button class="btn alt" id="winOk">PLAY AGAIN</button></div></div></div>
+<div class="overlay win" id="win" hidden><div class="box"><div class="wt">GAME OVER</div><div id="winName"></div><div id="winSub"></div><div class="row"><button class="btn" id="winNext">NEXT LEVEL ▶</button><button class="btn alt" id="winOk">PLAY AGAIN</button></div><button class="btn alt sm" id="winFan" type="button">🎺 End fanfare: ON</button></div></div>
 <dialog id="moreDlg" class="side"><div class="dlg-head"><h2>☰ More</h2><button class="btn alt" id="moreClose">Close</button></div><div id="moreBody"></div></dialog>
 <dialog id="dispDlg" class="side"><div class="dlg-head"><h2>Display</h2><button class="btn alt" id="dispClose">Done</button></div><div id="dispBody"></div></dialog>
 <div class="overlay help" id="help" hidden><div class="box">
@@ -385,10 +406,10 @@ function transKey(k, d, s){ const l = (k.l + d) % 7; let a = ((LSEMI[k.l] + k.a 
 /* views = written transposition for one family of players */
 const VIEWS = {
   Bb:   {name:"B♭ instruments", who:"clarinet, trumpet, tenor sax, baritone T.C.", clef:"G", d:1, s:2, center:65},
-  C:    {name:"C treble", who:"flute, oboe, mallets", clef:"G", d:0, s:0, center:72},
+  C:    {name:"C treble", who:"flute, oboe, mallets, piano, guitar", clef:"G", d:0, s:0, center:72},
   Eb:   {name:"E♭ instruments", who:"alto sax, bari sax", clef:"G", d:5, s:9, center:71},
   F:    {name:"F horn", who:"horn", clef:"G", d:4, s:7, center:67},
-  bass: {name:"Bass clef", who:"trombone, euphonium, bassoon, tuba", clef:"F", d:0, s:0, center:50},
+  bass: {name:"Bass clef", who:"trombone, euphonium, bassoon, tuba, bass guitar", clef:"F", d:0, s:0, center:50},
   perc: {name:"Rhythm only", who:"everyone (one line)", clef:"perc"}
 };
 const MID = {G:34, F:22}; /* diatonic index of the middle line: B4 treble, D3 bass */
@@ -579,7 +600,10 @@ function genLine(cfg, r, opts = {}){
 function addMarks(cfg, line, r){
   const m = cfg.marks || "none", T = TS[cfg.ts];
   line.dyn = [];
-  if (m === "dyn" || m === "both"){
+  const dm = cfg.dynMode || "level";   /* director's choice: level (as the level sets), off, random, p, mf, f, pf (p then f), fp (f then p) */
+  if (dm === "p" || dm === "mf" || dm === "f") line.dyn.push({bar:0, d:dm});
+  else if (dm === "pf" || dm === "fp"){ const h = Math.max(1, Math.floor(line.bars.length / 2)); line.dyn.push({bar:0, d: dm === "pf" ? "p" : "f"}); if (line.bars.length >= 2) line.dyn.push({bar:h, d: dm === "pf" ? "f" : "p"}); }
+  else if (dm !== "off" && (m === "dyn" || m === "both" || dm === "random")){
     const D = ["p","mf","f"], a = D[Math.floor(r()*3)];
     line.dyn.push({bar:0, d:a});
     if (line.bars.length >= 4){ const b = D.filter(x => x !== a); line.dyn.push({bar:2, d:b[Math.floor(r()*b.length)]}); }
@@ -905,13 +929,19 @@ function v_bdrum(t, hz, v = .5){ const c = ac(), o = c.createOscillator(), g = c
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g).connect(bus()); o.start(t); o.stop(t + .34); track(o); }
 
 /* --- metronome --- */
-const MET_SOUNDS = {wood:"Woodblock", beep:"Beep", cow:"Cowbell", hat:"Hi-hat", clap:"Clap", stick:"Drum sticks"};
+const MET_SOUNDS = {wood:"Woodblock", claves:"Claves (real recording)", beep:"Beep", cow:"Cowbell", hat:"Hi-hat", clap:"Clap", stick:"Drum sticks"};
 const SUBDIV = {beat:"Beats only", "8":"Eighths", trip:"Triplets", "16":"Sixteenths"};
 function metClick(t, level){ /* level: 2 = bar, 1 = beat, 0 = subdivision */
   const v = (level === 2 ? .55 : level === 1 ? .38 : .16) * (cfg.volClick ?? 80) / 80, s = cfg.metSound || "wood", c = ac(); if (v <= 0) return;
   if (s === "hat"){ v_noise(t, level ? .06 : .03, v * .6, "highpass", 8000); return; }
   if (s === "clap"){ if (level) v_clap(t, v * .8); else v_noise(t, .02, v * .4, "highpass", 6000); return; }
   if (s === "stick"){ v_noise(t, .03, v, "bandpass", level === 2 ? 3500 : 2800); return; }
+  if (s === "claves" && AU.buf && AU.buf.claves){ playSample("claves", t, 0, .25, Math.min(1, v * (level === 2 ? 2 : level ? 1.6 : 1.1))); return; }
+  if (s === "wood" || s === "claves"){ /* woodblock: a hollow wooden "tok" = two inharmonic partials that die in ~60 ms + a tiny knock of noise on the attack; high block on the downbeat */
+    const f0 = level === 2 ? 1250 : level ? 950 : 950;
+    [[f0, 1, .065], [f0 * 2.43, .32, .03], [f0 * 3.9, .12, .015]].forEach(([f, a, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f * 1.02, t); o.frequency.exponentialRampToValueAtTime(f, t + .01);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * a, t + .0015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(AU.master); o.start(t); o.stop(t + d + .02); track(o); });
+    v_noise(t, .006, v * .35, "bandpass", f0 * 2.2); return; }
   const o = c.createOscillator(), g = c.createGain();
   o.type = s === "beep" ? "sine" : s === "cow" ? "square" : "triangle";
   o.frequency.value = s === "cow" ? (level === 2 ? 800 : 560) : s === "beep" ? (level === 2 ? 1760 : level ? 1320 : 990) : (level === 2 ? 1760 : level ? 1180 : 880);
@@ -1033,8 +1063,8 @@ async function sbBoard(cls, period, o = {}){
 async function sbRpc(fn, args){ return sbFetch("rpc/" + fn, {method:"POST", body: JSON.stringify(args)}); }
 function newClassCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 /* Realtime broadcast for phone buzzers (Supabase Realtime, public channel "bz-CODE"; nothing is stored). Tiny Phoenix client, no library. */
-function rtRoom(code, onMsg, onStatus){
-  const url = SB.url.replace(/^https/, "wss") + "/realtime/v1/websocket?apikey=" + SB.key + "&vsn=1.0.0", topic = "realtime:bz-" + code;
+function rtRoom(code, onMsg, onStatus, prefix = "bz-"){
+  const url = SB.url.replace(/^https/, "wss") + "/realtime/v1/websocket?apikey=" + SB.key + "&vsn=1.0.0", topic = "realtime:" + prefix + code;
   let ws, ref = 0, hb = 0, alive = true, joined = false; const q = [];
   const open = () => { try { ws = new WebSocket(url); } catch(_){ onStatus && onStatus("error"); return; }
     ws.onopen = () => { ws.send(JSON.stringify({topic, event:"phx_join", payload:{config:{broadcast:{self:false, ack:false}, presence:{key:""}, private:false}}, ref:String(++ref)}));
@@ -1048,7 +1078,7 @@ function rtRoom(code, onMsg, onStatus){
   return { code, send(ev, payload){ const f = () => { try { ws.send(JSON.stringify({topic, event:"broadcast", payload:{type:"broadcast", event:ev, payload}, ref:String(++ref)})); } catch(_){} }; if (joined) f(); else q.push(f); },
     get on(){ return joined; }, close(){ alive = false; clearInterval(hb); try { ws.close(); } catch(_){} } };
 }
-function newRoomCode(){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+function newRoomCode(n = 4){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < n; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 </script>
 <script>/* QR code (byte mode, error correction M, versions 1-10, auto mask): returns a boolean matrix. Follows the ISO 18004 / Nayuki reference layout. */
 function qrMatrix(text){
@@ -1106,10 +1136,11 @@ const DEFAULTS = {lv:0, ...base, ...SUBS[0], view:"Bb", view2:"none", labels:"nu
   guide:"band", guideTurns:false, click:true, palette:"cream", faces:"rests", snare:false, ccKind:"mix", rounds:5,
   path:"shift", scale:"major", marks:"none", metSound:"wood", subdiv:"beat", backing:"none", musicVol:80, splits:["family","highlow","rows","sides","bday","names","chairs","three"], hows:["play","clap","buzz","count","solo"], autoHow:true, answer:"hands"};
 DEFAULTS.view = "perc"; DEFAULTS.labels = "numbers"; DEFAULTS.noteMode = "ladder";
-Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true, climbMusic:"band_arcade"});
+Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PNO","GTR","BASS","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true, climbMusic:"band_arcade"});
 DEFAULTS.faces = "off";
 let cfg = {...DEFAULTS};
 try { const s = JSON.parse(localStorage.getItem("bandcade-live-v4") || "null"); if (s && typeof s === "object") cfg = {...DEFAULTS, ...s}; } catch(_){}
+if (!cfg.instAdd36){ cfg.insts = [...new Set((cfg.insts || []).concat(["PNO","GTR","BASS"]))]; cfg.instAdd36 = true; }   /* 30 Nov: piano, guitar, bass guitar added for saved bands too */
 if (cfg.c68v !== 2){ cfg.c68 = "six"; cfg.c68v = 2; }
 if (cfg.faces === "all") cfg.faces = "rests";
 function save(){ try { localStorage.setItem("bandcade-live-v4", JSON.stringify(cfg)); } catch(_){} }
@@ -1137,7 +1168,7 @@ const PALETTES = {cream:"#FFF6E4", gold:"#FFC42E", coral:"#F7907F", mint:"#8FE3B
 const TEAMC = ["#FFC42E","#5ED38A","#9DD6F0","#F7907F"];
 const RAINBOW = ["#FF6B5E","#FF9F43","#FFD93D","#6BCB77","#4D96FF","#A77BFF","#FF7EB6"]; /* do re mi fa sol la ti */
 
-const INSTR = [["FL","Flute","C"],["OB","Oboe","C"],["MLT","Mallets","C"],["CL","Clarinet","Bb"],["BCL","Bass clarinet","Bb"],["T SAX","Tenor sax","Bb"],["TPT","Trumpet","Bb"],["A SAX","Alto sax","Eb"],["B SAX","Bari sax","Eb"],["HN","Horn","F"],["BSN","Bassoon","bass"],["TBN","Trombone","bass"],["EUPH","Euphonium","bass"],["TUBA","Tuba","bass"],["PERC","Percussion","perc"]];
+const INSTR = [["FL","Flute","C"],["OB","Oboe","C"],["MLT","Mallets","C"],["PNO","Piano","C"],["GTR","Guitar","C"],["CL","Clarinet","Bb"],["BCL","Bass clarinet","Bb"],["T SAX","Tenor sax","Bb"],["TPT","Trumpet","Bb"],["A SAX","Alto sax","Eb"],["B SAX","Bari sax","Eb"],["HN","Horn","F"],["BSN","Bassoon","bass"],["TBN","Trombone","bass"],["EUPH","Euphonium","bass"],["TUBA","Tuba","bass"],["BASS","Bass guitar","bass"],["PERC","Percussion","perc"]];
 const PLAY_STYLES = {together:{n:"EVERYONE TOGETHER", m:"together"}, split:{n:"SPLIT PARTS (A + B)", m:"duet"}, battle:{n:"TEAM BATTLE", m:"battle"}};
 const styleOfMode = m => m === "duet" ? "split" : m === "battle" ? "battle" : "together";
 let lastDeg = null;
@@ -1158,6 +1189,8 @@ const PALETTES_L = {cream:"#1B1D26", gold:"#A86A00", coral:"#C7432D", mint:"#1E7
 const RAINBOW_L = ["#D7263D","#E46F00","#B58900","#2E8B3A","#1F63C6","#7B3FC4","#C2185B"];
 const light = () => cfg.theme === "light";
 const inkColor = () => light() ? "#1B1D26" : "#FFF6E4";
+/* "cream" is the default ink: cream on the dark screen, near-black on the light screen */
+function palName(k){ return k === "cream" ? (light() ? "Black (default)" : "Cream (default)") : k[0].toUpperCase() + k.slice(1); }
 function noteColor(n){ const i = ((n - 1) % 7 + 7) % 7; if (cfg.palette === "rainbow") return (light() ? RAINBOW_L : RAINBOW)[i]; return (light() ? PALETTES_L : PALETTES)[cfg.palette] || inkColor(); }
 function sigCount(k){ const v = KEYSIG[keyName(k)]; return v === undefined ? 0 : v; }
 
@@ -1425,7 +1458,7 @@ function stopAll(){ const mw = $("musicWrap"); if (mw) mw.classList.remove("mem"
 function cue(t, fn){ AU.cues.push({t, fn}); }
 function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.t); while (AU.cues.length && AU.cues[0].t <= now + .01){ AU.cues.shift().fn(); } if (AU.cues.length) AU.raf = requestAnimationFrame(loop); }
 let isBusy = false;
-function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; }
+function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; rmPing(); }
 
 function countShow(el, label, k, n, last){ el.hidden = false; el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">PLAY ▶</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 /* parts: [{line, tag, inst, key, sound:true|false|fn(pass), vol}] */
@@ -1483,22 +1516,42 @@ async function perform(parts, o = {}){
   AU.raf = requestAnimationFrame(loop);
 }
 /* GO runs: repeats, speed-up, memory mode */
-function goOpts(extra = {}){ const r = cfg.repeats === "loop" ? 24 : (+cfg.repeats || 1); return {passes:r, speed:true, memory:!!cfg.memory, gap: r > 1 ? 1 : 0, onGap: p => { if (cfg.speedUp) splash("FASTER! " + QN() + " " + Math.min(240, cfg.bpm + p * cfg.speedUp), pick(REMIND)); setMsg(`GET READY: ${cfg.repeats === "loop" ? "AGAIN" : "TIME " + (p + 1) + " OF " + r}`, cfg.speedUp ? `Faster: ${QN()} ${Math.min(240, cfg.bpm + p * cfg.speedUp)}` : "Same again!"); },
-  passMsg: r > 1 ? (p, bpm) => { setMsg(`${cfg.repeats === "loop" ? "LOOP" : "REPEAT"} ${p + 1}${cfg.repeats === "loop" ? "" : "/" + r} · ${QN()} ${bpm}`, cfg.memory ? "From memory!" : pick(REMIND)); } : null, ...extra}; }
+/* repeat coming up: "AGAIN!" + a short arcade pickup on sol and re (root + 5th of V, so it fits the GET READY turnaround in any key or scale) */
+function againCue(p, r){ const last = cfg.repeats !== "loop" && p + 1 >= r; if (!cfg.speedUp) splash(last ? "ONE MORE TIME!" : pick(["AGAIN!", "AND AGAIN!", "ONE MORE!"]), pick(remList()), 1800);
+  try { const c = ac(), t = c.currentTime + .05, s = .085, m5 = droneMidi(5) + 12, m2 = droneMidi(9) + 12; [m5, m2, m5 + 12, m2].forEach((m, i) => tone(t + i * s, mf(m), s * .9, "square", .05)); } catch(_){} }
+function goOpts(extra = {}){ if (cfg.remRest !== false && !extra._rest){ const oe = extra.onEnd; extra = {...extra, _rest:true, onEnd: (...a) => { if (oe) oe(...a); splash("REST POSITION", "Instruments down. Eyes up here.", 2400); }}; }
+  const r = cfg.repeats === "loop" ? 24 : (+cfg.repeats || 1); return {passes:r, speed:true, memory:!!cfg.memory, gap: r > 1 ? 1 : 0, onGap: p => { againCue(p, r); if (cfg.speedUp) splash("FASTER! " + QN() + " " + Math.min(240, cfg.bpm + p * cfg.speedUp), pick(remList())); setMsg(`GET READY: ${cfg.repeats === "loop" ? "AGAIN" : "TIME " + (p + 1) + " OF " + r}`, cfg.speedUp ? `Faster: ${QN()} ${Math.min(240, cfg.bpm + p * cfg.speedUp)}` : "Same again!"); },
+  passMsg: r > 1 ? (p, bpm) => { setMsg(`${cfg.repeats === "loop" ? "LOOP" : "REPEAT"} ${p + 1}${cfg.repeats === "loop" ? "" : "/" + r} · ${QN()} ${bpm}`, cfg.memory ? "From memory!" : pick(remList())); } : null, ...extra}; }
 const REMIND = ["Big beautiful sound!", "Breathe together before you play.", "Eyes up, listen across the band.", "Feel the subdivision.", "Lock in with the click.", "Same sound, just faster.", "Count the rests!", "Match the person next to you.", "Tall posture, full air.", "Play it like you mean it!"];
+/* director reminders: shown in the GET READY gaps, when a new line comes up, and (rest position) when the band stops. Toggle each, add your own. */
+const DEF_REM = ["Play with your best sound", "Sit up tall, feet flat", "Big breath in together", "Eyes on the music", "Count the rests!", "Listen across the band", "Instruments up: ready position", "Lock in with the click", "Match the person next to you", "Same sound, just faster", "Breathe before you play", "Play it like you mean it!"];
+function remList(){ const off = cfg.remOff || [], l = DEF_REM.filter((_, i) => !off.includes(i)).concat(cfg.remCustom || []); return l.length ? l : ["Best sound!"]; }
+function remCue(){ if (cfg.remChange === false) return; splash("📣 " + pick(remList()), "", 2600); }
+/* phone remote state (filled in further down); busy()/setMsg()/draw() ping it */
+/* test mode: what to fix when the band goes again (each reason has its own tips) */
+const FIX = {
+  rhythm:{n:"Rhythm / counting", tips:["Count it out loud first, then clap it with the click, then play.", "Find the hardest beat and say its count before we play.", "Rests count too: whisper the counts in the rests.", "Ties: hold through the tied count, no new tongue.", "Point at each note while we count it once."]},
+  sound:{n:"Sound / notes", tips:["Best sound, not loudest sound: full air, relaxed.", "Say the note names, finger them, then play.", "Big breath before the count-in, then keep the air moving.", "Long notes: hold them all the way to the next note.", "Check the key signature before we play."]},
+  pulse:{n:"Pulse / together", tips:["Listen more than you play: lock in with the click.", "Feel the beat in your foot, inside your shoe.", "Match the person next to you: start notes together.", "Don't rush the rests. They keep the beat too.", "Breathe in together on the last count-in beat."]},
+  tune:{n:"Intonation", tips:["Listen down to the tubas and match their pitch.", "Hold the first note: are you higher or lower? Adjust.", "Tall posture and steady air fix most tuning.", "Match the note, then match the sound.", "Same pitch as your neighbour: no wobble."]},
+  better:{n:"Make it better", tips:["Same notes, more music: shape the line.", "Every note starts together this time.", "Watch the dynamics and articulations.", "Play it like the concert is tonight.", "Clean starts, clean ends."]}};
+var RM = {room:null, code:"", phones:new Map(), status:"off", t:0, keys:new Set()};
+function rmPing(){ if (!RM.room) return; clearTimeout(RM.t); RM.t = setTimeout(() => { try { rmState(); } catch(_){} }, 120); }
 function splash(big, small, ms = 1600){ const s = $("splash"); if (!s) return; s.innerHTML = `<b>${esc(big)}</b><span>${esc(small || "")}</span>`; s.hidden = false; s.style.animation = "none"; void s.offsetWidth; s.style.animation = ""; clearTimeout(splash._t); splash._t = setTimeout(() => s.hidden = true, ms); }
 
 /* ---------- game flow ---------- */
-function setMsg(big, small){ $("msg").textContent = big; $("sub").textContent = small || ""; }
+function setMsg(big, small){ $("msg").textContent = big; $("sub").textContent = small || ""; rmPing(); }
 function views(){ return [cfg.view].concat(cfg.view2 !== "none" && cfg.view2 !== cfg.view ? [cfg.view2] : []); }
 function staffLabel(v){ return v === "perc" ? (cfg.snare ? "Winds + brass" : "Everyone") + (noteOn() ? ` · play it on ${degLabel(roundDeg(), "solfege", cfg.scale)}` : " · clap or play") : `${VIEWS[v].name} · ${VIEWS[v].who}`; }
 const isRhythm = () => cfg.view === "perc";
 const noteOn = () => cfg.noteMode !== "clap";
 /* Note Ladder: which scale note the band plays this round (rhythm view) */
 function ladder(){ const out = []; for (let d = Math.max(1, cfg.lo); d <= Math.max(cfg.hi, cfg.lo + 2); d++) if (allowedDeg(d, cfg.scale)) out.push(d); return out.length ? out : [1]; }
+function newRdeg(){ const L = ladder(); if (L.length < 2) return L[0] || 1; let d; do { d = pick(L); } while (d === state.rdeg); return d; }
 function roundDeg(){
   if (!noteOn() || cfg.noteMode === "fixed") return 1;
-  if (cfg.noteMode === "random") return state.rdeg || 1;
+  if (cfg.noteMode === "random" && mode !== "movedo") return state.rdeg || 1;   /* Scale Climb always climbs the ladder */
+  if (cfg.noteMode === "pick" && mode !== "movedo") return cfg.pickDeg || 1;
   const L = ladder();
   const n = mode === "movedo" ? (state.step || 0) : ((state.round || 1) - 1);
   if (mode === "movedo" && PATHS[cfg.path].keys) return 1;      /* key paths: do moves with the key */
@@ -1518,12 +1571,14 @@ function renderNotes(key){
   /* group by the WRITTEN note name, so families reading the same letter share a chip (e.g. flute + low brass in concert B♭) */
   const byNote = new Map(); INSTR.forEach(([c, n, v]) => { if (!have.has(c) || v === "perc") return; const nm = noteName(v, d, key); if (!byNote.has(nm)) byNote.set(nm, []); byNote.get(nm).push(c); });
   el.hidden = false;
-  el.innerHTML = `<div class="big${changed ? " newnote" : ""}">${changed ? "<em>NEW NOTE!</em>" : "<span>PLAY ON</span>"}<b>${esc(degLabel(d, "solfege", cfg.scale).toUpperCase())}</b><i>${d}</i></div>` +
+  const lad = [...new Set(ladder())].sort((a, b) => a - b);
+  el.innerHTML = `<div class="big${changed ? " newnote" : ""}">${changed ? "<em>NEW NOTE!</em>" : "<span>PLAY ON<br>CONCERT</span>"}<b>${esc(concertName(d, key))}</b><label class="pickn" title="Choose the note"><i>${esc(degLabel(d, "solfege", cfg.scale))} ${d}</i>${mode === "movedo" ? "" : `<select id="pickDeg" aria-label="choose the note">${lad.map(n => `<option value="${n}" ${n === d ? "selected" : ""}>${esc(concertName(n, key))} (${esc(degLabel(n, "solfege", cfg.scale))})</option>`).join("")}</select>`}</label></div>` +
     [...byNote].map(([nm, cs]) => `<div class="fam"><b>${nm}</b><span>${cs.map(c => `<em>${c}</em>`).join("")}</span></div>`).join("") +
     (have.has("PERC") ? `<div class="fam perc"><b>${cfg.snare ? "SNARE" : "RHYTHM"}</b><span><em>PERC</em></span></div>` : "") +
     `<button class="edit" id="editInst" title="Which instruments do you have?">✎ EDIT</button>` +
     (state.editInst ? `<div class="instrow" style="flex-basis:100%">${INSTR.map(([c, n]) => `<button type="button" class="ibtn sm" data-ins="${c}" aria-pressed="${have.has(c)}" title="${n}">${c}</button>`).join("")}<button class="btn sm" id="editDone">Done</button></div>` : "");
   $("editInst").onclick = () => { state.editInst = !state.editInst; renderNotes(key); };
+  const pk = $("pickDeg"); if (pk) pk.onchange = () => { cfg.noteMode = "pick"; cfg.pickDeg = +pk.value; save(); lastDeg = null; if (!isBusy) draw(); };
   el.querySelectorAll("[data-ins]").forEach(b => b.onclick = () => { const c = b.dataset.ins, s = new Set(cfg.insts || []); s.has(c) ? s.delete(c) : s.add(c); cfg.insts = INSTR.map(x => x[0]).filter(x => s.has(x)); save(); lastDeg = null; renderNotes(key); lastDeg = d; });
   if ($("editDone")) $("editDone").onclick = () => { state.editInst = false; renderNotes(key); };
   if (changed && !(isBusy && climbAll.music)){ jingle("ding", concertTonic() + 12); }
@@ -1579,13 +1634,14 @@ function cardsNat(cards){ return Math.max(...cards.map((L, i) => { cardSvg(L, i)
 function fitMusic(){ const w = $("musicWrap"); if (!w) return 500; const top = w.getBoundingClientRect().top + window.scrollY, ctl = Math.max(110, ($("ctl").offsetHeight || 0) + 40);
   const avail = Math.max(220, window.innerHeight - top - ctl - 8); document.documentElement.style.setProperty("--mh", avail + "px"); return avail; }
 const ROUNDS_TXT = () => cfg.rounds ? `/${cfg.rounds}` : "";
-const SPLIT_WHO = {family:["FL · OB · CL · SAX · BSN","TPT · HN · TBN · EUPH · TUBA · PERC"], highlow:["FL · OB · CL · A SAX · TPT · MLT","B CL · BSN · T SAX · B SAX · HN · TBN · EUPH · TUBA · PERC"], three:["FL · OB · CL · SAX · BSN","TPT · HN · TBN · EUPH · TUBA","PERC"]};
+const SPLIT_WHO = {family:["FL · OB · CL · SAX · BSN","TPT · HN · TBN · EUPH · TUBA · PERC · PNO · GTR · BASS"], highlow:["FL · OB · CL · A SAX · TPT · MLT · PNO · GTR","B CL · BSN · T SAX · B SAX · HN · TBN · EUPH · TUBA · BASS · PERC"], three:["FL · OB · CL · SAX · BSN","TPT · HN · TBN · EUPH · TUBA","PERC · PNO · GTR · BASS"]};
 function teamWho(i){ const w = SPLIT_WHO[state.splitId || splitId]; return w && w[i] ? w[i] : ""; }
 let splitId = null;
 function soundPanel(){
   const sel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
   return `<h3>Sound</h3>
-   <label>Tempo ${QN()} <input type="range" id="qt" min="40" max="200" step="2" value="${cfg.bpm}" aria-label="tempo"> <output id="qtv">${cfg.bpm}</output></label>
+   <label>Tempo ${QN()} <input type="range" id="qt" min="40" max="200" step="1" value="${cfg.bpm}" aria-label="tempo"> <input type="number" id="qtv" class="bpmin" min="30" max="240" step="1" value="${cfg.bpm}" aria-label="type the tempo" inputmode="numeric"></label>
+   <div class="bpmpre">${[60, 72, 80, 92, 100, 120, 140].map(b => `<button type="button" class="ibtn sm" data-bpm="${b}" aria-pressed="${cfg.bpm === b}">${b}</button>`).join("")}</div>
    <h4>CLICK</h4><div class="prow">${sel("qms", Object.keys(MET_SOUNDS).map(k => [k, MET_SOUNDS[k]]), cfg.metSound)}${sel("qs", Object.keys(SUBDIV).map(k => [k, SUBDIV[k]]), cfg.subdiv)}<button class="btn alt sm" id="pvClick" type="button" title="Hear the click">▶</button></div>
    <h4>GUIDE (WHAT PLAYS THE LINE)</h4><div class="prow">${sel("qg", [["trumpet","Trumpet"],["flute","Flute"],["clarinet","Clarinet"],["horn","Horn"],["trombone","Trombone"],["tuba","Tuba"],["band","Whole band"],["snare","Snare"],["claves","Claves"]], cfg.guide)}<button class="btn alt sm" id="pvGuide" type="button" title="Hear the guide">▶</button></div>
    <label class="mm"><input type="checkbox" id="qgt" ${cfg.guideTurns ? "checked" : ""}> Guide also plays when the band plays (GO)</label>
@@ -1598,7 +1654,7 @@ function musicPanel(){
   const sel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
   const deg = n => `${degLabel(n, "solfege", cfg.scale)} (${n})`;
   return `<h3>Music</h3>
-   <h4>NOTES THE BAND PLAYS</h4>${sel("mNm", [["ladder","Climb: a new note each round"],["fixed","Always do"],["random","A random note each line"],["clap","No notes: clap / count"]], cfg.noteMode)}
+   <h4>NOTES THE BAND PLAYS</h4>${sel("mNm", [["ladder","Climb: a new note each round"],["fixed","Always do"],["random","A random note each line"],["pick","I choose the note (menu on the screen)"],["clap","No notes: clap / count"]], cfg.noteMode)}
    <div class="prow">From ${sel("mLo", [1,2,3].map(n => [n, deg(n)]), cfg.lo)} to ${sel("mHi", [3,4,5,6,8].map(n => [n, deg(n)]), cfg.hi)}</div>
    <div class="prow">${sel("mKey", ["Bb","Eb","F","Ab","C"].map(k => [k, "Concert " + keyLabel(k)]), cfg.key)}${sel("mSc", Object.keys(SCALES).map(k => [k, SCALES[k].label]), cfg.scale)}</div>
    <label class="mm"><input type="checkbox" id="mHold" ${cfg.holdNew ? "checked" : ""}> New note: everyone plays it together first</label>
@@ -1606,11 +1662,18 @@ function musicPanel(){
    <h4>UNDER THE NOTES (WRITTEN PARTS)</h4>${sel("mLab", [["numbers","Scale numbers"],["solfege","Solfège"],["letters","Letter names (written)"],["none","Nothing"]], cfg.labels)}
    <h4>LAYOUT + GAME</h4><div class="prow">${sel("mPer", [["auto","Bars per line: auto"],[1,"1 bar a line"],[2,"2 bars a line"],[4,"4 bars a line"]], cfg.per)}${sel("mRounds", [[0,"No rounds"],[3,"3 rounds"],[5,"5 rounds"],[8,"8 rounds"]], cfg.rounds)}</div>
    ${mode === "movedo" ? `<h4>SCALE CLIMB</h4><div class="prow">${sel("mGap", [[1,"1 bar to get ready"],[2,"2 bars to get ready"]], cfg.climbGap)}</div><label class="mm"><input type="checkbox" id="mNew" ${cfg.climbNew ? "checked" : ""}> New rhythm on every note</label><div class="prow">Climb music ${sel("mCm", Object.keys(BACKING).map(k => [k, k === "none" ? "Off (click + drone)" : BACKING[k].n]), cfg.climbMusic || "band_arcade")}</div>` : ""}
+   <h4>DYNAMICS</h4>${sel("mDyn", [["level","As the level sets them"],["off","Off (no dynamics)"],["random","Random (p, mf or f)"],["p","Always p"],["mf","Always mf"],["f","Always f"],["pf","p, then f halfway"],["fp","f, then p halfway"]], cfg.dynMode || "level")}
+   <h4>AFTER EACH GO (PLAY IT · EVERYONE)</h4>${sel("mJudge", [["score","Score it: +3 / +2 / +1"],["test","Test it: got it, or again + what to fix"]], cfg.judge || "score")}
+   <button class="btn alt sm" id="mRem" type="button">📣 Director reminders (rest position, best sound…)</button>
    <button class="btn alt sm" id="mMore" type="button">More: rhythms, time signature, markings ⚙</button>`;
 }
 function bindPanels(){
   const ch = (id, f) => { const e = $(id); if (e) e.onchange = e2 => { f(e2.target); save(); if (!isBusy) newGameKeep(); }; };
-  $("qt").oninput = e => { cfg.bpm = +e.target.value; $("qtv").textContent = cfg.bpm; $("tbpm").textContent = cfg.bpm; $("lvl").textContent = lvlText(); save(); };
+  const setBpm = (b, from) => { b = Math.round(+b); if (!(b >= 30 && b <= 240)) return; cfg.bpm = b; if (from !== "qt") $("qt").value = b; if (from !== "qtv") $("qtv").value = b; $("tbpm").textContent = b; if ($("lvl")) $("lvl").textContent = lvlText(); $("quickBox").querySelectorAll("[data-bpm]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.bpm === b)); save(); };
+  $("qt").oninput = e => setBpm(e.target.value, "qt");
+  $("qtv").onchange = e => { const b = Math.max(30, Math.min(240, Math.round(+e.target.value || cfg.bpm))); e.target.value = b; setBpm(b, ""); };
+  $("qtv").onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); e.target.blur(); } e.stopPropagation(); };
+  $("quickBox").querySelectorAll("[data-bpm]").forEach(x => x.onclick = () => setBpm(x.dataset.bpm, ""));
   $("qms").onchange = e => { cfg.metSound = e.target.value; save(); }; $("qs").onchange = e => { cfg.subdiv = e.target.value; save(); };
   $("qg").onchange = e => { cfg.guide = e.target.value; save(); }; $("qgt").onchange = e => { cfg.guideTurns = e.target.checked; save(); };
   $("qb").onchange = e => { cfg.backing = e.target.value; save(); };
@@ -1626,6 +1689,7 @@ function bindPanels(){
   ch("mKey", t => cfg.key = t.value); ch("mSc", t => cfg.scale = t.value); ch("mHold", t => cfg.holdNew = t.checked);
   ch("mCnt", t => { cfg.counts = t.value !== "off"; if (t.value !== "off") cfg.countStyle = t.value; }); ch("mLab", t => cfg.labels = t.value);
   ch("mPer", t => cfg.per = t.value === "auto" ? "auto" : +t.value); ch("mRounds", t => cfg.rounds = +t.value); ch("mGap", t => cfg.climbGap = +t.value); ch("mNew", t => cfg.climbNew = t.checked); ch("mCm", t => cfg.climbMusic = t.value);
+  ch("mJudge", t => cfg.judge = t.value); ch("mDyn", t => cfg.dynMode = t.value); $("mRem").onclick = () => { $("musPop").open = false; remPanel(); };
   $("mMore").onclick = () => { $("musPop").open = false; buildDialog(); $("dlg").showModal(); };
 }
 /* redraw after a Music-panel change without losing team scores */
@@ -1647,7 +1711,7 @@ function tuneChords(){ return scaleOf(cfg.scale).minor ? CHORDS_MIN : CHORDS_MAJ
 function tunePat(name){ return scaleOf(cfg.scale).minor && CHORDS_RAISED[name] ? SCALES.harm.pat : scaleOf(cfg.scale).pat; }
 function tuneScale(name){ return scaleOf(cfg.scale).minor && CHORDS_RAISED[name] ? "harm" : cfg.scale; }
 let CHORDS = CHORDS_MAJ;
-const FAMS = [["C","FL · OB · MLT"],["Bb","CL · BCL · TPT · T SAX · BAR TC"],["Eb","A SAX · B SAX"],["F","HN"],["bass","TBN · EUPH · BSN · TUBA"]];
+const FAMS = [["C","FL · OB · MLT · PNO · GTR"],["Bb","CL · BCL · TPT · T SAX · BAR TC"],["Eb","A SAX · B SAX"],["F","HN"],["bass","TBN · EUPH · BSN · TUBA · BASS"]];
 function nl(s){ const m = String(s).match(/^([A-G])(.*)$/); return m ? `<span class="nl">${m[1]}<i>${m[2]}</i></span>` : s; }
 const TMET = {on:false, t:0, next:0, beat:0};
 function tmetTick(){ if (!TMET.on) return; const c = ac(), six = cfg.ts === "6/8" && cfg.c68 !== "two", q = six ? 20 / cfg.bpm : 60 / cfg.bpm; while (TMET.next < c.currentTime + .25){ const t = TMET.next, o = c.createOscillator(), g = c.createGain(), strong = TMET.beat % (six ? 6 : cfg.ts === "6/8" ? 2 : (TS[cfg.ts].n || 4)) === 0;
@@ -1681,10 +1745,17 @@ function tuneDraw(){
     <button class="btn ${TMET.on ? "" : "alt"}" id="tmet" title="A click at the current tempo, on its own">${TMET.on ? "■ Click off" : "♩ Click on"}</button>
     <select id="tuneLen" aria-label="how long" style="width:auto">${[[4,"4 beats"],[8,"8 beats"],[16,"16 beats"],[60,"Hold (until Stop)"]].map(([v, l]) => `<option value="${v}" ${+v === +(state.tlen || 8) ? "selected" : ""}>${l}</option>`).join("")}</select>`;
 }
+function concertName(deg, key){ return noteName("C", deg, key || cfg.key); }
+/* everyone holds one note: the note sounds through the 1-bar count-in (so they hear it), then the count keeps going while the band holds it for 8 beats; drums get a pattern */
 function playNoteTogether(deg, beats = 8){ stopAll(); busy(true); const c = ac(), q = 60 / cfg.bpm, t0 = c.currentTime + .3, T = TS[cfg.ts], barS = T.len * (cfg.ts === "6/8" ? 60 / (cfg.bpm * 1.5) : q);
-  const {beats: nb, beatS} = metroBar(t0, barS, true); for (let k = 0; k < nb; k++) cue(t0 + k * beatS, () => { const el = $("count"); el.hidden = false; countShow(el, `EVERYONE ON ${esc(degLabel(deg, "solfege", cfg.scale).toUpperCase())}`, k, typeof beats === "number" ? beats : nb); });
-  const st = t0 + barS, dur = beats * q; drone([droneMidi(deg), droneMidi(deg) - 12], st, dur); cue(st, () => { $("count").hidden = true; splash(`ALL PLAY ${degLabel(deg, "solfege", cfg.scale).toUpperCase()}`, pick(["Long, full sound.", "Listen down to the tubas.", "Match the note, then match the sound.", "Breathe together, play together."]), Math.min(dur * 1000, 2500)); });
-  cue(st + dur, () => busy(false)); AU.raf = requestAnimationFrame(loop); }
+  const nm = concertName(deg), el = $("count");
+  const {beats: nb, beatS} = metroBar(t0, barS, true); for (let k = 0; k < nb; k++) cue(t0 + k * beatS, () => countShow(el, `LISTEN · EVERYONE ON CONCERT ${esc(nm)}`, k, nb, true));
+  const st = t0 + barS, dur = beats * q; drone([droneMidi(deg), droneMidi(deg) - 12], t0, barS + dur, .13);
+  const drums = cfg.snare || (cfg.insts || []).includes("PERC");
+  for (let k = 0; k < beats; k++){ const tb = st + k * q; metClick(tb, k % 4 === 0 ? 2 : 1); cue(tb, () => countShow(el, `HOLD CONCERT ${esc(nm)}${drums ? " · DRUMS: EIGHTHS" : ""}`, k, beats));
+    if (drums){ if (k < beats - 1){ v_snare(tb, k % 2 ? .22 : .34); v_snare(tb + q / 2, .13); } else v_snare(tb, .4); } }
+  cue(st, () => splash(`ALL PLAY CONCERT ${nm}`, `${degLabel(deg, "solfege", cfg.scale)} · ` + pick(["Long, full sound.", "Listen down to the tubas.", "Match the note, then match the sound.", "Breathe together, play together."]), Math.min(dur * 1000, 2500)));
+  cue(st + dur, () => { el.hidden = true; busy(false); }); AU.raf = requestAnimationFrame(loop); }
 
 function draw(){
   document.body.dataset.mode = mode;
@@ -1696,13 +1767,13 @@ function draw(){
   const stEl = $("styles"), inPlay = ["together","duet","battle"].includes(mode);
   stEl.hidden = !inPlay;
   if (inPlay) stEl.innerHTML = Object.keys(PLAY_STYLES).map(k => `<button type="button" data-ps="${k}" aria-pressed="${styleOfMode(mode) === k}">${PLAY_STYLES[k].n}</button>`).join("");
-  const hold = isRhythm() && noteOn() ? `<button class="btn alt" data-go id="holdNote" title="Everyone plays the note together">🎵 Play ${esc(degLabel(roundDeg(), "solfege", cfg.scale))} together</button>` : "";
+  const hold = isRhythm() && noteOn() ? `<button class="btn alt" data-go id="holdNote" title="Everyone plays the note together">🎵 Hold concert ${esc(concertName(roundDeg()))} together</button>` : "";
   const howB = `<button class="btn alt" id="howB" title="Spin how to play it">🎲 How?</button>`;
   if (mode === "together"){
-    setMsg(`ROUND ${state.round}${ROUNDS_TXT()}${bandScore ? " · BAND SCORE " + bandScore : ""}`, state.awaiting ? "How did the band do?" : "Listen once, then the whole band plays it together.");
+    setMsg(`ROUND ${state.round}${ROUNDS_TXT()}${state.tries ? " · TRY " + (state.tries + 1) : ""}${bandScore ? " · BAND SCORE " + bandScore : ""}`, state.awaiting ? (cfg.judge === "test" ? "Got it? Or again, and what to fix?" : "How did the band do?") : state.tip ? "Fix: " + state.tip : "Listen once, then the whole band plays it together.");
     $("music").innerHTML = renderMusic(lineStaves(state.line).concat(state.snare ? [snareStave(state.snare)] : []));
     html = `<button class="btn alt" data-go id="tlisten">Listen ▶</button><button class="btn" data-go id="tgo">Band: GO</button>
-      <span class="judge" ${state.awaiting ? "" : "hidden"}><button class="btn good" data-tj="3">+3 NAILED IT</button><button class="btn ok" data-tj="2">+2 CLOSE</button><button class="btn alt" data-tj="1">+1 GOOD TRY</button><button class="btn alt" data-tj="0">0</button></span>
+      <span class="judge" ${state.awaiting ? "" : "hidden"}>${cfg.judge === "test" ? `<button class="btn good" data-tg="ok">✅ GOT IT: next</button><span class="whyl">↻ AGAIN, FIX:</span>${Object.keys(FIX).map(k => `<button class="btn alt fix" data-tr="${k}">${FIX[k].n}</button>`).join("")}` : `<button class="btn good" data-tj="3">+3 NAILED IT</button><button class="btn ok" data-tj="2">+2 CLOSE</button><button class="btn alt" data-tj="1">+1 GOOD TRY</button><button class="btn alt" data-tj="0">0</button>`}</span>
       <button class="btn alt" data-go id="tdaily" title="The same line your students get today in Bandcade Practice > Daily Challenge">📅 Today's Daily</button><button class="btn alt" data-go id="tnew">${isRhythm() && noteOn() && cfg.noteMode === "ladder" ? "Next round ⤴" : "New line ↻"}</button>${hold}${howB}`;
   } else if (mode === "battle"){
     const t = state.turn % teams.length, who = teamName(t);
@@ -1714,10 +1785,10 @@ function draw(){
   } else if (mode === "copycat"){
     const S = state.set, H = !!S.pairs, labs = ccLabels(S);
     setMsg(state.revealed ? (H ? `ANSWER: LINES ${labs[S.answer][0]} + ${labs[S.answer][1]}` : `ANSWER: LINE ${"ABC"[S.answer]}`) : (H ? "WHICH TWO LINES ARE PLAYING?" : "WHICH LINE IS PLAYING?"),
-      state.revealed ? (H ? "Split the band: half plays each line, together." : "Now everyone plays it together.") : S.hardFail ? "Hard mode needs a level with more rhythms (try 2A or higher), so this one is normal." : (BZ.room ? "Tap your answer on your phone!" : cfg.answer === "buzz" ? "Teams buzz in with their number key." : H ? `Two lines at once. Call it: ${labs.join(" · ")}` : "Hands up: 1, 2 or 3 fingers for line A, B or C."));
+      state.revealed ? (H ? "Split the band: half plays each line, together." : "Now everyone plays it together.") : S.hardFail ? "Hard mode needs a level with more rhythms (try 2A or higher), so this one is normal." : (BZ.room ? "Tap your answer on your phone!" : cfg.answer === "buzz" ? "Teams buzz in with their number key." : H ? `Two lines at once, one high and one low. Call it: ${labs.join(" · ")}` : "Hands up: 1, 2 or 3 fingers for line A, B or C."));
     const nm = cardsNat(S.cards); $("music").innerHTML = `<div class="cards${H ? " four" : ""}">${S.cards.map((L, i) => `<div class="card ${state.revealed ? (ccIsAns(S, i) ? "ok" : "no") : ""}"><div class="L"><small>LINE</small>${"ABCD"[i]}</div>${cardSvg(L, i, nm)}</div>`).join("")}</div>`;
     html = `<button class="btn" data-go id="ccplay">Play ▶</button><button class="btn alt" id="reveal" ${state.played && !state.revealed ? "" : "disabled"}>Reveal</button>
-      <button class="btn alt" data-go id="together" ${state.revealed ? "" : "disabled"}>Everyone plays it</button><button class="btn alt" data-go id="ccnext">Next ↻</button><button class="btn alt ${cfg.ccHard ? "hardon" : ""}" id="cchard" title="Two of four lines play at the same time, in the same sound">${cfg.ccHard ? "★ HARD: two at once" : "☆ Hard mode"}</button>`;
+      <button class="btn alt" data-go id="together" ${state.revealed ? "" : "disabled"}>Everyone plays it</button><button class="btn alt" data-go id="ccnext">Next ↻</button><button class="btn alt ${cfg.ccHard ? "hardon" : ""}" id="cchard" title="Two of four lines play at the same time: one high (flute), one low (tuba)">${cfg.ccHard ? "★ HARD: two at once" : "☆ Hard mode"}</button>`;
   } else if (mode === "duet"){
     const D = state.duet, a = state.swap ? 1 : 0, b = 1 - a;
     setMsg(`SPLIT PARTS · ${teamName(a).toUpperCase()} ON A · ${teamName(b).toUpperCase()} ON B`, "Learn your part, then both parts together. Don't get pulled onto the other line!");
@@ -1729,7 +1800,7 @@ function draw(){
       <button class="btn" data-go id="duetgo">Both parts: GO</button><button class="btn alt" id="swap">Swap parts ⇄</button><button class="btn alt" data-go id="duetnew">New duet ↻</button>`;
   } else if (mode === "movedo"){
     const R = moveDoRound(), auto = isRhythm() && !PATHS[cfg.path].keys && noteOn();
-    setMsg(`SCALE CLIMB · ${auto ? "NOTE " + (state.step + 1) + " OF " + ladder().length : "ROUND " + (state.step + 1)}`, auto ? `Press CLIMB: the band plays the line on each note, ${cfg.climbGap} bar${cfg.climbGap > 1 ? "s" : ""} to get ready between notes, all the way up.` : R.note);
+    setMsg(`SCALE CLIMB · ${auto ? "NOTE " + (state.step + 1) + " OF " + ladder().length : "ROUND " + (state.step + 1)}`, auto ? `The notes (concert): ${ladder().map((n, i) => i === state.step % ladder().length ? "[" + concertName(n) + "]" : concertName(n)).join(" → ")}. Press CLIMB: ${cfg.climbGap} bar${cfg.climbGap > 1 ? "s" : ""} to get ready between notes.` : R.note);
     $("music").innerHTML = renderMusic(lineStaves(R.line, R.key).concat(state.snare ? [snareStave(state.snare)] : []));
     html = (auto ? `<button class="btn" data-go id="climb">⤴ CLIMB!</button>` : "") + `<button class="btn alt" data-go id="mdhear">Hear it ▶</button><button class="btn ${auto ? "alt" : ""}" data-go id="mdgo">Band: GO${auto ? " (this note)" : ""}</button><button class="btn alt" data-go id="mdnext">${auto ? "Next note ⤴" : "Next key ⤴"}</button>
       ${hold}<button class="btn alt" data-go id="mdnew">New line ↻</button>`;
@@ -1738,7 +1809,7 @@ function draw(){
   }
   C.innerHTML = html + `<button class="btn stop" id="stop" hidden>■ Stop</button>`;
   $("quickBox").innerHTML = soundPanel(); $("musBox").innerHTML = musicPanel(); $("tbpm").textContent = cfg.bpm; if ($("tqn")) $("tqn").textContent = QN(); bindPanels();
-  renderTeams(); bindCtl();
+  renderTeams(); bindCtl(); rmPing();
   const mh2 = fitMusic(); if (Math.abs(mh2 - window.__mh) > 30 && !draw._again){ draw._again = true; draw(); draw._again = false; }
 }
 
@@ -1751,33 +1822,36 @@ function bindCtl(){
   const snT = s => state.snare ? [{line:state.snare, tag:"sn", inst:"snare", sound:s}] : [];
   on("tdaily", () => { if (cfg.custom){ setMsg("PICK A LEVEL FIRST", "The Daily line is made per level (custom levels have none)."); return; } state.line = dailyLine(cfg.lv); state.awaiting = false; if (cfg.snare) state.snare = snareFor(state.line); draw(); setMsg(`TODAY'S DAILY · ${SUBS[cfg.lv].id}`, "Same line your students get in Practice > Daily Challenge today. Play it here, then beat it at home!"); });
   on("tlisten", () => { setMsg("LISTEN", "Count along, then everyone plays."); perform(mainParts(state.line, null, true).concat(snT(true)), {onEnd: draw}); });
-  on("tgo", () => { setMsg("EVERYONE: GO!", howNow ? howNow.sub : pick(REMIND)); perform(mainParts(state.line, null, cfg.guideTurns).concat(snT(cfg.guideTurns)), goOpts({onEnd: () => { state.awaiting = true; draw(); setMsg("HOW DID THE BAND DO?", "Judge it: rhythm, notes, together."); }})); });
-  const nextTogether = () => { state.round++; state.awaiting = false; state.line = genLine(cfg, RNG); if (cfg.snare) state.snare = snareFor(state.line); if (cfg.autoHow) spinHow(true); draw(); if (cfg.holdNew && isRhythm() && noteOn() && cfg.noteMode === "ladder") setTimeout(() => playNoteTogether(roundDeg()), 500); };
-  document.querySelectorAll("[data-tj]").forEach(b => b.onclick = () => { const pts = +b.dataset.tj; bandScore += pts; logClass("band", {pct: pts / 3}); if (pts >= 3) jingle("point"); state.awaiting = false;
-    if (cfg.rounds && state.round >= cfg.rounds){ $("win").hidden = false; $("winName").textContent = `BAND SCORE ${bandScore}`; $("winSub").textContent = `OUT OF ${cfg.rounds * 3} · ${bandScore >= cfg.rounds * 2.5 ? "LEVEL CLEAR!" : "TRY FOR A HIGHER SCORE"}`; jingle(bandScore >= cfg.rounds * 2.5 ? "win" : "ding"); return; }
-    nextTogether(); });
+  on("tgo", () => { setMsg("EVERYONE: GO!", howNow ? howNow.sub : pick(remList())); perform(mainParts(state.line, null, cfg.guideTurns).concat(snT(cfg.guideTurns)), goOpts({onEnd: () => { state.awaiting = true; draw(); setMsg(cfg.judge === "test" ? "GOT IT, OR AGAIN?" : "HOW DID THE BAND DO?", cfg.judge === "test" ? "Got it moves on. Again: pick what to fix and the screen gives the band a tip." : "Judge it: rhythm, notes, together."); }})); });
+  const nextTogether = () => { state.round++; state.awaiting = false; state.tries = 0; state.tip = ""; remCue(); state.rdeg = newRdeg(); state.line = genLine(cfg, RNG); if (cfg.snare) state.snare = snareFor(state.line); if (cfg.autoHow) spinHow(true); draw(); if (cfg.holdNew && isRhythm() && noteOn() && cfg.noteMode === "ladder") setTimeout(() => playNoteTogether(roundDeg()), 500); };
+  const judgeT = pts => { bandScore += pts; logClass("band", {pct: pts / 3}); if (pts >= 3) jingle("point"); state.awaiting = false;
+    if (cfg.rounds && state.round >= cfg.rounds){ $("win").hidden = false; $("winName").textContent = `BAND SCORE ${bandScore}`; $("winSub").textContent = `OUT OF ${cfg.rounds * 3} · ${bandScore >= cfg.rounds * 2.5 ? "LEVEL CLEAR!" : "TRY FOR A HIGHER SCORE"}`; endJingle(bandScore >= cfg.rounds * 2.5 ? "win" : "ding"); return; }
+    nextTogether(); };
+  document.querySelectorAll("[data-tj]").forEach(b => b.onclick = () => judgeT(+b.dataset.tj));
+  document.querySelectorAll("[data-tg]").forEach(b => b.onclick = () => judgeT(Math.max(1, 3 - (state.tries || 0))));
+  document.querySelectorAll("[data-tr]").forEach(b => b.onclick = () => { const f = FIX[b.dataset.tr]; state.tries = (state.tries || 0) + 1; state.awaiting = false; state.tip = pick(f.tips); draw(); splash("AGAIN: " + f.n.toUpperCase(), state.tip, 5000); jingle("ding"); });
   on("tnew", nextTogether);
   /* battle */
   on("listen", () => { setMsg("LISTEN", "Count along. Your turn is next."); perform(mainParts(state.line, null, true).concat(state.snare ? [{line:state.snare, tag:"sn", inst:"snare", sound:true}] : []), {onEnd: draw}); });
-  on("go", () => { const who = teamName(state.turn % teams.length); setMsg(`${who.toUpperCase()}: GO!`, howNow ? `${HOWS[howNow.k].n}` : pick(REMIND));
+  on("go", () => { const who = teamName(state.turn % teams.length); setMsg(`${who.toUpperCase()}: GO!`, howNow ? `${HOWS[howNow.k].n}` : pick(remList()));
     perform(mainParts(state.line, null, cfg.guideTurns).concat(state.snare ? [{line:state.snare, tag:"sn", inst:"snare", sound:cfg.guideTurns}] : []), goOpts({onEnd: () => { state.awaiting = true; draw(); setMsg(`HOW DID ${who.toUpperCase()} DO?`, "Judge it: rhythm, notes, together."); }})); });
   document.querySelectorAll("[data-j]").forEach(b => b.onclick = () => {
     const pts = +b.dataset.j, t = state.turn % teams.length; teams[t].score += pts; if (pts >= 3) jingle("point");
     state.awaiting = false; state.turn++;
-    if (state.turn % teams.length === 0){ if (cfg.rounds && state.round >= cfg.rounds) return finale(); state.round++; state.line = genLine(cfg, RNG); if (cfg.snare) state.snare = snareFor(state.line); if (cfg.autoHow) spinHow(true); }
+    if (state.turn % teams.length === 0){ if (cfg.rounds && state.round >= cfg.rounds) return finale(); state.round++; state.rdeg = newRdeg(); state.line = genLine(cfg, RNG); if (cfg.snare) state.snare = snareFor(state.line); if (cfg.autoHow) spinHow(true); }
     draw();
   });
   on("bfin", finale);
   on("bzIn", () => { bzOpen("battle"); jingle("ding"); setMsg("BUZZ IN!", "First team to buzz on a phone plays this line."); });
-  on("newline", () => { state.line = genLine(cfg, RNG); state.awaiting = false; if (cfg.snare) state.snare = snareFor(state.line); if (cfg.autoHow) spinHow(true); draw(); });
+  on("newline", () => { remCue(); state.rdeg = newRdeg(); state.line = genLine(cfg, RNG); state.awaiting = false; if (cfg.snare) state.snare = snareFor(state.line); if (cfg.autoHow) spinHow(true); draw(); });
   /* which line */
   on("ccplay", () => { const S = state.set; state.revealed = false; state.buzzed = null; draw(); setMsg("LISTEN…", "It plays twice.");
     const ix = S.pairs ? S.pairs[S.answer] : [S.answer], inst = cfg.guide === "band" ? "trumpet" : cfg.guide;
-    perform(ix.map(i => ({line: isRhythm() ? withDeg(S.cards[i], roundDeg()) : S.cards[i], tag:"none", inst, sound:true, vol: S.pairs ? .55 : .7})), {passes:2, noBacking:true, passMsg: p => setMsg(p ? "ONE MORE TIME" : "LISTEN…", "It plays twice."),
+    perform(ix.map((i, j) => ({line: isRhythm() ? withDeg(S.cards[i], roundDeg()) : S.cards[i], tag:"none", inst: S.pairs ? (j ? "tuba" : "flute") : inst, sound:true, vol: S.pairs ? .65 : .7})), {passes:2, noBacking:true, passMsg: p => setMsg(p ? "ONE MORE TIME" : "LISTEN…", "It plays twice."),
       onEnd: () => { state.played = true; state.buzzOpen = cfg.answer === "buzz"; if (BZ.room) bzOpen("which"); draw(); setMsg(BZ.room || cfg.answer === "buzz" ? "BUZZ IN!" : S.pairs ? "WHICH TWO?" : "HANDS UP: LINE A, B OR C?", BZ.room ? "First team to tap the right answer scores." : cfg.answer === "buzz" ? "First team key wins the right to answer." : S.pairs ? `Call it out: ${ccLabels(S).join(" · ")}. Then press Reveal.` : "1, 2 or 3 fingers. Then press Reveal."); }}); });
   on("reveal", () => { state.revealed = true; state.buzzOpen = false; if (BZ.room){ BZ.open = false; BZ.kind = "idle"; bzState(); } draw(); jingle("ding"); });
   on("together", () => { const S = state.set, ix = S.pairs ? S.pairs[S.answer] : [S.answer]; perform(ix.map(i => ({line: isRhythm() ? withDeg(S.cards[i], roundDeg()) : S.cards[i], tag:"c" + i, inst:cfg.guide, sound: p => p === 0})), {passes:2, passMsg: p => setMsg(p ? "AGAIN, ON YOUR OWN!" : (S.pairs ? `HALF ON ${"ABCD"[ix[0]]}, HALF ON ${"ABCD"[ix[1]]}` : "EVERYONE PLAY"), "")}); });
-  on("ccnext", () => { const rr = (state.round || 1) + 1; state = {set: newCC(), revealed:false, round:rr}; draw(); });
+  on("ccnext", () => { remCue(); const rr = (state.round || 1) + 1, od = state.rdeg; state = {set: newCC(), revealed:false, round:rr, rdeg: od}; state.rdeg = newRdeg(); draw(); });
   on("cchard", () => { cfg.ccHard = !cfg.ccHard; save(); state = {set: newCC(), revealed:false, round: state.round || 1}; draw(); });
   /* split parts */
   const dl = l => isRhythm() ? withDeg(l, roundDeg()) : l;
@@ -1788,13 +1862,13 @@ function bindCtl(){
   on("hearAB", () => perform([{line:D().A, tag:"A", inst:instA, sound:true, vol:.6}, {line:D().B, tag:"B", inst:instB, sound:true, vol:.6}].concat(sn(true)), {onEnd: draw}));
   on("duetgo", () => { setMsg("BOTH PARTS: GO!", "Hold your own line."); perform([{line:D().A, tag:"A", sound:cfg.guideTurns, inst:instA}, {line:D().B, tag:"B", sound:cfg.guideTurns, inst:instB}].concat(sn(cfg.guideTurns)), goOpts({onEnd: () => setMsg("NICE. NOW SWAP?", "Swap parts, then play it again.")})); });
   on("swap", () => { state.swap = !state.swap; jingle("spin"); draw(); });
-  on("duetnew", () => { state.duet = genDuet(cfg, RNG); state.round = (state.round || 1) + 1; if (cfg.snare) state.snare = snareFor(state.duet.A); draw(); });
+  on("duetnew", () => { remCue(); state.rdeg = newRdeg(); state.duet = genDuet(cfg, RNG); state.round = (state.round || 1) + 1; if (cfg.snare) state.snare = snareFor(state.duet.A); draw(); });
   /* scale climb */
   const R = () => moveDoRound();
   on("climb", climbAll);
   on("mdhear", () => { const r = R(); perform(mainParts(r.line, r.key, true).concat(sn(true)), {onEnd: draw}); });
   on("mdgo", () => { const r = R(); setMsg("BAND: GO!", r.note); perform(mainParts(r.line, r.key, cfg.guideTurns).concat(sn(cfg.guideTurns)), goOpts({onEnd: draw})); });
-  on("mdnext", () => { state.step++; const r = R(); draw(); if (!(isRhythm() && noteOn() && cfg.newNoteCue && cfg.showNotes)) jingle("ding", concertTonic() + 12); if (cfg.autoHow) spinHow(true); if (cfg.holdNew && isRhythm() && noteOn()) setTimeout(() => playNoteTogether(roundDeg()), 500); });
+  on("mdnext", () => { remCue(); state.step++; const r = R(); draw(); if (!(isRhythm() && noteOn() && cfg.newNoteCue && cfg.showNotes)) jingle("ding", concertTonic() + 12); if (cfg.autoHow) spinHow(true); if (cfg.holdNew && isRhythm() && noteOn()) setTimeout(() => playNoteTogether(roundDeg()), 500); });
   on("mdnew", () => { state.line = genLine({...cfg, bars:2, hi: Math.min(cfg.hi, 5)}, RNG); state.step = 0; if (cfg.snare) state.snare = snareFor(state.line); draw(); });
   /* tune */
   const tlen = () => +(($("tuneLen") || {}).value || 8);
@@ -1817,12 +1891,12 @@ function climbAll(opt = {}){
   const L = ladder(), from = state.step % L.length, n = L.length - from; if (n < 1) return;
   const lines = [state.line]; for (let i = 1; i < n; i++) lines.push(cfg.climbNew ? genLine({...cfg, bars:2, hi: Math.min(cfg.hi, 5)}, RNG) : state.line);
   const parts = [{line:state.line, tag:"m0", inst:cfg.guide, key:cfg.key, sound: p => p === 0 || cfg.guideTurns}];
-  setMsg(`CLIMB! START ON ${degLabel(L[from], "solfege", cfg.scale).toUpperCase()}`, pick(REMIND));
+  setMsg(`CLIMB! START ON CONCERT ${concertName(L[from])}`, `Notes: ${L.slice(from).map(n => concertName(n)).join(" → ")}`);
   const cm = cfg.backing !== "none" ? cfg.backing : (cfg.climbMusic || "none"); climbAll.music = cm !== "none";
   perform(parts, {passes:n, gap:cfg.climbGap || 1, speed:false, backing: cm, holdGap: !!cfg.holdNew, passLine: (pt, p) => withDeg(lines[p], L[from + p]),
     onTimes: (PS) => { if (cfg.holdNew) PS.forEach((ps, p) => { if (ps.gapT) drone([droneMidi(L[from + p + 1]), droneMidi(L[from + p + 1]) - 12], ps.gapT, (cfg.climbGap || 1) * ps.gapBar - .05, .12); }); },
-    onGap: p => { state.step = from + p; if (cfg.climbNew) state.line = lines[p]; renderNotes(cfg.key); $("music").innerHTML = renderMusic(lineStaves(lines[p]).concat(state.snare ? [snareStave(state.snare)] : [])); setMsg(`NEXT: ${degLabel(L[from + p], "solfege", cfg.scale).toUpperCase()}`, cfg.holdNew ? "Everyone play the new note together…" : "Get ready…"); },
-    onEnd: () => { if (opt.auto){ state.step = 0; draw(); jingle("point"); return opt.onDone && opt.onDone(); } logClass("climb", {n}); const k = concertTonicKey(cfg.key, cfg.scale); jingle("finale", 12*5 + LSEMI[k.l] + k.a); $("win").hidden = false; $("winName").textContent = "TOP OF THE LADDER!"; $("winSub").textContent = `${n} notes · ${cfg.custom ? "Custom" : subName(cfg.lv)}`; state.step = 0; draw(); }});
+    onGap: p => { state.step = from + p; if (cfg.climbNew) state.line = lines[p]; renderNotes(cfg.key); $("music").innerHTML = renderMusic(lineStaves(lines[p]).concat(state.snare ? [snareStave(state.snare)] : [])); setMsg(`NEXT: CONCERT ${concertName(L[from + p])} (${degLabel(L[from + p], "solfege", cfg.scale)})`, cfg.holdNew ? "Everyone play the new note together…" : "Get ready…"); },
+    onEnd: () => { if (opt.auto){ state.step = 0; draw(); jingle("point"); return opt.onDone && opt.onDone(); } logClass("climb", {n}); const k = concertTonicKey(cfg.key, cfg.scale); endJingle("finale", 12*5 + LSEMI[k.l] + k.a); $("win").hidden = false; $("winName").textContent = "TOP OF THE LADDER!"; $("winSub").textContent = `${n} notes · ${cfg.custom ? "Custom" : subName(cfg.lv)}`; state.step = 0; draw(); }});
 }
 /* team setup: choose the split, or spin, or name your own; rounds */
 function openSetup(style){
@@ -1856,7 +1930,7 @@ function openSetup(style){
 function finale(){
   const top = Math.max(...teams.map(t => t.score)), win = teams.filter(t => t.score === top);
   $("win").hidden = false; $("winName").textContent = win.map(t => t.name).join(" + "); $("winSub").textContent = win.length > 1 ? `TIE · ${top} POINTS` : `WINS WITH ${top} POINTS`;
-  jingle("win");
+  endJingle("win");
 }
 
 /* ---------- teams + randomisers ---------- */
@@ -1923,7 +1997,7 @@ function buildDialog(){
     <label class="ck"><input type="checkbox" id="o_gt" ${cfg.guideTurns ? "checked" : ""}> Guide plays along on GO turns too</label>
     <label class="ck"><input type="checkbox" id="o_click" ${cfg.click ? "checked" : ""}> Click on while they play</label>
     <label class="ck"><input type="checkbox" id="o_snare" ${cfg.snare ? "checked" : ""}> Add a snare line for percussion</label>
-    <label>Note colour ${sel("o_pal", [["cream","Cream"],["gold","Gold"],["coral","Coral"],["mint","Mint"],["rainbow","Rainbow by scale note"]], cfg.palette)}</label>
+    <label>Note colour ${sel("o_pal", [["cream",palName("cream")],["gold","Gold"],["coral","Coral"],["mint","Mint"],["rainbow","Rainbow by scale note"]], cfg.palette)}</label>
     <label>Faces ${sel("o_faces", [["rests","Sleeping Shh on rests"],["off","Plain rests"]], cfg.faces)}</label>
    </fieldset>
    <fieldset><legend>Metronome + music</legend>
@@ -2088,7 +2162,7 @@ function buildDisplay(){
   const pal = (light() ? PALETTES_L : PALETTES);
   $("dispBody").innerHTML = `
    <div class="dgrp"><span>Theme</span>${seg("theme", [["dark","🌙 Dark mode"],["light","☀️ Light mode"]])}</div>
-   <div class="dgrp"><span>Note colour</span><select id="palSel">${Object.keys(pal).map(k => `<option value="${k}" ${cfg.palette === k ? "selected" : ""}>${k[0].toUpperCase() + k.slice(1)}</option>`).join("")}</select></div>
+   <div class="dgrp"><span>Note colour</span><select id="palSel">${Object.keys(pal).map(k => `<option value="${k}" ${cfg.palette === k ? "selected" : ""}>${palName(k)}</option>`).join("")}</select></div>
    <div class="dgrp"><span>Rests</span>${seg("faces", [["rests","Sleeping Shh on rests"],["off","Plain rests"]])}</div>
    <div class="dgrp"><span>While it plays</span>${seg("hilite", [[true,"Notes light up"],[false,"No lighting up"]])}${seg("newNoteCue", [[true,"Flash + ding on a new note"],[false,"No new-note cue"]])}</div>
    <div class="dgrp"><span>Show</span>${seg("showNotes", [[true,"PLAY ON panel"],[false,"Hide it"]])}${seg("drummer", [[true,"Drummer"],[false,"No drummer"]])}</div>
@@ -2123,7 +2197,7 @@ const WU_BLOCKS = {
 const WU_LEN = {5:{climbHi:3, rhythm:2, which:1}, 10:{climbHi:5, rhythm:4, which:2}, 15:{climbHi:8, rhythm:6, which:3}};
 function playP(parts, o = {}){ return new Promise(res => { WU.pending = res; if (!WU.on) return res(); perform(parts, {...o, onEnd: () => { if (o.onEnd) o.onEnd(); res(); }}); }); }
 function droneP(midis, beats, vol){ return new Promise(res => { WU.pending = res; if (!WU.on) return res(); stopAll(); busy(true); const c = ac(), dur = beats * 60 / cfg.bpm; drone(midis, c.currentTime + .1, dur, vol); cue(c.currentTime + .1 + dur, () => { busy(false); res(); }); AU.raf = requestAnimationFrame(loop); }); }
-async function between(name, sub){ if (!WU.on) return; wuBar(); splash(`NEXT: ${name.toUpperCase()}`, sub || pick(REMIND), 2600); await sleep(2800); }
+async function between(name, sub){ if (!WU.on) return; wuBar(); splash(`NEXT: ${name.toUpperCase()}`, sub || pick(remList()), 2600); await sleep(2800); }
 function wuBar(){ const el = $("wubar"); if (!el) return; el.hidden = !WU.on; if (!WU.on) return;
   const left = Math.max(0, WU.len * 60 - Math.round((Date.now() - WU.t0) / 1000)), cur = WU.plan[WU.step], nxt = WU.plan[WU.step + 1];
   el.innerHTML = `<b>▶ WARM-UP</b><span>${WU.step + 1}/${WU.plan.length} · ${esc(cur ? WU_BLOCKS[cur].n : "")}</span><span>${nxt ? "NEXT: " + esc(WU_BLOCKS[nxt].n) : "LAST ONE"}</span><span class="wut">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</span><button class="btn stop sm" id="wuStop">■ Stop warm-up</button>`;
@@ -2159,7 +2233,7 @@ async function runWarmup(len, blocks){
       if (k === "rhythm"){ mode = "together"; cfg.noteMode = saved.noteMode; cfg.hi = saved.hi; newGame();
         for (let i = 0; i < L.rhythm && WU.on; i++){ if (i){ state.round++; state.line = genLine(cfg, RNG); draw(); }
           setMsg(`LINE ${i + 1} OF ${L.rhythm}: LISTEN`, "Count along in your head."); await playP(mainParts(state.line, null, true), {noBacking:true});
-          setMsg(`LINE ${i + 1}: BAND, GO!`, pick(REMIND)); await playP(mainParts(state.line, null, cfg.guideTurns), {passes:2, passMsg: p => setMsg(p ? "AGAIN!" : `LINE ${i + 1}: BAND, GO!`, pick(REMIND))}); await sleep(500); } }
+          setMsg(`LINE ${i + 1}: BAND, GO!`, pick(remList())); await playP(mainParts(state.line, null, cfg.guideTurns), {passes:2, passMsg: p => setMsg(p ? "AGAIN!" : `LINE ${i + 1}: BAND, GO!`, pick(remList()))}); await sleep(500); } }
       if (k === "which"){ mode = "copycat"; newGame();
         for (let i = 0; i < L.which && WU.on; i++){ if (i){ state = {set: copycatSet(ccCfg(), RNG), revealed:false, round:i + 1}; draw(); }
           const S = state.set, line = isRhythm() ? withDeg(S.cards[S.answer], roundDeg()) : S.cards[S.answer];
@@ -2172,14 +2246,14 @@ async function runWarmup(len, blocks){
         await playP(mainParts(state.line, null, cfg.guideTurns), goOpts()); cfg.repeats = saved.repeats; cfg.speedUp = saved.speedUp; }
     }
   } finally { Object.assign(cfg, saved); }
-  if (WU.on){ WU.on = false; clearInterval(WU.timer); $("wubar").hidden = true; jingle("win"); $("win").hidden = false; $("winName").textContent = "WARM-UP DONE!"; $("winSub").textContent = `${len} MINUTES · ${blocks.length} GAMES`; logClass("warmup", {len}); }
+  if (WU.on){ WU.on = false; clearInterval(WU.timer); $("wubar").hidden = true; endJingle("win"); $("win").hidden = false; $("winName").textContent = "WARM-UP DONE!"; $("winSub").textContent = `${len} MINUTES · ${blocks.length} GAMES`; logClass("warmup", {len}); }
   draw();
 }
 
 /* ---------- printable sight-reading pack ---------- */
 /* PRINT / PDF (v3.22): options dialog -> printable sheet (browser Print -> Save as PDF). Grade band + teacher notes on the sheet, one page per family with the written range used, answer key with counting */
 const GRADE_OF = i => i < 5 ? "Grade ½–1" : i < 10 ? "Grade 1–1½" : i < 15 ? "Grade 2–2½" : i < 19 ? "Grade 3" : "Grade 3+ (challenge)";
-const FAM_PAGES = [["C","Flute · Oboe · Mallets"],["Bb","Clarinet · Trumpet · Tenor Sax · Baritone T.C."],["Eb","Alto Sax · Bari Sax"],["F","Horn in F"],["bass","Trombone · Euphonium · Bassoon · Tuba"],["perc","Percussion (snare or any drum)"]];
+const FAM_PAGES = [["C","Flute · Oboe · Mallets · Piano (right hand) · Guitar"],["Bb","Clarinet · Trumpet · Tenor Sax · Baritone T.C."],["Eb","Alto Sax · Bari Sax"],["F","Horn in F"],["bass","Trombone · Euphonium · Bassoon · Tuba · Bass guitar · Piano (left hand)"],["perc","Percussion (snare or any drum)"]];
 function spell(dia, midi){ const L0 = ((dia % 7) + 7) % 7, al = midi - (12*(Math.floor(dia / 7) + 1) + LSEMI[L0]); return LET[L0] + (al > 0 ? "♯" : al < 0 ? "♭" : "") + Math.floor(dia / 7); }
 function writtenRange(lines, view){ if (view === "perc") return null; const k = tonicKey(cfg.key, view, cfg.scale), pat = scaleOf(cfg.scale).pat, oc = viewOctave(view, cfg.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);
   let lo = null, hi = null; lines.forEach(L => lineNotes(L).forEach(e => { const p = degPitch(k, e.deg, oc, pat); if (!lo || p.midi < lo.midi) lo = p; if (!hi || p.midi > hi.midi) hi = p; })); return lo ? `${spell(lo.dia, lo.midi)} – ${spell(hi.dia, hi.midi)}` : null; }
@@ -2214,7 +2288,7 @@ async function makePrint(o){
   const meta = `${esc(lvName)} · ${cfg.ts} · ${cfg.ts === "6/8" ? "dotted quarter" : "quarter note"} = ${cfg.bpm} · concert ${keyLabel(cfg.key)} ${esc(scaleOf(cfg.scale).label.toLowerCase())}`;
   const head = (v, who, ans) => { const rg = writtenRange(lines, v);
     return `<div class="hd"><div><h1>${ans ? "Answer key" : "Bandcade sight-reading"}${o.band ? " · " + esc(o.band) : ""}</h1><h2>${esc(who)}</h2></div><div class="tag">${o.grade ? `<b>${esc(o.grade)}</b>` : ""}<span>${date}</span></div></div>
-      <p class="meta">${meta}${rg ? ` · <b>written range on this page: ${rg}</b>` : ""}${o.labels === "numbers" && v !== "perc" ? " · numbers under the notes = scale degrees (1 = do)" : o.labels === "solfege" && v !== "perc" ? " · solfège under the notes" : o.labels === "letters" && v !== "perc" ? " · letter names = your written notes" : ""}</p>${!ans && o.notes ? `<p class="notes">${esc(o.notes)}</p>` : ""}${!ans ? `<p class="nm">Name: ______________________</p>` : ""}`; };
+      <p class="meta">${meta}${rg ? ` · <b>written range on this page: ${rg}</b>` : ""}${v === "C" || v === "bass" ? ` · ${v === "C" ? "guitar" : "bass guitar"} sounds an octave lower than written` : ""}${o.labels === "numbers" && v !== "perc" ? " · numbers under the notes = scale degrees (1 = do)" : o.labels === "solfege" && v !== "perc" ? " · solfège under the notes" : o.labels === "letters" && v !== "perc" ? " · letter names = your written notes" : ""}</p>${!ans && o.notes ? `<p class="notes">${esc(o.notes)}</p>` : ""}${!ans ? `<p class="nm">Name: ______________________</p>` : ""}`; };
   const block = (v, counts, labels) => lines.map((L, i) => `<div class="ln"><b>${i + 1}</b>${svgOf(L, i, v, counts, labels)}</div>`).join("");
   const foot = o.kit !== false ? `<div class="foot kit"><div><b>Count it, clap it, then play it.</b> Made with Bandcade Live (free) · playbandcade.github.io/live<br>Band directors: free teacher pack + new levels by email · bandcade.kit.com/8ae303e27d</div><div class="kq">${qrSvg(KIT_URL, 2)}</div></div>` : `<p class="foot">Count it, clap it, then play it · Bandcade Live (free) · playbandcade.github.io/live</p>`;
   let pages = fams.map(([v, who]) => `<div class="page">${head(v, who, false)}${block(v, o.counts, o.labels)}${foot}</div>`).join("");
@@ -2328,6 +2402,9 @@ $("dlgClose").onclick = e => { e.preventDefault(); $("dlg").close(); };
 $("qbGo").onclick = quickBuild; $("qbText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); quickBuild(); } });
 
 $("fs").onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch(_){} };
+function endJingle(kind, t){ fanTog(); if (cfg.fanfare !== false) jingle(kind, t); }
+function fanTog(){ const b = $("winFan"); if (b) b.textContent = cfg.fanfare !== false ? "🎺 End fanfare: ON" : "🔇 End fanfare: OFF"; }
+$("winFan").onclick = () => { cfg.fanfare = cfg.fanfare === false; save(); fanTog(); if (cfg.fanfare === false) stopAll(); };
 $("winOk").onclick = () => { $("win").hidden = true; teams.forEach(t => t.score = 0); newGame(); };
 function cleared(k){ return (cfg.cleared || []).includes(SUBS[k].id); }
 function markCleared(){ if (cfg.custom) return; logClass("cleared", {}); const id = SUBS[cfg.lv].id; cfg.cleared = [...new Set([...(cfg.cleared || []), id])]; save(); fillLevels(); }
@@ -2350,7 +2427,7 @@ document.addEventListener("keydown", e => {
   else if (k === "s") spinTeams(); else if (k === "h") spinHow(false); else if (k === "f") $("fs").click();
 });
 fillLevels(); applyDisplay();
-let rzT = 0; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (!isBusy) draw(); }, 200); });
+let rzT = 0; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (!isBusy && !RM.phone) draw(); }, 200); });
 newGame();
 
 /* v3.22 SIMPLE MENU (preview for Tyler): games + Sound + Notes + level stay up top; everything else lives behind ☰ More */
@@ -2419,6 +2496,120 @@ function fitPop(d){ const b = d.querySelector(".popbox"); if (!b || !d.open) ret
   const r2 = b.getBoundingClientRect(); b.style.maxHeight = Math.max(200, window.innerHeight - r2.top - 10) + "px"; }
 document.querySelectorAll("details.hpop").forEach(d => d.addEventListener("toggle", () => fitPop(d)));
 window.addEventListener("resize", () => document.querySelectorAll("details.hpop[open]").forEach(fitPop));
+
+
+/* ---------- director reminders panel ---------- */
+function remPanel(){
+  const box = $("setupBox"), off = cfg.remOff || [], cu = cfg.remCustom || [];
+  box.innerHTML = `<h2>📣 DIRECTOR REMINDERS</h2><p>These flash on the screen while the band waits: in the GET READY bars, when a new line comes up, and REST POSITION when the band stops. Tick the ones you say.</p>
+    <label class="ck"><input type="checkbox" id="rmChg" ${cfg.remChange !== false ? "checked" : ""}> Show a reminder when a new line / round comes up</label>
+    <label class="ck"><input type="checkbox" id="rmRest" ${cfg.remRest !== false ? "checked" : ""}> Show "REST POSITION" when the band stops</label>
+    <div class="remgrid">${DEF_REM.map((t, i) => `<label class="ck"><input type="checkbox" data-rd="${i}" ${off.includes(i) ? "" : "checked"}> ${esc(t)}</label>`).join("")}
+    ${cu.map((t, i) => `<label class="ck mine"><input type="checkbox" checked disabled> ${esc(t)} <button class="btn alt sm" data-rx="${i}" title="Remove">✕</button></label>`).join("")}</div>
+    <div class="row"><input type="text" id="rmNew" maxlength="60" placeholder="Add your own, e.g. Tongue the first note!"><button class="btn alt" id="rmAdd">Add</button></div>
+    <div class="row"><button class="btn alt" id="rmTry">Show one now</button><button class="btn" id="rmDone">Done</button></div>`;
+  box.querySelectorAll("[data-rd]").forEach(c => c.onchange = () => { const i = +c.dataset.rd, o = new Set(cfg.remOff || []); c.checked ? o.delete(i) : o.add(i); cfg.remOff = [...o]; save(); rmPing(); });
+  box.querySelectorAll("[data-rx]").forEach(b => b.onclick = e => { e.preventDefault(); cfg.remCustom = (cfg.remCustom || []).filter((_, i) => i !== +b.dataset.rx); save(); remPanel(); rmPing(); });
+  $("rmChg").onchange = e => { cfg.remChange = e.target.checked; save(); }; $("rmRest").onchange = e => { cfg.remRest = e.target.checked; save(); };
+  const add = () => { const v = $("rmNew").value.trim(); if (!v) return; cfg.remCustom = (cfg.remCustom || []).concat(v.slice(0, 60)); save(); remPanel(); rmPing(); };
+  $("rmAdd").onclick = add; $("rmNew").onkeydown = e => { if (e.key === "Enter") add(); };
+  $("rmTry").onclick = () => { $("setup").hidden = true; remCue(); }; $("rmDone").onclick = () => { $("setup").hidden = true; };
+  $("setup").hidden = false;
+}
+
+/* ---------- 🎮 phone remote: the director's phone joins this screen (private 6-letter code) and presses the buttons from anywhere in the room ---------- */
+const RM_MODES = [["play","PLAY IT"],["copycat","WHICH LINE?"],["movedo","SCALE CLIMB"],["tune","TUNE"]];
+function rmBtns(){ const out = [], keys = new Set(); const ctl = $("ctl"); if (!ctl) return out;
+  ctl.querySelectorAll("button").forEach(b => { if (b.hidden || b.closest("[hidden]") || !b.offsetParent && b.id !== "stop") return;
+    const k = b.id ? "#" + b.id : b.dataset.tj != null ? `[data-tj="${b.dataset.tj}"]` : b.dataset.j != null ? `[data-j="${b.dataset.j}"]` : b.dataset.tg ? `[data-tg="${b.dataset.tg}"]` : b.dataset.tr ? `[data-tr="${b.dataset.tr}"]` : null;
+    if (!k) return; keys.add(k); out.push({k, t: b.textContent.replace(/\s+/g, " ").trim().slice(0, 40), d: b.disabled, p: b.classList.contains("good") || (b.classList.contains("btn") && !b.classList.contains("alt") && !b.classList.contains("stop")), g: !!b.closest(".judge"), fix: !!b.dataset.tr}); });
+  RM.keys = keys; return out; }
+function rmState(){ if (!RM.room) return; const sel = $("lvlSel");
+  RM.room.send("ui", {msg: $("msg").textContent, sub: $("sub").textContent, mode, busy: isBusy, btns: rmBtns(), lv: sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "", rem: remList(), modes: RM_MODES, started: $("start").hidden}); }
+function rmCount(){ const now = Date.now(); let n = 0; RM.phones.forEach(t => { if (now - t < 40000) n++; }); return n; }
+function rmChip(){ const b = $("rmBtn"); if (!b) return; const n = rmCount(); b.classList.toggle("live", !!RM.room); b.innerHTML = RM.room ? `🎮<span>${n ? "Remote on" : "Remote: waiting"}</span>` : `🎮<span>Remote</span>`; }
+function rmStart(){ if (RM.room) return; RM.code = cfg.rmCode || (cfg.rmCode = newRoomCode(6)); save();
+  RM.room = rtRoom(RM.code, rmOnMsg, st => { RM.status = st; if (st === "on") rmState(); if (!$("setup").hidden && $("rmPanel")) rmPanel(); rmChip(); }, "rc-");
+  clearInterval(RM.tick); RM.tick = setInterval(() => { rmState(); rmChip(); if ($("rmPanel") && !$("setup").hidden) rmPanel(); }, 5000); rmChip(); }
+function rmStop(){ if (RM.room){ RM.room.send("ui", {closed:true}); RM.room.close(); } RM.room = null; RM.phones.clear(); clearInterval(RM.tick); rmChip(); }
+function rmOnMsg(ev, p){
+  if (ev === "hello"){ if (p.id) RM.phones.set(String(p.id).slice(0, 20), Date.now()); rmState(); rmChip(); return; }
+  if (!$("start").hidden) return;   /* the projector has not been started yet (needs one click for sound) */
+  if (ev === "press"){ const k = String(p.k || ""); if (k === "#stop"){ stopAll(); return; } if (!RM.keys.has(k)) return; const el = $("ctl").querySelector(k); if (el && !el.disabled) el.click(); }
+  else if (ev === "mode"){ const b = document.querySelector(`nav [data-m="${String(p.m).replace(/[^a-z]/g, "")}"]`); if (b && !isBusy) b.click(); }
+  else if (ev === "lv"){ const sel = $("lvlSel"); if (!sel || isBusy) return; const i = Math.max(0, Math.min(sel.options.length - 1, sel.selectedIndex + (p.d > 0 ? 1 : -1))); if (i !== sel.selectedIndex){ sel.selectedIndex = i; sel.dispatchEvent(new Event("change")); } }
+  else if (ev === "remind"){ const l = remList(), t = typeof p.i === "number" && l[p.i] ? l[p.i] : pick(l); splash("📣 " + t, "", 3500); }
+  else if (ev === "rest"){ splash("REST POSITION", "Instruments down. Eyes up here.", 3000); }
+  else if (ev === "ready"){ splash("READY POSITION", "Instruments up. Breathe in together.", 3000); }
+  rmPing(); }
+function rmPanel(){
+  const box = $("setupBox"), n = rmCount(), url = SITE + "/live/?remote=" + RM.code;
+  box.innerHTML = `<div id="rmPanel"><h2>🎮 PHONE REMOTE <small class="beta">BETA</small></h2>
+    ${RM.room ? `<div class="bzjoin"><div><span>On YOUR phone, scan the code</span><span>or open playbandcade.github.io/live/?remote and type</span></div><div class="bzcode">${esc(RM.code)}</div><div class="qrbox">${qrSvg(url)}<small>scan with your camera</small></div></div>
+      <p class="bzst">${RM.status === "on" ? "🟢 Ready" : RM.status === "error" ? "🔴 Can't connect (school Wi-Fi may block it)" : "🟡 Connecting…"} · <b>${n}</b> remote${n === 1 ? "" : "s"} connected</p>
+      <p class="hint">Walk the room: GO, Listen, New line, grading and reminders all work from your phone. Keep this code private (it's 6 letters so students can't guess it). Close this box and leave this screen on.</p>
+      <div class="row"><button class="btn alt" id="rmNewC">New code</button><button class="btn alt" id="rmOff">Turn remote off</button><button class="btn" id="rmDoneP">Done</button></div>`
+    : `<p>Run Bandcade Live from your phone while you walk the room. Your phone shows the same buttons as this screen: GO, Listen, New line, Next, grading, reminders, level and game. Needs the website version and internet on this computer and your phone.</p>
+      <div class="row"><button class="btn" id="rmOn">Turn on the phone remote</button><button class="btn alt" id="rmDoneP">Close</button></div>`}</div>`;
+  const on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
+  on("rmOn", () => { rmStart(); rmPanel(); }); on("rmOff", () => { rmStop(); rmPanel(); }); on("rmDoneP", () => { $("setup").hidden = true; });
+  on("rmNewC", () => { rmStop(); cfg.rmCode = newRoomCode(6); save(); rmStart(); rmPanel(); });
+  $("setup").hidden = false; }
+(function(){ const b = $("rmBtn"); if (b) b.onclick = rmPanel; rmChip(); })();
+
+/* the phone side: playbandcade.github.io/live/?remote=CODE (or ?remote to type it) */
+function rmPhone(code0){
+  RM.phone = true;
+  document.title = "Bandcade Remote";
+  document.body.className = "rmphone"; document.body.innerHTML = `<div class="rmw"><header><b>BAND<i>CADE</i></b><span>REMOTE</span><em id="rpSt">●</em></header><div id="rpMain"></div></div>`;
+  const main = $("rpMain"), id = Math.random().toString(36).slice(2, 10); let room = null, last = null, hb = 0, wl = null;
+  const wake = async () => { try { if ("wakeLock" in navigator && !wl) wl = await navigator.wakeLock.request("screen"); } catch(_){} };
+  const send = (ev, p = {}) => { if (room) room.send(ev, p); if (navigator.vibrate) try { navigator.vibrate(15); } catch(_){} wake(); };
+  const join = code => { code = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); if (code.length !== 6){ ask("That code has 6 letters/numbers."); return; }
+    try { history.replaceState(null, "", "?remote=" + code); } catch(_){}
+    main.innerHTML = `<p class="rpwait">Connecting to <b>${esc(code)}</b>…<br><small>Leave Bandcade Live open on the projector, with 🎮 Remote turned on.</small></p>`;
+    room = rtRoom(code, (ev, p) => { if (ev === "ui"){ if (p.closed){ last = null; main.innerHTML = `<p class="rpwait">The projector turned the remote off.</p>`; return; } last = p; paint(); } },
+      st => { $("rpSt").className = st === "on" ? "on" : st === "error" ? "err" : ""; if (st === "on") room.send("hello", {id}); }, "rc-");
+    clearInterval(hb); hb = setInterval(() => room && room.send("hello", {id}), 15000);
+    setTimeout(() => { if (!last && room) main.innerHTML = `<p class="rpwait">Waiting for the projector…<br><small>Is 🎮 Remote turned on there, with code <b>${esc(code)}</b>?</small></p><button class="btn alt" id="rpRe">Change code</button>`, $("rpRe") && ($("rpRe").onclick = () => { room.close(); room = null; ask(); }); }, 6000); };
+  const ask = err => { main.innerHTML = `<div class="rpask"><p>Type the 6-letter code from 🎮 Remote on the projector.</p><input id="rpCode" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="CODE"><button class="btn" id="rpGo">Connect</button>${err ? `<p class="err">${esc(err)}</p>` : ""}</div>`;
+    $("rpGo").onclick = () => join($("rpCode").value); $("rpCode").onkeydown = e => { if (e.key === "Enter") join($("rpCode").value); }; };
+  const paint = () => { const p = last; if (!p) return;
+    if (!p.started){ main.innerHTML = `<p class="rpwait">Connected! Now press <b>DARK</b> or <b>LIGHT MODE</b> once on the projector (it needs one click to turn the sound on).</p>`; return; }
+    const B = p.btns || [], play = B.filter(b => !b.g), grade = B.filter(b => b.g && !b.fix), fix = B.filter(b => b.fix);
+    const bt = b => `<button class="rb${b.p ? " pri" : ""}" data-k='${esc(b.k)}' ${b.d ? "disabled" : ""}>${esc(b.t)}</button>`;
+    main.innerHTML = `<div class="rpmsg"><b>${esc(p.msg)}</b><span>${esc(p.sub)}</span></div>
+      ${p.busy ? `<button class="rb stopb" data-k="#stop">■ STOP</button>` : ""}
+      ${grade.length || fix.length ? `<div class="rpgrade"><h4>HOW DID THEY DO?</h4><div class="rgrid">${grade.map(bt).join("")}</div>${fix.length ? `<h4>↻ AGAIN, FIX:</h4><div class="rgrid">${fix.map(bt).join("")}</div>` : ""}</div>` : ""}
+      <div class="rgrid main">${play.filter(b => b.k !== "#stop").map(bt).join("")}</div>
+      <h4>📣 SAY IT ON THE SCREEN</h4><div class="rgrid rem"><button class="rb" data-x="ready">Ready position</button><button class="rb" data-x="rest">Rest position</button>${(p.rem || []).map((t, i) => `<button class="rb" data-ri="${i}">${esc(t)}</button>`).join("")}</div>
+      <h4>GAME</h4><div class="rgrid modes">${(p.modes || []).map(([m, n]) => `<button class="rb${m === p.mode || (m === "play" && ["together","battle","duet"].includes(p.mode)) ? " on" : ""}" data-m="${m}" ${p.busy ? "disabled" : ""}>${n}</button>`).join("")}</div>
+      <h4>LEVEL</h4><div class="rplv"><button class="rb" data-lv="-1" ${p.busy ? "disabled" : ""}>◀</button><span>${esc(p.lv)}</span><button class="rb" data-lv="1" ${p.busy ? "disabled" : ""}>▶</button></div>`;
+    main.querySelectorAll("[data-k]").forEach(b => b.onclick = () => send("press", {k: b.dataset.k}));
+    main.querySelectorAll("[data-x]").forEach(b => b.onclick = () => send(b.dataset.x));
+    main.querySelectorAll("[data-ri]").forEach(b => b.onclick = () => send("remind", {i: +b.dataset.ri}));
+    main.querySelectorAll("[data-m]").forEach(b => b.onclick = () => send("mode", {m: b.dataset.m}));
+    main.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => send("lv", {d: +b.dataset.lv})); };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible"){ wl = null; wake(); if (room) room.send("hello", {id}); } });
+  if (code0 && code0.length === 6) join(code0); else ask();
+}
+(function(){ try { const q = new URLSearchParams(location.search); if (q.has("remote")) rmPhone(q.get("remote") || ""); } catch(_){} })();
+
+
+/* level picker: a panel that always opens DOWN from the level box (the native list opened upward / tiny when a late level like 20C was picked) */
+function lvlPick(){
+  const sel = $("lvlSel"); let pop = $("lvlPop"); if (pop){ pop.remove(); return; }
+  pop = document.createElement("div"); pop.id = "lvlPop"; pop.className = "lvlpop";
+  const cur = cfg.custom ? -1 : cfg.lv;
+  pop.innerHTML = LEVELS.map((L, i) => `${!i || tierOf(i) !== tierOf(i - 1) ? `<h4>${tierOf(i)}</h4>` : ""}<div class="lprow"><span>${i + 1}. ${esc(L.n)}</span>${[0,1,2].map(j => { const k = i*3 + j, S = SUBS[k]; return `<button type="button" data-lv="${k}" class="${k === cur ? "on" : ""}" title="${esc(S.id + " " + S.stage)}">${S.id}${cleared(k) ? " ✓" : ""}<small>${esc(S.stage)}</small></button>`; }).join("")}</div>`).join("") + `<div class="lprow"><span>Your own level</span><button type="button" data-lv="custom" class="${cur < 0 ? "on" : ""}">⚙ Builder</button></div>`;
+  document.body.appendChild(pop);
+  const r = sel.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(520, vw - 16);
+  pop.style.width = w + "px"; pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + "px"; pop.style.top = (r.bottom + 6) + "px"; pop.style.maxHeight = (window.innerHeight - r.bottom - 16) + "px";
+  const on = pop.querySelector(".on"); if (on) on.scrollIntoView({block:"center"});
+  pop.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { pop.remove(); sel.value = b.dataset.lv; sel.dispatchEvent(new Event("change")); });
+  setTimeout(() => document.addEventListener("pointerdown", function off(e){ if (!pop.contains(e.target) && e.target !== sel){ pop.remove(); } document.removeEventListener("pointerdown", off, true); }, true), 0);
+}
+(function(){ const sel = $("lvlSel"); if (!sel || RM.phone) return; sel.addEventListener("mousedown", e => { if (e.button === 0){ e.preventDefault(); lvlPick(); } }); })();
 </script>
 </body>
 </html>

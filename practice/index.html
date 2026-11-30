@@ -215,10 +215,10 @@ function transKey(k, d, s){ const l = (k.l + d) % 7; let a = ((LSEMI[k.l] + k.a 
 /* views = written transposition for one family of players */
 const VIEWS = {
   Bb:   {name:"B♭ instruments", who:"clarinet, trumpet, tenor sax, baritone T.C.", clef:"G", d:1, s:2, center:65},
-  C:    {name:"C treble", who:"flute, oboe, mallets", clef:"G", d:0, s:0, center:72},
+  C:    {name:"C treble", who:"flute, oboe, mallets, piano, guitar", clef:"G", d:0, s:0, center:72},
   Eb:   {name:"E♭ instruments", who:"alto sax, bari sax", clef:"G", d:5, s:9, center:71},
   F:    {name:"F horn", who:"horn", clef:"G", d:4, s:7, center:67},
-  bass: {name:"Bass clef", who:"trombone, euphonium, bassoon, tuba", clef:"F", d:0, s:0, center:50},
+  bass: {name:"Bass clef", who:"trombone, euphonium, bassoon, tuba, bass guitar", clef:"F", d:0, s:0, center:50},
   perc: {name:"Rhythm only", who:"everyone (one line)", clef:"perc"}
 };
 const MID = {G:34, F:22}; /* diatonic index of the middle line: B4 treble, D3 bass */
@@ -409,7 +409,10 @@ function genLine(cfg, r, opts = {}){
 function addMarks(cfg, line, r){
   const m = cfg.marks || "none", T = TS[cfg.ts];
   line.dyn = [];
-  if (m === "dyn" || m === "both"){
+  const dm = cfg.dynMode || "level";   /* director's choice: level (as the level sets), off, random, p, mf, f, pf (p then f), fp (f then p) */
+  if (dm === "p" || dm === "mf" || dm === "f") line.dyn.push({bar:0, d:dm});
+  else if (dm === "pf" || dm === "fp"){ const h = Math.max(1, Math.floor(line.bars.length / 2)); line.dyn.push({bar:0, d: dm === "pf" ? "p" : "f"}); if (line.bars.length >= 2) line.dyn.push({bar:h, d: dm === "pf" ? "f" : "p"}); }
+  else if (dm !== "off" && (m === "dyn" || m === "both" || dm === "random")){
     const D = ["p","mf","f"], a = D[Math.floor(r()*3)];
     line.dyn.push({bar:0, d:a});
     if (line.bars.length >= 4){ const b = D.filter(x => x !== a); line.dyn.push({bar:2, d:b[Math.floor(r()*b.length)]}); }
@@ -735,13 +738,19 @@ function v_bdrum(t, hz, v = .5){ const c = ac(), o = c.createOscillator(), g = c
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g).connect(bus()); o.start(t); o.stop(t + .34); track(o); }
 
 /* --- metronome --- */
-const MET_SOUNDS = {wood:"Woodblock", beep:"Beep", cow:"Cowbell", hat:"Hi-hat", clap:"Clap", stick:"Drum sticks"};
+const MET_SOUNDS = {wood:"Woodblock", claves:"Claves (real recording)", beep:"Beep", cow:"Cowbell", hat:"Hi-hat", clap:"Clap", stick:"Drum sticks"};
 const SUBDIV = {beat:"Beats only", "8":"Eighths", trip:"Triplets", "16":"Sixteenths"};
 function metClick(t, level){ /* level: 2 = bar, 1 = beat, 0 = subdivision */
   const v = (level === 2 ? .55 : level === 1 ? .38 : .16) * (cfg.volClick ?? 80) / 80, s = cfg.metSound || "wood", c = ac(); if (v <= 0) return;
   if (s === "hat"){ v_noise(t, level ? .06 : .03, v * .6, "highpass", 8000); return; }
   if (s === "clap"){ if (level) v_clap(t, v * .8); else v_noise(t, .02, v * .4, "highpass", 6000); return; }
   if (s === "stick"){ v_noise(t, .03, v, "bandpass", level === 2 ? 3500 : 2800); return; }
+  if (s === "claves" && AU.buf && AU.buf.claves){ playSample("claves", t, 0, .25, Math.min(1, v * (level === 2 ? 2 : level ? 1.6 : 1.1))); return; }
+  if (s === "wood" || s === "claves"){ /* woodblock: a hollow wooden "tok" = two inharmonic partials that die in ~60 ms + a tiny knock of noise on the attack; high block on the downbeat */
+    const f0 = level === 2 ? 1250 : level ? 950 : 950;
+    [[f0, 1, .065], [f0 * 2.43, .32, .03], [f0 * 3.9, .12, .015]].forEach(([f, a, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f * 1.02, t); o.frequency.exponentialRampToValueAtTime(f, t + .01);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * a, t + .0015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(AU.master); o.start(t); o.stop(t + d + .02); track(o); });
+    v_noise(t, .006, v * .35, "bandpass", f0 * 2.2); return; }
   const o = c.createOscillator(), g = c.createGain();
   o.type = s === "beep" ? "sine" : s === "cow" ? "square" : "triangle";
   o.frequency.value = s === "cow" ? (level === 2 ? 800 : 560) : s === "beep" ? (level === 2 ? 1760 : level ? 1320 : 990) : (level === 2 ? 1760 : level ? 1180 : 880);
@@ -852,10 +861,11 @@ const DEFAULTS = {lv:0, ...base, ...SUBS[0], view:"Bb", view2:"none", labels:"nu
   guide:"band", guideTurns:false, click:true, palette:"cream", faces:"rests", snare:false, ccKind:"mix", rounds:5,
   path:"shift", scale:"major", marks:"none", metSound:"wood", subdiv:"beat", backing:"none", musicVol:80, splits:["family","highlow","rows","sides","bday","names","chairs","three"], hows:["play","clap","buzz","count","solo"], autoHow:true, answer:"hands"};
 DEFAULTS.view = "perc"; DEFAULTS.labels = "numbers"; DEFAULTS.noteMode = "ladder";
-Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true, climbMusic:"band_arcade"});
+Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PNO","GTR","BASS","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true, climbMusic:"band_arcade"});
 DEFAULTS.faces = "off";
 let cfg = {...DEFAULTS};
 try { const s = JSON.parse(localStorage.getItem("bandcade-practice-v1") || "null"); if (s && typeof s === "object") cfg = {...DEFAULTS, ...s}; } catch(_){}
+if (!cfg.instAdd36){ cfg.insts = [...new Set((cfg.insts || []).concat(["PNO","GTR","BASS"]))]; cfg.instAdd36 = true; }   /* 30 Nov: piano, guitar, bass guitar added for saved bands too */
 if (cfg.c68v !== 2){ cfg.c68 = "six"; cfg.c68v = 2; }
 if (cfg.faces === "all") cfg.faces = "rests";
 function save(){ try { localStorage.setItem("bandcade-practice-v1", JSON.stringify(cfg)); } catch(_){} }
@@ -883,7 +893,7 @@ const PALETTES = {cream:"#FFF6E4", gold:"#FFC42E", coral:"#F7907F", mint:"#8FE3B
 const TEAMC = ["#FFC42E","#5ED38A","#9DD6F0","#F7907F"];
 const RAINBOW = ["#FF6B5E","#FF9F43","#FFD93D","#6BCB77","#4D96FF","#A77BFF","#FF7EB6"]; /* do re mi fa sol la ti */
 
-const INSTR = [["FL","Flute","C"],["OB","Oboe","C"],["MLT","Mallets","C"],["CL","Clarinet","Bb"],["BCL","Bass clarinet","Bb"],["T SAX","Tenor sax","Bb"],["TPT","Trumpet","Bb"],["A SAX","Alto sax","Eb"],["B SAX","Bari sax","Eb"],["HN","Horn","F"],["BSN","Bassoon","bass"],["TBN","Trombone","bass"],["EUPH","Euphonium","bass"],["TUBA","Tuba","bass"],["PERC","Percussion","perc"]];
+const INSTR = [["FL","Flute","C"],["OB","Oboe","C"],["MLT","Mallets","C"],["PNO","Piano","C"],["GTR","Guitar","C"],["CL","Clarinet","Bb"],["BCL","Bass clarinet","Bb"],["T SAX","Tenor sax","Bb"],["TPT","Trumpet","Bb"],["A SAX","Alto sax","Eb"],["B SAX","Bari sax","Eb"],["HN","Horn","F"],["BSN","Bassoon","bass"],["TBN","Trombone","bass"],["EUPH","Euphonium","bass"],["TUBA","Tuba","bass"],["BASS","Bass guitar","bass"],["PERC","Percussion","perc"]];
 const PLAY_STYLES = {together:{n:"EVERYONE TOGETHER", m:"together"}, split:{n:"SPLIT PARTS (A + B)", m:"duet"}, battle:{n:"TEAM BATTLE", m:"battle"}};
 const styleOfMode = m => m === "duet" ? "split" : m === "battle" ? "battle" : "together";
 let lastDeg = null;
@@ -904,6 +914,8 @@ const PALETTES_L = {cream:"#1B1D26", gold:"#A86A00", coral:"#C7432D", mint:"#1E7
 const RAINBOW_L = ["#D7263D","#E46F00","#B58900","#2E8B3A","#1F63C6","#7B3FC4","#C2185B"];
 const light = () => cfg.theme === "light";
 const inkColor = () => light() ? "#1B1D26" : "#FFF6E4";
+/* "cream" is the default ink: cream on the dark screen, near-black on the light screen */
+function palName(k){ return k === "cream" ? (light() ? "Black (default)" : "Cream (default)") : k[0].toUpperCase() + k.slice(1); }
 function noteColor(n){ const i = ((n - 1) % 7 + 7) % 7; if (cfg.palette === "rainbow") return (light() ? RAINBOW_L : RAINBOW)[i]; return (light() ? PALETTES_L : PALETTES)[cfg.palette] || inkColor(); }
 function sigCount(k){ const v = KEYSIG[keyName(k)]; return v === undefined ? 0 : v; }
 
@@ -1171,7 +1183,7 @@ function stopAll(){ const mw = $("musicWrap"); if (mw) mw.classList.remove("mem"
 function cue(t, fn){ AU.cues.push({t, fn}); }
 function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.t); while (AU.cues.length && AU.cues[0].t <= now + .01){ AU.cues.shift().fn(); } if (AU.cues.length) AU.raf = requestAnimationFrame(loop); }
 let isBusy = false;
-function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; }
+function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; rmPing(); }
 
 function countShow(el, label, k, n, last){ el.hidden = false; el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">PLAY ▶</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 /* parts: [{line, tag, inst, key, sound:true|false|fn(pass), vol}] */
@@ -1229,9 +1241,27 @@ async function perform(parts, o = {}){
   AU.raf = requestAnimationFrame(loop);
 }
 /* GO runs: repeats, speed-up, memory mode */
-function goOpts(extra = {}){ const r = cfg.repeats === "loop" ? 24 : (+cfg.repeats || 1); return {passes:r, speed:true, memory:!!cfg.memory, gap: r > 1 ? 1 : 0, onGap: p => { if (cfg.speedUp) splash("FASTER! " + QN() + " " + Math.min(240, cfg.bpm + p * cfg.speedUp), pick(REMIND)); setMsg(`GET READY: ${cfg.repeats === "loop" ? "AGAIN" : "TIME " + (p + 1) + " OF " + r}`, cfg.speedUp ? `Faster: ${QN()} ${Math.min(240, cfg.bpm + p * cfg.speedUp)}` : "Same again!"); },
-  passMsg: r > 1 ? (p, bpm) => { setMsg(`${cfg.repeats === "loop" ? "LOOP" : "REPEAT"} ${p + 1}${cfg.repeats === "loop" ? "" : "/" + r} · ${QN()} ${bpm}`, cfg.memory ? "From memory!" : pick(REMIND)); } : null, ...extra}; }
+/* repeat coming up: "AGAIN!" + a short arcade pickup on sol and re (root + 5th of V, so it fits the GET READY turnaround in any key or scale) */
+function againCue(p, r){ const last = cfg.repeats !== "loop" && p + 1 >= r; if (!cfg.speedUp) splash(last ? "ONE MORE TIME!" : pick(["AGAIN!", "AND AGAIN!", "ONE MORE!"]), pick(remList()), 1800);
+  try { const c = ac(), t = c.currentTime + .05, s = .085, m5 = droneMidi(5) + 12, m2 = droneMidi(9) + 12; [m5, m2, m5 + 12, m2].forEach((m, i) => tone(t + i * s, mf(m), s * .9, "square", .05)); } catch(_){} }
+function goOpts(extra = {}){ if (cfg.remRest !== false && !extra._rest){ const oe = extra.onEnd; extra = {...extra, _rest:true, onEnd: (...a) => { if (oe) oe(...a); splash("REST POSITION", "Instruments down. Eyes up here.", 2400); }}; }
+  const r = cfg.repeats === "loop" ? 24 : (+cfg.repeats || 1); return {passes:r, speed:true, memory:!!cfg.memory, gap: r > 1 ? 1 : 0, onGap: p => { againCue(p, r); if (cfg.speedUp) splash("FASTER! " + QN() + " " + Math.min(240, cfg.bpm + p * cfg.speedUp), pick(remList())); setMsg(`GET READY: ${cfg.repeats === "loop" ? "AGAIN" : "TIME " + (p + 1) + " OF " + r}`, cfg.speedUp ? `Faster: ${QN()} ${Math.min(240, cfg.bpm + p * cfg.speedUp)}` : "Same again!"); },
+  passMsg: r > 1 ? (p, bpm) => { setMsg(`${cfg.repeats === "loop" ? "LOOP" : "REPEAT"} ${p + 1}${cfg.repeats === "loop" ? "" : "/" + r} · ${QN()} ${bpm}`, cfg.memory ? "From memory!" : pick(remList())); } : null, ...extra}; }
 const REMIND = ["Big beautiful sound!", "Breathe together before you play.", "Eyes up, listen across the band.", "Feel the subdivision.", "Lock in with the click.", "Same sound, just faster.", "Count the rests!", "Match the person next to you.", "Tall posture, full air.", "Play it like you mean it!"];
+/* director reminders: shown in the GET READY gaps, when a new line comes up, and (rest position) when the band stops. Toggle each, add your own. */
+const DEF_REM = ["Play with your best sound", "Sit up tall, feet flat", "Big breath in together", "Eyes on the music", "Count the rests!", "Listen across the band", "Instruments up: ready position", "Lock in with the click", "Match the person next to you", "Same sound, just faster", "Breathe before you play", "Play it like you mean it!"];
+function remList(){ const off = cfg.remOff || [], l = DEF_REM.filter((_, i) => !off.includes(i)).concat(cfg.remCustom || []); return l.length ? l : ["Best sound!"]; }
+function remCue(){ if (cfg.remChange === false) return; splash("📣 " + pick(remList()), "", 2600); }
+/* phone remote state (filled in further down); busy()/setMsg()/draw() ping it */
+/* test mode: what to fix when the band goes again (each reason has its own tips) */
+const FIX = {
+  rhythm:{n:"Rhythm / counting", tips:["Count it out loud first, then clap it with the click, then play.", "Find the hardest beat and say its count before we play.", "Rests count too: whisper the counts in the rests.", "Ties: hold through the tied count, no new tongue.", "Point at each note while we count it once."]},
+  sound:{n:"Sound / notes", tips:["Best sound, not loudest sound: full air, relaxed.", "Say the note names, finger them, then play.", "Big breath before the count-in, then keep the air moving.", "Long notes: hold them all the way to the next note.", "Check the key signature before we play."]},
+  pulse:{n:"Pulse / together", tips:["Listen more than you play: lock in with the click.", "Feel the beat in your foot, inside your shoe.", "Match the person next to you: start notes together.", "Don't rush the rests. They keep the beat too.", "Breathe in together on the last count-in beat."]},
+  tune:{n:"Intonation", tips:["Listen down to the tubas and match their pitch.", "Hold the first note: are you higher or lower? Adjust.", "Tall posture and steady air fix most tuning.", "Match the note, then match the sound.", "Same pitch as your neighbour: no wobble."]},
+  better:{n:"Make it better", tips:["Same notes, more music: shape the line.", "Every note starts together this time.", "Watch the dynamics and articulations.", "Play it like the concert is tonight.", "Clean starts, clean ends."]}};
+var RM = {room:null, code:"", phones:new Map(), status:"off", t:0, keys:new Set()};
+function rmPing(){ if (!RM.room) return; clearTimeout(RM.t); RM.t = setTimeout(() => { try { rmState(); } catch(_){} }, 120); }
 function splash(big, small, ms = 1600){ const s = $("splash"); if (!s) return; s.innerHTML = `<b>${esc(big)}</b><span>${esc(small || "")}</span>`; s.hidden = false; s.style.animation = "none"; void s.offsetWidth; s.style.animation = ""; clearTimeout(splash._t); splash._t = setTimeout(() => s.hidden = true, ms); }
 
 </script>
@@ -1257,8 +1287,8 @@ async function sbBoard(cls, period, o = {}){
 async function sbRpc(fn, args){ return sbFetch("rpc/" + fn, {method:"POST", body: JSON.stringify(args)}); }
 function newClassCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 /* Realtime broadcast for phone buzzers (Supabase Realtime, public channel "bz-CODE"; nothing is stored). Tiny Phoenix client, no library. */
-function rtRoom(code, onMsg, onStatus){
-  const url = SB.url.replace(/^https/, "wss") + "/realtime/v1/websocket?apikey=" + SB.key + "&vsn=1.0.0", topic = "realtime:bz-" + code;
+function rtRoom(code, onMsg, onStatus, prefix = "bz-"){
+  const url = SB.url.replace(/^https/, "wss") + "/realtime/v1/websocket?apikey=" + SB.key + "&vsn=1.0.0", topic = "realtime:" + prefix + code;
   let ws, ref = 0, hb = 0, alive = true, joined = false; const q = [];
   const open = () => { try { ws = new WebSocket(url); } catch(_){ onStatus && onStatus("error"); return; }
     ws.onopen = () => { ws.send(JSON.stringify({topic, event:"phx_join", payload:{config:{broadcast:{self:false, ack:false}, presence:{key:""}, private:false}}, ref:String(++ref)}));
@@ -1272,7 +1302,7 @@ function rtRoom(code, onMsg, onStatus){
   return { code, send(ev, payload){ const f = () => { try { ws.send(JSON.stringify({topic, event:"broadcast", payload:{type:"broadcast", event:ev, payload}, ref:String(++ref)})); } catch(_){} }; if (joined) f(); else q.push(f); },
     get on(){ return joined; }, close(){ alive = false; clearInterval(hb); try { ws.close(); } catch(_){} } };
 }
-function newRoomCode(){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+function newRoomCode(n = 4){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < n; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 </script>
 <script>/* touch phones/tablets: don't mention keys */
 const TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches, KEYS = TOUCH ? '' : ' (or any key)';
