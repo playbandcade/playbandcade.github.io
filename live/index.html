@@ -218,6 +218,7 @@ body[data-theme=light] kbd{background:#E4DDCD;color:#1B1D26}body[data-theme=ligh
 .nl{position:relative;display:inline-block}.nl i{position:absolute;left:100%;top:0;font-style:normal;font-size:.8em}.tune td{min-width:96px}.tune td.toff{opacity:.25}.tune .tone{font:10px PS2,monospace;background:transparent;border:0;color:var(--gold);cursor:pointer}.tune .tone:not(.on){color:var(--muted)}
 body.playing .controls>:not(#stop){display:none}body.playing .controls #stop{min-width:200px}
 .ctlrow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}.ctlrow .count{width:min(640px,64%);margin:0}
+body[data-mode=duet] .notes .fam,body[data-mode=battle] .notes .fam{padding:3px 6px}body[data-mode=duet] .notes .fam b,body[data-mode=battle] .notes .fam b{font-size:26px}body[data-mode=duet] .notes .big b{font-size:30px}body[data-mode=duet] .notes .fam span{font-size:12px!important}body[data-mode=duet] #sub,body[data-mode=duet] .strip .split{display:none}body[data-mode=duet] .banner{min-height:0}body[data-mode=duet] #msg{font-size:clamp(14px,1.5vw,20px)}
 </style>
 </head>
 <body>
@@ -626,10 +627,17 @@ const BUS = {node:null};
 function bus(){ const c = ac(); if (!BUS.node){ BUS.node = c.createGain(); BUS.node.connect(AU.master); } BUS.node.gain.value = (cfg.musicVol ?? 60) / 100; return BUS.node; }
 
 /* --- harmony that fits the generated line: I, IV, V, vi, ii per half bar (4/4) or per bar --- */
-const CH = {I:[1,3,5], ii:[2,4,6], IV:[4,6,1], V:[5,7,2], vi:[6,1,3]};
-const CHROOT = {I:1, ii:2, IV:4, V:5, vi:6};
+const CH = {I:[1,3,5], ii:[2,4,6], iii:[3,5,7], IV:[4,6,1], V:[5,7,2], vi:[6,1,3]};
+const CHROOT = {I:1, ii:2, iii:3, IV:4, V:5, vi:6};
+/* one repeated note (Note Ladder rhythm lines): cycle the diatonic chords that CONTAIN that note, home chord first and last */
+const ROOTNAME = {1:"I", 2:"ii", 3:"iii", 4:"IV", 5:"V", 6:"vi"};
+function ladderChords(d){ const pc = ((d - 1) % 7 + 7) % 7 + 1; const roots = [pc, ((pc - 3 + 7) % 7) + 1, ((pc - 5 + 7) % 7) + 1].map(r => r === 7 ? null : ROOTNAME[r]).filter(Boolean);
+  const home = roots.includes("I") ? "I" : roots[0]; const others = roots.filter(r => r !== home); return [home, others[0] || home, others[1] || others[0] || home, home]; }
 function harmonize(line){
   const T = TS[cfg.ts], seg = cfg.ts === "4/4" ? 2 : T.len, out = [];
+  const degs = new Set(line.bars.flatMap(b => b.ev.filter(e => !e.rest).map(e => ((e.deg - 1) % 7 + 7) % 7 + 1)));
+  if (degs.size === 1){ const seq = ladderChords([...degs][0]); let n = 0; const total = line.bars.length * Math.round(T.len / seg);
+    line.bars.forEach((bar, b) => { for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){ const last = n === total - 1; out.push({bar:b, start:s0, len:seg, chord: last ? seq[0] : seq[Math.floor(n / Math.max(1, Math.round(T.len / seg))) % seq.length]}); n++; } }); return out; }
   const nb = line.bars.length;
   line.bars.forEach((bar, b) => {
     for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){
@@ -638,7 +646,7 @@ function harmonize(line){
       const isPen = !isLast && ((b === nb - 1) || (b === nb - 2 && s0 + seg >= T.len - 1e-9 && seg === T.len));
       let best = "I", bs = -1;
       for (const name of Object.keys(CH)){
-        let sc = {I:.35, V:.25, IV:.2, vi:.08, ii:.05}[name];
+        let sc = {I:.35, V:.25, IV:.2, vi:.08, ii:.05, iii:.03}[name];
         notes.forEach(e => { const pc = ((e.deg - 1) % 7 + 7) % 7 + 1, on = Math.max(e.start, s0), w = Math.min(e.start + e.dur, s0 + seg) - on;
           const strong = Math.abs(e.start - s0) < 1e-9 ? 1.6 : 1; sc += CH[name].includes(pc) ? w * strong : -w * .7 * strong; });
         const fitsI = notes.every(e => CH.I.includes(((e.deg - 1) % 7 + 7) % 7 + 1));
@@ -806,7 +814,8 @@ const DEFAULTS = {lv:0, ...base, ...SUBS[0], view:"Bb", view2:"none", labels:"nu
   guide:"band", guideTurns:false, click:true, palette:"cream", faces:"rests", snare:false, ccKind:"mix", rounds:5,
   path:"shift", scale:"major", marks:"none", metSound:"wood", subdiv:"beat", backing:"none", musicVol:80, splits:["family","highlow","rows","sides","bday","names","chairs","three"], hows:["play","clap","buzz","count","solo"], autoHow:true, answer:"hands"};
 DEFAULTS.view = "perc"; DEFAULTS.labels = "numbers"; DEFAULTS.noteMode = "ladder";
-Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true});
+Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true, climbMusic:"band_arcade"});
+DEFAULTS.faces = "off";
 let cfg = {...DEFAULTS};
 try { const s = JSON.parse(localStorage.getItem("bandcade-live-v4") || "null"); if (s && typeof s === "object") cfg = {...DEFAULTS, ...s}; } catch(_){}
 if (cfg.faces === "all") cfg.faces = "rests";
@@ -1108,7 +1117,7 @@ async function perform(parts, o = {}){
   const end = tt, wrap = $("musicWrap"); if (o.onTimes) o.onTimes(PS, start);
   cue(start - .02, () => { $("count").hidden = true; if (o.memory) wrap.classList.add("mem"); if (o.onStart) o.onStart(); });
   const lead = parts.find(p => p.tag !== "sn") || parts[0];
-  const useBack = !o.noBacking && cfg.backing && cfg.backing !== "none" && BACKING[cfg.backing];
+  const bk = o.backing || cfg.backing, useBack = !o.noBacking && bk && bk !== "none" && BACKING[bk];
   for (let p = 0; p < passes; p++){
     const ps = PS[p].t, qs = PS[p].qs, barS = PS[p].barS;
     const lineOf = pt => o.passLine ? o.passLine(pt, p) : pt.line, chords = useBack ? harmonize(lineOf(lead)) : null;
@@ -1116,7 +1125,8 @@ async function perform(parts, o = {}){
       for (let k = 0; k < beats; k++) cue(PS[p].gapT + g*gb + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, `GET READY`, k, typeof beats === "number" ? beats : nb);  }); }
       cue(PS[p].gapT, () => o.onGap && o.onGap(p + 1)); cue(PS[p + 1].t - .02, () => { $("count").hidden = true; }); }
     if (cfg.click || o.click) for (let b = 0; b < nb; b++) metroBar(ps + b*barS, barS, false);
-    if (chords) for (let b = 0; b < nb; b++) backingBar(cfg.backing, ps + b*barS, barS, chords.filter(x => x.bar === b), lead.key || cfg.key, b, nb);
+    if (chords) for (let b = 0; b < nb; b++) backingBar(bk, ps + b*barS, barS, chords.filter(x => x.bar === b), lead.key || cfg.key, b, nb);
+    if (useBack && PS[p].gapT && p + 1 < passes){ const nl = o.passLine ? o.passLine(lead, p + 1) : lead.line, nc = harmonize(nl), home = nc[0].chord; for (let g = 0; g < gap; g++) backingBar(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar, [{start:0, len:TS[cfg.ts].len, chord:home}], lead.key || cfg.key, g, gap + 1); }
     if (o.passMsg) cue(ps, () => o.passMsg(p, PS[p].bpm));
     parts.forEach(pt => {
       const k = concertTonicKey(pt.key || cfg.key, cfg.scale), pat = scaleOf(cfg.scale).pat;
@@ -1183,7 +1193,7 @@ function renderNotes(key){
   $("editInst").onclick = () => { state.editInst = !state.editInst; renderNotes(key); };
   el.querySelectorAll("[data-ins]").forEach(b => b.onclick = () => { const c = b.dataset.ins, s = new Set(cfg.insts || []); s.has(c) ? s.delete(c) : s.add(c); cfg.insts = INSTR.map(x => x[0]).filter(x => s.has(x)); save(); lastDeg = null; renderNotes(key); lastDeg = d; });
   if ($("editDone")) $("editDone").onclick = () => { state.editInst = false; renderNotes(key); };
-  if (changed){ jingle("ding", concertTonic() + 12); }
+  if (changed && !(isBusy && climbAll.music)){ jingle("ding", concertTonic() + 12); }
   lastDeg = d;
 }
 function snareStave(line){ return {line, view:"perc", key:cfg.key, label:"Percussion · snare line", tag:"sn"}; }
@@ -1255,7 +1265,7 @@ function musicPanel(){
    <h4>COUNTING ROW</h4>${sel("mCnt", [["full","Every beat (1 & 2 &, 6/8: 1 & a 2 & a)"],["notes","Only under the notes"],["beats","Beat numbers only"],["off","Off"]], cfg.counts ? (cfg.countStyle || "full") : "off")}
    <h4>UNDER THE NOTES (WRITTEN PARTS)</h4>${sel("mLab", [["numbers","Scale numbers"],["solfege","Solfège"],["none","Nothing"]], cfg.labels)}
    <h4>LAYOUT + GAME</h4><div class="prow">${sel("mPer", [["auto","Bars per line: auto"],[1,"1 bar a line"],[2,"2 bars a line"],[4,"4 bars a line"]], cfg.per)}${sel("mRounds", [[0,"No rounds"],[3,"3 rounds"],[5,"5 rounds"],[8,"8 rounds"]], cfg.rounds)}</div>
-   ${mode === "movedo" ? `<h4>SCALE CLIMB</h4><div class="prow">${sel("mGap", [[1,"1 bar to get ready"],[2,"2 bars to get ready"]], cfg.climbGap)}</div><label class="mm"><input type="checkbox" id="mNew" ${cfg.climbNew ? "checked" : ""}> New rhythm on every note</label>` : ""}
+   ${mode === "movedo" ? `<h4>SCALE CLIMB</h4><div class="prow">${sel("mGap", [[1,"1 bar to get ready"],[2,"2 bars to get ready"]], cfg.climbGap)}</div><label class="mm"><input type="checkbox" id="mNew" ${cfg.climbNew ? "checked" : ""}> New rhythm on every note</label><div class="prow">Climb music ${sel("mCm", Object.keys(BACKING).map(k => [k, k === "none" ? "Off (click + drone)" : BACKING[k].n]), cfg.climbMusic || "band_arcade")}</div>` : ""}
    <button class="btn alt sm" id="mMore" type="button">More: rhythms, time signature, markings ⚙</button>`;
 }
 function bindPanels(){
@@ -1275,7 +1285,7 @@ function bindPanels(){
   ch("mNm", t => cfg.noteMode = t.value); ch("mLo", t => { cfg.lo = +t.value; cfg.hi = Math.max(cfg.hi, cfg.lo + 2); cfg.custom = true; }); ch("mHi", t => { cfg.hi = Math.max(+t.value, cfg.lo + 2); cfg.custom = true; });
   ch("mKey", t => cfg.key = t.value); ch("mSc", t => cfg.scale = t.value); ch("mHold", t => cfg.holdNew = t.checked);
   ch("mCnt", t => { cfg.counts = t.value !== "off"; if (t.value !== "off") cfg.countStyle = t.value; }); ch("mLab", t => cfg.labels = t.value);
-  ch("mPer", t => cfg.per = t.value === "auto" ? "auto" : +t.value); ch("mRounds", t => cfg.rounds = +t.value); ch("mGap", t => cfg.climbGap = +t.value); ch("mNew", t => cfg.climbNew = t.checked);
+  ch("mPer", t => cfg.per = t.value === "auto" ? "auto" : +t.value); ch("mRounds", t => cfg.rounds = +t.value); ch("mGap", t => cfg.climbGap = +t.value); ch("mNew", t => cfg.climbNew = t.checked); ch("mCm", t => cfg.climbMusic = t.value);
   $("mMore").onclick = () => { $("musPop").open = false; buildDialog(); $("dlg").showModal(); };
 }
 /* redraw after a Music-panel change without losing team scores */
@@ -1314,6 +1324,7 @@ function playNoteTogether(deg, beats = 8){ stopAll(); busy(true); const c = ac()
   cue(st + dur, () => busy(false)); AU.raf = requestAnimationFrame(loop); }
 
 function draw(){
+  document.body.dataset.mode = mode;
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode || (b.dataset.m === "play" && ["together","duet","battle"].includes(mode))));
   $("lvl").textContent = lvlText(); if ($("lvlSel").options.length) $("lvlSel").value = cfg.custom ? "custom" : String(cfg.lv);
   if (mode === "tune") $("notes").hidden = true; else renderNotes(mode === "movedo" ? moveDoRound().key : cfg.key);
@@ -1434,7 +1445,8 @@ function climbAll(opt = {}){
   const lines = [state.line]; for (let i = 1; i < n; i++) lines.push(cfg.climbNew ? genLine({...cfg, bars:2, hi: Math.min(cfg.hi, 5)}, RNG) : state.line);
   const parts = [{line:state.line, tag:"m0", inst:cfg.guide, key:cfg.key, sound: p => p === 0 || cfg.guideTurns}];
   setMsg(`CLIMB! START ON ${degLabel(L[from], "solfege", cfg.scale).toUpperCase()}`, pick(REMIND));
-  perform(parts, {passes:n, gap:cfg.climbGap || 1, speed:false, passLine: (pt, p) => withDeg(lines[p], L[from + p]),
+  const cm = cfg.backing !== "none" ? cfg.backing : (cfg.climbMusic || "none"); climbAll.music = cm !== "none";
+  perform(parts, {passes:n, gap:cfg.climbGap || 1, speed:false, backing: cm, passLine: (pt, p) => withDeg(lines[p], L[from + p]),
     onTimes: (PS) => { if (cfg.holdNew) PS.forEach((ps, p) => { if (ps.gapT) drone([droneMidi(L[from + p + 1]), droneMidi(L[from + p + 1]) - 12], ps.gapT, (cfg.climbGap || 1) * ps.gapBar - .05, .12); }); },
     onGap: p => { state.step = from + p; if (cfg.climbNew) state.line = lines[p]; renderNotes(cfg.key); $("music").innerHTML = renderMusic(lineStaves(lines[p]).concat(state.snare ? [snareStave(state.snare)] : [])); setMsg(`NEXT: ${degLabel(L[from + p], "solfege", cfg.scale).toUpperCase()}`, cfg.holdNew ? "Everyone play the new note together…" : "Get ready…"); },
     onEnd: () => { if (opt.auto){ state.step = 0; draw(); jingle("point"); return opt.onDone && opt.onDone(); } logClass("climb", {n}); const k = concertTonicKey(cfg.key, cfg.scale); jingle("finale", 12*5 + LSEMI[k.l] + k.a); $("win").hidden = false; $("winName").textContent = "TOP OF THE LADDER!"; $("winSub").textContent = `${n} notes · ${cfg.custom ? "Custom" : subName(cfg.lv)}`; state.step = 0; draw(); }});

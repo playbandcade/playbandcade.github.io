@@ -506,10 +506,17 @@ const BUS = {node:null};
 function bus(){ const c = ac(); if (!BUS.node){ BUS.node = c.createGain(); BUS.node.connect(AU.master); } BUS.node.gain.value = (cfg.musicVol ?? 60) / 100; return BUS.node; }
 
 /* --- harmony that fits the generated line: I, IV, V, vi, ii per half bar (4/4) or per bar --- */
-const CH = {I:[1,3,5], ii:[2,4,6], IV:[4,6,1], V:[5,7,2], vi:[6,1,3]};
-const CHROOT = {I:1, ii:2, IV:4, V:5, vi:6};
+const CH = {I:[1,3,5], ii:[2,4,6], iii:[3,5,7], IV:[4,6,1], V:[5,7,2], vi:[6,1,3]};
+const CHROOT = {I:1, ii:2, iii:3, IV:4, V:5, vi:6};
+/* one repeated note (Note Ladder rhythm lines): cycle the diatonic chords that CONTAIN that note, home chord first and last */
+const ROOTNAME = {1:"I", 2:"ii", 3:"iii", 4:"IV", 5:"V", 6:"vi"};
+function ladderChords(d){ const pc = ((d - 1) % 7 + 7) % 7 + 1; const roots = [pc, ((pc - 3 + 7) % 7) + 1, ((pc - 5 + 7) % 7) + 1].map(r => r === 7 ? null : ROOTNAME[r]).filter(Boolean);
+  const home = roots.includes("I") ? "I" : roots[0]; const others = roots.filter(r => r !== home); return [home, others[0] || home, others[1] || others[0] || home, home]; }
 function harmonize(line){
   const T = TS[cfg.ts], seg = cfg.ts === "4/4" ? 2 : T.len, out = [];
+  const degs = new Set(line.bars.flatMap(b => b.ev.filter(e => !e.rest).map(e => ((e.deg - 1) % 7 + 7) % 7 + 1)));
+  if (degs.size === 1){ const seq = ladderChords([...degs][0]); let n = 0; const total = line.bars.length * Math.round(T.len / seg);
+    line.bars.forEach((bar, b) => { for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){ const last = n === total - 1; out.push({bar:b, start:s0, len:seg, chord: last ? seq[0] : seq[Math.floor(n / Math.max(1, Math.round(T.len / seg))) % seq.length]}); n++; } }); return out; }
   const nb = line.bars.length;
   line.bars.forEach((bar, b) => {
     for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){
@@ -518,7 +525,7 @@ function harmonize(line){
       const isPen = !isLast && ((b === nb - 1) || (b === nb - 2 && s0 + seg >= T.len - 1e-9 && seg === T.len));
       let best = "I", bs = -1;
       for (const name of Object.keys(CH)){
-        let sc = {I:.35, V:.25, IV:.2, vi:.08, ii:.05}[name];
+        let sc = {I:.35, V:.25, IV:.2, vi:.08, ii:.05, iii:.03}[name];
         notes.forEach(e => { const pc = ((e.deg - 1) % 7 + 7) % 7 + 1, on = Math.max(e.start, s0), w = Math.min(e.start + e.dur, s0 + seg) - on;
           const strong = Math.abs(e.start - s0) < 1e-9 ? 1.6 : 1; sc += CH[name].includes(pc) ? w * strong : -w * .7 * strong; });
         const fitsI = notes.every(e => CH.I.includes(((e.deg - 1) % 7 + 7) % 7 + 1));
