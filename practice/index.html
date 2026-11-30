@@ -112,6 +112,8 @@ input[type=text]{font-size:20px}
 .board.wide{grid-column:1/-1}table.pb{width:100%;border-collapse:collapse;font-size:14px}table.pb th,table.pb td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--panel2)}table.pb th{font:10px PS2,monospace;color:var(--gold)}
 
 .tile.assigned{border:3px solid var(--gold);background:linear-gradient(135deg,var(--panel),#3a3220)}
+
+.bzbtns.abc.six{grid-template-columns:repeat(2,1fr)}.bzbtns.abc.six .bzbig{min-height:15vh;font-size:clamp(34px,10vw,56px)}
 </style>
 </head>
 <body>
@@ -469,6 +471,23 @@ function copycatSet(cfg, r){
     const cards = [ans, a, b]; for (let i = 2; i > 0; i--){ const j = Math.floor(r()*(i+1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
     return {cards, answer: cards.indexOf(ans)};
   }
+}
+
+/* Which Line HARD: two of four lines play at once (same sound); every pair must sound different from every other pair */
+const PAIRS = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+function unionSig(lines, rhythmOnly){ const S = new Set(); lines.forEach(L => L.bars.forEach((b, bi) => b.ev.forEach(e => { if (!e.rest && !e.tc) S.add(bi + ":" + e.start.toFixed(3) + (rhythmOnly ? "" : ":" + e.deg)); }))); return [...S].sort().join(","); }
+function pairSet(cfg, r){
+  const bars = Math.min(cfg.bars, 2), rhy = cfg.ccKind === "rhythm";
+  for (let t = 0; t < 120; t++){
+    const base = genLine(cfg, r, {bars}), cards = [base];
+    for (let g = 0; g < 80 && cards.length < 4; g++){ const d = distractor(cfg, base, r, cfg.ccKind); if (d && !cards.some(c => lineSig(c) === lineSig(d)) && (!rhy || !cards.some(c => attackSig(c) === attackSig(d)))) cards.push(d); }
+    if (cards.length < 4) continue;
+    const sigs = PAIRS.map(([i, j]) => unionSig([cards[i], cards[j]], rhy));
+    if (new Set(sigs).size < PAIRS.length) continue;
+    for (let i = 3; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+    return {cards, answer: Math.floor(r() * PAIRS.length), pairs: PAIRS};
+  }
+  return null;
 }
 
 /* Duet: B moves when A holds, holds when A moves; B sits on a chord tone at or below A */
@@ -1524,7 +1543,7 @@ function bzDraw(was){ const S = BP.st || {}, T = S.teams || [], my = BP.team, tn
   if (out){ msg.textContent = "Your team is locked out of this one."; box.className = "bzbtns"; box.innerHTML = `<button class="bzbig" disabled>LOCKED</button>`; return; }
   if (!S.open){ msg.textContent = S.kind === "idle" ? "Watch the screen…" : "Get ready…"; box.className = "bzbtns"; box.innerHTML = `<button class="bzbig" disabled>WAIT</button>`; BP.sent = false; return; }
   if (BP.sent){ msg.textContent = "Sent! Waiting…"; return; }
-  if (S.choices){ msg.textContent = "WHICH LINE? TAP IT FAST!"; box.className = "bzbtns abc"; box.innerHTML = ["A","B","C"].slice(0, S.choices).map((c, i) => `<button class="bzbig" data-bz="${i}">${c}</button>`).join(""); }
+  if (S.choices){ msg.textContent = "WHICH LINE? TAP IT FAST!"; box.className = "bzbtns abc" + (S.choices > 3 ? " six" : ""); box.innerHTML = (S.labels || ["A","B","C"]).slice(0, S.choices).map((c, i) => `<button class="bzbig" data-bz="${i}">${esc(c)}</button>`).join(""); if (S.choices > 3) msg.textContent = "WHICH TWO LINES? TAP FAST!"; }
   else { msg.textContent = "BUZZ!"; box.className = "bzbtns"; box.innerHTML = `<button class="bzbig" data-bz="-1">BUZZ</button>`; }
   box.querySelectorAll("[data-bz]").forEach(b => b.onpointerdown = e => { e.preventDefault(); const ch = +b.dataset.bz; BP.room.send("buzz", {id: BP.id, nick: P.nick, team: my, choice: ch >= 0 ? ch : null}); BP.sent = true; if (navigator.vibrate) navigator.vibrate(40); jingle("ding"); msg.textContent = "Sent! Waiting…"; box.querySelectorAll("button").forEach(x => x.disabled = true); });
 }

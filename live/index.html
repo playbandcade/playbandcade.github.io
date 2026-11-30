@@ -273,6 +273,15 @@ body[data-theme=light] .bzjoin b{color:#8A5600}.bzst{font-size:17px}.beta{font:1
 .assign{display:grid;gap:8px;background:var(--panel2);border-radius:14px;padding:12px;margin-top:8px}.assign .row{justify-content:flex-start}.assign code{font-size:14px;word-break:break-all;background:var(--panel);padding:6px 8px;border-radius:8px}
 
 body[data-theme=light] .overlay .box h3{color:#8A5600}
+
+/* Music size (Look): bigger = hide the extras; music only = just the music + controls */
+body[data-zoom=big] .qbbar,body[data-zoom=big] .foot,body[data-zoom=big] #sub,body[data-zoom=big] .styles,body[data-zoom=max] .qbbar,body[data-zoom=max] .foot,body[data-zoom=max] #sub,body[data-zoom=max] .styles{display:none!important}
+body[data-zoom=big] .notes .fam{grid-auto-flow:column;align-items:center;gap:6px;padding:2px 8px}body[data-zoom=big] .notes .fam b{font-size:24px!important}body[data-zoom=big] .notes .big b{font-size:28px!important}
+body[data-zoom=max] .notes,body[data-zoom=max] .hud,body[data-zoom=max] .how{display:none!important}body[data-zoom=max] .banner{min-height:0}body[data-zoom=max] #msg{font-size:clamp(14px,1.4vw,20px)}
+body[data-zoom=max] .zoomx{display:flex}.zoomx{display:none;position:fixed;top:8px;right:10px;z-index:15}
+
+.cards.four{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cards.four .card{margin:0}
+@media(max-width:900px){.cards.four{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -305,6 +314,7 @@ body[data-theme=light] .overlay .box h3{color:#8A5600}
  </div>
 </header>
 <div class="wubar" id="wubar" hidden></div>
+<button class="ibtn sm zoomx" id="zoomX" title="Show the menus again">☰ Menus</button>
 <main>
 <section class="stage">
  <div class="banner"><div class="t"><p id="msg"></p><p id="sub"></p><div class="styles" id="styles" hidden></div></div><div class="how" id="how" hidden></div></div>
@@ -620,6 +630,23 @@ function copycatSet(cfg, r){
     const cards = [ans, a, b]; for (let i = 2; i > 0; i--){ const j = Math.floor(r()*(i+1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
     return {cards, answer: cards.indexOf(ans)};
   }
+}
+
+/* Which Line HARD: two of four lines play at once (same sound); every pair must sound different from every other pair */
+const PAIRS = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+function unionSig(lines, rhythmOnly){ const S = new Set(); lines.forEach(L => L.bars.forEach((b, bi) => b.ev.forEach(e => { if (!e.rest && !e.tc) S.add(bi + ":" + e.start.toFixed(3) + (rhythmOnly ? "" : ":" + e.deg)); }))); return [...S].sort().join(","); }
+function pairSet(cfg, r){
+  const bars = Math.min(cfg.bars, 2), rhy = cfg.ccKind === "rhythm";
+  for (let t = 0; t < 120; t++){
+    const base = genLine(cfg, r, {bars}), cards = [base];
+    for (let g = 0; g < 80 && cards.length < 4; g++){ const d = distractor(cfg, base, r, cfg.ccKind); if (d && !cards.some(c => lineSig(c) === lineSig(d)) && (!rhy || !cards.some(c => attackSig(c) === attackSig(d)))) cards.push(d); }
+    if (cards.length < 4) continue;
+    const sigs = PAIRS.map(([i, j]) => unionSig([cards[i], cards[j]], rhy));
+    if (new Set(sigs).size < PAIRS.length) continue;
+    for (let i = 3; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+    return {cards, answer: Math.floor(r() * PAIRS.length), pairs: PAIRS};
+  }
+  return null;
 }
 
 /* Duet: B moves when A holds, holds when A moves; B sits on a chord tone at or below A */
@@ -1465,7 +1492,7 @@ function newGame(){
   stopAll(); state = {};  howNow = null; lastDeg = null; $("how").hidden = true;
   if (mode === "battle") state = {round:1, turn:0, line: genLine(cfg, RNG), done:new Set(), judged:false};
   if (mode === "together"){ state = {round:1, line: genLine(cfg, RNG)}; bandScore = 0; }
-  if (mode === "copycat") state = {set: copycatSet(ccCfg(), RNG) || copycatSet({...ccCfg(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG), revealed:false, buzzed:null, round:1};
+  if (mode === "copycat") state = {set: newCC(), revealed:false, buzzed:null, round:1};
   if (mode === "duet") state = {duet: genDuet(cfg, RNG), swap:false, round:1};
   if (mode === "movedo") state = {line: genLine({...cfg, bars: isRhythm() ? 2 : cfg.bars, hi: Math.min(cfg.hi, 5)}, RNG), step:0, round:1};
   if (mode === "tune") state = {tnote:"Bb", tlen:8};
@@ -1474,6 +1501,12 @@ function newGame(){
   if (cfg.autoHow && (mode === "battle" || mode === "movedo" || mode === "together")) spinHow(true);
   draw();
 }
+/* a Which Line set: normal (one of three) or HARD (which two of four play at once) */
+function newCC(){ const fb = {...ccCfg(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]};
+  if (cfg.ccHard && !(typeof WU !== "undefined" && WU.on)){ const P2 = pairSet(ccCfg(), RNG) || pairSet(fb, RNG); if (P2) return P2; }
+  return copycatSet(ccCfg(), RNG) || copycatSet(fb, RNG); }
+const ccLabels = S => S && S.pairs ? S.pairs.map(([i, j]) => "ABCD"[i] + "ABCD"[j]) : ["A","B","C"];
+const ccIsAns = (S, i) => S.pairs ? S.pairs[S.answer].includes(i) : i === S.answer;
 function ccCfg(){ /* Which Line? needs at least two rhythms of the same length to swap; top up with basics if needed */
   const extra = cfg.ts === "6/8" ? ["dq","q8","e3"] : ["q","e","qr"];
   const r = cfg.rhythms.length >= 3 ? cfg.rhythms : [...new Set(cfg.rhythms.concat(extra))];
@@ -1619,11 +1652,12 @@ function draw(){
       <span class="judge" ${state.awaiting ? "" : "hidden"}><button class="btn good" data-j="3">+3 NAILED IT</button><button class="btn ok" data-j="2">+2 CLOSE</button><button class="btn alt" data-j="1">+1 GOOD TRY</button><button class="btn alt" data-j="0">0</button></span>
       <button class="btn alt" data-go id="newline">New line ↻</button>${cfg.rounds ? "" : `<button class="btn alt" id="bfin">Finish 🏁</button>`}${howB}${BZ.room ? `<button class="btn alt" id="bzIn">⚡ Buzz in</button>` : ""}`;
   } else if (mode === "copycat"){
-    const S = state.set;
-    setMsg(state.revealed ? `ANSWER: LINE ${"ABC"[S.answer]}` : "WHICH LINE IS PLAYING?", state.revealed ? "Now everyone plays it together." : (cfg.answer === "buzz" ? "Teams buzz in with their number key." : "Hands up: 1, 2 or 3 fingers for line A, B or C."));
-    const nm = cardsNat(S.cards); $("music").innerHTML = `<div class="cards">${S.cards.map((L, i) => `<div class="card ${state.revealed ? (i === S.answer ? "ok" : "no") : ""}"><div class="L"><small>LINE</small>${"ABC"[i]}</div>${cardSvg(L, i, nm)}</div>`).join("")}</div>`;
+    const S = state.set, H = !!S.pairs, labs = ccLabels(S);
+    setMsg(state.revealed ? (H ? `ANSWER: LINES ${labs[S.answer][0]} + ${labs[S.answer][1]}` : `ANSWER: LINE ${"ABC"[S.answer]}`) : (H ? "WHICH TWO LINES ARE PLAYING?" : "WHICH LINE IS PLAYING?"),
+      state.revealed ? (H ? "Split the band: half plays each line, together." : "Now everyone plays it together.") : (BZ.room ? "Tap your answer on your phone!" : cfg.answer === "buzz" ? "Teams buzz in with their number key." : H ? `Two lines at once. Call it: ${labs.join(" · ")}` : "Hands up: 1, 2 or 3 fingers for line A, B or C."));
+    const nm = cardsNat(S.cards); $("music").innerHTML = `<div class="cards${H ? " four" : ""}">${S.cards.map((L, i) => `<div class="card ${state.revealed ? (ccIsAns(S, i) ? "ok" : "no") : ""}"><div class="L"><small>LINE</small>${"ABCD"[i]}</div>${cardSvg(L, i, nm)}</div>`).join("")}</div>`;
     html = `<button class="btn" data-go id="ccplay">Play ▶</button><button class="btn alt" id="reveal" ${state.played && !state.revealed ? "" : "disabled"}>Reveal</button>
-      <button class="btn alt" data-go id="together" ${state.revealed ? "" : "disabled"}>Everyone plays it</button><button class="btn alt" data-go id="ccnext">Next ↻</button>`;
+      <button class="btn alt" data-go id="together" ${state.revealed ? "" : "disabled"}>Everyone plays it</button><button class="btn alt" data-go id="ccnext">Next ↻</button><button class="btn ${cfg.ccHard ? "" : "alt"}" id="cchard" title="Two of four lines play at the same time, in the same sound">${cfg.ccHard ? "★ HARD: two at once" : "☆ Hard mode"}</button>`;
   } else if (mode === "duet"){
     const D = state.duet, a = state.swap ? 1 : 0, b = 1 - a;
     setMsg(`SPLIT PARTS · ${teamName(a).toUpperCase()} ON A · ${teamName(b).toUpperCase()} ON B`, "Learn your part, then both parts together. Don't get pulled onto the other line!");
@@ -1677,11 +1711,13 @@ function bindCtl(){
   on("newline", () => { state.line = genLine(cfg, RNG); state.awaiting = false; if (cfg.snare) state.snare = snareFor(state.line); if (cfg.autoHow) spinHow(true); draw(); });
   /* which line */
   on("ccplay", () => { const S = state.set; state.revealed = false; state.buzzed = null; draw(); setMsg("LISTEN…", "It plays twice.");
-    perform([{line: isRhythm() ? withDeg(S.cards[S.answer], roundDeg()) : S.cards[S.answer], tag:"none", inst:cfg.guide === "band" ? "trumpet" : cfg.guide, sound:true}], {passes:2, noBacking:true, passMsg: p => setMsg(p ? "ONE MORE TIME" : "LISTEN…", "It plays twice."),
-      onEnd: () => { state.played = true; state.buzzOpen = cfg.answer === "buzz"; if (BZ.room) bzOpen("which"); draw(); setMsg(cfg.answer === "buzz" ? "BUZZ IN!" : "HANDS UP: LINE A, B OR C?", cfg.answer === "buzz" ? "First team key wins the right to answer." : "1, 2 or 3 fingers. Then press Reveal."); }}); });
+    const ix = S.pairs ? S.pairs[S.answer] : [S.answer], inst = cfg.guide === "band" ? "trumpet" : cfg.guide;
+    perform(ix.map(i => ({line: isRhythm() ? withDeg(S.cards[i], roundDeg()) : S.cards[i], tag:"none", inst, sound:true, vol: S.pairs ? .55 : .7})), {passes:2, noBacking:true, passMsg: p => setMsg(p ? "ONE MORE TIME" : "LISTEN…", "It plays twice."),
+      onEnd: () => { state.played = true; state.buzzOpen = cfg.answer === "buzz"; if (BZ.room) bzOpen("which"); draw(); setMsg(BZ.room || cfg.answer === "buzz" ? "BUZZ IN!" : S.pairs ? "WHICH TWO?" : "HANDS UP: LINE A, B OR C?", BZ.room ? "First team to tap the right answer scores." : cfg.answer === "buzz" ? "First team key wins the right to answer." : S.pairs ? `Call it out: ${ccLabels(S).join(" · ")}. Then press Reveal.` : "1, 2 or 3 fingers. Then press Reveal."); }}); });
   on("reveal", () => { state.revealed = true; state.buzzOpen = false; if (BZ.room){ BZ.open = false; BZ.kind = "idle"; bzState(); } draw(); jingle("ding"); });
-  on("together", () => { const S = state.set; perform([{line: isRhythm() ? withDeg(S.cards[S.answer], roundDeg()) : S.cards[S.answer], tag:"c" + S.answer, inst:cfg.guide, sound: p => p === 0}], {passes:2, passMsg: p => setMsg(p ? "AGAIN, ON YOUR OWN!" : "EVERYONE PLAY", "")}); });
-  on("ccnext", () => { const rr = (state.round || 1) + 1; state = {set: copycatSet(ccCfg(), RNG) || copycatSet({...ccCfg(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG), revealed:false, round:rr}; draw(); });
+  on("together", () => { const S = state.set, ix = S.pairs ? S.pairs[S.answer] : [S.answer]; perform(ix.map(i => ({line: isRhythm() ? withDeg(S.cards[i], roundDeg()) : S.cards[i], tag:"c" + i, inst:cfg.guide, sound: p => p === 0})), {passes:2, passMsg: p => setMsg(p ? "AGAIN, ON YOUR OWN!" : (S.pairs ? `HALF ON ${"ABCD"[ix[0]]}, HALF ON ${"ABCD"[ix[1]]}` : "EVERYONE PLAY"), "")}); });
+  on("ccnext", () => { const rr = (state.round || 1) + 1; state = {set: newCC(), revealed:false, round:rr}; draw(); });
+  on("cchard", () => { cfg.ccHard = !cfg.ccHard; save(); state = {set: newCC(), revealed:false, round: state.round || 1}; draw(); });
   /* split parts */
   const dl = l => isRhythm() ? withDeg(l, roundDeg()) : l;
   const D = () => ({A: dl(state.duet.A), B: dl(state.duet.B)}), sn = s => state.snare ? [{line:state.snare, tag:"sn", inst:"snare", sound:s}] : [];
@@ -1977,7 +2013,7 @@ let DICT = null, dictOn = false, dictBase = "";
 
 /* ---------- display options (apply live) ---------- */
 function applyDisplay(){
-  document.body.dataset.theme = cfg.theme; document.body.classList.toggle("simplemenu", cfg.menu === "simple");
+  document.body.dataset.theme = cfg.theme; document.body.classList.toggle("simplemenu", cfg.menu === "simple"); document.body.dataset.zoom = cfg.zoom || "fit";
   $("player").style.display = cfg.drummer ? "" : "none";
 }
 function buildDisplay(){
@@ -1991,6 +2027,7 @@ function buildDisplay(){
    <div class="dgrp"><span>While it plays</span>${seg("hilite", [[true,"Notes light up"],[false,"No lighting up"]])}${seg("newNoteCue", [[true,"Flash + ding on a new note"],[false,"No new-note cue"]])}</div>
    <div class="dgrp"><span>Show</span>${seg("showNotes", [[true,"PLAY ON panel"],[false,"Hide it"]])}${seg("drummer", [[true,"Drummer"],[false,"No drummer"]])}</div>
    <div class="dgrp"><span>Your band (the PLAY ON panel shows only these)</span><div class="instk">${INSTR.map(([c, n]) => `<button type="button" data-ins="${c}" aria-pressed="${(cfg.insts || []).includes(c)}" title="${n}">${c}</button>`).join("")}</div></div>
+   <div class="dgrp"><span>Music size (projector)</span>${seg("zoom", [["fit","Normal"],["big","Bigger: hide extras"],["max","Music only"]])}</div>
    <div class="dgrp"><span>Menu layout (preview)</span>${seg("menu", [["classic","Classic (all buttons)"],["simple","Simple (☰ More)"]])}</div>
    <p class="hint">Sound, tempo and volumes are under 🔊 Sound. Notes, counting and rounds are under 🎼 Notes + counting. Everything is remembered on this computer.</p>`;
   $("palSel").onchange = e => { cfg.palette = e.target.value; save(); if (!isBusy) draw(); };
@@ -2261,7 +2298,7 @@ function openMore(){ const d = $("moreDlg"); if (!d) return;
 /* ---------- v3.23 PHONES AS BUZZERS (host side). Students: playbandcade.github.io/practice -> BUZZER -> room code. ---------- */
 var BZ = {room:null, code:"", roster:new Map(), open:false, kind:"idle", locked:null, out:new Set(), status:"off", tick:0};
 function bzTeams(){ return teams.map(t => t.name); }
-function bzState(){ if (!BZ.room) return; BZ.room.send("state", {teams: bzTeams(), open: BZ.open, kind: BZ.kind, choices: BZ.kind === "which" ? 3 : 0, locked: BZ.locked, out: [...BZ.out], mode, t: Date.now()}); }
+function bzState(){ if (!BZ.room) return; BZ.room.send("state", {teams: bzTeams(), open: BZ.open, kind: BZ.kind, choices: BZ.kind === "which" ? ccLabels(state.set).length : 0, labels: BZ.kind === "which" ? ccLabels(state.set) : null, locked: BZ.locked, out: [...BZ.out], mode, t: Date.now()}); }
 function bzCount(){ const now = Date.now(); let n = 0; const per = teams.map(() => 0); BZ.roster.forEach(r => { if (now - r.seen < 40000){ n++; if (per[r.team] !== undefined) per[r.team]++; } }); return {n, per}; }
 function bzChip(){ const b = $("bzBtn"); if (b){ const c = bzCount(); b.innerHTML = BZ.room ? `📱<span>${c.n} phone${c.n === 1 ? "" : "s"}</span>` : `📱<span>Buzzers</span>`; b.classList.toggle("live", !!BZ.room); } }
 function bzStart(){ if (BZ.room) return; const c = curClass(); BZ.code = cfg.buzzCode || (cfg.buzzCode = newRoomCode()); save();
@@ -2275,11 +2312,11 @@ function bzOnMsg(ev, p){
   BZ.open = false; BZ.locked = {nick: String(p.nick || "").slice(0, 14), team: ti, choice: p.choice ?? null};
   const who = teams[ti].name, nk = BZ.locked.nick ? ` (${BZ.locked.nick})` : "";
   if (BZ.kind === "which" && mode === "copycat" && state.set){
-    const ch = +p.choice, ok = ch === state.set.answer; state.buzzed = teams[ti];
-    if (ok){ teams[ti].score += 1; state.revealed = true; jingle("point"); draw(); renderTeams(); setMsg(`${who.toUpperCase()} GOT IT: LINE ${"ABC"[ch]}!`, `First buzz${nk}. +1 point.`); BZ.kind = "idle"; }
+    const ch = +p.choice, ok = ch === state.set.answer, labs = ccLabels(state.set), pts = state.set.pairs ? 2 : 1; state.buzzed = teams[ti];
+    if (ok){ teams[ti].score += pts; state.revealed = true; jingle("point"); draw(); renderTeams(); setMsg(`${who.toUpperCase()} GOT IT: ${labs[ch]}!`, `First buzz${nk}. +${pts} point${pts > 1 ? "s" : ""}.`); BZ.kind = "idle"; }
     else { BZ.out.add(ti); jingle("buzz"); const left = teams.map((_, i) => i).filter(i => !BZ.out.has(i));
-      if (left.length){ setMsg(`${who.toUpperCase()} SAID LINE ${"ABC"[ch] || "?"}: NO!`, `Locked out${nk}. Other teams: buzz in!`); BZ.locked = null; BZ.open = true; }
-      else { state.revealed = true; draw(); setMsg(`NOBODY GOT IT: LINE ${"ABC"[state.set.answer]}`, "Everyone play it together, then try the next one."); BZ.kind = "idle"; } }
+      if (left.length){ setMsg(`${who.toUpperCase()} SAID ${labs[ch] || "?"}: NO!`, `Locked out${nk}. Other teams: buzz in!`); BZ.locked = null; BZ.open = true; }
+      else { state.revealed = true; draw(); setMsg(`NOBODY GOT IT: ${labs[state.set.answer]}`, "Everyone play it together, then try the next one."); BZ.kind = "idle"; } }
   } else if (BZ.kind === "battle" && mode === "battle"){ state.turn = ti; jingle("buzz"); draw(); renderTeams(); setMsg(`${who.toUpperCase()} BUZZED FIRST!`, `${nk ? nk.slice(2, -1) + " for " + who : who}: your turn. Press GO.`); BZ.kind = "idle"; }
   else { jingle("buzz"); setMsg(`${who.toUpperCase()} BUZZED!`, nk ? nk.slice(2, -1) : ""); }
   bzState();
@@ -2301,6 +2338,8 @@ function bzPanel(){
   $("setup").hidden = false;
 }
 (function(){ const b = $("bzBtn"); if (b) b.onclick = bzPanel; bzChip(); })();
+
+(function(){ const z = $("zoomX"); if (z) z.onclick = () => { cfg.zoom = "fit"; save(); applyDisplay(); if (!isBusy) draw(); }; })();
 </script>
 </body>
 </html>
