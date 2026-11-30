@@ -110,6 +110,8 @@ input[type=text]{font-size:20px}
 .diff{gap:6px;align-items:center}.diff span{font:11px PS2,monospace;color:var(--gold)}.diff button{font:600 15px Fred,sans-serif;border:2px solid var(--panel2);background:var(--panel2);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}.diff button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#181A22}.diff small{flex-basis:100%;color:var(--muted)}
 .ctopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;width:100%;margin-bottom:8px}.ctopts .btn{font-size:26px;min-height:64px}
 .board.wide{grid-column:1/-1}table.pb{width:100%;border-collapse:collapse;font-size:14px}table.pb th,table.pb td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--panel2)}table.pb th{font:10px PS2,monospace;color:var(--gold)}
+
+.tile.assigned{border:3px solid var(--gold);background:linear-gradient(135deg,var(--panel),#3a3220)}
 </style>
 </head>
 <body>
@@ -1288,6 +1290,7 @@ function menu(){
   $("diffRow").innerHTML = `<span>Difficulty</span>${Object.keys(DIFF).map(k => `<button type="button" data-df="${k}" aria-pressed="${diff() === k}" title="${DIFF[k].d}">${DIFF[k].n}</button>`).join("")}<small>${DIFF[diff()].d}</small>`;
   document.querySelectorAll("[data-df]").forEach(b => b.onclick = () => { P.diff = b.dataset.df; psave(); menu(); });
   $("tiles").innerHTML = Object.keys(GAMES).map(g => { const b = bestOf(g); return `<button class="tile" data-g="${g}"><b>${GAMES[g].n}</b><span>${GAMES[g].d}</span><i>TODAY ${b.today} · WEEK ${b.week} · BEST ${b.all}</i></button>`; }).join("");
+  if (P.assigned && GAMES[P.assigned.g] && SUBS[P.assigned.lv]){ const A = P.assigned; $("tiles").insertAdjacentHTML("afterbegin", `<button class="tile assigned" id="doAssigned"><b>📌 YOUR DIRECTOR SET</b><span>${esc(SUBS[A.lv].id)} ${esc(SUBS[A.lv].stage)} · ${esc(SUBS[A.lv].n)} · ${GAMES[A.g].n}</span><i>TAP TO START</i></button>`); $("doAssigned").onclick = () => { setLevel(A.lv); startGame(A.g); }; }
   $("tiles").insertAdjacentHTML("beforeend", `<button class="tile bzt" id="toBuzz"><b>📱 BUZZER</b><span>Your director is running Bandcade Live on the projector? Join with the room code and buzz in for your team.</span><i>NEEDS INTERNET</i></button>`);
   $("toBuzz").onclick = () => buzzScreen();
   document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => startGame(b.dataset.g));
@@ -1486,7 +1489,10 @@ async function lbDraw(){
   } catch(e){ $("lbList").innerHTML = "<p>Can't reach the leaderboard right now (no internet?). Your scores are still saved on this device: see My bests.</p>"; }
 }
 $("toLb").onclick = () => { show("scrLb"); lbDraw(); }; $("lbBack").onclick = menu; $("lbPer").onchange = lbDraw; $("lbRef").onclick = lbDraw; $("lbScope").onchange = lbDraw; $("lbView").onchange = lbDraw;
-try { const qc = new URLSearchParams(location.search).get("c"); if (qc){ P.cls = cleanCls(qc); psave(); if (P.nick) menu(); else { $("cls").value = P.cls; } } } catch(_){}
+try { const qp = new URLSearchParams(location.search), qc = qp.get("c"), ql = qp.get("lv"), qg = qp.get("g");
+  if (ql !== null && SUBS[+ql]) { setLevel(+ql); }
+  if (qg && GAMES[qg]) P.assigned = {g: qg, lv: ql !== null && SUBS[+ql] ? +ql : P.lv, at: dayKey()};
+  if (qc){ P.cls = cleanCls(qc); } psave(); if (P.nick) menu(); else if (qc) { $("cls").value = P.cls; } } catch(_){}
 
 if (TOUCH){ const sp = document.getElementById('syncPad'); if (sp) sp.textContent = 'TAP HERE ON EVERY CLICK'; const pd = document.getElementById('pad'); if (pd) pd.textContent = 'TAP HERE'; }
 

@@ -209,7 +209,7 @@ main{grid-template-columns:minmax(0,1fr)!important}
 .ibtn.wu{background:var(--gold);color:#181A22}
 .wubar{position:sticky;top:0;z-index:15;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--coral);color:#181A22;padding:6px 12px;font:600 16px Fred,sans-serif}.wubar b{font:11px PS2,monospace}.wubar .wut{font:14px PS2,monospace}
 .spark{display:flex;gap:6px;align-items:flex-end;height:90px;background:var(--panel);border-radius:12px;padding:8px}.spark i{flex:1;background:var(--gold);border-radius:4px 4px 0 0;min-width:10px}
-.codebox{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--panel);border-radius:16px;padding:12px 16px}.codebox small{display:block;font:9px PS2,monospace;color:var(--muted)}.codebox b{font:22px PS2,monospace;color:var(--gold);letter-spacing:3px}
+.codebox{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;background:var(--panel);border-radius:16px;padding:12px 16px}.codebox small{display:block;font:9px PS2,monospace;color:var(--muted)}.codebox > div > b{font:22px PS2,monospace;color:var(--gold);letter-spacing:3px}.codebox .u{font-weight:700;color:var(--gold)}
 .lbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.lbcol{background:var(--panel);border-radius:16px;padding:12px}.lbcol h3{margin:0 0 8px}.lbcol ol{margin:0;padding-left:26px;display:grid;gap:4px;font-size:22px}.lbcol li{display:flex;justify-content:space-between;gap:8px}.lbcol b{font:16px PS2,monospace;color:var(--gold)}
 body[data-theme=light] kbd{background:#E4DDCD;color:#1B1D26}body[data-theme=light] .help .box{background:#F8F4EA;color:#1B1D26}
 .notes:not([hidden]){display:flex!important;flex-wrap:wrap;gap:8px}.notes .fam{flex:1 1 0;min-width:110px!important;padding:6px 8px;align-content:start}.notes .fam span{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:center;font:700 14px/1.2 Fred,sans-serif!important;color:var(--ink)}.notes .fam em{font-style:normal;background:var(--panel2);border-radius:6px;padding:1px 6px}.notes .instrow{flex-basis:100%}.notes .edit{flex:0 0 auto}
@@ -268,6 +268,11 @@ body[data-theme=light] .bzjoin b{color:#8A5600}.bzst{font-size:17px}.beta{font:1
 .hidebtn{font:600 12px Fred,sans-serif;border:0;border-radius:8px;padding:2px 8px;margin-left:6px;background:var(--coral);color:#181A22;cursor:pointer}.hidebtn[data-on="0"]{background:var(--green);color:#fff}
 .modbar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px;font-size:14px}.modbar input{width:220px}
 .cvc{display:grid;gap:8px;margin:8px 0;grid-column:1/-1;justify-items:stretch}.lbgrid > p{grid-column:1/-1}.cvcrow{width:100%;display:grid;grid-template-columns:minmax(120px,220px) 1fr 100px 90px;gap:10px;align-items:center}.cvcrow b{font:400 22px Lilita,sans-serif}.cvcrow .bar{background:var(--panel2);border-radius:10px;height:26px;overflow:hidden}.cvcrow .bar i{display:block;height:100%;background:var(--gold);border-radius:10px}.cvcrow em{font:14px PS2,monospace;font-style:normal;color:var(--gold);text-align:right}.cvcrow small{color:var(--muted)}
+
+.qrbox{display:grid;justify-items:center;gap:4px}.qrbox svg.qr{width:150px;height:150px;border-radius:10px}.qrbox small{font-size:12px;color:var(--muted)}
+.assign{display:grid;gap:8px;background:var(--panel2);border-radius:14px;padding:12px;margin-top:8px}.assign .row{justify-content:flex-start}.assign code{font-size:14px;word-break:break-all;background:var(--panel);padding:6px 8px;border-radius:8px}
+
+body[data-theme=light] .overlay .box h3{color:#8A5600}
 </style>
 </head>
 <body>
@@ -980,6 +985,51 @@ function rtRoom(code, onMsg, onStatus){
 }
 function newRoomCode(){ const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 </script>
+<script>/* QR code (byte mode, error correction M, versions 1-10, auto mask): returns a boolean matrix. Follows the ISO 18004 / Nayuki reference layout. */
+function qrMatrix(text){
+  const data = Array.from(new TextEncoder().encode(text)), ECC = [0,10,16,26,18,24,16,18,22,22,26], NB = [0,1,1,1,2,2,4,4,4,5,5];
+  const rawMods = v => { let r = (16*v + 128)*v + 64; if (v >= 2){ const na = Math.floor(v / 7) + 2; r -= (25*na - 10)*na - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCap = v => Math.floor(rawMods(v) / 8) - ECC[v] * NB[v];
+  let ver = 1; for (; ver <= 10; ver++){ const bits = 4 + (ver < 10 ? 8 : 16) + 8 * data.length; if (bits <= dataCap(ver) * 8) break; } if (ver > 10) throw new Error("QR too long");
+  const bb = []; const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bb.push((val >>> i) & 1); };
+  put(4, 4); put(data.length, ver < 10 ? 8 : 16); data.forEach(b => put(b, 8));
+  const cap = dataCap(ver) * 8; put(0, Math.min(4, cap - bb.length)); put(0, (8 - bb.length % 8) % 8);
+  for (let p = 0xEC; bb.length < cap; p ^= 0xEC ^ 0x11) put(p, 8);
+  const dcw = []; for (let i = 0; i < bb.length; i += 8){ let x = 0; for (let j = 0; j < 8; j++) x = x << 1 | bb[i + j]; dcw.push(x); }
+  /* Reed-Solomon over GF(256), poly 0x11D */
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--){ z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 255; };
+  const divisor = deg => { const r = new Array(deg).fill(0); r[deg - 1] = 1; let root = 1; for (let i = 0; i < deg; i++){ for (let j = 0; j < r.length; j++){ r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; };
+  const rem = (dat, div) => { const r = div.map(() => 0); dat.forEach(b => { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => r[i] ^= mul(c, f)); }); return r; };
+  const nb = NB[ver], ecl = ECC[ver], raw = Math.floor(rawMods(ver) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = divisor(ecl), blocks = [];
+  for (let i = 0, k = 0; i < nb; i++){ const dat = dcw.slice(k, k + shortLen - ecl + (i < nShort ? 0 : 1)); k += dat.length; const e = rem(dat, div); if (i < nShort) dat.push(0); blocks.push(dat.concat(e)); }
+  const all = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - ecl || j >= nShort) all.push(b[i]); });
+  /* matrix + function patterns */
+  const size = ver * 4 + 17, M = Array.from({length:size}, () => new Array(size).fill(false)), F = Array.from({length:size}, () => new Array(size).fill(false));
+  const set = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+  for (let i = 0; i < size; i++){ set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++){ const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4); } };
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  if (ver > 1){ const na = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2, pos = [6]; for (let p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
+    pos.forEach((a, i) => pos.forEach((b, j) => { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); })); }
+  const drawFormat = mask => { const dat = (0 << 3) | mask; let r = dat; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const bits = ((dat << 10) | r) ^ 0x5412, g = i => ((bits >>> i) & 1) !== 0;
+    for (let i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+    for (let i = 0; i < 8; i++) set(size - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, size - 15 + i, g(i)); set(8, size - 8, true); };
+  drawFormat(0);
+  if (ver >= 7){ let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const bits = (ver << 12) | r; for (let i = 0; i < 18; i++){ const b = ((bits >>> i) & 1) !== 0, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, b); set(c, a, b); } }
+  /* data, zigzag */
+  let i = 0; for (let right = size - 1; right >= 1; right -= 2){ if (right === 6) right = 5; for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++){ const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+      if (!F[y][x] && i < all.length * 8){ M[y][x] = ((all[i >>> 3] >>> (7 - (i & 7))) & 1) !== 0; i++; } } }
+  const maskFn = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+  const apply = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && maskFn[m](x, y)) M[y][x] = !M[y][x]; };
+  const penalty = () => { let p = 0; for (let y = 0; y < size; y++){ let run = 1; for (let x = 1; x < size; x++){ if (M[y][x] === M[y][x - 1]){ run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } }
+    for (let x = 0; x < size; x++){ let run = 1; for (let y = 1; y < size; y++){ if (M[y][x] === M[y - 1][x]){ run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } }
+    for (let y = 0; y + 1 < size; y++) for (let x = 0; x + 1 < size; x++){ const c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+    let dark = 0; M.forEach(r => r.forEach(c => dark += c ? 1 : 0)); p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10; return p; };
+  let best = 0, bp = Infinity; for (let m = 0; m < 8; m++){ apply(m); drawFormat(m); const p = penalty(); if (p < bp){ bp = p; best = m; } apply(m); }
+  apply(best); drawFormat(best); return M;
+}
+function qrSvg(text, px = 6){ const M = qrMatrix(text), n = M.length, q = 4; let d = ""; M.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x + q} ${y + q}h1v1h-1z`; }));
+  return `<svg class="qr" viewBox="0 0 ${n + 2*q} ${n + 2*q}" width="${(n + 2*q) * px}" height="${(n + 2*q) * px}" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`; }</script>
 <script>/* ===== Bandcade Band Room: UI, notation, audio ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2128,13 +2178,17 @@ function openClasses(){
       <button class="opt" data-cls="" aria-pressed="${!cfg.classId}"><b>No class</b><span>Just play</span></button></div>
       <div class="row"><input type="text" id="clsNew" placeholder="Add a class, e.g. 7th grade band, period 3" maxlength="40"><button class="btn sm" id="clsAdd">+ Add class</button></div>
       ${c ? `<h3>${esc(c.name).toUpperCase()}</h3>
-        <div class="codebox"><div><small>STUDENT PRACTICE CODE</small><b>${esc(c.code || "")}</b></div><div>Students go to <b>playbandcade.github.io/practice</b> and type this code (or use ${esc(SITE)}/practice/?c=${esc(c.code || "")}). Their best scores show on your class leaderboard.</div><button class="btn" id="clsLb">🏆 Show leaderboard</button></div>
+        <div class="codebox"><div><small>STUDENT PRACTICE CODE</small><b>${esc(c.code || "")}</b></div><div>Students go to <span class="u">playbandcade.github.io/practice</span> and type this code, or scan the QR. Their best scores show on your class leaderboard.</div><div class="qrbox">${qrSvg(SITE + "/practice/?c=" + (c.code || ""))}<small>scan to join</small></div><button class="btn" id="clsLb">🏆 Show leaderboard</button></div>
+        <div class="assign"><b>📌 ASSIGN PRACTICE (homework link)</b><div class="row"><label>Game <select id="asG">${[["speed","Speed Run"],["copy","Copycat"],["right","Who Played It Right?"],["count","Count It"],["marathon","Level Marathon"],["daily","Daily Challenge"]].map(([v, l]) => `<option value="${v}" ${cfg.assignG === v ? "selected" : ""}>${l}</option>`).join("")}</select></label><span>Level: <b>${cfg.custom ? "1A (custom levels can't be assigned)" : esc(subName(cfg.lv))}</b></span><button class="btn sm" id="asMake">Make link</button></div><div id="asOut"></div></div>
         <p><b>Levels cleared:</b> ${(c.cleared || []).length ? esc((c.cleared || []).join(", ")) : "none yet"} · <b>Warm-ups run:</b> ${wu} · <b>Last level:</b> ${c.lastLv !== undefined && SUBS[c.lastLv] ? esc(subName(c.lastLv)) : "—"}</p>
         <h3>BAND SCORES (LAST 12)</h3>${spark}
         ${nextLv >= 0 ? `<p><b>Next up:</b> ${esc(subName(nextLv))}</p><div class="row"><button class="btn" id="clsGo">Load ${esc(SUBS[nextLv].id)} ▶</button><button class="btn alt sm" id="clsDel">Delete this class</button></div>` : `<p>Every level cleared! 🎉</p>`}` : ""}
       <div class="row"><button class="btn alt" id="clsClose">Done</button></div>`;
     box.querySelectorAll("[data-cls]").forEach(b => b.onclick = () => { cfg.classId = b.dataset.cls || null; save(); updClassBtn(); render(); });
     if ($("clsLb")) $("clsLb").onclick = () => showBoard(c);
+    if ($("asMake")) $("asMake").onclick = () => { const g = $("asG").value, lv = cfg.custom ? 0 : cfg.lv, url = `${SITE}/practice/?c=${encodeURIComponent(c.code)}&lv=${lv}&g=${g}`; cfg.assignG = g; save();
+      $("asOut").innerHTML = `<div class="row"><div class="qrbox">${qrSvg(url, 4)}</div><div style="display:grid;gap:6px;flex:1"><code>${esc(url)}</code><div class="row"><button class="btn alt sm" id="asCopy">Copy link</button><span class="hint">Post it in Google Classroom or show the QR. Students land on ${esc(SUBS[lv].id)} with the game ready; scores go to class ${esc(c.code)}.</span></div></div></div>`;
+      $("asCopy").onclick = () => { try { navigator.clipboard.writeText(url); $("asCopy").textContent = "Copied ✓"; } catch(_){} }; };
     $("clsAdd").onclick = () => { const v = $("clsNew").value.trim().slice(0, 40); if (!v) return; const id = "c" + Date.now().toString(36); classes().push({id, name:v, cleared:[], log:[], code: newClassCode()}); cfg.classId = id; save(); updClassBtn(); render(); };
     if ($("clsGo")) $("clsGo").onclick = () => { cfg = {...cfg, ...SUBS[nextLv], lv:nextLv, custom:false}; save(); fillLevels(); $("setup").hidden = true; newGame(); };
     if ($("clsDel")) $("clsDel").onclick = () => { if (!confirmDel.armed){ confirmDel.armed = true; $("clsDel").textContent = "Tap again to delete"; setTimeout(() => confirmDel.armed = false, 3000); return; } cfg.classes = classes().filter(k => k.id !== cfg.classId); cfg.classId = null; save(); updClassBtn(); render(); };
@@ -2235,7 +2289,7 @@ function bzOpen(kind){ if (!BZ.room) return; BZ.kind = kind; BZ.open = true; BZ.
 function bzPanel(){
   const box = $("setupBox"), c = bzCount(), url = "playbandcade.github.io/practice";
   box.innerHTML = `<div id="bzPanel"><h2>📱 PHONES AS BUZZERS <small class="beta">BETA</small></h2>
-    ${BZ.room ? `<div class="bzjoin"><div><span>On phones go to</span><b>${url}</b><span>tap 📱 BUZZER, then type</span></div><div class="bzcode">${esc(BZ.code)}</div></div>
+    ${BZ.room ? `<div class="bzjoin"><div><span>On phones go to</span><b>${url}</b><span>tap 📱 BUZZER, then type</span></div><div class="bzcode">${esc(BZ.code)}</div><div class="qrbox">${qrSvg(SITE + "/practice/?buzz=" + BZ.code)}<small>or scan to join</small></div></div>
       <p class="bzst">${BZ.status === "on" ? "🟢 Room open" : BZ.status === "error" ? "🔴 Can't connect (school Wi-Fi may block it)" : "🟡 Connecting…"} · <b>${c.n}</b> phone${c.n === 1 ? "" : "s"} joined${teams.length ? " · " + teams.map((t, i) => `${esc(t.name)}: ${c.per[i]}`).join(" · ") : ""}</p>
       <p class="hint">In <b>Which Line?</b> the buzzers open when the line finishes: the first team to tap the right letter scores, a wrong letter locks that team out. In <b>Team battle</b> press <b>⚡ Buzz in</b>: the first team to buzz plays next. Nicknames only; nothing is saved.</p>
       <div class="row"><button class="btn alt" id="bzNew">New code</button><button class="btn alt" id="bzOff">Turn buzzers off</button><button class="btn" id="bzDone">Done</button></div>`
