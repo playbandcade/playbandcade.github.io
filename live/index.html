@@ -558,7 +558,13 @@ function genLine(cfg, r, opts = {}){
     notes.forEach((e, i) => e.deg = degs[i]); syncTies(line);
     addMarks(cfg, line, r);
     if (!opts.anyHarmony && t < 59 && !harmonizable([line], cfg)) continue;   /* the backing must be able to fit every beat */
-    return line;
+    if (!opts.anyHarmony && !harmonizable([line], cfg)) chordToneFallback(line, cfg);   /* odd custom mixes: notes from the home chord only */
+    if (opts.anyHarmony || opts.raw) return line;
+    /* musical backing: of a few fitting lines, keep the one that needs the fewest chord changes inside a half bar */
+    const busy = L => { const segs = cfg.ts === "4/4" ? 2 : TS[cfg.ts].len; return harmonizeLines([L], cfg).filter(h => h.len < segs - 1e-9).length; };
+    let best = line, bb = busy(line);
+    for (let k = 0; k < 3 && bb > 0; k++){ const alt = genLine(cfg, r, {...opts, raw:true}); if (!alt || !harmonizable([alt], cfg)) continue; const b2 = busy(alt); if (b2 < bb){ best = alt; bb = b2; } }
+    return best;
   }
 }
 /* dynamics + articulations (optional): one dynamic per line (a second, different one halfway through a 4-bar line) */
@@ -580,6 +586,13 @@ function addMarks(cfg, line, r){
 }
 function attackSig(line){ return line.bars.map(b => b.ev.filter(e => !e.rest && !e.tc).map(e => e.start.toFixed(3)).join(',')).join('|'); }
 function lineNotes(line){ return line.bars.flatMap(b => b.ev.filter(e => !e.rest)); }
+/* last resort (odd builder mixes): every note from one chord (home chord, else V), stepping between its tones, ending on the lowest */
+function chordToneFallback(line, cfg){ const names = ["I","V","IV","vi"], ns = attacks(line);
+  for (const n of names){ const tones = []; for (let x = cfg.lo; x <= cfg.hi; x++) if (allowedDeg(x, cfg.scale) && TRIADS[n].includes(pcOf(x))) tones.push(x);
+    if (!tones.length) continue; if (cfg.leap < 2 || tones.length === 1){ ns.forEach(e => e.deg = tones[0]); syncTies(line); return line; }
+    let i = 0, dir = 1; ns.forEach((e, k) => { if (k === ns.length - 1){ e.deg = tones[0]; return; } e.deg = tones[i]; if (i + dir < 0 || i + dir >= tones.length || Math.abs(tones[i + dir] - tones[i]) > cfg.leap) dir = -dir; if (i + dir >= 0 && i + dir < tones.length && Math.abs(tones[i + dir] - tones[i]) <= cfg.leap) i += dir; });
+    syncTies(line); return line; }
+  ns.forEach(e => e.deg = cfg.lo); syncTies(line); return line; }
 /* attacks = notes you actually play (tie continuations are held, not played) */
 function attacks(line){ return line.bars.flatMap(b => b.ev.filter(e => !e.rest && !e.tc)); }
 /* tied notes share one pitch; a continuation with nothing tied into it becomes a normal note */
