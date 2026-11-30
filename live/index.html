@@ -293,6 +293,8 @@ body[data-zoom=max] .zoomx{display:flex}.zoomx{display:none;position:fixed;top:8
 .start .newbar{font-size:15px;color:#FFF6E4;background:#2C2E3A;border-radius:12px;padding:6px 12px;max-width:760px}.start .newbar b{font:10px PS2,monospace;background:#F06E5A;color:#181A22;border-radius:6px;padding:3px 6px;margin-right:6px}
 
 .tune th{font-size:13px!important}.tune .tone{font-size:13px!important}.tune .hint{font-size:17px;max-width:900px;text-align:center}
+
+.anyc{display:flex;gap:6px;align-items:center;background:var(--panel2);border-radius:12px;padding:4px 8px}.anyc b{font:10px PS2,monospace;color:var(--gold)}.anyc select{width:auto;min-height:40px}
 </style>
 </head>
 <body>
@@ -1629,16 +1631,28 @@ const TMET = {on:false, t:0, next:0, beat:0};
 function tmetTick(){ if (!TMET.on) return; const c = ac(), six = cfg.ts === "6/8" && cfg.c68 !== "two", q = six ? 20 / cfg.bpm : 60 / cfg.bpm; while (TMET.next < c.currentTime + .25){ const t = TMET.next, o = c.createOscillator(), g = c.createGain(), strong = TMET.beat % (six ? 6 : cfg.ts === "6/8" ? 2 : (TS[cfg.ts].n || 4)) === 0;
     o.type = "triangle"; o.frequency.value = strong ? 1760 : 1180; const v = (strong ? .5 : .32) * (cfg.volClick ?? 80) / 80; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + .06); o.connect(g).connect(AU.master); o.start(t); o.stop(t + .07); TMET.next += q; TMET.beat++; } }
 function tmetToggle(on){ TMET.on = on === undefined ? !TMET.on : on; clearInterval(TMET.t); if (TMET.on){ const c = ac(); TMET.next = c.currentTime + .1; TMET.beat = 0; TMET.t = setInterval(tmetTick, 50); tmetTick(); } const b = $("tmet"); if (b){ b.textContent = TMET.on ? "■ Click off" : "♩ Click on"; b.classList.toggle("alt", !TMET.on); } }
+/* ANY CHORD (TUNE tab): any root + type, spelled by letter, then transposed per family */
+const ANY_TYPES = {maj:{n:"Major", iv:[[0,0],[2,4],[4,7]]}, min:{n:"Minor", iv:[[0,0],[2,3],[4,7]]}, dom7:{n:"Dominant 7", iv:[[0,0],[2,4],[4,7],[6,10]]}, maj7:{n:"Major 7", iv:[[0,0],[2,4],[4,7],[6,11]]}, min7:{n:"Minor 7", iv:[[0,0],[2,3],[4,7],[6,10]]}, sus4:{n:"Sus 4", iv:[[0,0],[3,5],[4,7]]}, dim:{n:"Diminished", iv:[[0,0],[2,3],[4,6]]}, aug:{n:"Augmented", iv:[[0,0],[2,4],[4,8]]}};
+const ANY_ROOTS = ["C","Db","D","Eb","E","F","F#","Gb","G","Ab","A","Bb","B"];
+function anyTones(root, type){ const k = parseKey(root), T = ANY_TYPES[type] || ANY_TYPES.maj; return T.iv.map(([d, st]) => transKey(k, d, st)); }
+function accName(t){ return LET[t.l] + (t.a === 2 ? "𝄪" : t.a === -2 ? "𝄫" : t.a > 0 ? "♯" : t.a < 0 ? "♭" : ""); }
+function anyWritten(view, t){ const V = VIEWS[view]; return accName(transKey(t, V.d || 0, V.s || 0)); }
+function anyMidis(root, type){ const k = parseKey(root), T = ANY_TYPES[type] || ANY_TYPES.maj; let r = 12*4 + LSEMI[k.l] + k.a; while (r > 55) r -= 12; while (r < 46) r += 12; return T.iv.map(([d, st]) => r + st); }
 function tuneDraw(){
   setMsg("TUNE + CHORDS", state.tuneMsg || "Hold the note. Listen down to the lowest player, then match.");
-  CHORDS = tuneChords(); if (state.chord && !CHORDS[state.chord]) state.chord = null;
-  const n = TUNE_NOTES[state.tnote || "Bb"], ch = state.chord ? CHORDS[state.chord] : null, tp = state.chord ? tunePat(state.chord) : null, tsc = state.chord ? tuneScale(state.chord) : cfg.scale;
-  const off = state.toneOff || {}, famRow = ([v, who]) => ch ? `<tr><th>${who}</th>${ch.map((d, i) => `<td class="${off[i] ? "toff" : ""}">${nl(noteName(v, ((d - 1) % 7) + 1, cfg.key, tp))}</td>`).join("")}</tr>` : `<tr><th>${who}</th><td>${nl(n.w[v])}</td></tr>`;
-  const head = ch ? `<tr><th></th>${ch.map((d, i) => `<th><button type="button" class="tone ${off[i] ? "" : "on"}" data-tone="${i}" title="Leave this chord tone in or out">${off[i] ? "☐" : "☑"} ${["ROOT","3RD","5TH","7TH"][i]} · ${degLabel(((d - 1) % 7) + 1, "solfege", tsc)}</button></th>`).join("")}</tr>` : `<tr><th></th><th>PLAY</th></tr>`;
-  $("music").innerHTML = `<div class="tune"><table>${head}${FAMS.map(famRow).join("")}</table>
-    <p class="hint">${ch ? (() => { const P0 = tp || scaleOf(cfg.scale).pat, r = P0[(ch[0] - 1) % 7], th = P0[(ch[1] - 1) % 7], q = ((th - r) % 12 + 12) % 12; return `Balance like a pyramid: root loudest (low brass), 5th next, 3rd softest. This is a <b>${q === 4 ? "MAJOR" : "MINOR"} chord</b>: its 3rd sits a hair ${q === 4 ? "LOW" : "HIGH"} (players on the 3rd, ${q === 4 ? "lower" : "raise"} it slightly).`; })() : "Tuning tip: start soft, listen for the 'wobble' (beats) and move until it disappears."}</p></div>`;
+  CHORDS = tuneChords(); if (state.chord && state.chord !== "ANY" && !CHORDS[state.chord]) state.chord = null;
+  const any = state.chord === "ANY", aR = state.anyRoot || "Bb", aT = state.anyType || "maj", aTones = any ? anyTones(aR, aT) : null;
+  const n = TUNE_NOTES[state.tnote || "Bb"], ch = any ? aTones : state.chord ? CHORDS[state.chord] : null, tp = state.chord && !any ? tunePat(state.chord) : null, tsc = state.chord && !any ? tuneScale(state.chord) : cfg.scale;
+  const off = state.toneOff || {}, cell = (v, d) => any ? anyWritten(v, d) : noteName(v, ((d - 1) % 7) + 1, cfg.key, tp);
+  const famRow = ([v, who]) => ch ? `<tr><th>${who}</th>${ch.map((d, i) => `<td class="${off[i] ? "toff" : ""}">${nl(cell(v, d))}</td>`).join("")}</tr>` : `<tr><th>${who}</th><td>${nl(n.w[v])}</td></tr>`;
+  const head = ch ? `<tr><th></th>${ch.map((d, i) => `<th><button type="button" class="tone ${off[i] ? "" : "on"}" data-tone="${i}" title="Leave this chord tone in or out">${off[i] ? "☐" : "☑"} ${(aT === "sus4" && any ? ["ROOT","4TH","5TH"] : ["ROOT","3RD","5TH","7TH"])[i]}${any ? "" : " · " + degLabel(((d - 1) % 7) + 1, "solfege", tsc)}</button></th>`).join("")}</tr>` : `<tr><th></th><th>PLAY</th></tr>`;
+  let tip = "Tuning tip: start soft, listen for the 'wobble' (beats) and move until it disappears.";
+  if (ch && !any){ const P0 = tp || scaleOf(cfg.scale).pat, r = P0[(ch[0] - 1) % 7], th = P0[(ch[1] - 1) % 7], q = ((th - r) % 12 + 12) % 12; tip = `Balance like a pyramid: root loudest (low brass), 5th next, 3rd softest. This is a <b>${q === 4 ? "MAJOR" : "MINOR"} chord</b>: its 3rd sits a hair ${q === 4 ? "LOW" : "HIGH"} (players on the 3rd, ${q === 4 ? "lower" : "raise"} it slightly).`; }
+  if (any){ const iv = (ANY_TYPES[aT] || ANY_TYPES.maj).iv; const third = iv[1][1]; tip = `${ANY_TYPES[aT].n} chord on concert ${accName(parseKey(aR))}. Root loudest, 5th next${iv.length > 3 ? ", 7th softest" : ""}.${aT !== "sus4" ? ` The 3rd sits a hair ${third === 4 ? "LOW" : "HIGH"}${iv.length > 3 && iv[3][1] === 10 ? "; the minor 7th a little low" : ""}.` : ""}`; }
+  $("music").innerHTML = `<div class="tune"><table>${head}${FAMS.map(famRow).join("")}</table><p class="hint">${tip}</p></div>`;
   return `<span class="judge">${Object.keys(TUNE_NOTES).map(k => `<button class="btn ${state.tnote === k && !state.chord ? "" : "alt"}" data-tn="${k}">Concert ${keyLabel(k)}</button>`).join("")}</span>
     <span class="judge">${Object.keys(CHORDS).map(k => `<button class="btn ${state.chord === k ? "" : "alt"}" data-ch="${k}">${k}</button>`).join("")}</span>
+    <span class="judge anyc"><b>ANY CHORD</b><select id="anyRoot" aria-label="root (concert)">${ANY_ROOTS.map(r => `<option value="${r}" ${r === aR ? "selected" : ""}>${accName(parseKey(r))}</option>`).join("")}</select><select id="anyType" aria-label="chord type">${Object.keys(ANY_TYPES).map(t => `<option value="${t}" ${t === aT ? "selected" : ""}>${ANY_TYPES[t].n}</option>`).join("")}</select><button class="btn ${any ? "" : "alt"}" id="anyPlay">▶ Play</button></span>
     <button class="btn ${TMET.on ? "" : "alt"}" id="tmet" title="A click at the current tempo, on its own">${TMET.on ? "■ Click off" : "♩ Click on"}</button>
     <select id="tuneLen" aria-label="how long" style="width:auto">${[[4,"4 beats"],[8,"8 beats"],[16,"16 beats"],[60,"Hold (until Stop)"]].map(([v, l]) => `<option value="${v}" ${+v === +(state.tlen || 8) ? "selected" : ""}>${l}</option>`).join("")}</select>`;
 }
@@ -1766,6 +1780,11 @@ function bindCtl(){
     const c = ac(), dur = tlen() * 60 / cfg.bpm, ds = tuneChords()[state.chord], tp = tunePat(state.chord), root = droneMidi(((ds[0] - 1) % 7) + 1, tp) - 12, mids = ds.map((d, i) => { let m = droneMidi(((d - 1) % 7) + 1, tp); while (m <= root + (i ? 2 : -1)) m += 12; return i ? m : root; });
     const offT = state.toneOff || {}, keep = mids.filter((_, i) => !offT[i]); drone(keep.length ? keep : mids, c.currentTime + .1, dur, .2); cue(c.currentTime + .1 + dur, () => busy(false)); AU.raf = requestAnimationFrame(loop); });
   if ($("tmet")) $("tmet").onclick = () => tmetToggle();
+  const anySet = () => { state.anyRoot = $("anyRoot").value; state.anyType = $("anyType").value; };
+  if ($("anyRoot")) $("anyRoot").onchange = () => { anySet(); if (state.chord === "ANY") draw(); };
+  if ($("anyType")) $("anyType").onchange = () => { anySet(); state.toneOff = {}; if (state.chord === "ANY") draw(); };
+  if ($("anyPlay")) $("anyPlay").onclick = () => { stopAll(); anySet(); state.chord = "ANY"; state.tuneMsg = `${ANY_TYPES[state.anyType].n} chord on concert ${accName(parseKey(state.anyRoot))}: find your row. Tune the root, add the 5th, then the 3rd.`; draw(); busy(true);
+    const c = ac(), dur = tlen() * 60 / cfg.bpm, mids = anyMidis(state.anyRoot, state.anyType).map((m, i) => i ? m : m - 12), offT = state.toneOff || {}, keep = mids.filter((_, i) => !offT[i]); drone(keep.length ? keep : mids, c.currentTime + .1, dur, .2); cue(c.currentTime + .1 + dur, () => busy(false)); AU.raf = requestAnimationFrame(loop); };
   document.querySelectorAll("[data-tone]").forEach(b => b.onclick = () => { const i = +b.dataset.tone; state.toneOff = {...(state.toneOff || {}), [i]: !(state.toneOff || {})[i]}; draw(); });
 }
 /* climb: line on every ladder note, gap bars between, one continuous take */
