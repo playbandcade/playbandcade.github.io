@@ -98,7 +98,7 @@ body.fs main{grid-template-columns:minmax(0,1fr);padding-top:6px}body.fs .rail,b
 @keyframes nn{0%{transform:scale(1.25);box-shadow:0 0 0 8px var(--coral)}100%{transform:scale(1);box-shadow:0 0 0 0 transparent}}
 .notes .fam.perc b{font-size:24px}
 .cards{display:grid;gap:8px}
-.card{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;background:var(--panel);border-radius:18px;padding:0 12px;border:3px solid transparent}
+.card{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;background:var(--panel);border-radius:18px;padding:4px 10px;border:3px solid transparent}
 .card .L{font:400 52px Lilita,sans-serif;text-align:center}
 .card svg{max-height:calc((var(--mh,calc(100vh - 330px)) - 40px) / 3)!important}
 .card.ok{background:var(--green);border-color:var(--gold)}.card.no{opacity:.4}
@@ -344,7 +344,7 @@ function viewOctave(view, concert, lo, hi, scale){
 }
 
 /* ---------- rhythm vocabulary ---------- */
-const DUR = {w:4, dh:3, h:2, dq:1.5, q:1, "8":0.5, "16":0.25, t:1/3};
+const DUR = {w:4, dh:3, h:2, dq:1.5, q:1, d8:0.75, "8":0.5, "16":0.25, t:1/3};
 const RHY_SIMPLE = {
   q:  {label:"Quarter notes", cells:["q"], len:1, w:3},
   qr: {label:"Quarter rests", cells:["qr"], len:1, w:1.1, rest:true},
@@ -357,6 +357,7 @@ const RHY_SIMPLE = {
   dq: {label:"Dotted quarter + eighth", cells:["dq 8"], len:2, w:2},
   s:  {label:"Sixteenths", cells:["16 16 16 16","8 16 16","16 16 8"], len:1, w:2.4},
   sy: {label:"Syncopation (eighth–quarter–eighth)", cells:["8 q 8"], len:2, w:1.6},
+  ss: {label:"16th syncopation (notes on e + a)", cells:["16 8 16","16r 16 8","16r 16 16 16","d8 16","16 d8","16r 8 16"], len:1, w:2.2},
   t3: {label:"Triplets", cells:["t t t"], len:1, w:1.8}
 };
 const RHY_68 = {
@@ -409,7 +410,7 @@ function genBar(cfg, r, isFirst, isLast){
     while (pos < T.len - endLen - 1e-9){
       const opts = ids.filter(id => canStart(cfg.ts, V[id].len, pos, T.len - endLen) && !(V[id].rest && (lastRest || (isFirst && pos === 0))));
       if (!opts.length){ ok = false; break; }
-      const id = pickW(opts, opts.map(o => V[o].w * (o === cfg.focus ? 1.6 : 1)), r);
+      const id = pickW(opts, opts.map(o => V[o].w * (o === cfg.focus ? (cfg.focusW || 1.6) : 1)), r);
       const cs = V[id].cells[Math.floor(r()*V[id].cells.length)];
       cells.push({id, t:cs, len:V[id].len, start:pos}); pos += V[id].len; lastRest = !!V[id].rest;
     }
@@ -894,6 +895,8 @@ function renderMusic(staves, o = {}){
     return {arr, cum, nat: padL + cum[cum.length - 1] + padR, acc0: acc.has(0) ? 1.3*SP : 0};
   });
   BL.forEach(x => x.nat += x.acc0);
+  /* Tyler: every bar the same width (also across the Which Line cards via o.natMin) */
+  if (o.equal !== false){ const m = Math.max(o.natMin || 0, ...BL.map(x => x.nat)); BL.forEach(x => { const inner = x.cum[x.cum.length - 1], tgt = inner + (m - x.nat); if (inner > 0) x.cum = x.cum.map(c => c * tgt / inner); x.nat = m; }); renderMusic.lastNat = m; }
   const natSum = (b0, b1) => BL.slice(b0, b1).reduce((a, x) => a + x.nat, 0);
   /* pick bars-per-line so the music is as big as possible on this screen */
   let per = o.per || (cfg.per !== "auto" ? Math.min(nb, +cfg.per) : 0);
@@ -954,7 +957,7 @@ function renderMusic(staves, o = {}){
         /* beam groups */
         const groups = []; let cur = null;
         ev.forEach((e, i) => {
-          const bm = !e.rest && (e.tok === "8" || e.tok === "16" || e.tok === "t");
+          const bm = !e.rest && (e.tok === "8" || e.tok === "16" || e.tok === "d8" || e.tok === "t");
           const beat = Math.floor((e.start + 1e-6) / T.beat);
           if (bm && cur && cur.beat === beat && cur.last === i - 1){ cur.idx.push(i); cur.last = i; }
           else if (bm){ cur = {beat, idx:[i], last:i}; groups.push(cur); } else cur = null;
@@ -998,13 +1001,13 @@ function renderMusic(staves, o = {}){
           if (e.art){ const below = u, onLine = (p.dia - MID[clef]) % 2 === 0, gap = e.art === "acc" ? 1.25*SP : (onLine ? 1.0*SP : 0.9*SP);
             r += `<text x="${x + hw/2}" y="${below ? p.y + gap : p.y - gap}" fill="${col}" class="nh art">${e.art === "acc" ? (below ? GL.accB : GL.accA) : (below ? GL.stB : GL.stA)}</text>`; }
           if (false && head === GL.black) r += `<circle cx="${x + .42*SP}" cy="${p.y - .06*SP}" r="${.12*SP}" class="pupil"/><circle cx="${x + .78*SP}" cy="${p.y - .06*SP}" r="${.12*SP}" class="pupil"/>`;
-          if (e.tok === "dh" || e.tok === "dq"){ const onLine = perc || ((p.dia - MID[clef]) % 2 === 0); r += `<text x="${x + hw + .45*SP}" y="${p.y - (onLine ? SP/2 : 0)}" fill="${col}" class="nh">${GL.dot}</text>`; }
+          if (e.tok === "dh" || e.tok === "dq" || e.tok === "d8"){ const onLine = perc || ((p.dia - MID[clef]) % 2 === 0); r += `<text x="${x + hw + .45*SP}" y="${p.y - (onLine ? SP/2 : 0)}" fill="${col}" class="nh">${GL.dot}</text>`; }
           if (e.tok !== "w"){
             const g = inBeam.get(i), len = 3.4*SP;
             const end = g ? g.by : (u ? p.y - len : p.y + len);
             if (u) r += `<rect x="${x + hw - sw}" y="${Math.min(end, p.y)}" width="${sw}" height="${Math.abs(p.y - .15*SP - end)}" fill="${col}" class="stem"/>`;
             else r += `<rect x="${x}" y="${p.y + .15*SP}" width="${sw}" height="${Math.abs(end - p.y - .15*SP)}" fill="${col}" class="stem"/>`;
-            if (!g && (e.tok === "8" || e.tok === "16")) r += `<text x="${u ? x + hw - sw : x}" y="${end}" fill="${col}" class="nh">${e.tok === "8" ? (u ? GL.f8u : GL.f8d) : (u ? GL.f16u : GL.f16d)}</text>`;
+            if (!g && (e.tok === "8" || e.tok === "16" || e.tok === "d8")) r += `<text x="${u ? x + hw - sw : x}" y="${end}" fill="${col}" class="nh">${e.tok !== "16" ? (u ? GL.f8u : GL.f8d) : (u ? GL.f16u : GL.f16d)}</text>`;
           }
           out += `<g class="ev" data-k="${key}">${r}</g>`;
           /* rows: clear of the staff (rule 68) */
@@ -1020,11 +1023,12 @@ function renderMusic(staves, o = {}){
           const bc = noteColor(ev[g.idx[0]].deg ?? 1);
           const bk = g.idx.map(i => `${st.tag ?? si}-${b}-${i}`).join(" ");
           out += `<rect x="${a}" y="${by}" width="${z - a}" height="${th}" fill="${cfg.palette === "rainbow" ? inkColor() : bc}" class="beam" data-bk="${bk}"/>`;
-          for (let j = 0; j + 1 < g.idx.length; j++){
-            if (ev[g.idx[j]].tok === "16" && ev[g.idx[j+1]].tok === "16"){
-              const yy = g.up ? by + .78*SP : by - .78*SP;
-              out += `<rect x="${xs[j]}" y="${yy}" width="${xs[j+1] - xs[j] + sw}" height="${th}" fill="${cfg.palette === "rainbow" ? inkColor() : bc}" class="beam" data-bk="${bk}"/>`;
-            }
+          const yy = g.up ? by + .78*SP : by - .78*SP, bfill = cfg.palette === "rainbow" ? inkColor() : bc, is16 = j => ev[g.idx[j]] && ev[g.idx[j]].tok === "16";
+          for (let j = 0; j < g.idx.length; j++){ if (!is16(j)) continue;
+            if (j + 1 < g.idx.length && is16(j + 1)) out += `<rect x="${xs[j]}" y="${yy}" width="${xs[j+1] - xs[j] + sw}" height="${th}" fill="${bfill}" class="beam" data-bk="${bk}"/>`;
+            else if (!(j > 0 && is16(j - 1))){ /* lone 16th in a beam group: partial beam (stub) pointing into the group */
+              const st = Math.min(1.1*SP, Math.abs((j + 1 < g.idx.length ? xs[j+1] : xs[j-1]) - xs[j]) * .5), toRight = j === 0;
+              out += `<rect x="${toRight ? xs[j] : xs[j] - st + sw}" y="${yy}" width="${st}" height="${th}" fill="${bfill}" class="beam" data-bk="${bk}"/>`; }
           }
           if (ev[g.idx[0]].tok === "t") out += `<text x="${(a + z) / 2}" y="${g.up ? by - .55*SP : by + th + 1.35*SP}" class="mg tup">${GL.t3}</text>`;
         });
@@ -1039,6 +1043,7 @@ function renderMusic(staves, o = {}){
     if (staves.length > 1) out += `<rect x="${x0 - 14}" y="${sysTop + 3.4*SP}" width="5" height="${y - sysTop - 6.6*SP}" class="brk"/>`;
     y += 0.8*SP;
   }
+  if (o.crop && nsys === 1 && staves.length === 1){ const perc = staves[0].view === "perc", y0 = (perc ? 1.4 : 0.9) * SP, y1 = y - (perc ? 1.2 : 0.4) * SP; return `<svg viewBox="0 ${y0} ${W} ${y1 - y0}" role="img" aria-label="music">${out}</svg>`; }
   return `<svg viewBox="0 -10 ${W} ${y + 10}" role="img" aria-label="music">${out}</svg>`;
 }
 
@@ -1240,7 +1245,8 @@ function teamName(i){ return teams[i] ? teams[i].name : `Team ${i + 1}`; }
 function subName(i){ const S = SUBS[i]; return `${S.id} ${S.stage} · ${S.n}`; }
 function lvlText(){ return `${cfg.custom ? "CUSTOM · " + describeShort() : subName(cfg.lv)} · ${cfg.ts} · ♩ ${cfg.bpm}`; }
 function describeShort(){ const V = vocab(cfg.ts); return cfg.rhythms.map(id => V[id] ? V[id].label.toLowerCase() : id).slice(0, 3).join(", ") + (cfg.rhythms.length > 3 ? "…" : ""); }
-function cardSvg(L, i){ const sv = [cfg.labels, cfg.counts, cfg.faces]; cfg.labels = "none"; cfg.counts = false; try { return renderMusic([{line:L, view:cfg.view, key:cfg.key, tag:"c" + i}], {per: L.bars.length}); } finally { [cfg.labels, cfg.counts, cfg.faces] = sv; } }
+function cardSvg(L, i, natMin){ const sv = [cfg.labels, cfg.counts, cfg.faces]; cfg.labels = "none"; cfg.counts = false; try { return renderMusic([{line:L, view:cfg.view, key:cfg.key, tag:"c" + i}], {per: L.bars.length, natMin, crop:true}); } finally { [cfg.labels, cfg.counts, cfg.faces] = sv; } }
+function cardsNat(cards){ return Math.max(...cards.map((L, i) => { cardSvg(L, i); return renderMusic.lastNat || 0; })); }
 function fitMusic(){ const w = $("musicWrap"); if (!w) return 500; const top = w.getBoundingClientRect().top + window.scrollY, ctl = Math.max(110, ($("ctl").offsetHeight || 0) + 40);
   const avail = Math.max(220, window.innerHeight - top - ctl - 8); document.documentElement.style.setProperty("--mh", avail + "px"); return avail; }
 const ROUNDS_TXT = () => cfg.rounds ? `/${cfg.rounds}` : "";
@@ -1356,7 +1362,7 @@ function draw(){
   } else if (mode === "copycat"){
     const S = state.set;
     setMsg(state.revealed ? `ANSWER: LINE ${"ABC"[S.answer]}` : "WHICH LINE IS PLAYING?", state.revealed ? "Now everyone plays it together." : (cfg.answer === "buzz" ? "Teams buzz in with their number key." : "Hands up: 1, 2 or 3 fingers for line A, B or C."));
-    $("music").innerHTML = `<div class="cards">${S.cards.map((L, i) => `<div class="card ${state.revealed ? (i === S.answer ? "ok" : "no") : ""}"><div class="L"><small>LINE</small>${"ABC"[i]}</div>${cardSvg(L, i)}</div>`).join("")}</div>`;
+    const nm = cardsNat(S.cards); $("music").innerHTML = `<div class="cards">${S.cards.map((L, i) => `<div class="card ${state.revealed ? (i === S.answer ? "ok" : "no") : ""}"><div class="L"><small>LINE</small>${"ABC"[i]}</div>${cardSvg(L, i, nm)}</div>`).join("")}</div>`;
     html = `<button class="btn" data-go id="ccplay">Play ▶</button><button class="btn alt" id="reveal" ${state.played && !state.revealed ? "" : "disabled"}>Reveal</button>
       <button class="btn alt" data-go id="together" ${state.revealed ? "" : "disabled"}>Everyone plays it</button><button class="btn alt" data-go id="ccnext">Next ↻</button>`;
   } else if (mode === "duet"){
@@ -1531,7 +1537,7 @@ function buildDialog(){
   <div class="grid">
    <fieldset><legend>Rhythm</legend>
     <label>Time signature ${sel("o_ts", [["2/4","2/4"],["3/4","3/4"],["4/4","4/4"],["6/8","6/8"]], cfg.ts)}</label>
-    <label>Bars per line ${sel("o_bars", [[1,"1 bar"],[2,"2 bars"],[4,"4 bars"]], cfg.bars)}</label>
+    <label>Bars per line ${sel("o_bars", [[1,"1 bar"],[2,"2 bars"],[4,"4 bars"],[8,"8 bars"]], cfg.bars)}</label>
     <label>Tempo <input type="range" id="o_bpm" min="40" max="160" step="2" value="${cfg.bpm}"> <output id="o_bpmv">${cfg.bpm}</output> <small>${cfg.ts === "6/8" ? "dotted quarters" : "quarter notes"} per minute</small></label>
     <div class="cks">${Object.keys(V).map(id => chk("rhy", id, V[id].label, cfg.rhythms.includes(id))).join("")}</div>
    </fieldset>
@@ -1616,7 +1622,7 @@ Request: """${text.replace(/"""/g, "")}"""`;
 function parseLocal(t){
   const s = t.toLowerCase(), p = {};
   const ts = s.match(/\b([2346])\s*\/\s*([48])\b/); if (ts && TS[`${ts[1]}/${ts[2]}`]) p.ts = `${ts[1]}/${ts[2]}`;
-  const bars = s.match(/\b([124])\s*(bars?|measures?)\b/); if (bars) p.bars = +bars[1];
+  const NW = {one:1, two:2, four:4, eight:8}, bars = s.match(/\b([1248]|one|two|four|eight)\s*(bars?|measures?)\b/); if (bars) p.bars = NW[bars[1]] || +bars[1];
   const bpm = s.match(/\b(\d{2,3})\s*(bpm|beats)/); if (bpm) p.bpm = +bpm[1];
   const key = s.match(/\b(?:concert\s+|in\s+)?(b|e|a)\s*(flat|b|♭)\b|\bin\s+(f|c)\b|\bconcert\s+(f|c)\b/);
   if (key) p.key = key[1] ? key[1].toUpperCase() + "b" : (key[3] || key[4]).toUpperCase();
@@ -1631,7 +1637,11 @@ function parseLocal(t){
     if (/quarter/.test(s.replace(/dotted quarter/g, ""))) R.push("q");
     if (/eighth|8th/.test(s)) R.push("e"); if (/off.?beat|eighth rest/.test(s)) R.push("er"); if (/half/.test(s) && !/dotted half/.test(s)) R.push("h");
     if (/dotted half/.test(s)) R.push("dh"); if (/whole/.test(s)) R.push("w"); if (/dotted quarter/.test(s)) R.push("dq");
-    if (/sixteenth|16th/.test(s)) R.push("s"); if (/syncopat/.test(s)) R.push("sy"); if (/triplet/.test(s)) R.push("t3");
+    const six = /sixteenth|16th|\b16s\b/.test(s), syn = /syncopat|off.?beat 16|on the e|on e and a|e and a|\be\b.*\ba\b/.test(s);
+    if (six && syn){ R.push("ss", "s"); p.focus = "ss"; p.focusW = /complex|hard|advanced|tricky|lots|focus/.test(s) ? 6 : 4; if (/eighth|8th/.test(s.replace(/sixteenth|16th/g, ""))) R.push("e"); }
+    else { if (six) R.push("s"); if (syn){ R.push("sy"); if (!R.includes("er")) R.push("er"); p.focus = "sy"; } }
+    if (/triplet/.test(s)) R.push("t3");
+    if (!p.focus){ const fm = s.match(/focus(?:ing|sed|ed)? on ([a-z0-9 ]+)/); if (fm){ const w = fm[1]; const m = [["dotted quarter","dq"],["sixteenth","s"],["16th","s"],["triplet","t3"],["off","er"],["eighth","e"],["half","h"],["quarter","q"]].find(([k]) => w.includes(k)); if (m && R.includes(m[1])){ p.focus = m[1]; p.focusW = 4; } } }
     if (/\brests?\b/.test(s) && !R.includes("er")) R.push("qr");
   }
   if (R.length) p.rhythms = R;
@@ -1652,7 +1662,7 @@ function applyPatch(p){
   const n = {}, ok = (v, list) => list.includes(v);
   if (ok(p.ts, Object.keys(TS))) n.ts = p.ts;
   const ts = n.ts || cfg.ts;
-  if (ok(+p.bars, [1,2,4])) n.bars = +p.bars;
+  if (ok(+p.bars, [1,2,4,8])) n.bars = +p.bars;
   if (+p.bpm >= 40 && +p.bpm <= 160) n.bpm = Math.round(+p.bpm);
   if (Array.isArray(p.rhythms)){ const V = vocab(ts), r = p.rhythms.filter(id => V[id]); if (r.some(id => !V[id].rest)) n.rhythms = r; }
   if (n.ts && !n.rhythms && n.ts !== cfg.ts){ const V = vocab(ts); n.rhythms = Object.keys(V).filter(id => !V[id].rest).slice(0, 3); }
@@ -1668,7 +1678,7 @@ function applyPatch(p){
   if (Array.isArray(p.hows)){ const h = p.hows.filter(x => HOWS[x]); if (h.length) n.hows = h; }
   if (!Object.keys(n).length && !ok(p.mode, Object.keys(MODES))) return false;
   if (n.ts === "6/8" && !n.bpm && cfg.bpm > 80) n.bpm = 60; if (n.ts && n.ts !== "6/8" && cfg.ts === "6/8" && !n.bpm) n.bpm = 92;
-  Object.assign(cfg, n); cfg.custom = true; cfg.focus = null;
+  Object.assign(cfg, n); cfg.custom = true; { const V = vocab(cfg.ts); cfg.focus = p.focus && V[p.focus] && cfg.rhythms.includes(p.focus) ? p.focus : null; cfg.focusW = cfg.focus ? Math.min(8, Math.max(1, +p.focusW || 4)) : null; }
   if ((cfg.hi - cfg.lo) < 2) cfg.hi = Math.min(8, cfg.lo + 2);
   if (ok(p.mode, Object.keys(MODES))){ mode = p.mode; if (["together","duet","battle"].includes(mode)) cfg.playStyle = styleOfMode(mode); }
   save(); newGame(); return true;
