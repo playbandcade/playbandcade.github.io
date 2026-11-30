@@ -336,6 +336,7 @@ function genLine(cfg, r, opts = {}){
     const degs = walk(notes.length, cfg.lo, cfg.hi, cfg.leap, r, opts.start ?? cfg.lo, opts.end ?? cfg.lo, cfg.scale);
     notes.forEach((e, i) => e.deg = degs[i]);
     addMarks(cfg, line, r);
+    if (!opts.anyHarmony && t < 59 && !harmonizable([line], cfg)) continue;   /* the backing must be able to fit every beat */
     return line;
   }
 }
@@ -413,7 +414,9 @@ function copycatSet(cfg, r){
 /* Duet: B moves when A holds, holds when A moves; B sits on a chord tone at or below A */
 const CHORD = {1:[1,3,5], 3:[1,3,5], 5:[1,3,5], 2:[5,7,2], 4:[4,6,1], 6:[4,6,1], 7:[5,7,2]};
 function soundingAt(line, barIdx, pos){ const ev = line.bars[barIdx].ev; let cur = null; ev.forEach(e => { if (e.start <= pos + 1e-9 && !e.rest) cur = e; if (e.start <= pos + 1e-9 && e.rest) cur = (e.start + e.dur > pos + 1e-9) ? null : cur; }); return cur; }
-function genDuet(cfg, r){
+/* Split parts: retry until one chord can hold A + B on every beat (no clashes with the backing music) */
+function genDuet(cfg, r){ let d = null; for (let t = 0; t < 60; t++){ d = genDuet1(cfg, r); if (harmonizable([d.A, d.B], cfg)) return d; } return d; }
+function genDuet1(cfg, r){
   const A = genLine(cfg, r), V = vocab(cfg.ts), T = TS[cfg.ts];
   const busy = id => /16|8 8|8r|8 q|q 8/.test(V[id].cells[0]);
   const longIds = cfg.rhythms.filter(id => V[id] && !V[id].rest && !busy(id));
@@ -480,6 +483,64 @@ const PATHS = {
   step:  {label:"Up a step: B♭ → C → D (hard for E♭ instruments)", keys:["Bb","C","D"]},
   down:  {label:"Down the circle: B♭ → F → C", keys:["Bb","F","C"]}
 };
+
+/* ---------- harmony: chords that fit EVERY note sounding on every beat (shared by the backing music + the tests) ---------- */
+const TRIADS = {I:[1,3,5], ii:[2,4,6], iii:[3,5,7], IV:[4,6,1], V:[5,7,2], vi:[6,1,3]};
+const TRIAD_ROOT = {I:1, ii:2, iii:3, IV:4, V:5, vi:6};
+const pcOf = d => ((d - 1) % 7 + 7) % 7 + 1;
+/* minor: no ii° (diminished) as a band chord; harmonic minor also drops the augmented III */
+function chordsFor(scale){ if (scale === "harm") return ["I","IV","V","vi"]; if (scaleOf(scale).minor) return ["I","iii","IV","V","vi"]; return ["I","ii","iii","IV","V","vi"]; }
+/* the scale a chord is built from: the line's own scale; natural minor raises the 7th in V only when the line doesn't play ti/sol-natural there */
+function chordPatFor(name, scale, spanPcs){ const S = scaleOf(scale); if (!S.minor) return MAJ; if (scale === "harm") return SCALES.harm.pat; return name === "V" && !(spanPcs && spanPcs.has(7)) ? SCALES.harm.pat : SCALES.minor.pat; }
+const HPREF = {I:.35, V:.25, IV:.2, vi:.08, ii:.05, iii:.03};
+function soundingPcs(lines, b, p){ return new Set(lines.flatMap(L => L.bars[b].ev.filter(e => !e.rest && e.start <= p + 1e-9 && e.start + e.dur > p + 1e-9).map(e => pcOf(e.deg)))); }
+/* notes the chord on beat p must hold: everything sounding ON the beat + any long note (a beat or more) that starts inside it (syncopation) */
+function reqPcs(lines, b, p, bu){ const s = soundingPcs(lines, b, p); lines.forEach(L => L.bars[b].ev.forEach(e => { if (!e.rest && e.start > p + 1e-9 && e.start < p + bu - 1e-9 && e.dur >= bu - 1e-9) s.add(pcOf(e.deg)); })); return s; }
+/* lines = every pitched line the band plays at once (Split parts = A and B). Harmonic rhythm: one chord per half bar (4/4) or bar;
+   if no chord fits every beat of that span, one chord per beat. Returns [{bar,start,len,chord,pat}] */
+function harmonizeLines(lines, cfg){
+  const T = TS[cfg.ts], bu = T.beat, seg = cfg.ts === "4/4" ? 2 : T.len, nb = lines[0].bars.length, out = [], names = chordsFor(cfg.scale);
+  const pcsIn = (b, s0, len) => new Set(lines.flatMap(L => L.bars[b].ev.filter(e => !e.rest && e.start < s0 + len - 1e-9 && e.start + e.dur > s0 + 1e-9).map(e => pcOf(e.deg))));
+  const push = (b, s0, len, chord) => out.push({bar:b, start:s0, len, chord, pat: chordPatFor(chord, cfg.scale, pcsIn(b, s0, len))});
+  const all = new Set(lines.flatMap(L => lineNotes(L).map(e => pcOf(e.deg))));
+  if (all.size === 1){ /* one repeated note (Note Ladder): cycle the chords that contain it, home chord first and last */
+    const pc = [...all][0], has = ["I","V","IV","vi","ii","iii"].filter(n => names.includes(n) && TRIADS[n].includes(pc));
+    const seq = [has[0], has[1] || has[0], has[2] || has[1] || has[0], has[0]], per = Math.max(1, Math.round(T.len / seg)), total = nb * per; let n = 0;
+    for (let b = 0; b < nb; b++) for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){ push(b, s0, seg, n === total - 1 ? seq[0] : seq[Math.floor(n / per) % seq.length]); n++; }
+    return out;
+  }
+  const fits = (name, req) => [...req].every(pc => TRIADS[name].includes(pc));
+  let prev = null;
+  const best = (cands, b, s0, len, isFirst, isLast, isPen) => {
+    const notes = lines.flatMap(L => L.bars[b].ev.filter(e => !e.rest && e.start < s0 + len - 1e-9 && e.start + e.dur > s0 + 1e-9));
+    let bn = cands[0], bs = -1e9;
+    for (const name of cands){
+      let sc = HPREF[name];
+      notes.forEach(e => { const on = Math.max(e.start, s0), w = Math.min(e.start + e.dur, s0 + len) - on; sc += TRIADS[name].includes(pcOf(e.deg)) ? w * .5 : -w * .5; });
+      if (isFirst || isLast) sc += name === "I" ? 3 : 0;
+      if (isPen && name === "V") sc += .8;
+      if (name === prev) sc += .15;
+      if (sc > bs){ bs = sc; bn = name; }
+    }
+    return bn;
+  };
+  for (let b = 0; b < nb; b++) for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){
+    const ps = []; for (let p = s0; p < s0 + seg - 1e-9; p += bu) ps.push(p);
+    const reqs = ps.map(p => reqPcs(lines, b, p, bu));
+    const isFirst = b === 0 && s0 === 0, isLast = b === nb - 1 && s0 + seg >= T.len - 1e-9, isPen = !isLast && (b === nb - 1 || (b === nb - 2 && s0 + seg >= T.len - 1e-9));
+    const cands = names.filter(n => reqs.every(r => fits(n, r)));
+    const endsDo = isLast && lines.every(L => { const ns = lineNotes(L); return ns.length && pcOf(ns[ns.length - 1].deg) === 1; });
+    if (cands.length && !(endsDo && !cands.includes("I") && ps.length > 1)){ prev = best(cands, b, s0, seg, isFirst, isLast, isPen); push(b, s0, seg, prev); continue; }
+    ps.forEach((p, i) => { let c2 = names.filter(n => fits(n, reqs[i])); if (!c2.length) c2 = names;
+      prev = best(c2, b, p, bu, isFirst && i === 0, isLast && i === ps.length - 1, isPen && i === ps.length - 1); push(b, p, bu, prev); });
+  }
+  return out;
+}
+/* every beat: can ONE allowed chord hold all the notes sounding there? (used to keep Split-parts B consonant with A) */
+/* concert MIDI of a chord's root, 3rd, 5th (near octave 4) — the backing plays exactly these */
+function chordMidisOf(ch, key, scale){ const k = concertTonicKey(key, scale), P = ch.pat || MAJ; return TRIADS[ch.chord].map(d => 12*4 + LSEMI[k.l] + k.a + P[d - 1] + (d < TRIAD_ROOT[ch.chord] ? 12 : 0)); }
+function harmonizable(lines, cfg){ const T = TS[cfg.ts], names = chordsFor(cfg.scale);
+  for (let b = 0; b < lines[0].bars.length; b++) for (let p = 0; p < T.len - 1e-9; p += T.beat){ const r = reqPcs(lines, b, p, T.beat); if (!names.some(n => [...r].every(pc => TRIADS[n].includes(pc)))) return false; } return true; }
 </script>
 <script>const base={key:"Bb", ccKind:"mix", focus:null};
 const LEVELS=[
@@ -509,43 +570,12 @@ const SUBS = LEVELS.flatMap((L, i) => {
 const BUS = {node:null};
 function bus(){ const c = ac(); if (!BUS.node){ BUS.node = c.createGain(); BUS.node.connect(AU.master); } BUS.node.gain.value = (cfg.musicVol ?? 60) / 100; return BUS.node; }
 
-/* --- harmony that fits the generated line: I, IV, V, vi, ii per half bar (4/4) or per bar --- */
-const CH = {I:[1,3,5], ii:[2,4,6], iii:[3,5,7], IV:[4,6,1], V:[5,7,2], vi:[6,1,3]};
-const CHROOT = {I:1, ii:2, iii:3, IV:4, V:5, vi:6};
-/* one repeated note (Note Ladder rhythm lines): cycle the diatonic chords that CONTAIN that note, home chord first and last */
-const ROOTNAME = {1:"I", 2:"ii", 3:"iii", 4:"IV", 5:"V", 6:"vi"};
-function ladderChords(d){ const pc = ((d - 1) % 7 + 7) % 7 + 1; const roots = [pc, ((pc - 3 + 7) % 7) + 1, ((pc - 5 + 7) % 7) + 1].map(r => r === 7 ? null : ROOTNAME[r]).filter(Boolean);
-  const home = roots.includes("I") ? "I" : roots[0]; const others = roots.filter(r => r !== home); return [home, others[0] || home, others[1] || others[0] || home, home]; }
-function harmonize(line){
-  const T = TS[cfg.ts], seg = cfg.ts === "4/4" ? 2 : T.len, out = [];
-  const degs = new Set(line.bars.flatMap(b => b.ev.filter(e => !e.rest).map(e => ((e.deg - 1) % 7 + 7) % 7 + 1)));
-  if (degs.size === 1){ const seq = ladderChords([...degs][0]); let n = 0; const total = line.bars.length * Math.round(T.len / seg);
-    line.bars.forEach((bar, b) => { for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){ const last = n === total - 1; out.push({bar:b, start:s0, len:seg, chord: last ? seq[0] : seq[Math.floor(n / Math.max(1, Math.round(T.len / seg))) % seq.length]}); n++; } }); return out; }
-  const nb = line.bars.length;
-  line.bars.forEach((bar, b) => {
-    for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){
-      const notes = bar.ev.filter(e => !e.rest && e.start < s0 + seg - 1e-9 && e.start + e.dur > s0 + 1e-9);
-      const isFirst = b === 0 && s0 === 0, isLast = b === nb - 1 && s0 + seg >= T.len - 1e-9;
-      const isPen = !isLast && ((b === nb - 1) || (b === nb - 2 && s0 + seg >= T.len - 1e-9 && seg === T.len));
-      let best = "I", bs = -1;
-      for (const name of Object.keys(CH)){
-        let sc = {I:.35, V:.25, IV:.2, vi:.08, ii:.05, iii:.03}[name];
-        notes.forEach(e => { const pc = ((e.deg - 1) % 7 + 7) % 7 + 1, on = Math.max(e.start, s0), w = Math.min(e.start + e.dur, s0 + seg) - on;
-          const strong = Math.abs(e.start - s0) < 1e-9 ? 1.6 : 1; sc += CH[name].includes(pc) ? w * strong : -w * .7 * strong; });
-        const fitsI = notes.every(e => CH.I.includes(((e.deg - 1) % 7 + 7) % 7 + 1));
-        if (isFirst || isLast) sc += name === "I" ? (fitsI ? 3 : .3) : (fitsI ? -3 : 0);
-        if (isPen && name === "V") sc += .6;
-        if (sc > bs){ bs = sc; best = name; }
-      }
-      out.push({bar:b, start:s0, len:seg, chord:best});
-    }
-  });
-  return out;
-}
-/* chords use the line's scale; in minor the V chord takes the raised 7th (harmonic minor), as bands play it */
-function chordPat(name){ const S = scaleOf(cfg.scale); if (!S.minor) return MAJ; return name === "V" ? SCALES.harm.pat : SCALES.minor.pat; }
-function chordMidis(name, key, around){ const k = concertTonicKey(key, cfg.scale), P = chordPat(name); return CH[name].map(d => { let m = 12*4 + LSEMI[k.l] + k.a + P[d - 1]; while (m < around - 6) m += 12; while (m > around + 5) m -= 12; return m; }).sort((a, b) => a - b); }
-function rootMidi(name, key, lo = 34){ const k = concertTonicKey(key, cfg.scale); let m = 12 + LSEMI[k.l] + k.a + chordPat(name)[CHROOT[name] - 1]; while (m < lo) m += 12; return m; }
+/* --- harmony that fits EVERY line the band plays (core.js harmonizeLines): chord per half bar / bar, or per beat where needed --- */
+function harmonize(lines){ return harmonizeLines(Array.isArray(lines) ? lines : [lines], cfg); }
+/* chord object {chord, pat} -> concert MIDI voicing near `around`, root, fifth */
+function chordMidis(ch, key, around){ return chordMidisOf(ch, key, cfg.scale).map(m => { while (m < around - 6) m += 12; while (m > around + 5) m -= 12; return m; }).sort((a, b) => a - b); }
+function rootMidi(ch, key, lo = 34){ let m = chordMidisOf(ch, key, cfg.scale)[0] - 48; while (m < lo) m += 12; return m; }
+function fifthOf(ch, key){ const t = chordMidisOf(ch, key, cfg.scale); return t[2] - t[0]; }   /* 7 for major/minor triads; never assume */
 
 /* --- voices (Web Audio; same recipes as the pipeline, simplified) --- */
 function v_tone(t, m, d, type, v, lp){ const c = ac(), o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(mf(m), t);
@@ -617,12 +647,15 @@ const BACKING = {
 function backingBar(style, t0, barS, chords, key, b, nbars){
   const T = TS[cfg.ts], compound = cfg.ts === "6/8", qs = barS / T.len;            /* seconds per quarter */
   const beats = compound ? 2 : T.n, beatS = barS / beats, e8 = compound ? beatS / 3 : beatS / 2;
-  const chordAt = pos => (chords.find(c => pos >= c.start - 1e-9 && pos < c.start + c.len - 1e-9) || chords[0]).chord;
+  const segAt = pos => chords.find(c => pos >= c.start - 1e-9 && pos < c.start + c.len - 1e-9) || chords[0];
+  const chordAt = pos => segAt(pos);
+  const untilS = pos => { const c = segAt(pos); return Math.max(.05, (c.start + c.len - pos) * qs); };   /* seconds left before the chord changes */
+  const startsHere = pos => Math.abs(segAt(pos).start - pos) < 1e-6;
   const posOf = k => compound ? k * 1.5 : k;                                       /* beat k -> quarter position */
   const lastBar = b === nbars - 1;
   const fill = lastBar && nbars > 1;
   for (let k = 0; k < beats; k++){
-    const t = t0 + k * beatS, ch = chordAt(posOf(k)), root = rootMidi(ch, key), voic = chordMidis(ch, key, 62);
+    const t = t0 + k * beatS, pos = posOf(k), ch = chordAt(pos), root = rootMidi(ch, key), voic = chordMidis(ch, key, 62), f5 = fifthOf(ch, key), hold = untilS(pos);
     const back = !compound && (k % 2 === 1), down = k === 0;
     switch (style){
       case "rock":   v_kick(t, down || k === 2 ? .75 : 0.0001); if (back || (compound && k === 1)) v_snare(t);
@@ -640,19 +673,19 @@ function backingBar(style, t0, barS, chords, key, b, nbars){
       case "chipbeat": v_kick(t, .6); if (back || (compound && k === 1)) v_noise(t, .1, .2, "highpass", 3000); v_hat(t + e8, false, .08); break;
       case "chip_pop": v_kick(t, .6); v_tone(t, root + 12 + (k % 2 ? 12 : 0), beatS * .9, "square", .07, 1500);
         voic.forEach(m => v_tone(t, m + 12, beatS * .45, "square", .03, 4000)); break;
-      case "band_arcade": if (down || k === 2) v_kick(t, .6); v_tuba(t, [root, root + 7, root + 12, root + 7][k % 4], beatS * .85);
-        if (down || (!compound && k === 2) || (compound && k === 1)) v_brass(t, voic, beatS * .7); if (back) v_hat(t, false, .1); break;
+      case "band_arcade": if (down || k === 2) v_kick(t, .6); v_tuba(t, [root, root + f5, root + 12, root + f5][k % 4], beatS * .85);
+        if (down || (!compound && k === 2) || (compound && k === 1)) v_brass(t, voic, Math.min(beatS * .7, hold)); if (back) v_hat(t, false, .1); break;
       case "oompah": if (cfg.ts === "3/4"){ if (down){ v_tuba(t, root, beatS * .6, .75); v_kick(t, .55); } else v_brass(t, voic, beatS * .3, .27); }
-        else if (compound){ v_tuba(t, k ? root + 7 : root, e8 * 1.2, .6); v_kick(t, .45); v_brass(t + e8, voic, e8 * .6, .14); v_brass(t + 2 * e8, voic, e8 * .6, .14); }
-        else if (k % 2 === 0){ v_tuba(t, root + (k ? 7 : 0), beatS * .6, .75); v_kick(t, .55); } else v_brass(t, voic, beatS * .3, .27);
-        if (down) [1,3,5].forEach((d, i) => v_samp("glock", t + i * e8 * (compound ? 1 : 1), chordMidis(ch, key, 84)[i], e8, .12)); break;
+        else if (compound){ v_tuba(t, k ? root + f5 : root, e8 * 1.2, .6); v_kick(t, .45); v_brass(t + e8, voic, e8 * .6, .14); v_brass(t + 2 * e8, voic, e8 * .6, .14); }
+        else if (k % 2 === 0){ v_tuba(t, root + (k ? f5 : 0), beatS * .6, .75); v_kick(t, .55); } else v_brass(t, voic, beatS * .3, .27);
+        if (down) [0,1,2].forEach(i => { if (i * e8 < hold - 1e-3) v_samp("glock", t + i * e8, chordMidis(ch, key, 84)[i], e8, .12); }); break;
       case "drumline": { const run = [[4,3,2,1],[0,1,2,3],[4,2,3,0]][b % 3], HZ = [62,74,88,104,124];
-        v_bdrum(t, HZ[run[k % 4]], .5); v_tuba(t, [root, root, root + 7, root + 12][k % 4], beatS * .7, .45); v_snare(t + e8, .12);
+        v_bdrum(t, HZ[run[k % 4]], .5); v_tuba(t, [root, root, root + f5, root + 12][k % 4], beatS * .7, .45); v_snare(t + e8, .12);
         if (down){ v_brass(t, voic, beatS * .5, .16); if (b === 0) v_noise(t, 1.2, .08, "highpass", 4500); } break; }
-      case "retro_quest": if (down) voic.forEach(m => v_tone(t, m + 12, barS * .97, "square", .022, 2400));
+      case "retro_quest": if (down || startsHere(pos)) voic.forEach(m => v_tone(t, m + 12, hold * .97, "square", .022, 2400));
         v_kick(t, .55); v_tone(t, root - 12 + 12 + (k % 2 ? 12 : 0), beatS * .9, "triangle", .2);
         for (let j = 0; j < (compound ? 3 : 2); j++) v_tone(t + j * e8, chordMidis(ch, key, 84)[(k + j) % 3], e8 * .7, "square", .02, 5000); break;
-      case "lofi": if (down || (!compound && k === 2) || (compound && k === 1)) voic.forEach(m => v_rhodes(t, m, beatS * 1.9, .045));
+      case "lofi": if (down || (!compound && k === 2) || (compound && k === 1)) voic.forEach(m => v_rhodes(t, m, Math.min(beatS * 1.9, hold), .045));
         v_kick(t, .4, 110, 50, .2); if (back || (compound && k === 1)) v_noise(t, .12, .08, "bandpass", 1800);
         v_tone(t, root, beatS * .9, "sine", .25, 700); break;
       case "disco": v_kick(t, .65); v_hat(t + e8, true, .1); v_tone(t, root + (compound ? 0 : (k % 2 ? 12 : 0)), beatS * .45, "square", .06, 1400);
@@ -661,11 +694,16 @@ function backingBar(style, t0, barS, chords, key, b, nbars){
   }
   if (fill && (style === "rock" || style === "funk" || style === "march" || style === "band_arcade" || style === "drumline")){ /* little fill into the last bar's downbeat is in the next bar; here: crash on the final downbeat */ }
 }
+/* count-in / GET READY bar lead-in: a soft drum pickup on the last beat so the band "feels" the downbeat coming */
+function leadIn(style, t0, barS){ if (!style || style === "none" || !BACKING[style]) return;
+  const T = TS[cfg.ts], compound = cfg.ts === "6/8", beats = compound ? 2 : T.n, beatS = barS / beats, lb = t0 + (beats - 1) * beatS;
+  if (style === "lofi" || style === "chip_pop" || style === "retro_quest"){ v_hat(lb, false, .08); v_hat(lb + beatS / 2, false, .1); return; }
+  const n = compound ? 3 : 4; for (let j = 0; j < n; j++) v_snare(lb + j * beatS / n, .07 + j * .035); }
 function backingPreview(){ /* 2 bars on a I-V loop so a director can audition a style */
   if (!cfg.backing || cfg.backing === "none") return;
   stopAll(); busy(true);
   const c = ac(), T = TS[cfg.ts], barS = T.len * (cfg.ts === "6/8" ? 60 / (cfg.bpm * 1.5) : 60 / cfg.bpm), t0 = c.currentTime + .1;
-  const ch = [[{start:0, len:T.len, chord:"I"}], [{start:0, len:T.len, chord:"V"}]];
+  const ch = [[{start:0, len:T.len, chord:"I", pat:chordPatFor("I", cfg.scale)}], [{start:0, len:T.len, chord:"V", pat:chordPatFor("V", cfg.scale)}]];
   for (let b = 0; b < 4; b++) backingBar(cfg.backing, t0 + b * barS, barS, ch[b % 2], cfg.key, b, 4);
   cue(t0 + 4 * barS, () => busy(false)); AU.raf = requestAnimationFrame(loop);
 }
@@ -790,7 +828,7 @@ function renderMusic(staves, o = {}){
       const pat = scaleOf(cfg.scale).pat, nSig = perc ? 0 : sigCount(mk);
       const oc = perc ? 0 : viewOctave(st.view, st.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);
       const yOf = dia => mid - (dia - MID[clef]) * SP / 2;
-      if (st.label && s === 0) out += `<text x="${x0}" y="${top - 2.9*SP}" class="slab"${st.color ? ` style="fill:${st.color};font-size:24px;font-weight:700"` : ""}>${esc(st.label)}</text>`;
+      if (st.label && s === 0) out += `<text x="${x0}" y="${top - 2.9*SP}" class="slab"${st.color ? ` style="fill:${st.color};font-size:34px;font-weight:700"` : ""}>${esc(st.label)}</text>`;
       /* staff */
       const xs = x0, xe = bxOf(b1);
       if (perc) out += `<rect x="${xs}" y="${mid - 1.5}" width="${xe - xs}" height="3" class="sl"/>`;
@@ -982,6 +1020,7 @@ async function perform(parts, o = {}){
     const {beats, beatS} = metroBar(t0 + b*barS, barS, true);
     for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, ciBars > 1 ? `COUNT-IN · BAR ${b + 1} OF ${ciBars}` : `1-BAR COUNT-IN`, k, typeof beats === "number" ? beats : nb, b === ciBars - 1);  });
   }
+  { const bk0 = o.backing || cfg.backing; if (ciBars && !o.noBacking && bk0 && bk0 !== "none") leadIn(bk0, t0 + (ciBars - 1) * barS, barS); }
   const start = t0 + ciBars * barS, nb = parts[0].line.bars.length, passes = o.passes || 1, sp = o.speed ? (cfg.speedUp || 0) : 0;
   const qsOf = bpm => cfg.ts === "6/8" ? 60 / (bpm * 1.5) : 60 / bpm, PS = []; let tt = start;
   const gap = o.gap || 0;
@@ -992,13 +1031,16 @@ async function perform(parts, o = {}){
   const bk = o.backing || cfg.backing, useBack = !o.noBacking && bk && bk !== "none" && BACKING[bk];
   for (let p = 0; p < passes; p++){
     const ps = PS[p].t, qs = PS[p].qs, barS = PS[p].barS;
-    const lineOf = pt => o.passLine ? o.passLine(pt, p) : pt.line, chords = useBack ? harmonize(lineOf(lead)) : null;
+    const lineOf = pt => o.passLine ? o.passLine(pt, p) : pt.line, pitched = parts.filter(pt => pt.tag !== "sn" && pt.inst !== "snare" && pt.inst !== "claves").map(lineOf), chords = useBack ? harmonize(pitched.length ? pitched : [lineOf(lead)]) : null;
     if (PS[p].gapT){ const gb = PS[p].gapBar; for (let g = 0; g < gap; g++){ const {beats, beatS} = metroBar(PS[p].gapT + g*gb, gb, true);
       for (let k = 0; k < beats; k++) cue(PS[p].gapT + g*gb + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, `GET READY`, k, typeof beats === "number" ? beats : nb);  }); }
       cue(PS[p].gapT, () => o.onGap && o.onGap(p + 1)); cue(PS[p + 1].t - .02, () => { $("count").hidden = true; }); }
     if (cfg.click || o.click) for (let b = 0; b < nb; b++) metroBar(ps + b*barS, barS, false);
     if (chords) for (let b = 0; b < nb; b++) backingBar(bk, ps + b*barS, barS, chords.filter(x => x.bar === b), lead.key || cfg.key, b, nb);
-    if (useBack && PS[p].gapT && p + 1 < passes){ const nl = o.passLine ? o.passLine(lead, p + 1) : lead.line, nc = harmonize(nl), home = nc[0].chord; for (let g = 0; g < gap; g++) backingBar(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar, [{start:0, len:TS[cfg.ts].len, chord:home}], lead.key || cfg.key, g, gap + 1); }
+    if (useBack && PS[p].gapT && p + 1 < passes){ /* GET READY bar(s): a dominant turnaround into the next downbeat (or the next note's home chord while everyone holds it in Scale Climb) */
+      const nl = parts.filter(pt => pt.tag !== "sn" && pt.inst !== "snare" && pt.inst !== "claves").map(pt => o.passLine ? o.passLine(pt, p + 1) : pt.line), nc = harmonize(nl.length ? nl : [lead.line]), first = nc[0];
+      const turn = o.holdGap || first.chord !== "I" ? first : {chord:"V", pat: chordPatFor("V", cfg.scale)};
+      for (let g = 0; g < gap; g++){ const last = g === gap - 1; backingBar(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar, [{start:0, len:TS[cfg.ts].len, ...(last ? turn : first)}], lead.key || cfg.key, g, gap + 1); if (last) leadIn(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar); } }
     if (o.passMsg) cue(ps, () => o.passMsg(p, PS[p].bpm));
     parts.forEach(pt => {
       const k = concertTonicKey(pt.key || cfg.key, cfg.scale), pat = scaleOf(cfg.scale).pat;
