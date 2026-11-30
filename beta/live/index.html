@@ -1001,24 +1001,24 @@ function fifthOf(ch, key){ const t = chordMidisOf(ch, key, cfg.scale); return t[
 
 /* --- v3.40 MIXER (Sound → Mixer, and the phone remote): cfg.mix = {drums, chord} switch parts of the BACKING off (the click is cfg.click).
    Only applies while a backing bar / lead-in is being scheduled (BKG.on), so the guide, drones and arcade sounds never go quiet. */
-const BKG = {on:false};
+const BKG = {on:false, calm:false, vol:1};   /* calm: the line has no notes shorter than a beat; vol: GET READY gaps play softer */
 const mixOff = part => BKG.on && cfg.mix && cfg.mix[part] === false;
 /* --- voices (Web Audio; same recipes as the pipeline, simplified) --- */
-function v_tone(t, m, d, type, v, lp){ if (mixOff("chord")) return; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(mf(m), t);
+function v_tone(t, m, d, type, v, lp){ if (mixOff("chord")) return; if (BKG.on) v *= BKG.vol; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(mf(m), t);
   let out = g; if (lp){ const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = lp; g.connect(f); out = f; }
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .006); g.gain.setValueAtTime(v, t + Math.max(.01, d * .6)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
   o.connect(g); out.connect(bus()); o.start(t); o.stop(t + d + .03); track(o); }
-function v_kick(t, v = .7, f0 = 140, f1 = 44, d = .22){ if (mixOff("drums")) return; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d * .6);
+function v_kick(t, v = .7, f0 = 140, f1 = 44, d = .22){ if (mixOff("drums")) return; if (BKG.on) v *= BKG.vol; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d * .6);
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(bus()); o.start(t); o.stop(t + d + .02); track(o); }
 let NB = null;
 function noiseBuf(){ if (NB) return NB; const c = ac(), n = c.sampleRate, b = c.createBuffer(1, n, c.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = Math.random()*2 - 1; return NB = b; }
-function v_noise(t, d, v, type = "highpass", f = 6000){ if (mixOff("drums")) return; const c = ac(), s = track(c.createBufferSource()); s.buffer = noiseBuf(); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; const g = c.createGain();
+function v_noise(t, d, v, type = "highpass", f = 6000){ if (mixOff("drums")) return; if (BKG.on) v *= BKG.vol; const c = ac(), s = track(c.createBufferSource()); s.buffer = noiseBuf(); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; const g = c.createGain();
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(fl).connect(g).connect(bus()); s.start(t, Math.random() * .5); s.stop(t + d + .02); }
 const v_hat = (t, open, v = .16) => v_noise(t, open ? .18 : .045, v, "highpass", 7000);
 /* snare: noise + a fast falling body thump (no steady pitch, so it never rubs against the key) */
 const v_snare = (t, v = .35) => { v_noise(t, .16, v, "bandpass", 2200); v_kick(t, v * .45, 260, 150, .07); };
 const v_clap = (t, v = .3) => { [0, .011, .022].forEach(o => v_noise(t + o, .05, v, "bandpass", 1500)); v_noise(t + .03, .14, v * .6, "bandpass", 1300); };
-function v_samp(id, t, m, d, v){ if (mixOff("chord")) return; const c = ac(), b = AU.buf[id]; if (!b) return; const s = track(c.createBufferSource()); s.buffer = b;
+function v_samp(id, t, m, d, v){ if (mixOff("chord")) return; if (BKG.on) v *= BKG.vol; const c = ac(), b = AU.buf[id]; if (!b) return; const s = track(c.createBufferSource()); s.buffer = b;
   if (SBASE[id] !== undefined && m) s.playbackRate.value = Math.pow(2, (m - SBASE[id]) / 12);
   const g = c.createGain(); g.gain.setValueAtTime(v, t); const end = t + Math.max(.08, d); g.gain.setValueAtTime(v, end - .03); g.gain.exponentialRampToValueAtTime(.0001, end + .05);
   s.connect(g).connect(bus()); s.start(t); s.stop(end + .07); }
@@ -1027,7 +1027,7 @@ function v_brass(t, ch, d, v = .22){ v_samp("trombone", t, ch[0], d, v); v_samp(
 /* sustained band chord (Harmony Director style): soft brass attack + a held organ-like pad for the whole chord */
 function v_pad(t, ch, d, v = 1){ ch.forEach(m => { v_tone(t, m, d, "triangle", .045 * v, 1800); v_tone(t, m, d, "sawtooth", .016 * v, 1000); }); v_brass(t, ch, Math.min(d * .97, 2.3), .1 * v); }
 function v_rhodes(t, m, d, v = .1){ v_tone(t, m, d, "sine", v); v_tone(t, m + 12, d * .4, "sine", v * .25); }
-function v_bdrum(t, hz, v = .5){ if (mixOff("drums")) return; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(hz * 1.5, t); o.frequency.exponentialRampToValueAtTime(hz, t + .03);
+function v_bdrum(t, hz, v = .5){ if (mixOff("drums")) return; if (BKG.on) v *= BKG.vol; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(hz * 1.5, t); o.frequency.exponentialRampToValueAtTime(hz, t + .03);
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g).connect(bus()); o.start(t); o.stop(t + .34); track(o); }
 
 /* --- metronome --- */
@@ -1093,45 +1093,49 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
   const fill = lastBar && nbars > 1;
   for (let k = 0; k < beats; k++){
     const t = t0 + k * beatS, pos = posOf(k), ch = chordAt(pos), root = rootMidi(ch, key), voic = chordMidis(ch, key, 62), f5 = fifthOf(ch, key), hold = untilS(pos);
-    const back = !compound && (k % 2 === 1), down = k === 0;
+    const back = !compound && (k % 2 === 1), down = k === 0, sub = BKG.calm ? 1 : (compound ? 3 : 2);
     switch (style){
       case "beatchord": /* v3.40: plain pulse (kick on the strong beats, light snare between) + the chord held until it changes + tuba root */
         if (compound){ if (down) v_kick(t, .72); else v_snare(t, .2); }
         else if (T.n === 3){ if (down) v_kick(t, .72); else v_snare(t, .15); }
         else if (k % 2 === 0) v_kick(t, down ? .75 : .5); else v_snare(t, .22);
         if (down || startsHere(pos)){ v_pad(t, voic, hold); v_tuba(t, root, Math.min(hold * .95, 2.3), .4); } break;
-      case "rock":   v_kick(t, down || k === 2 ? .75 : 0.0001); if (back || (compound && k === 1)) v_snare(t);
-        for (let j = 0; j < (compound ? 3 : 2); j++) v_hat(t + j * e8, false, j ? .1 : .16);
-        if (!compound && k === 2) v_kick(t + e8, .45); break;
-      case "funk":   for (let j = 0; j < (compound ? 3 : 4); j++) v_hat(t + j * beatS / (compound ? 3 : 4), j === 2 && !compound, j % 2 ? .07 : .12);
-        if (down) { v_kick(t, .8); v_kick(t + beatS * .75, .5); } if (k === 2) v_kick(t + beatS * .5, .6);
-        if (back || (compound && k === 1)) v_snare(t, .38); if (k === beats - 1 && !compound) v_snare(t + beatS * .75, .12); break;
-      case "march":  v_bdrum(t, mf(down ? root : root + f5 - (root + f5 > 47 ? 12 : 0)), down ? .55 : .35);   /* bass drum tuned to the chord */
-        if (compound){ v_snare(t, .26); v_snare(t + 2 * e8, .18); }
-        else { v_snare(t, back ? .34 : .2); if (k === beats - 1 && !lastBar) { v_snare(t + e8, .16); v_snare(t + e8 * 1.5, .16); } else v_snare(t + e8, .14); }
-        if (down) v_noise(t, .5, .05, "highpass", 5000); break;
-      case "hiphop": if (down) v_kick(t, .85); if (k === 2 || (compound && k === 1)) v_kick(t + e8, .65);
-        if (back || (compound && k === 1)) v_clap(t, .3); for (let j = 0; j < (compound ? 3 : 2); j++) v_hat(t + j * e8, false, .09); break;
-      case "chipbeat": v_kick(t, .6); if (back || (compound && k === 1)) v_noise(t, .1, .2, "highpass", 3000); v_hat(t + e8, false, .08); break;
-      case "chip_pop": v_kick(t, .6); v_tone(t, root + 12 + (k % 2 ? 12 : 0), beatS * .9, "square", .07, 1500);
-        voic.forEach(m => v_tone(t, m + 12, beatS * .45, "square", .03, 4000)); break;
-      case "band_arcade": if (down || k === 2) v_kick(t, .6); v_tuba(t, [root, root + f5, root + 12, root + f5][k % 4], beatS * .85);
-        if (down || (!compound && k === 2) || (compound && k === 1)) v_brass(t, voic, Math.min(beatS * .7, hold)); if (back) v_hat(t, false, .1); break;
-      case "oompah": if (cfg.ts === "3/4"){ if (down){ v_tuba(t, root, beatS * .6, .75); v_kick(t, .55); } else v_brass(t, voic, beatS * .3, .27); }
-        else if (compound){ v_tuba(t, k ? root + f5 : root, e8 * 1.2, .6); v_kick(t, .45); v_brass(t + e8, voic, e8 * .6, .14); v_brass(t + 2 * e8, voic, e8 * .6, .14); }
-        else if (k % 2 === 0){ v_tuba(t, root + (k ? f5 : 0), beatS * .6, .75); v_kick(t, .55); } else v_brass(t, voic, beatS * .3, .27);
-        if (down) [0,1,2].forEach(i => { if (i * e8 < hold - 1e-3) v_samp("glock", t + i * e8, chordMidis(ch, key, 84)[i], e8, .12); }); break;
-      case "drumline": { const run = [[4,3,2,1],[0,1,2,3],[4,2,3,0]][b % 3], t3 = chordMidisOf(ch, key, cfg.scale), th = t3[1] - t3[0], HZ = [root, root + th, root + f5, root + 12, root + 12 + th].map(m => mf(m > 50 ? m - 12 : m));   /* tenor/bass drums tuned to the chord */
-        v_bdrum(t, HZ[run[k % 4]], .5); v_tuba(t, [root, root, root + f5, root + 12][k % 4], beatS * .7, .45); v_snare(t + e8, .12);
-        if (down){ v_brass(t, voic, beatS * .5, .16); if (b === 0) v_noise(t, 1.2, .08, "highpass", 4500); } break; }
-      case "retro_quest": if (down || startsHere(pos)) voic.forEach(m => v_tone(t, m + 12, hold * .97, "square", .022, 2400));
-        v_kick(t, .55); v_tone(t, root - 12 + 12 + (k % 2 ? 12 : 0), beatS * .9, "triangle", .2);
-        for (let j = 0; j < (compound ? 3 : 2); j++) v_tone(t + j * e8, chordMidis(ch, key, 84)[(k + j) % 3], e8 * .7, "square", .02, 5000); break;
+      /* v3.40 PLAY-ALONG PASS (Tyler 30 Nov: "need a lot of work", hard to play along with). Every style now:
+         (1) a clear DOWNBEAT (kick or bass drum on beat 1, loudest hit of the bar), (2) something on EVERY beat (steady pulse),
+         (3) no subdivision busier than the line (BKG.calm = the line has no notes shorter than a beat → hats/arps on the beat only),
+         (4) no syncopated kicks or bar-end fills inside the music (the only pickup is leadIn, before the band comes in). */
+      case "rock":   v_kick(t, down ? .8 : k === 2 ? .6 : .0001); if (back || (compound && k === 1)) v_snare(t, .26);
+        for (let j = 0; j < sub; j++) v_hat(t + j * e8, false, j ? .06 : .11); break;
+      case "funk":   for (let j = 0; j < sub; j++) v_hat(t + j * e8, false, j ? .05 : .09);
+        if (down) v_kick(t, .82); else if (k === 2) v_kick(t, .55); else if (!BKG.calm && k === 1) v_kick(t + e8, .3);
+        if (back || (compound && k === 1)) v_snare(t, .28); break;
+      case "march":  v_bdrum(t, mf(down ? root : root + f5 - (root + f5 > 47 ? 12 : 0)), down ? .55 : .3);   /* bass drum tuned to the chord */
+        if (compound){ v_snare(t, .2); if (!BKG.calm) v_snare(t + 2 * e8, .1); }
+        else { v_snare(t, back ? .26 : .16); if (!BKG.calm) v_snare(t + e8, .08); }
+        if (down) v_noise(t, .4, .035, "highpass", 5000); break;
+      case "hiphop": v_kick(t, down ? .85 : k === 2 ? .6 : .25); if (back || (compound && k === 1)) v_clap(t, .24);
+        for (let j = 0; j < sub; j++) v_hat(t + j * e8, false, j ? .05 : .08); break;
+      case "chipbeat": v_kick(t, down ? .7 : .45); if (back || (compound && k === 1)) v_noise(t, .08, .13, "highpass", 3000); if (!BKG.calm) v_hat(t + e8, false, .05); break;
+      case "chip_pop": v_kick(t, down ? .7 : .42); v_tone(t, root + 12, beatS * .85, "square", down ? .07 : .05, 1500);
+        if (down || startsHere(pos)) voic.forEach(m => v_tone(t, m + 12, Math.min(hold * .9, beatS * 1.8), "square", .022, 3000)); break;
+      case "band_arcade": v_kick(t, down ? .7 : k === 2 ? .5 : .22); v_tuba(t, [root, root + f5, root + 12, root + f5][k % 4], beatS * .85, down ? .6 : .48);
+        if (down || (!compound && k === 2) || (compound && k === 1)) v_brass(t, voic, Math.min(beatS * 1.6, hold * .95), .18); if (back) v_hat(t, false, .08); break;
+      case "oompah": if (cfg.ts === "3/4"){ if (down){ v_tuba(t, root, beatS * .6, .75); v_kick(t, .6); } else v_brass(t, voic, beatS * .3, .22); }
+        else if (compound){ v_tuba(t, k ? root + f5 : root, e8 * 1.2, .6); v_kick(t, k ? .4 : .55); if (!BKG.calm){ v_brass(t + e8, voic, e8 * .6, .12); v_brass(t + 2 * e8, voic, e8 * .6, .12); } else v_brass(t + e8, voic, e8 * 1.4, .12); }
+        else if (k % 2 === 0){ v_tuba(t, root + (k ? f5 : 0), beatS * .6, .75); v_kick(t, k ? .45 : .6); } else v_brass(t, voic, beatS * .3, .22);
+        break;
+      case "drumline": { const t3 = chordMidisOf(ch, key, cfg.scale), th = t3[1] - t3[0], HZ = [root, root + th, root + f5, root + 12].map(m => mf(m > 50 ? m - 12 : m));   /* bass drums tuned to the chord, root on the downbeat */
+        v_bdrum(t, HZ[down ? 0 : [2, 1, 3][(k - 1) % 3]], down ? .55 : .32); v_tuba(t, [root, root, root + f5, root + 12][k % 4], beatS * .7, .4); if (!BKG.calm) v_snare(t + e8, .07); v_snare(t, back ? .2 : .1);
+        if (down){ v_brass(t, voic, Math.min(beatS, hold * .95), .14); if (b === 0) v_noise(t, .8, .05, "highpass", 4500); } break; }
+      case "retro_quest": if (down || startsHere(pos)) voic.forEach(m => v_tone(t, m + 12, hold * .97, "square", .018, 2400));
+        v_kick(t, down ? .6 : .38); v_tone(t, root, beatS * .9, "triangle", down ? .22 : .17);
+        for (let j = 0; j < sub; j++) v_tone(t + j * e8, chordMidis(ch, key, 84)[(k + j) % 3], e8 * .7, "square", j ? .012 : .016, 5000); break;
       case "lofi": if (down || (!compound && k === 2) || (compound && k === 1)) voic.forEach(m => v_rhodes(t, m, Math.min(beatS * 1.9, hold), .045));
-        v_kick(t, .4, 110, 50, .2); if (back || (compound && k === 1)) v_noise(t, .12, .08, "bandpass", 1800);
+        v_kick(t, down ? .5 : .32, 110, 50, .2); if (back || (compound && k === 1)) v_noise(t, .1, .06, "bandpass", 1800);
         v_tone(t, root, beatS * .9, "sine", .25, 700); break;
-      case "disco": v_kick(t, .65); v_hat(t + e8, true, .1); v_tone(t, root + (compound ? 0 : (k % 2 ? 12 : 0)), beatS * .45, "square", .06, 1400);
-        v_tone(t + e8, root + 12, e8 * .8, "square", .05, 1400); if (back) v_clap(t, .22); voic.forEach(m => v_tone(t + e8, m + 12, e8 * .5, "sawtooth", .018, 3000)); break;
+      case "disco": v_kick(t, down ? .75 : .55); v_hat(t + e8, true, BKG.calm ? .05 : .08); v_tone(t, root + (compound ? 0 : (k % 2 ? 12 : 0)), beatS * .45, "square", .06, 1400);
+        if (!BKG.calm) v_tone(t + e8, root + 12, e8 * .8, "square", .035, 1400); if (back) v_clap(t, .18);
+        if (down || startsHere(pos)) voic.forEach(m => v_tone(t, m + 12, Math.min(hold * .9, beatS * 1.5), "sawtooth", .012, 2600)); break;
     }
   }
   if (fill && (style === "rock" || style === "funk" || style === "march" || style === "band_arcade" || style === "drumline")){ /* little fill into the last bar's downbeat is in the next bar; here: crash on the final downbeat */ }
@@ -1141,7 +1145,7 @@ function leadIn(style, t0, barS){ BKG.on = true; try { leadIn0(style, t0, barS);
 function leadIn0(style, t0, barS){ if (!style || style === "none" || !BACKING[style]) return;
   const T = TS[cfg.ts], compound = cfg.ts === "6/8", beats = compound ? 2 : T.n, beatS = barS / beats, lb = t0 + (beats - 1) * beatS;
   if (style === "lofi" || style === "chip_pop" || style === "retro_quest"){ v_hat(lb, false, .08); v_hat(lb + beatS / 2, false, .1); return; }
-  const n = compound ? 3 : 4; for (let j = 0; j < n; j++) v_snare(lb + j * beatS / n, .07 + j * .035); }
+  const n = compound ? 3 : 2; for (let j = 0; j < n; j++) v_snare(lb + j * beatS / n, .06 + j * .03); }   /* v3.40: a softer, shorter pickup (was a 4-note crescendo) */
 function backingPreview(){ /* 2 bars on a I-V loop so a director can audition a style */
   if (!cfg.backing || cfg.backing === "none") return;
   stopAll(); busy(true);
@@ -1577,6 +1581,8 @@ function countShow(el, label, k, n, last, down){ el.hidden = false; el.classList
 /* parts: [{line, tag, inst, key, sound:true|false|fn(pass), vol}] */
 const DYNV = {p:.5, mf:.78, f:1.08};
 function bump(){ const p = $("player"); if (!p) return; p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
+/* v3.40: "nothing busier than the line": calm = no note (or rest) shorter than one beat → backing plays on the beat only */
+function lineCalm(L){ const bt = TS[cfg.ts].beat; return !!L && L.bars.every(b => b.ev.every(e => e.dur >= bt - 1e-9 || e.tc)); }
 async function perform(parts, o = {}){
   stopAll(); await loadSamples(); busy(true);
   const c = ac(), T = TS[cfg.ts], qs = cfg.ts === "6/8" ? 60 / (cfg.bpm * 1.5) : 60 / cfg.bpm, barS = T.len * qs;
@@ -1602,11 +1608,12 @@ async function perform(parts, o = {}){
       for (let k = 0; k < beats; k++) cue(PS[p].gapT + g*gb + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, `GET READY`, k, typeof beats === "number" ? beats : nb);  }); }
       cue(PS[p].gapT, () => o.onGap && o.onGap(p + 1)); cue(PS[p + 1].t - .02, () => { $("count").hidden = true; }); }
     if (cfg.click || o.click) for (let b = 0; b < nb; b++) metroBar(ps + b*barS, barS, false);
-    if (chords) for (let b = 0; b < nb; b++) backingBar(bk, ps + b*barS, barS, chords.filter(x => x.bar === b), lead.key || cfg.key, b, nb);
+    if (chords){ BKG.calm = lineCalm(lineOf(lead)); BKG.vol = 1; for (let b = 0; b < nb; b++) backingBar(bk, ps + b*barS, barS, chords.filter(x => x.bar === b), lead.key || cfg.key, b, nb); BKG.calm = false; }
     if (useBack && PS[p].gapT && p + 1 < passes){ /* GET READY bar(s): a dominant turnaround into the next downbeat (or the next note's home chord while everyone holds it in Scale Climb) */
       const nl = parts.filter(pt => pt.tag !== "sn" && pt.inst !== "snare" && pt.inst !== "claves").map(pt => o.passLine ? o.passLine(pt, p + 1) : pt.line), nc = harmonize(nl.length ? nl : [lead.line]), first = nc[0];
       const turn = o.holdGap || first.chord !== "I" ? first : {chord:"V", pat: chordPatFor("V", cfg.scale)};
-      for (let g = 0; g < gap; g++){ const last = g === gap - 1; backingBar(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar, [{...(last ? turn : first), start:0, len:TS[cfg.ts].len}], lead.key || cfg.key, g, gap + 1); if (last) leadIn(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar); } }
+      BKG.calm = true; BKG.vol = o.holdGap ? .55 : .7;   /* v3.40: GET READY / Scale Climb gaps are calmer + softer */
+      for (let g = 0; g < gap; g++){ const last = g === gap - 1; backingBar(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar, [{...(last ? turn : first), start:0, len:TS[cfg.ts].len}], lead.key || cfg.key, g, gap + 1); if (last) leadIn(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar); } BKG.calm = false; BKG.vol = 1; }
     if (o.passMsg) cue(ps, () => o.passMsg(p, PS[p].bpm));
     /* v3.40: the bar we're in, shown big beside Stop (Harmony Director style) */
     if (cfg.barBig !== false && nb > 1 && !o.noBars) for (let b = 0; b < nb; b++) cue(ps + b * barS, () => { const el = $("count"); countShow(el, `BAR ${b + 1} OF ${nb}`, b, nb, false); el.classList.add("bars"); });
