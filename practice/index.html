@@ -106,6 +106,10 @@ input[type=text]{font-size:20px}
 .bzbig{font:400 clamp(44px,13vw,80px) Lilita,sans-serif;min-height:42vh;border:0;border-radius:28px;background:var(--coral);color:#181A22;cursor:pointer;box-shadow:0 10px 0 #8E3A2E;touch-action:manipulation}
 .bzbig:active{transform:translateY(6px);box-shadow:0 4px 0 #8E3A2E}.bzbig:disabled{background:var(--panel2);color:var(--muted);box-shadow:none}
 .bzbtns.abc .bzbig{min-height:34vh;background:var(--gold);box-shadow:0 10px 0 #9A7310}
+
+.diff{gap:6px;align-items:center}.diff span{font:11px PS2,monospace;color:var(--gold)}.diff button{font:600 15px Fred,sans-serif;border:2px solid var(--panel2);background:var(--panel2);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}.diff button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#181A22}.diff small{flex-basis:100%;color:var(--muted)}
+.ctopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;width:100%;margin-bottom:8px}.ctopts .btn{font-size:26px;min-height:64px}
+.board.wide{grid-column:1/-1}table.pb{width:100%;border-collapse:collapse;font-size:14px}table.pb th,table.pb td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--panel2)}table.pb th{font:10px PS2,monospace;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -125,6 +129,7 @@ input[type=text]{font-size:20px}
 <section id="scrMenu" hidden style="display:grid;gap:12px">
  <div class="panel">
   <div class="row"><label style="flex:1">Level<select id="lvl"></select></label></div>
+  <div class="row diff" id="diffRow"></div>
   <div class="row"><button class="btn alt sm" id="chg">Change name / class</button><button class="btn alt sm" id="toSync">Tap sync</button><button class="btn sm" id="toLb" hidden>🏆 Class leaderboard</button><button class="btn alt sm" id="toBoard">Teacher: score codes</button></div>
  </div>
  <div class="tiles" id="tiles"></div>
@@ -167,7 +172,7 @@ input[type=text]{font-size:20px}
 
 <section id="scrLb" class="panel" hidden>
  <h2 class="big1" style="font-size:36px" id="lbTitle">CLASS LEADERBOARD</h2>
- <div class="row"><label>Show<select id="lbPer"><option value="day">Today</option><option value="week">This week</option></select></label><button class="btn alt sm" id="lbRef">↻ Refresh</button></div>
+ <div class="row"><select id="lbView" aria-label="which board"><option value="class">Class board</option><option value="mine">My bests</option></select><label>Show<select id="lbPer"><option value="day">Today</option><option value="week">This week</option><option value="all">All-time</option></select></label><label>Levels<select id="lbScope"><option value="all">All levels</option><option value="level">This level only</option></select></label><button class="btn alt sm" id="lbRef">↻ Refresh</button></div>
  <div class="boards" id="lbList"></div>
  <p class="note">Nicknames only. Your teacher can remove names that break the rules.</p>
  <div class="row"><button class="btn alt" id="lbBack">Back</button></div>
@@ -1184,11 +1189,17 @@ async function sbFetch(path, opt = {}){
     if (!r.ok) throw new Error("HTTP " + r.status); const txt = await r.text(); return txt ? JSON.parse(txt) : null; } finally { clearTimeout(t); } }
 async function sbAddScore(cls, nick, game, lv, score){ return sbFetch("scores", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({cls, nick, game, lv, score})}); }
 function nyDay(d = new Date()){ return new Date(d.toLocaleString("en-US", {timeZone:"America/New_York"})).toLocaleDateString("en-CA"); }
-async function sbBoard(cls, period){
-  const since = new Date(); since.setDate(since.getDate() - (period === "week" ? 6 : 0));
-  const rows = await sbFetch(`scores?cls=eq.${encodeURIComponent(cls)}&day=gte.${nyDay(since)}&select=nick,game,lv,score,day&order=score.desc&limit=500`);
-  const out = {}; (rows || []).forEach(r => { const g = out[r.game] = out[r.game] || {}; const k = r.nick.toUpperCase(); if (!g[k] || r.score > g[k].score) g[k] = r; });
-  Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, 10)); return out; }
+async function sbHidden(cls){ try { const r = await sbFetch(`hidden?cls=eq.${encodeURIComponent(cls)}&select=nick`); return new Set((r || []).map(x => String(x.nick).toUpperCase())); } catch(_){ return new Set(); } }
+/* class board: period day | week | all; o.lv = one level only; names a teacher hid are left out (o.withHidden keeps them, flagged) */
+async function sbBoard(cls, period, o = {}){
+  let q = `scores?cls=eq.${encodeURIComponent(cls)}&select=nick,game,lv,score,day&order=score.desc&limit=1000`;
+  if (period !== "all"){ const since = new Date(); since.setDate(since.getDate() - (period === "week" ? 6 : 0)); q += `&day=gte.${nyDay(since)}`; }
+  if (o.lv !== undefined && o.lv !== null && o.lv !== "") q += `&lv=eq.${+o.lv}`;
+  const [rows, hid] = await Promise.all([sbFetch(q), sbHidden(cls)]);
+  const out = {}; (rows || []).forEach(r => { const k = r.nick.toUpperCase(), h = hid.has(k); if (h && !o.withHidden) return; const g = out[r.game] = out[r.game] || {}; if (!g[k] || r.score > g[k].score) g[k] = {...r, hidden: h}; });
+  Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, o.top || 10));
+  Object.defineProperty(out, "hiddenNames", {value: hid, enumerable: false}); return out; }
+async function sbRpc(fn, args){ return sbFetch("rpc/" + fn, {method:"POST", body: JSON.stringify(args)}); }
 function newClassCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 /* Realtime broadcast for phone buzzers (Supabase Realtime, public channel "bz-CODE"; nothing is stored). Tiny Phoenix client, no library. */
 function rtRoom(code, onMsg, onStatus){
@@ -1218,8 +1229,14 @@ cfg.view = "perc"; cfg.labels = "none"; cfg.counts = true; cfg.countStyle = "ful
 const GAMES = {
   speed: {n:"SPEED RUN", c:"SR", d:"Tap the rhythm. Every clean run speeds it up. Two lives."},
   copy:  {n:"COPYCAT", c:"CC", d:"Hear it once. Which line was it? A, B or C."},
-  right: {n:"WHO PLAYED IT RIGHT?", c:"WR", d:"Two players, one line. One of them messes it up. Who got it right?"}
+  right: {n:"WHO PLAYED IT RIGHT?", c:"WR", d:"Two players, one line. One of them messes it up. Who got it right?"},
+  count: {n:"COUNT IT", c:"CT", d:"One note lights up. Which count is it? 10 notes. Faster = more points."},
+  marathon: {n:"LEVEL MARATHON", c:"MR", d:"Speed Run that climbs a level after every clean line. Three lives. How far can you go?"},
+  daily: {n:"DAILY CHALLENGE", c:"DC", d:"Everyone in the world gets the same line today. Three tries; your best counts."}
 };
+const SPEEDLIKE = new Set(["speed","marathon","daily"]);
+const DIFF = {normal:{n:"Normal", x:1, d:"Counting shown"}, hard:{n:"Hard ×1.5", x:1.5, d:"No counting, no replays"}, expert:{n:"Expert ×2", x:2, d:"No counting, the music hides when you start, faster"}};
+const diff = () => DIFF[P.diff] ? P.diff : "normal";
 let game = null, G = {};
 const narrow = () => window.innerWidth < 640 ? 1 : 0;
 
@@ -1246,7 +1263,7 @@ function fnv(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.
 function sig(nick, cls, g, lv, score, day){ let h = fnv(`bandcade|${nick.toUpperCase()}|${cls}|${g}|${lv}|${score}|${day}`), o = ""; for (let i = 0; i < 4; i++){ o += B32[h & 31]; h >>>= 5; } return o; }
 function scoreCode(g, lv, score){ return `${GAMES[g].c}-${lv + 1}-${score}-${sig(P.nick, P.cls, g, lv, score, dayKey())}`; }
 function checkCode(nick, cls, code){
-  const m = String(code).toUpperCase().replace(/\s/g, "").match(/^(SR|CC|WR)-(\d{1,2})-(\d{1,6})-([A-Z2-9]{4})$/); if (!m) return null;
+  const m = String(code).toUpperCase().replace(/\s/g, "").match(/^(SR|CC|WR|CT|MR|DC)-(\d{1,2})-(\d{1,6})-([A-Z2-9]{4})$/); if (!m) return null;
   const g = Object.keys(GAMES).find(k => GAMES[k].c === m[1]), lv = +m[2] - 1, score = +m[3];
   for (let back = 0; back < 7; back++){ const d = new Date(); d.setDate(d.getDate() - back); if (sig(nick, cls, g, lv, score, dayKey(d)) === m[4]) return {g, lv, score, day:dayKey(d), week:weekKey(d)}; }
   return null;
@@ -1267,7 +1284,9 @@ function menu(){
   $("who").textContent = `${P.nick}${P.cls ? " · CLASS " + P.cls : ""}`;
   $("lvl").innerHTML = LEVELS.map((L, i) => `<optgroup label="${tierOf(i)} · Level ${i + 1} · ${esc(L.n)}">${[0,1,2].map(j => { const k = i*3 + j, S = SUBS[k]; return `<option value="${k}">${S.id} ${S.stage} · ${esc(L.n)}</option>`; }).join("")}</optgroup>`).join("");
   $("lvl").value = String(cfg.lv);
-  $("toLb").hidden = !(P.cls && P.cls.length >= 4);
+  $("toLb").hidden = false; $("toLb").textContent = P.cls && P.cls.length >= 4 ? "🏆 Leaderboards" : "🏅 My bests";
+  $("diffRow").innerHTML = `<span>Difficulty</span>${Object.keys(DIFF).map(k => `<button type="button" data-df="${k}" aria-pressed="${diff() === k}" title="${DIFF[k].d}">${DIFF[k].n}</button>`).join("")}<small>${DIFF[diff()].d}</small>`;
+  document.querySelectorAll("[data-df]").forEach(b => b.onclick = () => { P.diff = b.dataset.df; psave(); menu(); });
   $("tiles").innerHTML = Object.keys(GAMES).map(g => { const b = bestOf(g); return `<button class="tile" data-g="${g}"><b>${GAMES[g].n}</b><span>${GAMES[g].d}</span><i>TODAY ${b.today} · WEEK ${b.week} · BEST ${b.all}</i></button>`; }).join("");
   $("tiles").insertAdjacentHTML("beforeend", `<button class="tile bzt" id="toBuzz"><b>📱 BUZZER</b><span>Your director is running Bandcade Live on the projector? Join with the room code and buzz in for your team.</span><i>NEEDS INTERNET</i></button>`);
   $("toBuzz").onclick = () => buzzScreen();
@@ -1277,9 +1296,11 @@ function menu(){
 function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G.hud(); $("hudR").textContent = `SCORE ${G.score}`; }
 function say(big, small){ $("msg").textContent = big; $("sub").textContent = small || ""; }
 function controls(html){ $("ctl").innerHTML = html + `<button class="btn stop" id="stop" hidden>■ Stop</button>`; $("stop").onclick = () => { stopAll(); }; }
-function startGame(g){ setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0}; show("scrGame"); ac(); loadSamples(); ({speed:srStart, copy:ccStart, right:wrStart})[g](); }
+function startGame(g){ setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0, diff: diff()}; cfg.counts = G.diff === "normal"; if (G.diff === "expert") cfg.bpm = Math.round(cfg.bpm * 1.12); show("scrGame"); ac(); loadSamples();
+  ({speed: () => srStart("speed"), marathon: () => srStart("marathon"), daily: () => srStart("daily"), copy:ccStart, right:wrStart, count:ctStart})[g](); }
 function endGame(extra){
-  stopAll(); const score = Math.round(G.score), r = recordBest(game, score);
+  stopAll(); const mult = (DIFF[G.diff] || DIFF.normal).x, score = Math.round(G.score * mult), r = recordBest(game, score);
+  if (mult > 1) extra = `${extra || ""}${extra ? " · " : ""}${DIFF[G.diff].n.split(" ")[0]} ×${mult}`;
   $("endT").textContent = r.newAll ? "NEW HIGH SCORE!" : r.newDay ? "BEST TODAY!" : "GAME OVER";
   $("endS").textContent = score; $("endX").textContent = extra || "";
   $("endB").textContent = `Today ${r.today} · This week ${r.week} · All-time ${r.all} (${SUBS[cfg.lv].id})`;
@@ -1293,16 +1314,19 @@ function endGame(extra){
 
 /* ---------- SPEED RUN: tap the rhythm ---------- */
 function onsetsOf(line){ const T = TS[cfg.ts], out = []; line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { if (!e.rest && !e.tc) out.push({pos: b * T.len + e.start, key:`m0-${b}-${i}`}); })); return out; }
-function srStart(){ G.lives = 2; G.bpm = cfg.bpm; G.hud = () => `♩ ${G.bpm} · ${"♥".repeat(G.lives)}${"♡".repeat(2 - G.lives)} · LINE ${G.round + 1}`; srNew(); }
-function srNew(){ G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `♩ ${G.bpm}` : "SPEED RUN", G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`); }
+function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.maxLives = G.lives; G.bpm = cfg.bpm; G.lvCur = cfg.lv; G.tries = 0; G.best = 0;
+  G.hud = () => kind === "daily" ? `DAILY ${dayKey()} · TRY ${Math.min(G.tries + 1, 3)}/3 · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}♩ ${G.bpm} · ${"♥".repeat(G.lives)}${"♡".repeat(G.maxLives - G.lives)} · LINE ${G.round + 1}`; srNew(); }
+function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i], lv: cfg.lv, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), ...keep}; G.bpm = SUBS[i].bpm + (G.diff === "expert" ? 10 : 0); }
+function srNew(){ if (G.kind === "daily"){ G.line = genLine({...cfg, bpm:G.bpm}, mulberry(fnv(`daily|${dayKey()}|${cfg.lv}`))); }
+  else G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `♩ ${G.bpm}` : GAMES[game].n, G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`); }
 function srDraw(){ hud(); $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
-  controls(`<button class="btn alt" data-go id="hear">Hear it first (−10) ▶</button>`);
+  controls(G.diff === "normal" ? `<button class="btn alt" data-go id="hear">Hear it first (−10) ▶</button>` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${DIFF[G.diff].n.split(" ")[0]})</button>`);
   $("hear").onclick = () => { cfg.bpm = G.bpm; G.hearing = true; perform([{line:G.line, tag:"m0", inst:"trumpet", sound:true}], {onEnd: () => { G.hearing = false; }}); G.score = Math.max(0, G.score - 10); hud(); $("hear").blur(); }; }
 function srGo(){
   G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.armed = true; say("READY…", "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
-  perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => say("TAP!", ""), onEnd: () => setTimeout(srJudge, 250)});
+  perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => say("TAP!", ""), onEnd: () => setTimeout(srJudge, 250)});
 }
-function tapNow(){ if (game !== "speed") return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed) return; const c = ac(), lat = (c.outputLatency || c.baseLatency || 0) + (P.sync || 0) / 1000; G.taps.push(c.currentTime - lat);
+function tapNow(){ if (!SPEEDLIKE.has(game)) return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed) return; const c = ac(), lat = (c.outputLatency || c.baseLatency || 0) + (P.sync || 0) / 1000; G.taps.push(c.currentTime - lat);
   const p = $("pad"); p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
 function srJudge(){
   G.armed = false; G.taps = G.taps.filter(x => x >= G.t0 - .2); const exp = onsetsOf(G.line), used = new Set(); let pts = 0, hits = 0, perfect = 0;
@@ -1314,13 +1338,21 @@ function srJudge(){
     bm.classList.add(els.some(e => e.classList.contains("miss")) ? "miss" : els.every(e => e.classList.contains("good")) ? "good" : "ok"); });
   const extra = G.taps.length - used.size; pts = Math.max(0, pts - extra * 25);
   const pass = hits / exp.length >= .8 && extra <= 2;
+  if (G.kind === "daily"){ G.tries++; const sc = Math.round(pts * G.bpm / 80); G.best = Math.max(G.best, pass ? sc : Math.round(sc / 2)); G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
+    say(pass ? `CLEAN! ${sc}` : `${hits} of ${exp.length} in time`, `${perfect} perfect · ${hits - perfect} close · ${exp.length - hits} missed${extra ? " · " + extra + " extra taps" : ""}. Best today: ${G.best}`);
+    if (G.tries < 3){ controls(`<button class="btn" id="nx">Try ${G.tries + 1} of 3 ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; $("nx").focus(); }
+    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(`Daily challenge ${dayKey()} · best of 3`); $("nx").focus(); } return; }
+  if (pass && G.kind === "marathon"){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
+    const nxt = Math.min(SUBS.length - 1, G.lvCur + 1), top = nxt === G.lvCur;
+    say(`CLEAN! +${gain}`, top ? "TOP LEVEL! Same level, faster." : `Next: ${SUBS[nxt].id} ${SUBS[nxt].stage} · ${SUBS[nxt].n}`);
+    if (top) G.bpm = Math.min(240, G.bpm + 8); else { G.lvCur = nxt; srLevel(nxt); } hud(); controls(`<button class="btn" id="nx">Next: ${SUBS[G.lvCur].id} ▶</button>`); $("nx").onclick = srNew; $("nx").focus(); return; }
   if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
     say(`CLEAN! +${gain}`, `${perfect} perfect · ${hits - perfect} close · ${exp.length - hits} missed${extra ? " · " + extra + " extra taps" : ""}`);
     G.bpm = Math.min(240, G.bpm + (G.round > 4 ? 12 : 8)); hud(); controls(`<button class="btn" id="nx">Next: ♩ ${G.bpm} ▶</button>`); $("nx").onclick = srNew; $("nx").focus(); }
   else { G.lives--; jingle("buzz"); hud();
     say(G.lives ? "OOPS! ONE LIFE LEFT" : "OUT OF LIVES", `${hits} of ${exp.length} notes in time${extra ? " · " + extra + " extra taps" : ""}. Green = perfect, gold = close, red = missed.`);
     if (G.lives) { controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; $("nx").focus(); }
-    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(`Top speed ♩ ${G.bpm - (G.round ? 8 : 0)} · ${G.round} clean lines`); $("nx").focus(); } }
+    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ♩ ${G.bpm - (G.round ? 8 : 0)} · ${G.round} clean lines`); $("nx").focus(); } }
 }
 
 /* ---------- COPYCAT: which line? ---------- */
@@ -1333,7 +1365,7 @@ function ccDraw(pick){ hud(); const S = G.set;
   $("music").innerHTML = `<div class="cards">${(() => { G.nm = Math.max(...S.cards.map((L, i) => { cardSvgP(L, i); return renderMusic.lastNat || 0; })); return ""; })()}${S.cards.map((L, i) => `<button class="card ${G.done ? (i === S.answer ? "ok" : (i === pick ? "bad" : "no")) : ""}" data-c="${i}" ${G.done || !G.plays ? "disabled" : ""}><span class="L">${"ABC"[i]}</span>${cardSvgP(L, i, G.nm)}</button>`).join("")}</div>`;
   document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => ccPick(+b.dataset.c));
   if (G.done){ controls(`<button class="btn" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right} of ${ROUNDS} right`) : ccNew(); $("nx").focus(); return; }
-  controls(`<button class="btn" data-go id="pl">${G.plays ? "Replay (−25)" : "Play ▶"}</button>`); $("pl").onclick = ccPlay; }
+  controls(`<button class="btn" data-go id="pl" ${G.plays && G.diff !== "normal" ? "disabled" : ""}>${G.plays ? (G.diff !== "normal" ? "No replays" : "Replay (−25)") : "Play ▶"}</button>`); $("pl").onclick = ccPlay; }
 function ccPlay(){ if (G.plays) G.score = Math.max(0, G.score - 25); G.plays++; ccDraw(); say("LISTEN…", "");
   perform([{line:G.set.cards[G.set.answer], tag:"none", inst:"trumpet", sound:true}], {onEnd: () => { G.ended = ac().currentTime; say("A, B OR C?", "Tap the line you heard. Faster = more points."); ccDraw(); }}); }
 function ccPick(i){ if (G.done) return; stopAll(); G.done = true; G.round++; G.right = G.right || 0;
@@ -1349,7 +1381,7 @@ function wrNew(){ const S = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP()
 function wrDraw(pick){ hud(); $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"w"}], {per: narrow()});
   const pb = i => `<button class="btn ${G.done ? (i === G.ok ? "good" : (i === pick ? "stop" : "alt")) : "alt"} big" data-p="${i}" ${G.done || !G.heard ? "disabled" : ""}>PLAYER ${i + 1}${G.done && i === G.ok ? " ✓" : ""}</button>`;
   if (G.done){ controls(pb(0) + pb(1) + `<button class="btn fixw" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right || 0} of ${ROUNDS} right`) : wrNew(); $("nx").focus(); return; }
-  controls(pb(0) + pb(1) + `<button class="btn fixw ${G.heard ? "alt" : ""}" data-go id="pl">${G.heard ? "Again (−25)" : "Play ▶"}</button>`); $("pl").onclick = wrPlay;
+  controls(pb(0) + pb(1) + `<button class="btn fixw ${G.heard ? "alt" : ""}" data-go id="pl" ${G.heard && G.diff !== "normal" ? "disabled" : ""}>${G.heard ? (G.diff !== "normal" ? "No replays" : "Again (−25)") : "Play ▶"}</button>`); $("pl").onclick = wrPlay;
   document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => wrPick(+b.dataset.p)); }
 function wrPlay(){ if (G.heard) G.score = Math.max(0, G.score - 25);
   const one = (i, then) => { say(`PLAYER ${i + 1}`, ""); $("music").classList.toggle("p2", i === 1); document.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("playing", +b.dataset.p === i)); perform([{line:G.parts[i], tag:"x", inst: i ? "clarinet" : "trumpet", sound:true}], {onEnd: then}); };
@@ -1410,20 +1442,50 @@ $("again").onclick = () => startGame(game); $("endMenu").onclick = menu;
 $("copy").onclick = () => { try { navigator.clipboard.writeText($("endCode").textContent); $("copy").textContent = "Copied ✓"; setTimeout(() => $("copy").textContent = "Copy", 1500); } catch(_){} };
 $("pad").addEventListener("pointerdown", e => { e.preventDefault(); tapNow(); });
 document.addEventListener("keydown", e => { if (["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)) return;
-  if (game === "speed" && !$("scrGame").hidden && (G.armed || G.ready) && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !["Escape","Tab","Shift","Enter"].includes(e.key)){ e.preventDefault(); tapNow(); return; }
+  if (SPEEDLIKE.has(game) && !$("scrGame").hidden && (G.armed || G.ready) && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !["Escape","Tab","Shift","Enter"].includes(e.key)){ e.preventDefault(); tapNow(); return; }
   if (e.key === "Escape") stopAll(); });
 if (SUBS[P.lv]) setLevel(P.lv); else setLevel(0);
 if (P.nick) menu(); else show("scrSetup");
-window.addEventListener("resize", () => { if (game === "speed" && !G.armed && G.line) $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); });
+window.addEventListener("resize", () => { if (SPEEDLIKE.has(game) && !G.armed && G.line) $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); });
+
+/* ---------- COUNT IT: which count is the lit-up note? ---------- */
+function posName(ts, pos){ const T = TS[ts];
+  if (ts === "6/8"){ const big = pos < 1.5 - 1e-9 ? 1 : 2, l = countLabel(ts, pos); if (l === "ta"){ const pl = countLabel(ts, pos - .25); return `${/^\d$/.test(pl) ? pl : big + " " + pl} ta`; } return /^\d$/.test(l) ? l : `${big} ${l}`; }
+  const b = Math.floor(pos + 1e-6) + 1, l = countLabel(ts, pos); return /^\d+$/.test(l) ? l : `${b} ${l}`; }
+function ctStart(){ G.hud = () => `NOTE ${Math.min(G.round + 1, 10)}/10 · STREAK ${G.streak}`; G.right = 0; ctNew(); }
+function ctNew(){ G.line = genLine({...cfg, bars: Math.min(cfg.bars, 2)}, RNG); const T = TS[cfg.ts], cand = [];
+  G.line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { if (!e.rest && !e.tc) cand.push({b, i, pos: e.start}); }));
+  const pickE = cand[Math.floor(RNG() * cand.length)]; G.target = pickE; G.done = false; const ans = posName(cfg.ts, pickE.pos);
+  const grid = []; const trip = G.line.bars.some(bb => bb.ev.some(e => e.tok === "t" || e.tok === "tq")), step = trip ? 1/3 : .25;
+  for (let p = 0; p < T.len - 1e-6; p += step){ const n = posName(cfg.ts, +p.toFixed(4)); if (n && !grid.includes(n)) grid.push(n); }
+  const nOpt = G.diff === "normal" ? 4 : 6, others = grid.filter(x => x !== ans).sort(() => RNG() - .5).sort((x, y) => Math.abs(grid.indexOf(x) - grid.indexOf(ans)) - Math.abs(grid.indexOf(y) - grid.indexOf(ans))).slice(0, nOpt - 1);
+  G.opts = others.concat(ans).sort((x, y) => grid.indexOf(x) - grid.indexOf(y)); G.ans = ans; G.t0 = performance.now(); ctDraw();
+  say("COUNT IT!", `Bar ${pickE.b + 1}: which count is the glowing note?`); }
+function ctDraw(pick){ hud(); const sv = cfg.counts; cfg.counts = false; $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow() || G.line.bars.length}); cfg.counts = sv;
+  document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot")); $("pad").hidden = true;
+  controls(`<div class="ctopts">${G.opts.map(o => `<button class="btn ${G.done ? (o === G.ans ? "good" : o === pick ? "stop" : "alt") : "alt"} big" data-ct="${esc(o)}" ${G.done ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${G.done ? `<button class="btn" id="nx">${G.round >= 10 ? "See score ▶" : "Next ▶"}</button>` : ""}`);
+  document.querySelectorAll("[data-ct]").forEach(b => b.onclick = () => ctPick(b.dataset.ct));
+  if (G.done){ $("nx").onclick = () => G.round >= 10 ? endGame(`${G.right} of 10 counts right`) : ctNew(); $("nx").focus(); } }
+function ctPick(o){ if (G.done) return; G.done = true; G.round++; const secs = (performance.now() - G.t0) / 1000;
+  if (G.diff === "expert" && secs > 5){ G.streak = 0; jingle("buzz"); say("TOO SLOW!", `Expert: 5 seconds. It was “${G.ans}”.`); }
+  else if (o === G.ans){ G.streak++; G.right++; const gain = 100 + Math.max(0, Math.round(50 - secs * 10)) + 15 * (G.streak - 1); G.score += gain; jingle("point"); say(`RIGHT! +${gain}`, G.streak > 1 ? `${G.streak} in a row` : "Say the whole bar's counting out loud."); }
+  else { G.streak = 0; jingle("buzz"); say(`IT WAS “${G.ans}”`, "Count every subdivision from the start of the bar."); }
+  const sv = cfg.counts; cfg.counts = true; ctDraw(o); cfg.counts = sv;
+  /* show the full counting after answering */ const s2 = cfg.counts; cfg.counts = true; $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow() || G.line.bars.length}); cfg.counts = s2;
+  document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot")); }
 
 /* live class leaderboard (online) */
 async function lbDraw(){
-  $("lbTitle").textContent = `CLASS ${P.cls} LEADERBOARD`; const per = $("lbPer").value; $("lbList").innerHTML = "<p>Loading…</p>";
-  try { const B = await sbBoard(P.cls, per);
-    $("lbList").innerHTML = Object.keys(GAMES).map(g => { const top = B[g] || []; return `<div class="board"><h3>${GAMES[g].n}</h3>${top.length ? `<ol>${top.map(r => `<li class="${r.nick.toUpperCase() === P.nick.toUpperCase() ? "me" : ""}"><span>${esc(r.nick)}</span><b>${r.score}</b><small>${esc(SUBS[r.lv] ? SUBS[r.lv].id : "")}</small><i></i></li>`).join("")}</ol>` : `<p>No scores ${per === "day" ? "today" : "this week"} yet. Be first!</p>`}</div>`; }).join("");
-  } catch(e){ $("lbList").innerHTML = "<p>Can't reach the leaderboard right now (no internet?). Your scores are still saved on this device.</p>"; }
+  const hasCls = P.cls && P.cls.length >= 4, per = $("lbPer").value, scope = $("lbScope").value, view = hasCls ? $("lbView").value : "mine";
+  $("lbView").hidden = !hasCls; $("lbPer").parentElement.hidden = view === "mine"; $("lbScope").parentElement.hidden = view === "mine";
+  if (view === "mine"){ $("lbTitle").textContent = "MY BESTS"; const rows = Object.entries(P.best || {}).map(([k, v]) => { const [g, lv] = k.split("|"); return {g, lv:+lv, ...v}; }).filter(r => GAMES[r.g] && r.allS > 0).sort((a, b) => a.lv - b.lv || b.allS - a.allS);
+    $("lbList").innerHTML = rows.length ? `<div class="board wide"><h3>PERSONAL BESTS (THIS DEVICE)</h3><table class="pb"><tr><th>Level</th><th>Game</th><th>Today</th><th>Week</th><th>All-time</th></tr>${rows.map(r => `<tr><td>${esc(SUBS[r.lv] ? SUBS[r.lv].id + " " + SUBS[r.lv].n : "?")}</td><td>${GAMES[r.g].n}</td><td>${r.day === dayKey() ? r.dayS : 0}</td><td>${r.week === weekKey() ? r.weekS : 0}</td><td><b>${r.allS}</b></td></tr>`).join("")}</table></div>` : `<p>No scores yet. Play a game and your bests show up here.</p>`; return; }
+  $("lbTitle").textContent = `CLASS ${P.cls} LEADERBOARD`; $("lbList").innerHTML = "<p>Loading…</p>";
+  try { const B = await sbBoard(P.cls, per, {lv: scope === "level" ? cfg.lv : null}), when = per === "day" ? "today" : per === "week" ? "this week" : "yet";
+    $("lbList").innerHTML = Object.keys(GAMES).map(g => { const top = B[g] || []; return `<div class="board"><h3>${GAMES[g].n}</h3>${top.length ? `<ol>${top.map(r => `<li class="${r.nick.toUpperCase() === P.nick.toUpperCase() ? "me" : ""}"><span>${esc(r.nick)}</span><b>${r.score}</b><small>${esc(SUBS[r.lv] ? SUBS[r.lv].id : "")}</small><i></i></li>`).join("")}</ol>` : `<p>No scores ${when}${scope === "level" ? " at " + SUBS[cfg.lv].id : ""}. Be first!</p>`}</div>`; }).join("");
+  } catch(e){ $("lbList").innerHTML = "<p>Can't reach the leaderboard right now (no internet?). Your scores are still saved on this device: see My bests.</p>"; }
 }
-$("toLb").onclick = () => { show("scrLb"); lbDraw(); }; $("lbBack").onclick = menu; $("lbPer").onchange = lbDraw; $("lbRef").onclick = lbDraw;
+$("toLb").onclick = () => { show("scrLb"); lbDraw(); }; $("lbBack").onclick = menu; $("lbPer").onchange = lbDraw; $("lbRef").onclick = lbDraw; $("lbScope").onchange = lbDraw; $("lbView").onchange = lbDraw;
 try { const qc = new URLSearchParams(location.search).get("c"); if (qc){ P.cls = cleanCls(qc); psave(); if (P.nick) menu(); else { $("cls").value = P.cls; } } } catch(_){}
 
 if (TOUCH){ const sp = document.getElementById('syncPad'); if (sp) sp.textContent = 'TAP HERE ON EVERY CLICK'; const pd = document.getElementById('pad'); if (pd) pd.textContent = 'TAP HERE'; }

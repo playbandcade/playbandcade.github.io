@@ -263,6 +263,11 @@ body.simplemenu .hud{flex-wrap:nowrap}body.simplemenu nav{margin:0 auto 0 12px}
 .bzjoin{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;justify-content:center;background:var(--panel2);border-radius:18px;padding:14px 22px;margin:8px 0}.bzjoin div:first-child{display:grid;text-align:left;gap:2px}.bzjoin b{font:400 clamp(20px,2.2vw,30px) Lilita,sans-serif;color:var(--gold);word-break:break-all}.bzjoin span{font-size:15px;color:var(--muted)}
 .bzcode{font:400 clamp(44px,6vw,92px)/1 PS2,monospace;white-space:nowrap;color:var(--gold);letter-spacing:.08em;background:#181A22;border-radius:16px;padding:14px 20px}
 body[data-theme=light] .bzjoin b{color:#8A5600}.bzst{font-size:17px}.beta{font:10px PS2,monospace;background:var(--coral);color:#181A22;border-radius:6px;padding:3px 6px;vertical-align:middle}
+
+.lbbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}.lbgrid li.hid{opacity:.45;text-decoration:line-through}
+.hidebtn{font:600 12px Fred,sans-serif;border:0;border-radius:8px;padding:2px 8px;margin-left:6px;background:var(--coral);color:#181A22;cursor:pointer}.hidebtn[data-on="0"]{background:var(--green);color:#fff}
+.modbar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px;font-size:14px}.modbar input{width:220px}
+.cvc{display:grid;gap:8px;margin:8px 0;grid-column:1/-1;justify-items:stretch}.lbgrid > p{grid-column:1/-1}.cvcrow{width:100%;display:grid;grid-template-columns:minmax(120px,220px) 1fr 100px 90px;gap:10px;align-items:center}.cvcrow b{font:400 22px Lilita,sans-serif}.cvcrow .bar{background:var(--panel2);border-radius:10px;height:26px;overflow:hidden}.cvcrow .bar i{display:block;height:100%;background:var(--gold);border-radius:10px}.cvcrow em{font:14px PS2,monospace;font-style:normal;color:var(--gold);text-align:right}.cvcrow small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -945,11 +950,17 @@ async function sbFetch(path, opt = {}){
     if (!r.ok) throw new Error("HTTP " + r.status); const txt = await r.text(); return txt ? JSON.parse(txt) : null; } finally { clearTimeout(t); } }
 async function sbAddScore(cls, nick, game, lv, score){ return sbFetch("scores", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({cls, nick, game, lv, score})}); }
 function nyDay(d = new Date()){ return new Date(d.toLocaleString("en-US", {timeZone:"America/New_York"})).toLocaleDateString("en-CA"); }
-async function sbBoard(cls, period){
-  const since = new Date(); since.setDate(since.getDate() - (period === "week" ? 6 : 0));
-  const rows = await sbFetch(`scores?cls=eq.${encodeURIComponent(cls)}&day=gte.${nyDay(since)}&select=nick,game,lv,score,day&order=score.desc&limit=500`);
-  const out = {}; (rows || []).forEach(r => { const g = out[r.game] = out[r.game] || {}; const k = r.nick.toUpperCase(); if (!g[k] || r.score > g[k].score) g[k] = r; });
-  Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, 10)); return out; }
+async function sbHidden(cls){ try { const r = await sbFetch(`hidden?cls=eq.${encodeURIComponent(cls)}&select=nick`); return new Set((r || []).map(x => String(x.nick).toUpperCase())); } catch(_){ return new Set(); } }
+/* class board: period day | week | all; o.lv = one level only; names a teacher hid are left out (o.withHidden keeps them, flagged) */
+async function sbBoard(cls, period, o = {}){
+  let q = `scores?cls=eq.${encodeURIComponent(cls)}&select=nick,game,lv,score,day&order=score.desc&limit=1000`;
+  if (period !== "all"){ const since = new Date(); since.setDate(since.getDate() - (period === "week" ? 6 : 0)); q += `&day=gte.${nyDay(since)}`; }
+  if (o.lv !== undefined && o.lv !== null && o.lv !== "") q += `&lv=eq.${+o.lv}`;
+  const [rows, hid] = await Promise.all([sbFetch(q), sbHidden(cls)]);
+  const out = {}; (rows || []).forEach(r => { const k = r.nick.toUpperCase(), h = hid.has(k); if (h && !o.withHidden) return; const g = out[r.game] = out[r.game] || {}; if (!g[k] || r.score > g[k].score) g[k] = {...r, hidden: h}; });
+  Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, o.top || 10));
+  Object.defineProperty(out, "hiddenNames", {value: hid, enumerable: false}); return out; }
+async function sbRpc(fn, args){ return sbFetch("rpc/" + fn, {method:"POST", body: JSON.stringify(args)}); }
 function newClassCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 /* Realtime broadcast for phone buzzers (Supabase Realtime, public channel "bz-CODE"; nothing is stored). Tiny Phoenix client, no library. */
 function rtRoom(code, onMsg, onStatus){
@@ -1712,7 +1723,7 @@ function spinTeams(){
     const id = n < steps ? pick(ids) : final; box.innerHTML = `<div class="sname">${esc(SPLITS[id].n)}</div>`; jingle("spin"); n++;
     if (n <= steps) setTimeout(tick, 50 + n * 9);
     else { const S = SPLITS[final]; splitName = S.n; splitId = final; teams = S.t.map(x => ({name:x, score:0})); state.turn = 0;
-      box.innerHTML = `<div class="sname">${esc(S.n)}</div><div class="vs">${S.t.map(x => `<span>${esc(x)}</span>`).join("<i>VS</i>")}</div>${S.help ? `<p>${esc(S.help)}</p>` : ""}<button class="btn" id="spinOk">LET'S GO</button>`;
+      box.innerHTML = `<div class="sname">${esc(S.n)}</div><div class="cvc">${S.t.map(x => `<span>${esc(x)}</span>`).join("<i>VS</i>")}</div>${S.help ? `<p>${esc(S.help)}</p>` : ""}<button class="btn" id="spinOk">LET'S GO</button>`;
       jingle("point"); $("spinOk").onclick = () => { sp.hidden = true; draw(); }; $("spinOk").focus(); }
   };
   tick();
@@ -2064,16 +2075,41 @@ async function makePrint(o){
 function classes(){ const cs = cfg.classes || (cfg.classes = []); cs.forEach(c => { if (!c.code) c.code = newClassCode(); }); return cs; }
 const PGAMES = {speed:"SPEED RUN", copy:"COPYCAT", right:"WHO PLAYED IT RIGHT?"};
 let boardT = 0;
-async function showBoard(c, per = "day"){
-  const box = $("setupBox"); clearInterval(boardT);
+const PGAMES_ALL = {speed:"SPEED RUN", copy:"COPYCAT", right:"WHO PLAYED IT RIGHT?", count:"COUNT IT", marathon:"LEVEL MARATHON", daily:"DAILY CHALLENGE"};
+/* class leaderboard on the projector: Today / Week / All-time, all levels or this level, class vs class, teacher moderation (PIN) */
+async function showBoard(c, per = "day", o = {}){
+  const box = $("setupBox"); clearInterval(boardT); const scope = o.scope || "all", tab = o.tab || "board", mod = !!o.mod;
+  const pins = cfg.pins || (cfg.pins = {}), pin = pins[c.code] || "";
   const paint = async () => { let html;
-    try { const B = await sbBoard(c.code, per); html = Object.keys(PGAMES).map(g => { const top = B[g] || []; return `<div class="lbcol"><h3>${PGAMES[g]}</h3>${top.length ? `<ol>${top.map((r, i) => `<li><span>${i === 0 ? "👑 " : ""}${esc(r.nick)}</span><b>${r.score}</b></li>`).join("")}</ol>` : `<p>No scores ${per === "day" ? "today" : "this week"} yet.</p>`}</div>`; }).join(""); }
-    catch(e){ html = `<p>Can't reach the leaderboard from here. It works on the website version (playbandcade.github.io/live), or check the internet connection.</p>`; }
-    if ($("lbGrid")) $("lbGrid").innerHTML = html; };
+    try {
+      if (tab === "vs"){ /* each of my classes: sum of the top-10 personal bests across games */
+        const cs = classes(), res = await Promise.all(cs.map(k => sbBoard(k.code, per, {lv: scope === "level" ? cfg.lv : null}).then(B => ({k, B})).catch(() => ({k, B:{}}))));
+        const rows = res.map(({k, B}) => { const tot = Object.keys(PGAMES_ALL).reduce((a, g) => a + (B[g] || []).reduce((x, r) => x + r.score, 0), 0), players = new Set(Object.keys(PGAMES_ALL).flatMap(g => (B[g] || []).map(r => r.nick.toUpperCase()))).size; return {k, tot, players}; }).sort((a, b) => b.tot - a.tot);
+        const mx = Math.max(1, ...rows.map(r => r.tot));
+        html = rows.length > 1 ? `<div class="cvc">${rows.map((r, i) => `<div class="cvcrow"><b>${i === 0 && r.tot ? "👑 " : ""}${esc(r.k.name)}</b><span class="bar"><i style="width:${Math.round(100 * r.tot / mx)}%"></i></span><em>${r.tot.toLocaleString()}</em><small>${r.players} player${r.players === 1 ? "" : "s"}</small></div>`).join("")}</div><p class="hint">Total of each class's top-10 best scores in every game (${per === "day" ? "today" : per === "week" ? "this week" : "all-time"}). Hidden names don't count.</p>`
+          : `<p>Add a second class in 👥 Classes to compare classes.</p>`;
+      } else {
+        const B = await sbBoard(c.code, per, {lv: scope === "level" ? cfg.lv : null, withHidden: mod});
+        html = Object.keys(PGAMES_ALL).filter(g => (B[g] || []).length || ["speed","copy","right"].includes(g)).map(g => { const top = B[g] || []; return `<div class="lbcol"><h3>${PGAMES_ALL[g]}</h3>${top.length ? `<ol>${top.map((r, i) => `<li class="${r.hidden ? "hid" : ""}"><span>${i === 0 && !r.hidden ? "👑 " : ""}${esc(r.nick)}${mod ? ` <button class="hidebtn" data-hide="${esc(r.nick)}" data-on="${r.hidden ? 0 : 1}">${r.hidden ? "Show" : "Hide"}</button>` : ""}</span><b>${r.score}</b></li>`).join("")}</ol>` : `<p>No scores ${per === "day" ? "today" : per === "week" ? "this week" : "yet"}.</p>`}</div>`; }).join("");
+      }
+    } catch(e){ html = `<p>Can't reach the leaderboard from here. It works on the website version (playbandcade.github.io/live), or check the internet connection.</p>`; }
+    if ($("lbGrid")){ $("lbGrid").innerHTML = html;
+      $("lbGrid").querySelectorAll("[data-hide]").forEach(b => b.onclick = async () => { b.disabled = true; try { const r = await sbRpc("bandcade_hide", {p_cls: c.code, p_pin: pin, p_nick: b.dataset.hide, p_hide: b.dataset.on === "1"}); if (r !== "ok"){ $("modOut").textContent = r === "wrong" ? "That PIN doesn't match this class." : "Couldn't change that name."; } } catch(_){ $("modOut").textContent = "No connection."; } paint(); }); } };
+  const segs = (k, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button type="button" data-${k}="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
   box.innerHTML = `<h2>🏆 ${esc(c.name).toUpperCase()} · CODE ${esc(c.code)}</h2><p>Practice at <b>playbandcade.github.io/practice</b> with code <b>${esc(c.code)}</b>. Updates every 20 seconds.</p>
-    <div class="seg"><button type="button" data-per="day" aria-pressed="${per === "day"}">Today</button><button type="button" data-per="week" aria-pressed="${per === "week"}">This week</button></div>
-    <div class="lbgrid" id="lbGrid"><p>Loading…</p></div><div class="row"><button class="btn alt" id="lbClose">Close</button></div>`;
-  box.querySelectorAll("[data-per]").forEach(b => b.onclick = () => showBoard(c, b.dataset.per));
+    <div class="lbbar">${segs("tab", [["board","Leaderboard"],["vs","Class vs class"]], tab)}${segs("per", [["day","Today"],["week","This week"],["all","All-time"]], per)}${segs("scope", [["all","All levels"],["level", (cfg.custom ? "This level" : SUBS[cfg.lv].id) + " only"]], scope)}</div>
+    <div class="lbgrid" id="lbGrid"><p>Loading…</p></div>
+    ${tab === "board" ? `<div class="modbar">${mod ? `<span>🛡 Moderating: tap Hide on any name that breaks the rules. Hidden names disappear from every board (phones too).</span>` : ""}
+      ${pin ? `<button class="btn alt sm" id="modTog">${mod ? "Done moderating" : "🛡 Moderate names"}</button>` : `<input type="password" id="modPin" placeholder="Teacher PIN (6+ characters)" maxlength="40" autocomplete="new-password"><button class="btn alt sm" id="modSet">🛡 Set / enter PIN</button>`}<span id="modOut" class="hint"></span></div>` : ""}
+    <div class="row"><button class="btn alt" id="lbClose">Close</button></div>`;
+  box.querySelectorAll("[data-per]").forEach(b => b.onclick = () => showBoard(c, b.dataset.per, {...o, scope, tab}));
+  box.querySelectorAll("[data-scope]").forEach(b => b.onclick = () => showBoard(c, per, {...o, scope: b.dataset.scope, tab}));
+  box.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => showBoard(c, per, {...o, scope, tab: b.dataset.tab, mod:false}));
+  if ($("modTog")) $("modTog").onclick = () => showBoard(c, per, {scope, tab, mod: !mod});
+  if ($("modSet")) $("modSet").onclick = async () => { const v = $("modPin").value; if (v.length < 6){ $("modOut").textContent = "Use at least 6 characters."; return; }
+    try { const r = await sbRpc("bandcade_claim", {p_cls: c.code, p_pin: v});
+      if (r === "claimed" || r === "ok"){ pins[c.code] = v; save(); showBoard(c, per, {scope, tab, mod:true}); }
+      else $("modOut").textContent = r === "wrong" ? "This class already has a different PIN." : "Couldn't set the PIN."; } catch(_){ $("modOut").textContent = "No connection: works on the website version."; } };
   $("lbClose").onclick = () => { clearInterval(boardT); $("setup").hidden = true; };
   $("setup").hidden = false; paint(); boardT = setInterval(() => { if ($("setup").hidden) return clearInterval(boardT); paint(); }, 20000);
 }
