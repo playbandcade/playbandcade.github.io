@@ -186,7 +186,8 @@ body[data-theme=light] .team{border-bottom-color:#E4DDCD}body[data-theme=light] 
 
 .logo{background:transparent;padding:0;gap:4px;font:15px/1 PS2,monospace}.logo b{color:var(--ink);font-weight:400}.logo i{color:var(--gold);font-style:normal}.logo span{font-size:10px;color:var(--coral);margin-left:6px}
 main{grid-template-columns:minmax(0,1fr)!important}
-.countrow{display:flex;justify-content:center;min-height:0}.countrow .count{margin:2px auto}
+.countrow{display:flex;justify-content:center;min-height:0}.countrow .count{margin:8px auto 10px}
+.count{width:min(720px,90%);height:auto!important;min-height:64px;gap:18px;font:400 40px/1 Lilita,sans-serif!important;padding:10px 22px!important;box-shadow:none!important}.count small{font:12px PS2,monospace;margin:0}.count .beats{display:flex;gap:10px;flex:1;justify-content:center}.count .beats i{font-style:normal;width:56px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(0,0,0,.12);color:rgba(24,26,34,.45)}.count .beats i.past{background:rgba(0,0,0,.2);color:rgba(24,26,34,.7)}.count .beats i.now{background:#181A22;color:var(--gold);transform:scale(1.12)}.count.flash{animation:cflash .18s ease-out}@keyframes cflash{0%{filter:brightness(1.35)}100%{filter:none}}.count.last{color:#181A22}
 .qbbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel2);border-radius:14px;padding:8px 12px}.qbbar label{font:400 18px Lilita,sans-serif;white-space:nowrap}.qbbar input{flex:1;min-width:240px}#qbOut{flex-basis:100%;font-size:14px;color:var(--muted)}#qbOut:empty{display:none}
 .foot{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left;font-size:14px}.foot .qr{width:72px;height:72px;border-radius:8px;image-rendering:pixelated}
 .setup .box{background:var(--railbg);border:3px solid var(--gold);border-radius:24px;padding:22px 26px;max-width:900px;width:96vw;display:grid;gap:14px;max-height:92vh;overflow:auto}
@@ -211,9 +212,12 @@ main{grid-template-columns:minmax(0,1fr)!important}
 .codebox{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--panel);border-radius:16px;padding:12px 16px}.codebox small{display:block;font:9px PS2,monospace;color:var(--muted)}.codebox b{font:22px PS2,monospace;color:var(--gold);letter-spacing:3px}
 .lbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.lbcol{background:var(--panel);border-radius:16px;padding:12px}.lbcol h3{margin:0 0 8px}.lbcol ol{margin:0;padding-left:26px;display:grid;gap:4px;font-size:22px}.lbcol li{display:flex;justify-content:space-between;gap:8px}.lbcol b{font:16px PS2,monospace;color:var(--gold)}
 body[data-theme=light] kbd{background:#E4DDCD;color:#1B1D26}body[data-theme=light] .help .box{background:#F8F4EA;color:#1B1D26}
-.notes{display:flex!important;flex-wrap:wrap;gap:8px}.notes .fam{flex:1 1 0;min-width:110px!important;padding:6px 8px;align-content:start}.notes .fam span{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:center;font:700 14px/1.2 Fred,sans-serif!important;color:var(--ink)}.notes .fam em{font-style:normal;background:var(--panel2);border-radius:6px;padding:1px 6px}.notes .instrow{flex-basis:100%}.notes .edit{flex:0 0 auto}
+.notes:not([hidden]){display:flex!important;flex-wrap:wrap;gap:8px}.notes .fam{flex:1 1 0;min-width:110px!important;padding:6px 8px;align-content:start}.notes .fam span{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:center;font:700 14px/1.2 Fred,sans-serif!important;color:var(--ink)}.notes .fam em{font-style:normal;background:var(--panel2);border-radius:6px;padding:1px 6px}.notes .instrow{flex-basis:100%}.notes .edit{flex:0 0 auto}
 .fsopt{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:16px}.fsopt input{width:20px;height:20px;accent-color:var(--gold)}
 @media(min-width:1200px){#wuBtn span,.hpop .ibtn span{display:inline!important}.hright .ibtn{font-size:15px;padding:6px 9px}}
+.nl{position:relative;display:inline-block}.nl i{position:absolute;left:100%;top:0;font-style:normal;font-size:.8em}.tune td{min-width:96px}.tune td.toff{opacity:.25}.tune .tone{font:10px PS2,monospace;background:transparent;border:0;color:var(--gold);cursor:pointer}.tune .tone:not(.on){color:var(--muted)}
+body.playing .controls>:not(#stop){display:none}body.playing .controls #stop{min-width:200px}
+.ctlrow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}.ctlrow .count{width:min(640px,64%);margin:0}
 </style>
 </head>
 <body>
@@ -252,8 +256,7 @@ body[data-theme=light] kbd{background:#E4DDCD;color:#1B1D26}body[data-theme=ligh
  <div class="music" id="musicWrap"><div id="music"></div>
   <svg class="player" id="player" viewBox="0 0 86 86" aria-hidden="true"><ellipse cx="43" cy="66" rx="30" ry="10" fill="#F06E5A"/><rect x="13" y="52" width="60" height="14" fill="#F06E5A"/><ellipse cx="43" cy="52" rx="30" ry="10" fill="#FFF6E4"/><g class="sticks"><rect x="18" y="20" width="5" height="34" rx="2" fill="#FFC42E" transform="rotate(-30 20 52)"/><rect x="63" y="20" width="5" height="34" rx="2" fill="#FFC42E" transform="rotate(30 66 52)"/></g></svg>
  </div>
- <div class="countrow"><div class="count" id="count" hidden></div></div>
- <div class="controls" id="ctl"></div>
+ <div class="ctlrow"><div class="count" id="count" hidden></div><div class="controls" id="ctl"></div></div>
  <div class="qbbar"><label for="qbText">✍️ Tell it what to practise</label><input type="text" id="qbText" placeholder="e.g. 2 bars of 4/4 eighth notes and rests, grade 1, concert F"><button class="btn sm" id="qbGo">Build it</button><button class="btn alt sm" id="qbMic" hidden>🎤 Say it</button><span id="qbOut"></span></div>
  <div class="foot"><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGCAIAAAAG+WgKAAAEt0lEQVR4Xu3dQW7tRBiEUUBsgjnrYPGsgyESO2AKYoqFVPr1OclD54ztdrdvqfNKfZP3/V9//v4ddH7ohoJ/iBQxkSImUsREiphIERMpYiJFTKSIiRQxkSL24zLeTz//slz2kj9++/VfIz/nc7vm5iPfxrKuj/Scz5NdiphIERMpYiJFTKSITY3vafmX/82tT73XAZf53HpZ9Q6rcZ6WtWt8vM4PPmIiRUykiIkUsWPjq9rBra1UDevWaBa3GS69dXFb1+2z0Ph4nR98xESKmEgREyliWeP7SEszWlpP1XGWZy0duZrP57JLERMpYiJFTKSIiRSxb7LxLc1ouWZpass4yzVL4/t/sEsREyliIkVMpIiJFLGs8d1az3uqNrecJ1Zt7vasp8/9LOxSxESKmEgREyliIkXs2PiWPvWeWzNafrfu1pWW+dyuWXzuZ/FklyImUsREiphIERMpYlPju/Wgb9GtPS1d8ql61ldjlyImUsREiphIERMpYlPjq86nbs3o6TZOtYqlu91muDTrZRWfO0O7FDGRIiZSxESKmEgR+/6vP3+Ph/xvVVtZLO3pZjmbuzW+p/fGWdw+L7sUMZEiJlLERIqYSBGbzvgW7/WgW+tZ5lM1rGWGSwO9zflmedYy5ye7FDGRIiZSxESKmEgROza+9/rCe+1p6S/LuhbLsxbVfJZu++SMjy/BDz5iIkVMpIiJFLHpW53v9Y7F0p5u3eRzfeScl09wec8LuxQxkSImUsREiphIEZsa3+K9/rKM/JHXLG7zeVpOPJe7npYOeBvZLkVMpIiJFDGRIiZSxLJvdS7dZLlmaRlVn6qe9Z7bSpe73mOXIiZSxESKmEgREyliL57xLX1qcTuNuj196UrLfJZuW12zWL6xuax9YZciJlLERIqYSBETKWLHM76lTy3N6Ol21zKfxdKMlmsqtxb2vOs2zo1diphIERMpYiJFTKSIHRvf0iBuzWi5q2qFyzi3k7iqgS6Wz2LpgBW7FDGRIiZSxESKmEgRmxrfrVMsrWfpXLdxljkvI1eW+Sxt96bqrQu7FDGRIiZSxESKmEgRmxrfrYksLWPpXLfzqducF7d1PVVt972V3tiliIkUMZEiJlLERIrY8S+33NrKrd99rqVPVW/jcy0rXdiliIkUMZEiJlLERIrYsfF9rqph3U7rbnfd2u6thVXvZ5nzk12KmEgREyliIkVMpIhN3+p8r0Esbq1nuWtZ1zLO0oxu3019Wn4fcLH01tva7VLERIqYSBETKWIiRWxqfEujqSwt7DafqivdLO1pWfsyTuX2xuxSxESKmEgREyliIkXs2PielrZya2rLXbdusljW9d552fL0xTLD5T0v7FLERIqYSBETKWIiRSxrfB9p6Xe3rvT171rO+JZvkN7GWe6ySxETKWIiRUykiIkUsW+y8T0tHbCytJ5qhksDva39dtfCLkVMpIiJFDGRIiZSxLLGd+tBN8uzlkaz9Kn3LE9fVrq4vY3b0+1SxESKmEgREyliIkXs2PiWtvKepb8sbWW55uv7aquwSxETKWIiRUykiIkUsW/y/+PjK7NLERMpYiJFTKSIiRQxkSImUsREiphIERMpYiJF7G9dKBStnMAclgAAAABJRU5ErkJggg==" alt="QR code for youtube.com/@Bandcade"><div><span id="lvl"></span><br>Free · made by a band director · new games daily: <b>YouTube @Bandcade</b> · <b>TikTok @playbandcade</b> · press <kbd>?</kbd> for help</div></div>
 </section>
@@ -1084,8 +1087,9 @@ function stopAll(){ const mw = $("musicWrap"); if (mw) mw.classList.remove("mem"
 function cue(t, fn){ AU.cues.push({t, fn}); }
 function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.t); while (AU.cues.length && AU.cues[0].t <= now + .01){ AU.cues.shift().fn(); } if (AU.cues.length) AU.raf = requestAnimationFrame(loop); }
 let isBusy = false;
-function busy(b){ isBusy = b; document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; }
+function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; }
 
+function countShow(el, label, k, n){ el.hidden = false; el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${i + 1}</i>`).join("")}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 /* parts: [{line, tag, inst, key, sound:true|false|fn(pass), vol}] */
 const DYNV = {p:.5, mf:.78, f:1.08};
 function bump(){ const p = $("player"); if (!p) return; p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
@@ -1095,7 +1099,7 @@ async function perform(parts, o = {}){
   const ciBars = o.countIn === false ? 0 : cfg.countIn, t0 = c.currentTime + .35;
   for (let b = 0; b < ciBars; b++){
     const {beats, beatS} = metroBar(t0 + b*barS, barS, true);
-    for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; el.innerHTML = `<small>COUNT-IN</small>${k + 1}`; el.classList.toggle("last", b === ciBars - 1 && k === beats - 1); });
+    for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, `COUNT-IN`, k, typeof beats === "number" ? beats : nb);  });
   }
   const start = t0 + ciBars * barS, nb = parts[0].line.bars.length, passes = o.passes || 1, sp = o.speed ? (cfg.speedUp || 0) : 0;
   const qsOf = bpm => cfg.ts === "6/8" ? 60 / (bpm * 1.5) : 60 / bpm, PS = []; let tt = start;
@@ -1109,7 +1113,7 @@ async function perform(parts, o = {}){
     const ps = PS[p].t, qs = PS[p].qs, barS = PS[p].barS;
     const lineOf = pt => o.passLine ? o.passLine(pt, p) : pt.line, chords = useBack ? harmonize(lineOf(lead)) : null;
     if (PS[p].gapT){ const gb = PS[p].gapBar; for (let g = 0; g < gap; g++){ const {beats, beatS} = metroBar(PS[p].gapT + g*gb, gb, true);
-      for (let k = 0; k < beats; k++) cue(PS[p].gapT + g*gb + k*beatS, () => { const el = $("count"); el.hidden = false; el.innerHTML = `<small>GET READY</small>${k + 1}`; el.classList.toggle("last", g === gap - 1 && k === beats - 1); }); }
+      for (let k = 0; k < beats; k++) cue(PS[p].gapT + g*gb + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, `GET READY`, k, typeof beats === "number" ? beats : nb);  }); }
       cue(PS[p].gapT, () => o.onGap && o.onGap(p + 1)); cue(PS[p + 1].t - .02, () => { $("count").hidden = true; }); }
     if (cfg.click || o.click) for (let b = 0; b < nb; b++) metroBar(ps + b*barS, barS, false);
     if (chords) for (let b = 0; b < nb; b++) backingBar(cfg.backing, ps + b*barS, barS, chords.filter(x => x.bar === b), lead.key || cfg.key, b, nb);
@@ -1287,19 +1291,25 @@ function drone(midis, t, dur, vol = .16){
 const TUNE_NOTES = {Bb:{m:58, w:{C:"B♭", Bb:"C", Eb:"G", F:"F", bass:"B♭"}}, F:{m:53, w:{C:"F", Bb:"G", Eb:"D", F:"C", bass:"F"}}, A:{m:57, w:{C:"A", Bb:"B", Eb:"F♯", F:"E", bass:"A"}}, Eb:{m:51, w:{C:"E♭", Bb:"F", Eb:"C", F:"B♭", bass:"E♭"}}};
 const CHORDS = {I:[1,3,5], ii:[2,4,6], IV:[4,6,8], V:[5,7,9], vi:[6,8,10], V7:[5,7,9,11]};
 const FAMS = [["C","FL · OB · MLT"],["Bb","CL · TPT · T SAX"],["Eb","A SAX · B SAX"],["F","HN"],["bass","TBN · EUPH · BSN · TUBA"]];
+function nl(s){ const m = String(s).match(/^([A-G])(.*)$/); return m ? `<span class="nl">${m[1]}<i>${m[2]}</i></span>` : s; }
+const TMET = {on:false, t:0, next:0, beat:0};
+function tmetTick(){ if (!TMET.on) return; const c = ac(), q = 60 / cfg.bpm; while (TMET.next < c.currentTime + .25){ const t = TMET.next, o = c.createOscillator(), g = c.createGain(), strong = TMET.beat % (TS[cfg.ts].n || 4) === 0;
+    o.type = "triangle"; o.frequency.value = strong ? 1760 : 1180; const v = (strong ? .5 : .32) * (cfg.volClick ?? 80) / 80; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + .06); o.connect(g).connect(AU.master); o.start(t); o.stop(t + .07); TMET.next += q; TMET.beat++; } }
+function tmetToggle(on){ TMET.on = on === undefined ? !TMET.on : on; clearInterval(TMET.t); if (TMET.on){ const c = ac(); TMET.next = c.currentTime + .1; TMET.beat = 0; TMET.t = setInterval(tmetTick, 50); tmetTick(); } const b = $("tmet"); if (b){ b.textContent = TMET.on ? "■ Click off" : "♩ Click on"; b.classList.toggle("alt", !TMET.on); } }
 function tuneDraw(){
   setMsg("TUNE + CHORDS", state.tuneMsg || "Hold the note. Listen down to the lowest player, then match.");
   const n = TUNE_NOTES[state.tnote || "Bb"], ch = state.chord ? CHORDS[state.chord] : null;
-  const famRow = ([v, who]) => ch ? `<tr><th>${who}</th>${ch.map(d => `<td>${noteName(v, ((d - 1) % 7) + 1, cfg.key)}</td>`).join("")}</tr>` : `<tr><th>${who}</th><td>${n.w[v]}</td></tr>`;
-  const head = ch ? `<tr><th></th>${ch.map((d, i) => `<th>${["ROOT","3RD","5TH","7TH"][i]} · ${degLabel(((d - 1) % 7) + 1, "solfege", cfg.scale)}</th>`).join("")}</tr>` : `<tr><th></th><th>PLAY</th></tr>`;
+  const off = state.toneOff || {}, famRow = ([v, who]) => ch ? `<tr><th>${who}</th>${ch.map((d, i) => `<td class="${off[i] ? "toff" : ""}">${nl(noteName(v, ((d - 1) % 7) + 1, cfg.key))}</td>`).join("")}</tr>` : `<tr><th>${who}</th><td>${nl(n.w[v])}</td></tr>`;
+  const head = ch ? `<tr><th></th>${ch.map((d, i) => `<th><button type="button" class="tone ${off[i] ? "" : "on"}" data-tone="${i}" title="Leave this chord tone in or out">${off[i] ? "☐" : "☑"} ${["ROOT","3RD","5TH","7TH"][i]} · ${degLabel(((d - 1) % 7) + 1, "solfege", cfg.scale)}</button></th>`).join("")}</tr>` : `<tr><th></th><th>PLAY</th></tr>`;
   $("music").innerHTML = `<div class="tune"><table>${head}${FAMS.map(famRow).join("")}</table>
     <p class="hint">${ch ? "Balance like a pyramid: root loudest (low brass), 5th next, 3rd softest. Then lower the 3rd a hair in a major chord, raise it in a minor chord." : "Tuning tip: start soft, listen for the 'wobble' (beats) and move until it disappears."}</p></div>`;
   return `<span class="judge">${Object.keys(TUNE_NOTES).map(k => `<button class="btn ${state.tnote === k && !state.chord ? "" : "alt"}" data-tn="${k}">Concert ${keyLabel(k)}</button>`).join("")}</span>
     <span class="judge">${Object.keys(CHORDS).map(k => `<button class="btn ${state.chord === k ? "" : "alt"}" data-ch="${k}">${k}</button>`).join("")}</span>
+    <button class="btn ${TMET.on ? "" : "alt"}" id="tmet" title="A click at the current tempo, on its own">${TMET.on ? "■ Click off" : "♩ Click on"}</button>
     <select id="tuneLen" aria-label="how long" style="width:auto">${[[4,"4 beats"],[8,"8 beats"],[16,"16 beats"],[60,"Hold (until Stop)"]].map(([v, l]) => `<option value="${v}" ${+v === +(state.tlen || 8) ? "selected" : ""}>${l}</option>`).join("")}</select>`;
 }
 function playNoteTogether(deg, beats = 8){ stopAll(); busy(true); const c = ac(), q = 60 / cfg.bpm, t0 = c.currentTime + .3, T = TS[cfg.ts], barS = T.len * (cfg.ts === "6/8" ? 60 / (cfg.bpm * 1.5) : q);
-  const {beats: nb, beatS} = metroBar(t0, barS, true); for (let k = 0; k < nb; k++) cue(t0 + k * beatS, () => { const el = $("count"); el.hidden = false; el.innerHTML = `<small>EVERYONE ON ${esc(degLabel(deg, "solfege", cfg.scale).toUpperCase())}</small>${k + 1}`; });
+  const {beats: nb, beatS} = metroBar(t0, barS, true); for (let k = 0; k < nb; k++) cue(t0 + k * beatS, () => { const el = $("count"); el.hidden = false; countShow(el, `EVERYONE ON ${esc(degLabel(deg, "solfege", cfg.scale).toUpperCase())}`, k, typeof beats === "number" ? beats : nb); });
   const st = t0 + barS, dur = beats * q; drone([droneMidi(deg), droneMidi(deg) - 12], st, dur); cue(st, () => { $("count").hidden = true; splash(`ALL PLAY ${degLabel(deg, "solfege", cfg.scale).toUpperCase()}`, pick(["Long, full sound.", "Listen down to the tubas.", "Match the note, then match the sound.", "Breathe together, play together."]), Math.min(dur * 1000, 2500)); });
   cue(st + dur, () => busy(false)); AU.raf = requestAnimationFrame(loop); }
 
@@ -1414,7 +1424,9 @@ function bindCtl(){
     const c = ac(), dur = tlen() * 60 / cfg.bpm, m = TUNE_NOTES[state.tnote].m; drone([m, m + 12], c.currentTime + .1, dur); cue(c.currentTime + .1 + dur, () => busy(false)); AU.raf = requestAnimationFrame(loop); });
   document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { stopAll(); state.chord = b.dataset.ch; state.tuneMsg = `Chord ${state.chord} in concert ${keyLabel(cfg.key)}: each section plays its note below. Root first, then add the 5th, then the 3rd.`; draw(); busy(true);
     const c = ac(), dur = tlen() * 60 / cfg.bpm, ds = CHORDS[state.chord], root = droneMidi(((ds[0] - 1) % 7) + 1) - 12, mids = ds.map((d, i) => { let m = droneMidi(((d - 1) % 7) + 1); while (m <= root + (i ? 2 : -1)) m += 12; return i ? m : root; });
-    drone(mids, c.currentTime + .1, dur, .2); cue(c.currentTime + .1 + dur, () => busy(false)); AU.raf = requestAnimationFrame(loop); });
+    const offT = state.toneOff || {}, keep = mids.filter((_, i) => !offT[i]); drone(keep.length ? keep : mids, c.currentTime + .1, dur, .2); cue(c.currentTime + .1 + dur, () => busy(false)); AU.raf = requestAnimationFrame(loop); });
+  if ($("tmet")) $("tmet").onclick = () => tmetToggle();
+  document.querySelectorAll("[data-tone]").forEach(b => b.onclick = () => { const i = +b.dataset.tone; state.toneOff = {...(state.toneOff || {}), [i]: !(state.toneOff || {})[i]}; draw(); });
 }
 /* climb: line on every ladder note, gap bars between, one continuous take */
 function climbAll(opt = {}){
@@ -1835,7 +1847,7 @@ const confirmDel = {armed:false};
 function updClassBtn(){ const b = $("clsBtn"); if (b) b.innerHTML = `👥<span>${esc(classLabel())}</span>`; }
 
 /* ---------- wiring ---------- */
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => { if (WU.on) wuStop(); mode = b.dataset.m === "play" ? PLAY_STYLES[cfg.playStyle || "together"].m : b.dataset.m; newGame(); });
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { if (WU.on) wuStop(); if (TMET.on) tmetToggle(false); mode = b.dataset.m === "play" ? PLAY_STYLES[cfg.playStyle || "together"].m : b.dataset.m; newGame(); });
 document.addEventListener("fullscreenchange", () => { document.body.classList.toggle("fs", !!document.fullscreenElement); if (!isBusy) draw(); });
 document.addEventListener("click", e => { ["sndPop","musPop"].forEach(id => { const p = $(id); if (p && p.open && !p.contains(e.target)) p.open = false; }); });
 $("gear").onclick = () => { buildDialog(); $("dlg").showModal(); };
