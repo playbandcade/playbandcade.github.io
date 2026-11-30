@@ -77,7 +77,7 @@ details.qb summary{cursor:pointer;list-style:none}details.qb summary::-webkit-de
 #music svg{width:100%;height:auto;max-height:var(--mh,calc(100vh - 330px));display:block;margin:auto}
 [hidden]{display:none!important}
 .hpop{position:relative}.hpop summary{list-style:none}.hpop summary::-webkit-details-marker{display:none}
-.popbox{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:340px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:2px solid var(--gold)}
+.popbox{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:340px;max-width:calc(100vw - 16px);overflow-y:auto;box-sizing:border-box;box-shadow:0 10px 30px rgba(0,0,0,.45);border:2px solid var(--gold)}
 .styles{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.styles button{font:10px PS2,monospace;padding:7px 10px;border-radius:9px;border:2px solid var(--panel);background:var(--panel2);color:var(--muted);cursor:pointer;min-height:34px}.styles button[aria-pressed=true]{border-color:var(--gold);color:var(--ink);background:var(--panel)}
 .music .shh{opacity:.95}
 body.fs main{grid-template-columns:minmax(0,1fr);padding-top:6px}body.fs .rail,body.fs .foot{display:none}body.fs .hud{padding:4px 10px}body.fs .banner{min-height:56px}
@@ -2410,6 +2410,15 @@ function bzPanel(){
 (function(){ const b = $("bzBtn"); if (b) b.onclick = bzPanel; bzChip(); })();
 
 (function(){ const z = $("zoomX"); if (z) z.onclick = () => { cfg.zoom = "fit"; save(); applyDisplay(); if (!isBusy) draw(); }; })();
+
+/* header drop-downs: keep each menu on screen (left-side buttons used to open off the left edge) */
+function fitPop(d){ const b = d.querySelector(".popbox"); if (!b || !d.open) return; b.style.left = ""; b.style.right = ""; b.style.maxHeight = "";
+  const vw = document.documentElement.clientWidth, r = b.getBoundingClientRect(), s = d.getBoundingClientRect();
+  if (r.left < 8){ b.style.right = "auto"; b.style.left = (8 - s.left) + "px"; }
+  else if (r.right > vw - 8){ b.style.right = (r.right - (vw - 8)) + "px"; }
+  const r2 = b.getBoundingClientRect(); b.style.maxHeight = Math.max(200, window.innerHeight - r2.top - 10) + "px"; }
+document.querySelectorAll("details.hpop").forEach(d => d.addEventListener("toggle", () => fitPop(d)));
+window.addEventListener("resize", () => document.querySelectorAll("details.hpop[open]").forEach(fitPop));
 </script>
 </body>
 </html>
