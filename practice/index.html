@@ -78,6 +78,13 @@ input[type=text]{font-size:20px}
 .tile{display:grid;gap:6px;text-align:left;background:var(--panel);border:3px solid transparent;border-radius:18px;padding:16px;color:var(--ink);cursor:pointer;font:inherit}
 .tile:hover,.tile:focus-visible{border-color:var(--gold)}.tile b{font:13px PS2,monospace;color:var(--gold)}.tile span{font-size:15px}.tile i{font:9px PS2,monospace;font-style:normal;color:var(--muted)}
 .hudbar{display:flex;gap:10px;align-items:center;font:11px PS2,monospace;flex-wrap:wrap}.hudbar #hudL{color:var(--gold)}.hudbar #hudR{margin-left:auto;color:var(--gold);font-size:14px}
+.lives{display:inline-flex;align-items:center;gap:3px;background:#3A1418;border:2px solid #FF3B3B;border-radius:8px;padding:2px 8px}.lives small{font:9px PS2,monospace;color:#FF8A8A;margin-right:4px}.lives b{color:#FF3B3B;font:26px/1 Fredoka,Fred,sans-serif;text-shadow:0 0 6px rgba(255,59,59,.55)}.lives b.gone{color:#5A3438;text-shadow:none}
+.lives.hit{animation:lhit .6s}@keyframes lhit{0%,100%{transform:none}20%{transform:translateX(-6px) scale(1.12);background:#FF3B3B}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+body[data-theme=light] .lives{background:#FFE3E3}body[data-theme=light] .lives b.gone{color:#E7B9B9}
+.pwarn{pointer-events:none;position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:60;background:#FF3B3B;color:#fff;border-radius:16px;padding:16px 22px;display:grid;gap:6px;text-align:center;max-width:min(92vw,560px);box-shadow:0 10px 40px rgba(0,0,0,.5);animation:pw 3.2s forwards}.pwarn b{font:400 clamp(24px,5vw,40px)/1.05 Lilita,sans-serif}.pwarn span{font:600 17px Fred,sans-serif}@keyframes pw{0%{opacity:0;transform:translate(-50%,-10px)}8%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.memtag{font:10px/1.5 PS2,monospace;color:#fff;background:#C7432D;border-radius:8px;padding:6px 10px;margin:0 auto 6px;width:max-content;max-width:100%}
+#dsub.btn{background:#2FBF71;color:#0E2A1A;border-color:#2FBF71}#dsub.btn:hover{filter:brightness(1.08)}
+.diff small.dwarn{color:#fff;background:#C7432D;border-radius:8px;padding:6px 10px;font-weight:700}
 #msg{font:clamp(16px,3vw,26px)/1.3 PS2,monospace;color:var(--gold);margin:0}#sub{margin:0;color:var(--muted)}
 .banner{display:flex;gap:12px;align-items:center;min-height:64px}.banner .t{flex:1}
 .count{min-width:90px;height:72px;font-size:60px}
@@ -152,7 +159,7 @@ input[type=text]{font-size:20px}
 </section>
 
 <section id="scrGame" hidden class="game">
- <div class="hudbar"><span id="hudL"></span><span id="hudM"></span><span id="hudR"></span><button class="btn alt sm" id="quit">Quit</button></div>
+ <div class="hudbar"><span id="hudL"></span><span id="hudM"></span><span class="lives" id="hudLives" hidden></span><span id="hudR"></span><button class="btn alt sm" id="quit">Quit</button></div>
  <div class="banner"><div class="t"><p id="msg"></p><p id="sub"></p></div><div class="count" id="count" hidden></div></div>
  <div class="music" id="musicWrap"><div id="music"></div></div>
  <div class="controls" id="ctl"></div>
@@ -894,7 +901,7 @@ const TEAMC = ["#FFC42E","#5ED38A","#9DD6F0","#F7907F"];
 const RAINBOW = ["#FF6B5E","#FF9F43","#FFD93D","#6BCB77","#4D96FF","#A77BFF","#FF7EB6"]; /* do re mi fa sol la ti */
 
 const INSTR = [["FL","Flute","C"],["OB","Oboe","C"],["MLT","Mallets","C"],["PNO","Piano","C"],["GTR","Guitar","C"],["CL","Clarinet","Bb"],["BCL","Bass clarinet","Bb"],["T SAX","Tenor sax","Bb"],["TPT","Trumpet","Bb"],["A SAX","Alto sax","Eb"],["B SAX","Bari sax","Eb"],["HN","Horn","F"],["BSN","Bassoon","bass"],["TBN","Trombone","bass"],["EUPH","Euphonium","bass"],["TUBA","Tuba","bass"],["BASS","Bass guitar","bass"],["PERC","Percussion","perc"]];
-const PLAY_STYLES = {together:{n:"EVERYONE TOGETHER", m:"together"}, split:{n:"SPLIT PARTS (A + B)", m:"duet"}, battle:{n:"TEAM BATTLE", m:"battle"}};
+const PLAY_STYLES = {together:{n:"EVERYONE TOGETHER", m:"together"}, split:{n:"SPLIT PARTS", m:"duet"}, battle:{n:"TEAM BATTLE", m:"battle"}};
 const styleOfMode = m => m === "duet" ? "split" : m === "battle" ? "battle" : "together";
 let lastDeg = null;
 let mode = PLAY_STYLES[cfg.playStyle] ? PLAY_STYLES[cfg.playStyle].m : "together";
@@ -1127,7 +1134,7 @@ function dailyLine(lv, day){ const S = SUBS[lv] || SUBS[0]; return genLine({...b
 /* ---------- audio ---------- */
 const AU = {ctx:null, buf:{}, srcs:[], cues:[], raf:0, master:null, loaded:false};
 const SBASE = {flute:70, trumpet:70, horn:70, clarinet:58, trombone:58, tuba:46, glock:91};
-function ac(){ if (!AU.ctx){ AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); AU.master = AU.ctx.createGain(); AU.master.gain.value = .9; AU.master.connect(AU.ctx.destination); } if (AU.ctx.state === "suspended") AU.ctx.resume(); return AU.ctx; }
+function ac(){ if (!AU.ctx){ AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); AU.master = AU.ctx.createGain(); AU.master.gain.value = .9; AU.master.connect(AU.ctx.destination); } if (AU.ctx.state === "suspended" && !(typeof WU !== "undefined" && WU.paused)) AU.ctx.resume(); return AU.ctx; }
 async function loadSamples(){
   if (AU.loaded) return; const c = ac();
   await Promise.all(Object.keys(SMP).map(id => { const bin = atob(SMP[id]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -1185,7 +1192,7 @@ function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.
 let isBusy = false;
 function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; rmPing(); }
 
-function countShow(el, label, k, n, last){ el.hidden = false; el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">PLAY ▶</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+function countShow(el, label, k, n, last, down){ el.hidden = false; el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${down ? n - i : i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">PLAY ▶</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 /* parts: [{line, tag, inst, key, sound:true|false|fn(pass), vol}] */
 const DYNV = {p:.5, mf:.78, f:1.08};
 function bump(){ const p = $("player"); if (!p) return; p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
@@ -1217,7 +1224,7 @@ async function perform(parts, o = {}){
     if (useBack && PS[p].gapT && p + 1 < passes){ /* GET READY bar(s): a dominant turnaround into the next downbeat (or the next note's home chord while everyone holds it in Scale Climb) */
       const nl = parts.filter(pt => pt.tag !== "sn" && pt.inst !== "snare" && pt.inst !== "claves").map(pt => o.passLine ? o.passLine(pt, p + 1) : pt.line), nc = harmonize(nl.length ? nl : [lead.line]), first = nc[0];
       const turn = o.holdGap || first.chord !== "I" ? first : {chord:"V", pat: chordPatFor("V", cfg.scale)};
-      for (let g = 0; g < gap; g++){ const last = g === gap - 1; backingBar(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar, [{start:0, len:TS[cfg.ts].len, ...(last ? turn : first)}], lead.key || cfg.key, g, gap + 1); if (last) leadIn(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar); } }
+      for (let g = 0; g < gap; g++){ const last = g === gap - 1; backingBar(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar, [{...(last ? turn : first), start:0, len:TS[cfg.ts].len}], lead.key || cfg.key, g, gap + 1); if (last) leadIn(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar); } }
     if (o.passMsg) cue(ps, () => o.passMsg(p, PS[p].bpm));
     parts.forEach(pt => {
       const k = concertTonicKey(pt.key || cfg.key, cfg.scale), pat = scaleOf(cfg.scale).pat;
@@ -1310,17 +1317,17 @@ const TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-point
 const P = {nick:"", cls:"", sync:0, lv:0, best:{}, board:[], boardCls:"BAND"};
 try { Object.assign(P, JSON.parse(localStorage.getItem("bandcade-practice-me") || "{}")); } catch(_){}
 function psave(){ try { localStorage.setItem("bandcade-practice-me", JSON.stringify(P)); } catch(_){} }
-cfg.view = "perc"; cfg.labels = "none"; cfg.counts = true; cfg.countStyle = "full"; cfg.faces = "rests"; cfg.guide = "trumpet"; cfg.click = true; cfg.countIn = 1; cfg.snare = false; cfg.backing = "none"; cfg.hilite = true; cfg.marks = "none";
+cfg.view = "perc"; cfg.labels = "none"; cfg.counts = true; cfg.countStyle = "full"; cfg.faces = "off"; cfg.guide = "trumpet"; cfg.click = true; cfg.countIn = 1; cfg.snare = false; cfg.backing = "none"; cfg.hilite = true; cfg.marks = "none";
 const GAMES = {
-  speed: {n:"SPEED RUN", c:"SR", d:"Tap the rhythm. Every clean run speeds it up. Two lives."},
+  speed: {n:"SPEED RUN", c:"SR", d:"Tap the rhythm. Every clean run speeds it up. ❤️❤️ 2 lives."},
   copy:  {n:"COPYCAT", c:"CC", d:"Hear it once. Which line was it? A, B or C."},
   right: {n:"WHO PLAYED IT RIGHT?", c:"WR", d:"Two players, one line. One of them messes it up. Who got it right?"},
   count: {n:"COUNT IT", c:"CT", d:"One note lights up. Which count is it? 10 notes. Faster = more points."},
-  marathon: {n:"LEVEL MARATHON", c:"MR", d:"Speed Run that climbs a level after every clean line. Three lives. How far can you go?"},
-  daily: {n:"DAILY CHALLENGE", c:"DC", d:"Everyone in the world gets the same line today. Three tries; your best counts."}
+  marathon: {n:"LEVEL MARATHON", c:"MR", d:"Speed Run that climbs a level after every clean line. ❤️❤️❤️ 3 lives. How far can you go?"},
+  daily: {n:"DAILY CHALLENGE", c:"DC", d:"Everyone in the world gets the same line today. Try as many times as you like, then submit your best."}
 };
 const SPEEDLIKE = new Set(["speed","marathon","daily"]);
-const DIFF = {normal:{n:"Normal", x:1, d:"Counting shown"}, hard:{n:"Hard ×1.5", x:1.5, d:"No counting, no replays"}, expert:{n:"Expert ×2", x:2, d:"No counting, the music hides when you start, faster"}};
+const DIFF = {normal:{n:"Normal", x:1, d:"Counting shown"}, hard:{n:"Hard ×1.5", x:1.5, d:"No counting, no replays"}, expert:{n:"Expert ×2 (memory)", x:2, d:"⚠ MEMORY MODE: the music DISAPPEARS after the count-in, so you play it from memory. No counting, faster."}};
 const diff = () => DIFF[P.diff] ? P.diff : "normal";
 let game = null, G = {};
 const narrow = () => window.innerWidth < 640 ? 1 : 0;
@@ -1370,8 +1377,8 @@ function menu(){
   $("lvl").innerHTML = LEVELS.map((L, i) => `<optgroup label="${tierOf(i)} · Level ${i + 1} · ${esc(L.n)}">${[0,1,2].map(j => { const k = i*3 + j, S = SUBS[k]; return `<option value="${k}">${S.id} ${S.stage} · ${esc(L.n)}</option>`; }).join("")}</optgroup>`).join("");
   $("lvl").value = String(cfg.lv);
   $("toLb").hidden = false; $("toLb").textContent = P.cls && P.cls.length >= 4 ? "🏆 Leaderboards" : "🏅 My bests";
-  $("diffRow").innerHTML = `<span>Difficulty</span>${Object.keys(DIFF).map(k => `<button type="button" data-df="${k}" aria-pressed="${diff() === k}" title="${DIFF[k].d}">${DIFF[k].n}</button>`).join("")}<small>${DIFF[diff()].d}</small>`;
-  document.querySelectorAll("[data-df]").forEach(b => b.onclick = () => { P.diff = b.dataset.df; psave(); menu(); });
+  $("diffRow").innerHTML = `<span>Difficulty</span>${Object.keys(DIFF).map(k => `<button type="button" data-df="${k}" aria-pressed="${diff() === k}" title="${DIFF[k].d}">${DIFF[k].n}</button>`).join("")}<small class="${diff() === "expert" ? "dwarn" : ""}">${DIFF[diff()].d}</small>`;
+  document.querySelectorAll("[data-df]").forEach(b => b.onclick = () => { P.diff = b.dataset.df; psave(); menu(); if (P.diff === "expert") flashWarn("👀 EXPERT = MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); });
   $("tiles").innerHTML = Object.keys(GAMES).map(g => { const b = bestOf(g); return `<button class="tile" data-g="${g}"><b>${GAMES[g].n}</b><span>${GAMES[g].d}</span><i>TODAY ${b.today} · WEEK ${b.week} · BEST ${b.all}</i></button>`; }).join("");
   if (P.assigned && GAMES[P.assigned.g] && SUBS[P.assigned.lv]){ const A = P.assigned; $("tiles").insertAdjacentHTML("afterbegin", `<button class="tile assigned" id="doAssigned"><b>📌 YOUR DIRECTOR SET</b><span>${esc(SUBS[A.lv].id)} ${esc(SUBS[A.lv].stage)} · ${esc(SUBS[A.lv].n)} · ${GAMES[A.g].n}</span><i>TAP TO START</i></button>`); $("doAssigned").onclick = () => { setLevel(A.lv); startGame(A.g); }; }
   $("tiles").insertAdjacentHTML("beforeend", `<button class="tile bzt" id="toBuzz"><b>📱 BUZZER</b><span>Your director is running Bandcade Live on the projector? Join with the room code and buzz in for your team.</span><i>NEEDS INTERNET</i></button>`);
@@ -1379,7 +1386,12 @@ function menu(){
   document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => startGame(b.dataset.g));
   show("scrMenu");
 }
-function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G.hud(); $("hudR").textContent = `SCORE ${G.score}`; }
+function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G.hud(); $("hudR").textContent = `SCORE ${G.score}`;
+  const lv = $("hudLives"); if (lv){ const on = SPEEDLIKE.has(game) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}">♥</b>`).join("")}`; } }
+function livesHit(){ const lv = $("hudLives"); if (!lv) return; lv.classList.remove("hit"); void lv.offsetWidth; lv.classList.add("hit"); }
+/* a big warning banner (Expert memory mode) */
+function flashWarn(big, small){ let w = $("pwarn"); if (!w){ w = document.createElement("div"); w.id = "pwarn"; w.className = "pwarn"; document.body.appendChild(w); }
+  w.innerHTML = `<b>${esc(big)}</b><span>${esc(small)}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = ""; clearTimeout(flashWarn.t); flashWarn.t = setTimeout(() => w.hidden = true, 3200); }
 function say(big, small){ $("msg").textContent = big; $("sub").textContent = small || ""; }
 function controls(html){ $("ctl").innerHTML = html + `<button class="btn stop" id="stop" hidden>■ Stop</button>`; $("stop").onclick = () => { stopAll(); }; }
 function startGame(g){ setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0, diff: diff()}; cfg.counts = G.diff === "normal"; if (G.diff === "expert") cfg.bpm = Math.round(cfg.bpm * 1.12); show("scrGame"); ac(); loadSamples();
@@ -1399,35 +1411,37 @@ function endGame(extra){
 }
 
 /* ---------- SPEED RUN: tap the rhythm ---------- */
-function onsetsOf(line){ const T = TS[cfg.ts], out = []; line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { if (!e.rest && !e.tc) out.push({pos: b * T.len + e.start, key:`m0-${b}-${i}`}); })); return out; }
+function onsetsOf(line){ const T = TS[cfg.ts], out = []; let last = null; line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { const key = `m0-${b}-${i}`;
+  if (e.tc){ if (last) last.ties.push(key); return; } if (e.rest){ last = null; return; } last = {pos: b * T.len + e.start, key, ties:[]}; out.push(last); })); return out; }
 function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.maxLives = G.lives; G.bpm = cfg.bpm; G.lvCur = cfg.lv; G.tries = 0; G.best = 0;
-  G.hud = () => kind === "daily" ? `DAILY ${dayKey()} · TRY ${Math.min(G.tries + 1, 3)}/3 · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm} · ${"♥".repeat(G.lives)}${"♡".repeat(G.maxLives - G.lives)} · LINE ${G.round + 1}`; srNew(); }
+  G.hud = () => kind === "daily" ? `DAILY ${dayKey()} · TRY ${G.tries + 1} · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm} · LINE ${G.round + 1}`; srNew(); }
 function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i], lv: cfg.lv, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), ...keep}; G.bpm = SUBS[i].bpm + (G.diff === "expert" ? 10 : 0); }
 function srNew(){ if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
-  else G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `${QN()} ${G.bpm}` : GAMES[game].n, G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`); }
-function srDraw(){ hud(); $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
+  else G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `${QN()} ${G.bpm}` : GAMES[game].n, G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`);
+  if (G.diff === "expert"){ say("👀 MEMORISE IT", `Expert: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("👀 MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
+function srDraw(){ hud(); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">👀 MEMORISE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
   controls(G.diff === "normal" ? `<button class="btn alt" data-go id="hear">Hear it first (−10) ▶</button>` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${DIFF[G.diff].n.split(" ")[0]})</button>`);
   $("hear").onclick = () => { cfg.bpm = G.bpm; G.hearing = true; perform([{line:G.line, tag:"m0", inst:"trumpet", sound:true}], {onEnd: () => { G.hearing = false; }}); G.score = Math.max(0, G.score - 10); hud(); $("hear").blur(); }; }
 function srGo(){
-  G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.armed = true; say("READY…", "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
-  perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => say("TAP!", ""), onEnd: () => setTimeout(srJudge, 250)});
+  G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.armed = true; say("READY…", G.diff === "expert" ? "Last look! The music hides after the count-in." : "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
+  perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => say("TAP!", G.diff === "expert" ? "From memory!" : ""), onEnd: () => setTimeout(srJudge, 250)});
 }
 function tapNow(){ if (!SPEEDLIKE.has(game)) return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed) return; const c = ac(), lat = (c.outputLatency || c.baseLatency || 0) + (P.sync || 0) / 1000; G.taps.push(c.currentTime - lat);
   const p = $("pad"); p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
 function srJudge(){
   G.armed = false; G.taps = G.taps.filter(x => x >= G.t0 - .2); const exp = onsetsOf(G.line), used = new Set(); let pts = 0, hits = 0, perfect = 0;
   exp.forEach(o => { const t = G.t0 + o.pos * G.qs; let bi = -1, bd = 9; G.taps.forEach((x, i) => { const d = Math.abs(x - t); if (!used.has(i) && d < bd){ bd = d; bi = i; } });
-    const el = document.querySelectorAll(`[data-k="${o.key}"]`);
+    const el = [o.key].concat(o.ties).flatMap(k => [...document.querySelectorAll(`[data-k="${k}"]`)]);   /* a tied note lights up with its first note (Tyler 30 Nov) */
     if (bi >= 0 && bd <= .15){ used.add(bi); hits++; if (bd <= .06){ perfect++; pts += 100; el.forEach(x => x.classList.add("good")); } else { pts += 50; el.forEach(x => x.classList.add("ok")); } }
     else el.forEach(x => x.classList.add("miss")); });
   document.querySelectorAll("[data-bk]").forEach(bm => { const ks = bm.dataset.bk.split(" "), els = ks.map(k => document.querySelector(`[data-k="${k}"]`)).filter(Boolean);
     bm.classList.add(els.some(e => e.classList.contains("miss")) ? "miss" : els.every(e => e.classList.contains("good")) ? "good" : "ok"); });
   const extra = G.taps.length - used.size; pts = Math.max(0, pts - extra * 25);
   const pass = hits / exp.length >= .8 && extra <= 2;
-  if (G.kind === "daily"){ G.tries++; const sc = Math.round(pts * G.bpm / 80); G.best = Math.max(G.best, pass ? sc : Math.round(sc / 2)); G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
-    say(pass ? `CLEAN! ${sc}` : `${hits} of ${exp.length} in time`, `${perfect} perfect · ${hits - perfect} close · ${exp.length - hits} missed${extra ? " · " + extra + " extra taps" : ""}. Best today: ${G.best}`);
-    if (G.tries < 3){ controls(`<button class="btn" id="nx">Try ${G.tries + 1} of 3 ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; $("nx").focus(); }
-    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(`Daily challenge ${dayKey()} · best of 3`); $("nx").focus(); } return; }
+  if (G.kind === "daily"){ G.tries++; const sc = pass ? Math.round(pts * G.bpm / 80) : Math.round(pts * G.bpm / 160); G.best = Math.max(G.best, sc); G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
+    say(pass ? `CLEAN! ${sc}` : `${hits} of ${exp.length} in time · ${sc}`, `${perfect} perfect · ${hits - perfect} close · ${exp.length - hits} missed${extra ? " · " + extra + " extra taps" : ""}. Happy with it? Submit. Or try again: your BEST counts (${G.best}).`);
+    controls(`<button class="btn good" id="dsub">✓ Submit my best: ${G.best}</button><button class="btn alt" id="nx">↻ Try again</button>`);
+    $("dsub").onclick = () => endGame(`Daily challenge ${dayKey()} · best of ${G.tries} ${G.tries === 1 ? "try" : "tries"}`); $("nx").onclick = () => { G.taps = []; srDraw(); }; $("nx").focus(); return; }
   if (pass && G.kind === "marathon"){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
     const nxt = Math.min(SUBS.length - 1, G.lvCur + 1), top = nxt === G.lvCur;
     say(`CLEAN! +${gain}`, top ? "TOP LEVEL! Same level, faster." : `Next: ${SUBS[nxt].id} ${SUBS[nxt].stage} · ${SUBS[nxt].n}`);
@@ -1435,8 +1449,8 @@ function srJudge(){
   if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
     say(`CLEAN! +${gain}`, `${perfect} perfect · ${hits - perfect} close · ${exp.length - hits} missed${extra ? " · " + extra + " extra taps" : ""}`);
     G.bpm = Math.min(240, G.bpm + (G.round > 4 ? 12 : 8)); hud(); controls(`<button class="btn" id="nx">Next: ${QN()} ${G.bpm} ▶</button>`); $("nx").onclick = srNew; $("nx").focus(); }
-  else { G.lives--; jingle("buzz"); hud();
-    say(G.lives ? "OOPS! ONE LIFE LEFT" : "OUT OF LIVES", `${hits} of ${exp.length} notes in time${extra ? " · " + extra + " extra taps" : ""}. Green = perfect, gold = close, red = missed.`);
+  else { G.lives--; jingle("buzz"); hud(); livesHit();
+    say(G.lives ? `OOPS! −1 ♥ · ${G.lives} ${G.lives === 1 ? "LIFE" : "LIVES"} LEFT` : "OUT OF LIVES", `${hits} of ${exp.length} notes in time${extra ? " · " + extra + " extra taps" : ""}. Green = perfect, gold = close, red = missed.`);
     if (G.lives) { controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; $("nx").focus(); }
     else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ${QN()} ${G.bpm - (G.round ? 8 : 0)} · ${G.round} clean lines`); $("nx").focus(); } }
 }
