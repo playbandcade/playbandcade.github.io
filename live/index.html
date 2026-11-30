@@ -258,6 +258,11 @@ body.simplemenu .hud{flex-wrap:nowrap}body.simplemenu nav{margin:0 auto 0 12px}
 
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;text-align:left}.pgrid label{display:grid;gap:4px;font-size:14px;font-weight:600}.pgrid .wide{grid-column:1/-1}.pgrid textarea{min-height:64px}.pgrid .ck{display:flex;align-items:center;gap:8px}.pgrid .ck input{width:20px;height:20px;accent-color:var(--gold)}
 @media(max-width:700px){.pgrid{grid-template-columns:1fr}}
+
+#bzBtn.live,.ibtn.bzc{background:#2E8B57;color:#fff}
+.bzjoin{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;justify-content:center;background:var(--panel2);border-radius:18px;padding:14px 22px;margin:8px 0}.bzjoin div:first-child{display:grid;text-align:left;gap:2px}.bzjoin b{font:400 clamp(20px,2.2vw,30px) Lilita,sans-serif;color:var(--gold);word-break:break-all}.bzjoin span{font-size:15px;color:var(--muted)}
+.bzcode{font:400 clamp(44px,6vw,92px)/1 PS2,monospace;white-space:nowrap;color:var(--gold);letter-spacing:.08em;background:#181A22;border-radius:16px;padding:14px 20px}
+body[data-theme=light] .bzjoin b{color:#8A5600}.bzst{font-size:17px}.beta{font:10px PS2,monospace;background:var(--coral);color:#181A22;border-radius:6px;padding:3px 6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -278,6 +283,7 @@ body.simplemenu .hud{flex-wrap:nowrap}body.simplemenu nav{margin:0 auto 0 12px}
   <details class="hpop" id="musPop"><summary class="ibtn" title="Which notes, counting, rounds">🎼<span>Notes + counting</span> ▾</summary><div class="popbox quickbox" id="musBox"></div></details>
   <button class="ibtn wu" id="wuBtn" title="Run a hands-free warm-up">▶<span>Warm-up</span></button>
   <button class="ibtn" id="clsBtn" title="Your classes and their progress">👥<span>Class</span></button>
+  <button class="ibtn" id="bzBtn" title="Students buzz in on their phones">📱<span>Buzzers</span></button>
   <label class="lvlpick"><span class="sr">Level</span><select id="lvlSel" aria-label="level"></select></label>
   <button class="ibtn" id="disp" title="Colours and what you see" aria-label="Look">🎨<span>Look</span></button>
   <button class="ibtn" id="gear" title="Level builder" aria-label="Level builder">⚙<span>Builder</span></button>
@@ -945,6 +951,23 @@ async function sbBoard(cls, period){
   const out = {}; (rows || []).forEach(r => { const g = out[r.game] = out[r.game] || {}; const k = r.nick.toUpperCase(); if (!g[k] || r.score > g[k].score) g[k] = r; });
   Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, 10)); return out; }
 function newClassCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+/* Realtime broadcast for phone buzzers (Supabase Realtime, public channel "bz-CODE"; nothing is stored). Tiny Phoenix client, no library. */
+function rtRoom(code, onMsg, onStatus){
+  const url = SB.url.replace(/^https/, "wss") + "/realtime/v1/websocket?apikey=" + SB.key + "&vsn=1.0.0", topic = "realtime:bz-" + code;
+  let ws, ref = 0, hb = 0, alive = true, joined = false; const q = [];
+  const open = () => { try { ws = new WebSocket(url); } catch(_){ onStatus && onStatus("error"); return; }
+    ws.onopen = () => { ws.send(JSON.stringify({topic, event:"phx_join", payload:{config:{broadcast:{self:false, ack:false}, presence:{key:""}, private:false}}, ref:String(++ref)}));
+      hb = setInterval(() => { try { ws.send(JSON.stringify({topic:"phoenix", event:"heartbeat", payload:{}, ref:String(++ref)})); } catch(_){} }, 25000); };
+    ws.onmessage = m => { let d; try { d = JSON.parse(m.data); } catch(_){ return; }
+      if (d.event === "phx_reply" && d.topic === topic && !joined){ joined = !!(d.payload && d.payload.status === "ok"); onStatus && onStatus(joined ? "on" : "error"); if (joined) q.splice(0).forEach(f => f()); }
+      else if (d.event === "broadcast" && d.payload) onMsg(d.payload.event, d.payload.payload || {}); };
+    ws.onclose = () => { clearInterval(hb); joined = false; onStatus && onStatus("off"); if (alive) setTimeout(open, 1500); };
+    ws.onerror = () => {}; };
+  open();
+  return { code, send(ev, payload){ const f = () => { try { ws.send(JSON.stringify({topic, event:"broadcast", payload:{type:"broadcast", event:ev, payload}, ref:String(++ref)})); } catch(_){} }; if (joined) f(); else q.push(f); },
+    get on(){ return joined; }, close(){ alive = false; clearInterval(hb); try { ws.close(); } catch(_){} } };
+}
+function newRoomCode(){ const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 </script>
 <script>/* ===== Bandcade Band Room: UI, notation, audio ===== */
 const $ = id => document.getElementById(id);
@@ -1533,7 +1556,7 @@ function draw(){
     $("music").innerHTML = renderMusic(lineStaves(state.line).concat(state.snare ? [snareStave(state.snare)] : []));
     html = `<button class="btn alt" data-go id="listen">Listen ▶</button><button class="btn" data-go id="go" style="background:${TEAMC[t % 4]}">${esc(who)}: GO</button>
       <span class="judge" ${state.awaiting ? "" : "hidden"}><button class="btn good" data-j="3">+3 NAILED IT</button><button class="btn ok" data-j="2">+2 CLOSE</button><button class="btn alt" data-j="1">+1 GOOD TRY</button><button class="btn alt" data-j="0">0</button></span>
-      <button class="btn alt" data-go id="newline">New line ↻</button>${cfg.rounds ? "" : `<button class="btn alt" id="bfin">Finish 🏁</button>`}${howB}`;
+      <button class="btn alt" data-go id="newline">New line ↻</button>${cfg.rounds ? "" : `<button class="btn alt" id="bfin">Finish 🏁</button>`}${howB}${BZ.room ? `<button class="btn alt" id="bzIn">⚡ Buzz in</button>` : ""}`;
   } else if (mode === "copycat"){
     const S = state.set;
     setMsg(state.revealed ? `ANSWER: LINE ${"ABC"[S.answer]}` : "WHICH LINE IS PLAYING?", state.revealed ? "Now everyone plays it together." : (cfg.answer === "buzz" ? "Teams buzz in with their number key." : "Hands up: 1, 2 or 3 fingers for line A, B or C."));
@@ -1589,12 +1612,13 @@ function bindCtl(){
     draw();
   });
   on("bfin", finale);
+  on("bzIn", () => { bzOpen("battle"); jingle("ding"); setMsg("BUZZ IN!", "First team to buzz on a phone plays this line."); });
   on("newline", () => { state.line = genLine(cfg, RNG); state.awaiting = false; if (cfg.snare) state.snare = snareFor(state.line); if (cfg.autoHow) spinHow(true); draw(); });
   /* which line */
   on("ccplay", () => { const S = state.set; state.revealed = false; state.buzzed = null; draw(); setMsg("LISTEN…", "It plays twice.");
     perform([{line: isRhythm() ? withDeg(S.cards[S.answer], roundDeg()) : S.cards[S.answer], tag:"none", inst:cfg.guide === "band" ? "trumpet" : cfg.guide, sound:true}], {passes:2, noBacking:true, passMsg: p => setMsg(p ? "ONE MORE TIME" : "LISTEN…", "It plays twice."),
-      onEnd: () => { state.played = true; state.buzzOpen = cfg.answer === "buzz"; draw(); setMsg(cfg.answer === "buzz" ? "BUZZ IN!" : "HANDS UP: LINE A, B OR C?", cfg.answer === "buzz" ? "First team key wins the right to answer." : "1, 2 or 3 fingers. Then press Reveal."); }}); });
-  on("reveal", () => { state.revealed = true; state.buzzOpen = false; draw(); jingle("ding"); });
+      onEnd: () => { state.played = true; state.buzzOpen = cfg.answer === "buzz"; if (BZ.room) bzOpen("which"); draw(); setMsg(cfg.answer === "buzz" ? "BUZZ IN!" : "HANDS UP: LINE A, B OR C?", cfg.answer === "buzz" ? "First team key wins the right to answer." : "1, 2 or 3 fingers. Then press Reveal."); }}); });
+  on("reveal", () => { state.revealed = true; state.buzzOpen = false; if (BZ.room){ BZ.open = false; BZ.kind = "idle"; bzState(); } draw(); jingle("ding"); });
   on("together", () => { const S = state.set; perform([{line: isRhythm() ? withDeg(S.cards[S.answer], roundDeg()) : S.cards[S.answer], tag:"c" + S.answer, inst:cfg.guide, sound: p => p === 0}], {passes:2, passMsg: p => setMsg(p ? "AGAIN, ON YOUR OWN!" : "EVERYONE PLAY", "")}); });
   on("ccnext", () => { const rr = (state.round || 1) + 1; state = {set: copycatSet(ccCfg(), RNG) || copycatSet({...ccCfg(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG), revealed:false, round:rr}; draw(); });
   /* split parts */
@@ -1675,10 +1699,10 @@ function finale(){
 /* ---------- teams + randomisers ---------- */
 function renderTeams(){
   const top = Math.max(0, ...teams.map(t => t.score)), st = $("strip");
-  st.hidden = !(mode === "battle" || mode === "duet" || (mode === "copycat" && cfg.answer === "buzz"));
+  st.hidden = !(mode === "battle" || mode === "duet" || (mode === "copycat" && (cfg.answer === "buzz" || BZ.room)));
   if (st.hidden) return;
   st.innerHTML = teams.map((t, i) => `<span class="chip${top > 0 && t.score === top ? " lead" : ""}${mode === "battle" && state.turn % teams.length === i ? " turn" : ""}" style="background:${TEAMC[i % 4]}">${mode === "copycat" ? `[${i + 1}] ` : ""}${esc(t.name)} <b>${t.score}</b><button data-sm="${i}" aria-label="take a point from ${esc(t.name)}">−</button><button data-sp="${i}" aria-label="add a point to ${esc(t.name)}">+</button></span>`).join("") +
-    `<button class="ibtn sm" id="stripSpin" title="Spin a new split">🎲 Spin</button><button class="ibtn sm" id="stripSet" title="Choose how to split, rounds">⚙ Teams</button><button class="ibtn sm" id="stripReset" title="Scores to 0">Reset</button><span class="split">${esc(splitName)}</span>`;
+    (BZ.room ? `<button class="ibtn sm bzc" id="stripBz" title="Phones join with this code at playbandcade.github.io/practice">📱 CODE ${esc(BZ.code)} · ${bzCount().n}</button>` : "") + `<button class="ibtn sm" id="stripSpin" title="Spin a new split">🎲 Spin</button><button class="ibtn sm" id="stripSet" title="Choose how to split, rounds">⚙ Teams</button><button class="ibtn sm" id="stripReset" title="Scores to 0">Reset</button><span class="split">${esc(splitName)}</span>`;
 }
 function spinTeams(){
   const ids = cfg.splits.filter(id => SPLITS[id] && (mode !== "duet" || !SPLITS[id].three));
@@ -2100,6 +2124,7 @@ $("fbSend").onclick = async () => { const m = $("fbText").value.trim(), c = $("f
 $("helpBtn").onclick = showHelp; $("helpOk").onclick = () => { $("help").hidden = true; cfg.helpSeen = true; save(); };
 $("lvlSel").onchange = e => { const v = e.target.value; if (v === "custom"){ buildDialog(); $("dlg").showModal(); return; } const i = +v; cfg = {...cfg, ...SUBS[i], lv:i, custom:false}; save(); newGame(); };
 $("strip").addEventListener("click", e => { const p = e.target.closest("[data-sp]"), m = e.target.closest("[data-sm]"); if (p){ teams[+p.dataset.sp].score++; jingle("point"); renderTeams(); } if (m){ const t = teams[+m.dataset.sm]; t.score = Math.max(0, t.score - 1); renderTeams(); }
+  if (e.target.closest("#stripBz")) bzPanel();
   if (e.target.closest("#stripSpin")) spinTeams(); if (e.target.closest("#stripSet")) openSetup(styleOfMode(mode) === "together" ? "battle" : styleOfMode(mode)); if (e.target.closest("#stripReset")){ teams.forEach(t => t.score = 0); renderTeams(); } });
 $("dlgApply").onclick = e => { e.preventDefault(); readDialog(); save(); $("dlg").close(); newGame(); };
 $("dlgClose").onclick = e => { e.preventDefault(); $("dlg").close(); };
@@ -2142,6 +2167,50 @@ function openMore(){ const d = $("moreDlg"); if (!d) return;
   d.showModal(); }
 (function(){ try { const q = new URLSearchParams(location.search).get("menu"); if (q === "simple" || q === "classic"){ cfg.menu = q; save(); applyDisplay(); } } catch(_){}
   const mb = $("moreBtn"); if (mb) mb.onclick = openMore; const mc = $("moreClose"); if (mc) mc.onclick = () => $("moreDlg").close(); applyDisplay(); })();
+
+/* ---------- v3.23 PHONES AS BUZZERS (host side). Students: playbandcade.github.io/practice -> BUZZER -> room code. ---------- */
+var BZ = {room:null, code:"", roster:new Map(), open:false, kind:"idle", locked:null, out:new Set(), status:"off", tick:0};
+function bzTeams(){ return teams.map(t => t.name); }
+function bzState(){ if (!BZ.room) return; BZ.room.send("state", {teams: bzTeams(), open: BZ.open, kind: BZ.kind, choices: BZ.kind === "which" ? 3 : 0, locked: BZ.locked, out: [...BZ.out], mode, t: Date.now()}); }
+function bzCount(){ const now = Date.now(); let n = 0; const per = teams.map(() => 0); BZ.roster.forEach(r => { if (now - r.seen < 40000){ n++; if (per[r.team] !== undefined) per[r.team]++; } }); return {n, per}; }
+function bzChip(){ const b = $("bzBtn"); if (b){ const c = bzCount(); b.innerHTML = BZ.room ? `📱<span>${c.n} phone${c.n === 1 ? "" : "s"}</span>` : `📱<span>Buzzers</span>`; b.classList.toggle("live", !!BZ.room); } }
+function bzStart(){ if (BZ.room) return; const c = curClass(); BZ.code = cfg.buzzCode || (cfg.buzzCode = newRoomCode()); save();
+  BZ.room = rtRoom(BZ.code, bzOnMsg, st => { BZ.status = st; if (st === "on") bzState(); if (!$("setup").hidden && $("bzPanel")) bzPanel(); bzChip(); });
+  clearInterval(BZ.tick); BZ.tick = setInterval(() => { bzState(); bzChip(); if (!$("strip").hidden && !isBusy) renderTeams(); if ($("bzPanel") && !$("setup").hidden) bzPanel(); }, 5000); bzChip(); }
+function bzStop(){ if (BZ.room){ BZ.room.send("state", {closed:true}); BZ.room.close(); } BZ.room = null; BZ.open = false; BZ.kind = "idle"; BZ.roster.clear(); clearInterval(BZ.tick); bzChip(); }
+function bzOnMsg(ev, p){
+  if (ev === "hello"){ const nk = String(p.nick || "").slice(0, 14); if (!p.id) return; BZ.roster.set(p.id, {nick: nk, team: +p.team || 0, seen: Date.now()}); if (p.first){ bzState(); if (!isBusy) renderTeams(); } bzChip(); return; }
+  if (ev !== "buzz" || !BZ.open) return;
+  const ti = +p.team; if (!(ti >= 0 && ti < teams.length) || BZ.out.has(ti)) return;
+  BZ.open = false; BZ.locked = {nick: String(p.nick || "").slice(0, 14), team: ti, choice: p.choice ?? null};
+  const who = teams[ti].name, nk = BZ.locked.nick ? ` (${BZ.locked.nick})` : "";
+  if (BZ.kind === "which" && mode === "copycat" && state.set){
+    const ch = +p.choice, ok = ch === state.set.answer; state.buzzed = teams[ti];
+    if (ok){ teams[ti].score += 1; state.revealed = true; jingle("point"); draw(); renderTeams(); setMsg(`${who.toUpperCase()} GOT IT: LINE ${"ABC"[ch]}!`, `First buzz${nk}. +1 point.`); BZ.kind = "idle"; }
+    else { BZ.out.add(ti); jingle("buzz"); const left = teams.map((_, i) => i).filter(i => !BZ.out.has(i));
+      if (left.length){ setMsg(`${who.toUpperCase()} SAID LINE ${"ABC"[ch] || "?"}: NO!`, `Locked out${nk}. Other teams: buzz in!`); BZ.locked = null; BZ.open = true; }
+      else { state.revealed = true; draw(); setMsg(`NOBODY GOT IT: LINE ${"ABC"[state.set.answer]}`, "Everyone play it together, then try the next one."); BZ.kind = "idle"; } }
+  } else if (BZ.kind === "battle" && mode === "battle"){ state.turn = ti; jingle("buzz"); draw(); renderTeams(); setMsg(`${who.toUpperCase()} BUZZED FIRST!`, `${nk ? nk.slice(2, -1) + " for " + who : who}: your turn. Press GO.`); BZ.kind = "idle"; }
+  else { jingle("buzz"); setMsg(`${who.toUpperCase()} BUZZED!`, nk ? nk.slice(2, -1) : ""); }
+  bzState();
+}
+/* open the buzzers for one question */
+function bzOpen(kind){ if (!BZ.room) return; BZ.kind = kind; BZ.open = true; BZ.locked = null; BZ.out.clear(); bzState(); }
+function bzPanel(){
+  const box = $("setupBox"), c = bzCount(), url = "playbandcade.github.io/practice";
+  box.innerHTML = `<div id="bzPanel"><h2>📱 PHONES AS BUZZERS <small class="beta">BETA</small></h2>
+    ${BZ.room ? `<div class="bzjoin"><div><span>On phones go to</span><b>${url}</b><span>tap 📱 BUZZER, then type</span></div><div class="bzcode">${esc(BZ.code)}</div></div>
+      <p class="bzst">${BZ.status === "on" ? "🟢 Room open" : BZ.status === "error" ? "🔴 Can't connect (school Wi-Fi may block it)" : "🟡 Connecting…"} · <b>${c.n}</b> phone${c.n === 1 ? "" : "s"} joined${teams.length ? " · " + teams.map((t, i) => `${esc(t.name)}: ${c.per[i]}`).join(" · ") : ""}</p>
+      <p class="hint">In <b>Which Line?</b> the buzzers open when the line finishes: the first team to tap the right letter scores, a wrong letter locks that team out. In <b>Team battle</b> press <b>⚡ Buzz in</b>: the first team to buzz plays next. Nicknames only; nothing is saved.</p>
+      <div class="row"><button class="btn alt" id="bzNew">New code</button><button class="btn alt" id="bzOff">Turn buzzers off</button><button class="btn" id="bzDone">Done</button></div>`
+    : `<p>Students join on their phones with a 4-letter code and buzz in for their team. Works in <b>Which Line?</b> and <b>Team battle</b>. Needs the website version and internet on the phones.</p>
+      <div class="row"><button class="btn" id="bzOn">Turn on phone buzzers</button><button class="btn alt" id="bzDone">Close</button></div>`}</div>`;
+  const on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
+  on("bzOn", () => { bzStart(); bzPanel(); }); on("bzOff", () => { bzStop(); bzPanel(); }); on("bzDone", () => { $("setup").hidden = true; });
+  on("bzNew", () => { bzStop(); cfg.buzzCode = newRoomCode(); save(); bzStart(); bzPanel(); });
+  $("setup").hidden = false;
+}
+(function(){ const b = $("bzBtn"); if (b) b.onclick = bzPanel; bzChip(); })();
 </script>
 </body>
 </html>

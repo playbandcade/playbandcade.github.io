@@ -97,6 +97,15 @@ input[type=text]{font-size:20px}
 .count .beats b.go{font:12px PS2,monospace;padding:0 10px;height:46px;display:grid;place-items:center;border-radius:12px;border:2px dashed rgba(24,26,34,.4);color:rgba(24,26,34,.55);margin-left:6px}.count .beats b.go.next{border-style:solid;background:var(--coral,#FF6B5B);color:#fff;border-color:transparent}
 .pad.start{border-style:solid;background:rgba(255,196,46,.12);animation:padpulse 1.4s ease-in-out infinite}@keyframes padpulse{50%{background:rgba(255,196,46,.28)}}
 .count{min-width:0!important;height:auto!important;font:400 26px/1 Lilita,sans-serif!important;padding:8px 12px!important;gap:8px;display:flex;align-items:center;flex-wrap:wrap;justify-content:center}.count small{font:9px PS2,monospace;margin:0;width:100%;text-align:center}.count .beats{display:flex;gap:6px}.count .beats i{font-style:normal;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(0,0,0,.12);color:rgba(24,26,34,.45)}.count .beats i.now{background:#181A22;color:var(--gold)}.count .beats i.past{color:rgba(24,26,34,.7)}.count .beats b.go{height:34px;font-size:9px}.pad{text-align:center;padding:0 14px;line-height:1.6}
+
+.tile.bzt{border:2px dashed var(--gold)}
+.bzteams{display:grid;gap:10px}.bzteams button{font:400 30px Lilita,sans-serif;border:0;border-radius:18px;padding:18px;color:#181A22;cursor:pointer}
+.bzhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:12px PS2,monospace;color:var(--gold)}
+.bzmsg{color:var(--ink);font:400 clamp(26px,7vw,40px)/1.15 Lilita,sans-serif;text-align:center;min-height:2.4em;margin:14px 0}
+.bzbtns{display:grid;gap:12px}.bzbtns.abc{grid-template-columns:repeat(3,1fr)}
+.bzbig{font:400 clamp(44px,13vw,80px) Lilita,sans-serif;min-height:42vh;border:0;border-radius:28px;background:var(--coral);color:#181A22;cursor:pointer;box-shadow:0 10px 0 #8E3A2E;touch-action:manipulation}
+.bzbig:active{transform:translateY(6px);box-shadow:0 4px 0 #8E3A2E}.bzbig:disabled{background:var(--panel2);color:var(--muted);box-shadow:none}
+.bzbtns.abc .bzbig{min-height:34vh;background:var(--gold);box-shadow:0 10px 0 #9A7310}
 </style>
 </head>
 <body>
@@ -138,6 +147,17 @@ input[type=text]{font-size:20px}
  <div class="row" style="justify-content:center"><button class="btn" id="again">PLAY AGAIN</button><button class="btn alt" id="endMenu">MENU</button></div>
 </section>
 
+<section id="scrBuzz" class="panel bz" hidden>
+ <div id="bzJoin">
+  <h1 class="big1">📱 BUZZER</h1>
+  <p>Your director is running a game on the band room screen. Type the 4-letter code you see there.</p>
+  <label>Room code<input type="text" id="bzCode" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="e.g. K7QX"></label>
+  <div class="row"><button class="btn" id="bzJoinBtn">JOIN</button><button class="btn alt" id="bzBack">Back</button></div>
+  <p id="bzOut" class="note"></p>
+ </div>
+ <div id="bzTeam" hidden><h2 class="big1" style="font-size:34px">PICK YOUR TEAM</h2><div class="bzteams" id="bzTeams"></div><div class="row"><button class="btn alt sm" id="bzLeave">Leave</button></div></div>
+ <div id="bzPlay" hidden><div class="bzhead"><span id="bzWho"></span><button class="btn alt sm" id="bzSwitch">Change team</button></div><p id="bzMsg" class="bzmsg"></p><div id="bzBtns" class="bzbtns"></div></div>
+</section>
 <section id="scrSync" class="panel" hidden>
  <h2 class="big1" style="font-size:40px">TAP SYNC</h2>
  <p id="syncMsg"></p>
@@ -1170,6 +1190,23 @@ async function sbBoard(cls, period){
   const out = {}; (rows || []).forEach(r => { const g = out[r.game] = out[r.game] || {}; const k = r.nick.toUpperCase(); if (!g[k] || r.score > g[k].score) g[k] = r; });
   Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, 10)); return out; }
 function newClassCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+/* Realtime broadcast for phone buzzers (Supabase Realtime, public channel "bz-CODE"; nothing is stored). Tiny Phoenix client, no library. */
+function rtRoom(code, onMsg, onStatus){
+  const url = SB.url.replace(/^https/, "wss") + "/realtime/v1/websocket?apikey=" + SB.key + "&vsn=1.0.0", topic = "realtime:bz-" + code;
+  let ws, ref = 0, hb = 0, alive = true, joined = false; const q = [];
+  const open = () => { try { ws = new WebSocket(url); } catch(_){ onStatus && onStatus("error"); return; }
+    ws.onopen = () => { ws.send(JSON.stringify({topic, event:"phx_join", payload:{config:{broadcast:{self:false, ack:false}, presence:{key:""}, private:false}}, ref:String(++ref)}));
+      hb = setInterval(() => { try { ws.send(JSON.stringify({topic:"phoenix", event:"heartbeat", payload:{}, ref:String(++ref)})); } catch(_){} }, 25000); };
+    ws.onmessage = m => { let d; try { d = JSON.parse(m.data); } catch(_){ return; }
+      if (d.event === "phx_reply" && d.topic === topic && !joined){ joined = !!(d.payload && d.payload.status === "ok"); onStatus && onStatus(joined ? "on" : "error"); if (joined) q.splice(0).forEach(f => f()); }
+      else if (d.event === "broadcast" && d.payload) onMsg(d.payload.event, d.payload.payload || {}); };
+    ws.onclose = () => { clearInterval(hb); joined = false; onStatus && onStatus("off"); if (alive) setTimeout(open, 1500); };
+    ws.onerror = () => {}; };
+  open();
+  return { code, send(ev, payload){ const f = () => { try { ws.send(JSON.stringify({topic, event:"broadcast", payload:{type:"broadcast", event:ev, payload}, ref:String(++ref)})); } catch(_){} }; if (joined) f(); else q.push(f); },
+    get on(){ return joined; }, close(){ alive = false; clearInterval(hb); try { ws.close(); } catch(_){} } };
+}
+function newRoomCode(){ const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 </script>
 <script>/* touch phones/tablets: don't mention keys */
 const TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches, KEYS = TOUCH ? '' : ' (or any key)';
@@ -1223,7 +1260,7 @@ function recordBest(g, score){
 function bestOf(g){ const b = P.best[`${g}|${cfg.lv}`] || {}; return {today: b.day === dayKey() ? b.dayS : 0, week: b.week === weekKey() ? b.weekS : 0, all: b.allS || 0}; }
 
 /* ---------- screens ---------- */
-function show(id){ ["scrSetup","scrMenu","scrGame","scrEnd","scrBoard","scrSync","scrLb"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
+function show(id){ ["scrSetup","scrMenu","scrGame","scrEnd","scrBoard","scrSync","scrLb","scrBuzz"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
 function setLevel(i){ cfg = {...cfg, ...SUBS[i], lv:i, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2)}; P.lv = i; psave(); }
 function menu(){
   stopAll(); game = null;
@@ -1232,6 +1269,8 @@ function menu(){
   $("lvl").value = String(cfg.lv);
   $("toLb").hidden = !(P.cls && P.cls.length >= 4);
   $("tiles").innerHTML = Object.keys(GAMES).map(g => { const b = bestOf(g); return `<button class="tile" data-g="${g}"><b>${GAMES[g].n}</b><span>${GAMES[g].d}</span><i>TODAY ${b.today} · WEEK ${b.week} · BEST ${b.all}</i></button>`; }).join("");
+  $("tiles").insertAdjacentHTML("beforeend", `<button class="tile bzt" id="toBuzz"><b>📱 BUZZER</b><span>Your director is running Bandcade Live on the projector? Join with the room code and buzz in for your team.</span><i>NEEDS INTERNET</i></button>`);
+  $("toBuzz").onclick = () => buzzScreen();
   document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => startGame(b.dataset.g));
   show("scrMenu");
 }
@@ -1388,6 +1427,42 @@ $("toLb").onclick = () => { show("scrLb"); lbDraw(); }; $("lbBack").onclick = me
 try { const qc = new URLSearchParams(location.search).get("c"); if (qc){ P.cls = cleanCls(qc); psave(); if (P.nick) menu(); else { $("cls").value = P.cls; } } } catch(_){}
 
 if (TOUCH){ const sp = document.getElementById('syncPad'); if (sp) sp.textContent = 'TAP HERE ON EVERY CLICK'; const pd = document.getElementById('pad'); if (pd) pd.textContent = 'TAP HERE'; }
+
+/* ---------- v3.23 PHONE BUZZER (student side) ---------- */
+const BP = {room:null, code:"", team:null, id: Math.random().toString(36).slice(2, 10), st:null, hello:0, wait:0, sent:false};
+const TEAMCOL = ["#FFC42E","#5ACB7E","#7FB2FF","#F06E5A"];
+function buzzScreen(code){ stopAll(); show("scrBuzz"); $("bzJoin").hidden = false; $("bzTeam").hidden = true; $("bzPlay").hidden = true; $("bzOut").textContent = ""; $("bzCode").value = (code || P.buzz || "").toUpperCase(); }
+function bzLeave(){ if (BP.room) BP.room.close(); BP.room = null; BP.st = null; BP.team = null; clearInterval(BP.hello); clearTimeout(BP.wait); }
+function bzJoin(){ const code = String($("bzCode").value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
+  if (code.length !== 4){ $("bzOut").textContent = "The code has 4 letters or numbers."; return; }
+  bzLeave(); P.buzz = code; psave(); BP.code = code; $("bzOut").textContent = "Connecting…";
+  BP.room = rtRoom(code, bzMsg, st => { if (st === "on"){ $("bzOut").textContent = "Looking for the band room…"; bzHello(true); } else if (st === "error") $("bzOut").textContent = "Can't connect. Check the Wi-Fi, then try again."; });
+  clearTimeout(BP.wait); BP.wait = setTimeout(() => { if (!BP.st) $("bzOut").textContent = `No band room with code ${code} yet. Check the code on the screen (your director turns on 📱 Buzzers).`; }, 9000);
+  clearInterval(BP.hello); BP.hello = setInterval(() => bzHello(false), 10000); }
+function bzHello(first){ if (BP.room) BP.room.send("hello", {id: BP.id, nick: P.nick, team: BP.team ?? -1, first}); }
+function bzMsg(ev, p){ if (ev !== "state") return;
+  if (p.closed){ BP.st = null; $("bzJoin").hidden = false; $("bzTeam").hidden = true; $("bzPlay").hidden = true; $("bzOut").textContent = "The band room turned the buzzers off."; return; }
+  const was = BP.st; BP.st = p; clearTimeout(BP.wait);
+  if (BP.team === null || BP.team >= (p.teams || []).length) bzTeamsDraw(); else bzDraw(was);
+}
+function bzTeamsDraw(){ $("bzJoin").hidden = true; $("bzPlay").hidden = true; $("bzTeam").hidden = false;
+  const T = (BP.st && BP.st.teams) || []; $("bzTeams").innerHTML = T.length ? T.map((n, i) => `<button data-bt="${i}" style="background:${TEAMCOL[i % 4]}">${esc(n)}</button>`).join("") : `<p>Waiting for your director to set up teams…</p>`;
+  document.querySelectorAll("[data-bt]").forEach(b => b.onclick = () => { BP.team = +b.dataset.bt; bzHello(true); bzDraw(); }); }
+function bzDraw(was){ const S = BP.st || {}, T = S.teams || [], my = BP.team, tn = T[my] || "your team";
+  $("bzJoin").hidden = true; $("bzTeam").hidden = true; $("bzPlay").hidden = false; $("bzWho").textContent = `${P.nick} · ${tn}`.toUpperCase();
+  const out = (S.out || []).includes(my), L = S.locked, msg = $("bzMsg"), box = $("bzBtns");
+  if (S.open && was && !was.open && navigator.vibrate) navigator.vibrate(60);
+  if (L && (!S.open)){ const mine = L.team === my; msg.textContent = mine ? (L.nick === P.nick ? "YOU WERE FIRST!" : `${tn.toUpperCase()} WAS FIRST!`) : `${(T[L.team] || "Another team").toUpperCase()} BUZZED FIRST`; if (mine && navigator.vibrate) navigator.vibrate([80, 60, 80]); box.className = "bzbtns"; box.innerHTML = `<button class="bzbig" disabled>WAIT…</button>`; BP.sent = false; return; }
+  if (out){ msg.textContent = "Your team is locked out of this one."; box.className = "bzbtns"; box.innerHTML = `<button class="bzbig" disabled>LOCKED</button>`; return; }
+  if (!S.open){ msg.textContent = S.kind === "idle" ? "Watch the screen…" : "Get ready…"; box.className = "bzbtns"; box.innerHTML = `<button class="bzbig" disabled>WAIT</button>`; BP.sent = false; return; }
+  if (BP.sent){ msg.textContent = "Sent! Waiting…"; return; }
+  if (S.choices){ msg.textContent = "WHICH LINE? TAP IT FAST!"; box.className = "bzbtns abc"; box.innerHTML = ["A","B","C"].slice(0, S.choices).map((c, i) => `<button class="bzbig" data-bz="${i}">${c}</button>`).join(""); }
+  else { msg.textContent = "BUZZ!"; box.className = "bzbtns"; box.innerHTML = `<button class="bzbig" data-bz="-1">BUZZ</button>`; }
+  box.querySelectorAll("[data-bz]").forEach(b => b.onpointerdown = e => { e.preventDefault(); const ch = +b.dataset.bz; BP.room.send("buzz", {id: BP.id, nick: P.nick, team: my, choice: ch >= 0 ? ch : null}); BP.sent = true; if (navigator.vibrate) navigator.vibrate(40); jingle("ding"); msg.textContent = "Sent! Waiting…"; box.querySelectorAll("button").forEach(x => x.disabled = true); });
+}
+$("bzJoinBtn").onclick = bzJoin; $("bzCode").onkeydown = e => { if (e.key === "Enter") bzJoin(); };
+$("bzBack").onclick = () => { bzLeave(); menu(); }; $("bzLeave").onclick = () => { bzLeave(); menu(); }; $("bzSwitch").onclick = () => bzTeamsDraw();
+try { const qb = new URLSearchParams(location.search).get("buzz"); if (qb && P.nick) buzzScreen(qb); else if (qb) P.buzz = qb.toUpperCase(); } catch(_){}
 </script>
 </body>
 </html>
