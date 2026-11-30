@@ -717,7 +717,8 @@ function noiseBuf(){ if (NB) return NB; const c = ac(), n = c.sampleRate, b = c.
 function v_noise(t, d, v, type = "highpass", f = 6000){ const c = ac(), s = track(c.createBufferSource()); s.buffer = noiseBuf(); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; const g = c.createGain();
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(fl).connect(g).connect(bus()); s.start(t, Math.random() * .5); s.stop(t + d + .02); }
 const v_hat = (t, open, v = .16) => v_noise(t, open ? .18 : .045, v, "highpass", 7000);
-const v_snare = (t, v = .35) => { v_noise(t, .16, v, "bandpass", 2200); v_tone(t, 50, .09, "triangle", v * .5); };
+/* snare: noise + a fast falling body thump (no steady pitch, so it never rubs against the key) */
+const v_snare = (t, v = .35) => { v_noise(t, .16, v, "bandpass", 2200); v_kick(t, v * .45, 260, 150, .07); };
 const v_clap = (t, v = .3) => { [0, .011, .022].forEach(o => v_noise(t + o, .05, v, "bandpass", 1500)); v_noise(t + .03, .14, v * .6, "bandpass", 1300); };
 function v_samp(id, t, m, d, v){ const c = ac(), b = AU.buf[id]; if (!b) return; const s = track(c.createBufferSource()); s.buffer = b;
   if (SBASE[id] !== undefined && m) s.playbackRate.value = Math.pow(2, (m - SBASE[id]) / 12);
@@ -792,7 +793,7 @@ function backingBar(style, t0, barS, chords, key, b, nbars){
       case "funk":   for (let j = 0; j < (compound ? 3 : 4); j++) v_hat(t + j * beatS / (compound ? 3 : 4), j === 2 && !compound, j % 2 ? .07 : .12);
         if (down) { v_kick(t, .8); v_kick(t + beatS * .75, .5); } if (k === 2) v_kick(t + beatS * .5, .6);
         if (back || (compound && k === 1)) v_snare(t, .38); if (k === beats - 1 && !compound) v_snare(t + beatS * .75, .12); break;
-      case "march":  v_bdrum(t, down ? 70 : 62, down ? .55 : .35);
+      case "march":  v_bdrum(t, mf(down ? root : root + f5 - (root + f5 > 47 ? 12 : 0)), down ? .55 : .35);   /* bass drum tuned to the chord */
         if (compound){ v_snare(t, .26); v_snare(t + 2 * e8, .18); }
         else { v_snare(t, back ? .34 : .2); if (k === beats - 1 && !lastBar) { v_snare(t + e8, .16); v_snare(t + e8 * 1.5, .16); } else v_snare(t + e8, .14); }
         if (down) v_noise(t, .5, .05, "highpass", 5000); break;
@@ -807,7 +808,7 @@ function backingBar(style, t0, barS, chords, key, b, nbars){
         else if (compound){ v_tuba(t, k ? root + f5 : root, e8 * 1.2, .6); v_kick(t, .45); v_brass(t + e8, voic, e8 * .6, .14); v_brass(t + 2 * e8, voic, e8 * .6, .14); }
         else if (k % 2 === 0){ v_tuba(t, root + (k ? f5 : 0), beatS * .6, .75); v_kick(t, .55); } else v_brass(t, voic, beatS * .3, .27);
         if (down) [0,1,2].forEach(i => { if (i * e8 < hold - 1e-3) v_samp("glock", t + i * e8, chordMidis(ch, key, 84)[i], e8, .12); }); break;
-      case "drumline": { const run = [[4,3,2,1],[0,1,2,3],[4,2,3,0]][b % 3], HZ = [62,74,88,104,124];
+      case "drumline": { const run = [[4,3,2,1],[0,1,2,3],[4,2,3,0]][b % 3], t3 = chordMidisOf(ch, key, cfg.scale), th = t3[1] - t3[0], HZ = [root, root + th, root + f5, root + 12, root + 12 + th].map(m => mf(m > 50 ? m - 12 : m));   /* tenor/bass drums tuned to the chord */
         v_bdrum(t, HZ[run[k % 4]], .5); v_tuba(t, [root, root, root + f5, root + 12][k % 4], beatS * .7, .45); v_snare(t + e8, .12);
         if (down){ v_brass(t, voic, beatS * .5, .16); if (b === 0) v_noise(t, 1.2, .08, "highpass", 4500); } break; }
       case "retro_quest": if (down || startsHere(pos)) voic.forEach(m => v_tone(t, m + 12, hold * .97, "square", .022, 2400));
