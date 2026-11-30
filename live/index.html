@@ -325,6 +325,7 @@ body.wupaused #count{opacity:.45}
 .tune tr.tperc td{font:600 15px Fred,sans-serif;color:var(--muted);text-align:left;padding:4px 8px}
 #winReview{margin-top:-4px}
 .rpwin{background:#3A2A12}
+.lprest{position:sticky;top:0;z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center;padding:8px 10px;margin:0 0 6px;border-radius:10px;background:var(--panel2,#262A36);font:600 15px Fred,sans-serif;cursor:pointer}
 .codebox > div{overflow-wrap:anywhere}.codebox > div:first-child{min-width:150px}.codebox > div > b{font-size:clamp(22px,2.4vw,34px)!important}
 body[data-mode=copycat] .notes{gap:5px}body[data-mode=copycat] .notes .fam{grid-auto-flow:column;align-items:center;gap:6px;padding:2px 8px;min-width:0}body[data-mode=copycat] .notes .fam b{font-size:24px!important}body[data-mode=copycat] .notes .big{padding:2px 10px}body[data-mode=copycat] .notes .big b{font-size:26px!important}
 .cards.four .card .L{min-width:58px}.cards.four .card{padding-left:8px;padding-right:8px}
@@ -337,6 +338,7 @@ body[data-mode=copycat] .notes{gap:5px}body[data-mode=copycat] .notes .fam{grid-
  <h1><img class="biglogo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAr4AAAGMCAYAAAA83aFOAAANVklEQVR4Xu3dvW0byx6HYfNCcM7MdOiAuGCoEliAKlAZLGPLcAUsQCUwVKAGGCpXogvjnANfA2d3uaRGuzO/50ltUftBSi8Gq/+svn3/8YVyzj+/vpd49c3j26rE6wIAtOo/rZ4YAAD8P+ELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBAhLuIs/xgpbYhBgCgHCu+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEWH37/iPiRMe0vA3x5vFtNXb+AACts+ILAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAECEu4iznFGp7YJb3mIZAKAEK74AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEuIs4yw+2eXxbffBLAgBQmBVfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAItxFnGUlzj+/vldyqAAA1bHiCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQIS7iLOEypxfnt4rO+Qqbbb7VZUHfqUa31c13qO5rrNrdblbrtVc97dGt1znUqz4AgAQQfgCABBB+AIAEEH4AgAQQfgCABBB+AIAEME4MyDW88N979i43fEUNepsqdyjy7lWl3OtPscSr7MVXwAAIljxLez882uRjQg2j29WowAAJrDiCwBABOELAEAE4QsAQAThCwBABOELAECE1bfvPyJOdMyU6QtTJipMed0pphwD9Tm/PBWZBjLm9XAY+y+Ls+66WY5ps93PMlmlxveGe7R83s+/jc3wrvEzeIvWPr9WfAEAiCB8AQCIIHwBAIggfAEAiGDL4iuU+oM1AADKseILAEAEK77ARcZG/Mzl3H2ZZfTb88N97/dd6rUqZex83aPl836u29hn8BatfX6t+AIAEEH4AgAQQfgCABBB+AIAEEH4AgAQQfgCABBB+AIAEMEcX4BPdn55mmX28Ovh8Mln+pfNdr/q+8ZD82N/WXfd1cc89LVjs0mHjrlFrhV9Wvv8Nh2+tW0tvHl86/3lAADAbTzqAABABOELAEAE4QsAQAThCwBABOELAECEpqc6AHCZ3fE0y1SZse87NnaslKExa2PHnMa1yjX2WVji59eKLwAAEYQvAAARhC8AABGELwAAEar747batiEGAGAZrPgCABBB+AIAEKG6Rx2ActZd1/vic81jLOn1cCj58vCpbnk/D332x6T93KBuVnwBAIggfAEAiCB8AQCIIHwBAIggfAEAiCB8AQCIYJwZwL/YHU8rF4ZWjL2fWxxXCP9mEeHb8jbEm8c3vzwBABbAow4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEWMQ4M2AZXg+HZRzIBOuum/C//zT0tWNzTTfbfXWjCm85X9o29H5+frh/Hzr7Wz6D8Nms+AIAEEH4AgAQQfgCABCh2DO+LW9DDABAfaz4AgAQQfgCABCh2KMOQFt2x9Mix3eNjR0rZWjE01KvFVxj7P0812cQrmHFFwCACMIXAIAIwhcAgAjCFwCACMIXAIAIwhcAgAjCFwCACE3P8d08vhWZO2o7ZqBGr4dDdYe97rrqjjnNZrvv/V07NO/6F/d3+c4vT+9zHGWpn1dWfAEAiCB8AQCIIHwBAIggfAEAiCB8AQCIIHwBAIjQ9DgzAC6zO56KjH+81bn7MssoJT7G2PvK/eUaY++rIVZ8AQCIIHwBAIggfAEAiDDpGd8lbNVbahtiAADaZsUXAIAIwhcAgAjCFwCACJOe8QXatu663hNscd7m6+HQ9g0FmlHjz+cl/oy14gsAQAThCwBABOELAEAE4QsAQAThCwBABOELAECERYwza3kb4lLbPLd8zWAJdsfTagnHAdCiuX7GWvEFACCC8AUAIILwBQAggvAFACCC8AUAIILwBQAggvAFACDCIub4An/abPe9M2SfH+7fXa+6ub+Xq/Fa1XjMc6nxWtV4zPxmxRcAgAjCFwCACHelttRdAuc2na2QAYBWWfEFACCC8AUAIILwBQAgwur96b+zj0Yq9Vxpy8/4llLqXgAAzM2KLwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABHuSp1lqbFYRpQBAHANK74AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQotmUxdZqyJXSpbakBAEqw4gsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQARbFv+t1Pa7S9gCeMoxAAC0yoovAAARhC8AABGELwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABGELwAAEYQvAAARmt6yuNQ2xAAA1MeKLwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABGELwAAEZresvj88+v7pXfR9sYAAG2z4gsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQIS7KVv1TtkCuJTajhcAgGWw4gsAQAThCwBABOELAEAE4QsAQAThCwBAhLuIswQucn55er/oPzZis92vGjmVi9R4f2u8RzVe57m4v5Qw9L6y4gsAQAThCwBABOELAEAE4QsAQIRJf9xWarvgKa87RanXXYJS20e3fM0AgGxWfAEAiDBpxRegJc8P973j23bHU9Sos6Vyj9rm/lLC0PvKii8AABGELwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABFW377/KHKiU3YWa3m3sFLXYcrrTtHyvUhxfnnqnU1b0uvhUPLle627bpbvu9nuZ5nzW+P9dY8+h8/g56jxM8hvxTawmBJQIu4vrgMAQDkedQAAIILwBQAggvAFACCC8AUAIILwBQAgQrGpDgD/2B1PxUZ/nbsvs4xve3647/2+Jc93icbO1z2a39g9uoX7O7+S97c1VnwBAIggfAEAiCB8AQCIIHwBAIiwiD9um7K98RSltgBeglLXDACgVVZ8AQCIIHwBAIiwiEcdgD+dX55mmU37ejhUdys2233vjOChWbtzSru/t9yjddddfauGvnZs9uzQMfMn95eaWPEFACCC8AUAIILwBQAggvAFACCC8AUAIILwBQAggnFmwEV2x1Pv2LClqvGY5zLXtRr7vmNjx0oZGoU3dsz8Nnat3F8+W9PhW9u2vi1vsQwAMDePOgAAEEH4AgAQQfgCABBB+AIAEEH4AgAQQfgCABCh6XFmAAAtWHdd72nMNQ+5pM12X2R2vBVfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIhhnBgDAojw/3L/3HdDueLp61JkVXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIlQ3x/f882vvXLdbbB7frp4JB1CDddf1Hua5+1LkZyvwMV4Ph495oXBWfAEAiCB8AQCIIHwBAIggfAEAiCB8AQCIIHwBAIhQ3TgzAAB+2x1PRrJeyIovAAARhC8AABGELwAAERbxjG+pbYgBAOAfVnwBAIggfAEAiCB8AQCIsIhnfIE/bbb73pmMzw/370PXa911Q/88aOhrz92Xwe87dMwlnV+eBo+rlLnO9xavh8MtXz6LW97PfI65PoM1vp+ZnxVfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIhQbZ1bbNsRTjnfz+NY7agpK2x1Pg++/sbFjpQyNWRs75hq1dr5LvUdzvZ+p21Lfz8zPii8AABGELwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABGKzfEF5rHZ7nvn/A7Nnv1l3XVXH/TQ1y51Fuvr4XD1+cLS+Ay2rcb7O5eh34NWfAEAiCB8AQCIUOxRhynb+k7ZLriUKccLAEB9rPgCABBB+AIAEEH4AgAQodgzvsDy7I6n3lFnvyx17Ngcxq4VUJbPINcaGt1pxRcAgAjCFwCACMIXAIAIwhcAgAjCFwCACMIXAIAITY8zW8I2xFO2Y17C8QIAtKrp8AWm2Wz3vXN+h+YiMo3rfLkar1WNx8zl3N+6edQBAIAIwhcAgAjCFwCACMIXAIAIwhcAgAjCFwCACKtv33/MfqJTZt1OsYS5uFPObQnHCwDQKiu+AABEEL4AAERYxKMOU0x5dGAJPL4AALAMVnwBAIggfAEAiCB8AQCIIHwBAIggfAEAiCB8AQCIIHwBAIggfAEAiCB8AQCIIHwBAIjwP3oTmJda8D6EAAAAAElFTkSuQmCC" alt="BANDCADE"><small>LIVE</small></h1>
  <div class="row"><button class="btn" id="startBtn" data-th="dark">🌙 DARK MODE</button><button class="btn alt" id="startLight" data-th="light">☀️ LIGHT MODE</button></div>
  <label class="fsopt"><input type="checkbox" id="fsStart" checked> Open in full screen (best on a projector)</label>
+ <label class="fsopt"><input type="checkbox" id="sfxStart" checked> Arcade sounds (jingles, dings, fanfares)</label>
  <div class="press">PLAY IT AS A BAND</div>
  <div class="newbar"><b>NEW</b> 📱&nbsp;phones&nbsp;as&nbsp;buzzers · 20&nbsp;levels&nbsp;to&nbsp;a&nbsp;FINAL&nbsp;BOSS · ties · 🖨&nbsp;PDF&nbsp;sheets&nbsp;for&nbsp;every&nbsp;section · ★&nbsp;Which&nbsp;Line&nbsp;hard&nbsp;mode</div>
  <a class="btn alt sm" id="emailBtn" href="https://bandcade.kit.com/8ae303e27d" target="_blank" rel="noopener">📧 Band directors: free teacher pack + new levels by email</a>
@@ -582,6 +584,7 @@ function genLine(cfg, r, opts = {}){
   for (let t = 0; t < 60; t++){
     const cellBars = [];
     for (let b = 0; b < bars; b++) cellBars.push(genBar(cfg, r, b === 0, b === bars - 1));
+    if (cfg.restMode === "lots") restify(cellBars, cfg, r);
     const all = cellBars.flat();
     if (cfg.focus && vocab(cfg.ts)[cfg.focus] && !all.some(c => c.id === cfg.focus) && t < 50) continue;
     if (cfg.must && bars >= 2 && t < 50 && cfg.must.some(id => cfg.rhythms.includes(id) && vocab(cfg.ts)[id] && !all.some(c => c.id === id))) continue;   /* the level's promised figures all appear */
@@ -601,6 +604,25 @@ function genLine(cfg, r, opts = {}){
     for (let k = 0; k < 3 && bb > 0; k++){ const alt = genLine(cfg, r, {...opts, raw:true}); if (!alt || !harmonizable([alt], cfg)) continue; const b2 = busy(alt); if (b2 < bb){ best = alt; bb = b2; } }
     return best;
   }
+}
+/* "Lots of rests" (Tyler 30 Nov): any level, about 3-4 notes per two bars. Whole on-beat cells become rests of the same length;
+   never the last note, tied cells, off-beat-starting cells, or the last cell of each figure the level promises (focus / must). */
+function restify(cellBars, cfg, r){
+  const six = cfg.ts === "6/8", nAtt = c => tokens(c.t, 0).filter(e => !e.rest && !e.tc).length;
+  const restOf = c => { const out = []; let p = c.start, L = c.len; const tok = [];
+    while (L > 1e-9){ if (six){ tok.push("dqr"); L -= 1.5; p += 1.5; } else if (L >= 2 - 1e-9 && cfg.ts === "4/4" && Math.abs(p % 2) < 1e-9){ tok.push("hr"); L -= 2; p += 2; } else { tok.push("qr"); L -= 1; p += 1; } }
+    return {id: six ? "dqr" : "qr", t: tok.join(" "), len: c.len, start: c.start, rested: true}; };
+  const keep = new Set([cfg.focus].concat(cfg.must || []).filter(Boolean));
+  const target = Math.max(3, Math.round(cellBars.length * (1.5 + r() * .5)));
+  const cand = []; cellBars.forEach((cells, b) => cells.forEach((c, i) => { const last = b === cellBars.length - 1 && i === cells.length - 1;
+    const onGrid = six ? Math.abs(c.start % 1.5) < 1e-9 : Math.abs(c.start % 1) < 1e-9;
+    if (!last && onGrid && !/~/.test(c.t) && nAtt(c) > 0 && !(c.len % (six ? 1.5 : 1) > 1e-9)) cand.push([b, i]); }));
+  let total = cellBars.flat().reduce((a, c) => a + nAtt(c), 0);
+  for (let k = cand.length - 1; k > 0; k--){ const j = Math.floor(r() * (k + 1)); [cand[k], cand[j]] = [cand[j], cand[k]]; }
+  for (const [b, i] of cand){ if (total <= target) break; const c = cellBars[b][i];
+    if (keep.has(c.id) && cellBars.flat().filter(x => x.id === c.id).length <= 1) continue;
+    if (total - nAtt(c) < Math.min(3, target)) continue;   /* never fewer than 3 notes in the line */
+    total -= nAtt(c); cellBars[b][i] = restOf(c); }
 }
 /* dynamics + articulations (optional): one dynamic per line (a second, different one halfway through a 4-bar line) */
 function addMarks(cfg, line, r){
@@ -1440,7 +1462,7 @@ const mf = m => 440 * Math.pow(2, (m - 69) / 12);
 function concertTonic(){ const k = parseKey(cfg.key); return 12*5 + LSEMI[k.l] + k.a - (LSEMI[k.l] + k.a > 4 ? 12 : 0); } /* tonic near middle C..E */
 
 /* arcade cues */
-function jingle(kind, tonic){
+function jingle(kind, tonic){ if (cfg.sfx === false) return;   /* "Game sounds" off (Tyler 30 Nov): no arcade jingles, dings, buzzes or fanfares */
   const c = ac(), t = c.currentTime + .06, T0 = tonic ?? (concertTonic() + 12), q = .1;
   const I = [0,4,7], IV = [5,9,12], V = [7,11,14];
   if (kind === "start"){
@@ -1524,7 +1546,7 @@ async function perform(parts, o = {}){
 /* GO runs: repeats, speed-up, memory mode */
 /* repeat coming up: "AGAIN!" + a short arcade pickup on sol and re (root + 5th of V, so it fits the GET READY turnaround in any key or scale) */
 function againCue(p, r){ const last = cfg.repeats !== "loop" && p + 1 >= r; if (!cfg.speedUp) splash(last ? "ONE MORE TIME!" : pick(["AGAIN!", "AND AGAIN!", "ONE MORE!"]), pick(remList()), 1800);
-  try { const c = ac(), t = c.currentTime + .05, s = .085, m5 = droneMidi(5) + 12, m2 = droneMidi(9) + 12; [m5, m2, m5 + 12, m2].forEach((m, i) => tone(t + i * s, mf(m), s * .9, "square", .05)); } catch(_){} }
+  if (cfg.sfx !== false) try { const c = ac(), t = c.currentTime + .05, s = .085, m5 = droneMidi(5) + 12, m2 = droneMidi(9) + 12; [m5, m2, m5 + 12, m2].forEach((m, i) => tone(t + i * s, mf(m), s * .9, "square", .05)); } catch(_){} }
 function goOpts(extra = {}){ if (cfg.remRest !== false && !extra._rest){ const oe = extra.onEnd; extra = {...extra, _rest:true, onEnd: (...a) => { if (oe) oe(...a); splash("REST POSITION", "Instruments down. Eyes up here.", 2400); }}; }
   const r = cfg.repeats === "loop" ? 24 : (+cfg.repeats || 1); return {passes:r, speed:true, memory:!!cfg.memory, gap: r > 1 ? 1 : 0, onGap: p => { againCue(p, r); if (cfg.speedUp) splash("FASTER! " + QN() + " " + Math.min(240, cfg.bpm + p * cfg.speedUp), pick(remList())); setMsg(`GET READY: ${cfg.repeats === "loop" ? "AGAIN" : "TIME " + (p + 1) + " OF " + r}`, cfg.speedUp ? `Faster: ${QN()} ${Math.min(240, cfg.bpm + p * cfg.speedUp)}` : "Same again!"); },
   passMsg: r > 1 ? (p, bpm) => { setMsg(`${cfg.repeats === "loop" ? "LOOP" : "REPEAT"} ${p + 1}${cfg.repeats === "loop" ? "" : "/" + r} · ${QN()} ${bpm}`, cfg.memory ? "From memory!" : pick(remList())); } : null, ...extra}; }
@@ -1657,12 +1679,14 @@ function soundPanel(){
    <h4>BEAT OR MUSIC</h4><div class="prow">${sel("qb", Object.keys(BACKING).map(k => [k, k === "none" ? "Off (just the click)" : BACKING[k].n]), cfg.backing)}<button class="btn alt sm" id="pvBack" type="button" title="Hear it">▶</button></div>
    <h4>VOLUMES</h4>${[["volClick","Click"],["volGuide","Guide"],["musicVol","Beat / music"]].map(([k, l]) => `<label class="vol">${l}<input type="range" min="0" max="100" step="5" data-vk="${k}" value="${cfg[k] ?? 80}"><output>${cfg[k] ?? 80}</output></label>`).join("")}
    <h4>REPEATS</h4><div class="prow">${sel("qr", [[1,"Once"],[2,"Twice"],[4,"4 times"],["loop","Loop until Stop"]], cfg.repeats)}${sel("qsu", [[0,"Same speed"],[4,"+4 each time"],[8,"+8 each time"],[12,"+12 each time"],[16,"+16 each time"],[24,"+24 each time"]], cfg.speedUp)}</div>
-   <label class="mm"><input type="checkbox" id="qm" ${cfg.memory ? "checked" : ""}> Memory mode: the music hides when the band plays</label>`;
+   <label class="mm"><input type="checkbox" id="qm" ${cfg.memory ? "checked" : ""}> Memory mode: the music hides when the band plays</label>
+   <h4>GAME SOUNDS</h4><label class="mm"><input type="checkbox" id="qsfx" ${cfg.sfx !== false ? "checked" : ""}> Arcade sounds (jingles, dings, buzzes, fanfares). Untick for just the click, guide and music.</label>`;
 }
 function musicPanel(){
   const sel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
   const deg = n => `${degLabel(n, "solfege", cfg.scale)} (${n})`;
   return `<h3>Music</h3>
+   <h4>RESTS</h4><label class="mm"><input type="checkbox" id="mRests" ${cfg.restMode === "lots" ? "checked" : ""}> 🤫 Lots of rests: only 3 or 4 notes in two bars (any level)</label>
    <h4>NOTES THE BAND PLAYS</h4>${sel("mNm", [["ladder","Climb: a new note each round"],["fixed","Always do"],["random","A random note each line"],["pick","I choose the note (menu on the screen)"],["clap","No notes: clap / count"]], cfg.noteMode)}
    <div class="prow">From ${sel("mLo", [1,2,3].map(n => [n, deg(n)]), cfg.lo)} to ${sel("mHi", [3,4,5,6,8].map(n => [n, deg(n)]), cfg.hi)}</div>
    <div class="prow">${sel("mKey", ["Bb","Eb","F","Ab","C"].map(k => [k, "Concert " + keyLabel(k)]), cfg.key)}${sel("mSc", Object.keys(SCALES).map(k => [k, SCALES[k].label]), cfg.scale)}</div>
@@ -1680,11 +1704,12 @@ function bindPanels(){
   const ch = (id, f) => { const e = $(id); if (e) e.onchange = e2 => { f(e2.target); save(); if (!isBusy) newGameKeep(); }; };
   const setBpm = (b, from) => { b = Math.round(+b); if (!(b >= 30 && b <= 240)) return; cfg.bpm = b; if (from !== "qt") $("qt").value = b; if (from !== "qtv") $("qtv").value = b; $("tbpm").textContent = b; if ($("lvl")) $("lvl").textContent = lvlText(); $("quickBox").querySelectorAll("[data-bpm]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.bpm === b)); save(); };
   $("qt").oninput = e => setBpm(e.target.value, "qt");
+  ch("mRests", t => { cfg.restMode = t.checked ? "lots" : "normal"; });
   $("qtv").onchange = e => { const b = Math.max(30, Math.min(240, Math.round(+e.target.value || cfg.bpm))); e.target.value = b; setBpm(b, ""); };
   $("qtv").onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); e.target.blur(); } e.stopPropagation(); };
   $("quickBox").querySelectorAll("[data-bpm]").forEach(x => x.onclick = () => setBpm(x.dataset.bpm, ""));
   $("qms").onchange = e => { cfg.metSound = e.target.value; save(); }; $("qs").onchange = e => { cfg.subdiv = e.target.value; save(); };
-  $("qg").onchange = e => { cfg.guide = e.target.value; save(); }; $("qgt").onchange = e => { cfg.guideTurns = e.target.checked; save(); };
+  $("qg").onchange = e => { cfg.guide = e.target.value; save(); }; $("qgt").onchange = e => { cfg.guideTurns = e.target.checked; save(); }; if ($("qsfx")) $("qsfx").onchange = e => { cfg.sfx = e.target.checked; save(); if (cfg.sfx) jingle("ding"); };
   $("qb").onchange = e => { cfg.backing = e.target.value; save(); };
   $("qr").onchange = e => { cfg.repeats = e.target.value === "loop" ? "loop" : +e.target.value; save(); };
   $("qsu").onchange = e => { cfg.speedUp = +e.target.value; save(); }; $("qm").onchange = e => { cfg.memory = e.target.checked; save(); };
@@ -2477,7 +2502,8 @@ function cleared(k){ return (cfg.cleared || []).includes(SUBS[k].id); }
 function markCleared(){ if (cfg.custom) return; logClass("cleared", {}); const id = SUBS[cfg.lv].id; cfg.cleared = [...new Set([...(cfg.cleared || []), id])]; save(); fillLevels(); }
 function nextLevel(){ markCleared(); const i = Math.min(SUBS.length - 1, (cfg.custom ? cfg.lv : cfg.lv + 1)); cfg = {...cfg, ...SUBS[i], lv:i, custom:false}; save(); fillLevels(); }
 $("winNext").onclick = () => { $("win").hidden = true; teams.forEach(t => t.score = 0); nextLevel(); newGame(); setMsg(`LEVEL ${SUBS[cfg.lv].id} UNLOCKED!`, subName(cfg.lv)); jingle("point"); };
-function startApp(th){ cfg.theme = th; cfg.fsStart = $("fsStart") ? $("fsStart").checked : cfg.fsStart; save(); if (cfg.fsStart && !document.fullscreenElement){ try { document.documentElement.requestFullscreen().catch(() => {}); } catch(_){} } applyDisplay(); draw(); $("start").hidden = true; ac(); jingle("start"); loadSamples(); if (!cfg.helpSeen) setTimeout(showHelp, 900); }
+if ($("sfxStart")) $("sfxStart").checked = cfg.sfx !== false;
+function startApp(th){ cfg.theme = th; cfg.fsStart = $("fsStart") ? $("fsStart").checked : cfg.fsStart; if ($("sfxStart")) cfg.sfx = $("sfxStart").checked; save(); if (cfg.fsStart && !document.fullscreenElement){ try { document.documentElement.requestFullscreen().catch(() => {}); } catch(_){} } applyDisplay(); draw(); $("start").hidden = true; ac(); jingle("start"); loadSamples(); if (!cfg.helpSeen) setTimeout(showHelp, 900); }
 $("startBtn").onclick = () => startApp("dark"); $("startLight").onclick = () => startApp("light");
 document.addEventListener("keydown", e => {
   if (e.target.isContentEditable || ["SELECT","INPUT","TEXTAREA"].includes(e.target.tagName) || $("dlg").open || $("dispDlg").open) return;
@@ -2670,16 +2696,18 @@ function rmPhone(code0){
 
 
 /* level picker: a panel that always opens DOWN from the level box (the native list opened upward / tiny when a late level like 20C was picked) */
+function setRests(on){ cfg.restMode = on ? "lots" : "normal"; save(); if (mode !== "tune") newGame(); setMsg(on ? "🤫 LOTS OF RESTS" : "RESTS: NORMAL", on ? "Only 3 or 4 notes in two bars. Count every rest!" : "Back to the level's usual rhythms."); }
 function lvlPick(){
   const sel = $("lvlSel"); let pop = $("lvlPop"); if (pop){ pop.remove(); return; }
   pop = document.createElement("div"); pop.id = "lvlPop"; pop.className = "lvlpop";
   const cur = cfg.custom ? -1 : cfg.lv;
-  pop.innerHTML = LEVELS.map((L, i) => `${!i || tierOf(i) !== tierOf(i - 1) ? `<h4>${tierOf(i)}</h4>` : ""}<div class="lprow"><span>${i + 1}. ${esc(L.n)}</span>${[0,1,2].map(j => { const k = i*3 + j, S = SUBS[k]; return `<button type="button" data-lv="${k}" class="${k === cur ? "on" : ""}" title="${esc(S.id + " " + S.stage)}">${S.id}${cleared(k) ? " ✓" : ""}<small>${esc(S.stage)}</small></button>`; }).join("")}</div>`).join("") + `<div class="lprow"><span>Your own level</span><button type="button" data-lv="custom" class="${cur < 0 ? "on" : ""}">⚙ Builder</button></div>`;
+  pop.innerHTML = `<label class="lprest"><input type="checkbox" id="lpRests" ${cfg.restMode === "lots" ? "checked" : ""}> 🤫 <b>Lots of rests</b> (3–4 notes in two bars, any level)</label>` + LEVELS.map((L, i) => `${!i || tierOf(i) !== tierOf(i - 1) ? `<h4>${tierOf(i)}</h4>` : ""}<div class="lprow"><span>${i + 1}. ${esc(L.n)}</span>${[0,1,2].map(j => { const k = i*3 + j, S = SUBS[k]; return `<button type="button" data-lv="${k}" class="${k === cur ? "on" : ""}" title="${esc(S.id + " " + S.stage)}">${S.id}${cleared(k) ? " ✓" : ""}<small>${esc(S.stage)}</small></button>`; }).join("")}</div>`).join("") + `<div class="lprow"><span>Your own level</span><button type="button" data-lv="custom" class="${cur < 0 ? "on" : ""}">⚙ Builder</button></div>`;
   document.body.appendChild(pop);
   const r = sel.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(520, vw - 16);
   pop.style.width = w + "px"; pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + "px"; pop.style.top = (r.bottom + 6) + "px"; pop.style.maxHeight = (window.innerHeight - r.bottom - 16) + "px";
   const on = pop.querySelector(".on"); if (on) on.scrollIntoView({block:"center"});
   pop.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { pop.remove(); sel.value = b.dataset.lv; sel.dispatchEvent(new Event("change")); });
+  $("lpRests").onchange = e => { setRests(e.target.checked); };
   setTimeout(() => document.addEventListener("pointerdown", function off(e){ if (!pop.contains(e.target) && e.target !== sel){ pop.remove(); } document.removeEventListener("pointerdown", off, true); }, true), 0);
 }
 (function(){ const sel = $("lvlSel"); if (!sel || RM.phone) return; sel.addEventListener("mousedown", e => { if (e.button === 0){ e.preventDefault(); lvlPick(); } }); })();
