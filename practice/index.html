@@ -74,11 +74,14 @@ input[type=text]{font-size:20px}
 .banner{display:flex;gap:12px;align-items:center;min-height:64px}.banner .t{flex:1}
 .count{min-width:90px;height:72px;font-size:60px}
 .music{padding:8px 12px}
-#music svg{max-height:52vh}
+#music svg{max-height:34vh}
+.game{display:flex;flex-direction:column;gap:8px;height:calc(100vh - 70px);min-height:520px}.game .pad{flex:1;min-height:110px;height:auto}.game .banner{min-height:0}
+.music .beam.good{fill:#5ED38A!important}.music .beam.ok{fill:var(--gold)!important}.music .beam.miss{fill:var(--coral)!important}
+.card svg{max-height:13vh!important}
 .music .ev.good .nh,.music .ev.good .stem{fill:#5ED38A!important}.music .ev.ok .nh,.music .ev.ok .stem{fill:var(--gold)!important}.music .ev.miss .nh,.music .ev.miss .stem{fill:var(--coral)!important}
 #music.p2{outline:3px solid #9DD6F0;border-radius:14px}
 .controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.btn.big{min-width:160px}
+.btn.big{min-width:170px}.btn.fixw{min-width:170px}.btn.playing{background:var(--gold)!important;color:#181A22!important;opacity:1!important;box-shadow:0 0 0 4px var(--coral);transform:scale(1.06)}
 .pad{display:flex;align-items:center;justify-content:center;height:min(26vh,190px);border-radius:24px;background:var(--panel);border:3px dashed var(--gold);font:16px PS2,monospace;color:var(--gold);user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
 .pad.hit{animation:padhit .12s ease-out}@keyframes padhit{0%{background:var(--gold);color:#181A22}100%{background:var(--panel)}}
 .cards{display:grid;gap:8px}.card{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;background:var(--panel);border-radius:16px;padding:0 10px;border:3px solid transparent;color:var(--ink);cursor:pointer;font:inherit;text-align:left}
@@ -116,12 +119,12 @@ input[type=text]{font-size:20px}
  <p class="note">New games daily: YouTube @Bandcade · TikTok @playbandcade. Band directors: play these with your whole band in <a href="https://claude.ai/artifact/Jvp7cCYmSesV5NNzUprvU3" target="_blank" rel="noopener" style="color:var(--gold)">Bandcade Live</a>.</p>
 </section>
 
-<section id="scrGame" hidden style="display:grid;gap:10px">
+<section id="scrGame" hidden class="game">
  <div class="hudbar"><span id="hudL"></span><span id="hudM"></span><span id="hudR"></span><button class="btn alt sm" id="quit">Quit</button></div>
  <div class="banner"><div class="t"><p id="msg"></p><p id="sub"></p></div><div class="count" id="count" hidden></div></div>
  <div class="music" id="musicWrap"><div id="music"></div></div>
- <div class="pad" id="pad" hidden>TAP HERE (or any key)</div>
  <div class="controls" id="ctl"></div>
+ <div class="pad" id="pad" hidden>TAP HERE (or any key)</div>
  <svg class="player" id="player"></svg>
 </section>
 
@@ -1120,6 +1123,8 @@ function srJudge(){
     const el = document.querySelectorAll(`[data-k="${o.key}"]`);
     if (bi >= 0 && bd <= .15){ used.add(bi); hits++; if (bd <= .06){ perfect++; pts += 100; el.forEach(x => x.classList.add("good")); } else { pts += 50; el.forEach(x => x.classList.add("ok")); } }
     else el.forEach(x => x.classList.add("miss")); });
+  document.querySelectorAll("[data-bk]").forEach(bm => { const ks = bm.dataset.bk.split(" "), els = ks.map(k => document.querySelector(`[data-k="${k}"]`)).filter(Boolean);
+    bm.classList.add(els.some(e => e.classList.contains("miss")) ? "miss" : els.every(e => e.classList.contains("good")) ? "good" : "ok"); });
   const extra = G.taps.length - used.size; pts = Math.max(0, pts - extra * 25);
   const pass = hits / exp.length >= .8 && extra <= 2;
   if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
@@ -1156,12 +1161,12 @@ function wrNew(){ const S = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP()
   wrDraw(); say("WHO PLAYED IT RIGHT?", "Read the line. Player 1 plays, then Player 2. One makes a mistake."); }
 function wrDraw(pick){ hud(); $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"w"}], {per: narrow()});
   const pb = i => `<button class="btn ${G.done ? (i === G.ok ? "good" : (i === pick ? "stop" : "alt")) : "alt"} big" data-p="${i}" ${G.done || !G.heard ? "disabled" : ""}>PLAYER ${i + 1}${G.done && i === G.ok ? " ✓" : ""}</button>`;
-  if (G.done){ controls(pb(0) + pb(1) + `<button class="btn" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right || 0} of ${ROUNDS} right`) : wrNew(); $("nx").focus(); return; }
-  controls(`<button class="btn" data-go id="pl">${G.heard ? "Hear them again (−25)" : "Play ▶"}</button>` + pb(0) + pb(1)); $("pl").onclick = wrPlay;
+  if (G.done){ controls(pb(0) + pb(1) + `<button class="btn fixw" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right || 0} of ${ROUNDS} right`) : wrNew(); $("nx").focus(); return; }
+  controls(pb(0) + pb(1) + `<button class="btn fixw ${G.heard ? "alt" : ""}" data-go id="pl">${G.heard ? "Again (−25)" : "Play ▶"}</button>`); $("pl").onclick = wrPlay;
   document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => wrPick(+b.dataset.p)); }
 function wrPlay(){ if (G.heard) G.score = Math.max(0, G.score - 25);
-  const one = (i, then) => { say(`PLAYER ${i + 1}`, ""); $("music").classList.toggle("p2", i === 1); perform([{line:G.parts[i], tag:"x", inst: i ? "clarinet" : "trumpet", sound:true}], {onEnd: then}); };
-  one(0, () => setTimeout(() => one(1, () => { $("music").classList.remove("p2"); G.heard = true; G.ended = ac().currentTime; say("WHO GOT IT RIGHT?", "Player 1 or Player 2?"); wrDraw(); }), 500)); }
+  const one = (i, then) => { say(`PLAYER ${i + 1}`, ""); $("music").classList.toggle("p2", i === 1); document.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("playing", +b.dataset.p === i)); perform([{line:G.parts[i], tag:"x", inst: i ? "clarinet" : "trumpet", sound:true}], {onEnd: then}); };
+  one(0, () => setTimeout(() => one(1, () => { $("music").classList.remove("p2"); document.querySelectorAll("[data-p]").forEach(b => b.classList.remove("playing")); G.heard = true; G.ended = ac().currentTime; say("WHO GOT IT RIGHT?", "Player 1 or Player 2?"); wrDraw(); }), 500)); }
 function wrPick(i){ if (G.done) return; stopAll(); G.done = true; G.round++; G.right = G.right || 0;
   if (i === G.ok){ G.streak++; G.right++; const fast = Math.max(0, 50 - Math.round((ac().currentTime - (G.ended || ac().currentTime)) * 10)), gain = 100 + fast + 20 * (G.streak - 1); G.score += gain; jingle("point"); say(`RIGHT! +${gain}`, `Player ${2 - i} changed the rhythm.`); }
   else { G.streak = 0; jingle("buzz"); say(`PLAYER ${G.ok + 1} GOT IT RIGHT`, "Listen again next time for where the rhythm changed."); }

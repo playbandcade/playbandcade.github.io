@@ -87,7 +87,7 @@ body.fs main{grid-template-columns:minmax(0,1fr);padding-top:6px}body.fs .rail,b
 .music .face circle{fill:var(--coral)}.music .face .eye{stroke:#181A22;stroke-width:2.2;fill:none;stroke-linecap:round}.music .face .mouth{fill:#181A22}
 .music .pupil{fill:#181A22}
 .music .ev.hot .nh,.music .ev.hot .stem,.music .ev.hot text{fill:var(--hot)!important}
-.music .ev.hot{filter:drop-shadow(0 0 8px var(--hotglow))}
+.music .beam.hot{fill:var(--hot)!important}.music .ev.hot{filter:drop-shadow(0 0 8px var(--hotglow))}
 .music .ev.rest.hot text{fill:var(--hot)}
 .notes{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;justify-content:center}
 .notes .big{background:var(--gold);color:#181A22;border-radius:14px;padding:4px 14px;display:flex;align-items:center;gap:10px}
@@ -192,7 +192,7 @@ main{grid-template-columns:minmax(0,1fr)!important}
 .setup .box{background:var(--railbg);border:3px solid var(--gold);border-radius:24px;padding:22px 26px;max-width:900px;width:96vw;display:grid;gap:14px;max-height:92vh;overflow:auto}
 .setup h2{font:400 34px Lilita,sans-serif;margin:0}.setup h3{font:12px PS2,monospace;color:var(--gold);margin:4px 0 0}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.opt{display:grid;gap:2px;text-align:left;background:var(--panel);border:3px solid transparent;border-radius:14px;padding:10px 12px;color:var(--ink);cursor:pointer;font:inherit}.opt b{font:400 20px Lilita,sans-serif}.opt span{font-size:13px;color:var(--muted)}.opt[aria-pressed=true]{border-color:var(--gold)}
-.splash{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:40;background:var(--coral);color:#181A22;border-radius:22px;padding:16px 30px;text-align:center;box-shadow:0 8px 0 #000;animation:pop .4s cubic-bezier(.2,1.6,.4,1);pointer-events:none}.splash b{display:block;font:400 clamp(40px,6vw,80px)/1 Lilita,sans-serif}.splash span{font:600 clamp(18px,2vw,26px) Fred,sans-serif}
+.splash{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:92vw;top:22%;z-index:40;background:var(--coral);color:#181A22;border-radius:22px;padding:16px 30px;text-align:center;box-shadow:0 8px 0 #000;animation:pop .4s cubic-bezier(.2,1.6,.4,1);pointer-events:none}.splash b{display:block;font:400 clamp(40px,6vw,80px)/1 Lilita,sans-serif}.splash span{font:600 clamp(18px,2vw,26px) Fred,sans-serif}
 .tchip{border-radius:10px;padding:2px 8px;color:#181A22;font-weight:700}
 .music .art{text-anchor:middle}.music .cnt.grid{opacity:.45;font-size:19px}
 .notes .fam{min-width:110px}.notes .fam b{font-size:38px}.notes .fam.perc b{font:400 28px Lilita,sans-serif;color:var(--gold)}.notes .fam.perc{grid-auto-flow:row}
@@ -210,6 +210,10 @@ main{grid-template-columns:minmax(0,1fr)!important}
 .spark{display:flex;gap:6px;align-items:flex-end;height:90px;background:var(--panel);border-radius:12px;padding:8px}.spark i{flex:1;background:var(--gold);border-radius:4px 4px 0 0;min-width:10px}
 .codebox{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--panel);border-radius:16px;padding:12px 16px}.codebox small{display:block;font:9px PS2,monospace;color:var(--muted)}.codebox b{font:22px PS2,monospace;color:var(--gold);letter-spacing:3px}
 .lbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.lbcol{background:var(--panel);border-radius:16px;padding:12px}.lbcol h3{margin:0 0 8px}.lbcol ol{margin:0;padding-left:26px;display:grid;gap:4px;font-size:22px}.lbcol li{display:flex;justify-content:space-between;gap:8px}.lbcol b{font:16px PS2,monospace;color:var(--gold)}
+body[data-theme=light] kbd{background:#E4DDCD;color:#1B1D26}body[data-theme=light] .help .box{background:#F8F4EA;color:#1B1D26}
+.notes{display:flex!important;flex-wrap:wrap;gap:8px}.notes .fam{flex:1 1 0;min-width:110px!important;padding:6px 8px;align-content:start}.notes .fam span{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:center;font:700 14px/1.2 Fred,sans-serif!important;color:var(--ink)}.notes .fam em{font-style:normal;background:var(--panel2);border-radius:6px;padding:1px 6px}.notes .instrow{flex-basis:100%}.notes .edit{flex:0 0 auto}
+.fsopt{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:16px}.fsopt input{width:20px;height:20px;accent-color:var(--gold)}
+@media(min-width:1200px){#wuBtn span,.hpop .ibtn span{display:inline!important}.hright .ibtn{font-size:15px;padding:6px 9px}}
 </style>
 </head>
 <body>
@@ -217,6 +221,7 @@ main{grid-template-columns:minmax(0,1fr)!important}
 <div class="overlay start" id="start"><div class="box">
  <h1><img class="biglogo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAr4AAAGMCAYAAAA83aFOAAANVklEQVR4Xu3dvW0byx6HYfNCcM7MdOiAuGCoEliAKlAZLGPLcAUsQCUwVKAGGCpXogvjnANfA2d3uaRGuzO/50ltUftBSi8Gq/+svn3/8YVyzj+/vpd49c3j26rE6wIAtOo/rZ4YAAD8P+ELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBAhLuIs/xgpbYhBgCgHCu+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEWH37/iPiRMe0vA3x5vFtNXb+AACts+ILAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAECEu4iznFGp7YJb3mIZAKAEK74AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEuIs4yw+2eXxbffBLAgBQmBVfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAItxFnGUlzj+/vldyqAAA1bHiCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQIS7iLOEypxfnt4rO+Qqbbb7VZUHfqUa31c13qO5rrNrdblbrtVc97dGt1znUqz4AgAQQfgCABBB+AIAEEH4AgAQQfgCABBB+AIAEME4MyDW88N979i43fEUNepsqdyjy7lWl3OtPscSr7MVXwAAIljxLez882uRjQg2j29WowAAJrDiCwBABOELAEAE4QsAQAThCwBABOELAECE1bfvPyJOdMyU6QtTJipMed0pphwD9Tm/PBWZBjLm9XAY+y+Ls+66WY5ps93PMlmlxveGe7R83s+/jc3wrvEzeIvWPr9WfAEAiCB8AQCIIHwBAIggfAEAiGDL4iuU+oM1AADKseILAEAEK77ARcZG/Mzl3H2ZZfTb88N97/dd6rUqZex83aPl836u29hn8BatfX6t+AIAEEH4AgAQQfgCABBB+AIAEEH4AgAQQfgCABBB+AIAEMEcX4BPdn55mmX28Ovh8Mln+pfNdr/q+8ZD82N/WXfd1cc89LVjs0mHjrlFrhV9Wvv8Nh2+tW0tvHl86/3lAADAbTzqAABABOELAEAE4QsAQAThCwBABOELAECEpqc6AHCZ3fE0y1SZse87NnaslKExa2PHnMa1yjX2WVji59eKLwAAEYQvAAARhC8AABGELwAAEar747batiEGAGAZrPgCABBB+AIAEKG6Rx2ActZd1/vic81jLOn1cCj58vCpbnk/D332x6T93KBuVnwBAIggfAEAiCB8AQCIIHwBAIggfAEAiCB8AQCIYJwZwL/YHU8rF4ZWjL2fWxxXCP9mEeHb8jbEm8c3vzwBABbAow4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEWMQ4M2AZXg+HZRzIBOuum/C//zT0tWNzTTfbfXWjCm85X9o29H5+frh/Hzr7Wz6D8Nms+AIAEEH4AgAQQfgCABCh2DO+LW9DDABAfaz4AgAQQfgCABCh2KMOQFt2x9Mix3eNjR0rZWjE01KvFVxj7P0812cQrmHFFwCACMIXAIAIwhcAgAjCFwCACMIXAIAIwhcAgAjCFwCACE3P8d08vhWZO2o7ZqBGr4dDdYe97rrqjjnNZrvv/V07NO/6F/d3+c4vT+9zHGWpn1dWfAEAiCB8AQCIIHwBAIggfAEAiCB8AQCIIHwBAIjQ9DgzAC6zO56KjH+81bn7MssoJT7G2PvK/eUaY++rIVZ8AQCIIHwBAIggfAEAiDDpGd8lbNVbahtiAADaZsUXAIAIwhcAgAjCFwCACJOe8QXatu663hNscd7m6+HQ9g0FmlHjz+cl/oy14gsAQAThCwBABOELAEAE4QsAQAThCwBABOELAECERYwza3kb4lLbPLd8zWAJdsfTagnHAdCiuX7GWvEFACCC8AUAIILwBQAggvAFACCC8AUAIILwBQAggvAFACDCIub4An/abPe9M2SfH+7fXa+6ub+Xq/Fa1XjMc6nxWtV4zPxmxRcAgAjCFwCACHelttRdAuc2na2QAYBWWfEFACCC8AUAIILwBQAgwur96b+zj0Yq9Vxpy8/4llLqXgAAzM2KLwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABHuSp1lqbFYRpQBAHANK74AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQQvgAARBC+AABEEL4AAEQotmUxdZqyJXSpbakBAEqw4gsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQARbFv+t1Pa7S9gCeMoxAAC0yoovAAARhC8AABGELwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABGELwAAEYQvAAARmt6yuNQ2xAAA1MeKLwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABGELwAAEZresvj88+v7pXfR9sYAAG2z4gsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQAThCwBABOELAEAE4QsAQIS7KVv1TtkCuJTajhcAgGWw4gsAQAThCwBABOELAEAE4QsAQAThCwBAhLuIswQucn55er/oPzZis92vGjmVi9R4f2u8RzVe57m4v5Qw9L6y4gsAQAThCwBABOELAEAE4QsAQIRJf9xWarvgKa87RanXXYJS20e3fM0AgGxWfAEAiDBpxRegJc8P973j23bHU9Sos6Vyj9rm/lLC0PvKii8AABGELwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABFW377/KHKiU3YWa3m3sFLXYcrrTtHyvUhxfnnqnU1b0uvhUPLle627bpbvu9nuZ5nzW+P9dY8+h8/g56jxM8hvxTawmBJQIu4vrgMAQDkedQAAIILwBQAggvAFACCC8AUAIILwBQAgQrGpDgD/2B1PxUZ/nbsvs4xve3647/2+Jc93icbO1z2a39g9uoX7O7+S97c1VnwBAIggfAEAiCB8AQCIIHwBAIiwiD9um7K98RSltgBeglLXDACgVVZ8AQCIIHwBAIiwiEcdgD+dX55mmU37ejhUdys2233vjOChWbtzSru/t9yjddddfauGvnZs9uzQMfMn95eaWPEFACCC8AUAIILwBQAggvAFACCC8AUAIILwBQAggnFmwEV2x1Pv2LClqvGY5zLXtRr7vmNjx0oZGoU3dsz8Nnat3F8+W9PhW9u2vi1vsQwAMDePOgAAEEH4AgAQQfgCABBB+AIAEEH4AgAQQfgCABCh6XFmAAAtWHdd72nMNQ+5pM12X2R2vBVfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIhhnBgDAojw/3L/3HdDueLp61JkVXwAAIghfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIlQ3x/f882vvXLdbbB7frp4JB1CDddf1Hua5+1LkZyvwMV4Ph495oXBWfAEAiCB8AQCIIHwBAIggfAEAiCB8AQCIIHwBAIhQ3TgzAAB+2x1PRrJeyIovAAARhC8AABGELwAAERbxjG+pbYgBAOAfVnwBAIggfAEAiCB8AQCIsIhnfIE/bbb73pmMzw/370PXa911Q/88aOhrz92Xwe87dMwlnV+eBo+rlLnO9xavh8MtXz6LW97PfI65PoM1vp+ZnxVfAAAiCF8AACIIXwAAIghfAAAiCF8AACIIXwAAIhQbZ1bbNsRTjnfz+NY7agpK2x1Pg++/sbFjpQyNWRs75hq1dr5LvUdzvZ+p21Lfz8zPii8AABGELwAAEYQvAAARhC8AABGELwAAEYQvAAARhC8AABGKzfEF5rHZ7nvn/A7Nnv1l3XVXH/TQ1y51Fuvr4XD1+cLS+Ay2rcb7O5eh34NWfAEAiCB8AQCIUOxRhynb+k7ZLriUKccLAEB9rPgCABBB+AIAEEH4AgAQodgzvsDy7I6n3lFnvyx17Ngcxq4VUJbPINcaGt1pxRcAgAjCFwCACMIXAIAIwhcAgAjCFwCACMIXAIAITY8zW8I2xFO2Y17C8QIAtKrp8AWm2Wz3vXN+h+YiMo3rfLkar1WNx8zl3N+6edQBAIAIwhcAgAjCFwCACMIXAIAIwhcAgAjCFwCACKtv33/MfqJTZt1OsYS5uFPObQnHCwDQKiu+AABEEL4AAERYxKMOU0x5dGAJPL4AALAMVnwBAIggfAEAiCB8AQCIIHwBAIggfAEAiCB8AQCIIHwBAIggfAEAiCB8AQCIIHwBAIjwP3oTmJda8D6EAAAAAElFTkSuQmCC" alt="BANDCADE"><small>LIVE</small></h1>
  <div class="row"><button class="btn" id="startBtn" data-th="dark">🌙 DARK MODE</button><button class="btn alt" id="startLight" data-th="light">☀️ LIGHT MODE</button></div>
+ <label class="fsopt"><input type="checkbox" id="fsStart" checked> Open in full screen (best on a projector)</label>
  <div class="press">PLAY IT AS A BAND</div>
  <a class="btn alt sm" id="emailBtn" href="https://bandcade.kit.com/8ae303e27d" target="_blank" rel="noopener">📧 Band directors: free teacher pack + new levels by email</a>
  <p>Watch the Shorts, then play them live: the Bandcade games for your whole band on the projector. Free beta, made by a band director. Nothing is saved or sent anywhere.</p>
@@ -226,7 +231,7 @@ main{grid-template-columns:minmax(0,1fr)!important}
  <nav aria-label="games"><button data-m="play"><i>♪</i>PLAY IT</button><button data-m="copycat"><i>?</i>WHICH LINE?</button><button data-m="movedo"><i>⤴</i>SCALE CLIMB</button><button data-m="tune"><i>♫</i>TUNE</button></nav>
  <div class="hright">
   <details class="hpop" id="sndPop"><summary class="ibtn" title="Tempo, sounds, volumes, repeats">🔊<span>Sound</span> ♩<b id="tbpm"></b> ▾</summary><div class="popbox quickbox" id="quickBox"></div></details>
-  <details class="hpop" id="musPop"><summary class="ibtn" title="Notes, counting, rounds">🎵<span>Music</span> ▾</summary><div class="popbox quickbox" id="musBox"></div></details>
+  <details class="hpop" id="musPop"><summary class="ibtn" title="Which notes, counting, rounds">🎼<span>Notes + counting</span> ▾</summary><div class="popbox quickbox" id="musBox"></div></details>
   <button class="ibtn wu" id="wuBtn" title="Run a hands-free warm-up">▶<span>Warm-up</span></button>
   <button class="ibtn" id="clsBtn" title="Your classes and their progress">👥<span>Class</span></button>
   <label class="lvlpick"><span class="sr">Level</span><select id="lvlSel" aria-label="level"></select></label>
@@ -261,15 +266,13 @@ main{grid-template-columns:minmax(0,1fr)!important}
 <div class="overlay win" id="win" hidden><div class="box"><div class="wt">GAME OVER</div><div id="winName"></div><div id="winSub"></div><div class="row"><button class="btn" id="winNext">NEXT LEVEL ▶</button><button class="btn alt" id="winOk">PLAY AGAIN</button></div></div></div>
 <dialog id="dispDlg" class="side"><div class="dlg-head"><h2>Display</h2><button class="btn alt" id="dispClose">Done</button></div><div id="dispBody"></div></dialog>
 <div class="overlay help" id="help" hidden><div class="box">
- <h2>Run it in 4 steps</h2>
+ <h2>Use it your way</h2>
  <ol>
-  <li><b>Pick a game</b> at the top (PLAY IT: everyone together, split parts, or team battle) and a <b>level</b>.</li>
-  <li><b>Split the band</b> 🎲 into teams (rows, birthdays, high/low…).</li>
-  <li><b>Listen</b> once, then <b>GO</b>: the count-in clicks, the band plays, you award points.</li>
-  <li><b>New line</b> for a fresh rhythm. Pitched players read the <b>PLAY ON</b> note for their instrument.</li>
+  <li><b>Pick a game</b> at the top, or press <b>▶ Warm-up</b> and it runs everything for you.</li>
+  <li><b>Pick a level</b>, or type what you're working on in <b>Tell it what to practise</b> at the bottom.</li>
+  <li>Change tempo, sounds, notes and counting in <b>🔊 Sound</b> and <b>🎵 Music</b>. Everything else is optional.</li>
  </ol>
- <div class="keys"><span><kbd>Space</kbd> GO</span><span><kbd>L</kbd> listen</span><span><kbd>N</kbd> new line</span><span><kbd>S</kbd> split band</span><span><kbd>H</kbd> how to play</span><span><kbd>F</kbd> full screen</span><span><kbd>Esc</kbd> stop</span><span><kbd>1</kbd>–<kbd>9</kbd> buzz in</span></div>
- <p>Change the look in <b>🎨 Display</b> (light mode, which instruments you have, what shows under the notes). Change what they read in <b>⚙ Builder</b>, or type it in <b>Tell it what to practise</b>.</p>
+ <div class="keys"><span><kbd>Space</kbd> GO</span><span><kbd>L</kbd> listen</span><span><kbd>N</kbd> next</span><span><kbd>F</kbd> full screen</span><span><kbd>Esc</kbd> stop</span></div>
  <button class="btn" id="helpOk">GOT IT</button>
 </div></div>
 <dialog id="dlg"><div class="dlg-head"><h2>Level builder</h2><div class="row"><button class="btn" id="dlgApply">Use these settings</button><button class="btn alt" id="dlgClose">Close</button></div></div><div id="dlgBody"></div></dialog>
@@ -800,7 +803,7 @@ const DEFAULTS = {lv:0, ...base, ...SUBS[0], view:"Bb", view2:"none", labels:"nu
   guide:"band", guideTurns:false, click:true, palette:"cream", faces:"rests", snare:false, ccKind:"mix", rounds:5,
   path:"shift", scale:"major", marks:"none", metSound:"wood", subdiv:"beat", backing:"none", musicVol:80, splits:["family","highlow","rows","sides","bday","names","chairs","three"], hows:["play","clap","buzz","count","solo"], autoHow:true, answer:"hands"};
 DEFAULTS.view = "perc"; DEFAULTS.labels = "numbers"; DEFAULTS.noteMode = "ladder";
-Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:true, helpSeen:false});
+Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true});
 let cfg = {...DEFAULTS};
 try { const s = JSON.parse(localStorage.getItem("bandcade-live-v4") || "null"); if (s && typeof s === "object") cfg = {...DEFAULTS, ...s}; } catch(_){}
 if (cfg.faces === "all") cfg.faces = "rests";
@@ -998,11 +1001,12 @@ function renderMusic(staves, o = {}){
           const xs = g.idx.map(i => X(ev[i].start) + (g.up ? hw - sw : 0));
           const a = xs[0], z = xs[xs.length - 1] + sw, th = .5*SP, by = g.up ? g.by : g.by - th;
           const bc = noteColor(ev[g.idx[0]].deg ?? 1);
-          out += `<rect x="${a}" y="${by}" width="${z - a}" height="${th}" fill="${cfg.palette === "rainbow" ? inkColor() : bc}" class="beam"/>`;
+          const bk = g.idx.map(i => `${st.tag ?? si}-${b}-${i}`).join(" ");
+          out += `<rect x="${a}" y="${by}" width="${z - a}" height="${th}" fill="${cfg.palette === "rainbow" ? inkColor() : bc}" class="beam" data-bk="${bk}"/>`;
           for (let j = 0; j + 1 < g.idx.length; j++){
             if (ev[g.idx[j]].tok === "16" && ev[g.idx[j+1]].tok === "16"){
               const yy = g.up ? by + .78*SP : by - .78*SP;
-              out += `<rect x="${xs[j]}" y="${yy}" width="${xs[j+1] - xs[j] + sw}" height="${th}" fill="${cfg.palette === "rainbow" ? inkColor() : bc}" class="beam"/>`;
+              out += `<rect x="${xs[j]}" y="${yy}" width="${xs[j+1] - xs[j] + sw}" height="${th}" fill="${cfg.palette === "rainbow" ? inkColor() : bc}" class="beam" data-bk="${bk}"/>`;
             }
           }
           if (ev[g.idx[0]].tok === "t") out += `<text x="${(a + z) / 2}" y="${g.up ? by - .55*SP : by + th + 1.35*SP}" class="mg tup">${GL.t3}</text>`;
@@ -1076,7 +1080,7 @@ function jingle(kind, tonic){
   else if (kind === "buzz"){ tone(t, 220, .25, "sawtooth", .12); tone(t, 330, .25, "square", .06); }
 }
 
-function stopAll(){ const mw = $("musicWrap"); if (mw) mw.classList.remove("mem"); AU.cues = []; cancelAnimationFrame(AU.raf); AU.srcs.slice().forEach(s => { try { s.stop(); } catch(_){} }); AU.srcs = []; document.querySelectorAll(".ev.hot").forEach(e => e.classList.remove("hot")); $("count").hidden = true; busy(false); }
+function stopAll(){ const mw = $("musicWrap"); if (mw) mw.classList.remove("mem"); AU.cues = []; cancelAnimationFrame(AU.raf); AU.srcs.slice().forEach(s => { try { s.stop(); } catch(_){} }); AU.srcs = []; document.querySelectorAll(".ev.hot,.beam.hot").forEach(e => e.classList.remove("hot")); $("count").hidden = true; busy(false); }
 function cue(t, fn){ AU.cues.push({t, fn}); }
 function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.t); while (AU.cues.length && AU.cues[0].t <= now + .01){ AU.cues.shift().fn(); } if (AU.cues.length) AU.raf = requestAnimationFrame(loop); }
 let isBusy = false;
@@ -1117,7 +1121,7 @@ async function perform(parts, o = {}){
       const L = lineOf(pt), dynAt = b => { let d = "mf"; (L.dyn || []).forEach(x => { if (x.bar <= b) d = x.d; }); return DYNV[d]; };
       L.bars.forEach((bar, b) => bar.ev.forEach((e, i) => {
         const t = ps + (b * T.len + e.start) * qs, d = e.dur * qs, key = `${pt.tag}-${b}-${i}`;
-        if (cfg.hilite) cue(t, () => document.querySelectorAll(`[data-k="${key}"]`).forEach(x => x.classList.add("hot")));
+        if (cfg.hilite) cue(t, () => { document.querySelectorAll(`[data-k="${key}"]`).forEach(x => x.classList.add("hot")); document.querySelectorAll(".beam.hot").forEach(x => x.classList.remove("hot")); document.querySelectorAll(`[data-bk~="${key}"]`).forEach(x => x.classList.add("hot")); });
         cue(t + d - .03, () => document.querySelectorAll(`[data-k="${key}"]`).forEach(x => x.classList.remove("hot")));
         if (e.rest || !(pt.sound === true || (typeof pt.sound === "function" && pt.sound(p)))) return;
         cue(t, bump);
@@ -1132,8 +1136,8 @@ async function perform(parts, o = {}){
   AU.raf = requestAnimationFrame(loop);
 }
 /* GO runs: repeats, speed-up, memory mode */
-function goOpts(extra = {}){ const r = cfg.repeats === "loop" ? 24 : (+cfg.repeats || 1); return {passes:r, speed:true, memory:!!cfg.memory,
-  passMsg: r > 1 ? (p, bpm) => { setMsg(`${cfg.repeats === "loop" ? "LOOP" : "REPEAT"} ${p + 1}${cfg.repeats === "loop" ? "" : "/" + r} · ♩ ${bpm}`, cfg.memory ? "From memory!" : pick(REMIND)); if (p && cfg.speedUp) splash("FASTER! ♩ " + bpm, pick(REMIND)); } : null, ...extra}; }
+function goOpts(extra = {}){ const r = cfg.repeats === "loop" ? 24 : (+cfg.repeats || 1); return {passes:r, speed:true, memory:!!cfg.memory, gap: r > 1 ? 1 : 0, onGap: p => { if (cfg.speedUp) splash("FASTER! ♩ " + Math.min(240, cfg.bpm + p * cfg.speedUp), pick(REMIND)); setMsg(`GET READY: ${cfg.repeats === "loop" ? "AGAIN" : "TIME " + (p + 1) + " OF " + r}`, cfg.speedUp ? `Faster: ♩ ${Math.min(240, cfg.bpm + p * cfg.speedUp)}` : "Same again!"); },
+  passMsg: r > 1 ? (p, bpm) => { setMsg(`${cfg.repeats === "loop" ? "LOOP" : "REPEAT"} ${p + 1}${cfg.repeats === "loop" ? "" : "/" + r} · ♩ ${bpm}`, cfg.memory ? "From memory!" : pick(REMIND)); } : null, ...extra}; }
 const REMIND = ["Big beautiful sound!", "Breathe together before you play.", "Eyes up, listen across the band.", "Feel the subdivision.", "Lock in with the click.", "Same sound, just faster.", "Count the rests!", "Match the person next to you.", "Tall posture, full air.", "Play it like you mean it!"];
 function splash(big, small, ms = 1600){ const s = $("splash"); if (!s) return; s.innerHTML = `<b>${esc(big)}</b><span>${esc(small || "")}</span>`; s.hidden = false; s.style.animation = "none"; void s.offsetWidth; s.style.animation = ""; clearTimeout(splash._t); splash._t = setTimeout(() => s.hidden = true, ms); }
 
@@ -1168,8 +1172,8 @@ function renderNotes(key){
   const byNote = new Map(); INSTR.forEach(([c, n, v]) => { if (!have.has(c) || v === "perc") return; const nm = noteName(v, d, key); if (!byNote.has(nm)) byNote.set(nm, []); byNote.get(nm).push(c); });
   el.hidden = false;
   el.innerHTML = `<div class="big${changed ? " newnote" : ""}">${changed ? "<em>NEW NOTE!</em>" : "<span>PLAY ON</span>"}<b>${esc(degLabel(d, "solfege", cfg.scale).toUpperCase())}</b><i>${d}</i></div>` +
-    [...byNote].map(([nm, cs]) => `<div class="fam"><b>${nm}</b><span>${cs.join(" · ")}</span></div>`).join("") +
-    (have.has("PERC") ? `<div class="fam perc"><b>${cfg.snare ? "SNARE" : "RHYTHM"}</b><span>PERC</span></div>` : "") +
+    [...byNote].map(([nm, cs]) => `<div class="fam"><b>${nm}</b><span>${cs.map(c => `<em>${c}</em>`).join("")}</span></div>`).join("") +
+    (have.has("PERC") ? `<div class="fam perc"><b>${cfg.snare ? "SNARE" : "RHYTHM"}</b><span><em>PERC</em></span></div>` : "") +
     `<button class="edit" id="editInst" title="Which instruments do you have?">✎ EDIT</button>` +
     (state.editInst ? `<div class="instrow" style="flex-basis:100%">${INSTR.map(([c, n]) => `<button type="button" class="ibtn sm" data-ins="${c}" aria-pressed="${have.has(c)}" title="${n}">${c}</button>`).join("")}<button class="btn sm" id="editDone">Done</button></div>` : "");
   $("editInst").onclick = () => { state.editInst = !state.editInst; renderNotes(key); };
@@ -1853,7 +1857,7 @@ function cleared(k){ return (cfg.cleared || []).includes(SUBS[k].id); }
 function markCleared(){ if (cfg.custom) return; logClass("cleared", {}); const id = SUBS[cfg.lv].id; cfg.cleared = [...new Set([...(cfg.cleared || []), id])]; save(); fillLevels(); }
 function nextLevel(){ markCleared(); const i = Math.min(SUBS.length - 1, (cfg.custom ? cfg.lv : cfg.lv + 1)); cfg = {...cfg, ...SUBS[i], lv:i, custom:false}; save(); fillLevels(); }
 $("winNext").onclick = () => { $("win").hidden = true; teams.forEach(t => t.score = 0); nextLevel(); newGame(); setMsg(`LEVEL ${SUBS[cfg.lv].id} UNLOCKED!`, subName(cfg.lv)); jingle("point"); };
-function startApp(th){ cfg.theme = th; save(); applyDisplay(); draw(); $("start").hidden = true; ac(); jingle("start"); loadSamples(); if (!cfg.helpSeen) setTimeout(showHelp, 900); }
+function startApp(th){ cfg.theme = th; cfg.fsStart = $("fsStart") ? $("fsStart").checked : cfg.fsStart; save(); if (cfg.fsStart && !document.fullscreenElement){ try { document.documentElement.requestFullscreen().catch(() => {}); } catch(_){} } applyDisplay(); draw(); $("start").hidden = true; ac(); jingle("start"); loadSamples(); if (!cfg.helpSeen) setTimeout(showHelp, 900); }
 $("startBtn").onclick = () => startApp("dark"); $("startLight").onclick = () => startApp("light");
 document.addEventListener("keydown", e => {
   if (e.target.isContentEditable || ["SELECT","INPUT","TEXTAREA"].includes(e.target.tagName) || $("dlg").open || $("dispDlg").open) return;
