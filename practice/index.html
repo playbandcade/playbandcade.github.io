@@ -108,7 +108,7 @@ input[type=text]{font-size:20px}
 .bzbtns.abc .bzbig{min-height:34vh;background:var(--gold);box-shadow:0 10px 0 #9A7310}
 
 .diff{gap:6px;align-items:center}.diff span{font:11px PS2,monospace;color:var(--gold)}.diff button{font:600 15px Fred,sans-serif;border:2px solid var(--panel2);background:var(--panel2);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}.diff button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#181A22}.diff small{flex-basis:100%;color:var(--muted)}
-.ctopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;width:100%;margin-bottom:8px}.ctopts .btn{font-size:26px;min-height:64px}
+.ctopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-bottom:8px;flex-basis:100%}.ctopts .btn{font-size:26px;min-height:64px;width:100%!important;min-width:0!important;margin:0!important;padding:8px!important}@media(min-width:700px){.ctopts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .board.wide{grid-column:1/-1}table.pb{width:100%;border-collapse:collapse;font-size:14px}table.pb th,table.pb td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--panel2)}table.pb th{font:10px PS2,monospace;color:var(--gold)}
 
 .tile.assigned{border:3px solid var(--gold);background:linear-gradient(135deg,var(--panel),#3a3220)}
@@ -376,6 +376,7 @@ function genLine(cfg, r, opts = {}){
     for (let b = 0; b < bars; b++) cellBars.push(genBar(cfg, r, b === 0, b === bars - 1));
     const all = cellBars.flat();
     if (cfg.focus && vocab(cfg.ts)[cfg.focus] && !all.some(c => c.id === cfg.focus) && t < 50) continue;
+    if (cfg.must && bars >= 2 && t < 50 && cfg.must.some(id => cfg.rhythms.includes(id) && vocab(cfg.ts)[id] && !all.some(c => c.id === id))) continue;   /* the level's promised figures all appear */
     const line = {bars: cellBars.map(cells => ({cells, ev: cellsToEvents(cells)}))};
     if (cfg.rhythms.includes("tb")) barTies(line, r, cfg);
     if (cfg.rhythms.includes("tb") && !line.bars.some(b => b.ev[0] && b.ev[0].tc) && t < 50 && bars > 1) continue;
@@ -478,12 +479,13 @@ const PAIRS = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
 function unionSig(lines, rhythmOnly){ const S = new Set(); lines.forEach(L => L.bars.forEach((b, bi) => b.ev.forEach(e => { if (!e.rest && !e.tc) S.add(bi + ":" + e.start.toFixed(3) + (rhythmOnly ? "" : ":" + e.deg)); }))); return [...S].sort().join(","); }
 function pairSet(cfg, r){
   const bars = Math.min(cfg.bars, 2), rhy = cfg.ccKind === "rhythm";
-  for (let t = 0; t < 120; t++){
+  for (let t = 0; t < 300; t++){
     const base = genLine(cfg, r, {bars}), cards = [base];
-    for (let g = 0; g < 80 && cards.length < 4; g++){ const d = distractor(cfg, base, r, cfg.ccKind); if (d && !cards.some(c => lineSig(c) === lineSig(d)) && (!rhy || !cards.some(c => attackSig(c) === attackSig(d)))) cards.push(d); }
+    for (let g = 0; g < 80 && cards.length < 4; g++){ const d = r() < .5 ? distractor(cfg, base, r, cfg.ccKind) : genLine(cfg, r, {bars, anyHarmony:true}); if (d && !cards.some(c => lineSig(c) === lineSig(d)) && (!rhy || !cards.some(c => attackSig(c) === attackSig(d)))) cards.push(d); }
     if (cards.length < 4) continue;
-    const sigs = PAIRS.map(([i, j]) => unionSig([cards[i], cards[j]], rhy));
+    const sigs = PAIRS.map(([i, j]) => unionSig([cards[i], cards[j]], rhy)), solo = cards.map(c => unionSig([c], rhy));
     if (new Set(sigs).size < PAIRS.length) continue;
+    if (PAIRS.some(([i, j], k) => sigs[k] === solo[i] || sigs[k] === solo[j])) continue;   /* both lines must be heard in every pair (no line hidden inside another) */
     for (let i = 3; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
     return {cards, answer: Math.floor(r() * PAIRS.length), pairs: PAIRS};
   }
@@ -649,11 +651,11 @@ const LEVELS=[
  /* v3.20 (30 Nov): EXPERT + MASTER tiers, ending in the FINAL BOSS. Appended so saved progress + leaderboards keep their numbers */
  {n:"Ties across the beat", ts:"4/4", bars:2, bpm:84, rhythms:["q","e","h","ti"], lo:1, hi:5, leap:2, focus:"ti"},
  {n:"Ties over the bar line", ts:"4/4", bars:4, bpm:88, rhythms:["q","qr","e","h","tb"], lo:1, hi:5, leap:2, focus:"tb"},
- {n:"Dotted eighth + sixteenth", ts:"4/4", bars:2, bpm:72, rhythms:["q","e","s","de"], lo:1, hi:5, leap:2, focus:"de"},
+ {n:"Dotted eighth + sixteenth", ts:"4/4", bars:2, bpm:72, rhythms:["q","e","s","de"], lo:1, hi:5, leap:2, focus:"de", must:["de","s"]},
  {n:"16th syncopation", ts:"2/4", bars:4, bpm:66, rhythms:["q","e","s","ss"], lo:1, hi:5, leap:2, focus:"ss"},
  {n:"Triplet mixes", ts:"4/4", bars:2, bpm:76, rhythms:["q","e","t3","tm"], lo:1, hi:5, leap:2, focus:"tm"},
- {n:"6/8: sixteenths + dotted eighths", ts:"6/8", bars:4, bpm:50, rhythms:["dq","q8","e3","s68","dot68"], lo:1, hi:5, leap:2, focus:"s68"},
- {n:"6/8: ties + hemiola", ts:"6/8", bars:4, bpm:52, rhythms:["dq","q8","e3","ti68","hem"], lo:1, hi:6, leap:3, focus:"ti68"},
+ {n:"6/8: sixteenths + dotted eighths", ts:"6/8", bars:4, bpm:50, rhythms:["dq","q8","e3","s68","dot68"], lo:1, hi:5, leap:2, focus:"s68", must:["s68","dot68"]},
+ {n:"6/8: ties + hemiola", ts:"6/8", bars:4, bpm:52, rhythms:["dq","q8","e3","ti68","hem"], lo:1, hi:6, leap:3, focus:"ti68", must:["ti68","hem"]},
  {n:"Combinations", ts:"4/4", bars:4, bpm:88, rhythms:["q","e","er","dq","s","sy","ti","de"], lo:1, hi:8, leap:3, focus:null},
  {n:"Syncopation boss", ts:"4/4", bars:4, bpm:92, rhythms:["e","er","sy","ss","ti","tb","de"], lo:1, hi:8, leap:3, focus:null},
  {n:"FINAL BOSS", ts:"4/4", bars:8, bpm:96, rhythms:["q","e","er","dq","s","sy","ss","ti","tb","de","tm"], lo:1, hi:8, leap:4, focus:null}
@@ -1078,6 +1080,13 @@ function renderMusic(staves, o = {}){
   return `<svg viewBox="0 -10 ${W} ${y + 10}" role="img" aria-label="music">${out}</svg>`;
 }
 
+/* tempo mark: in 6/8 the beat (and BPM) is the dotted quarter */
+const QN = () => cfg.ts === "6/8" ? "♩." : "♩";
+/* Daily Challenge line: identical on the projector (Live) and on every phone (Practice) for a level + date */
+function dayKeyLocal(d = new Date()){ return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function hashStr(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+function dailyLine(lv, day){ const S = SUBS[lv] || SUBS[0]; return genLine({...base, ...S, bars: Math.min(S.bars, 2), marks:"none", scale:"major", focusW: undefined}, mulberry(hashStr(`daily|${day || dayKeyLocal()}|${lv}`))); }
+
 /* ---------- audio ---------- */
 const AU = {ctx:null, buf:{}, srcs:[], cues:[], raf:0, master:null, loaded:false};
 const SBASE = {flute:70, trumpet:70, horn:70, clarinet:58, trombone:58, tuba:46, glock:91};
@@ -1195,8 +1204,8 @@ async function perform(parts, o = {}){
   AU.raf = requestAnimationFrame(loop);
 }
 /* GO runs: repeats, speed-up, memory mode */
-function goOpts(extra = {}){ const r = cfg.repeats === "loop" ? 24 : (+cfg.repeats || 1); return {passes:r, speed:true, memory:!!cfg.memory, gap: r > 1 ? 1 : 0, onGap: p => { if (cfg.speedUp) splash("FASTER! ♩ " + Math.min(240, cfg.bpm + p * cfg.speedUp), pick(REMIND)); setMsg(`GET READY: ${cfg.repeats === "loop" ? "AGAIN" : "TIME " + (p + 1) + " OF " + r}`, cfg.speedUp ? `Faster: ♩ ${Math.min(240, cfg.bpm + p * cfg.speedUp)}` : "Same again!"); },
-  passMsg: r > 1 ? (p, bpm) => { setMsg(`${cfg.repeats === "loop" ? "LOOP" : "REPEAT"} ${p + 1}${cfg.repeats === "loop" ? "" : "/" + r} · ♩ ${bpm}`, cfg.memory ? "From memory!" : pick(REMIND)); } : null, ...extra}; }
+function goOpts(extra = {}){ const r = cfg.repeats === "loop" ? 24 : (+cfg.repeats || 1); return {passes:r, speed:true, memory:!!cfg.memory, gap: r > 1 ? 1 : 0, onGap: p => { if (cfg.speedUp) splash("FASTER! " + QN() + " " + Math.min(240, cfg.bpm + p * cfg.speedUp), pick(REMIND)); setMsg(`GET READY: ${cfg.repeats === "loop" ? "AGAIN" : "TIME " + (p + 1) + " OF " + r}`, cfg.speedUp ? `Faster: ${QN()} ${Math.min(240, cfg.bpm + p * cfg.speedUp)}` : "Same again!"); },
+  passMsg: r > 1 ? (p, bpm) => { setMsg(`${cfg.repeats === "loop" ? "LOOP" : "REPEAT"} ${p + 1}${cfg.repeats === "loop" ? "" : "/" + r} · ${QN()} ${bpm}`, cfg.memory ? "From memory!" : pick(REMIND)); } : null, ...extra}; }
 const REMIND = ["Big beautiful sound!", "Breathe together before you play.", "Eyes up, listen across the band.", "Feel the subdivision.", "Lock in with the click.", "Same sound, just faster.", "Count the rests!", "Match the person next to you.", "Tall posture, full air.", "Play it like you mean it!"];
 function splash(big, small, ms = 1600){ const s = $("splash"); if (!s) return; s.innerHTML = `<b>${esc(big)}</b><span>${esc(small || "")}</span>`; s.hidden = false; s.style.animation = "none"; void s.offsetWidth; s.style.animation = ""; clearTimeout(splash._t); splash._t = setTimeout(() => s.hidden = true, ms); }
 
@@ -1337,10 +1346,10 @@ function endGame(extra){
 /* ---------- SPEED RUN: tap the rhythm ---------- */
 function onsetsOf(line){ const T = TS[cfg.ts], out = []; line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { if (!e.rest && !e.tc) out.push({pos: b * T.len + e.start, key:`m0-${b}-${i}`}); })); return out; }
 function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.maxLives = G.lives; G.bpm = cfg.bpm; G.lvCur = cfg.lv; G.tries = 0; G.best = 0;
-  G.hud = () => kind === "daily" ? `DAILY ${dayKey()} · TRY ${Math.min(G.tries + 1, 3)}/3 · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}♩ ${G.bpm} · ${"♥".repeat(G.lives)}${"♡".repeat(G.maxLives - G.lives)} · LINE ${G.round + 1}`; srNew(); }
+  G.hud = () => kind === "daily" ? `DAILY ${dayKey()} · TRY ${Math.min(G.tries + 1, 3)}/3 · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm} · ${"♥".repeat(G.lives)}${"♡".repeat(G.maxLives - G.lives)} · LINE ${G.round + 1}`; srNew(); }
 function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i], lv: cfg.lv, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), ...keep}; G.bpm = SUBS[i].bpm + (G.diff === "expert" ? 10 : 0); }
-function srNew(){ if (G.kind === "daily"){ G.line = genLine({...cfg, bpm:G.bpm}, mulberry(fnv(`daily|${dayKey()}|${cfg.lv}`))); }
-  else G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `♩ ${G.bpm}` : GAMES[game].n, G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`); }
+function srNew(){ if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
+  else G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `${QN()} ${G.bpm}` : GAMES[game].n, G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`); }
 function srDraw(){ hud(); $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
   controls(G.diff === "normal" ? `<button class="btn alt" data-go id="hear">Hear it first (−10) ▶</button>` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${DIFF[G.diff].n.split(" ")[0]})</button>`);
   $("hear").onclick = () => { cfg.bpm = G.bpm; G.hearing = true; perform([{line:G.line, tag:"m0", inst:"trumpet", sound:true}], {onEnd: () => { G.hearing = false; }}); G.score = Math.max(0, G.score - 10); hud(); $("hear").blur(); }; }
@@ -1370,11 +1379,11 @@ function srJudge(){
     if (top) G.bpm = Math.min(240, G.bpm + 8); else { G.lvCur = nxt; srLevel(nxt); } hud(); controls(`<button class="btn" id="nx">Next: ${SUBS[G.lvCur].id} ▶</button>`); $("nx").onclick = srNew; $("nx").focus(); return; }
   if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
     say(`CLEAN! +${gain}`, `${perfect} perfect · ${hits - perfect} close · ${exp.length - hits} missed${extra ? " · " + extra + " extra taps" : ""}`);
-    G.bpm = Math.min(240, G.bpm + (G.round > 4 ? 12 : 8)); hud(); controls(`<button class="btn" id="nx">Next: ♩ ${G.bpm} ▶</button>`); $("nx").onclick = srNew; $("nx").focus(); }
+    G.bpm = Math.min(240, G.bpm + (G.round > 4 ? 12 : 8)); hud(); controls(`<button class="btn" id="nx">Next: ${QN()} ${G.bpm} ▶</button>`); $("nx").onclick = srNew; $("nx").focus(); }
   else { G.lives--; jingle("buzz"); hud();
     say(G.lives ? "OOPS! ONE LIFE LEFT" : "OUT OF LIVES", `${hits} of ${exp.length} notes in time${extra ? " · " + extra + " extra taps" : ""}. Green = perfect, gold = close, red = missed.`);
     if (G.lives) { controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; $("nx").focus(); }
-    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ♩ ${G.bpm - (G.round ? 8 : 0)} · ${G.round} clean lines`); $("nx").focus(); } }
+    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ${QN()} ${G.bpm - (G.round ? 8 : 0)} · ${G.round} clean lines`); $("nx").focus(); } }
 }
 
 /* ---------- COPYCAT: which line? ---------- */
