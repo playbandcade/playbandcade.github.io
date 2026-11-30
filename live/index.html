@@ -219,6 +219,7 @@ body[data-theme=light] kbd{background:#E4DDCD;color:#1B1D26}body[data-theme=ligh
 body.playing .controls>:not(#stop){display:none}body.playing .controls #stop{min-width:200px}
 .ctlrow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}.ctlrow .count{width:min(640px,64%);margin:0}
 body[data-mode=duet] .notes .fam,body[data-mode=battle] .notes .fam{padding:3px 6px}body[data-mode=duet] .notes .fam b,body[data-mode=battle] .notes .fam b{font-size:26px}body[data-mode=duet] .notes .big b{font-size:30px}body[data-mode=duet] .notes .fam span{font-size:12px!important}body[data-mode=duet] #sub,body[data-mode=duet] .strip .split{display:none}body[data-mode=duet] .banner{min-height:0}body[data-mode=duet] #msg{font-size:clamp(14px,1.5vw,20px)}
+.count .beats b.go{font:12px PS2,monospace;padding:0 10px;height:46px;display:grid;place-items:center;border-radius:12px;border:2px dashed rgba(24,26,34,.4);color:rgba(24,26,34,.55);margin-left:6px}.count .beats b.go.next{border-style:solid;background:var(--coral,#FF6B5B);color:#fff;border-color:transparent}
 </style>
 </head>
 <body>
@@ -710,10 +711,10 @@ function metClick(t, level){ /* level: 2 = bar, 1 = beat, 0 = subdivision */
 /* clicks for one bar (count-in or play-along) */
 function metroBar(t0, barS, countIn){
   const T = TS[cfg.ts], compound = cfg.ts === "6/8";
-  const beats = compound ? (countIn && cfg.c68 === "six" ? 6 : 2) : T.n, beatS = barS / beats;
+  const six = compound && cfg.c68 !== "two", beats = compound ? (six ? 6 : 2) : T.n, beatS = barS / beats;
   const sub = countIn ? "beat" : (cfg.subdiv || "beat");
-  const per = compound ? (sub === "beat" ? 1 : sub === "16" ? 6 : 3) : sub === "8" ? 2 : sub === "trip" ? 3 : sub === "16" ? 4 : 1;
-  for (let k = 0; k < beats; k++) for (let j = 0; j < (countIn ? 1 : per); j++) metClick(t0 + k*beatS + j*beatS/per, j ? 0 : (k === 0 ? 2 : 1));
+  const per = six ? (sub === "16" ? 2 : 1) : compound ? (sub === "beat" ? 1 : sub === "16" ? 6 : 3) : sub === "8" ? 2 : sub === "trip" ? 3 : sub === "16" ? 4 : 1;
+  for (let k = 0; k < beats; k++) for (let j = 0; j < (countIn ? 1 : per); j++) metClick(t0 + k*beatS + j*beatS/per, j ? 0 : (k === 0 ? 2 : six ? (k === 3 ? 1 : 0) : 1));
   return {beats, beatS};
 }
 
@@ -813,7 +814,7 @@ const RNG = mulberry((Date.now() ^ 0x5bd1e995) >>> 0);
 const pick = a => a[Math.floor(RNG() * a.length)];
 
 /* ---------- settings ---------- */
-const DEFAULTS = {lv:0, ...base, ...SUBS[0], view:"Bb", view2:"none", labels:"numbers", counts:true, countIn:1, c68:"two",
+const DEFAULTS = {lv:0, ...base, ...SUBS[0], view:"Bb", view2:"none", labels:"numbers", counts:true, countIn:1, c68:"six",
   guide:"band", guideTurns:false, click:true, palette:"cream", faces:"rests", snare:false, ccKind:"mix", rounds:5,
   path:"shift", scale:"major", marks:"none", metSound:"wood", subdiv:"beat", backing:"none", musicVol:80, splits:["family","highlow","rows","sides","bday","names","chairs","three"], hows:["play","clap","buzz","count","solo"], autoHow:true, answer:"hands"};
 DEFAULTS.view = "perc"; DEFAULTS.labels = "numbers"; DEFAULTS.noteMode = "ladder";
@@ -821,6 +822,7 @@ Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", n
 DEFAULTS.faces = "off";
 let cfg = {...DEFAULTS};
 try { const s = JSON.parse(localStorage.getItem("bandcade-live-v4") || "null"); if (s && typeof s === "object") cfg = {...DEFAULTS, ...s}; } catch(_){}
+if (cfg.c68v !== 2){ cfg.c68 = "six"; cfg.c68v = 2; }
 if (cfg.faces === "all") cfg.faces = "rests";
 function save(){ try { localStorage.setItem("bandcade-live-v4", JSON.stringify(cfg)); } catch(_){} }
 
@@ -1089,7 +1091,7 @@ function jingle(kind, tonic){
     seq.forEach(([ch, i]) => { ch.forEach(m => tone(t + i*.22, mf(T0 + m), .2, "square", .07)); tone(t + i*.22, mf(T0 - 12 + ch[0]), .2, "triangle", .22); kick(t + i*.22, .4); });
     [0,4,7,12].forEach((m, i) => tone(t + .9 + i*.07, mf(T0 + 12 + m), .5 - i*.05, "square", .07));
     I.concat([12]).forEach(m => tone(t + 1.2, mf(T0 + m), 1.1, "square", .06)); tone(t + 1.2, mf(T0 - 12), 1.1, "triangle", .25); noise(t + 1.2, .9, .18, 5000); kick(t + 1.2, .55);
-  } else if (kind === "ding"){ tone(t, mf(T0 + 16), .7, "sine", .25); tone(t + .25, mf(T0 + 12), 1.1, "sine", .25); }
+  } else if (kind === "ding"){ /* arcade coin blip (was a doorbell) */ tone(t, mf(T0 + 11), .07, "square", .07); tone(t + .07, mf(T0 + 16), .28, "square", .07); }
   else if (kind === "point"){ [0,7,12].forEach((m, i) => tone(t + i*.06, mf(T0 + 12 + m), .12, "square", .07)); }
   else if (kind === "spin"){ tone(t, 900 + Math.random()*300, .03, "square", .05); }
   else if (kind === "buzz"){ tone(t, 220, .25, "sawtooth", .12); tone(t, 330, .25, "square", .06); }
@@ -1101,7 +1103,7 @@ function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.
 let isBusy = false;
 function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; }
 
-function countShow(el, label, k, n){ el.hidden = false; el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${i + 1}</i>`).join("")}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+function countShow(el, label, k, n, last){ el.hidden = false; el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">PLAY ▶</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 /* parts: [{line, tag, inst, key, sound:true|false|fn(pass), vol}] */
 const DYNV = {p:.5, mf:.78, f:1.08};
 function bump(){ const p = $("player"); if (!p) return; p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
@@ -1111,7 +1113,7 @@ async function perform(parts, o = {}){
   const ciBars = o.countIn === false ? 0 : cfg.countIn, t0 = c.currentTime + .35;
   for (let b = 0; b < ciBars; b++){
     const {beats, beatS} = metroBar(t0 + b*barS, barS, true);
-    for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, `COUNT-IN`, k, typeof beats === "number" ? beats : nb);  });
+    for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, ciBars > 1 ? `COUNT-IN · BAR ${b + 1} OF ${ciBars}` : `1-BAR COUNT-IN`, k, typeof beats === "number" ? beats : nb, b === ciBars - 1);  });
   }
   const start = t0 + ciBars * barS, nb = parts[0].line.bars.length, passes = o.passes || 1, sp = o.speed ? (cfg.speedUp || 0) : 0;
   const qsOf = bpm => cfg.ts === "6/8" ? 60 / (bpm * 1.5) : 60 / bpm, PS = []; let tt = start;
@@ -1306,7 +1308,7 @@ const CHORDS = {I:[1,3,5], ii:[2,4,6], IV:[4,6,8], V:[5,7,9], vi:[6,8,10], V7:[5
 const FAMS = [["C","FL · OB · MLT"],["Bb","CL · TPT · T SAX"],["Eb","A SAX · B SAX"],["F","HN"],["bass","TBN · EUPH · BSN · TUBA"]];
 function nl(s){ const m = String(s).match(/^([A-G])(.*)$/); return m ? `<span class="nl">${m[1]}<i>${m[2]}</i></span>` : s; }
 const TMET = {on:false, t:0, next:0, beat:0};
-function tmetTick(){ if (!TMET.on) return; const c = ac(), q = 60 / cfg.bpm; while (TMET.next < c.currentTime + .25){ const t = TMET.next, o = c.createOscillator(), g = c.createGain(), strong = TMET.beat % (TS[cfg.ts].n || 4) === 0;
+function tmetTick(){ if (!TMET.on) return; const c = ac(), six = cfg.ts === "6/8" && cfg.c68 !== "two", q = six ? 20 / cfg.bpm : 60 / cfg.bpm; while (TMET.next < c.currentTime + .25){ const t = TMET.next, o = c.createOscillator(), g = c.createGain(), strong = TMET.beat % (six ? 6 : cfg.ts === "6/8" ? 2 : (TS[cfg.ts].n || 4)) === 0;
     o.type = "triangle"; o.frequency.value = strong ? 1760 : 1180; const v = (strong ? .5 : .32) * (cfg.volClick ?? 80) / 80; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + .06); o.connect(g).connect(AU.master); o.start(t); o.stop(t + .07); TMET.next += q; TMET.beat++; } }
 function tmetToggle(on){ TMET.on = on === undefined ? !TMET.on : on; clearInterval(TMET.t); if (TMET.on){ const c = ac(); TMET.next = c.currentTime + .1; TMET.beat = 0; TMET.t = setInterval(tmetTick, 50); tmetTick(); } const b = $("tmet"); if (b){ b.textContent = TMET.on ? "■ Click off" : "♩ Click on"; b.classList.toggle("alt", !TMET.on); } }
 function tuneDraw(){
@@ -1548,7 +1550,7 @@ function buildDialog(){
    </fieldset>
    <fieldset><legend>Sound + look</legend>
     <label>Count-in ${sel("o_ci", [[1,"1 bar"],[2,"2 bars"]], cfg.countIn)}</label>
-    <label>6/8 count-in ${sel("o_c68", [["two","2 big beats a bar"],["six","All 6 eighths"]], cfg.c68)}</label>
+    <label>6/8 click ${sel("o_c68", [["six","All 6 eighths"],["two","2 big beats a bar"]], cfg.c68)}</label>
     <label>Guide sound ${sel("o_guide", [["trumpet","Trumpet"],["flute","Flute"],["clarinet","Clarinet"],["horn","Horn"],["trombone","Trombone"],["tuba","Tuba"],["glock","Glockenspiel (rings: hides note lengths)"],["band","Whole band"],["snare","Snare (rhythm only)"],["claves","Claves / clap (rhythm only)"]], cfg.guide)}</label>
     <label class="ck"><input type="checkbox" id="o_gt" ${cfg.guideTurns ? "checked" : ""}> Guide plays along on GO turns too</label>
     <label class="ck"><input type="checkbox" id="o_click" ${cfg.click ? "checked" : ""}> Click on while they play</label>
