@@ -9,6 +9,7 @@
 <meta property="og:url" content="https://playbandcade.github.io/practice/"><meta property="og:image" content="https://playbandcade.github.io/practice/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#181A22">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACv0lEQVR42u2aX0hTURzHv+feO7e5jZgZWxqtfIqQoUVZSIQEFkagEEEPkVIP9tCDvdRDVLCwnqInE2b0kiHhS1STQAkKh0olZJP+QCJmc+VqrK253T+n9152F3c0zzm/53MO537u7/x+39/vHOKva6Dg2CRwbgKAACAACAACgAAgAAgA3Jpi9YKvBlyoryUlzVkrAL9yFOksxadlA/OLBqIxHdF5HbTMQp1YXQvEH7otW+trkiIcKWAookLTOTwCdRsJrp6y49nNamzZRPiNATsDEkavOOHzEn6DYMAnIdRt5zsLHNuvINgg8Z0GO1oUvgEcaJTZALDygyKZpjBoqZlBqmwhZNaae7MAAJeDoLNVQajbDqeJGFfjIWwdgewaxfCEiuvDeVPjdYPRLBCZ1kyNS6QMNgGsps0Fg7nPjAKorzW3lbEZjU0A5zttRccsr1I8mdLYyAKyBGxwEQQbJPQcsaF9d/GtXBrKQ9XBBoAvI6WVzf0PChh/o6HiGyJWW14FLt/L4/64ymc5HJnR8HRaA7c9wa5WBZO3q3G0ReG3IeL1EIQvOHC63cZvP4AQoP+MHQeDjFSDm09ksPVkBrvOZdF3J49UprgSlAhw46wdNpkRD1B1IJ6kGHmu4mLYXDG03S+hrUlh7wi8fGde4RzeI7MHoBS3btzGIIBDzebd2so7gv+uBN1Ogo69MkI9VabneJwMAJgddKHKBnjdBISUKo/p+gfgr/n3v/gtRfm+Hn/90eAbwKOoyi+AyZiOiVmdTwDxJEXfQB5cFkMflgx0Xcth6btR2R2hxYSBgM86romfFHfHVAw+LljeDyzLE5m2Jhm3eh0lpzlNBzI5ivRvioUVirkFHdGYjhdvdctvg8oKAOKZnAAgAAgAAgDYeSr7/vi+df+RO0anhAcIAAKAACCksPAAAUAAEAD+tj9KIdGRtghOZQAAAABJRU5ErkJggg==">
 
 <title>Bandcade Practice</title>
 <style>
@@ -121,6 +122,9 @@ input[type=text]{font-size:20px}
 .tile.assigned{border:3px solid var(--gold);background:linear-gradient(135deg,var(--panel),#3a3220)}
 
 .bzbtns.abc.six{grid-template-columns:repeat(2,1fr)}.bzbtns.abc.six .bzbig{min-height:15vh;font-size:clamp(34px,10vw,56px)}
+
+.diff button{border-color:var(--muted)!important}
+@media(max-width:640px){.music .cnt{font-size:30px}table.pb{font-size:13px}table.pb td,table.pb th{padding:4px 3px}}
 </style>
 </head>
 <body>
@@ -1268,7 +1272,7 @@ function rtRoom(code, onMsg, onStatus){
   return { code, send(ev, payload){ const f = () => { try { ws.send(JSON.stringify({topic, event:"broadcast", payload:{type:"broadcast", event:ev, payload}, ref:String(++ref)})); } catch(_){} }; if (joined) f(); else q.push(f); },
     get on(){ return joined; }, close(){ alive = false; clearInterval(hb); try { ws.close(); } catch(_){} } };
 }
-function newRoomCode(){ const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+function newRoomCode(){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 </script>
 <script>/* touch phones/tablets: don't mention keys */
 const TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches, KEYS = TOUCH ? '' : ' (or any key)';
@@ -1531,7 +1535,7 @@ async function lbDraw(){
   const hasCls = P.cls && P.cls.length >= 4, per = $("lbPer").value, scope = $("lbScope").value, view = hasCls ? $("lbView").value : "mine";
   $("lbView").hidden = !hasCls; $("lbPer").parentElement.hidden = view === "mine"; $("lbScope").parentElement.hidden = view === "mine";
   if (view === "mine"){ $("lbTitle").textContent = "MY BESTS"; const rows = Object.entries(P.best || {}).map(([k, v]) => { const [g, lv] = k.split("|"); return {g, lv:+lv, ...v}; }).filter(r => GAMES[r.g] && r.allS > 0).sort((a, b) => a.lv - b.lv || b.allS - a.allS);
-    $("lbList").innerHTML = rows.length ? `<div class="board wide"><h3>PERSONAL BESTS (THIS DEVICE)</h3><table class="pb"><tr><th>Level</th><th>Game</th><th>Today</th><th>Week</th><th>All-time</th></tr>${rows.map(r => `<tr><td>${esc(SUBS[r.lv] ? SUBS[r.lv].id + " " + SUBS[r.lv].n : "?")}</td><td>${GAMES[r.g].n}</td><td>${r.day === dayKey() ? r.dayS : 0}</td><td>${r.week === weekKey() ? r.weekS : 0}</td><td><b>${r.allS}</b></td></tr>`).join("")}</table></div>` : `<p>No scores yet. Play a game and your bests show up here.</p>`; return; }
+    $("lbList").innerHTML = rows.length ? `<div class="board wide"><h3>PERSONAL BESTS (THIS DEVICE)</h3><table class="pb"><tr><th>Lvl</th><th>Game</th><th>Day</th><th>Wk</th><th>Best</th></tr>${rows.map(r => `<tr><td title="${esc(SUBS[r.lv] ? SUBS[r.lv].n : "")}"><b>${esc(SUBS[r.lv] ? SUBS[r.lv].id : "?")}</b></td><td>${GAMES[r.g].n}</td><td>${r.day === dayKey() ? r.dayS : 0}</td><td>${r.week === weekKey() ? r.weekS : 0}</td><td><b>${r.allS}</b></td></tr>`).join("")}</table></div>` : `<p>No scores yet. Play a game and your bests show up here.</p>`; return; }
   $("lbTitle").textContent = `CLASS ${P.cls} LEADERBOARD`; $("lbList").innerHTML = "<p>Loading…</p>";
   try { const B = await sbBoard(P.cls, per, {lv: scope === "level" ? cfg.lv : null}), when = per === "day" ? "today" : per === "week" ? "this week" : "yet";
     $("lbList").innerHTML = Object.keys(GAMES).map(g => { const top = B[g] || []; return `<div class="board"><h3>${GAMES[g].n}</h3>${top.length ? `<ol>${top.map(r => `<li class="${r.nick.toUpperCase() === P.nick.toUpperCase() ? "me" : ""}"><span>${esc(r.nick)}</span><b>${r.score}</b><small>${esc(SUBS[r.lv] ? SUBS[r.lv].id : "")}</small><i></i></li>`).join("")}</ol>` : `<p>No scores ${when}${scope === "level" ? " at " + SUBS[cfg.lv].id : ""}. Be first!</p>`}</div>`; }).join("");

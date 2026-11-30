@@ -9,6 +9,7 @@
 <meta property="og:url" content="https://playbandcade.github.io/live/"><meta property="og:image" content="https://playbandcade.github.io/live/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#181A22">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACv0lEQVR42u2aX0hTURzHv+feO7e5jZgZWxqtfIqQoUVZSIQEFkagEEEPkVIP9tCDvdRDVLCwnqInE2b0kiHhS1STQAkKh0olZJP+QCJmc+VqrK253T+n9152F3c0zzm/53MO537u7/x+39/vHOKva6Dg2CRwbgKAACAACAACgAAgAAgA3Jpi9YKvBlyoryUlzVkrAL9yFOksxadlA/OLBqIxHdF5HbTMQp1YXQvEH7otW+trkiIcKWAookLTOTwCdRsJrp6y49nNamzZRPiNATsDEkavOOHzEn6DYMAnIdRt5zsLHNuvINgg8Z0GO1oUvgEcaJTZALDygyKZpjBoqZlBqmwhZNaae7MAAJeDoLNVQajbDqeJGFfjIWwdgewaxfCEiuvDeVPjdYPRLBCZ1kyNS6QMNgGsps0Fg7nPjAKorzW3lbEZjU0A5zttRccsr1I8mdLYyAKyBGxwEQQbJPQcsaF9d/GtXBrKQ9XBBoAvI6WVzf0PChh/o6HiGyJWW14FLt/L4/64ymc5HJnR8HRaA7c9wa5WBZO3q3G0ReG3IeL1EIQvOHC63cZvP4AQoP+MHQeDjFSDm09ksPVkBrvOZdF3J49UprgSlAhw46wdNpkRD1B1IJ6kGHmu4mLYXDG03S+hrUlh7wi8fGde4RzeI7MHoBS3btzGIIBDzebd2so7gv+uBN1Ogo69MkI9VabneJwMAJgddKHKBnjdBISUKo/p+gfgr/n3v/gtRfm+Hn/90eAbwKOoyi+AyZiOiVmdTwDxJEXfQB5cFkMflgx0Xcth6btR2R2hxYSBgM86romfFHfHVAw+LljeDyzLE5m2Jhm3eh0lpzlNBzI5ivRvioUVirkFHdGYjhdvdctvg8oKAOKZnAAgAAgAAgDYeSr7/vi+df+RO0anhAcIAAKAACCksPAAAUAAEAD+tj9KIdGRtghOZQAAAABJRU5ErkJggg==">
 
 <title>Bandcade Live</title>
 <style>
@@ -254,7 +255,7 @@ body[data-mode=duet] .notes .fam span em{font-size:9px}
 /* SIMPLE MENU preview (Look > Menu layout, or ?menu=simple) */
 .ibtn.more{display:none}
 body.simplemenu .ibtn.more{display:flex;background:var(--gold);color:#181A22}
-body.simplemenu #wuBtn,body.simplemenu #clsBtn,body.simplemenu #disp,body.simplemenu #gear,body.simplemenu #prBtn,body.simplemenu #fbBtn,body.simplemenu #helpBtn,body.simplemenu #fs{display:none}
+body.simplemenu #wuBtn,body.simplemenu #disp,body.simplemenu #gear,body.simplemenu #prBtn,body.simplemenu #fbBtn,body.simplemenu #helpBtn,body.simplemenu #fs{display:none}
 body.simplemenu .hright .ibtn span{display:inline!important}
 body.simplemenu .hud{flex-wrap:nowrap}body.simplemenu nav{margin:0 auto 0 12px}
 @media(max-width:1100px){body.simplemenu .hud{flex-wrap:wrap}}
@@ -295,6 +296,13 @@ body[data-zoom=max] .zoomx{display:flex}.zoomx{display:none;position:fixed;top:8
 .tune th{font-size:13px!important}.tune .tone{font-size:13px!important}.tune .hint{font-size:17px;max-width:900px;text-align:center}
 
 .anyc{display:flex;gap:6px;align-items:center;background:var(--panel2);border-radius:12px;padding:4px 8px}.anyc b{font:10px PS2,monospace;color:var(--gold)}.anyc select{width:auto;min-height:40px}
+
+.tune small.enh{display:block;font:600 13px Fred,sans-serif;color:var(--muted);margin-top:-4px}.tune th.solnote{font:9px PS2,monospace;color:var(--muted)}.tune th{font-size:14px!important}
+.btn.hardon{outline:3px solid var(--gold);outline-offset:-3px}
+.codebox > div{overflow-wrap:anywhere}.codebox > div:first-child{min-width:150px}.codebox > div > b{font-size:clamp(22px,2.4vw,34px)!important}
+body[data-mode=copycat] .notes{gap:5px}body[data-mode=copycat] .notes .fam{grid-auto-flow:column;align-items:center;gap:6px;padding:2px 8px;min-width:0}body[data-mode=copycat] .notes .fam b{font-size:24px!important}body[data-mode=copycat] .notes .big{padding:2px 10px}body[data-mode=copycat] .notes .big b{font-size:26px!important}
+.cards.four .card .L{min-width:58px}.cards.four .card{padding-left:8px;padding-right:8px}
+.btn:disabled{opacity:.55}
 </style>
 </head>
 <body>
@@ -304,7 +312,7 @@ body[data-zoom=max] .zoomx{display:flex}.zoomx{display:none;position:fixed;top:8
  <div class="row"><button class="btn" id="startBtn" data-th="dark">🌙 DARK MODE</button><button class="btn alt" id="startLight" data-th="light">☀️ LIGHT MODE</button></div>
  <label class="fsopt"><input type="checkbox" id="fsStart" checked> Open in full screen (best on a projector)</label>
  <div class="press">PLAY IT AS A BAND</div>
- <div class="newbar"><b>NEW</b> 📱 phones as buzzers · 20 levels to a FINAL BOSS · ties · 🖨 PDF sheets for every section · ★ Which Line hard mode</div>
+ <div class="newbar"><b>NEW</b> 📱&nbsp;phones&nbsp;as&nbsp;buzzers · 20&nbsp;levels&nbsp;to&nbsp;a&nbsp;FINAL&nbsp;BOSS · ties · 🖨&nbsp;PDF&nbsp;sheets&nbsp;for&nbsp;every&nbsp;section · ★&nbsp;Which&nbsp;Line&nbsp;hard&nbsp;mode</div>
  <a class="btn alt sm" id="emailBtn" href="https://bandcade.kit.com/8ae303e27d" target="_blank" rel="noopener">📧 Band directors: free teacher pack + new levels by email</a>
  <p>Watch the Shorts, then play them live: the Bandcade games for your whole band on the projector. Free beta, made by a band director. No logins. Settings stay on this computer; only class leaderboards and phone buzzers go online (nicknames only).</p>
 </div></div>
@@ -1040,7 +1048,7 @@ function rtRoom(code, onMsg, onStatus){
   return { code, send(ev, payload){ const f = () => { try { ws.send(JSON.stringify({topic, event:"broadcast", payload:{type:"broadcast", event:ev, payload}, ref:String(++ref)})); } catch(_){} }; if (joined) f(); else q.push(f); },
     get on(){ return joined; }, close(){ alive = false; clearInterval(hb); try { ws.close(); } catch(_){} } };
 }
-function newRoomCode(){ const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+function newRoomCode(){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 </script>
 <script>/* QR code (byte mode, error correction M, versions 1-10, auto mask): returns a boolean matrix. Follows the ISO 18004 / Nayuki reference layout. */
 function qrMatrix(text){
@@ -1639,7 +1647,7 @@ function tuneChords(){ return scaleOf(cfg.scale).minor ? CHORDS_MIN : CHORDS_MAJ
 function tunePat(name){ return scaleOf(cfg.scale).minor && CHORDS_RAISED[name] ? SCALES.harm.pat : scaleOf(cfg.scale).pat; }
 function tuneScale(name){ return scaleOf(cfg.scale).minor && CHORDS_RAISED[name] ? "harm" : cfg.scale; }
 let CHORDS = CHORDS_MAJ;
-const FAMS = [["C","FL · OB · MLT"],["Bb","CL · TPT · T SAX"],["Eb","A SAX · B SAX"],["F","HN"],["bass","TBN · EUPH · BSN · TUBA"]];
+const FAMS = [["C","FL · OB · MLT"],["Bb","CL · BCL · TPT · T SAX · BAR TC"],["Eb","A SAX · B SAX"],["F","HN"],["bass","TBN · EUPH · BSN · TUBA"]];
 function nl(s){ const m = String(s).match(/^([A-G])(.*)$/); return m ? `<span class="nl">${m[1]}<i>${m[2]}</i></span>` : s; }
 const TMET = {on:false, t:0, next:0, beat:0};
 function tmetTick(){ if (!TMET.on) return; const c = ac(), six = cfg.ts === "6/8" && cfg.c68 !== "two", q = six ? 20 / cfg.bpm : 60 / cfg.bpm; while (TMET.next < c.currentTime + .25){ const t = TMET.next, o = c.createOscillator(), g = c.createGain(), strong = TMET.beat % (six ? 6 : cfg.ts === "6/8" ? 2 : (TS[cfg.ts].n || 4)) === 0;
@@ -1650,7 +1658,9 @@ const ANY_TYPES = {maj:{n:"Major", iv:[[0,0],[2,4],[4,7]]}, min:{n:"Minor", iv:[
 const ANY_ROOTS = ["C","Db","D","Eb","E","F","F#","Gb","G","Ab","A","Bb","B"];
 function anyTones(root, type){ const k = parseKey(root), T = ANY_TYPES[type] || ANY_TYPES.maj; return T.iv.map(([d, st]) => transKey(k, d, st)); }
 function accName(t){ return LET[t.l] + (t.a === 2 ? "𝄪" : t.a === -2 ? "𝄫" : t.a > 0 ? "♯" : t.a < 0 ? "♭" : ""); }
-function anyWritten(view, t){ const V = VIEWS[view]; return accName(transKey(t, V.d || 0, V.s || 0)); }
+const ENH = {"C♭":"B","F♭":"E","E♯":"F","B♯":"C"};
+function anyWritten(view, t){ const V = VIEWS[view], w = transKey(t, V.d || 0, V.s || 0), n = accName(w);
+  if (ENH[n]) return n + "|" + ENH[n]; if (Math.abs(w.a) === 2){ const semi = ((LSEMI[w.l] + w.a) % 12 + 12) % 12, names = ["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"]; return n + "|" + names[semi]; } return n; }
 function anyMidis(root, type){ const k = parseKey(root), T = ANY_TYPES[type] || ANY_TYPES.maj; let r = 12*4 + LSEMI[k.l] + k.a; while (r > 55) r -= 12; while (r < 46) r += 12; return T.iv.map(([d, st]) => r + st); }
 function tuneDraw(){
   setMsg("TUNE + CHORDS", state.tuneMsg || "Hold the note. Listen down to the lowest player, then match.");
@@ -1658,8 +1668,9 @@ function tuneDraw(){
   const any = state.chord === "ANY", aR = state.anyRoot || "Bb", aT = state.anyType || "maj", aTones = any ? anyTones(aR, aT) : null;
   const n = TUNE_NOTES[state.tnote || "Bb"], ch = any ? aTones : state.chord ? CHORDS[state.chord] : null, tp = state.chord && !any ? tunePat(state.chord) : null, tsc = state.chord && !any ? tuneScale(state.chord) : cfg.scale;
   const off = state.toneOff || {}, cell = (v, d) => any ? anyWritten(v, d) : noteName(v, ((d - 1) % 7) + 1, cfg.key, tp);
-  const famRow = ([v, who]) => ch ? `<tr><th>${who}</th>${ch.map((d, i) => `<td class="${off[i] ? "toff" : ""}">${nl(cell(v, d))}</td>`).join("")}</tr>` : `<tr><th>${who}</th><td>${nl(n.w[v])}</td></tr>`;
-  const head = ch ? `<tr><th></th>${ch.map((d, i) => `<th><button type="button" class="tone ${off[i] ? "" : "on"}" data-tone="${i}" title="Leave this chord tone in or out">${off[i] ? "☐" : "☑"} ${(aT === "sus4" && any ? ["ROOT","4TH","5TH"] : ["ROOT","3RD","5TH","7TH"])[i]}${any ? "" : " · " + degLabel(((d - 1) % 7) + 1, "solfege", tsc)}</button></th>`).join("")}</tr>` : `<tr><th></th><th>PLAY</th></tr>`;
+  const cellH = x => { const [a, e] = String(x).split("|"); return nl(a) + (e ? `<small class="enh">= ${e}</small>` : ""); };
+  const famRow = ([v, who]) => ch ? `<tr><th>${who}</th>${ch.map((d, i) => `<td class="${off[i] ? "toff" : ""}">${cellH(cell(v, d))}</td>`).join("")}</tr>` : `<tr><th>${who}</th><td>${nl(n.w[v])}</td></tr>`;
+  const head = ch ? `<tr><th></th>${ch.map((d, i) => `<th><button type="button" class="tone ${off[i] ? "" : "on"}" data-tone="${i}" title="Leave this chord tone in or out">${off[i] ? "☐" : "☑"} ${(aT === "sus4" && any ? ["ROOT","4TH","5TH"] : ["ROOT","3RD","5TH","7TH"])[i]}${any ? "" : " · " + degLabel(((d - 1) % 7) + 1, "solfege", tsc)}</button></th>`).join("")}${!any && scaleOf(cfg.scale).minor ? `<th class="solnote">la-based minor</th>` : ""}</tr>` : `<tr><th></th><th>PLAY</th></tr>`;
   let tip = "Tuning tip: start soft, listen for the 'wobble' (beats) and move until it disappears.";
   if (ch && !any){ const P0 = tp || scaleOf(cfg.scale).pat, r = P0[(ch[0] - 1) % 7], th = P0[(ch[1] - 1) % 7], q = ((th - r) % 12 + 12) % 12; tip = `Balance like a pyramid: root loudest (low brass), 5th next, 3rd softest. This is a <b>${q === 4 ? "MAJOR" : "MINOR"} chord</b>: its 3rd sits a hair ${q === 4 ? "LOW" : "HIGH"} (players on the 3rd, ${q === 4 ? "lower" : "raise"} it slightly).`; }
   if (any){ const iv = (ANY_TYPES[aT] || ANY_TYPES.maj).iv; const third = iv[1][1]; tip = `${ANY_TYPES[aT].n} chord on concert ${accName(parseKey(aR))}. Root loudest, 5th next${iv.length > 3 ? ", 7th softest" : ""}.${aT !== "sus4" ? ` The 3rd sits a hair ${third === 4 ? "LOW" : "HIGH"}${iv.length > 3 && iv[3][1] === 10 ? "; the minor 7th a little low" : ""}.` : ""}`; }
@@ -1706,7 +1717,7 @@ function draw(){
       state.revealed ? (H ? "Split the band: half plays each line, together." : "Now everyone plays it together.") : S.hardFail ? "Hard mode needs a level with more rhythms (try 2A or higher), so this one is normal." : (BZ.room ? "Tap your answer on your phone!" : cfg.answer === "buzz" ? "Teams buzz in with their number key." : H ? `Two lines at once. Call it: ${labs.join(" · ")}` : "Hands up: 1, 2 or 3 fingers for line A, B or C."));
     const nm = cardsNat(S.cards); $("music").innerHTML = `<div class="cards${H ? " four" : ""}">${S.cards.map((L, i) => `<div class="card ${state.revealed ? (ccIsAns(S, i) ? "ok" : "no") : ""}"><div class="L"><small>LINE</small>${"ABCD"[i]}</div>${cardSvg(L, i, nm)}</div>`).join("")}</div>`;
     html = `<button class="btn" data-go id="ccplay">Play ▶</button><button class="btn alt" id="reveal" ${state.played && !state.revealed ? "" : "disabled"}>Reveal</button>
-      <button class="btn alt" data-go id="together" ${state.revealed ? "" : "disabled"}>Everyone plays it</button><button class="btn alt" data-go id="ccnext">Next ↻</button><button class="btn ${cfg.ccHard ? "" : "alt"}" id="cchard" title="Two of four lines play at the same time, in the same sound">${cfg.ccHard ? "★ HARD: two at once" : "☆ Hard mode"}</button>`;
+      <button class="btn alt" data-go id="together" ${state.revealed ? "" : "disabled"}>Everyone plays it</button><button class="btn alt" data-go id="ccnext">Next ↻</button><button class="btn alt ${cfg.ccHard ? "hardon" : ""}" id="cchard" title="Two of four lines play at the same time, in the same sound">${cfg.ccHard ? "★ HARD: two at once" : "☆ Hard mode"}</button>`;
   } else if (mode === "duet"){
     const D = state.duet, a = state.swap ? 1 : 0, b = 1 - a;
     setMsg(`SPLIT PARTS · ${teamName(a).toUpperCase()} ON A · ${teamName(b).toUpperCase()} ON B`, "Learn your part, then both parts together. Don't get pulled onto the other line!");
@@ -1797,7 +1808,7 @@ function bindCtl(){
   const anySet = () => { state.anyRoot = $("anyRoot").value; state.anyType = $("anyType").value; };
   if ($("anyRoot")) $("anyRoot").onchange = () => { anySet(); if (state.chord === "ANY") draw(); };
   if ($("anyType")) $("anyType").onchange = () => { anySet(); state.toneOff = {}; if (state.chord === "ANY") draw(); };
-  if ($("anyPlay")) $("anyPlay").onclick = () => { stopAll(); anySet(); state.chord = "ANY"; state.tuneMsg = `${ANY_TYPES[state.anyType].n} chord on concert ${accName(parseKey(state.anyRoot))}: find your row. Tune the root, add the 5th, then the 3rd.`; draw(); busy(true);
+  if ($("anyPlay")) $("anyPlay").onclick = () => { stopAll(); anySet(); state.chord = "ANY"; state.tuneMsg = `${ANY_TYPES[state.anyType].n} chord on concert ${accName(parseKey(state.anyRoot))}: find your row. Tune the root, add the 5th, then the 3rd${ANY_TYPES[state.anyType].iv.length > 3 ? ", then the 7th" : ""}.`; draw(); busy(true);
     const c = ac(), dur = tlen() * 60 / cfg.bpm, mids = anyMidis(state.anyRoot, state.anyType).map((m, i) => i ? m : m - 12), offT = state.toneOff || {}, keep = mids.filter((_, i) => !offT[i]); drone(keep.length ? keep : mids, c.currentTime + .1, dur, .2); cue(c.currentTime + .1 + dur, () => busy(false)); AU.raf = requestAnimationFrame(loop); };
   document.querySelectorAll("[data-tone]").forEach(b => b.onclick = () => { const i = +b.dataset.tone; state.toneOff = {...(state.toneOff || {}), [i]: !(state.toneOff || {})[i]}; draw(); });
 }
@@ -2197,7 +2208,7 @@ async function makePrint(o){
   const fams = o.parts === "all" ? FAM_PAGES : [[cfg.view, cfg.view === "perc" ? "Everyone (rhythm)" : `${VIEWS[cfg.view].name} · ${VIEWS[cfg.view].who}`]];
   const svgOf = (L, i, v, counts, labels) => { cfg.counts = counts; cfg.labels = v === "perc" ? "none" : labels; cfg.faces = "off"; cfg.palette = "cream"; cfg.theme = "light"; try { return renderMusic([{line:L, view:v, key:cfg.key, tag:"p" + i}], {per: Math.min(4, L.bars.length), W: L.bars.length >= 4 ? 2400 : 1700}); } finally { [cfg.counts, cfg.labels, cfg.faces, cfg.palette, cfg.theme] = saved; } };
   const lvName = cfg.custom ? "Custom: " + describeShort() : subName(cfg.lv), date = new Date().toLocaleDateString();
-  const meta = `${esc(lvName)} · ${cfg.ts} · ${QN()} = ${cfg.bpm} · concert ${keyLabel(cfg.key)} ${esc(scaleOf(cfg.scale).label.toLowerCase())}`;
+  const meta = `${esc(lvName)} · ${cfg.ts} · ${cfg.ts === "6/8" ? "dotted quarter" : "quarter note"} = ${cfg.bpm} · concert ${keyLabel(cfg.key)} ${esc(scaleOf(cfg.scale).label.toLowerCase())}`;
   const head = (v, who, ans) => { const rg = writtenRange(lines, v);
     return `<div class="hd"><div><h1>${ans ? "Answer key" : "Bandcade sight-reading"}${o.band ? " · " + esc(o.band) : ""}</h1><h2>${esc(who)}</h2></div><div class="tag">${o.grade ? `<b>${esc(o.grade)}</b>` : ""}<span>${date}</span></div></div>
       <p class="meta">${meta}${rg ? ` · <b>written range on this page: ${rg}</b>` : ""}${o.labels === "numbers" && v !== "perc" ? " · numbers under the notes = scale degrees (1 = do)" : o.labels === "solfege" && v !== "perc" ? " · solfège under the notes" : o.labels === "letters" && v !== "perc" ? " · letter names = your written notes" : ""}</p>${!ans && o.notes ? `<p class="notes">${esc(o.notes)}</p>` : ""}${!ans ? `<p class="nm">Name: ______________________</p>` : ""}`; };
@@ -2265,7 +2276,7 @@ function openClasses(){
     const scores = log.filter(x => x.kind === "band").slice(-12), wu = log.filter(x => x.kind === "warmup").length;
     const nextLv = c ? SUBS.findIndex(S => !(c.cleared || []).includes(S.id)) : -1;
     const spark = scores.length ? `<div class="spark">${scores.map(x => `<i style="height:${Math.max(6, Math.round(x.pct * 100))}%" title="${Math.round(x.pct * 100)}%"></i>`).join("")}</div>` : "<p>No band scores yet. Play PLAY IT with rounds on, or Team battle, and they'll show here.</p>";
-    box.innerHTML = `<h2>👥 MY CLASSES</h2><p>Progress is saved on this computer only (no student names needed).</p>
+    box.innerHTML = `<h2>👥 MY CLASSES</h2><p>Class progress is saved on this computer. Students who practise with your class code send only a nickname + score to your online class board.</p>
       <div class="opts">${classes().map(k => `<button class="opt" data-cls="${esc(k.id)}" aria-pressed="${k.id === cfg.classId}"><b>${esc(k.name)}</b><span>${(k.cleared || []).length} of ${SUBS.length} levels cleared</span></button>`).join("")}
       <button class="opt" data-cls="" aria-pressed="${!cfg.classId}"><b>No class</b><span>Just play</span></button></div>
       <div class="row"><input type="text" id="clsNew" placeholder="Add a class, e.g. 7th grade band, period 3" maxlength="40"><button class="btn sm" id="clsAdd">+ Add class</button></div>
