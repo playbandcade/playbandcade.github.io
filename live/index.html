@@ -263,7 +263,10 @@ body[data-mode=duet] .notes .fam,body[data-mode=battle] .notes .fam{padding:3px 
 </section>
 
 </main>
-<div class="overlay setup" id="fb" hidden><div class="box"><h2>💬 Feedback</h2><p>What worked, what was confusing, what should we add? Tell me in a comment on any Bandcade video, or message @playbandcade on TikTok. (A feedback form is coming.)</p><div class="row"><a class="btn" href="https://www.youtube.com/@Bandcade" target="_blank" rel="noopener">Open YouTube @Bandcade</a><button class="btn alt" id="fbClose">Close</button></div></div></div>
+<div class="overlay setup" id="fb" hidden><div class="box"><h2>💬 Feedback</h2><p>What worked, what was confusing, what should we add? It goes straight to the band director who makes Bandcade.</p>
+<textarea id="fbText" maxlength="2000" placeholder="e.g. My 7th graders loved team battle. Could you add 5/4?"></textarea>
+<input type="text" id="fbContact" maxlength="120" placeholder="Your email (optional, if you'd like a reply)">
+<div class="row"><button class="btn" id="fbSend">Send</button><a class="btn alt" href="mailto:bandcade@gmail.com?subject=Bandcade%20Live%20feedback">Or email bandcade@gmail.com</a><button class="btn alt" id="fbClose">Close</button></div><p id="fbOut" class="hint"></p></div></div>
 <div class="overlay setup" id="setup" hidden><div class="box" id="setupBox"></div></div>
 <div class="splash" id="splash" hidden></div>
 <div class="overlay spin" id="spinner" hidden><div class="box" id="spinBox"></div></div>
@@ -1866,7 +1869,10 @@ $("gear").onclick = () => { buildDialog(); $("dlg").showModal(); };
 $("disp").onclick = () => { buildDisplay(); $("dispDlg").showModal(); };
 $("dispClose").onclick = () => $("dispDlg").close();
 $("wuBtn").onclick = openWarmup; $("prBtn").onclick = printPack; $("clsBtn").onclick = openClasses; updClassBtn();
-$("fbBtn").onclick = () => { $("fb").hidden = false; }; $("fbClose").onclick = () => { $("fb").hidden = true; };
+$("fbBtn").onclick = () => { $("fb").hidden = false; $("fbOut").textContent = ""; $("fbText").focus(); }; $("fbClose").onclick = () => { $("fb").hidden = true; };
+$("fbSend").onclick = async () => { const m = $("fbText").value.trim(), c = $("fbContact").value.trim(); if (m.length < 2){ $("fbOut").textContent = "Type a message first."; return; } $("fbOut").textContent = "Sending…";
+  try { await sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app:"live", message:m.slice(0, 2000), contact:c ? c.slice(0, 120) : null, page:(cfg.custom ? "custom" : SUBS[cfg.lv].id) + " · " + mode})}); $("fbOut").textContent = "Thank you! Sent."; $("fbText").value = ""; jingle("point"); }
+  catch(e){ $("fbOut").textContent = "Couldn't send (offline?). Please email bandcade@gmail.com instead."; } };
 $("helpBtn").onclick = showHelp; $("helpOk").onclick = () => { $("help").hidden = true; cfg.helpSeen = true; save(); };
 $("lvlSel").onchange = e => { const v = e.target.value; if (v === "custom"){ buildDialog(); $("dlg").showModal(); return; } const i = +v; cfg = {...cfg, ...SUBS[i], lv:i, custom:false}; save(); newGame(); };
 $("strip").addEventListener("click", e => { const p = e.target.closest("[data-sp]"), m = e.target.closest("[data-sm]"); if (p){ teams[+p.dataset.sp].score++; jingle("point"); renderTeams(); } if (m){ const t = teams[+m.dataset.sm]; t.score = Math.max(0, t.score - 1); renderTeams(); }
