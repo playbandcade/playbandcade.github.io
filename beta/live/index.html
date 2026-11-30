@@ -269,7 +269,7 @@ body.simplemenu .hud{flex-wrap:nowrap}body.simplemenu nav{margin:0 auto 0 12px}
 
 #bzBtn.live,.ibtn.bzc{background:#2E8B57;color:#fff}
 #rmBtn.live{background:#2E8B57;color:#fff}
-.lvlpop{position:fixed;z-index:60;overflow-y:auto;background:var(--panel2);border:2px solid var(--gold);border-radius:14px;padding:6px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}.lvlpop h4{margin:10px 0 4px;font:10px PS2,monospace;color:var(--gold)}.lprow{display:grid;grid-template-columns:1fr repeat(3,auto);gap:5px;align-items:center;padding:2px 0}.lprow span{font-size:14px;line-height:1.15}.lprow button{border:2px solid transparent;background:var(--panel);color:var(--ink);border-radius:9px;padding:3px 8px;font:700 14px Fredoka,Arial,sans-serif;display:grid;justify-items:center;min-width:62px;cursor:pointer}.lprow button small{font:600 10px Fredoka,Arial,sans-serif;color:var(--muted)}.lprow button.on{border-color:var(--gold);background:var(--gold);color:#181A22}.lprow button.on small{color:#181A22}.lprow button:hover{border-color:var(--gold)}
+.lvlpop{position:fixed;z-index:60;overflow-y:auto;background:var(--panel2);border:2px solid var(--gold);border-radius:14px;padding:6px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}.lvlpop h4{margin:10px 0 4px;font:10px PS2,monospace;color:var(--gold)}.lprow{display:grid;grid-template-columns:1fr repeat(4,auto);gap:5px;align-items:center;padding:2px 0}.lprow span{font-size:14px;line-height:1.15}.lprow button{border:2px solid transparent;background:var(--panel);color:var(--ink);border-radius:9px;padding:3px 8px;font:700 14px Fredoka,Arial,sans-serif;display:grid;justify-items:center;min-width:62px;cursor:pointer}.lprow button small{font:600 10px Fredoka,Arial,sans-serif;color:var(--muted)}.lprow button.on{border-color:var(--gold);background:var(--gold);color:#181A22}.lprow button.on small{color:#181A22}.lprow button:hover{border-color:var(--gold)}
 .notes .big .pickn{display:grid;gap:2px;justify-items:start;cursor:pointer}.notes .big .pickn select{font:600 13px Fredoka,Arial,sans-serif;border-radius:8px;border:2px solid #181A22;background:#FFF6E4;color:#181A22;padding:1px 4px;max-width:150px}.notes .big span{line-height:1.2}
 .bpmin{width:64px;font:600 17px Fredoka,Arial,sans-serif;padding:4px 6px;border-radius:8px;border:2px solid var(--gold);background:var(--panel);color:var(--ink,inherit);text-align:center}.bpmpre{display:flex;flex-wrap:wrap;gap:5px}.bpmpre .ibtn{min-width:44px;justify-content:center;background:var(--panel);border:2px solid var(--gold);border-radius:10px;padding:4px 8px;font-weight:700}.bpmpre .ibtn[aria-pressed=true]{background:var(--gold);color:#181A22}
 .judge .whyl{font:10px PS2,monospace;color:var(--gold);align-self:center;margin:0 2px 0 8px}.judge .fix{font-size:15px;padding:8px 10px}
@@ -330,6 +330,41 @@ body.wupaused #count{opacity:.45}
 body[data-mode=copycat] .notes{gap:5px}body[data-mode=copycat] .notes .fam{grid-auto-flow:column;align-items:center;gap:6px;padding:2px 8px;min-width:0}body[data-mode=copycat] .notes .fam b{font-size:24px!important}body[data-mode=copycat] .notes .big{padding:2px 10px}body[data-mode=copycat] .notes .big b{font-size:26px!important}
 .cards.four .card .L{min-width:58px}.cards.four .card{padding-left:8px;padding-right:8px}
 .btn:disabled{opacity:.55}
+
+/* ===== v3.40 (Tyler's class feedback, 30 Nov) ===== */
+/* 1. New rhythm up front */
+.btn.newr{background:#4C6FFF;color:#fff;font-size:22px;display:inline-grid;grid-auto-flow:row;justify-items:center;line-height:1.05;box-shadow:0 4px 0 #2B44B8}
+.btn.newr small{font:600 12px Fredoka,Arial,sans-serif;opacity:.9}
+.btn.newr:disabled{opacity:.45}
+body[data-theme=light] .btn.newr{background:#2F55E8;box-shadow:0 4px 0 #1C369E}
+/* 2. Music only stays on: ☰ Menu peeks the menus over the music */
+body[data-zoom=max].menupeek .hud{display:flex!important;position:fixed;top:0;left:0;right:0;z-index:14;background:var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.45);animation:peekin .16s ease-out}
+@keyframes peekin{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
+body[data-zoom=max].menupeek .zoomx{top:auto;bottom:12px;right:12px;z-index:16;background:var(--gold);color:#181A22;font-size:16px;padding:8px 14px}
+.zoomn{position:fixed;bottom:12px;right:240px;z-index:16;font-size:14px}
+.zoomx{font-size:15px;padding:6px 12px}
+/* 5. bigger, clearer count-in + beat boxes (readable from the back row) */
+.ctlrow .count{width:min(1180px,calc(100% - 250px))}
+.count{min-height:clamp(84px,14vh,150px)}
+.count small{font-size:clamp(12px,1.25vw,18px)!important;max-width:9em;line-height:1.3}
+.count .beats{gap:clamp(8px,1vw,16px);flex-wrap:wrap}
+.count .beats i{width:clamp(62px,8.2vw,132px);height:clamp(60px,11.5vh,124px);font-size:clamp(42px,7.5vh,92px);border-radius:16px}
+.count .beats i.now{transform:scale(1.12);box-shadow:0 0 0 5px #181A22}
+.count .beats b.go{height:clamp(60px,11.5vh,124px);font-size:clamp(12px,1.3vw,18px);padding:0 16px}
+.count.bars{background:#4C6FFF}.count.bars small{color:#fff}.count.bars .beats i{background:rgba(255,255,255,.18);color:rgba(255,255,255,.6)}.count.bars .beats i.past{background:rgba(0,0,0,.18);color:rgba(255,255,255,.55)}.count.bars .beats i.now{background:#fff;color:#2F55E8;box-shadow:0 0 0 5px #181A22}
+@media(max-width:700px){.count .beats i{width:44px;height:48px;font-size:32px}}
+/* mixer */
+.mixrow{display:flex;gap:6px;flex-wrap:wrap}.mixb{font-weight:700}.mixb.on{background:var(--gold);color:#181A22}.mixb:not(.on){opacity:.7;text-decoration:line-through}
+/* 3. phone remote: big NEW RHYTHM + every control */
+.rb.hero{width:100%;min-height:92px;margin:0 0 10px;background:#4C6FFF;color:#fff;font:30px Lilita,sans-serif;box-shadow:0 5px 0 #2B44B8}
+.rpsec{background:#22252F;border-radius:14px;margin:10px 0;padding:0 10px}
+.rpsec>summary{list-style:none;cursor:pointer;padding:14px 4px;font:600 16px Fredoka,Arial,sans-serif;color:#FFC42E}.rpsec>summary::-webkit-details-marker{display:none}
+.rpsec>summary b{color:#FFF6E4}.rpsec[open]{padding-bottom:12px}.rpsec>summary::after{content:" ▾";color:#9AA0B8}
+.rpsel{width:100%;min-height:52px;font:600 17px Fredoka,Arial,sans-serif;border-radius:12px;background:#2E3242;color:#FFF6E4;border:2px solid #3B4055;margin:0 0 8px;padding:0 10px}
+.rgrid.four{grid-template-columns:repeat(4,1fr)}.rgrid.four .rb{min-height:52px;font-size:13px;padding:4px 2px}
+.rptempo{display:grid;grid-template-columns:1fr 90px 1fr;gap:8px;align-items:center;margin-bottom:8px}.rptempo b{text-align:center;font:40px Lilita,sans-serif;color:#FFC42E}
+.rb.tg{background:#2E3242}.rb.tg.on{background:#FFC42E;color:#181A22;outline:0}
+.rpsec .rplv{grid-template-columns:1fr 1fr;margin-top:8px}
 </style>
 </head>
 <body>
@@ -543,7 +578,7 @@ function genBar(cfg, r, isFirst, isLast){
       let opts = ids.filter(id => canStart(cfg.ts, V[id].len, pos, T.len - endLen, V[id].any) && !(V[id].rest && (lastRest || (isFirst && pos === 0))));
       if (!opts.length && tries > 20) opts = (cfg.ts === "6/8" ? ["dq","q8","e3"] : ["q","e"]).filter(id => canStart(cfg.ts, V[id].len, pos, T.len - endLen));   /* custom mixes that can't fill a bar: top up with basics */
       if (!opts.length){ ok = false; break; }
-      const id = pickW(opts, opts.map(o => V[o].w * (o === cfg.focus ? (cfg.focusW || 1.6) : 1)), r);
+      const id = pickW(opts, opts.map(o => V[o].w * (o === cfg.focus || (cfg.tier >= 2 && cfg.must && cfg.must.includes(o)) ? (cfg.focusW || 1.6) : 1)), r);
       const cs = V[id].cells[Math.floor(r()*V[id].cells.length)];
       cells.push({id, t:cs, len:V[id].len, start:pos}); pos += V[id].len; lastRest = !!V[id].rest;
     }
@@ -584,7 +619,7 @@ function genLine(cfg, r, opts = {}){
   for (let t = 0; t < 60; t++){
     const cellBars = [];
     for (let b = 0; b < bars; b++) cellBars.push(genBar(cfg, r, b === 0, b === bars - 1));
-    if (cfg.restMode === "lots") restify(cellBars, cfg, r);
+    if (cfg.restMode === "lots" || (cfg.tierRests && !cfg.custom)) restify(cellBars, cfg, r);
     const all = cellBars.flat();
     if (cfg.focus && vocab(cfg.ts)[cfg.focus] && !all.some(c => c.id === cfg.focus) && t < 50) continue;
     if (cfg.must && bars >= 2 && t < 50 && cfg.must.some(id => cfg.rhythms.includes(id) && vocab(cfg.ts)[id] && !all.some(c => c.id === id))) continue;   /* the level's promised figures all appear */
@@ -777,7 +812,7 @@ function genDuet1(cfg, r){
     const ev = cellsToEvents(cells);
     let prev = null;
     ev.forEach(e => { if (e.rest) return;
-      const a = soundingAt(A, bi, e.start) || lineNotes({bars:[bar]})[0];
+      const a = soundingAt(A, bi, e.start) || lineNotes({bars:[bar]})[0] || lineNotes(A)[0] || {deg:1};   /* v3.40: Expert can rest a whole bar of A */
       const ad = a.deg, pc = ((ad - 1) % 7 + 7) % 7 + 1;
       const tones = CHORD[pc] || [1,3,5];
       const cand = [];
@@ -909,17 +944,50 @@ const LEVELS=[
 /* tiers shown in the level menu */
 const TIERS = [[0,"ROOKIE"],[5,"PRO"],[10,"EXPERT"],[15,"MASTER"],[19,"FINAL BOSS"]];
 function tierOf(i){ let t = TIERS[0][1]; TIERS.forEach(([k, n]) => { if (i >= k) t = n; }); return t; }
-/* 30 sub-levels: each level = A Learn (the new rhythm + one old one, slower, 2 bars, small range),
-   B Mix (the whole level), C Boss (4 bars, faster, markings from level 5) */
-const SUBS = LEVELS.flatMap((L, i) => {
-  const simple = L.ts !== "6/8", basic = simple ? "q" : "dq";
-  const learnR = L.focus ? [...new Set([L.focus, basic, L.focus === "qr" ? "q" : basic])] : L.rhythms.slice(0, 4);
-  return [
-    {...L, id:`${i+1}A`, stage:"Learn", n:L.n, rhythms:learnR, bars:Math.min(L.bars, 2), bpm:Math.max(56, L.bpm - 10), hi:Math.min(L.hi, L.lo + 2), leap:Math.min(L.leap, 2), marks:"none"},
-    {...L, id:`${i+1}B`, stage:"Mix", n:L.n, marks:"none"},
-    {...L, id:`${i+1}C`, stage:"Boss", n:L.n, bars:Math.max(4, L.bars), bpm:L.bpm + 8, marks: i >= 4 ? "dyn" : "none"}
-  ];
-});</script>
+/* v3.40 (30 Nov, Tyler's class feedback): FOUR tiers per level, replacing A Learn / B Mix / C Boss.
+   A Learn        = the new figure + one old one, slower, 2 bars, small range (unchanged)
+   B Intermediate = the new figure MIXED with earlier/basic figures (half notes, rests, ...) so it sounds different from Learn
+   C Hard         = everything so far (this level + earlier figures in the same metre), 4 bars, faster, markings from level 5
+   D Expert       = Hard + lots of rests (restify), same tempo
+   INDICES NEVER MOVE: A/B/C keep their old SUBS numbers (level*3 + 0/1/2) so saved levels, ?lv= links, Practice P.lv,
+   Supabase lv, cleared ids and dailyLine stay valid. Expert is appended at 60 + level. Menus use SUB_ORDER. */
+const TIER_NAMES = ["Learn", "Intermediate", "Hard", "Expert"];
+const FIG_LEN = {q:1,qr:1,e:1,er:1,h:2,hr:2,dh:3,w:4,dq:2,s:1,sy:2,ss:1,t3:1,ti:2,de:1,tm:1,  /* simple metre, beats */
+                 "68:dq":1.5,"68:q8":1.5,"68:e3":1.5,"68:dqr":1.5,"68:eq":1.5,"68:er":1.5,"68:dh":3,"68:s68":1.5,"68:dot68":1.5,"68:ti68":3,"68:hem":3,"68:tb":0};
+const BAR_LEN = {"2/4":2, "3/4":3, "4/4":4, "6/8":3};
+function figFits(id, ts){ if (id === "tb") return true; const k = ts === "6/8" ? "68:" + id : id; return FIG_LEN[k] !== undefined && FIG_LEN[k] <= BAR_LEN[ts]; }
+/* figures taught before level i in the same metre family (simple vs 6/8), in teaching order */
+function earlierFigs(i){ const six = LEVELS[i].ts === "6/8", out = [];
+  for (let k = 0; k < i; k++) if ((LEVELS[k].ts === "6/8") === six) LEVELS[k].rhythms.forEach(id => { if (!out.includes(id)) out.push(id); });
+  return out.filter(id => figFits(id, LEVELS[i].ts)); }
+function intermRhythms(L, i){
+  const six = L.ts === "6/8", basic = six ? ["dq","q8","dqr"] : ["q","qr","h"];
+  const own = L.focus ? [...new Set([L.focus, ...L.rhythms])] : L.rhythms.slice();
+  /* bring in the simple "contrast" figures + the two most recent earlier figures, so it never sounds like Learn */
+  const extra = [...basic, ...earlierFigs(i).slice(-2)].filter(id => figFits(id, L.ts));
+  return [...new Set([...own.slice(0, L.focus ? 4 : 5), ...extra])].filter(id => figFits(id, L.ts));
+}
+function hardRhythms(L, i){ return [...new Set([...L.rhythms, ...earlierFigs(i).filter(id => id !== "tb" || L.bars >= 4)])].filter(id => figFits(id, L.ts)); }
+const SUBS = (() => {
+  const abc = LEVELS.flatMap((L, i) => {
+    const simple = L.ts !== "6/8", basic = simple ? "q" : "dq";
+    const learnR = L.focus ? [...new Set([L.focus, basic, L.focus === "qr" ? "q" : basic])] : L.rhythms.slice(0, 4);
+    const hardR = [...new Set([...hardRhythms(L, i), ...intermRhythms(L, i)])], hard = {...L, id:`${i+1}C`, stage:"Hard", tier:2, level:i, n:L.n, rhythms:hardR, focusW: L.focus ? (L.must ? 3 : 2.4) : 1, bars:Math.max(4, L.bars), bpm:L.bpm + 8, marks: i >= 4 ? "dyn" : "none", tierRests:false};
+    return [
+      {...L, id:`${i+1}A`, stage:"Learn", tier:0, level:i, n:L.n, rhythms:learnR, bars:Math.min(L.bars, 2), bpm:Math.max(56, L.bpm - 10), hi:Math.min(L.hi, L.lo + 2), leap:Math.min(L.leap, 2), marks:"none", tierRests:false},
+      {...L, id:`${i+1}B`, stage:"Intermediate", tier:1, level:i, n:L.n, rhythms:intermRhythms(L, i), focusW: L.focus ? 2 : 1, bpm:Math.max(56, L.bpm - 4), marks:"none", tierRests:false},
+      hard
+    ];
+  });
+  const exp = LEVELS.map((L, i) => ({...abc[i*3 + 2], id:`${i+1}D`, stage:"Expert", tier:3, tierRests:true}));
+  return abc.concat(exp);
+})();
+function subIdx(level, tier){ return tier < 3 ? level*3 + tier : 60 + level; }
+function levelOf(i){ return i >= 60 ? i - 60 : Math.floor(i / 3); }
+function tierIdx(i){ return i >= 60 ? 3 : i % 3; }
+const SUB_ORDER = LEVELS.flatMap((L, i) => [0,1,2,3].map(t => subIdx(i, t)));
+function nextSub(i){ const p = SUB_ORDER.indexOf(i); return p < 0 || p === SUB_ORDER.length - 1 ? i : SUB_ORDER[p + 1]; }
+const LAST_SUB = SUB_ORDER[SUB_ORDER.length - 1];</script>
 <script>/* ===== Bandcade Band Room: metronome, beats and the Bandcade music styles (ported from fc/pipeline/styles.py) ===== */
 const BUS = {node:null};
 function bus(){ const c = ac(); if (!BUS.node){ BUS.node = c.createGain(); BUS.node.connect(AU.master); } BUS.node.gain.value = (cfg.musicVol ?? 60) / 100; return BUS.node; }
@@ -931,29 +999,35 @@ function chordMidis(ch, key, around){ return chordMidisOf(ch, key, cfg.scale).ma
 function rootMidi(ch, key, lo = 34){ let m = chordMidisOf(ch, key, cfg.scale)[0] - 48; while (m < lo) m += 12; return m; }
 function fifthOf(ch, key){ const t = chordMidisOf(ch, key, cfg.scale); return t[2] - t[0]; }   /* 7 for major/minor triads; never assume */
 
+/* --- v3.40 MIXER (Sound → Mixer, and the phone remote): cfg.mix = {drums, chord} switch parts of the BACKING off (the click is cfg.click).
+   Only applies while a backing bar / lead-in is being scheduled (BKG.on), so the guide, drones and arcade sounds never go quiet. */
+const BKG = {on:false};
+const mixOff = part => BKG.on && cfg.mix && cfg.mix[part] === false;
 /* --- voices (Web Audio; same recipes as the pipeline, simplified) --- */
-function v_tone(t, m, d, type, v, lp){ const c = ac(), o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(mf(m), t);
+function v_tone(t, m, d, type, v, lp){ if (mixOff("chord")) return; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(mf(m), t);
   let out = g; if (lp){ const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = lp; g.connect(f); out = f; }
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .006); g.gain.setValueAtTime(v, t + Math.max(.01, d * .6)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
   o.connect(g); out.connect(bus()); o.start(t); o.stop(t + d + .03); track(o); }
-function v_kick(t, v = .7, f0 = 140, f1 = 44, d = .22){ const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d * .6);
+function v_kick(t, v = .7, f0 = 140, f1 = 44, d = .22){ if (mixOff("drums")) return; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d * .6);
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(bus()); o.start(t); o.stop(t + d + .02); track(o); }
 let NB = null;
 function noiseBuf(){ if (NB) return NB; const c = ac(), n = c.sampleRate, b = c.createBuffer(1, n, c.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = Math.random()*2 - 1; return NB = b; }
-function v_noise(t, d, v, type = "highpass", f = 6000){ const c = ac(), s = track(c.createBufferSource()); s.buffer = noiseBuf(); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; const g = c.createGain();
+function v_noise(t, d, v, type = "highpass", f = 6000){ if (mixOff("drums")) return; const c = ac(), s = track(c.createBufferSource()); s.buffer = noiseBuf(); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; const g = c.createGain();
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(fl).connect(g).connect(bus()); s.start(t, Math.random() * .5); s.stop(t + d + .02); }
 const v_hat = (t, open, v = .16) => v_noise(t, open ? .18 : .045, v, "highpass", 7000);
 /* snare: noise + a fast falling body thump (no steady pitch, so it never rubs against the key) */
 const v_snare = (t, v = .35) => { v_noise(t, .16, v, "bandpass", 2200); v_kick(t, v * .45, 260, 150, .07); };
 const v_clap = (t, v = .3) => { [0, .011, .022].forEach(o => v_noise(t + o, .05, v, "bandpass", 1500)); v_noise(t + .03, .14, v * .6, "bandpass", 1300); };
-function v_samp(id, t, m, d, v){ const c = ac(), b = AU.buf[id]; if (!b) return; const s = track(c.createBufferSource()); s.buffer = b;
+function v_samp(id, t, m, d, v){ if (mixOff("chord")) return; const c = ac(), b = AU.buf[id]; if (!b) return; const s = track(c.createBufferSource()); s.buffer = b;
   if (SBASE[id] !== undefined && m) s.playbackRate.value = Math.pow(2, (m - SBASE[id]) / 12);
   const g = c.createGain(); g.gain.setValueAtTime(v, t); const end = t + Math.max(.08, d); g.gain.setValueAtTime(v, end - .03); g.gain.exponentialRampToValueAtTime(.0001, end + .05);
   s.connect(g).connect(bus()); s.start(t); s.stop(end + .07); }
 const v_tuba = (t, m, d, v = .55) => v_samp("tuba", t, m, d, v);
 function v_brass(t, ch, d, v = .22){ v_samp("trombone", t, ch[0], d, v); v_samp("horn", t, ch[1] + 12, d, v * .8); v_samp("trumpet", t, ch[2] + 12, d, v * .9); }
+/* sustained band chord (Harmony Director style): soft brass attack + a held organ-like pad for the whole chord */
+function v_pad(t, ch, d, v = 1){ ch.forEach(m => { v_tone(t, m, d, "triangle", .045 * v, 1800); v_tone(t, m, d, "sawtooth", .016 * v, 1000); }); v_brass(t, ch, Math.min(d * .97, 2.3), .1 * v); }
 function v_rhodes(t, m, d, v = .1){ v_tone(t, m, d, "sine", v); v_tone(t, m + 12, d * .4, "sine", v * .25); }
-function v_bdrum(t, hz, v = .5){ const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(hz * 1.5, t); o.frequency.exponentialRampToValueAtTime(hz, t + .03);
+function v_bdrum(t, hz, v = .5){ if (mixOff("drums")) return; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(hz * 1.5, t); o.frequency.exponentialRampToValueAtTime(hz, t + .03);
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g).connect(bus()); o.start(t); o.stop(t + .34); track(o); }
 
 /* --- metronome --- */
@@ -991,6 +1065,7 @@ function metroBar(t0, barS, countIn){
 /* --- beats (drums only) and music (Bandcade styles) --- */
 const BACKING = {
   none:     {n:"Off", kind:"off"},
+  beatchord:{n:"Beat + chord (easiest to follow)", kind:"music"},
   rock:     {n:"Beat: Rock", kind:"beat"},
   funk:     {n:"Beat: Funk", kind:"beat"},
   march:    {n:"Beat: March (snare)", kind:"beat"},
@@ -1005,7 +1080,8 @@ const BACKING = {
   disco:       {n:"Music: Disco", kind:"music"}
 };
 /* one bar of backing. sub = seconds per eighth (simple) or per eighth (6/8); chords: [{start,len,chord}] for this bar */
-function backingBar(style, t0, barS, chords, key, b, nbars){
+function backingBar(style, t0, barS, chords, key, b, nbars){ BKG.on = true; try { backingBar0(style, t0, barS, chords, key, b, nbars); } finally { BKG.on = false; } }
+function backingBar0(style, t0, barS, chords, key, b, nbars){
   const T = TS[cfg.ts], compound = cfg.ts === "6/8", qs = barS / T.len;            /* seconds per quarter */
   const beats = compound ? 2 : T.n, beatS = barS / beats, e8 = compound ? beatS / 3 : beatS / 2;
   const segAt = pos => chords.find(c => pos >= c.start - 1e-9 && pos < c.start + c.len - 1e-9) || chords[0];
@@ -1019,6 +1095,11 @@ function backingBar(style, t0, barS, chords, key, b, nbars){
     const t = t0 + k * beatS, pos = posOf(k), ch = chordAt(pos), root = rootMidi(ch, key), voic = chordMidis(ch, key, 62), f5 = fifthOf(ch, key), hold = untilS(pos);
     const back = !compound && (k % 2 === 1), down = k === 0;
     switch (style){
+      case "beatchord": /* v3.40: plain pulse (kick on the strong beats, light snare between) + the chord held until it changes + tuba root */
+        if (compound){ if (down) v_kick(t, .72); else v_snare(t, .2); }
+        else if (T.n === 3){ if (down) v_kick(t, .72); else v_snare(t, .15); }
+        else if (k % 2 === 0) v_kick(t, down ? .75 : .5); else v_snare(t, .22);
+        if (down || startsHere(pos)){ v_pad(t, voic, hold); v_tuba(t, root, Math.min(hold * .95, 2.3), .4); } break;
       case "rock":   v_kick(t, down || k === 2 ? .75 : 0.0001); if (back || (compound && k === 1)) v_snare(t);
         for (let j = 0; j < (compound ? 3 : 2); j++) v_hat(t + j * e8, false, j ? .1 : .16);
         if (!compound && k === 2) v_kick(t + e8, .45); break;
@@ -1056,7 +1137,8 @@ function backingBar(style, t0, barS, chords, key, b, nbars){
   if (fill && (style === "rock" || style === "funk" || style === "march" || style === "band_arcade" || style === "drumline")){ /* little fill into the last bar's downbeat is in the next bar; here: crash on the final downbeat */ }
 }
 /* count-in / GET READY bar lead-in: a soft drum pickup on the last beat so the band "feels" the downbeat coming */
-function leadIn(style, t0, barS){ if (!style || style === "none" || !BACKING[style]) return;
+function leadIn(style, t0, barS){ BKG.on = true; try { leadIn0(style, t0, barS); } finally { BKG.on = false; } }
+function leadIn0(style, t0, barS){ if (!style || style === "none" || !BACKING[style]) return;
   const T = TS[cfg.ts], compound = cfg.ts === "6/8", beats = compound ? 2 : T.n, beatS = barS / beats, lb = t0 + (beats - 1) * beatS;
   if (style === "lofi" || style === "chip_pop" || style === "retro_quest"){ v_hat(lb, false, .08); v_hat(lb + beatS / 2, false, .1); return; }
   const n = compound ? 3 : 4; for (let j = 0; j < n; j++) v_snare(lb + j * beatS / n, .07 + j * .035); }
@@ -1162,7 +1244,7 @@ const pick = a => a[Math.floor(RNG() * a.length)];
 /* ---------- settings ---------- */
 const DEFAULTS = {lv:0, ...base, ...SUBS[0], view:"Bb", view2:"none", labels:"numbers", counts:true, countIn:1, c68:"six",
   guide:"band", guideTurns:false, click:true, palette:"cream", faces:"rests", snare:false, ccKind:"mix", rounds:5,
-  path:"shift", scale:"major", marks:"none", metSound:"wood", subdiv:"beat", backing:"none", musicVol:80, splits:["family","highlow","rows","sides","bday","names","chairs","three"], hows:["play","clap","buzz","count","solo"], autoHow:true, answer:"hands"};
+  path:"shift", scale:"major", marks:"none", metSound:"wood", subdiv:"beat", backing:"beatchord", musicVol:80, splits:["family","highlow","rows","sides","bday","names","chairs","three"], hows:["play","clap","buzz","count","solo"], autoHow:true, answer:"hands"};
 DEFAULTS.view = "perc"; DEFAULTS.labels = "numbers"; DEFAULTS.noteMode = "ladder";
 Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PNO","GTR","BASS","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true, climbMusic:"band_arcade"});
 DEFAULTS.faces = "off";
@@ -1171,6 +1253,9 @@ try { const s = JSON.parse(localStorage.getItem("bandcade-live-v4") || "null"); 
 if (!cfg.instAdd36){ cfg.insts = [...new Set((cfg.insts || []).concat(["PNO","GTR","BASS"]))]; cfg.instAdd36 = true; }   /* 30 Nov: piano, guitar, bass guitar added for saved bands too */
 if (cfg.c68v !== 2){ cfg.c68 = "six"; cfg.c68v = 2; }
 if (cfg.faces === "all") cfg.faces = "rests";
+/* v3.40: levels have 4 tiers (Learn / Intermediate / Hard / Expert). Same lv numbers, but the B + C settings changed, so a saved level re-reads its settings every load */
+if (!cfg.custom && SUBS[cfg.lv]){ const S = SUBS[cfg.lv]; Object.assign(cfg, {id:S.id, stage:S.stage, tier:S.tier, level:S.level, rhythms:S.rhythms.slice(), tierRests:S.tierRests, focusW:S.focusW, bars:S.bars, must:S.must, focus:S.focus}); }
+if (!cfg.bc40){ if (!cfg.backing || cfg.backing === "none") cfg.backing = "beatchord"; cfg.bc40 = true; }   /* v3.40: Beat + chord is the new default backing (Tyler 30 Nov); switch it off in Sound */
 function save(){ try { localStorage.setItem("bandcade-live-v4", JSON.stringify(cfg)); } catch(_){} }
 
 const SPLITS = {
@@ -1488,7 +1573,7 @@ function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.
 let isBusy = false;
 function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; rmPing(); }
 
-function countShow(el, label, k, n, last, down){ el.hidden = false; el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${down ? n - i : i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">PLAY ▶</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+function countShow(el, label, k, n, last, down){ el.hidden = false; el.classList.remove("bars"); el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${down ? n - i : i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">PLAY ▶</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 /* parts: [{line, tag, inst, key, sound:true|false|fn(pass), vol}] */
 const DYNV = {p:.5, mf:.78, f:1.08};
 function bump(){ const p = $("player"); if (!p) return; p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
@@ -1506,6 +1591,7 @@ async function perform(parts, o = {}){
   const gap = o.gap || 0;
   for (let p = 0; p < passes; p++){ const bpm = Math.min(240, cfg.bpm + p * sp), q = qsOf(bpm); if (p && gap){ PS[p - 1].gapT = tt; PS[p - 1].gapBar = T.len * q; tt += gap * T.len * q; } PS.push({t:tt, qs:q, barS:T.len * q, bpm}); tt += nb * T.len * q; }
   const end = tt, wrap = $("musicWrap"); if (o.onTimes) o.onTimes(PS, start);
+  cue(end - .01, () => { const el = $("count"); if (el.classList.contains("bars")){ el.hidden = true; el.classList.remove("bars"); } });
   cue(start - .02, () => { $("count").hidden = true; if (o.memory) wrap.classList.add("mem"); if (o.onStart) o.onStart(); });
   const lead = parts.find(p => p.tag !== "sn") || parts[0];
   const bk = o.backing || cfg.backing, useBack = !o.noBacking && bk && bk !== "none" && BACKING[bk];
@@ -1522,6 +1608,8 @@ async function perform(parts, o = {}){
       const turn = o.holdGap || first.chord !== "I" ? first : {chord:"V", pat: chordPatFor("V", cfg.scale)};
       for (let g = 0; g < gap; g++){ const last = g === gap - 1; backingBar(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar, [{...(last ? turn : first), start:0, len:TS[cfg.ts].len}], lead.key || cfg.key, g, gap + 1); if (last) leadIn(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar); } }
     if (o.passMsg) cue(ps, () => o.passMsg(p, PS[p].bpm));
+    /* v3.40: the bar we're in, shown big beside Stop (Harmony Director style) */
+    if (cfg.barBig !== false && nb > 1 && !o.noBars) for (let b = 0; b < nb; b++) cue(ps + b * barS, () => { const el = $("count"); countShow(el, `BAR ${b + 1} OF ${nb}`, b, nb, false); el.classList.add("bars"); });
     parts.forEach(pt => {
       const k = concertTonicKey(pt.key || cfg.key, cfg.scale), pat = scaleOf(cfg.scale).pat;
       const insts = pt.inst === "band" ? ["flute","clarinet","trumpet","trombone","tuba"] : [pt.inst || "trumpet"];
@@ -1677,6 +1765,8 @@ function soundPanel(){
    <h4>GUIDE (WHAT PLAYS THE LINE)</h4><div class="prow">${sel("qg", [["trumpet","Trumpet"],["flute","Flute"],["clarinet","Clarinet"],["horn","Horn"],["trombone","Trombone"],["tuba","Tuba"],["band","Whole band"],["snare","Snare"],["claves","Claves"]], cfg.guide)}<button class="btn alt sm" id="pvGuide" type="button" title="Hear the guide">▶</button></div>
    <label class="mm"><input type="checkbox" id="qgt" ${cfg.guideTurns ? "checked" : ""}> Guide also plays when the band plays (GO)</label>
    <h4>BEAT OR MUSIC</h4><div class="prow">${sel("qb", Object.keys(BACKING).map(k => [k, k === "none" ? "Off (just the click)" : BACKING[k].n]), cfg.backing)}<button class="btn alt sm" id="pvBack" type="button" title="Hear it">▶</button></div>
+   <h4>MIXER (WHAT YOU HEAR WHILE THEY PLAY)</h4><div class="mixrow">${[["click","Click", cfg.click !== false],["drums","Drums", !cfg.mix || cfg.mix.drums !== false],["chord","Chords + bass", !cfg.mix || cfg.mix.chord !== false]].map(([k, l, on]) => `<button type="button" class="ibtn sm mixb${on ? " on" : ""}" data-mix="${k}" aria-pressed="${on}">${on ? "✓" : "✕"} ${l}</button>`).join("")}</div>
+   <label class="mm"><input type="checkbox" id="qbar" ${cfg.barBig !== false ? "checked" : ""}> Show the bar number big while the band plays</label>
    <h4>VOLUMES</h4>${[["volClick","Click"],["volGuide","Guide"],["musicVol","Beat / music"]].map(([k, l]) => `<label class="vol">${l}<input type="range" min="0" max="100" step="5" data-vk="${k}" value="${cfg[k] ?? 80}"><output>${cfg[k] ?? 80}</output></label>`).join("")}
    <h4>REPEATS</h4><div class="prow">${sel("qr", [[1,"Once"],[2,"Twice"],[4,"4 times"],["loop","Loop until Stop"]], cfg.repeats)}${sel("qsu", [[0,"Same speed"],[4,"+4 each time"],[8,"+8 each time"],[12,"+12 each time"],[16,"+16 each time"],[24,"+24 each time"]], cfg.speedUp)}</div>
    <label class="mm"><input type="checkbox" id="qm" ${cfg.memory ? "checked" : ""}> Memory mode: the music hides when the band plays</label>
@@ -1711,6 +1801,9 @@ function bindPanels(){
   $("qms").onchange = e => { cfg.metSound = e.target.value; save(); }; $("qs").onchange = e => { cfg.subdiv = e.target.value; save(); };
   $("qg").onchange = e => { cfg.guide = e.target.value; save(); }; $("qgt").onchange = e => { cfg.guideTurns = e.target.checked; save(); }; if ($("qsfx")) $("qsfx").onchange = e => { cfg.sfx = e.target.checked; save(); if (cfg.sfx) jingle("ding"); };
   $("qb").onchange = e => { cfg.backing = e.target.value; save(); };
+  $("quickBox").querySelectorAll("[data-mix]").forEach(b => b.onclick = () => { const k = b.dataset.mix, on = b.getAttribute("aria-pressed") !== "true";
+    if (k === "click") cfg.click = on; else cfg.mix = {...(cfg.mix || {}), [k]: on}; save(); b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); b.innerHTML = `${on ? "✓" : "✕"} ${{click:"Click", drums:"Drums", chord:"Chords + bass"}[k]}`; rmPing(); });
+  if ($("qbar")) $("qbar").onchange = e => { cfg.barBig = e.target.checked; save(); };
   $("qr").onchange = e => { cfg.repeats = e.target.value === "loop" ? "loop" : +e.target.value; save(); };
   $("qsu").onchange = e => { cfg.speedUp = +e.target.value; save(); }; $("qm").onchange = e => { cfg.memory = e.target.checked; save(); };
   $("quickBox").querySelectorAll("[data-vk]").forEach(r => r.oninput = () => { cfg[r.dataset.vk] = +r.value; r.nextElementSibling.textContent = r.value; save(); });
@@ -1815,23 +1908,23 @@ function draw(){
   if (mode === "together"){
     setMsg(`ROUND ${state.round}${ROUNDS_TXT()}${state.tries ? " · TRY " + (state.tries + 1) : ""}${bandScore ? " · BAND SCORE " + bandScore : ""}`, state.awaiting ? (cfg.judge === "test" ? "Got it? Or again, and what to fix?" : "How did the band do?") : state.tip ? "Fix: " + state.tip : "Listen once, then the whole band plays it together.");
     $("music").innerHTML = renderMusic(lineStaves(state.line).concat(state.snare ? [snareStave(state.snare)] : []));
-    html = `<button class="btn alt" data-go id="tlisten">Listen ▶</button><button class="btn" data-go id="tgo">Band: GO</button>
+    html = `<button class="btn newr" data-go id="tnew" title="A new rhythm at the same level (N)">🎲 New rhythm${isRhythm() && noteOn() && cfg.noteMode === "ladder" ? "<small>+ next note ⤴</small>" : ""}</button><button class="btn alt" data-go id="tlisten">Listen ▶</button><button class="btn" data-go id="tgo">Band: GO</button>
       <span class="judge" ${state.awaiting ? "" : "hidden"}>${cfg.judge === "test" ? `<button class="btn good" data-tg="ok">✅ GOT IT: next</button><span class="whyl">↻ AGAIN, FIX:</span>${Object.keys(FIX).map(k => `<button class="btn alt fix" data-tr="${k}">${FIX[k].n}</button>`).join("")}` : `<button class="btn good" data-tj="3">+3 NAILED IT</button><button class="btn ok" data-tj="2">+2 CLOSE</button><button class="btn alt" data-tj="1">+1 GOOD TRY</button><button class="btn alt" data-tj="0">0</button>`}</span>
-      <button class="btn alt" data-go id="tdaily" title="The same line your students get today in Bandcade Practice > Daily Challenge">📅 Today's Daily</button><button class="btn alt" data-go id="tnew">${isRhythm() && noteOn() && cfg.noteMode === "ladder" ? "Next round ⤴" : "New line ↻"}</button>${hold}${howB}`;
+      <button class="btn alt" data-go id="tdaily" title="The same line your students get today in Bandcade Practice > Daily Challenge">📅 Today's Daily</button>${hold}${howB}`;
   } else if (mode === "battle"){
     const t = state.turn % teams.length, who = teamName(t);
     setMsg(`ROUND ${state.round}${ROUNDS_TXT()} · ${who.toUpperCase()}`, `Listen once, then ${who} plays it on their own.`);
     $("music").innerHTML = renderMusic(lineStaves(state.line).concat(state.snare ? [snareStave(state.snare)] : []));
-    html = `<button class="btn alt" data-go id="listen">Listen ▶</button><button class="btn" data-go id="go" style="background:${TEAMC[t % 4]}">${esc(who)}: GO</button>
+    html = `<button class="btn newr" data-go id="newline" title="A new rhythm at the same level (N)">🎲 New rhythm</button><button class="btn alt" data-go id="listen">Listen ▶</button><button class="btn" data-go id="go" style="background:${TEAMC[t % 4]}">${esc(who)}: GO</button>
       <span class="judge" ${state.awaiting ? "" : "hidden"}><button class="btn good" data-j="3">+3 NAILED IT</button><button class="btn ok" data-j="2">+2 CLOSE</button><button class="btn alt" data-j="1">+1 GOOD TRY</button><button class="btn alt" data-j="0">0</button></span>
-      <button class="btn alt" data-go id="newline">New line ↻</button>${cfg.rounds ? "" : `<button class="btn alt" id="bfin">Finish 🏁</button>`}${howB}${BZ.room ? `<button class="btn alt" id="bzIn">⚡ Buzz in</button>` : ""}`;
+      ${cfg.rounds ? "" : `<button class="btn alt" id="bfin">Finish 🏁</button>`}${howB}${BZ.room ? `<button class="btn alt" id="bzIn">⚡ Buzz in</button>` : ""}`;
   } else if (mode === "copycat"){
     const S = state.set, H = !!S.pairs, labs = ccLabels(S);
     setMsg(state.revealed ? (H ? `ANSWER: LINES ${labs[S.answer][0]} + ${labs[S.answer][1]}` : `ANSWER: LINE ${"ABC"[S.answer]}`) : (H ? "WHICH TWO LINES ARE PLAYING?" : "WHICH LINE IS PLAYING?"),
       state.revealed ? (H ? "Split the band: half plays each line, together." : "Now everyone plays it together.") : S.hardFail ? "Hard mode needs a level with more rhythms (try 2A or higher), so this one is normal." : (BZ.room ? "Tap your answer on your phone!" : cfg.answer === "buzz" ? "Teams buzz in with their number key." : H ? `Two lines at once, one high and one low. Call it: ${labs.join(" · ")}` : "Hands up: 1, 2 or 3 fingers for line A, B or C."));
     const nm = cardsNat(S.cards); $("music").innerHTML = `<div class="cards${H ? " four" : ""}">${S.cards.map((L, i) => `<div class="card ${state.revealed ? (ccIsAns(S, i) ? "ok" : "no") : ""}"><div class="L"><small>LINE</small>${"ABCD"[i]}</div>${cardSvg(L, i, nm)}</div>`).join("")}</div>`;
     html = `<button class="btn" data-go id="ccplay">Play ▶</button><button class="btn alt" id="reveal" ${state.played && !state.revealed ? "" : "disabled"}>Reveal</button>
-      <button class="btn alt" data-go id="together" ${state.revealed ? "" : "disabled"}>Everyone plays it</button><button class="btn alt" data-go id="ccnext">Next ↻</button><button class="btn alt ${cfg.ccHard ? "hardon" : ""}" id="cchard" title="Two of four lines play at the same time: one high (flute), one low (tuba)">${cfg.ccHard ? "★ HARD: two at once" : "☆ Hard mode"}</button>`;
+      <button class="btn alt" data-go id="together" ${state.revealed ? "" : "disabled"}>Everyone plays it</button><button class="btn newr" data-go id="ccnext">🎲 New lines</button><button class="btn alt ${cfg.ccHard ? "hardon" : ""}" id="cchard" title="Two of four lines play at the same time: one high (flute), one low (tuba)">${cfg.ccHard ? "★ HARD: two at once" : "☆ Hard mode"}</button>`;
   } else if (mode === "duet"){
     const D = state.duet, a = state.swap ? 1 : 0, b = 1 - a, PK = splitKind() === "perc";
     const v = cfg.view, wa = teamWho(a), wb = teamWho(b);
@@ -1843,8 +1936,8 @@ function draw(){
       st = [{line:D.A, view:v, key:cfg.key, label:`RHYTHM A · ${teamName(a)}${wa ? " (" + wa + ")" : ""}`, tag:"A", color:TEAMC[a % 4]}, {line:D.B, view:v, key:cfg.key, label:`RHYTHM B · ${teamName(b)}${wb ? " (" + wb + ")" : ""}`, tag:"B", color:TEAMC[b % 4]}];
       if (state.snare) st.push(snareStave(state.snare)); }
     $("music").innerHTML = renderMusic(st);
-    html = `<button class="btn alt" data-go id="hearA">${PK ? "Hear winds" : "Hear A only"}</button><button class="btn alt" data-go id="hearB">${PK ? "Hear percussion" : "Hear B only"}</button><button class="btn alt" data-go id="hearAB">Hear both</button>
-      <button class="btn" data-go id="duetgo">Both parts: GO</button><button class="btn alt" id="swap">${PK ? "Swap the rhythms ⇄" : "Swap parts ⇄"}</button><button class="btn alt" data-go id="duetnew">New lines ↻</button><button class="btn alt" id="duetkind" title="Change who plays what">${PK ? "⇄ Use two teams (A + B)" : "🥁 Percussion part instead"}</button>`;
+    html = `<button class="btn newr" data-go id="duetnew" title="New rhythms at the same level (N)">🎲 New rhythms</button><button class="btn alt" data-go id="hearA">${PK ? "Hear winds" : "Hear A only"}</button><button class="btn alt" data-go id="hearB">${PK ? "Hear percussion" : "Hear B only"}</button><button class="btn alt" data-go id="hearAB">Hear both</button>
+      <button class="btn" data-go id="duetgo">Both parts: GO</button><button class="btn alt" id="swap">${PK ? "Swap the rhythms ⇄" : "Swap parts ⇄"}</button><button class="btn alt" id="duetkind" title="Change who plays what">${PK ? "⇄ Use two teams (A + B)" : "🥁 Percussion part instead"}</button>`;
   } else if (mode === "movedo" && state.review){
     const V = state.review, it = V.items[V.i], tricky = V.marked.has(V.i), nm = V.marked.size;
     setMsg(`PRACTISE THE TRICKY ONES · LINE ${V.i + 1} OF ${V.items.length}${tricky ? " · ⚑ TRICKY" : ""}`, `Concert ${concertName(it.deg)} (${degLabel(it.deg, "solfege", cfg.scale)}). ◀ ▶ step through the climb, ⚑ mark the tricky ones, then loop them.`);
@@ -1858,7 +1951,7 @@ function draw(){
     setMsg(`SCALE CLIMB · ${auto ? "NOTE " + (state.step + 1) + " OF " + ladder().length : "ROUND " + (state.step + 1)}`, auto ? `The notes (concert): ${ladder().map((n, i) => i === state.step % ladder().length ? "[" + concertName(n) + "]" : concertName(n)).join(" → ")}. Press CLIMB: ${cfg.climbGap} bar${cfg.climbGap > 1 ? "s" : ""} to get ready between notes.` : R.note);
     $("music").innerHTML = renderMusic(lineStaves(R.line, R.key).concat(state.snare ? [snareStave(state.snare)] : []));
     html = (auto ? `<button class="btn" data-go id="climb">⤴ CLIMB!</button>` : "") + `<button class="btn alt" data-go id="mdhear">Hear it ▶</button><button class="btn ${auto ? "alt" : ""}" data-go id="mdgo">Band: GO${auto ? " (this note)" : ""}</button><button class="btn alt" data-go id="mdnext">${auto ? "Next note ⤴" : "Next key ⤴"}</button>
-      ${hold}<button class="btn alt" data-go id="mdnew">New line ↻</button>`;
+      ${hold}<button class="btn newr" data-go id="mdnew" title="A new rhythm on this note">🎲 New rhythm</button>`;
   } else if (mode === "tune"){
     html = tuneDraw();
   }
@@ -2048,7 +2141,7 @@ function buildDialog(){
   const chk = (name, id, label, on) => `<label class="ck"><input type="checkbox" name="${name}" value="${id}" ${on ? "checked" : ""}> ${esc(label)}</label>`;
   const viewOpts = ["perc","Bb","C","Eb","F","bass"].map(k => [k, k === "perc" ? "Rhythm line for everyone (recommended)" : `Written part: ${VIEWS[k].name} (${VIEWS[k].who})`]);
   $("dlgBody").innerHTML = `
-  <div class="ladder">${LEVELS.map((L, i) => `<div class="lrow"><span class="ln"><b>LV ${i + 1}</b> ${esc(L.n)}</span>${[0,1,2].map(j => { const k = i*3 + j, S = SUBS[k]; return `<button class="pre" data-lv="${k}" aria-pressed="${cfg.lv === k && !cfg.custom}"><b>${S.id}${cleared(k) ? " ✓" : ""}</b><span>${S.stage}</span></button>`; }).join("")}</div>`).join("")}</div>
+  <div class="ladder">${LEVELS.map((L, i) => `<div class="lrow"><span class="ln"><b>LV ${i + 1}</b> ${esc(L.n)}</span>${[0,1,2,3].map(j => { const k = subIdx(i, j), S = SUBS[k]; return `<button class="pre" data-lv="${k}" aria-pressed="${cfg.lv === k && !cfg.custom}"><b>${S.id}${cleared(k) ? " ✓" : ""}</b><span>${S.stage}</span></button>`; }).join("")}</div>`).join("")}</div>
   <div class="grid">
    <fieldset><legend>Rhythm</legend>
     <label>Time signature ${sel("o_ts", [["2/4","2/4"],["3/4","3/4"],["4/4","4/4"],["6/8","6/8"]], cfg.ts)}</label>
@@ -2257,7 +2350,7 @@ function buildDisplay(){
   $("dispBody").querySelectorAll("[data-ins]").forEach(b => b.onclick = () => { const c = b.dataset.ins, s = new Set(cfg.insts || []); s.has(c) ? s.delete(c) : s.add(c); cfg.insts = INSTR.map(x => x[0]).filter(x => s.has(x)); save(); buildDisplay(); if (!isBusy) draw(); });
 }
 function fillLevels(){
-  $("lvlSel").innerHTML = LEVELS.map((L, i) => `<optgroup label="${tierOf(i)} · Level ${i + 1} · ${esc(L.n)}">${[0,1,2].map(j => { const k = i*3 + j, S = SUBS[k]; return `<option value="${k}">${S.id} ${S.stage}${cleared(k) ? " ✓" : ""} · ${esc(L.n)}</option>`; }).join("")}</optgroup>`).join("") + `<option value="custom">Custom (builder)</option>`;
+  $("lvlSel").innerHTML = LEVELS.map((L, i) => `<optgroup label="${tierOf(i)} · Level ${i + 1} · ${esc(L.n)}">${[0,1,2,3].map(j => { const k = subIdx(i, j), S = SUBS[k]; return `<option value="${k}">${S.id} ${S.stage}${cleared(k) ? " ✓" : ""} · ${esc(L.n)}</option>`; }).join("")}</optgroup>`).join("") + `<option value="custom">Custom (builder)</option>`;
   $("lvlSel").value = cfg.custom ? "custom" : String(cfg.lv);
 }
 function showHelp(){ $("help").hidden = false; $("helpOk").focus(); }
@@ -2348,7 +2441,7 @@ function spell(dia, midi){ const L0 = ((dia % 7) + 7) % 7, al = midi - (12*(Math
 function writtenRange(lines, view){ if (view === "perc") return null; const k = tonicKey(cfg.key, view, cfg.scale), pat = scaleOf(cfg.scale).pat, oc = viewOctave(view, cfg.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);
   let lo = null, hi = null; lines.forEach(L => lineNotes(L).forEach(e => { const p = degPitch(k, e.deg, oc, pat); if (!lo || p.midi < lo.midi) lo = p; if (!hi || p.midi > hi.midi) hi = p; })); return lo ? `${spell(lo.dia, lo.midi)} – ${spell(hi.dia, hi.midi)}` : null; }
 function printPack(){
-  const box = $("setupBox"), P0 = cfg.printOpts || {}, o = {n: P0.n || 8, grade: P0.grade || (cfg.custom ? "" : GRADE_OF(Math.floor(cfg.lv / 3))), band: P0.band || "", notes: P0.notes || "", parts: P0.parts || "current", counts: P0.counts ?? false, labels: P0.labels || "none", key: P0.key ?? true, src: P0.src || "new", kit: P0.kit ?? true};
+  const box = $("setupBox"), P0 = cfg.printOpts || {}, o = {n: P0.n || 8, grade: P0.grade || (cfg.custom ? "" : GRADE_OF(levelOf(cfg.lv))), band: P0.band || "", notes: P0.notes || "", parts: P0.parts || "current", counts: P0.counts ?? false, labels: P0.labels || "none", key: P0.key ?? true, src: P0.src || "new", kit: P0.kit ?? true};
   box.innerHTML = `<h2>🖨 PRINT / PDF</h2><p>Makes a sheet you can print or save as a PDF (in the print window choose <b>Save as PDF</b>).</p>
     <div class="pgrid">
      <label>Lines<select id="poN">${[4,6,8,12].map(v => `<option ${+o.n === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>
@@ -2442,7 +2535,7 @@ function openClasses(){
   const render = () => {
     const c = curClass(), log = c ? (c.log || []) : [];
     const scores = log.filter(x => x.kind === "band").slice(-12), wu = log.filter(x => x.kind === "warmup").length;
-    const nextLv = c ? SUBS.findIndex(S => !(c.cleared || []).includes(S.id)) : -1;
+    const nextLv = c ? (SUB_ORDER.find(k => !(c.cleared || []).includes(SUBS[k].id)) ?? -1) : -1;
     const spark = scores.length ? `<div class="spark">${scores.map(x => `<i style="height:${Math.max(6, Math.round(x.pct * 100))}%" title="${Math.round(x.pct * 100)}%"></i>`).join("")}</div>` : "<p>No band scores yet. Play PLAY IT with rounds on, or Team battle, and they'll show here.</p>";
     box.innerHTML = `<h2>👥 MY CLASSES</h2><p>Class progress is saved on this computer. Students who practise with your class code send only a nickname + score to your online class board.</p>
       <div class="opts">${classes().map(k => `<button class="opt" data-cls="${esc(k.id)}" aria-pressed="${k.id === cfg.classId}"><b>${esc(k.name)}</b><span>${(k.cleared || []).length} of ${SUBS.length} levels cleared</span></button>`).join("")}
@@ -2500,7 +2593,7 @@ new MutationObserver(() => { if ($("win").hidden) $("winReview").hidden = true; 
 $("winOk").onclick = () => { $("win").hidden = true; teams.forEach(t => t.score = 0); newGame(); };
 function cleared(k){ return (cfg.cleared || []).includes(SUBS[k].id); }
 function markCleared(){ if (cfg.custom) return; logClass("cleared", {}); const id = SUBS[cfg.lv].id; cfg.cleared = [...new Set([...(cfg.cleared || []), id])]; save(); fillLevels(); }
-function nextLevel(){ markCleared(); const i = Math.min(SUBS.length - 1, (cfg.custom ? cfg.lv : cfg.lv + 1)); cfg = {...cfg, ...SUBS[i], lv:i, custom:false}; save(); fillLevels(); }
+function nextLevel(){ markCleared(); const i = cfg.custom ? cfg.lv : nextSub(cfg.lv); cfg = {...cfg, ...SUBS[i], lv:i, custom:false}; save(); fillLevels(); }
 $("winNext").onclick = () => { $("win").hidden = true; teams.forEach(t => t.score = 0); nextLevel(); newGame(); setMsg(`LEVEL ${SUBS[cfg.lv].id} UNLOCKED!`, subName(cfg.lv)); jingle("point"); };
 if ($("sfxStart")) $("sfxStart").checked = cfg.sfx !== false;
 function startApp(th){ cfg.theme = th; cfg.fsStart = $("fsStart") ? $("fsStart").checked : cfg.fsStart; if ($("sfxStart")) cfg.sfx = $("sfxStart").checked; save(); if (cfg.fsStart && !document.fullscreenElement){ try { document.documentElement.requestFullscreen().catch(() => {}); } catch(_){} } applyDisplay(); draw(); $("start").hidden = true; ac(); jingle("start"); loadSamples(); if (!cfg.helpSeen) setTimeout(showHelp, 900); }
@@ -2580,7 +2673,26 @@ function bzPanel(){
 }
 (function(){ const b = $("bzBtn"); if (b) b.onclick = bzPanel; bzChip(); })();
 
-(function(){ const z = $("zoomX"); if (z) z.onclick = () => { cfg.zoom = "fit"; save(); applyDisplay(); if (!isBusy) draw(); }; })();
+/* v3.40 (Tyler 30 Nov): Music only STAYS ON. ☰ Menu brings the menus up over the music; after a choice they slide away again by themselves.
+   Turn Music only off in 🎨 Look (or the "Normal view" button in the peek bar). */
+const PEEK = {armed:false, t:0};
+function peek(on){ document.body.classList.toggle("menupeek", !!on); PEEK.armed = false; clearTimeout(PEEK.t); const z = $("zoomX"); if (z) z.innerHTML = on ? "✕ Back to music only" : "☰ Menu"; const nv = $("zoomN"); if (nv) nv.hidden = !on; }
+function peekBusyUI(){ return [...document.querySelectorAll("details.hpop[open]")].length || $("lvlPop") || [...document.querySelectorAll("dialog")].some(d => d.open) || !$("setup").hidden || !$("fb").hidden; }
+function peekAfterChoice(){ if (!document.body.classList.contains("menupeek")) return; PEEK.armed = true; clearTimeout(PEEK.t);
+  const tick = () => { if (!document.body.classList.contains("menupeek") || !PEEK.armed) return; if (peekBusyUI()){ PEEK.t = setTimeout(tick, 600); return; } peek(false); };
+  PEEK.t = setTimeout(tick, 900); }
+(function(){ const z = $("zoomX"); if (!z) return; z.innerHTML = "☰ Menu";
+  z.onclick = () => peek(!document.body.classList.contains("menupeek"));
+  z.insertAdjacentHTML("afterend", `<button class="ibtn sm zoomn" id="zoomN" hidden title="Turn Music only off">Normal view</button>`);
+  $("zoomN").onclick = () => { cfg.zoom = "fit"; save(); peek(false); applyDisplay(); if (!isBusy) draw(); };
+  const hud = document.querySelector("header.hud");
+  /* a choice = a change in a menu, a game/level pick, or a button inside a menu box */
+  document.addEventListener("change", e => { if (e.target.closest("header.hud, #lvlPop, .popbox, dialog, #setup")) peekAfterChoice(); }, true);
+  document.addEventListener("click", e => { if (!document.body.classList.contains("menupeek")) return; const t = e.target;
+    if (t.closest("#zoomX, #zoomN")) return;
+    if (t.closest("nav button, #lvlPop [data-lv], .popbox button, dialog button, #setup button")) peekAfterChoice();
+    else if (!t.closest("header.hud, #lvlPop, dialog, #setup, .overlay") && !peekBusyUI()) peek(false); }, true);
+})();
 
 /* header drop-downs: keep each menu on screen (left-side buttons used to open off the left edge) */
 function fitPop(d){ const b = d.querySelector(".popbox"); if (!b || !d.open) return; b.style.left = ""; b.style.right = ""; b.style.maxHeight = "";
@@ -2621,8 +2733,26 @@ function rmBtns(){ const out = [], keys = new Set(); const ctl = $("ctl"); if (!
   [["win", "w"], ["wubar", "wu"]].forEach(([box, f]) => { const el = $(box); if (!el || el.hidden) return; el.querySelectorAll("button[id]").forEach(b => { if (b.hidden) return; const k = "#" + b.id; keys.add(k); out.push({k, t: b.textContent.replace(/\s+/g, " ").trim().slice(0, 40), d: b.disabled, p: !b.classList.contains("alt") && !b.classList.contains("stop"), [f]: true}); }); });
   RM.keys = keys; return out; }
 function rmEl(k){ for (const id of ["ctl", "win", "wubar"]){ const box = $(id); if (!box || (id !== "ctl" && box.hidden)) continue; const el = box.querySelector(k); if (el) return el; } return null; }
+function newRhythm(){ const g = $("tnew") || $("newline") || $("ccnext") || $("duetnew") || $("mdnew"); if (g && !g.disabled) g.click(); }
+/* v3.40 (Tyler 30 Nov: "ALL" of them): the phone also sets level + tier, tempo, backing music, Music only, Lots of rests, counting and the note */
+const RM_NOTE = [["ladder","Climb: new note each round"],["fixed","Always do"],["random","Random note each line"],["clap","No notes: clap / count"]];
+function rmCfg(){ return {bpm: cfg.bpm, backing: cfg.backing || "none", styles: Object.keys(BACKING).map(k => [k, k === "none" ? "Off (just the click)" : BACKING[k].n]), zoom: cfg.zoom || "fit", rests: cfg.restMode === "lots", counts: !!cfg.counts, note: cfg.noteMode, notes: RM_NOTE,
+  lv: cfg.custom ? -1 : cfg.lv, level: cfg.custom ? -1 : levelOf(cfg.lv), tier: cfg.custom ? -1 : tierIdx(cfg.lv), levels: LEVELS.map((L, i) => `${i + 1}. ${L.n}`), tiers: TIER_NAMES, click: cfg.click !== false, mix: cfg.mix || {}}; }
+function rmSet(p){ if (!p || typeof p !== "object") return; const k = String(p.k || ""), v = p.v; let redraw = false, fresh = false;
+  if (k === "bpm"){ const b = Math.round(+v); if (b >= 30 && b <= 240){ cfg.bpm = b; redraw = true; } }
+  else if (k === "bpmd"){ const b = Math.max(30, Math.min(240, cfg.bpm + (+v > 0 ? 4 : -4))); cfg.bpm = b; redraw = true; }
+  else if (k === "backing"){ if (BACKING[v]) { cfg.backing = v; redraw = true; } }
+  else if (k === "zoom"){ cfg.zoom = v === "max" ? "max" : "fit"; applyDisplay(); redraw = true; }
+  else if (k === "rests"){ cfg.restMode = v ? "lots" : "normal"; fresh = true; }
+  else if (k === "counts"){ cfg.counts = !!v; if (cfg.counts && !cfg.countStyle) cfg.countStyle = "full"; redraw = true; }
+  else if (k === "note"){ if (RM_NOTE.some(([n]) => n === v)){ cfg.noteMode = v; fresh = true; } }
+  else if (k === "lvl" || k === "tier"){ if (isBusy) return; const L = k === "lvl" ? Math.max(0, Math.min(LEVELS.length - 1, +v)) : (cfg.custom ? 0 : levelOf(cfg.lv)), T = k === "tier" ? Math.max(0, Math.min(3, +v)) : (cfg.custom ? 0 : tierIdx(cfg.lv)), i = subIdx(L, T);
+    if (SUBS[i]){ const sel = $("lvlSel"); sel.value = String(i); sel.dispatchEvent(new Event("change")); } save(); rmPing(); return; }
+  else if (k === "mix"){ const m = cfg.mix = {...(cfg.mix || {})}; if (["click","drums","chord"].includes(p.part)) m[p.part] = !!v; if (p.part === "click") cfg.click = !!v; redraw = true; }
+  else return;
+  save(); if (!isBusy){ if (fresh) newGameKeep(); else if (redraw) draw(); } rmPing(); }
 function rmState(){ if (!RM.room) return; const sel = $("lvlSel");
-  RM.room.send("ui", {msg: $("msg").textContent, sub: $("sub").textContent, mode, busy: isBusy, win: $("win").hidden ? "" : [$("winName").textContent, $("winSub").textContent].filter(Boolean).join(" · "), wu: WU.on ? (WU.paused ? "paused" : "on") : "", btns: rmBtns(), lv: sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "", rem: remList(), modes: RM_MODES, started: $("start").hidden}); }
+  RM.room.send("ui", {cfg: rmCfg(), msg: $("msg").textContent, sub: $("sub").textContent, mode, busy: isBusy, win: $("win").hidden ? "" : [$("winName").textContent, $("winSub").textContent].filter(Boolean).join(" · "), wu: WU.on ? (WU.paused ? "paused" : "on") : "", btns: rmBtns(), lv: sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "", rem: remList(), modes: RM_MODES, started: $("start").hidden}); }
 function rmCount(){ const now = Date.now(); let n = 0; RM.phones.forEach(t => { if (now - t < 40000) n++; }); return n; }
 function rmChip(){ const b = $("rmBtn"); if (!b) return; const n = rmCount(); b.classList.toggle("live", !!RM.room); b.innerHTML = RM.room ? `🎮<span>${n ? "Remote on" : "Remote: waiting"}</span>` : `🎮<span>Remote</span>`; }
 function rmStart(){ if (RM.room) return; RM.code = cfg.rmCode || (cfg.rmCode = newRoomCode(6)); save();
@@ -2634,7 +2764,9 @@ function rmOnMsg(ev, p){
   if (!$("start").hidden) return;   /* the projector has not been started yet (needs one click for sound) */
   if (ev === "press"){ const k = String(p.k || ""); if (k === "#stop"){ stopAll(); return; } if (!RM.keys.has(k)) return; const el = rmEl(k); if (el && !el.disabled) el.click(); }
   else if (ev === "mode"){ const b = document.querySelector(`nav [data-m="${String(p.m).replace(/[^a-z]/g, "")}"]`); if (b && !isBusy) b.click(); }
-  else if (ev === "lv"){ const sel = $("lvlSel"); if (!sel || isBusy) return; const i = Math.max(0, Math.min(sel.options.length - 1, sel.selectedIndex + (p.d > 0 ? 1 : -1))); if (i !== sel.selectedIndex){ sel.selectedIndex = i; sel.dispatchEvent(new Event("change")); } }
+  else if (ev === "lv"){ const sel = $("lvlSel"); if (!sel || isBusy) return; const cur = cfg.custom ? -1 : SUB_ORDER.indexOf(cfg.lv), j = Math.max(0, Math.min(SUB_ORDER.length - 1, cur + (p.d > 0 ? 1 : -1))); if (j !== cur){ sel.value = String(SUB_ORDER[j]); sel.dispatchEvent(new Event("change")); } }
+  else if (ev === "new"){ if (!isBusy) newRhythm(); }
+  else if (ev === "set") rmSet(p);
   else if (ev === "remind"){ const l = remList(), t = typeof p.i === "number" && l[p.i] ? l[p.i] : pick(l); splash("📣 " + t, "", 3500); }
   else if (ev === "rest"){ splash("REST POSITION", "Instruments down. Eyes up here.", 3000); }
   else if (ev === "ready"){ splash("READY POSITION", "Instruments up. Breathe in together.", 3000); }
@@ -2656,7 +2788,7 @@ function rmPanel(){
 
 /* the phone side: playbandcade.github.io/live/?remote=CODE (or ?remote to type it) */
 function rmPhone(code0){
-  RM.phone = true;
+  RM.phone = true; RM.open = {lv:false, tp:false, mu:false, nc:false};
   document.title = "Bandcade Remote";
   document.body.className = "rmphone"; document.body.innerHTML = `<div class="rmw"><header><b>BAND<i>CADE</i></b><span>REMOTE</span><em id="rpSt">●</em></header><div id="rpMain"></div></div>`;
   const main = $("rpMain"), id = Math.random().toString(36).slice(2, 10); let room = null, last = null, hb = 0, wl = null;
@@ -2675,15 +2807,34 @@ function rmPhone(code0){
     if (!p.started){ main.innerHTML = `<p class="rpwait">Connected! Now press <b>DARK</b> or <b>LIGHT MODE</b> once on the projector (it needs one click to turn the sound on).</p>`; return; }
     const B = p.btns || [], winB = B.filter(b => b.w), wuB = B.filter(b => b.wu), play = B.filter(b => !b.g && !b.w && !b.wu), grade = B.filter(b => b.g && !b.fix), fix = B.filter(b => b.fix);
     const bt = b => `<button class="rb${b.p ? " pri" : ""}" data-k='${esc(b.k)}' ${b.d ? "disabled" : ""}>${esc(b.t)}</button>`;
-    main.innerHTML = `${winB.length ? `<div class="rpgrade rpwin"><h4>🏁 END SCREEN${p.win ? ": " + esc(p.win) : ""}</h4><div class="rgrid">${winB.map(bt).join("")}</div></div>` : ""}
+    const c = p.cfg || null, nb = B.find(b => ["#tnew","#newline","#ccnext","#duetnew","#mdnew"].includes(b.k));
+    const tog = (k, on, label, extra = "") => `<button class="rb tg${on ? " on" : ""}" data-set="${k}" data-v="${on ? 0 : 1}" ${extra}>${on ? "✓ " : ""}${label}</button>`;
+    const ctlHTML = !c ? "" : `<details class="rpsec" ${RM.open.lv ? "open" : ""} data-sec="lv"><summary>🎯 LEVEL · <b>${c.lv < 0 ? "Custom" : esc(p.lv)}</b></summary>
+        <select class="rpsel" data-set="lvl" ${p.busy ? "disabled" : ""}>${c.levels.map((n, i) => `<option value="${i}" ${i === c.level ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
+        <div class="rgrid four">${c.tiers.map((n, i) => `<button class="rb${i === c.tier ? " on" : ""}" data-set="tier" data-v="${i}" ${p.busy ? "disabled" : ""}>${esc(n)}</button>`).join("")}</div>
+        <div class="rplv"><button class="rb" data-lv="-1" ${p.busy ? "disabled" : ""}>◀ Easier</button><button class="rb" data-lv="1" ${p.busy ? "disabled" : ""}>Harder ▶</button></div></details>
+      <details class="rpsec" ${RM.open.tp ? "open" : ""} data-sec="tp"><summary>⏱ TEMPO · <b>${c.bpm}</b></summary>
+        <div class="rptempo"><button class="rb" data-set="bpmd" data-v="-1">− 4</button><b>${c.bpm}</b><button class="rb" data-set="bpmd" data-v="1">+ 4</button></div>
+        <div class="rgrid four">${[60,72,80,92,100,120,140].map(b => `<button class="rb${b === c.bpm ? " on" : ""}" data-set="bpm" data-v="${b}">${b}</button>`).join("")}</div></details>
+      <details class="rpsec" ${RM.open.mu ? "open" : ""} data-sec="mu"><summary>🥁 MUSIC + VIEW</summary>
+        <select class="rpsel" data-set="backing">${c.styles.map(([k, n]) => `<option value="${k}" ${k === c.backing ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
+        <div class="rgrid">${tog("mix", c.click, "Click", 'data-part="click"')}${tog("mix", c.mix.drums !== false, "Drums", 'data-part="drums"')}${tog("mix", c.mix.chord !== false, "Chords + bass", 'data-part="chord"')}${tog("zoom", c.zoom === "max", "Music only view")}</div></details>
+      <details class="rpsec" ${RM.open.nc ? "open" : ""} data-sec="nc"><summary>🎼 RESTS · COUNTING · NOTE</summary>
+        <div class="rgrid">${tog("rests", c.rests, "🤫 Lots of rests")}${tog("counts", c.counts, "Counting under the notes")}</div>
+        <select class="rpsel" data-set="note" ${p.busy ? "disabled" : ""}>${c.notes.map(([k, n]) => `<option value="${k}" ${k === c.note ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></details>`;
+    main.innerHTML = `${nb && !p.busy ? `<button class="rb hero" data-new="1" ${nb.d ? "disabled" : ""}>🎲 NEW RHYTHM</button>` : ""}${winB.length ? `<div class="rpgrade rpwin"><h4>🏁 END SCREEN${p.win ? ": " + esc(p.win) : ""}</h4><div class="rgrid">${winB.map(bt).join("")}</div></div>` : ""}
       ${wuB.length ? `<div class="rpgrade"><h4>▶ WARM-UP${p.wu === "paused" ? " · ⏸ PAUSED" : ""}</h4><div class="rgrid">${wuB.map(bt).join("")}</div></div>` : ""}
       <div class="rpmsg"><b>${esc(p.msg)}</b><span>${esc(p.sub)}</span></div>
       ${p.busy ? `<button class="rb stopb" data-k="#stop">■ STOP</button>` : ""}
       ${grade.length || fix.length ? `<div class="rpgrade"><h4>HOW DID THEY DO?</h4><div class="rgrid">${grade.map(bt).join("")}</div>${fix.length ? `<h4>↻ AGAIN, FIX:</h4><div class="rgrid">${fix.map(bt).join("")}</div>` : ""}</div>` : ""}
-      <div class="rgrid main">${play.filter(b => b.k !== "#stop").map(bt).join("")}</div>
+      <div class="rgrid main">${play.filter(b => b.k !== "#stop" && b !== nb).map(bt).join("")}</div>${ctlHTML}
       <h4>📣 SAY IT ON THE SCREEN</h4><div class="rgrid rem"><button class="rb" data-x="ready">Ready position</button><button class="rb" data-x="rest">Rest position</button>${(p.rem || []).map((t, i) => `<button class="rb" data-ri="${i}">${esc(t)}</button>`).join("")}</div>
       <h4>GAME</h4><div class="rgrid modes">${(p.modes || []).map(([m, n]) => `<button class="rb${m === p.mode || (m === "play" && ["together","battle","duet"].includes(p.mode)) ? " on" : ""}" data-m="${m}" ${p.busy ? "disabled" : ""}>${n}</button>`).join("")}</div>
-      <h4>LEVEL</h4><div class="rplv"><button class="rb" data-lv="-1" ${p.busy ? "disabled" : ""}>◀</button><span>${esc(p.lv)}</span><button class="rb" data-lv="1" ${p.busy ? "disabled" : ""}>▶</button></div>`;
+      ${c ? "" : `<h4>LEVEL</h4><div class="rplv"><button class="rb" data-lv="-1" ${p.busy ? "disabled" : ""}>◀</button><span>${esc(p.lv)}</span><button class="rb" data-lv="1" ${p.busy ? "disabled" : ""}>▶</button></div>`}`;
+    main.querySelectorAll("[data-new]").forEach(b => b.onclick = () => send("new"));
+    main.querySelectorAll("details[data-sec]").forEach(d => d.ontoggle = () => { RM.open[d.dataset.sec] = d.open; });
+    main.querySelectorAll("button[data-set]").forEach(b => b.onclick = () => { const k = b.dataset.set, raw = b.dataset.v; send("set", {k, v: k === "backing" || k === "note" ? raw : k === "zoom" ? (+raw ? "max" : "fit") : k === "rests" || k === "counts" || k === "mix" ? !!+raw : +raw, part: b.dataset.part}); });
+    main.querySelectorAll("select[data-set]").forEach(s => s.onchange = () => send("set", {k: s.dataset.set, v: s.dataset.set === "lvl" ? +s.value : s.value}));
     main.querySelectorAll("[data-k]").forEach(b => b.onclick = () => send("press", {k: b.dataset.k}));
     main.querySelectorAll("[data-x]").forEach(b => b.onclick = () => send(b.dataset.x));
     main.querySelectorAll("[data-ri]").forEach(b => b.onclick = () => send("remind", {i: +b.dataset.ri}));
@@ -2701,7 +2852,7 @@ function lvlPick(){
   const sel = $("lvlSel"); let pop = $("lvlPop"); if (pop){ pop.remove(); return; }
   pop = document.createElement("div"); pop.id = "lvlPop"; pop.className = "lvlpop";
   const cur = cfg.custom ? -1 : cfg.lv;
-  pop.innerHTML = `<label class="lprest"><input type="checkbox" id="lpRests" ${cfg.restMode === "lots" ? "checked" : ""}> 🤫 <b>Lots of rests</b> (3–4 notes in two bars, any level)</label>` + LEVELS.map((L, i) => `${!i || tierOf(i) !== tierOf(i - 1) ? `<h4>${tierOf(i)}</h4>` : ""}<div class="lprow"><span>${i + 1}. ${esc(L.n)}</span>${[0,1,2].map(j => { const k = i*3 + j, S = SUBS[k]; return `<button type="button" data-lv="${k}" class="${k === cur ? "on" : ""}" title="${esc(S.id + " " + S.stage)}">${S.id}${cleared(k) ? " ✓" : ""}<small>${esc(S.stage)}</small></button>`; }).join("")}</div>`).join("") + `<div class="lprow"><span>Your own level</span><button type="button" data-lv="custom" class="${cur < 0 ? "on" : ""}">⚙ Builder</button></div>`;
+  pop.innerHTML = `<label class="lprest"><input type="checkbox" id="lpRests" ${cfg.restMode === "lots" ? "checked" : ""}> 🤫 <b>Lots of rests</b> (3–4 notes in two bars, any level)</label>` + LEVELS.map((L, i) => `${!i || tierOf(i) !== tierOf(i - 1) ? `<h4>${tierOf(i)}</h4>` : ""}<div class="lprow"><span>${i + 1}. ${esc(L.n)}</span>${[0,1,2,3].map(j => { const k = subIdx(i, j), S = SUBS[k]; return `<button type="button" data-lv="${k}" class="${k === cur ? "on" : ""}" title="${esc(S.id + " " + S.stage)}">${S.id}${cleared(k) ? " ✓" : ""}<small>${esc(S.stage)}</small></button>`; }).join("")}</div>`).join("") + `<div class="lprow"><span>Your own level</span><button type="button" data-lv="custom" class="${cur < 0 ? "on" : ""}">⚙ Builder</button></div>`;
   document.body.appendChild(pop);
   const r = sel.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(520, vw - 16);
   pop.style.width = w + "px"; pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + "px"; pop.style.top = (r.bottom + 6) + "px"; pop.style.maxHeight = (window.innerHeight - r.bottom - 16) + "px";

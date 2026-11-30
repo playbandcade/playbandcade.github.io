@@ -351,7 +351,7 @@ function genBar(cfg, r, isFirst, isLast){
       let opts = ids.filter(id => canStart(cfg.ts, V[id].len, pos, T.len - endLen, V[id].any) && !(V[id].rest && (lastRest || (isFirst && pos === 0))));
       if (!opts.length && tries > 20) opts = (cfg.ts === "6/8" ? ["dq","q8","e3"] : ["q","e"]).filter(id => canStart(cfg.ts, V[id].len, pos, T.len - endLen));   /* custom mixes that can't fill a bar: top up with basics */
       if (!opts.length){ ok = false; break; }
-      const id = pickW(opts, opts.map(o => V[o].w * (o === cfg.focus ? (cfg.focusW || 1.6) : 1)), r);
+      const id = pickW(opts, opts.map(o => V[o].w * (o === cfg.focus || (cfg.tier >= 2 && cfg.must && cfg.must.includes(o)) ? (cfg.focusW || 1.6) : 1)), r);
       const cs = V[id].cells[Math.floor(r()*V[id].cells.length)];
       cells.push({id, t:cs, len:V[id].len, start:pos}); pos += V[id].len; lastRest = !!V[id].rest;
     }
@@ -392,7 +392,7 @@ function genLine(cfg, r, opts = {}){
   for (let t = 0; t < 60; t++){
     const cellBars = [];
     for (let b = 0; b < bars; b++) cellBars.push(genBar(cfg, r, b === 0, b === bars - 1));
-    if (cfg.restMode === "lots") restify(cellBars, cfg, r);
+    if (cfg.restMode === "lots" || (cfg.tierRests && !cfg.custom)) restify(cellBars, cfg, r);
     const all = cellBars.flat();
     if (cfg.focus && vocab(cfg.ts)[cfg.focus] && !all.some(c => c.id === cfg.focus) && t < 50) continue;
     if (cfg.must && bars >= 2 && t < 50 && cfg.must.some(id => cfg.rhythms.includes(id) && vocab(cfg.ts)[id] && !all.some(c => c.id === id))) continue;   /* the level's promised figures all appear */
@@ -585,7 +585,7 @@ function genDuet1(cfg, r){
     const ev = cellsToEvents(cells);
     let prev = null;
     ev.forEach(e => { if (e.rest) return;
-      const a = soundingAt(A, bi, e.start) || lineNotes({bars:[bar]})[0];
+      const a = soundingAt(A, bi, e.start) || lineNotes({bars:[bar]})[0] || lineNotes(A)[0] || {deg:1};   /* v3.40: Expert can rest a whole bar of A */
       const ad = a.deg, pc = ((ad - 1) % 7 + 7) % 7 + 1;
       const tones = CHORD[pc] || [1,3,5];
       const cand = [];
@@ -717,17 +717,50 @@ const LEVELS=[
 /* tiers shown in the level menu */
 const TIERS = [[0,"ROOKIE"],[5,"PRO"],[10,"EXPERT"],[15,"MASTER"],[19,"FINAL BOSS"]];
 function tierOf(i){ let t = TIERS[0][1]; TIERS.forEach(([k, n]) => { if (i >= k) t = n; }); return t; }
-/* 30 sub-levels: each level = A Learn (the new rhythm + one old one, slower, 2 bars, small range),
-   B Mix (the whole level), C Boss (4 bars, faster, markings from level 5) */
-const SUBS = LEVELS.flatMap((L, i) => {
-  const simple = L.ts !== "6/8", basic = simple ? "q" : "dq";
-  const learnR = L.focus ? [...new Set([L.focus, basic, L.focus === "qr" ? "q" : basic])] : L.rhythms.slice(0, 4);
-  return [
-    {...L, id:`${i+1}A`, stage:"Learn", n:L.n, rhythms:learnR, bars:Math.min(L.bars, 2), bpm:Math.max(56, L.bpm - 10), hi:Math.min(L.hi, L.lo + 2), leap:Math.min(L.leap, 2), marks:"none"},
-    {...L, id:`${i+1}B`, stage:"Mix", n:L.n, marks:"none"},
-    {...L, id:`${i+1}C`, stage:"Boss", n:L.n, bars:Math.max(4, L.bars), bpm:L.bpm + 8, marks: i >= 4 ? "dyn" : "none"}
-  ];
-});</script>
+/* v3.40 (30 Nov, Tyler's class feedback): FOUR tiers per level, replacing A Learn / B Mix / C Boss.
+   A Learn        = the new figure + one old one, slower, 2 bars, small range (unchanged)
+   B Intermediate = the new figure MIXED with earlier/basic figures (half notes, rests, ...) so it sounds different from Learn
+   C Hard         = everything so far (this level + earlier figures in the same metre), 4 bars, faster, markings from level 5
+   D Expert       = Hard + lots of rests (restify), same tempo
+   INDICES NEVER MOVE: A/B/C keep their old SUBS numbers (level*3 + 0/1/2) so saved levels, ?lv= links, Practice P.lv,
+   Supabase lv, cleared ids and dailyLine stay valid. Expert is appended at 60 + level. Menus use SUB_ORDER. */
+const TIER_NAMES = ["Learn", "Intermediate", "Hard", "Expert"];
+const FIG_LEN = {q:1,qr:1,e:1,er:1,h:2,hr:2,dh:3,w:4,dq:2,s:1,sy:2,ss:1,t3:1,ti:2,de:1,tm:1,  /* simple metre, beats */
+                 "68:dq":1.5,"68:q8":1.5,"68:e3":1.5,"68:dqr":1.5,"68:eq":1.5,"68:er":1.5,"68:dh":3,"68:s68":1.5,"68:dot68":1.5,"68:ti68":3,"68:hem":3,"68:tb":0};
+const BAR_LEN = {"2/4":2, "3/4":3, "4/4":4, "6/8":3};
+function figFits(id, ts){ if (id === "tb") return true; const k = ts === "6/8" ? "68:" + id : id; return FIG_LEN[k] !== undefined && FIG_LEN[k] <= BAR_LEN[ts]; }
+/* figures taught before level i in the same metre family (simple vs 6/8), in teaching order */
+function earlierFigs(i){ const six = LEVELS[i].ts === "6/8", out = [];
+  for (let k = 0; k < i; k++) if ((LEVELS[k].ts === "6/8") === six) LEVELS[k].rhythms.forEach(id => { if (!out.includes(id)) out.push(id); });
+  return out.filter(id => figFits(id, LEVELS[i].ts)); }
+function intermRhythms(L, i){
+  const six = L.ts === "6/8", basic = six ? ["dq","q8","dqr"] : ["q","qr","h"];
+  const own = L.focus ? [...new Set([L.focus, ...L.rhythms])] : L.rhythms.slice();
+  /* bring in the simple "contrast" figures + the two most recent earlier figures, so it never sounds like Learn */
+  const extra = [...basic, ...earlierFigs(i).slice(-2)].filter(id => figFits(id, L.ts));
+  return [...new Set([...own.slice(0, L.focus ? 4 : 5), ...extra])].filter(id => figFits(id, L.ts));
+}
+function hardRhythms(L, i){ return [...new Set([...L.rhythms, ...earlierFigs(i).filter(id => id !== "tb" || L.bars >= 4)])].filter(id => figFits(id, L.ts)); }
+const SUBS = (() => {
+  const abc = LEVELS.flatMap((L, i) => {
+    const simple = L.ts !== "6/8", basic = simple ? "q" : "dq";
+    const learnR = L.focus ? [...new Set([L.focus, basic, L.focus === "qr" ? "q" : basic])] : L.rhythms.slice(0, 4);
+    const hardR = [...new Set([...hardRhythms(L, i), ...intermRhythms(L, i)])], hard = {...L, id:`${i+1}C`, stage:"Hard", tier:2, level:i, n:L.n, rhythms:hardR, focusW: L.focus ? (L.must ? 3 : 2.4) : 1, bars:Math.max(4, L.bars), bpm:L.bpm + 8, marks: i >= 4 ? "dyn" : "none", tierRests:false};
+    return [
+      {...L, id:`${i+1}A`, stage:"Learn", tier:0, level:i, n:L.n, rhythms:learnR, bars:Math.min(L.bars, 2), bpm:Math.max(56, L.bpm - 10), hi:Math.min(L.hi, L.lo + 2), leap:Math.min(L.leap, 2), marks:"none", tierRests:false},
+      {...L, id:`${i+1}B`, stage:"Intermediate", tier:1, level:i, n:L.n, rhythms:intermRhythms(L, i), focusW: L.focus ? 2 : 1, bpm:Math.max(56, L.bpm - 4), marks:"none", tierRests:false},
+      hard
+    ];
+  });
+  const exp = LEVELS.map((L, i) => ({...abc[i*3 + 2], id:`${i+1}D`, stage:"Expert", tier:3, tierRests:true}));
+  return abc.concat(exp);
+})();
+function subIdx(level, tier){ return tier < 3 ? level*3 + tier : 60 + level; }
+function levelOf(i){ return i >= 60 ? i - 60 : Math.floor(i / 3); }
+function tierIdx(i){ return i >= 60 ? 3 : i % 3; }
+const SUB_ORDER = LEVELS.flatMap((L, i) => [0,1,2,3].map(t => subIdx(i, t)));
+function nextSub(i){ const p = SUB_ORDER.indexOf(i); return p < 0 || p === SUB_ORDER.length - 1 ? i : SUB_ORDER[p + 1]; }
+const LAST_SUB = SUB_ORDER[SUB_ORDER.length - 1];</script>
 <script>/* ===== Bandcade Band Room: metronome, beats and the Bandcade music styles (ported from fc/pipeline/styles.py) ===== */
 const BUS = {node:null};
 function bus(){ const c = ac(); if (!BUS.node){ BUS.node = c.createGain(); BUS.node.connect(AU.master); } BUS.node.gain.value = (cfg.musicVol ?? 60) / 100; return BUS.node; }
@@ -739,29 +772,35 @@ function chordMidis(ch, key, around){ return chordMidisOf(ch, key, cfg.scale).ma
 function rootMidi(ch, key, lo = 34){ let m = chordMidisOf(ch, key, cfg.scale)[0] - 48; while (m < lo) m += 12; return m; }
 function fifthOf(ch, key){ const t = chordMidisOf(ch, key, cfg.scale); return t[2] - t[0]; }   /* 7 for major/minor triads; never assume */
 
+/* --- v3.40 MIXER (Sound → Mixer, and the phone remote): cfg.mix = {drums, chord} switch parts of the BACKING off (the click is cfg.click).
+   Only applies while a backing bar / lead-in is being scheduled (BKG.on), so the guide, drones and arcade sounds never go quiet. */
+const BKG = {on:false};
+const mixOff = part => BKG.on && cfg.mix && cfg.mix[part] === false;
 /* --- voices (Web Audio; same recipes as the pipeline, simplified) --- */
-function v_tone(t, m, d, type, v, lp){ const c = ac(), o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(mf(m), t);
+function v_tone(t, m, d, type, v, lp){ if (mixOff("chord")) return; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(mf(m), t);
   let out = g; if (lp){ const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = lp; g.connect(f); out = f; }
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .006); g.gain.setValueAtTime(v, t + Math.max(.01, d * .6)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
   o.connect(g); out.connect(bus()); o.start(t); o.stop(t + d + .03); track(o); }
-function v_kick(t, v = .7, f0 = 140, f1 = 44, d = .22){ const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d * .6);
+function v_kick(t, v = .7, f0 = 140, f1 = 44, d = .22){ if (mixOff("drums")) return; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d * .6);
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(bus()); o.start(t); o.stop(t + d + .02); track(o); }
 let NB = null;
 function noiseBuf(){ if (NB) return NB; const c = ac(), n = c.sampleRate, b = c.createBuffer(1, n, c.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = Math.random()*2 - 1; return NB = b; }
-function v_noise(t, d, v, type = "highpass", f = 6000){ const c = ac(), s = track(c.createBufferSource()); s.buffer = noiseBuf(); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; const g = c.createGain();
+function v_noise(t, d, v, type = "highpass", f = 6000){ if (mixOff("drums")) return; const c = ac(), s = track(c.createBufferSource()); s.buffer = noiseBuf(); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; const g = c.createGain();
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(fl).connect(g).connect(bus()); s.start(t, Math.random() * .5); s.stop(t + d + .02); }
 const v_hat = (t, open, v = .16) => v_noise(t, open ? .18 : .045, v, "highpass", 7000);
 /* snare: noise + a fast falling body thump (no steady pitch, so it never rubs against the key) */
 const v_snare = (t, v = .35) => { v_noise(t, .16, v, "bandpass", 2200); v_kick(t, v * .45, 260, 150, .07); };
 const v_clap = (t, v = .3) => { [0, .011, .022].forEach(o => v_noise(t + o, .05, v, "bandpass", 1500)); v_noise(t + .03, .14, v * .6, "bandpass", 1300); };
-function v_samp(id, t, m, d, v){ const c = ac(), b = AU.buf[id]; if (!b) return; const s = track(c.createBufferSource()); s.buffer = b;
+function v_samp(id, t, m, d, v){ if (mixOff("chord")) return; const c = ac(), b = AU.buf[id]; if (!b) return; const s = track(c.createBufferSource()); s.buffer = b;
   if (SBASE[id] !== undefined && m) s.playbackRate.value = Math.pow(2, (m - SBASE[id]) / 12);
   const g = c.createGain(); g.gain.setValueAtTime(v, t); const end = t + Math.max(.08, d); g.gain.setValueAtTime(v, end - .03); g.gain.exponentialRampToValueAtTime(.0001, end + .05);
   s.connect(g).connect(bus()); s.start(t); s.stop(end + .07); }
 const v_tuba = (t, m, d, v = .55) => v_samp("tuba", t, m, d, v);
 function v_brass(t, ch, d, v = .22){ v_samp("trombone", t, ch[0], d, v); v_samp("horn", t, ch[1] + 12, d, v * .8); v_samp("trumpet", t, ch[2] + 12, d, v * .9); }
+/* sustained band chord (Harmony Director style): soft brass attack + a held organ-like pad for the whole chord */
+function v_pad(t, ch, d, v = 1){ ch.forEach(m => { v_tone(t, m, d, "triangle", .045 * v, 1800); v_tone(t, m, d, "sawtooth", .016 * v, 1000); }); v_brass(t, ch, Math.min(d * .97, 2.3), .1 * v); }
 function v_rhodes(t, m, d, v = .1){ v_tone(t, m, d, "sine", v); v_tone(t, m + 12, d * .4, "sine", v * .25); }
-function v_bdrum(t, hz, v = .5){ const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(hz * 1.5, t); o.frequency.exponentialRampToValueAtTime(hz, t + .03);
+function v_bdrum(t, hz, v = .5){ if (mixOff("drums")) return; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(hz * 1.5, t); o.frequency.exponentialRampToValueAtTime(hz, t + .03);
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g).connect(bus()); o.start(t); o.stop(t + .34); track(o); }
 
 /* --- metronome --- */
@@ -799,6 +838,7 @@ function metroBar(t0, barS, countIn){
 /* --- beats (drums only) and music (Bandcade styles) --- */
 const BACKING = {
   none:     {n:"Off", kind:"off"},
+  beatchord:{n:"Beat + chord (easiest to follow)", kind:"music"},
   rock:     {n:"Beat: Rock", kind:"beat"},
   funk:     {n:"Beat: Funk", kind:"beat"},
   march:    {n:"Beat: March (snare)", kind:"beat"},
@@ -813,7 +853,8 @@ const BACKING = {
   disco:       {n:"Music: Disco", kind:"music"}
 };
 /* one bar of backing. sub = seconds per eighth (simple) or per eighth (6/8); chords: [{start,len,chord}] for this bar */
-function backingBar(style, t0, barS, chords, key, b, nbars){
+function backingBar(style, t0, barS, chords, key, b, nbars){ BKG.on = true; try { backingBar0(style, t0, barS, chords, key, b, nbars); } finally { BKG.on = false; } }
+function backingBar0(style, t0, barS, chords, key, b, nbars){
   const T = TS[cfg.ts], compound = cfg.ts === "6/8", qs = barS / T.len;            /* seconds per quarter */
   const beats = compound ? 2 : T.n, beatS = barS / beats, e8 = compound ? beatS / 3 : beatS / 2;
   const segAt = pos => chords.find(c => pos >= c.start - 1e-9 && pos < c.start + c.len - 1e-9) || chords[0];
@@ -827,6 +868,11 @@ function backingBar(style, t0, barS, chords, key, b, nbars){
     const t = t0 + k * beatS, pos = posOf(k), ch = chordAt(pos), root = rootMidi(ch, key), voic = chordMidis(ch, key, 62), f5 = fifthOf(ch, key), hold = untilS(pos);
     const back = !compound && (k % 2 === 1), down = k === 0;
     switch (style){
+      case "beatchord": /* v3.40: plain pulse (kick on the strong beats, light snare between) + the chord held until it changes + tuba root */
+        if (compound){ if (down) v_kick(t, .72); else v_snare(t, .2); }
+        else if (T.n === 3){ if (down) v_kick(t, .72); else v_snare(t, .15); }
+        else if (k % 2 === 0) v_kick(t, down ? .75 : .5); else v_snare(t, .22);
+        if (down || startsHere(pos)){ v_pad(t, voic, hold); v_tuba(t, root, Math.min(hold * .95, 2.3), .4); } break;
       case "rock":   v_kick(t, down || k === 2 ? .75 : 0.0001); if (back || (compound && k === 1)) v_snare(t);
         for (let j = 0; j < (compound ? 3 : 2); j++) v_hat(t + j * e8, false, j ? .1 : .16);
         if (!compound && k === 2) v_kick(t + e8, .45); break;
@@ -864,7 +910,8 @@ function backingBar(style, t0, barS, chords, key, b, nbars){
   if (fill && (style === "rock" || style === "funk" || style === "march" || style === "band_arcade" || style === "drumline")){ /* little fill into the last bar's downbeat is in the next bar; here: crash on the final downbeat */ }
 }
 /* count-in / GET READY bar lead-in: a soft drum pickup on the last beat so the band "feels" the downbeat coming */
-function leadIn(style, t0, barS){ if (!style || style === "none" || !BACKING[style]) return;
+function leadIn(style, t0, barS){ BKG.on = true; try { leadIn0(style, t0, barS); } finally { BKG.on = false; } }
+function leadIn0(style, t0, barS){ if (!style || style === "none" || !BACKING[style]) return;
   const T = TS[cfg.ts], compound = cfg.ts === "6/8", beats = compound ? 2 : T.n, beatS = barS / beats, lb = t0 + (beats - 1) * beatS;
   if (style === "lofi" || style === "chip_pop" || style === "retro_quest"){ v_hat(lb, false, .08); v_hat(lb + beatS / 2, false, .1); return; }
   const n = compound ? 3 : 4; for (let j = 0; j < n; j++) v_snare(lb + j * beatS / n, .07 + j * .035); }
@@ -886,7 +933,7 @@ const pick = a => a[Math.floor(RNG() * a.length)];
 /* ---------- settings ---------- */
 const DEFAULTS = {lv:0, ...base, ...SUBS[0], view:"Bb", view2:"none", labels:"numbers", counts:true, countIn:1, c68:"six",
   guide:"band", guideTurns:false, click:true, palette:"cream", faces:"rests", snare:false, ccKind:"mix", rounds:5,
-  path:"shift", scale:"major", marks:"none", metSound:"wood", subdiv:"beat", backing:"none", musicVol:80, splits:["family","highlow","rows","sides","bday","names","chairs","three"], hows:["play","clap","buzz","count","solo"], autoHow:true, answer:"hands"};
+  path:"shift", scale:"major", marks:"none", metSound:"wood", subdiv:"beat", backing:"beatchord", musicVol:80, splits:["family","highlow","rows","sides","bday","names","chairs","three"], hows:["play","clap","buzz","count","solo"], autoHow:true, answer:"hands"};
 DEFAULTS.view = "perc"; DEFAULTS.labels = "numbers"; DEFAULTS.noteMode = "ladder";
 Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PNO","GTR","BASS","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true, climbMusic:"band_arcade"});
 DEFAULTS.faces = "off";
@@ -895,6 +942,9 @@ try { const s = JSON.parse(localStorage.getItem("bandcade-practice-v1") || "null
 if (!cfg.instAdd36){ cfg.insts = [...new Set((cfg.insts || []).concat(["PNO","GTR","BASS"]))]; cfg.instAdd36 = true; }   /* 30 Nov: piano, guitar, bass guitar added for saved bands too */
 if (cfg.c68v !== 2){ cfg.c68 = "six"; cfg.c68v = 2; }
 if (cfg.faces === "all") cfg.faces = "rests";
+/* v3.40: levels have 4 tiers (Learn / Intermediate / Hard / Expert). Same lv numbers, but the B + C settings changed, so a saved level re-reads its settings every load */
+if (!cfg.custom && SUBS[cfg.lv]){ const S = SUBS[cfg.lv]; Object.assign(cfg, {id:S.id, stage:S.stage, tier:S.tier, level:S.level, rhythms:S.rhythms.slice(), tierRests:S.tierRests, focusW:S.focusW, bars:S.bars, must:S.must, focus:S.focus}); }
+if (!cfg.bc40){ if (!cfg.backing || cfg.backing === "none") cfg.backing = "beatchord"; cfg.bc40 = true; }   /* v3.40: Beat + chord is the new default backing (Tyler 30 Nov); switch it off in Sound */
 function save(){ try { localStorage.setItem("bandcade-practice-v1", JSON.stringify(cfg)); } catch(_){} }
 
 const SPLITS = {
@@ -1212,7 +1262,7 @@ function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.
 let isBusy = false;
 function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; rmPing(); }
 
-function countShow(el, label, k, n, last, down){ el.hidden = false; el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${down ? n - i : i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">PLAY ▶</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+function countShow(el, label, k, n, last, down){ el.hidden = false; el.classList.remove("bars"); el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${down ? n - i : i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">PLAY ▶</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 /* parts: [{line, tag, inst, key, sound:true|false|fn(pass), vol}] */
 const DYNV = {p:.5, mf:.78, f:1.08};
 function bump(){ const p = $("player"); if (!p) return; p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
@@ -1230,6 +1280,7 @@ async function perform(parts, o = {}){
   const gap = o.gap || 0;
   for (let p = 0; p < passes; p++){ const bpm = Math.min(240, cfg.bpm + p * sp), q = qsOf(bpm); if (p && gap){ PS[p - 1].gapT = tt; PS[p - 1].gapBar = T.len * q; tt += gap * T.len * q; } PS.push({t:tt, qs:q, barS:T.len * q, bpm}); tt += nb * T.len * q; }
   const end = tt, wrap = $("musicWrap"); if (o.onTimes) o.onTimes(PS, start);
+  cue(end - .01, () => { const el = $("count"); if (el.classList.contains("bars")){ el.hidden = true; el.classList.remove("bars"); } });
   cue(start - .02, () => { $("count").hidden = true; if (o.memory) wrap.classList.add("mem"); if (o.onStart) o.onStart(); });
   const lead = parts.find(p => p.tag !== "sn") || parts[0];
   const bk = o.backing || cfg.backing, useBack = !o.noBacking && bk && bk !== "none" && BACKING[bk];
@@ -1246,6 +1297,8 @@ async function perform(parts, o = {}){
       const turn = o.holdGap || first.chord !== "I" ? first : {chord:"V", pat: chordPatFor("V", cfg.scale)};
       for (let g = 0; g < gap; g++){ const last = g === gap - 1; backingBar(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar, [{...(last ? turn : first), start:0, len:TS[cfg.ts].len}], lead.key || cfg.key, g, gap + 1); if (last) leadIn(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar); } }
     if (o.passMsg) cue(ps, () => o.passMsg(p, PS[p].bpm));
+    /* v3.40: the bar we're in, shown big beside Stop (Harmony Director style) */
+    if (cfg.barBig !== false && nb > 1 && !o.noBars) for (let b = 0; b < nb; b++) cue(ps + b * barS, () => { const el = $("count"); countShow(el, `BAR ${b + 1} OF ${nb}`, b, nb, false); el.classList.add("bars"); });
     parts.forEach(pt => {
       const k = concertTonicKey(pt.key || cfg.key, cfg.scale), pat = scaleOf(cfg.scale).pat;
       const insts = pt.inst === "band" ? ["flute","clarinet","trumpet","trombone","tuba"] : [pt.inst || "trumpet"];
@@ -1394,7 +1447,7 @@ function setLevel(i){ cfg = {...cfg, ...SUBS[i], lv:i, custom:false, view:"perc"
 function menu(){
   stopAll(); game = null;
   $("who").textContent = `${P.nick}${P.cls ? " · CLASS " + P.cls : ""}`;
-  $("lvl").innerHTML = LEVELS.map((L, i) => `<optgroup label="${tierOf(i)} · Level ${i + 1} · ${esc(L.n)}">${[0,1,2].map(j => { const k = i*3 + j, S = SUBS[k]; return `<option value="${k}">${S.id} ${S.stage} · ${esc(L.n)}</option>`; }).join("")}</optgroup>`).join("");
+  $("lvl").innerHTML = LEVELS.map((L, i) => `<optgroup label="${tierOf(i)} · Level ${i + 1} · ${esc(L.n)}">${[0,1,2,3].map(j => { const k = subIdx(i, j), S = SUBS[k]; return `<option value="${k}">${S.id} ${S.stage} · ${esc(L.n)}</option>`; }).join("")}</optgroup>`).join("");
   $("lvl").value = String(cfg.lv);
   $("toLb").hidden = false; $("toLb").textContent = P.cls && P.cls.length >= 4 ? "🏆 Leaderboards" : "🏅 My bests";
   if ($("restRow")) $("restRow").remove();
@@ -1466,7 +1519,7 @@ function srJudge(){
     controls(`<button class="btn good" id="dsub">✓ Submit my best: ${G.best}</button><button class="btn alt" id="nx">↻ Try again</button>`);
     $("dsub").onclick = () => endGame(`Daily challenge ${dayKey()} · best of ${G.tries} ${G.tries === 1 ? "try" : "tries"}`); $("nx").onclick = () => { G.taps = []; srDraw(); }; $("nx").focus(); return; }
   if (pass && G.kind === "marathon"){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
-    const nxt = Math.min(SUBS.length - 1, G.lvCur + 1), top = nxt === G.lvCur;
+    const nxt = nextSub(G.lvCur), top = nxt === G.lvCur;
     say(`CLEAN! +${gain}`, top ? "TOP LEVEL! Same level, faster." : `Next: ${SUBS[nxt].id} ${SUBS[nxt].stage} · ${SUBS[nxt].n}`);
     if (top) G.bpm = Math.min(240, G.bpm + 8); else { G.lvCur = nxt; srLevel(nxt); } hud(); controls(`<button class="btn" id="nx">Next: ${SUBS[G.lvCur].id} ▶</button>`); $("nx").onclick = srNew; $("nx").focus(); return; }
   if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
