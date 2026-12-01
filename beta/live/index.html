@@ -158,6 +158,7 @@ kbd{font:11px PS2,monospace;background:#2C2E3A;padding:2px 5px;border-radius:5px
 .start .press{font:clamp(14px,2vw,22px) PS2,monospace;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.2}}
 .start p{color:var(--muted);max-width:620px;margin:0}
+.privlink{color:var(--gold);white-space:nowrap}.morefoot{margin:14px 0 0;font-size:14px;color:var(--muted)}
 .spin .box{background:#20222B;border:3px solid var(--gold);border-radius:24px;padding:28px;min-width:min(760px,92vw);text-align:center;display:grid;gap:16px;justify-items:center}
 .sname{font:400 clamp(28px,4vw,52px) Lilita,sans-serif}
 .vs{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;font:400 clamp(24px,3vw,40px) Lilita,sans-serif}
@@ -473,6 +474,47 @@ body.menu-lesson .hud,body.menu-groups .hud{flex-wrap:nowrap}
 /* phone remote: a way back + honest status */
 .rpback{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#2C2E3A;color:#FFF6E4;text-decoration:none;font:700 18px Fred,sans-serif}
 .rmw header em{font:600 12px Fred,sans-serif!important;color:#E8A33D!important}.rmw header em.on{color:#3DDC84!important}.rmw header em.err{color:#F06E5A!important}
+/* 👑 KING OF THE HILL (run 9) */
+.overlay.koth{z-index:40;background:var(--bg);display:block;padding:0;overflow:auto;color:var(--ink);font-family:Fred,sans-serif}
+.koth .ksetup{max-width:1180px;margin:0 auto;padding:22px 24px 40px}.koth h2{font:400 clamp(26px,3vw,42px) Lilita,sans-serif;color:var(--gold);margin:0 64px 6px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.koth h4{margin:14px 0 6px;font:11px PS2,monospace;color:var(--gold)}.kcrown{width:1.15em;height:.9em;vertical-align:-.05em}
+.kintro{font-size:18px;line-height:1.45;margin:4px 0 8px;max-width:980px}.klv{font-size:17px;margin:0 0 4px}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px}@media(max-width:820px){.kgrid{grid-template-columns:minmax(0,1fr)}}
+.kseg{display:flex;flex-wrap:wrap;gap:6px}.kseg button{font:13px PS2,monospace;min-width:48px;min-height:46px;border-radius:12px;border:2px solid var(--panel2);background:var(--panel);color:var(--ink);cursor:pointer}.kseg button[aria-pressed=true]{background:var(--gold);color:#181A22;border-color:var(--gold)}
+.knames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}.knames label{display:flex;align-items:center;gap:6px;min-width:0}.knames span{font:10px PS2,monospace;color:var(--muted);min-width:30px}
+.knames input{flex:1;min-width:0;font:600 17px Fred,sans-serif;padding:8px 10px;border-radius:10px;border:2px solid var(--panel2);background:var(--panel);color:var(--ink)}
+.koth .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.koth .mm{display:flex;gap:8px;align-items:center;font-size:16px;margin:6px 0}.koth .mm input{width:22px;height:22px;accent-color:var(--gold)}.koth .prow{display:flex;gap:8px;align-items:center;margin-top:6px}.koth select{font:16px Fred,sans-serif;padding:6px;border-radius:8px;max-width:100%}
+.kprev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:8px 12px;margin:8px 0}.kprev>div{display:flex;align-items:center;gap:6px;min-width:0}.kprev span{font:10px PS2,monospace;color:var(--muted)}.kprev svg{width:100%;height:auto;max-height:70px;display:block}
+.kgo{margin-top:18px}.kgo .btn{font-size:26px;min-height:62px;padding:10px 34px}.kerr{color:var(--coral);font-size:17px;min-height:1em}
+.kgame{display:flex;flex-direction:column;height:100vh;padding:8px 14px 12px;gap:8px;box-sizing:border-box}
+.khud{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font:12px PS2,monospace;color:var(--muted);padding-right:60px;min-height:44px}.khud b{color:var(--ink)}.khud .kt{font:400 26px Lilita,sans-serif;color:var(--gold)}.khud .kking b{color:var(--gold);font:400 22px Lilita,sans-serif}
+.ktempo{display:flex;align-items:center;gap:6px}.ktempo .tb{min-width:38px;min-height:38px;border-radius:10px;border:0;background:var(--panel);color:var(--ink);font:700 20px Fred,sans-serif;cursor:pointer}.ktempo b{font:14px PS2,monospace}
+.ktop{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(0,2fr) minmax(190px,.6fr);gap:12px;flex:0 0 auto;min-height:0}
+.kphase{background:var(--panel);border-radius:20px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;border:4px solid transparent}
+.kphase b{font:400 clamp(34px,4.4vw,78px)/1 Lilita,sans-serif;color:var(--gold)}.kphase span{font-size:clamp(15px,1.3vw,22px);line-height:1.25}.kphase span b{font-size:inherit;color:var(--gold)}
+.kphase.call{border-color:var(--gold)}.kphase.echo{border-color:#4FB7E8}.kphase.echo>b{color:#4FB7E8}.kphase.out{border-color:var(--coral)}.kphase.out>b{color:var(--coral)}.kphase.reset>b{color:#7BD88F}
+.klights{display:flex;gap:8px}.klights i{width:18px;height:18px;border-radius:50%;background:var(--panel2);border:2px solid var(--muted)}.klights i.big{width:24px;height:24px}.klights i.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 14px var(--hotglow)}
+.kcall{background:var(--musicbg);border:4px solid var(--edge);border-radius:22px;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;min-height:clamp(130px,24vh,290px);position:relative;min-width:0}
+.kcall.now{border-color:var(--gold);box-shadow:0 0 22px var(--hotglow)}.kcall.next{opacity:.92}.kcall.next .kcmus{opacity:.78}
+.ktag{font:12px PS2,monospace;color:var(--gold)}.kcall.next .ktag{color:var(--muted)}
+.kcmus{background:transparent;border:0;padding:0;flex:1;display:flex;align-items:center;min-height:0}.kcmus svg{width:100%;height:auto;max-height:calc(24vh - 30px);min-height:0;display:block;margin:auto}
+.kmsg{text-align:center;font:400 clamp(26px,3vw,52px)/1.15 Lilita,sans-serif}.kmsg .m2{color:var(--gold);font-size:.8em}.kmsg .m3{font:600 clamp(15px,1.4vw,24px) Fred,sans-serif;color:var(--muted)}.kco{color:var(--coral)}.kcall.msg .kcmus{display:none}
+.kctl{display:flex;flex-direction:column;gap:8px;justify-content:center}.kout{background:var(--coral)!important;color:#181A22;font-size:clamp(26px,2.6vw,44px)!important;min-height:clamp(70px,11vh,120px)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.kout small{font:600 clamp(13px,1.1vw,18px) Fred,sans-serif;margin-top:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kout.idle{opacity:.6}.kctl .btn.alt{flex:1}.kctl .hint{text-align:center}
+.kladder{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--krows,3),minmax(0,1fr));grid-auto-flow:column;gap:8px 12px}
+.kseat{position:relative;display:flex;flex-direction:row;align-items:stretch;gap:10px;min-width:0;min-height:0;background:var(--panel);border:4px solid transparent;border-radius:20px;padding:6px 10px 6px;color:var(--ink);cursor:pointer;text-align:left;font:inherit;overflow:hidden}
+.kseat.king{border-color:var(--gold);background:linear-gradient(180deg,rgba(255,196,46,.22),var(--panel) 45%)}
+.kseat.calling{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold),0 0 26px var(--hotglow)}
+.kshead{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;flex:0 0 27%}.kbadge{font:12px PS2,monospace;color:var(--muted);white-space:nowrap}.kseat.king .kbadge{color:var(--gold)}
+.kname{font:400 clamp(22px,2.3vw,46px)/1.02 Lilita,sans-serif;color:var(--ink);overflow-wrap:anywhere;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.kseat.king .kname{color:var(--gold)}
+.kcard{display:flex;flex:1;min-height:0;min-width:0;align-items:center;background:var(--musicbg);border-radius:14px;padding:2px 8px}.kcard svg{width:100%;height:100%;max-height:100%;display:block}
+.knew{display:none;position:absolute;top:4px;right:6px;font:11px PS2,monospace;background:#7BD88F;color:#181A22;border-radius:8px;padding:5px 7px;z-index:2}.kseat.newcard .knew{display:block;animation:knew .5s ease-out 3}
+.kseat.newcard{border-color:#7BD88F}.kseat.outin{border-color:var(--coral)}@keyframes knew{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+body[data-theme=light] .khud .kt,body[data-theme=light] .kphase b,body[data-theme=light] .koth h2,body[data-theme=light] .koth h4,body[data-theme=light] .ktag,body[data-theme=light] .kseat.king .kname,body[data-theme=light] .kseat.king .kbadge,body[data-theme=light] .khud .kking b,body[data-theme=light] .kmsg .m2{color:#A86A00}
+body[data-theme=light] .kphase.echo>b{color:#1C7FB0}body[data-theme=light] .kphase.reset>b{color:#2E8B57}body[data-theme=light] .kseat.king{background:linear-gradient(180deg,rgba(255,196,46,.35),var(--panel) 45%)}
+@media(max-width:820px){.kgame{height:auto;min-height:100vh}.ktop{grid-template-columns:minmax(0,1fr)}.kladder{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row;grid-auto-rows:auto}.kseat{min-height:96px}.kshead{flex-basis:34%}.kbadge{font-size:10px;white-space:normal}.kseat{padding:6px 8px;gap:6px}.kcard svg{height:auto}.khud{gap:4px 12px}.khud .kt{font-size:20px}.kcall{min-height:120px}.kprev,.knames{grid-template-columns:minmax(0,1fr)}}
+.kcard svg,.kprev svg{overflow:hidden}
+nav .nshort{display:none}@media(max-width:1500px){body.menu-lesson nav .nlong{display:none}body.menu-lesson nav .nshort{display:inline}}@media(max-width:700px){nav button{flex:1 1 30%}nav .nlong{display:none}nav .nshort{display:inline}}
+.rb.outb{display:block;width:100%;min-height:96px;margin:0 0 10px;background:#F06E5A;color:#181A22;font:400 34px Lilita,sans-serif}.rpkoth .rgrid .rb{min-height:50px;font-size:15px}
 </style>
 </head>
 <body>
@@ -492,11 +534,11 @@ window.addEventListener("unhandledrejection", function(e){ try { ERRS.push("prom
  <div class="newbar"><b>NEW</b> 📱&nbsp;phones&nbsp;as&nbsp;buzzers · 20&nbsp;levels&nbsp;to&nbsp;a&nbsp;FINAL&nbsp;BOSS · ties · 🖨&nbsp;PDF&nbsp;sheets&nbsp;for&nbsp;every&nbsp;section · ★&nbsp;Which&nbsp;Line&nbsp;hard&nbsp;mode</div>
  <button class="btn alt sm" id="rmJoinBtn" type="button" onclick="rmPhone('')">📲 On your phone? Use it as the remote</button>
  <a class="btn alt sm" id="emailBtn" data-use="teacher_pack" href="https://playbandcade.github.io/teachers/" target="_blank" rel="noopener">🎁 Band directors: free Band Room Pack (printable rhythm sheets)</a>
- <p>Watch the Shorts, then play them live: the Bandcade games for your whole band on the projector. Free beta, made by a band director. No logins. Settings stay on this computer; only class leaderboards and phone buzzers go online (nicknames only). We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal.</p>
+ <p>Watch the Shorts, then play them live: the Bandcade games for your whole band on the projector. Free beta, made by a band director. No logins. Settings stay on this computer; only class leaderboards and phone buzzers go online (nicknames only). We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
 </div></div>
 <header class="hud">
  <div class="logo" aria-label="Bandcade Live"><b>BAND</b><i>CADE</i><span>LIVE</span></div>
- <nav aria-label="games"><button data-m="play"><i>♪</i>PLAY IT</button><button data-m="copycat"><i>?</i>WHICH LINE?</button><button data-m="movedo"><i>⤴</i>SCALE CLIMB</button><button data-m="tune"><i>♫</i>TUNE</button></nav>
+ <nav aria-label="games"><button data-m="play"><i>♪</i>PLAY IT</button><button data-m="copycat"><i>?</i>WHICH LINE?</button><button data-m="movedo"><i>⤴</i>SCALE CLIMB</button><button data-m="tune"><i>♫</i>TUNE</button><button data-m="koth" title="King of the Hill: call + echo, one seat card each" aria-label="King of the Hill"><i>♛</i><span class="nlong">KING OF THE HILL</span><span class="nshort">KING</span></button></nav>
  <div class="hright">
   <label class="lvlpick"><span class="sr">Level</span><select id="lvlSel" aria-label="level"></select></label>
   <div class="htempo" id="hTempo" title="Tempo (beats per minute)"><button type="button" class="tb" data-hb="-1" aria-label="slower">−</button><label><i id="hQn">♩</i>=<input id="hBpm" type="number" inputmode="numeric" min="30" max="240" aria-label="tempo"></label><button type="button" class="tb" data-hb="1" aria-label="faster">+</button></div>
@@ -540,7 +582,7 @@ window.addEventListener("unhandledrejection", function(e){ try { ERRS.push("prom
 <div class="splash" id="splash" hidden></div>
 <div class="overlay spin" id="spinner" hidden><div class="box" id="spinBox"></div></div>
 <div class="overlay win" id="win" hidden><div class="box"><div class="wt">GAME OVER</div><div id="winName"></div><div id="winSub"></div><div class="row"><button class="btn" id="winNext">NEXT LEVEL ▶</button><button class="btn alt" id="winOk">PLAY AGAIN</button></div><button class="btn alt" id="winReview" type="button" hidden>🔁 Practise the tricky ones</button><button class="btn alt sm" id="winFan" type="button">🎺 End fanfare: ON</button><a class="btn alt sm packlink" data-use="teacher_pack" href="https://playbandcade.github.io/teachers/" target="_blank" rel="noopener">🎁 Free teacher pack</a></div></div>
-<dialog id="moreDlg" class="side"><div class="dlg-head"><h2>☰ More</h2><button class="btn alt" id="moreClose">Close</button></div><div id="moreBody"></div></dialog>
+<dialog id="moreDlg" class="side"><div class="dlg-head"><h2>☰ More</h2><button class="btn alt" id="moreClose">Close</button></div><div id="moreBody"></div><p class="morefoot"><a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a> · <a class="privlink" href="mailto:bandcade@gmail.com">bandcade@gmail.com</a></p></dialog>
 <dialog id="dispDlg" class="side"><div class="dlg-head"><h2>Display</h2><button class="btn alt" id="dispClose">Done</button></div><div id="dispBody"></div></dialog>
 <div class="overlay help" id="help" hidden><div class="box">
  <h2>Use it your way</h2>
@@ -550,6 +592,7 @@ window.addEventListener("unhandledrejection", function(e){ try { ERRS.push("prom
   <li>Tempo is always at the top (<b>− 82 +</b>, or type a number). <b>🖥 Music only</b> (V) hides everything but the music. Change sounds, notes and counting in <b>🔊 Sound</b> and <b>🎼 Notes + counting</b>. Everything else is optional.</li>
  </ol>
  <div class="keys"><span><kbd>Space</kbd> GO</span><span><kbd>L</kbd> listen</span><span><kbd>N</kbd> next</span><span><kbd>F</kbd> full screen</span><span><kbd>Esc</kbd> stop</span></div>
+ <p class="hint"><a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a>: what Bandcade keeps and what stays on this computer.</p>
  <button class="btn" id="helpOk">GOT IT</button>
 </div></div>
 <dialog id="dlg"><div class="dlg-head"><h2>Level builder</h2><div class="row"><button class="btn" id="dlgApply">Use these settings</button><button class="btn alt" id="dlgClose">Close</button></div></div><div id="dlgBody"></div></dialog>
@@ -1071,6 +1114,46 @@ function chordMidisOf(ch, key, scale){ const k = concertTonicKey(key, scale), P 
 function harmonizable(lines, cfg){ const T = TS[cfg.ts], names = chordsFor(cfg.scale);
   for (let b = 0; b < lines[0].bars.length; b++) for (let p = 0; p < T.len - 1e-9; p += T.beat){ const r = reqPcs(lines, b, p, T.beat); if (!names.some(n => [...r].every(pc => TRIADS[n].includes(pc)))) return false; } return true; }
 
+/* ===== KING OF THE HILL (run 9, 1 Dec): one-bar SIMILAR cards, one per seat, from the level's own figures.
+   Pool = many random one-bar fills from the level's cells (canStart rules, then normCells: rests merged/spelled, ties only where engraving needs them),
+   one entry per ATTACK pattern (what you hear). A set = a base bar + its nearest neighbours (1-2 beats different), every attack pattern different. */
+const KPOOL = {};
+function kothBeats(cells, ts){ const T = TS[ts], bu = T.beat, nb = Math.round(T.len / bu), out = Array.from({length:nb}, () => []);
+  cellsToEvents(cells).forEach(e => { if (!e.rest && !e.tc){ const b = Math.min(nb - 1, Math.floor(e.start / bu + 1e-9)); out[b].push((e.start - b * bu).toFixed(3)); } });
+  return out.map(a => a.join("/")); }
+const KOTH_TOPUP = {simple:["q","qr","e","h","er"], six:["dq","q8","e3","dqr","eq"]};
+function kothPool(cfg, ids){ const ts = cfg.ts, T = TS[ts], V = vocab(ts); ids = (ids || cellIds(cfg)).filter(id => V[id] && !V[id].meta);
+  const key = ts + "|" + ids.join(","); if (KPOOL[key]) return KPOOL[key];
+  const opts = ids.flatMap(id => V[id].cells.map(t => ({id, t, len:V[id].len, any:V[id].any})));
+  const r = mulberry(4242 + ids.length), bySig = new Map();
+  for (let k = 0; k < 2500; k++){ const cells = []; let pos = 0, ok = true;
+    while (pos < T.len - 1e-9){ const can = opts.filter(o => canStart(ts, o.len, pos, T.len, o.any)); if (!can.length){ ok = false; break; }
+      const id = can[Math.floor(r() * can.length)].id, same = can.filter(o => o.id === id), o = same[Math.floor(r() * same.length)];
+      cells.push({id:o.id, t:o.t, len:o.len, start:pos}); pos += o.len; }
+    if (!ok) continue;
+    const cs = normCells(cells, ts), ev = cellsToEvents(cs), atk = ev.filter(e => !e.rest && !e.tc);
+    if (atk.length < 2) continue;
+    const sig = atk.map(e => e.start.toFixed(3)).join(",");
+    if (!bySig.has(sig)) bySig.set(sig, {sig, beats:kothBeats(cs, ts), cells:cs, ids:new Set(cs.map(c => c.id)), rests:ev.some(e => e.rest)}); }
+  return KPOOL[key] = [...bySig.values()]; }
+function kothDist(a, b){ return a.beats.reduce((k, s, i) => k + (s !== b.beats[i] ? 1 : 0), 0); }
+/* n cards (4-10) for this level; returns [{bars:[{cells, ev}]}] (deg 1: rhythm cards) or null */
+function kothSet(cfg, n, seed){ const r = mulberry(seed | 0), six = cfg.ts === "6/8", V = vocab(cfg.ts);
+  let ids = cellIds(cfg), P0 = kothPool(cfg, ids);
+  for (const id of KOTH_TOPUP[six ? "six" : "simple"]){ if (P0.length >= n + 3) break; if (!ids.includes(id) && V[id]){ ids = ids.concat(id); P0 = kothPool(cfg, ids); } }   /* tiny Learn sets (e.g. half + quarter only): top up with basics */
+  if (P0.length < n) return null;
+  let P = P0; const foc = cfg.focus && P0.filter(x => x.ids.has(cfg.focus)); if (foc && foc.length >= n + 3) P = foc;   /* the level's NEW figure is in every card when it can be */
+  if (cfg.tierRests){ const R = P.filter(x => x.rests); if (R.length >= n + 3) P = R; }   /* Expert: count the rests */
+  const shuf = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let best = null;
+  for (let t = 0; t < 40; t++){ const base = P[Math.floor(r() * P.length)], by = {};
+    P.forEach(x => { if (x !== base){ const d = kothDist(base, x); (by[d] = by[d] || []).push(x); } });
+    const order = Object.keys(by).map(Number).sort((a, b) => a - b).flatMap(d => shuf(by[d])), pick = [base, ...order.slice(0, n - 1)];
+    if (pick.length < n) continue;
+    const near = pick.filter(x => kothDist(base, x) <= 2).length; if (!best || near > best.near) best = {pick, near}; if (near === n) break; }
+  if (!best) return null;
+  return shuf(best.pick.slice()).map(x => { const cells = x.cells.map(c => ({...c})), ev = cellsToEvents(cells); ev.forEach(e => { if (!e.rest) e.deg = 1; }); return {dyn:[], bars:[{cells, ev}]}; }); }
+
 /* ===== Sight-reading melodies by band grade (print pack "With notes", v3.45, Tyler 1 Dec) =====
    The rhythm comes from the level (genLine); this file only chooses the pitches, as scale degrees (core convention:
    1 = do, 0 = ti below, -2 = sol below, 8 = do above) plus e.alt (+1 raised / -1 lowered) for chromatic notes.
@@ -1567,6 +1650,9 @@ async function sbBoard(cls, period, o = {}){
   Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, o.top || 10));
   Object.defineProperty(out, "hiddenNames", {value: hid, enumerable: false}); return out; }
 async function sbRpc(fn, args){ return sbFetch("rpc/" + fn, {method:"POST", body: JSON.stringify(args)}); }
+/* WORLD board (practice): insert via validated RPC (returns "ok" | "dup" | an error word) + top-N read RPC. Generated names only; see supabase_world.sql. */
+async function sbWorldPost(row){ const r = await sbRpc("bandcade_world", {p: row}); if (r !== "ok" && r !== "dup") throw new Error("world: " + r); return r; }
+async function sbWorldBoard(game, lv, period, day, n = 10){ return sbRpc("bandcade_world_board", {p_game: game, p_lv: String(lv), p_period: period, p_day: day, p_n: n}); }
 function newClassCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 /* Realtime broadcast for phone buzzers (Supabase Realtime, public channel "bz-CODE"; nothing is stored). Tiny Phoenix client, no library. */
 function rtRoom(code, onMsg, onStatus, prefix = "bz-"){
@@ -1587,7 +1673,7 @@ function rtRoom(code, onMsg, onStatus, prefix = "bz-"){
 function newRoomCode(n = 4){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < n; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 /* v3.41: automatic error report (one per page load, no personal data: the error text, page and browser only) so phone-only bugs can be seen */
 function reportErr(){ try { if (reportErr.sent || !window.ERRS || !ERRS.length || !/^https?:/.test(location.protocol)) return; reportErr.sent = true;
-  setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").slice(0, 1500), contact: null, page: (location.pathname + location.search).slice(0, 80) + " · " + navigator.userAgent.slice(0, 160)})}).catch(() => {}); }, 1500); } catch(_){} }
+  setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").replace(/\?[^\s:)]*/g, "").slice(0, 1500), contact: null, page: location.pathname.slice(0, 80) + " · " + navigator.userAgent.slice(0, 160)})}).catch(() => {}); }, 1500); } catch(_){} }
 if (window.ERRS && ERRS.length) reportErr();
 </script>
 <script>/* QR code (byte mode, error correction M, versions 1-10, auto mask): returns a boolean matrix. Follows the ISO 18004 / Nayuki reference layout. */
@@ -2021,7 +2107,7 @@ function jingle(kind, tonic, style){ if (cfg.sfx === false) return;   /* "Game s
   else if (kind === "buzz"){ tone(t, 220, .25, "sawtooth", .12); tone(t, 330, .25, "square", .06); }
 }
 
-function stopAll(){ const mw = $("musicWrap"); if (mw) mw.classList.remove("mem"); AU.cues = []; cancelAnimationFrame(AU.raf); AU.srcs.slice().forEach(s => { try { s.stop(); } catch(_){} }); AU.srcs = []; document.querySelectorAll(".ev.hot,.beam.hot").forEach(e => e.classList.remove("hot")); $("count").hidden = true; busy(false); }
+function stopAll(){ if (typeof KO !== "undefined" && KO.run && !KO.inStop) kHalt(false); const mw = $("musicWrap"); if (mw) mw.classList.remove("mem"); AU.cues = []; cancelAnimationFrame(AU.raf); AU.srcs.slice().forEach(s => { try { s.stop(); } catch(_){} }); AU.srcs = []; document.querySelectorAll(".ev.hot,.beam.hot").forEach(e => e.classList.remove("hot")); $("count").hidden = true; busy(false); }
 function cue(t, fn){ AU.cues.push({t, fn}); }
 function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.t); while (AU.cues.length && AU.cues[0].t <= now + .01){ AU.cues.shift().fn(); } if (AU.cues.length) AU.raf = requestAnimationFrame(loop); }
 let isBusy = false;
@@ -3081,7 +3167,7 @@ const confirmDel = {armed:false};
 function updClassBtn(){ const b = $("clsBtn"); if (b) b.innerHTML = `👥<span>${esc(classLabel())}</span>`; }
 
 /* ---------- wiring ---------- */
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => { if (WU.on) wuStop(); if (TMET.on) tmetToggle(false); mode = b.dataset.m === "play" ? PLAY_STYLES[cfg.playStyle || "together"].m : b.dataset.m; newGame(); });
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { if (WU.on) wuStop(); if (window.KO && KO.open) kClose(); if (TMET.on) tmetToggle(false); mode = b.dataset.m === "play" ? PLAY_STYLES[cfg.playStyle || "together"].m : b.dataset.m; newGame(); });
 document.addEventListener("fullscreenchange", () => { document.body.classList.toggle("fs", !!document.fullscreenElement); if (!isBusy) draw(); });
 document.addEventListener("click", e => { ["sndPop","musPop"].forEach(id => { const p = $(id); if (p && p.open && !p.contains(e.target)) p.open = false; }); });
 $("gear").onclick = () => { buildDialog(); $("dlg").showModal(); };
@@ -3244,15 +3330,16 @@ function remPanel(){
 }
 
 /* ---------- 📲 phone remote: the director's phone joins this screen (private 6-letter code) and presses the buttons from anywhere in the room ---------- */
-const RM_MODES = [["play","PLAY IT"],["copycat","WHICH LINE?"],["movedo","SCALE CLIMB"],["tune","TUNE"]];
+const RM_MODES = [["play","PLAY IT"],["copycat","WHICH LINE?"],["movedo","SCALE CLIMB"],["tune","TUNE"],["koth","KING OF THE HILL"]];
 function rmBtns(){ const out = [], keys = new Set(); const ctl = $("ctl"); if (!ctl) return out;
   ctl.querySelectorAll("button").forEach(b => { if (b.hidden || b.closest("[hidden]") || !b.offsetParent && b.id !== "stop") return;
     const k = b.id ? "#" + b.id : b.dataset.tj != null ? `[data-tj="${b.dataset.tj}"]` : b.dataset.j != null ? `[data-j="${b.dataset.j}"]` : b.dataset.tg ? `[data-tg="${b.dataset.tg}"]` : b.dataset.tr ? `[data-tr="${b.dataset.tr}"]` : null;
     if (!k) return; keys.add(k); out.push({k, t: b.textContent.replace(/\s+/g, " ").trim().slice(0, 40), d: b.disabled, p: b.classList.contains("good") || (b.classList.contains("btn") && !b.classList.contains("alt") && !b.classList.contains("stop")), g: !!b.closest(".judge"), fix: !!b.dataset.tr}); });
   /* end screen (fanfare) + warm-up bar buttons go to the phone too (Tyler 30 Nov) */
   [["win", "w"], ["wubar", "wu"]].forEach(([box, f]) => { const el = $(box); if (!el || el.hidden) return; el.querySelectorAll("button[id]").forEach(b => { if (b.hidden) return; const k = "#" + b.id; keys.add(k); out.push({k, t: b.textContent.replace(/\s+/g, " ").trim().slice(0, 40), d: b.disabled, p: !b.classList.contains("alt") && !b.classList.contains("stop"), [f]: true}); }); });
+  if (typeof kRmBtns === "function") kRmBtns(out, keys);   /* 👑 King of the Hill: OUT etc. */
   RM.keys = keys; return out; }
-function rmEl(k){ for (const id of ["ctl", "win", "wubar"]){ const box = $(id); if (!box || (id !== "ctl" && box.hidden)) continue; const el = box.querySelector(k); if (el) return el; } return null; }
+function rmEl(k){ for (const id of ["ctl", "win", "wubar", "koth"]){ const box = $(id); if (!box || (id !== "ctl" && box.hidden)) continue; const el = box.querySelector(k); if (el) return el; } return null; }
 function newRhythm(){ const g = $("tnew") || $("newline") || $("ccnext") || $("duetnew") || $("mdnew"); if (g && !g.disabled) g.click(); }
 /* v3.40 (Tyler 30 Nov: "ALL" of them): the phone also sets level + tier, tempo, backing music, Music only, Count the rests, counting and the note */
 const RM_NOTE = [["ladder","Climb: new note each round"],["fixed","Always do"],["random","Random note each line"],["clap","No notes: clap / count"]];
@@ -3273,7 +3360,7 @@ function rmSet(p){ if (!p || typeof p !== "object") return; const k = String(p.k
   else return;
   save(); if (!isBusy){ if (fresh) newGameKeep(); else if (redraw) draw(); } rmPing(); }
 function rmState(){ if (!RM.room) return; const sel = $("lvlSel");
-  RM.room.send("ui", {cfg: rmCfg(), msg: $("msg").textContent, sub: $("sub").textContent, mode, busy: isBusy, win: $("win").hidden ? "" : [$("winName").textContent, $("winSub").textContent].filter(Boolean).join(" · "), wu: WU.on ? (WU.paused ? "paused" : "on") : "", btns: rmBtns(), lv: sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "", rem: remList(), modes: RM_MODES, started: $("start").hidden}); }
+  RM.room.send("ui", {cfg: rmCfg(), msg: $("msg").textContent, sub: $("sub").textContent, mode: window.KO && KO.open ? "koth" : mode, busy: isBusy, win: $("win").hidden ? "" : [$("winName").textContent, $("winSub").textContent].filter(Boolean).join(" · "), wu: WU.on ? (WU.paused ? "paused" : "on") : "", btns: rmBtns(), lv: sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "", rem: remList(), modes: RM_MODES, started: $("start").hidden}); }
 function rmCount(){ const now = Date.now(); let n = 0; RM.phones.forEach(t => { if (now - t < 40000) n++; }); return n; }
 function rmChip(){ const b = $("rmBtn"); if (!b) return; const n = rmCount(); b.classList.toggle("live", !!RM.room); b.innerHTML = RM.room ? `📲<span>${n ? "Remote on" : "Remote: waiting"}</span>` : `📲<span>Remote</span>`; }
 function rmStart(){ if (RM.room) return; RM.code = cfg.rmCode || (cfg.rmCode = newRoomCode(6)); save();
@@ -3327,7 +3414,7 @@ function rmPhone(code0){
     $("rpGo").onclick = () => join($("rpCode").value); $("rpCode").onkeydown = e => { if (e.key === "Enter") join($("rpCode").value); }; };
   const paint = () => { const p = last; if (!p) return;
     if (!p.started){ main.innerHTML = `<p class="rpwait">Connected! Now press <b>DARK</b> or <b>LIGHT MODE</b> once on the projector (it needs one click to turn the sound on).</p>`; return; }
-    const B = p.btns || [], winB = B.filter(b => b.w), wuB = B.filter(b => b.wu), play = B.filter(b => !b.g && !b.w && !b.wu), grade = B.filter(b => b.g && !b.fix), fix = B.filter(b => b.fix);
+    const B = p.btns || [], winB = B.filter(b => b.w), wuB = B.filter(b => b.wu), play = B.filter(b => !b.g && !b.w && !b.wu && !b.ko), koB = B.filter(b => b.ko), grade = B.filter(b => b.g && !b.fix), fix = B.filter(b => b.fix);
     const bt = b => `<button class="rb${b.p ? " pri" : ""}" data-k='${esc(b.k)}' ${b.d ? "disabled" : ""}>${esc(b.t)}</button>`;
     const c = p.cfg || null, nb = B.find(b => ["#tnew","#newline","#ccnext","#duetnew","#mdnew"].includes(b.k));
     const tog = (k, on, label, extra = "") => `<button class="rb tg${on ? " on" : ""}" data-set="${k}" data-v="${on ? 0 : 1}" ${extra}>${on ? "✓ " : ""}${label}</button>`;
@@ -3347,7 +3434,8 @@ function rmPhone(code0){
     main.innerHTML = `${nb && !p.busy ? `<button class="rb hero" data-new="1" ${nb.d ? "disabled" : ""}>🎲 NEW RHYTHM</button>` : ""}${winB.length ? `<div class="rpgrade rpwin"><h4>🏁 END SCREEN${p.win ? ": " + esc(p.win) : ""}</h4><div class="rgrid">${winB.map(bt).join("")}</div></div>` : ""}
       ${wuB.length ? `<div class="rpgrade"><h4>▶ WARM-UP${p.wu === "paused" ? " · ⏸ PAUSED" : ""}</h4><div class="rgrid">${wuB.map(bt).join("")}</div></div>` : ""}
       <div class="rpmsg"><b>${esc(p.msg)}</b><span>${esc(p.sub)}</span></div>
-      ${p.busy ? `<button class="rb stopb" data-k="#stop">■ STOP</button>` : ""}
+      ${koB.length ? `<div class="rpgrade rpkoth"><h4>👑 KING OF THE HILL</h4>${koB.filter(b => b.big).map(b => `<button class="rb outb" data-k='${esc(b.k)}'>${esc(b.t)}</button>`).join("")}<div class="rgrid">${koB.filter(b => !b.big).map(bt).join("")}</div></div>` : ""}
+      ${p.busy && p.mode !== "koth" ? `<button class="rb stopb" data-k="#stop">■ STOP</button>` : ""}
       ${grade.length || fix.length ? `<div class="rpgrade"><h4>HOW DID THEY DO?</h4><div class="rgrid">${grade.map(bt).join("")}</div>${fix.length ? `<h4>↻ AGAIN, FIX:</h4><div class="rgrid">${fix.map(bt).join("")}</div>` : ""}</div>` : ""}
       <div class="rgrid main">${play.filter(b => b.k !== "#stop" && b !== nb).map(bt).join("")}</div>${ctlHTML}
       <h4>📣 SAY IT ON THE SCREEN</h4><div class="rgrid rem"><button class="rb" data-x="ready">Ready position</button><button class="rb" data-x="rest">Rest position</button>${(p.rem || []).map((t, i) => `<button class="rb" data-ri="${i}">${esc(t)}</button>`).join("")}</div>
@@ -3478,6 +3566,156 @@ function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const G = gs.map
 
 /* v3.44: teacher pack links follow the page (beta → /beta/teachers/) */
 (function(){ try { if (/^\/beta\//.test(location.pathname)) document.querySelectorAll('[data-use="teacher_pack"]').forEach(a => a.href = "/beta/teachers/"); } catch(_){} })();
+
+/* ===== 👑 KING OF THE HILL (run 9, 1 Dec; Tyler's circle game, band-room version) =====
+   Seats (sections / rows / teams) on a ladder, #1 = KING. Every SEAT owns a one-bar card (all similar, all different by ear, from the CURRENT LEVEL).
+   One clock, the groove never stops: CALL bar (a team plays someone else's card, shown with no label) → ECHO bar (the owner plays it back) →
+   that team CALLS the next in the very next bar. OUT (Enter / tap a seat / phone): that team drops to the last seat, everyone below moves up
+   and gets the card of their NEW seat (the rhythm belongs to the seat). Optional RE-DEAL bar after an OUT, then the KING calls. */
+var KO = {open:false, run:false, paused:false, N:6, seatTeam:[], names:[], cards:[], nat:0, vis:[], log:[], last:null, cur:null, nextT:0, barNo:0, timer:0, forced:null, nextType:"COUNT", upcoming:null, echo:null, kingTeam:0, reign:0, best:{team:-1, n:0}, suggest:null, seed:1, planId:0};
+const K_SECTIONS = ["Flutes","Clarinets","Saxes","Trumpets","Horns","Trombones","Low brass","Percussion","Oboes + bassoons","Mallets"];
+const K_CROWN = `<svg class="kcrown" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 5l5 5 5-8 5 8 5-5-2 11H4z" fill="#FFC42E" stroke="#181A22" stroke-width="1.4" stroke-linejoin="round"/><circle cx="2" cy="4.5" r="1.8" fill="#FFC42E" stroke="#181A22"/><circle cx="12" cy="1.8" r="1.8" fill="#FFC42E" stroke="#181A22"/><circle cx="22" cy="4.5" r="1.8" fill="#FFC42E" stroke="#181A22"/></svg>`;
+const kSel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+function kN(){ return Math.max(4, Math.min(10, +cfg.kN || 6)); }
+function kNames(){ const n = kN(), a = (cfg.kNames || []).slice(0, n); for (let i = a.length; i < n; i++) a.push("Seat " + (i + 1)); return a.map((s, i) => String(s || "").trim().slice(0, 18) || "Seat " + (i + 1)); }
+function kBarS(){ const T = TS[cfg.ts]; return T.len * (cfg.ts === "6/8" ? 60 / (cfg.bpm * 1.5) : 60 / cfg.bpm); }
+function kGroove(){ const g = cfg.kGroove || (cfg.backing && cfg.backing !== "none" ? cfg.backing : "band_arcade"); return BACKING[g] ? g : "none"; }
+function kEl(){ let d = $("koth"); if (d) return d;
+  d = document.createElement("div"); d.id = "koth"; d.className = "overlay koth"; d.hidden = true; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "King of the Hill");
+  d.innerHTML = `<button type="button" class="xclose" id="kX" title="Close (Esc)" aria-label="Close">✕</button><div id="kSetup" class="ksetup"></div>
+   <div id="kGame" class="kgame" hidden>
+    <div class="khud"><b class="kt">${K_CROWN} KING OF THE HILL</b><span id="kLv"></span><span class="ktempo"><button type="button" class="tb" id="kSlow" aria-label="slower">−</button><b id="kBpm"></b><button type="button" class="tb" id="kFast" aria-label="faster">+</button></span><span class="kking">KING <b id="kKing"></b> · reign <b id="kReign">0</b></span><span class="kbest">best <b id="kBest">—</b></span></div>
+    <div class="ktop"><div class="kphase" id="kPhase"><b id="kPLab">READY</b><span id="kPSub"></span><div class="klights" id="kLights"></div></div>
+     <div class="kcall" id="kCall"><span class="ktag" id="kTag"></span><div class="music kcmus" id="kNota"></div><div class="kmsg" id="kMsg"></div></div>
+     <div class="kctl"><button type="button" class="btn kout" id="kOut">OUT! <small id="kOutWho">tap a seat</small></button><div class="row"><button type="button" class="btn alt" id="kPause">⏸ Pause</button><button type="button" class="btn alt" id="kStop">■ Stop</button></div><p class="hint">Enter = OUT · 1–9, 0 = seat · Space = pause</p></div></div>
+    <div class="kladder" id="kLadder"></div></div>`;
+  document.body.appendChild(d);
+  $("kX").onclick = kClose; $("kOut").onclick = () => { if (KO.suggest !== null) kOutSeat(KO.suggest, "btn"); };
+  $("kPause").onclick = kPauseToggle; $("kStop").onclick = () => kHalt(true);
+  $("kSlow").onclick = () => kTempo(-4); $("kFast").onclick = () => kTempo(4);
+  return d; }
+function kTempo(d){ cfg.bpm = Math.max(30, Math.min(240, cfg.bpm + d)); save(); try { hdrSync(); } catch(_){} const b = $("kBpm"); if (b) b.textContent = (cfg.ts === "6/8" ? "♩. " : "♩ ") + cfg.bpm; }
+function kOpen(){ if (WU.on) wuStop(); if (typeof TMET !== "undefined" && TMET.on) tmetToggle(false); stopAll(); kEl(); KO.open = true; $("koth").hidden = false; kSetup(); kNav(); rmPing(); }
+function kClose(){ if (KO.run) kHalt(false); KO.open = false; if ($("koth")) $("koth").hidden = true; kNav(); rmPing(); }
+function kNav(){ document.querySelectorAll("nav button").forEach(b => { if (KO.open) b.setAttribute("aria-pressed", b.dataset.m === "koth"); else if (b.dataset.m === "koth") b.setAttribute("aria-pressed", "false"); }); if (!KO.open) try { draw(); } catch(_){} }
+function kCardSvg(L, tag, counts, seat){ const sv = [cfg.labels, cfg.counts, cfg.faces]; cfg.labels = "none"; cfg.counts = !!counts; if (seat) cfg.faces = "off";
+  try { const svg = renderMusic([{line:L, view:"perc", key:cfg.key, tag}], {per:1, natMin: seat ? KO.nat : 0, crop:true});
+    /* seat cards: every card has the same metre (shown on the CALL card), so drop the clef + time signature and give the notes the room */
+    if (!seat) return svg; const m = svg.match(/^<svg viewBox="0 ([-\d.]+) ([\d.]+) ([\d.]+)"([^>]*)>([\s\S]*)<\/svg>$/); if (!m) return svg;
+    const x = 40 + 5.9 * SP, w = +m[2] - x, id = "kcl-" + tag;
+    return `<svg viewBox="${x} ${m[1]} ${w} ${m[3]}"${m[4]} preserveAspectRatio="xMidYMid meet"><defs><clipPath id="${id}"><rect x="${x}" y="${m[1]}" width="${w}" height="${m[3]}"/></clipPath></defs><g clip-path="url(#${id})">${m[5]}</g></svg>`; }
+  finally { [cfg.labels, cfg.counts, cfg.faces] = sv; } }
+const kDealKey = () => JSON.stringify([cfg.lv, cfg.custom, cfg.ts, cfg.rhythms, cfg.focus, cfg.tierRests, KO.N, KO.seed]);
+function kDeal(){ KO.dealKey = kDealKey(); KO.cards = kothSet(cfg, KO.N, KO.seed) || []; KO.nat = 0; KO.cards.forEach((L, i) => { kCardSvg(L, "kx" + i, false, true); KO.nat = Math.max(KO.nat, renderMusic.lastNat || 0); }); return KO.cards.length === KO.N; }
+function kSetup(){ $("kGame").hidden = true; const s = $("kSetup"); s.hidden = false; const n = kN(), names = kNames(), lvn = cfg.custom ? "Custom level" : subName(cfg.lv);
+  s.innerHTML = `<h2>${K_CROWN} KING OF THE HILL <small class="beta">BETA</small></h2>
+   <p class="kintro">Every seat owns a one-bar rhythm card. The <b>KING</b> (seat #1) plays someone else's card: the <b>CALL</b>. The team that owns it plays it back: the <b>ECHO</b>, then calls the next card in the very next bar. No gaps! Miss it and you're <b>OUT</b>: down to the last seat, everyone below moves up and reads the card of their new seat.</p>
+   <div class="kgrid"><div><h4>SEATS</h4><div class="kseg" id="kNseg">${[4,5,6,7,8,9,10].map(k => `<button type="button" data-kn="${k}" aria-pressed="${k === n}">${k}</button>`).join("")}</div>
+     <div class="knames">${names.map((nm, i) => `<label><span>#${i + 1}</span><input type="text" maxlength="18" data-kname="${i}" value="${esc(nm)}" aria-label="seat ${i + 1} name"></label>`).join("")}</div>
+     <div class="row"><button type="button" class="btn alt sm" id="kSec">Use section names</button><button type="button" class="btn alt sm" id="kNum">Seat 1, 2, 3…</button></div><p class="hint">Sections, rows or team names (no student names).</p></div>
+    <div><h4>CARDS</h4><p class="klv">From the level you're on: <b>${esc(lvn)}</b> · ${cfg.ts} · ${cfg.ts === "6/8" ? "♩." : "♩"} = ${cfg.bpm}</p><p class="hint">Change the level and tempo at the top of Bandcade Live. Every card is one bar, all different by ear, most only 1–2 beats apart.</p>
+     <div class="kprev music" id="kPrev"></div><div class="row"><button type="button" class="btn alt sm" id="kNew">🎲 New cards</button></div>
+     <h4>OPTIONS</h4><label class="mm"><input type="checkbox" id="kReset" ${cfg.kReset !== false ? "checked" : ""}> One RE-DEAL bar after an OUT (find your new card)</label>
+     <label class="mm"><input type="checkbox" id="kGuide" ${cfg.kGuide ? "checked" : ""}> Claves play the CALL quietly (easier)</label>
+     <label class="mm"><input type="checkbox" id="kCounts" ${cfg.kCounts ? "checked" : ""}> Counting under the CALL card</label>
+     <div class="prow">Groove ${kSel("kGrv", Object.keys(BACKING).map(k => [k, k === "none" ? "Off (click only)" : BACKING[k].n]), kGroove())}</div></div></div>
+   <div class="row kgo"><button type="button" class="btn" id="kGo">▶ START</button><button type="button" class="btn alt" id="kCancel">Close</button></div><p class="kerr" id="kErr"></p>`;
+  KO.N = n; if (!KO.seed) KO.seed = 1; kPrev();
+  s.querySelectorAll("[data-kn]").forEach(b => b.onclick = () => { kKeepNames(); cfg.kN = +b.dataset.kn; save(); kSetup(); });
+  s.querySelectorAll("[data-kname]").forEach(i => { i.oninput = kKeepNames; i.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); i.blur(); } e.stopPropagation(); }; });
+  $("kSec").onclick = () => { cfg.kNames = K_SECTIONS.slice(0, 10); save(); kSetup(); }; $("kNum").onclick = () => { cfg.kNames = []; save(); kSetup(); };
+  $("kNew").onclick = () => { KO.seed = 1 + Math.floor(Math.random() * 1e6); kPrev(); };
+  $("kReset").onchange = e => { cfg.kReset = e.target.checked; save(); }; $("kGuide").onchange = e => { cfg.kGuide = e.target.checked; save(); }; $("kCounts").onchange = e => { cfg.kCounts = e.target.checked; save(); };
+  $("kGrv").onchange = e => { cfg.kGroove = e.target.value; save(); };
+  $("kGo").onclick = kStart; $("kCancel").onclick = kClose; rmPing(); }
+function kKeepNames(){ const a = (cfg.kNames || []).slice(); document.querySelectorAll("[data-kname]").forEach(i => a[+i.dataset.kname] = i.value.slice(0, 18)); cfg.kNames = a; save(); }
+function kPrev(){ const ok = kDeal(), p = $("kPrev"); if (!p) return; $("kErr").textContent = ok ? "" : `This level can't make ${KO.N} different one-bar cards. Pick fewer seats or another level.`;
+  p.innerHTML = ok ? KO.cards.map((L, i) => `<div><span>#${i + 1}</span>${kCardSvg(L, "kp" + i, false, true)}</div>`).join("") : ""; $("kGo").disabled = !ok; }
+/* ---- game ---- */
+async function kStart(){ kKeepNames(); KO.N = kN(); KO.names = kNames(); if (KO.dealKey !== kDealKey() || KO.cards.length !== KO.N) kDeal(); if (KO.cards.length !== KO.N) return;
+  stopAll(); await loadSamples();
+  KO.seatTeam = KO.names.map((_, i) => i); KO.kingTeam = 0; KO.reign = 0; KO.best = {team:-1, n:0}; KO.log = []; KO.barNo = 0; if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  $("kSetup").hidden = true; $("kGame").hidden = false; $("kGame").style.setProperty("--krows", Math.ceil(KO.N / 2));
+  $("kLv").textContent = (cfg.custom ? "Custom" : SUBS[cfg.lv].id + " " + SUBS[cfg.lv].stage) + " · " + cfg.ts; kTempo(0);
+  const nl = cfg.ts === "6/8" ? 6 : TS[cfg.ts].n; $("kLights").innerHTML = Array.from({length:nl}, (_, i) => `<i class="${cfg.ts === "6/8" && i % 3 === 0 ? "big" : ""}"></i>`).join("");
+  kLadder(); kHud(); KO.run = true; busy(true); kBegin(.3); setMsg("👑 KING OF THE HILL", `KING: ${KO.names[KO.kingTeam]} · OUT = the team that missed`); }
+function kBegin(delay){ const c = ac(); KO.paused = false; KO.nextType = "COUNT"; KO.countLeft = KO.barNo ? 1 : 2; KO.forced = null; KO.vis = []; KO.cur = null; KO.last = null; KO.nextT = c.currentTime + delay;
+  clearInterval(KO.timer); KO.timer = setInterval(kTick, 20); kTick(); }
+function kHalt(toSetup){ if (!KO.run) return; KO.run = false; KO.paused = false; clearInterval(KO.timer); KO.vis = []; KO.inStop = true; try { stopAll(); } finally { KO.inStop = false; } busy(false);
+  if (toSetup){ const s = KO.best.team >= 0 ? ` · longest reign: ${KO.names[KO.best.team]} (${KO.best.n})` : ""; kSetup(); $("kErr").textContent = `Last game: KING ${KO.names[KO.kingTeam]}${s}`; } rmPing(); }
+function kPauseToggle(){ if (!KO.run) return; if (!KO.paused){ KO.paused = true; clearInterval(KO.timer); KO.vis = []; KO.inStop = true; try { stopAll(); } finally { KO.inStop = false; } busy(true); kPhase("paused", "PAUSED", "Space = go on (count-in, then the KING calls)"); kSuggest(null); kMsg("PAUSED"); $("kPause").textContent = "▶ Go on"; }
+  else { $("kPause").textContent = "⏸ Pause"; kBegin(.25); } rmPing(); }
+function kTick(){ if (!KO.run || KO.paused) return; const c = ac(), now = c.currentTime;
+  while (KO.nextT < now + .25){ const p = kPlan(); kSched(p, KO.nextT); KO.nextT += p.barS; }
+  KO.vis.sort((a, b) => a.t - b.t); while (KO.vis.length && KO.vis[0].t <= now + .012){ const v = KO.vis.shift(); if (!v.p.dead && KO.run && !KO.paused) try { v.fn(); } catch(e){ console.error(e); } } }
+function kPick(caller, prev){ let c = [...Array(KO.N).keys()].filter(s => s !== caller && s !== prev); if (!c.length) c = [...Array(KO.N).keys()].filter(s => s !== caller); return c[Math.floor(Math.random() * c.length)]; }
+function kPlan(){ let type = KO.forced || KO.nextType; KO.forced = null;
+  if (type === "COUNT"){ KO.countLeft--; if (KO.countLeft > 0) return {type:"COUNT", first:true}; KO.upcoming = {caller:0, target:kPick(0, null)}; KO.nextType = "CALL"; return {type, next:KO.upcoming}; }
+  if (type === "RESET"){ KO.upcoming = {caller:0, target:kPick(0, null)}; KO.nextType = "CALL"; return {type, next:KO.upcoming}; }
+  if (type === "KINGCALL"){ KO.upcoming = {caller:0, target:kPick(0, null)}; type = "CALL"; }
+  if (type === "CALL"){ const u = KO.upcoming; KO.echo = u; KO.nextType = "ECHO"; return {type, caller:u.caller, target:u.target}; }
+  const e = KO.echo; KO.upcoming = {caller:e.target, target:kPick(e.target, e.caller)}; KO.nextType = "CALL"; return {type:"ECHO", owner:e.target, caller:e.caller, next:KO.upcoming}; }
+const K_LOOP = ["I","IV","vi","IV"];   /* every chord holds do: the call/echo is played on concert do (or clapped) */
+function kSched(p, t){ const T = TS[cfg.ts], barS = kBarS(), six = cfg.ts === "6/8", nl = six ? 6 : T.n, stepS = barS / nl, qs = barS / T.len;
+  p.id = ++KO.planId; p.t = t; p.barS = barS; p.bar = KO.barNo++; KO.last = p; const n0 = AU.srcs.length, g = kGroove();
+  if (p.type === "COUNT" || p.type === "RESET"){ metroBar(t, barS, true); if (g !== "none" && (p.type === "RESET" || !p.first)) leadIn(g, t, barS); }
+  else { if (g !== "none"){ const ch = K_LOOP[p.bar % 4]; backingBar(g, t, barS, [{start:0, len:T.len, chord:ch, pat:chordPatFor(ch, cfg.scale)}], cfg.key, p.bar % 4, 1e6); }
+    if (g === "none" || cfg.click !== false) metroBar(t, barS, false);
+    if (p.type === "CALL" && cfg.kGuide) KO.cards[p.target].bars[0].ev.forEach(e => { if (!e.rest && !e.tc) playSample("claves", t + e.start * qs, 0, .2, .45); }); }
+  p.srcs = AU.srcs.slice(n0);
+  const at = (tt, fn) => KO.vis.push({t:tt, fn, p});
+  at(t, () => kEnter(p)); for (let i = 0; i < nl; i++) at(t + i * stepS, () => kBeat(p, i));
+  if (p.type === "CALL") KO.cards[p.target].bars[0].ev.forEach((e, i) => { if (e.rest) return; at(t + e.start * qs, () => { if (!p.outHit) document.querySelectorAll(`#kNota [data-k="kc-0-${i}"]`).forEach(x => x.classList.add("hot")); }); at(t + (e.start + e.dur) * qs - .03, () => document.querySelectorAll(`#kNota [data-k="kc-0-${i}"]`).forEach(x => x.classList.remove("hot"))); }); }
+function kEnter(p){ KO.cur = p; p.outHit = false; const c = ac(); KO.log.push({type:p.type, t:p.t, barS:p.barS, lag:(c.currentTime - p.t) * 1000}); if (KO.log.length > 400) KO.log.shift();
+  document.querySelectorAll(".kseat.calling").forEach(s => s.classList.remove("calling")); const tn = s => KO.names[KO.seatTeam[s]];
+  if (p.type === "COUNT"){ kPhase("count", p.first ? "READY" : "1", p.first ? "Find YOUR seat's card" : "Count-in: the KING calls first"); kSuggest(null); if (p.first) kMsg(`<div>FIND YOUR CARD</div><div class="m3">${K_CROWN} ${esc(tn(0))} calls first</div>`); else kShow(p.next.target, "next"); }
+  else if (p.type === "RESET"){ kPhase("reset", "RE-DEAL", "Moved? Find your NEW card"); kSuggest(null); kShow(p.next.target, "next"); }
+  else if (p.type === "CALL"){ kPhase("call", "CALL", `<b>${esc(tn(p.caller))}</b> plays the call!`); const s = document.querySelector(`.kseat[data-ko="${p.caller}"]`); if (s) s.classList.add("calling"); kShow(p.target, "now"); kSuggest(p.caller, true); }
+  else { KO.reign++; if (KO.reign > KO.best.n) KO.best = {team:KO.kingTeam, n:KO.reign}; kPhase("echo", "ECHO", "Whose card? Play it back, then call the next one!"); kShow(p.next.target, "next"); kSuggest(p.owner, false); kHud(); } }
+function kBeat(p, i){ document.querySelectorAll("#kLights i").forEach((e, k) => e.classList.toggle("on", k === i)); if ((p.type === "COUNT" && !p.first) && !p.outHit){ const six = cfg.ts === "6/8"; if (!six || i % 3 === 0) $("kPLab").textContent = six ? i / 3 + 1 : i + 1; } }
+function kPhase(cls, lab, sub){ $("kPhase").className = "kphase " + cls; $("kPLab").textContent = lab; $("kPSub").innerHTML = sub; }
+function kMsg(html){ $("kCall").className = "kcall msg"; $("kTag").textContent = ""; $("kNota").innerHTML = ""; $("kMsg").innerHTML = html; }
+function kShow(seat, how){ const cc = $("kCall"); cc.className = "kcall " + how; $("kMsg").innerHTML = ""; $("kTag").textContent = how === "now" ? "CALL · NOW" : "NEXT CALL · whose card is it?"; $("kNota").innerHTML = kCardSvg(KO.cards[seat], "kc", cfg.kCounts); }
+function kSuggest(seat, named){ KO.suggest = seat; const b = $("kOut"); b.classList.toggle("idle", seat === null); $("kOutWho").textContent = seat === null ? "tap a seat" : named ? KO.names[KO.seatTeam[seat]] + "?" : "the echo team?"; }
+function kHud(){ const bp = $("kBpm"); if (bp) bp.textContent = (cfg.ts === "6/8" ? "♩. " : "♩ ") + cfg.bpm; $("kKing").textContent = KO.names[KO.kingTeam]; $("kReign").textContent = KO.reign; $("kBest").textContent = KO.best.team >= 0 ? `${KO.names[KO.best.team]} (${KO.best.n})` : "—"; }
+function kLadder(moved, outSeat){ const L = $("kLadder"); L.innerHTML = KO.seatTeam.map((team, s) => `<button type="button" class="kseat${s === 0 ? " king" : ""}${moved && moved.includes(s) ? " newcard" : ""}${s === outSeat ? " outin" : ""}" data-ko="${s}" aria-label="seat ${s + 1}: ${esc(KO.names[team])} (tap = OUT)">
+   <span class="kshead"><span class="kbadge">${s === 0 ? K_CROWN + " #1 KING" : "#" + (s + 1)}</span><b class="kname">${esc(KO.names[team])}</b></span><span class="knew">NEW CARD!</span><span class="music kcard">${kCardSvg(KO.cards[s], "ks" + s, false, true)}</span></button>`).join("");
+  L.querySelectorAll(".kseat").forEach(b => b.onclick = () => { b.blur(); kOutSeat(+b.dataset.ko, "tap"); });
+  clearTimeout(KO.ncT); if (moved) KO.ncT = setTimeout(() => L.querySelectorAll(".newcard,.outin").forEach(e => e.classList.remove("newcard", "outin")), Math.max(2500, 2.2 * kBarS() * 1000)); }
+function kOutSeat(s, src){ if (!KO.run || KO.paused || !(s >= 0 && s < KO.N)) return; const c = ac(), now = c.currentTime, team = KO.seatTeam[s], wasKing = s === 0;
+  try { tone(now + .01, 150, .25, "sawtooth", .1); tone(now + .01, 110, .3, "square", .05); } catch(_){}
+  KO.seatTeam.splice(s, 1); KO.seatTeam.push(team);
+  const moved = []; for (let k = s; k < KO.N; k++) if (s < KO.N - 1) moved.push(k);
+  if (wasKing){ KO.kingTeam = KO.seatTeam[0]; KO.reign = 0; }
+  kLadder(moved, KO.N - 1); kHud();
+  if (KO.cur) KO.cur.outHit = true; document.querySelectorAll("#kNota .hot").forEach(x => x.classList.remove("hot"));
+  kSuggest(null); kPhase("out", "OUT!", `${esc(KO.names[team])} → seat ${KO.N}`);
+  kMsg(`<div><span class="kco">OUT!</span> ${esc(KO.names[team])} → seat ${KO.N}</div>${wasKing ? `<div class="m2">${K_CROWN} NEW KING: ${esc(KO.names[KO.kingTeam])}</div>` : ""}<div class="m3">${cfg.kReset !== false ? "Next bar: RE-DEAL, find your new card" : "The KING calls next bar!"}</div>`);
+  KO.forced = cfg.kReset !== false ? "RESET" : "KINGCALL";
+  const L = KO.last; if (L && L !== KO.cur && L.t > now + .004){   /* the next bar is already scheduled (look-ahead): re-plan it in place, same downbeat, no gap */
+    L.dead = true; (L.srcs || []).forEach(x => { try { x.stop(); } catch(_){} }); KO.barNo--; KO.nextT = L.t; KO.log = KO.log.filter(x => x.t !== L.t); kTick(); }
+  setMsg("👑 KING OF THE HILL", `OUT: ${KO.names[team]} · KING: ${KO.names[KO.kingTeam]}`); }
+/* phone remote: OUT (suggested team), any seat, pause, stop, start */
+function kRmBtns(out, keys){ if (!KO.open) return; const add = (k, t, o = {}) => { keys.add(k); out.push({k, t, d:false, p:!!o.p, ko:true, big:!!o.big}); };
+  if (!KO.run){ add("#kGo", "▶ START KING OF THE HILL", {p:true}); return; }
+  add("#kOut", KO.suggest === null ? "OUT!" : "OUT! " + (KO.suggest !== null && KO.cur && KO.cur.type === "CALL" ? KO.names[KO.seatTeam[KO.suggest]] : "(echo team)"), {big:true});
+  KO.seatTeam.forEach((team, s) => add(`[data-ko="${s}"]`, `#${s + 1} ${KO.names[team]}`));
+  add("#kPause", KO.paused ? "▶ Go on" : "⏸ Pause"); add("#kStop", "■ End game"); }
+(function(){ const nb = document.querySelector('nav [data-m="koth"]'); if (nb) nb.onclick = kOpen;
+  window.addEventListener("keydown", e => { if (!KO.open) return; const inField = ["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName), k = e.key;
+    if (k === "Escape"){ e.preventDefault(); e.stopImmediatePropagation(); kClose(); return; }
+    if (inField) return;
+    e.stopImmediatePropagation();
+    if (!KO.run){ if (k === "Enter" && document.activeElement === document.body){ e.preventDefault(); kStart(); } return; }
+    if (k === "Enter" || k === "o" || k === "O"){ e.preventDefault(); if (KO.suggest !== null) kOutSeat(KO.suggest, "key"); }
+    else if (/^[0-9]$/.test(k)){ e.preventDefault(); kOutSeat(k === "0" ? 9 : +k - 1, "key"); }
+    else if (k === " "){ e.preventDefault(); kPauseToggle(); }
+    else if (k === "+" || k === "="){ kTempo(4); } else if (k === "-" || k === "_"){ kTempo(-4); } }, true);
+  window.addEventListener("keyup", e => { if (KO.open && e.key === " " && !["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);   /* Space must not also "click" a focused seat button */
+  const ls = $("lvlSel"); if (ls) ls.addEventListener("change", () => setTimeout(() => { if (KO.open && !KO.run) kSetup(); }, 0));   /* level changed (header or phone) while the setup is open: new cards */
+})();
+/* v3.46: privacy links are relative (../privacy/ → /privacy/ or /beta/privacy/); opened from a file, they go to the live site */
+(function(){ try { if (!/^https?:/.test(location.protocol)) document.querySelectorAll("a[data-privacy]").forEach(a => a.href = SITE + "/privacy/"); } catch(_){} })();
 </script>
 <script>/* v3.42 ANONYMOUS USAGE COUNTS (Tyler 30 Nov: "see how much the site is used").
    Sends ONLY: event name, game id, level number, device class (phone/tablet/desktop/projector), page (live/practice), path (beta/live), app version.
@@ -3485,7 +3723,7 @@ function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const G = gs.map
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "3.46b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "3.47b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
