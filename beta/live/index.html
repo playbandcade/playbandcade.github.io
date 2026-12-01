@@ -332,7 +332,11 @@ body.wupaused #count{opacity:.45}
 .tune tr.tperc td{font:600 15px Fred,sans-serif;color:var(--muted);text-align:left;padding:4px 8px}
 #winReview{margin-top:-4px}
 .rpwin{background:#3A2A12}
-.lprest{position:sticky;top:0;z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center;padding:8px 10px;margin:0 0 6px;border-radius:10px;background:var(--panel2,#262A36);font:600 15px Fred,sans-serif;cursor:pointer}
+.lprest{position:static;display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:2px 0 0;border-radius:10px;background:var(--panel);border:2px solid transparent;cursor:pointer}.lprest:hover{border-color:var(--gold)}.lprest input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold)}.lprest span{display:grid;gap:2px}.lprest b{font:600 16px Fred,sans-serif}.lprest em{font:400 13px Fred,sans-serif;font-style:normal;color:var(--muted);line-height:1.25}
+.lvlpop h4 i{font-style:normal;color:var(--muted)}.lphint{margin:4px 0 2px;font:400 13px Fred,sans-serif;color:var(--muted);line-height:1.3}.lphint b{color:var(--ink)}
+.lprow .lpname{display:grid;grid-template-columns:184px minmax(0,1fr);align-items:center;gap:8px;min-width:0}.lprow.lpown .lpname{display:block}.lprow .lpname span{font-size:14px;line-height:1.15}.lpfig{display:block;color:var(--ink);fill:currentColor;overflow:visible;max-width:100%;height:auto}.lpfig text{font-family:Brav;font-size:40px}.lpfig .t3{text-anchor:middle}.lpfig .lpsl{opacity:.45}.lprow{border-top:1px solid rgba(127,127,127,.18);padding:5px 0}.lvlpop h4 + .lprow{border-top:0}
+body[data-theme=light] .lvlpop{box-shadow:0 10px 30px rgba(0,0,0,.2)}body[data-theme=light] .lvlpop h4{color:#A86A00}
+@media(max-width:700px){.lprow{grid-template-columns:repeat(4,1fr)}.lprow .lpname{grid-column:1/-1;grid-template-columns:172px minmax(0,1fr);gap:8px}.lprow .lpname span{font-size:15px}.lprow button{min-width:0;padding:3px 4px}.lprow.lpown{grid-template-columns:1fr auto}.lprow.lpown .lpname{grid-column:auto}}
 .codebox > div{overflow-wrap:anywhere}.codebox > div:first-child{min-width:150px}.codebox > div > b{font-size:clamp(22px,2.4vw,34px)!important}
 body[data-mode=copycat] .notes{gap:5px}body[data-mode=copycat] .notes .fam{grid-auto-flow:column;align-items:center;gap:6px;padding:2px 8px;min-width:0}body[data-mode=copycat] .notes .fam b{font-size:24px!important}body[data-mode=copycat] .notes .big{padding:2px 10px}body[data-mode=copycat] .notes .big b{font-size:26px!important}
 .cards.four .card .L{min-width:58px}.cards.four .card{padding-left:8px;padding-right:8px}
@@ -1066,6 +1070,186 @@ function harmonizeLines(lines, cfg){
 function chordMidisOf(ch, key, scale){ const k = concertTonicKey(key, scale), P = ch.pat || MAJ; return TRIADS[ch.chord].map(d => 12*4 + LSEMI[k.l] + k.a + P[d - 1] + (d < TRIAD_ROOT[ch.chord] ? 12 : 0)); }
 function harmonizable(lines, cfg){ const T = TS[cfg.ts], names = chordsFor(cfg.scale);
   for (let b = 0; b < lines[0].bars.length; b++) for (let p = 0; p < T.len - 1e-9; p += T.beat){ const r = reqPcs(lines, b, p, T.beat); if (!names.some(n => [...r].every(pc => TRIADS[n].includes(pc)))) return false; } return true; }
+
+/* ===== Sight-reading melodies by band grade (print pack "With notes", v3.45, Tyler 1 Dec) =====
+   The rhythm comes from the level (genLine); this file only chooses the pitches, as scale degrees (core convention:
+   1 = do, 0 = ti below, -2 = sol below, 8 = do above) plus e.alt (+1 raised / -1 lowered) for chromatic notes.
+   Every family page reads the SAME melody (band unison) in its own transposition (core writtenKey) and in the octave
+   that keeps every written note inside that family's range for the grade.
+
+   WRITTEN RANGES per instrument and grade (MIDI names, written pitch; C4 = middle C). Sources/assumptions: a synthesis of the
+   grade-level range guidelines publishers print for concert band (FJH / Kjos / Alfred / Wingert-Jones style charts, grades ½-5)
+   and the note ranges taught in Essential Elements / Standard of Excellence Books 1-2. They are deliberately conservative
+   (the 2nd/3rd part of a grade-X piece, not the 1st part). A page with several instruments uses the range they ALL share.
+   Mallets, piano, guitar, bass guitar have far wider ranges and never set the limit. Clarinet stays below the break
+   (written B♭4 and down) at grades ½-1. Tuba gets its own page (it reads an octave below the trombone/euphonium part). */
+const SR_GRADES = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5];
+const SR_RANGE = {          /*  ½          1          1½         2          2½         3          4          5      */
+  FL:   ["F4-F5",  "D4-F5",  "D4-A5",  "D4-C6",  "C4-D6",  "C4-F6",  "C4-A6",  "C4-C7"],   /* flute */
+  OB:   ["F4-F5",  "Eb4-F5", "D4-G5",  "C4-Bb5", "C4-C6",  "Bb3-C6", "Bb3-E6", "Bb3-F6"],  /* oboe */
+  CL:   ["C4-Bb4", "G3-Bb4", "E3-C5",  "E3-G5",  "E3-A5",  "E3-C6",  "E3-E6",  "E3-G6"],   /* B♭ clarinet: below the break to grade 1 */
+  TPT:  ["C4-C5",  "Bb3-D5", "A3-D5",  "G3-E5",  "G3-F5",  "F#3-G5", "F#3-A5", "F#3-C6"],  /* B♭ trumpet / cornet */
+  SAX:  ["C4-D5",  "C4-E5",  "C4-F5",  "C4-G5",  "Bb3-A5", "Bb3-C6", "Bb3-D6", "Bb3-F6"],  /* alto / tenor / bari sax (same written fingering range) */
+  BTC:  ["C4-G4",  "G3-C5",  "G3-D5",  "F#3-E5", "F#3-F5", "F#3-G5", "F#3-A5", "F#3-C6"],  /* baritone T.C. = euphonium part + a 9th */
+  HN:   ["F4-C5",  "D4-D5",  "C4-D5",  "C4-F5",  "Bb3-G5", "A3-G5",  "G3-A5",  "F3-Bb5"],  /* horn in F */
+  TBN:  ["Bb2-F3", "F2-Bb3", "F2-C4",  "E2-D4",  "E2-Eb4", "E2-F4",  "E2-G4",  "E2-Bb4"],  /* trombone / euphonium B.C. */
+  BSN:  ["Bb2-F3", "F2-Bb3", "Eb2-C4", "Bb1-D4", "Bb1-Eb4","Bb1-F4", "Bb1-G4", "Bb1-Bb4"], /* bassoon */
+  TUBA: ["Bb1-F2", "F1-Bb2", "F1-C3",  "E1-D3",  "E1-Eb3", "D1-F3",  "D1-G3",  "C1-Bb3"]   /* tuba */
+};
+/* print pages in "With notes" mode: view (core VIEWS transposition), who, instruments that set the range */
+const SR_PAGES = [["C","Flute · Oboe · Mallets · Piano (right hand) · Guitar",["FL","OB"]],["Bb","Clarinet · Trumpet · Tenor Sax · Baritone T.C.",["CL","TPT","SAX","BTC"]],["Eb","Alto Sax · Bari Sax",["SAX"]],["F","Horn in F",["HN"]],["bass","Trombone · Euphonium · Bassoon · Piano (left hand)",["TBN","BSN"]],["tuba","Tuba · Bass guitar",["TUBA"]]];
+const SR_VIEW = v => v === "tuba" ? "bass" : v;
+const SR_LS = [0,2,4,5,7,9,11];
+function srPickW(items, w, r){ const s = w.reduce((a, b) => a + b, 0); let x = r() * s; for (let i = 0; i < items.length; i++){ x -= w[i]; if (x <= 0) return items[i]; } return items[items.length - 1]; }
+const srMidi = s => { const m = /^([A-G])(#|b)?(-?\d)$/.exec(s); return 12*(+m[3] + 1) + SR_LS["CDEFGAB".indexOf(m[1])] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0); };
+function srGi(g){ const i = SR_GRADES.indexOf(+g); return i < 0 ? 1 : i; }
+function srRange(insts, g){ const gi = srGi(g); let lo = -1e9, hi = 1e9; insts.forEach(id => { const [a, b] = SR_RANGE[id][gi].split("-").map(srMidi); lo = Math.max(lo, a); hi = Math.min(hi, b); }); return [lo, hi]; }
+function srPageRange(view, g){ const P = SR_PAGES.find(p => p[0] === view); return P ? srRange(P[2], g) : null; }
+/* grade settings: window sizes (notes, largest first), largest leap in scale steps (2 = 3rd ... 7 = octave), concert keys,
+   step weights [unison, step, 3rd, 4th, 5th, 6th, 7th, 8ve], chromatic notes per line (max) and which kinds */
+const SR_G = {
+  0.5: {sizes:[5], leap:2, keys:["Bb","Eb"], w:[.6,5,.5], ch:0, starts:[1]},
+  1:   {sizes:[6,5], leap:2, keys:["Bb","Eb","F"], w:[.6,5,.9], ch:0, starts:[1]},
+  1.5: {sizes:[8,7,6], leap:3, keys:["Bb","Eb","F"], w:[.5,5,1.4,.6], ch:0, starts:[1,3,5]},
+  2:   {sizes:[8,7], leap:4, keys:["Bb","Eb","F","Ab"], w:[.5,5,1.6,.7,.45], ch:0, starts:[1,3,5]},
+  2.5: {sizes:[9,8], leap:5, keys:["Bb","Eb","F","Ab","C"], w:[.5,5,1.6,.8,.5,.3], ch:1, chp:.5, kinds:"basic", starts:[1,3,5]},
+  3:   {sizes:[10,9,8], leap:5, keys:["Bb","Eb","F","Ab","C"], w:[.5,5,1.7,.9,.6,.35], ch:1, chp:.85, kinds:"basic", starts:[1,3,5]},
+  4:   {sizes:[11,10,9], leap:7, keys:["Bb","Eb","F","Ab","C","Db","G"], w:[.5,5,1.8,1,.7,.45,0,.3], ch:2, chp:.9, kinds:"all", starts:[1,3,5]},
+  5:   {sizes:[12,11,10], leap:7, keys:["Bb","Eb","F","Ab","C","Db","G","Gb","D"], w:[.5,5,1.8,1,.8,.5,0,.4], ch:3, chp:.95, kinds:"all", starts:[1,3,5]}
+};
+const srG = g => SR_G[+g] || SR_G[1];
+const srPc = d => ((d - 1) % 7 + 7) % 7 + 1;
+/* written pitch of a degree (+ alteration) on a page in octave oc */
+function srPitch(concert, view, deg, alt, oc){ const p = degPitch(writtenKey(concert, SR_VIEW(view)), deg, oc, MAJ_SR); return {dia:p.dia, midi:p.midi + (alt || 0)}; }
+const MAJ_SR = [0,2,4,5,7,9,11];
+/* octave that puts degrees lo..hi inside the range (the most central one), or null */
+function srFitOct(concert, view, lo, hi, R){ let best = null, bd = 1e9;
+  for (let oc = 0; oc <= 7; oc++){ const a = srPitch(concert, view, lo, 0, oc).midi, b = srPitch(concert, view, hi, 0, oc).midi; if (a < R[0] || b > R[1]) continue; const d = Math.abs((a + b) / 2 - (R[0] + R[1]) / 2); if (d < bd){ bd = d; best = oc; } } return best; }
+/* the degree window for a sheet: the biggest window for the grade that fits EVERY page, do inside it; prefer do at the bottom */
+function srWindow(concert, g, views){ const G = srG(g), sizes = G.sizes.concat([4, 3]);
+  for (const n of sizes) for (const a of [1, 0, -1, -2, -3, -4, -5]){ const lo = a, hi = a + n - 1; if (hi < 1) continue;
+    const ocs = {}; if (views.every(v => v === "perc" || (ocs[v] = srFitOct(concert, v, lo, hi, srPageRange(v, g))) !== null)) return {lo, hi, ocs, n, fits: n >= G.sizes[G.sizes.length - 1]}; }
+  return null; }
+/* concert key for a sheet: the director's, or a random common key for the grade whose window fits every page best */
+function srPickKey(g, views, r, want){ if (want && want !== "auto") return want; const G = srG(g);
+  const ok = G.keys.filter(k => { const w = srWindow(k, g, views); return w && w.n >= G.sizes[G.sizes.length - 1]; }); const pool = ok.length ? ok : G.keys; return pool[Math.floor(r() * pool.length)]; }
+/* spelled written name of a degree (+ alt) on a page: {name:"F#", alter:+1, letter:"F"} */
+function srSpell(concert, view, deg, alt){ const k = writtenKey(concert, SR_VIEW(view)), p = degPitch(k, deg, 4, MAJ_SR), L = ((p.dia % 7) + 7) % 7, al = p.midi + (alt || 0) - (12*(Math.floor(p.dia / 7) + 1) + SR_LS[L]);
+  return {letter:LET[L], alter:al, name:LET[L] + (al > 0 ? "#".repeat(al) : "b".repeat(-al))}; }
+/* a chromatic note is only used if it reads cleanly on EVERY page: no double sharps/flats, no E#, B#, Cb, Fb */
+function srCleanChrom(concert, views, deg, alt){ return views.every(v => { if (v === "perc") return true; const s = srSpell(concert, v, deg, alt); return Math.abs(s.alter) < 2 && !["E#","B#","Cb","Fb"].includes(s.name); }); }
+const SR_WHOLE = d => [1,2,4,5,6].includes(srPc(d));   /* degree d to d+1 is a whole step in major */
+
+/* the melody: weighted walk with backtracking-by-retry. Rules (tonal mode):
+   in the window · leaps no bigger than the grade allows · never a 7th, never a tritone (fa<->ti) · a leap of a 4th or more
+   is followed by a step the other way · no two leaps the same way unless they spell a triad (do-mi-sol) · ti goes to a step ·
+   start on do (grades ½-1) or do/mi/sol · end on do, approached by step or a 3rd · long notes + downbeats lean on do/mi/sol ·
+   an arch contour (rise to a high point about 2/3 through, then fall) */
+function srWalk(notes, W, g, r, nBars){
+  const G = srG(g), n = notes.length, wts = G.w, L = G.leap;
+  const ends = [1].concat(W.hi >= 8 && +g >= 1.5 ? [8] : []);
+  for (let t = 0; t < 600; t++){
+    const end = ends.length > 1 && r() < .3 ? 8 : 1;
+    const starts = G.starts.filter(x => x >= W.lo && x <= W.hi), start = +g <= 1 || !starts.length ? 1 : srPickW(starts, starts.map(x => x === 1 ? 3 : 1), r);
+    const peakAt = .45 + r() * .3, top = Math.min(W.hi, Math.max(start, end) + Math.max(2, Math.round((W.hi - W.lo) * (.45 + r() * .35))));
+    const s = [start]; let ok = true;
+    for (let i = 1; i < n && ok; i++){
+      const prev = s[i - 1], left = n - 1 - i, d1 = i >= 2 ? prev - s[i - 2] : 0, e = notes[i];
+      const ph = i / Math.max(1, n - 1), target = ph < peakAt ? start + (top - start) * Math.sin(Math.PI / 2 * ph / peakAt) : end + (top - end) * Math.sin(Math.PI / 2 * (1 - ph) / (1 - peakAt));
+      const c = [], w = [];
+      for (let x = W.lo; x <= W.hi; x++){
+        const d = x - prev, ad = Math.abs(d);
+        if (ad > L || ad === 6 || ad > 7 || !(wts[ad] > 0)) continue;
+        if (ad >= 3 && ((srPc(prev) === 4 && srPc(x) === 7) || (srPc(prev) === 7 && srPc(x) === 4))) continue;   /* tritone */
+        if (Math.abs(d1) >= 3 && !(ad === 1 && Math.sign(d) === -Math.sign(d1))) continue;                      /* leap -> step back */
+        if (Math.abs(d1) >= 2 && ad >= 2 && Math.sign(d) === Math.sign(d1) && !(Math.abs(d1) === 2 && ad === 2 && srPc(Math.min(prev - d1, x)) === 1)) continue;   /* two leaps one way: only do-mi-sol */
+        if (srPc(prev) === 7 && ad !== 1 && i < n - 1) continue;                                                  /* ti moves by step */
+        if (ad === 0 && i >= 2 && s[i - 2] === prev) continue;                                                    /* at most 2 the same in a row */
+        if (left === 0 && x !== end) continue;
+        if (left === 0 && ad > 2) continue;                                                                       /* the last note: by step or a 3rd */
+        if (left === 1 && Math.abs(x - end) > 2) continue;
+        if (left > 1 && Math.abs(x - end) > 2 + L * (left - 1)) continue;
+        let wt = wts[ad] * (1 / (1 + .45 * Math.abs(x - target)));
+        if (left === 0 && ad === 1) wt *= 4;
+        const pc = srPc(x), strong = e && e.start < 1e-6, long = e && e.dur >= 2;
+        if ((long || strong) && [1,3,5].includes(pc)) wt *= long ? 2.2 : 1.4;
+        if (long && [4,7].includes(pc)) wt *= .4;
+        c.push(x); w.push(wt);
+      }
+      if (!c.length){ ok = false; break; }
+      s.push(srPickW(c, w, r));
+    }
+    if (!ok || s.length !== n) continue;
+    if (n >= 4 && new Set(s).size < Math.min(3, W.hi - W.lo + 1)) continue;
+    if (+g <= 1 && s.filter((x, i) => i && Math.abs(x - s[i - 1]) === 2).length > Math.max(1, Math.floor(n / 6))) continue;   /* ½-1: few leaps (only 3rds) */
+    return s;
+  }
+  return null;
+}
+/* chromatic notes (grade 2½+), replacing a weak, short, untied note between two others:
+   basic (2½-3): raised 4th (fa-fi-sol passing, mi-fi-sol, sol-fi-sol neighbour) and lowered 7th (do-te-la, ti-te-la passing)
+   all (4-5): + chromatic passing tones between any whole step (sharps going up, flats going down),
+              lower chromatic neighbours (raised), upper chromatic neighbours (lowered), ti-di-re, fa-me-re */
+function srChrom(line, notes, concert, views, g, r, W){
+  const G = srG(g); if (!G.ch) return 0; let used = 0;
+  const cands = [];
+  for (let i = 1; i < notes.length - 1; i++){
+    const a = notes[i - 1], e = notes[i], z = notes[i + 1];
+    if (e.tie || e.tc || e.dur > 1 + 1e-6 || e.start < 1e-6 || a.alt || z.alt) continue;
+    if (i >= 2 && Math.abs(a.deg - notes[i - 2].deg) >= 3) continue;   /* the note after a big leap stays the step back */
+    const A = a.deg, Z = z.deg, opts = [];
+    const add = (deg, alt, kind) => { if ((alt > 0 ? deg >= W.lo && deg < W.hi : deg > W.lo && deg <= W.hi) && srCleanChrom(concert, views, deg, alt)) opts.push({deg, alt, kind}); };
+    /* basic: fi (#4) and te (b7) */
+    if (srPc(Z) === 5 && (A === Z - 1 || A === Z - 2 || A === Z)) add(Z - 1, +1, A === Z ? "nb" : "pass");          /* fa-fi-sol, mi-fi-sol, sol-fi-sol */
+    if (srPc(Z) === 6 && (A === Z + 1 || A === Z + 2)) add(Z + 1, -1, "pass");                                      /* ti-te-la, do-te-la */
+    if (G.kinds === "all"){
+      if (Z === A + 1 && SR_WHOLE(A)) add(A, +1, "pass");                         /* do-di-re ... sharps going up */
+      if (Z === A - 1 && SR_WHOLE(Z)) add(A, -1, "pass");                         /* re-ra-do ... flats going down */
+      if (Z === A && SR_WHOLE(A - 1) && r() < .6) add(A - 1, +1, "nb");           /* lower neighbour, raised: re-di-re, sol-fi-sol, la-si-la */
+      if (Z === A && SR_WHOLE(A) && r() < .4) add(A + 1, -1, "nb");               /* upper neighbour, lowered: sol-le-sol, do-ra-do */
+      if (srPc(Z) === 2 && A === Z - 2 && srPc(A) === 7) add(Z - 1, +1, "pass");  /* ti-di-re */
+      if (srPc(Z) === 2 && A === Z + 2) add(Z + 1, -1, "pass");                   /* fa-me-re */
+    }
+    if (opts.length) cands.push({i, opts});
+  }
+  /* shuffle, take up to G.ch, never two chromatic notes next to each other */
+  for (let k = cands.length - 1; k > 0; k--){ const j = Math.floor(r() * (k + 1)); [cands[k], cands[j]] = [cands[j], cands[k]]; }
+  const taken = new Set();
+  for (const c of cands){ if (used >= G.ch) break; if (taken.has(c.i - 1) || taken.has(c.i + 1)) continue; if (r() > G.chp) continue;
+    const o = c.opts[Math.floor(r() * c.opts.length)]; notes[c.i].deg = o.deg; notes[c.i].alt = o.alt; notes[c.i].chrom = o.kind; taken.add(c.i); used++; }
+  return used;
+}
+/* atonal: random pitches in the window, leaps up to the grade's limit, ~35 % chromatic (sharp going up, flat going down) */
+function srAtonal(notes, W, g, concert, views, r){
+  const G = srG(g); let prev = Math.round((W.lo + W.hi) / 2); const s = [];
+  notes.forEach((e, i) => { const c = []; for (let x = W.lo; x <= W.hi; x++) if (Math.abs(x - prev) <= Math.max(2, G.leap) && Math.abs(x - prev) !== 6) c.push(x);
+    const x = c[Math.floor(r() * c.length)]; let alt = 0;
+    if (!e.tie && !e.tc && i && x !== prev && r() < .35){ const up = x > prev, a = up ? +1 : -1, pc = srPc(x);
+      const enh = up ? (pc === 3 || pc === 7) : (pc === 4 || pc === 1);   /* raising mi/ti or lowering fa/do = a scale note under another name */
+      if (!enh && srCleanChrom(concert, views, x, a) && (up ? x < W.hi : x > W.lo)) alt = a; }
+    s.push({deg:x, alt}); prev = x; });
+  return s;
+}
+/* accidental bookkeeping (page-independent: the same degree is the same staff line on every page):
+   e.acc = an accidental is printed (new alteration, or a natural cancelling one earlier in the bar), e.cour = courtesy accidental
+   (first time a note altered in the previous bar comes back unaltered) */
+function srMarkAcc(line){ let prev = {};
+  line.bars.forEach(b => { const mem = {}; b.ev.forEach(e => { if (e.rest) return; delete e.acc; delete e.cour; const a = e.alt || 0;
+      if (e.tc){ mem[e.deg] = a; return; }
+      if (a !== (mem[e.deg] ?? 0)) e.acc = true; else if (mem[e.deg] === undefined && prev[e.deg] && a === 0) e.cour = true;
+      mem[e.deg] = a; });
+    prev = {}; Object.keys(mem).forEach(d => { if (mem[d]) prev[d] = mem[d]; }); });
+  return line; }
+/* put a sight-reading melody on a rhythm line. o = {grade, concert, views, atonal, W}; returns the line */
+function srMelody(line, o, r){
+  const notes = attacks(line), W = o.W;
+  notes.forEach(e => { delete e.alt; delete e.chrom; });
+  if (o.atonal){ const s = srAtonal(notes, W, o.grade, o.concert, o.views, r); notes.forEach((e, i) => { e.deg = s[i].deg; if (s[i].alt) e.alt = s[i].alt; }); }
+  else { const s = srWalk(notes, W, o.grade, r, line.bars.length); if (!s) return null; notes.forEach((e, i) => e.deg = s[i]); srChrom(line, notes, o.concert, o.views, o.grade, r, W); }
+  syncTies(line); line.bars.forEach(b => b.ev.forEach(e => { if (e.tc) delete e.alt; }));
+  srMarkAcc(line); line.sr = {grade:o.grade, concert:o.concert, atonal:!!o.atonal}; return line;
+}
+const srGradeName = g => "Grade " + ({0.5:"½",1:"1",1.5:"1½",2:"2",2.5:"2½",3:"3",4:"4",5:"5"}[+g] || g);
 </script>
 <script>const base={key:"Bb", ccKind:"mix", focus:null};
 const LEVELS=[
@@ -1452,6 +1636,7 @@ let bandScore = 0, teams = [{name:"Team 1", score:0},{name:"Team 2", score:0}], 
 let state = {};      /* per-mode game state */
 let howNow = null;
 
+const REST_NAME = "🤫 Count the rests", REST_SUB = "Fewer notes, more rests: the band has to count, not copy (3–4 notes in two bars)";   /* v3.45 (Tyler 1 Dec): was "Lots of rests"; cfg.restMode stays "lots" */
 /* ---------- notation (SVG, Bravura) ---------- */
 const SP = 20, GL = {gClef:"", fClef:"", perc:"", black:"", half:"", whole:"", flat:"", sharp:"",
   rw:"", rh:"", rq:"", r8:"", r16:"", f8u:"\uE240", f8d:"\uE241", f16u:"\uE242", f16d:"\uE243", dot:"\uE1E7", nat:"\uE261",
@@ -1472,6 +1657,8 @@ function sigCount(k){ const v = KEYSIG[keyName(k)]; return v === undefined ? 0 :
 function gridStep(){ return cfg.ts === "6/8" ? .5 : 1; }
 function cntL(pos){ const l = countLabel(cfg.ts, pos); if (cfg.countStyle !== "beats") return l; return cfg.ts === "6/8" ? (l === "1" || l === "4" ? l : "") : (/^\d+$/.test(l) ? l : ""); }
 /* staves: [{line, view, key, label, tag}] sharing one bar grid. Returns svg markup. */
+/* chromatic degree labels (#4 / fi, b7 / te) for the print sight-reading lines */
+function srLabelU(deg, alt, style){ const pc = ((deg - 1) % 7 + 7) % 7 + 1; if (style === "solfege") return (alt > 0 ? {1:"di",2:"ri",4:"fi",5:"si",6:"li"} : {2:"ra",3:"me",5:"se",6:"le",7:"te"})[pc] || ""; return (alt > 0 ? "♯" : "♭") + pc; }
 function renderMusic(staves, o = {}){
   const T = TS[cfg.ts], nb = staves[0].line.bars.length;
   const rows0 = (cfg.labels !== "none" ? 1 : 0) + (cfg.counts ? 1 : 0);
@@ -1483,7 +1670,7 @@ function renderMusic(staves, o = {}){
   const accBefore = new Set(scaleOf(cfg.scale).minor || cfg.scale === "harm" ? [7] : []);
   const BL = Array.from({length:nb}, (_, b) => {
     const ts = new Set([0]); let acc = new Set();
-    staves.forEach(st => st.line.bars[b].ev.forEach(e => { const k = +e.start.toFixed(4); ts.add(k); if (!e.rest && accBefore.has(((e.deg - 1) % 7 + 7) % 7 + 1)) acc.add(k); }));
+    staves.forEach(st => st.line.bars[b].ev.forEach(e => { const k = +e.start.toFixed(4); ts.add(k); if (!e.rest && (accBefore.has(((e.deg - 1) % 7 + 7) % 7 + 1) || e.alt || e.acc || e.cour)) acc.add(k);   /* v3.45: chromatic notes (print sight-reading) get room for their accidental */ }));
     if (cfg.counts && cfg.countStyle === "full") for (let g = 0; g < T.len - 1e-6; g += gridStep()) ts.add(+g.toFixed(4));
     const arr = [...ts].sort((x, y) => x - y); arr.push(T.len);
     const cum = [0]; for (let i = 0; i + 1 < arr.length; i++) cum.push(cum[i] + Math.max(minG, (arr[i+1] - arr[i]) * qW) + (acc.has(arr[i+1]) ? 1.3*SP : 0));
@@ -1521,7 +1708,7 @@ function renderMusic(staves, o = {}){
       const perc = st.view === "perc", top = y + (perc ? 3.6 : 4.4) * SP, mid = top + 2*SP;
       const V = VIEWS[st.view], clef = perc ? "perc" : V.clef, mk = perc ? null : writtenKey(st.key, st.view), k = perc ? null : tonicKey(st.key, st.view, cfg.scale);
       const pat = scaleOf(cfg.scale).pat, nSig = perc ? 0 : sigCount(mk);
-      const oc = perc ? 0 : viewOctave(st.view, st.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);
+      const oc = perc ? 0 : st.oc ?? viewOctave(st.view, st.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);   /* st.oc: print pages pick the octave that fits the grade range */
       const yOf = dia => mid - (dia - MID[clef]) * SP / 2;
       if (st.label && s === 0) out += `<text x="${x0}" y="${top - 2.9*SP}" class="slab"${st.color ? ` style="fill:${st.color};font-size:34px;font-weight:700"` : ""}>${esc(st.label)}</text>`;
       /* staff */
@@ -1559,7 +1746,7 @@ function renderMusic(staves, o = {}){
           else if (bm){ cur = {beat, idx:[i], last:i}; groups.push(cur); } else cur = null;
         });
         const inBeam = new Map(); groups.filter(g => g.idx.length > 1).forEach(g => g.idx.forEach(i => inBeam.set(i, g)));
-        const P = ev.map(e => e.rest ? null : perc ? {dia:MID.G, y:mid} : (() => { const p = degPitch(k, e.deg, oc, pat); return {dia:p.dia, midi:p.midi, y:yOf(p.dia)}; })());
+        const P = ev.map(e => e.rest ? null : perc ? {dia:MID.G, y:mid} : (() => { const p = degPitch(k, e.deg, oc, pat); return {dia:p.dia, midi:p.midi + (e.alt || 0), y:yOf(p.dia)}; })());
         const mem = {};
         (st.line.dyn || []).filter(d => d.bar === b).forEach(d => { const fa = ev.find(e => !e.rest && !e.tc); out += `<text x="${X(fa ? fa.start : 0) - .2*SP}" y="${perc ? mid + 2.8*SP : bottom + 3.1*SP}" class="mg dyn">${GL.dyn[d.d]}</text>`; });
         /* stem direction */
@@ -1593,7 +1780,7 @@ function renderMusic(staves, o = {}){
           const head = e.tok === "w" ? GL.whole : (e.tok === "h" || e.tok === "dh") ? GL.half : GL.black;
           if (!perc){ const letter = ((p.dia % 7) + 7) % 7, alt = p.midi - (12*(Math.floor(p.dia / 7) + 1) + LSEMI[letter]);
             const exp = mem[p.dia] ?? sigAlter(nSig, letter);
-            if (alt !== exp) r += `<text x="${x - 1.25*SP}" y="${p.y}" fill="${col}" class="nh">${alt > 0 ? GL.sharp : alt < 0 ? GL.flat : GL.nat}</text>`;
+            if (alt !== exp || (e.cour && !e.tc)) r += `<text x="${x - 1.25*SP}" y="${p.y}" fill="${col}" class="nh">${alt > 0 ? GL.sharp : alt < 0 ? GL.flat : GL.nat}</text>`;
             mem[p.dia] = alt; }
           r += `<text x="${x}" y="${p.y}" fill="${col}" class="nh">${head}</text>`;
           heads.push({b, i, x, y:p.y, u, tie:!!e.tie, tc:!!e.tc, col, dia:p.dia});
@@ -1610,7 +1797,7 @@ function renderMusic(staves, o = {}){
           }
           out += `<g class="ev" data-k="${key}">${r}</g>`;
           /* rows: clear of the staff (rule 68) */
-          if (cfg.labels !== "none" && !perc && !e.tc) out += `<text x="${x + hw/2}" y="${rowY1}" class="deg" fill="${col}">${cfg.labels === "letters" ? (() => { const L0 = ((p.dia % 7) + 7) % 7, al = p.midi - (12*(Math.floor(p.dia / 7) + 1) + LSEMI[L0]); return LET[L0] + (al > 0 ? "♯" : al < 0 ? "♭" : ""); })() : degLabel(e.deg, cfg.labels, cfg.scale)}</text>${e.deg < 1 && cfg.labels === "numbers" ? `<circle cx="${x + hw/2}" cy="${rowY1 + .45*SP}" r="${.16*SP}" fill="${col}"/>` : ""}${e.deg > 7 && cfg.labels === "numbers" && false ? "" : ""}`;
+          if (cfg.labels !== "none" && !perc && !e.tc) out += `<text x="${x + hw/2}" y="${rowY1}" class="deg" fill="${col}">${cfg.labels === "letters" ? (() => { const L0 = ((p.dia % 7) + 7) % 7, al = p.midi - (12*(Math.floor(p.dia / 7) + 1) + LSEMI[L0]); return LET[L0] + (al > 0 ? "♯" : al < 0 ? "♭" : ""); })() : e.alt ? srLabelU(e.deg, e.alt, cfg.labels) : degLabel(e.deg, cfg.labels, cfg.scale)}</text>${e.deg < 1 && cfg.labels === "numbers" ? `<circle cx="${x + hw/2}" cy="${rowY1 + .45*SP}" r="${.16*SP}" fill="${col}"/>` : ""}${e.deg > 7 && cfg.labels === "numbers" && false ? "" : ""}`;
           if (cfg.counts) out += `<text x="${x + hw/2}" y="${cfg.labels !== "none" && !perc ? rowY2 : rowY1}" class="cnt${e.tc ? " rc" : ""}">${e.tc && cntL(e.start) ? "(" + cntL(e.start) + ")" : cntL(e.start)}</text>`;
         });
         if (cfg.counts && cfg.countStyle === "full"){ const on = new Set(ev.map(e => +e.start.toFixed(3)));
@@ -1957,7 +2144,7 @@ function musicPanel(){
   const sel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
   const deg = n => `${degLabel(n, "solfege", cfg.scale)} (${n})`;
   return `<h3>Notes + counting</h3>
-   <h4>RESTS</h4><label class="mm"><input type="checkbox" id="mRests" ${cfg.restMode === "lots" ? "checked" : ""}> 🤫 Lots of rests: only 3 or 4 notes in two bars (any level)</label>
+   <h4>RESTS</h4><label class="mm"><input type="checkbox" id="mRests" ${cfg.restMode === "lots" ? "checked" : ""}> <b>${esc(REST_NAME)}</b> · ${esc(REST_SUB)}. Any level.</label>
    <h4>NOTES THE BAND PLAYS</h4>${sel("mNm", [["ladder","Climb: a new note each round"],["fixed","Always do"],["random","A random note each line"],["pick","I choose the note (menu on the screen)"],["clap","No notes: clap / count"]], cfg.noteMode)}
    <div class="prow">From ${sel("mLo", [1,2,3].map(n => [n, deg(n)]), cfg.lo)} to ${sel("mHi", [3,4,5,6,8].map(n => [n, deg(n)]), cfg.hi)}</div>
    <div class="prow">${sel("mKey", ["Bb","Eb","F","Ab","C"].map(k => [k, "Concert " + keyLabel(k)]), cfg.key)}${sel("mSc", Object.keys(SCALES).map(k => [k, SCALES[k].label]), cfg.scale)}</div>
@@ -2616,52 +2803,107 @@ async function runWarmup(len, blocks){
 }
 
 /* ---------- printable sight-reading pack ---------- */
-/* PRINT / PDF (v3.22): options dialog -> printable sheet (browser Print -> Save as PDF). Grade band + teacher notes on the sheet, one page per family with the written range used, answer key with counting */
+/* PRINT / PDF (v3.22): options dialog -> printable sheet (browser Print -> Save as PDF). Grade band + teacher notes on the sheet, one page per family with the written range used, answer key with counting
+   v3.45 (Tyler 1 Dec): two modes. "Rhythm only" (default) = one-line percussion staff everyone can read (clap / count / play on one note).
+   "With notes" = sight-reading melodies by band grade ½-5 (sight.js) over the level's rhythm, one page per family in its own transposition,
+   written notes kept inside each family's grade range. Ink-light Bandcade print style (outline logo, thin gold rules that print light grey,
+   no filled blocks) + a QR to Bandcade Practice at this level. */
 const GRADE_OF = i => i < 5 ? "Grade ½–1" : i < 10 ? "Grade 1–1½" : i < 15 ? "Grade 2–2½" : i < 19 ? "Grade 3" : "Grade 3+ (challenge)";
+const SG_OF = i => i < 5 ? 1 : i < 10 ? 1.5 : i < 15 ? 2.5 : i < 19 ? 3 : 4;   /* default melody grade for a rhythm level */
 const FAM_PAGES = [["C","Flute · Oboe · Mallets · Piano (right hand) · Guitar"],["Bb","Clarinet · Trumpet · Tenor Sax · Baritone T.C."],["Eb","Alto Sax · Bari Sax"],["F","Horn in F"],["bass","Trombone · Euphonium · Bassoon · Tuba · Bass guitar · Piano (left hand)"],["perc","Percussion (snare or any drum)"]];
 function spell(dia, midi){ const L0 = ((dia % 7) + 7) % 7, al = midi - (12*(Math.floor(dia / 7) + 1) + LSEMI[L0]); return LET[L0] + (al > 0 ? "♯" : al < 0 ? "♭" : "") + Math.floor(dia / 7); }
-function writtenRange(lines, view){ if (view === "perc") return null; const k = tonicKey(cfg.key, view, cfg.scale), pat = scaleOf(cfg.scale).pat, oc = viewOctave(view, cfg.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);
-  let lo = null, hi = null; lines.forEach(L => lineNotes(L).forEach(e => { const p = degPitch(k, e.deg, oc, pat); if (!lo || p.midi < lo.midi) lo = p; if (!hi || p.midi > hi.midi) hi = p; })); return lo ? `${spell(lo.dia, lo.midi)} – ${spell(hi.dia, hi.midi)}` : null; }
+function writtenRange(lines, view, key = cfg.key, oc0 = null){ if (view === "perc") return null; const k = tonicKey(key, view, cfg.scale), pat = scaleOf(cfg.scale).pat, oc = oc0 ?? viewOctave(view, key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);
+  let lo = null, hi = null; lines.forEach(L => lineNotes(L).forEach(e => { const p0 = degPitch(k, e.deg, oc, pat), p = {dia:p0.dia, midi:p0.midi + (e.alt || 0)}; if (!lo || p.midi < lo.midi) lo = p; if (!hi || p.midi > hi.midi) hi = p; })); return lo ? `${spell(lo.dia, lo.midi)} – ${spell(hi.dia, hi.midi)}` : null; }
+const PR_KEYS = ["Bb","Eb","F","Ab","C","Db","G","Gb","D"];
 function printPack(){
-  const box = $("setupBox"), P0 = cfg.printOpts || {}, o = {n: P0.n || 8, grade: P0.grade || (cfg.custom ? "" : GRADE_OF(levelOf(cfg.lv))), band: P0.band || "", notes: P0.notes || "", parts: P0.parts || "current", counts: P0.counts ?? false, labels: P0.labels || "none", key: P0.key ?? true, src: P0.src || "new", kit: P0.kit ?? true};
-  box.innerHTML = `<h2>🖨 PRINT / PDF</h2><p>Makes a sheet you can print or save as a PDF (in the print window choose <b>Save as PDF</b>).</p>
+  const box = $("setupBox"), P0 = cfg.printOpts || {}, lv0 = cfg.custom ? 0 : levelOf(cfg.lv), o = {n: P0.n || 8, grade: P0.grade || (cfg.custom ? "" : GRADE_OF(lv0)), band: P0.band || "", notes: P0.notes || "", parts: P0.parts || "all", counts: P0.counts ?? false, labels: P0.labels || "none", key: P0.key ?? true, src: P0.src || "new", kit: P0.kit ?? true,
+    mode: P0.mode || "rhythm", sg: P0.sg ?? SG_OF(lv0), mel: P0.mel || "tonal", skey: P0.skey || "auto", klet: P0.klet ?? true};
+  if (!["all","C","Bb","Eb","F","bass","tuba"].includes(o.parts)) o.parts = "all";
+  const sel = (id, opts, v) => `<select id="${id}">${opts.map(([a, b]) => `<option value="${a}" ${String(v) === String(a) ? "selected" : ""}>${b}</option>`).join("")}</select>`;
+  box.innerHTML = `<h2>🖨 PRINT / PDF</h2><p>Makes a sheet you can print or save as a PDF (in the print window choose <b>Save as PDF</b>). Prints light: no dark blocks, fine on a black-and-white printer.</p>
     <div class="pgrid">
-     <label>Lines<select id="poN">${[4,6,8,12].map(v => `<option ${+o.n === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-     <label>Use<select id="poSrc"><option value="new" ${o.src === "new" ? "selected" : ""}>New lines at this level</option><option value="screen" ${o.src === "screen" ? "selected" : ""}>The line on screen first</option></select></label>
+     <label class="wide">What to read${sel("poMode", [["rhythm","Rhythm only: one-line staff, everyone reads the same sheet"],["notes","With notes: sight-reading melodies by grade (a page per instrument family)"]], o.mode)}</label>
+     <label class="nm">Grade of the melodies${sel("poSG", SR_GRADES.map(g => [g, srGradeName(g) + ["  (5 notes, steps + 3rds)","  (steps + 3rds, do to sol)","  (6th–octave, leaps to a 4th)","  (octave, leaps to a 5th)","  (wider, 6ths, ♯4 / ♭7)","  (wider, 6ths, ♯4 / ♭7)","  (octave leaps, chromatic)","  (wide, chromatic, more keys)"][SR_GRADES.indexOf(g)]]), o.sg)}</label>
+     <label class="nm">Melody style${sel("poMel", [["tonal","Melodic (steps, leaps that turn back, ends on do)"],["atonal","Atonal (random notes + accidentals)"]], o.mel)}</label>
+     <label class="nm">Concert key${sel("poSKey", [["auto","Auto: a common band key for the grade"]].concat(PR_KEYS.map(k => [k, "Concert " + keyLabel(k) + " major"])), o.skey)}</label>
+     <label class="nm">Parts${sel("poParts", [["all","Every family (one page each + percussion)"]].concat(SR_PAGES.map(p => [p[0], p[1]])), o.parts)}</label>
+     <label>Lines${sel("poN", [4,6,8,12].map(v => [v, v]), o.n)}</label>
+     <label>Use${sel("poSrc", [["new","New lines at this level"],["screen","The line on screen first"]], o.src)}</label>
      <label>Band / grade (printed on the sheet)<input type="text" id="poGrade" maxlength="40" value="${esc(o.grade)}" placeholder="e.g. Grade 1½ · 7th grade band"></label>
      <label>Ensemble name<input type="text" id="poBand" maxlength="40" value="${esc(o.band)}" placeholder="e.g. 7th Grade Concert Band"></label>
      <label class="wide">Notes for the players (printed under the title)<textarea id="poNotes" maxlength="400" placeholder="e.g. Count out loud first. Watch the ties in lines 5-8.">${esc(o.notes)}</textarea></label>
-     <label>Parts<select id="poParts"><option value="current" ${o.parts === "current" ? "selected" : ""}>This view only</option><option value="all" ${o.parts === "all" ? "selected" : ""}>Every family (one page each, with written ranges)</option></select></label>
-     <label>Under the notes<select id="poLab">${[["none","Nothing"],["letters","Letter names"],["numbers","Scale numbers"],["solfege","Solfège"]].map(([v, l]) => `<option value="${v}" ${o.labels === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+     <label class="nm">Under the notes${sel("poLab", [["none","Nothing"],["letters","Letter names"],["numbers","Scale numbers"],["solfege","Solfège"]], o.labels)}</label>
      <label class="ck"><input type="checkbox" id="poCnt" ${o.counts ? "checked" : ""}> Counting on the student copy</label>
      <label class="ck"><input type="checkbox" id="poKey" ${o.key ? "checked" : ""}> Answer key with counting</label>
+     <label class="ck nm"><input type="checkbox" id="poKLet" ${o.klet ? "checked" : ""}> Letter names in the answer key</label>
      <label class="ck wide"><input type="checkbox" id="poKit" ${o.kit ? "checked" : ""}> Footer: free teacher pack link + QR (for other directors who see the sheet)</label>
     </div>
-    <p class="hint">📧 Free teacher pack + new levels by email: <a href="${KIT_URL}" target="_blank" rel="noopener">bandcade.kit.com</a></p>
+    <p class="hint">Every sheet has a QR code to Bandcade Practice at this level, for practising at home. 📧 Free teacher pack + new levels by email: <a href="${KIT_URL}" target="_blank" rel="noopener">bandcade.kit.com</a></p>
     <div class="row"><button class="btn" id="poGo">Open printable sheet ▶</button><button class="btn alt" id="poClose">Cancel</button></div>`;
+  const tog = () => box.querySelectorAll(".nm").forEach(x => x.style.display = $("poMode").value === "notes" ? "" : "none"); $("poMode").onchange = tog; tog();
   $("setup").hidden = false; $("poClose").onclick = () => { $("setup").hidden = true; };
-  $("poGo").onclick = () => { const q = {n:+$("poN").value, src:$("poSrc").value, grade:$("poGrade").value.trim(), band:$("poBand").value.trim(), notes:$("poNotes").value.trim(), parts:$("poParts").value, labels:$("poLab").value, counts:$("poCnt").checked, key:$("poKey").checked, kit:$("poKit").checked};
+  $("poGo").onclick = () => { const q = {n:+$("poN").value, src:$("poSrc").value, grade:$("poGrade").value.trim(), band:$("poBand").value.trim(), notes:$("poNotes").value.trim(), parts:$("poParts").value, labels:$("poLab").value, counts:$("poCnt").checked, key:$("poKey").checked, kit:$("poKit").checked,
+      mode:$("poMode").value, sg:+$("poSG").value, mel:$("poMel").value, skey:$("poSKey").value, klet:$("poKLet").checked};
     cfg.printOpts = q; save(); $("setup").hidden = true; makePrint(q); };
 }
 const KIT_URL = "https://bandcade.kit.com/8ae303e27d";
+const PRACTICE_URL = "https://playbandcade.github.io/practice/";
+/* the pixel logo as an ink-light outline (clef in gold, letters in ink, no fills, no shadow), made once from the logo on the start screen */
+async function printLogo(){ if (printLogo.url !== undefined) return printLogo.url; printLogo.url = "";
+  try { const src = document.querySelector(".biglogo"); if (!src) return ""; const im = new Image(); im.src = src.src; await (im.decode ? im.decode() : new Promise(r => im.onload = r));
+    const W = im.naturalWidth, H = im.naturalHeight, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const cx = cv.getContext("2d"); cx.drawImage(im, 0, 0);
+    const d = cx.getImageData(0, 0, W, H), a = d.data, kind = new Uint8Array(W * H);   /* 1 = letters (cream), 2 = clef (gold); the coral shadow is dropped */
+    for (let i = 0; i < W * H; i++){ const r = a[4*i], g = a[4*i + 1], b = a[4*i + 2]; if (a[4*i + 3] < 128) continue; if (r > 240 && g > 225) kind[i] = 1; else if (r > 230 && g > 160 && b < 120) kind[i] = 2; }
+    const out = cx.createImageData(W, H), O = out.data, R = 5, isIn = (x, y) => x >= 0 && y >= 0 && x < W && y < H && kind[y * W + x] > 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const k = kind[y * W + x]; if (!k) continue; let edge = false;
+      for (let t = 1; t <= R && !edge; t++) if (!isIn(x + t, y) || !isIn(x - t, y) || !isIn(x, y + t) || !isIn(x, y - t)) edge = true;
+      if (!edge) continue; const j = 4 * (y * W + x), c = k === 2 ? [201, 154, 30] : [27, 29, 38]; O[j] = c[0]; O[j + 1] = c[1]; O[j + 2] = c[2]; O[j + 3] = 255; }
+    cx.putImageData(out, 0, 0); printLogo.url = cv.toDataURL("image/png"); } catch(e){ printLogo.url = ""; }
+  return printLogo.url; }
 async function makePrint(o){
-  const saved = [cfg.counts, cfg.labels, cfg.faces, cfg.palette, cfg.theme];
-  const lines = Array.from({length:o.n}, (_, i) => i === 0 && o.src === "screen" && (state.line || (state.duet && state.duet.A)) ? (state.line || state.duet.A) : genLine(cfg, RNG));
-  const fams = o.parts === "all" ? FAM_PAGES : [[cfg.view, cfg.view === "perc" ? "Everyone (rhythm)" : `${VIEWS[cfg.view].name} · ${VIEWS[cfg.view].who}`]];
-  const svgOf = (L, i, v, counts, labels) => { cfg.counts = counts; cfg.labels = v === "perc" ? "none" : labels; cfg.faces = "off"; cfg.palette = "cream"; cfg.theme = "light"; try { return renderMusic([{line:L, view:v, key:cfg.key, tag:"p" + i}], {per: Math.min(4, L.bars.length), W: L.bars.length >= 4 ? 2400 : 1700}); } finally { [cfg.counts, cfg.labels, cfg.faces, cfg.palette, cfg.theme] = saved; } };
+  const saved = [cfg.counts, cfg.labels, cfg.faces, cfg.palette, cfg.theme, cfg.scale], notesMode = o.mode === "notes";
+  const scr = o.src === "screen" && (state.line || (state.duet && state.duet.A)) ? (state.line || state.duet.A) : null;
+  let lines, pages, key = cfg.key, W = null, g = +o.sg || 1;
+  if (!notesMode){
+    lines = Array.from({length:o.n}, (_, i) => i === 0 && scr ? scr : genLine(cfg, RNG));
+    pages = [["perc", "Everyone · any instrument: clap it, count it, then play it on one note"]];
+  } else {
+    pages = o.parts === "all" ? SR_PAGES.map(p => [p[0], p[1]]).concat([["perc", "Percussion (snare or any drum)"]]) : SR_PAGES.filter(p => p[0] === o.parts).map(p => [p[0], p[1]]);
+    if (!pages.length) pages = [SR_PAGES[0].slice(0, 2)];
+    const views = pages.map(p => p[0]).filter(v => v !== "perc");
+    key = srPickKey(g, views, RNG, o.skey); W = srWindow(key, g, views) || {lo:1, hi:5, ocs:{}};
+    const rc = {...cfg, scale:"major"}, bars = Math.max(4, cfg.bars);
+    lines = Array.from({length:o.n}, (_, i) => { for (let t = 0; t < 40; t++){ const L0 = i === 0 && scr && t === 0 ? cloneLine(scr) : genLine(rc, RNG, {bars, anyHarmony:true});
+      const L = srMelody(L0, {grade:g, concert:key, views, atonal:o.mel === "atonal", W}, RNG); if (L) return L; }
+      const L = genLine(rc, RNG, {bars, anyHarmony:true}); attacks(L).forEach(e => e.deg = 1); syncTies(L); return L; });
+  }
+  const ocOf = v => W && W.ocs && W.ocs[v] !== undefined ? W.ocs[v] : undefined;
+  const svgOf = (L, i, v, counts, labels) => { cfg.counts = counts; cfg.labels = v === "perc" ? "none" : labels; cfg.faces = "off"; cfg.palette = "cream"; cfg.theme = "light"; if (notesMode) cfg.scale = "major";
+    try { return renderMusic([{line:L, view:notesMode && v !== "perc" ? SR_VIEW(v) : v, key, tag:"p" + i, oc:ocOf(v)}], {per: Math.min(4, L.bars.length), W: L.bars.length >= 4 ? 2400 : 1700}); } finally { [cfg.counts, cfg.labels, cfg.faces, cfg.palette, cfg.theme, cfg.scale] = saved; } };
   const lvName = cfg.custom ? "Custom: " + describeShort() : subName(cfg.lv), date = new Date().toLocaleDateString();
-  const meta = `${esc(lvName)} · ${cfg.ts} · ${cfg.ts === "6/8" ? "dotted quarter" : "quarter note"} = ${cfg.bpm} · concert ${keyLabel(cfg.key)} ${esc(scaleOf(cfg.scale).label.toLowerCase())}`;
-  const head = (v, who, ans) => { const rg = writtenRange(lines, v);
-    return `<div class="hd"><div><h1>${ans ? "Answer key" : "Bandcade sight-reading"}${o.band ? " · " + esc(o.band) : ""}</h1><h2>${esc(who)}</h2></div><div class="tag">${o.grade ? `<b>${esc(o.grade)}</b>` : ""}<span>${date}</span></div></div>
-      <p class="meta">${meta}${rg ? ` · <b>written range on this page: ${rg}</b>` : ""}${v === "C" || v === "bass" ? ` · ${v === "C" ? "guitar" : "bass guitar"} sounds an octave lower than written` : ""}${o.labels === "numbers" && v !== "perc" ? " · numbers under the notes = scale degrees (1 = do)" : o.labels === "solfege" && v !== "perc" ? " · solfège under the notes" : o.labels === "letters" && v !== "perc" ? " · letter names = your written notes" : ""}</p>${!ans && o.notes ? `<p class="notes">${esc(o.notes)}</p>` : ""}${!ans ? `<p class="nm">Name: ______________________</p>` : ""}`; };
-  const block = (v, counts, labels) => lines.map((L, i) => `<div class="ln"><b>${i + 1}</b>${svgOf(L, i, v, counts, labels)}</div>`).join("");
-  const foot = o.kit !== false ? `<div class="foot kit"><div><b>Count it, clap it, then play it.</b> Made with Bandcade Live (free) · playbandcade.github.io/live<br>Band directors: free teacher pack + new levels by email · bandcade.kit.com/8ae303e27d</div><div class="kq">${qrSvg(KIT_URL, 2)}</div></div>` : `<p class="foot">Count it, clap it, then play it · Bandcade Live (free) · playbandcade.github.io/live</p>`;
-  let pages = fams.map(([v, who]) => `<div class="page">${head(v, who, false)}${block(v, o.counts, o.labels)}${foot}</div>`).join("");
-  if (o.key) pages += `<div class="page">${head(fams[0][0], fams[0][1] + " · with counting", true)}${block(fams[0][0], true, o.labels)}</div>`;
-  const css = `@font-face{font-family:Brav;src:url(data:font/woff2;base64,${BRAV64}) format('woff2')}@page{margin:14mm}body{font:13px Arial,sans-serif;color:#111;margin:0}h1{font-size:19px;margin:0}h2{font-size:13px;margin:2px 0 0;color:#444;font-weight:600}.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111;padding-bottom:4px}.tag{text-align:right;display:grid}.tag b{font-size:15px;border:2px solid #111;border-radius:6px;padding:2px 8px}.tag span{font-size:11px;color:#666;margin-top:3px}.meta{margin:4px 0;color:#333;font-size:12px}.notes{margin:4px 0;padding:6px 10px;border-left:4px solid #111;background:#f3f3f3;font-size:13px}.nm{margin:4px 0 2px}.ln{display:grid;grid-template-columns:26px 1fr;align-items:start;break-inside:avoid;margin:0}.ln b{font-size:17px;margin-top:7mm}svg{width:100%;height:auto}svg text{fill:#111}svg rect{fill:#111}svg path{fill:#111}svg path.tupb{fill:none;stroke:#111}.mg,.nh{font-family:Brav;font-size:80px}.slab,.mnum{font:20px Arial}.cnt{font:30px Arial;text-anchor:middle;fill:#333}.cnt.grid{fill:#888}.cnt.rc{fill:#555}.deg{font:bold 32px Arial;text-anchor:middle;fill:#111}.page{page-break-after:always}.page:last-child{page-break-after:auto}.foot{font-size:10px;color:#666;margin-top:4mm}.foot.kit{display:flex;justify-content:space-between;align-items:center;gap:4mm;border-top:1px solid #bbb;padding-top:2mm;break-inside:avoid}.foot.kit b{color:#333}.kq svg{width:17mm;height:17mm;display:block}.kq svg rect{fill:#fff}.kq svg path{fill:#000}`;
-  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bandcade sight-reading · ${esc(lvName)}</title><style>${css}</style></head><body>${pages}<script>setTimeout(()=>print(),500)<\/script></body></html>`;
-  const fname = `bandcade-sight-reading-${(cfg.custom ? "custom" : SUBS[cfg.lv].id)}-${new Date().toISOString().slice(0, 10)}.html`;
-  printPack.lastHtml = html;
+  const meta = `${notesMode ? "Rhythm: " : ""}${esc(lvName)} · ${cfg.ts} · ${cfg.ts === "6/8" ? "dotted quarter" : "quarter note"} = ${cfg.bpm}${notesMode ? ` · concert ${keyLabel(key)} major · ${srGradeName(g)} ${o.mel === "atonal" ? "atonal (random) notes" : "melodies"}` : ""}`;
+  const pUrl = PRACTICE_URL + (cfg.custom ? "" : "?lv=" + cfg.lv), logo = await printLogo();
+  const head = (v, who, ans) => { const rg = notesMode ? writtenRange(lines, SR_VIEW(v), key, ocOf(v)) : null, wk = notesMode && v !== "perc" ? keyLabel(keyName(writtenKey(key, SR_VIEW(v)))) : "";
+    const tag = notesMode ? srGradeName(g) + (o.grade && o.grade !== GRADE_OF(cfg.custom ? 0 : levelOf(cfg.lv)) ? " · " + o.grade : "") : o.grade;
+    return `<div class="hd">${logo ? `<img class="wm" src="${logo}" alt="Bandcade">` : `<div class="wmt">BANDCADE</div>`}<div class="tt"><h1>${ans ? "Answer key" : notesMode ? "Sight-reading" : "Rhythm reading"}${o.band ? " · " + esc(o.band) : ""}</h1><h2>${esc(who)}</h2></div><div class="tag">${tag ? `<b>${esc(tag)}</b>` : ""}<span>${date}</span></div></div>
+      <p class="meta">${meta}${wk ? ` · <b>your key: ${wk} major</b>` : ""}${rg ? ` · written range: <b>${rg}</b>` : ""}${v === "C" ? " · guitar sounds an octave lower than written" : v === "tuba" ? " · bass guitar sounds an octave lower than written" : !notesMode && v === "bass" ? " · bass guitar sounds an octave lower than written" : ""}${o.labels === "numbers" && v !== "perc" && notesMode ? " · numbers under the notes = scale degrees (1 = do)" : o.labels === "solfege" && v !== "perc" && notesMode ? " · solfège under the notes" : o.labels === "letters" && v !== "perc" && notesMode ? " · letter names = your written notes" : ""}${!notesMode ? " · clap or play every note on one pitch" : ""}</p>${!ans && o.notes ? `<p class="notes">${esc(o.notes)}</p>` : ""}${!ans ? `<p class="nm">Name: ______________________</p>` : ""}`; };
+  /* every line + the footer on one sheet (A4 or Letter): each line gets an equal share of ~178 mm (notes box: less); taller lines (labels / counting rows) shrink to fit, never below 19 mm a line */
+  const block = (v, counts, labels) => { const svgs = lines.map((L, i) => svgOf(L, i, v, counts, labels)), budget = Math.max(19, (o.notes ? 170 : 178) / lines.length);
+    return svgs.map((sv, i) => { const m = sv.match(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/), h = m ? 182 * (+m[2]) / (+m[1]) : 0, pct = h > budget ? Math.max(55, Math.floor(100 * budget / h)) : 100;
+      return `<div class="ln"><b>${i + 1}</b><div class="sv" style="width:${pct}%">${sv}</div></div>`; }).join(""); };
+  const foot = `<div class="foot"><div class="pq">${qrSvg(pUrl, 2)}</div><div class="ft"><b>Practise this level on your phone: playbandcade.github.io/practice</b><br>Count it, clap it, then play it · made with Bandcade Live (free) · playbandcade.github.io/live${o.kit !== false ? `<br>Band directors: free teacher pack + new levels by email · bandcade.kit.com/8ae303e27d` : ""}</div>${o.kit !== false ? `<div class="kq">${qrSvg(KIT_URL, 2)}<small>teacher pack</small></div>` : ""}</div>`;
+  let html0 = pages.map(([v, who]) => `<div class="page">${head(v, who, false)}${block(v, o.counts, notesMode ? o.labels : "none")}${foot}</div>`).join("");
+  if (o.key){ const [v, who] = pages[0]; html0 += `<div class="page">${head(v, who + " · with counting" + (notesMode && o.klet && v !== "perc" ? " + letter names" : ""), true)}${block(v, true, notesMode ? (o.klet && v !== "perc" ? "letters" : o.labels) : "none")}${foot}</div>`; }
+  const css = `@font-face{font-family:Brav;src:url(data:font/woff2;base64,${BRAV64}) format('woff2')}@page{size:auto;margin:11mm 12mm}:root{--gold:#C99A1E;--ink:#1B1D26}html,body{background:#fff}body{font:13px Arial,Helvetica,sans-serif;color:var(--ink);margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:19px;margin:0;font-weight:700}h2{font-size:12.5px;margin:2px 0 0;color:#444;font-weight:600}
+.hd{display:grid;grid-template-columns:auto 1fr auto;gap:4mm;align-items:center;border-bottom:1px solid var(--gold);padding-bottom:2mm}.wm{height:13mm;width:auto;display:block}.wmt{font:700 16px Arial;letter-spacing:2px;border:1px solid var(--gold);padding:1mm 2mm}.tag{text-align:right;display:grid;justify-items:end}.tag b{font-size:15px;border:1px solid var(--gold);border-radius:2.5mm;padding:1px 9px}.tag span{font-size:11px;color:#666;margin-top:3px}
+.meta{margin:4px 0;color:#333;font-size:11.5px;line-height:1.4}.notes{margin:4px 0;padding:2px 10px;border-left:2px solid var(--gold);font-size:13px}.nm{margin:4px 0 2px}
+.ln{display:grid;grid-template-columns:8mm 1fr;align-items:start;break-inside:avoid;page-break-inside:avoid;margin:0}.ln b{font-size:12px;margin-top:6.5mm;width:5.6mm;height:5.6mm;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-weight:700}
+svg{width:100%;height:auto}svg text{fill:#111}svg rect{fill:#111}svg path{fill:#111}svg path.tupb{fill:none;stroke:#111}.mg,.nh{font-family:Brav;font-size:80px}.slab,.mnum{font:20px Arial}.cnt{font:30px Arial;text-anchor:middle;fill:#333}.cnt.grid{fill:#888}.cnt.rc{fill:#555}.deg{font:bold 30px Arial;text-anchor:middle;fill:#111}
+.page{break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}
+.foot{display:flex;align-items:center;gap:3mm;border-top:1px solid var(--gold);padding-top:2mm;margin-top:3mm;font-size:10px;color:#555;break-inside:avoid;page-break-inside:avoid}.foot .ft{flex:1;line-height:1.45}.foot b{color:#222;font-size:11px}.pq svg,.kq svg{width:18mm;height:18mm;display:block}.pq svg rect,.kq svg rect{fill:#fff}.pq svg path,.kq svg path{fill:#000}.kq{display:grid;justify-items:center;font-size:8px;color:#777}`;
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bandcade ${notesMode ? "sight-reading" : "rhythm reading"} · ${esc(lvName)}</title><style>${css}</style></head><body>${html0}<script>setTimeout(()=>print(),500)<\/script></body></html>`;
+  const fname = `bandcade-${notesMode ? "sight-reading" : "rhythm-reading"}-${(cfg.custom ? "custom" : SUBS[cfg.lv].id)}-${new Date().toISOString().slice(0, 10)}.html`;
+  printPack.lastHtml = html; printPack.lastLines = lines; printPack.lastInfo = {key, W, g, pages, pUrl};
   try { const dl = typeof claude !== "undefined" && claude.use ? await claude.use("downloads") : null; if (dl){ await dl.save({filename: fname, data: html}); splash("PRINT PACK SAVED", "Open the file: it prints your sheet.", 2600); return; } } catch(e){ if (e && e.code === "declined") return; }
   const url = URL.createObjectURL(new Blob([html], {type:"text/html"})), w = window.open(url, "_blank");
   if (!w){ const a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); }
@@ -2916,7 +3158,7 @@ function rmBtns(){ const out = [], keys = new Set(); const ctl = $("ctl"); if (!
   RM.keys = keys; return out; }
 function rmEl(k){ for (const id of ["ctl", "win", "wubar"]){ const box = $(id); if (!box || (id !== "ctl" && box.hidden)) continue; const el = box.querySelector(k); if (el) return el; } return null; }
 function newRhythm(){ const g = $("tnew") || $("newline") || $("ccnext") || $("duetnew") || $("mdnew"); if (g && !g.disabled) g.click(); }
-/* v3.40 (Tyler 30 Nov: "ALL" of them): the phone also sets level + tier, tempo, backing music, Music only, Lots of rests, counting and the note */
+/* v3.40 (Tyler 30 Nov: "ALL" of them): the phone also sets level + tier, tempo, backing music, Music only, Count the rests, counting and the note */
 const RM_NOTE = [["ladder","Climb: new note each round"],["fixed","Always do"],["random","Random note each line"],["clap","No notes: clap / count"]];
 function rmCfg(){ return {bpm: cfg.bpm, backing: cfg.backing || "none", styles: Object.keys(BACKING).map(k => [k, k === "none" ? "Off (just the click)" : BACKING[k].n]), zoom: cfg.zoom || "fit", rests: cfg.restMode === "lots", counts: !!cfg.counts, note: cfg.noteMode, notes: RM_NOTE,
   lv: cfg.custom ? -1 : cfg.lv, level: cfg.custom ? -1 : levelOf(cfg.lv), tier: cfg.custom ? -1 : tierIdx(cfg.lv), levels: LEVELS.map((L, i) => `${i + 1}. ${L.n}`), tiers: TIER_NAMES, click: cfg.click !== false, mix: cfg.mix || {}}; }
@@ -3003,7 +3245,7 @@ function rmPhone(code0){
         <select class="rpsel" data-set="backing">${c.styles.map(([k, n]) => `<option value="${k}" ${k === c.backing ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
         <div class="rgrid">${tog("mix", c.click, "Click", 'data-part="click"')}${tog("mix", c.mix.drums !== false, "Drums", 'data-part="drums"')}${tog("mix", c.mix.chord !== false, "Chords + bass", 'data-part="chord"')}${tog("zoom", c.zoom === "max", "Music only view")}</div></details>
       <details class="rpsec" ${RM.open.nc ? "open" : ""} data-sec="nc"><summary>🎼 RESTS · COUNTING · NOTE</summary>
-        <div class="rgrid">${tog("rests", c.rests, "🤫 Lots of rests")}${tog("counts", c.counts, "Counting under the notes")}</div>
+        <div class="rgrid">${tog("rests", c.rests, "🤫 Count the rests")}${tog("counts", c.counts, "Counting under the notes")}</div>
         <select class="rpsel" data-set="note" ${p.busy ? "disabled" : ""}>${c.notes.map(([k, n]) => `<option value="${k}" ${k === c.note ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></details>`;
     main.innerHTML = `${nb && !p.busy ? `<button class="rb hero" data-new="1" ${nb.d ? "disabled" : ""}>🎲 NEW RHYTHM</button>` : ""}${winB.length ? `<div class="rpgrade rpwin"><h4>🏁 END SCREEN${p.win ? ": " + esc(p.win) : ""}</h4><div class="rgrid">${winB.map(bt).join("")}</div></div>` : ""}
       ${wuB.length ? `<div class="rpgrade"><h4>▶ WARM-UP${p.wu === "paused" ? " · ⏸ PAUSED" : ""}</h4><div class="rgrid">${wuB.map(bt).join("")}</div></div>` : ""}
@@ -3030,14 +3272,57 @@ function rmPhone(code0){
 
 
 /* level picker: a panel that always opens DOWN from the level box (the native list opened upward / tiny when a late level like 20C was picked) */
-function setRests(on){ cfg.restMode = on ? "lots" : "normal"; save(); if (mode !== "tune") newGame(); setMsg(on ? "🤫 LOTS OF RESTS" : "RESTS: NORMAL", on ? "Only 3 or 4 notes in two bars. Count every rest!" : "Back to the level's usual rhythms."); }
+/* v3.45 (Tyler 1 Dec: "have images of the note lengths rather than text"): each level row in the picker shows the NEW figure(s) that level teaches, engraved with Bravura on a one-line (rhythm) staff.
+   Figure spec: [ {ts:"3/4"} | {bar:1} | [tokens of ONE beat group] | {tup:1, n:[tokens]} ]; tokens q h w dh dq 8 16 d8 t (triplet 8th) tq (triplet quarter), +"r" = rest, +"~" = tied to the next note.
+   Notes in one beat group that are 8ths/16ths are beamed (secondary beam + stubs like the main renderer); a lone 8th gets a flag; stems up; dots sit in the space above the line; ties curve below. */
+const LFIG = [
+  [["q"],["qr"]], [["8","8"]], [["h"],["w"]], [{ts:"3/4"},["dh"]], [["8r","8"]],
+  [["dq"],["8"]], [{ts:"2/4"},["16","16","16","16"]], [{ts:"6/8"},["q","8"],["8","8","8"]], [["8"],["q"],["8"]], [["dq"],["8"],["16","16","16","16"]],
+  [["q~"],["8","8"]], [["h~"],{bar:1},["q"]], [["d8","16"]], [["16","8","16"]], [{tup:1, n:["t","t","t"]},{tup:1, n:["tq","t"]}],
+  [{ts:"6/8"},["16","16","8","8"],["d8","16","8"]], [{ts:"6/8"},["dq~"],["8","8","8"],{bar:1},["q"],["q"],["q"]], [["q~"],["8","8"],["d8","16"]], [["8"],["q"],["8"],["16","8","16"]], [{tup:1, n:["tq","t"]},["16","8","16"]]];
+const LFIG_SAY = ["a quarter note and a quarter rest", "two eighth notes beamed together", "a half note and a whole note", "3/4 time signature and a dotted half note", "an eighth rest then an eighth note (the off-beat)",
+  "a dotted quarter note and an eighth note", "2/4 time signature and four beamed sixteenth notes", "6/8 time signature, quarter + eighth, then three beamed eighths", "eighth, quarter, eighth (syncopation)", "dotted quarter + eighth, then four sixteenths (mix of levels 1 to 9)",
+  "a quarter note tied to an eighth, then an eighth", "a half note tied over the bar line to a quarter note", "a dotted eighth beamed to a sixteenth", "sixteenth, eighth, sixteenth beamed together", "an eighth-note triplet and a quarter + eighth triplet, each with a 3 bracket",
+  "6/8 time: two sixteenths + two eighths, then dotted eighth, sixteenth, eighth", "6/8 time: a dotted quarter tied to three eighths, then a hemiola bar of three quarters", "a tie across the beat plus a dotted eighth + sixteenth", "eighth-quarter-eighth syncopation plus sixteenth-eighth-sixteenth", "a quarter + eighth triplet plus sixteenth-eighth-sixteenth"];
+function figSVG(spec, label){
+  const S = 10, M = 50, hw = 1.18*S, sw = .13*S, BD = {q:1,h:2,w:4,dh:3,dq:1.5,"8":.5,"16":.25,d8:.75,t:1/3,tq:2/3}, beamable = t => t === "8" || t === "16" || t === "d8" || t === "t";
+  let x = 6, o = "", heads = [], top = 16; const g = (c, gx, gy, cl) => `<text x="${gx.toFixed(1)}" y="${gy.toFixed(1)}"${cl ? ` class="${cl}"` : ""}>${c}</text>`;
+  spec.forEach(it => {
+    if (it.ts){ const [n, d] = it.ts.split("/"), dg = s => String.fromCharCode(0xE080 + +s); o += g(dg(n), x, M - S) + g(dg(d), x, M + S); x += 2.6*S; return; }
+    if (it.bar){ x += .2*S; o += `<rect x="${x.toFixed(1)}" y="${M - 2*S}" width="${1.6}" height="${4*S}"/>`; x += 1.4*S; return; }
+    const toks = (Array.isArray(it) ? it : it.n).map(s => { const tie = s.endsWith("~"); s = s.replace("~", ""); const rest = /r$/.test(s); s = s.replace(/r$/, ""); return {t:s, rest, tie}; });
+    const notes = toks.filter(k => !k.rest), beam = notes.length > 1 && toks.every(k => !k.rest && beamable(k.t)), xs = [];
+    toks.forEach(k => { const nx = x; xs.push(nx); x += S * (1.5 + 1.6 * Math.log2(1 + BD[k.t])) + (/^d/.test(k.t) ? .8*S : 0);
+      if (k.rest){ o += g(k.t === "8" || k.t === "t" ? "" : k.t === "16" ? "" : "", nx + .15*S, M); return; }
+      o += g(k.t === "w" ? "" : k.t === "h" || k.t === "dh" ? "" : "", nx, M); heads.push({x:nx, tie:k.tie, w:k.t === "w"});
+      if (/^d/.test(k.t)) o += g("", nx + hw + .45*S, M - S/2);
+      if (k.t !== "w"){ o += `<rect x="${(nx + hw - sw).toFixed(1)}" y="${top}" width="${sw}" height="${M - .15*S - top}"/>`;
+        if (!beam && beamable(k.t)) o += g(k.t === "16" ? "" : "", nx + hw - sw, top); } });
+    if (beam){ const sx = xs.map(v => v + hw - sw), th = .5*S, is16 = j => toks[j].t === "16";
+      o += `<rect x="${sx[0].toFixed(1)}" y="${top}" width="${(sx[sx.length - 1] + sw - sx[0]).toFixed(1)}" height="${th}"/>`;
+      for (let j = 0; j < toks.length; j++){ if (!is16(j)) continue;
+        if (j + 1 < toks.length && is16(j + 1)) o += `<rect x="${sx[j].toFixed(1)}" y="${top + .78*S}" width="${(sx[j+1] - sx[j] + sw).toFixed(1)}" height="${th}"/>`;
+        else if (!(j > 0 && is16(j - 1))){ const st = Math.min(1.1*S, Math.abs((j + 1 < toks.length ? sx[j+1] : sx[j-1]) - sx[j]) * .5), r = j === 0;
+          o += `<rect x="${(r ? sx[j] : sx[j] - st + sw).toFixed(1)}" y="${top + .78*S}" width="${st.toFixed(1)}" height="${th}"/>`; } } }
+    if (it.tup){ const a = xs[0], z = xs[xs.length - 1] + hw, cx = (a + z) / 2, y = top - .9*S;
+      o += `<path d="M${a.toFixed(1)} ${y + .6*S}V${y}H${(cx - .8*S).toFixed(1)}M${(cx + .8*S).toFixed(1)} ${y}H${z.toFixed(1)}V${y + .6*S}" fill="none" stroke="currentColor" stroke-width="1.2"/>` + g("", cx, y + .55*S, "t3"); }
+    x += .4*S;
+  });
+  heads.forEach((h, i) => { const n = heads[i + 1]; if (!h.tie || !n) return; const a = h.x + hw * .75, b = n.x + hw * .25, m = (a + b) / 2, y = M + .7*S;
+    o += `<path d="M${a.toFixed(1)} ${y}Q${m.toFixed(1)} ${y + 1.5*S} ${b.toFixed(1)} ${y}Q${m.toFixed(1)} ${y + 1.1*S} ${a.toFixed(1)} ${y}Z"/>`; });
+  const W = Math.ceil(x + 2);
+  return `<svg class="lpfig" viewBox="0 0 ${W} 76" width="${(W * .6).toFixed(1)}" height="${(76 * .6).toFixed(1)}" role="img" aria-label="${esc(label)}"><rect x="0" y="${M - .6}" width="${W}" height="1.2" class="lpsl"/>${o}</svg>`;
+}
+function setRests(on){ cfg.restMode = on ? "lots" : "normal"; save(); if (mode !== "tune") newGame(); setMsg(on ? "🤫 COUNT THE RESTS" : "RESTS: NORMAL", on ? "Fewer notes, more rests: count every rest, don't copy!" : "Back to the level's usual rhythms."); }
 function lvlPick(){
   const sel = $("lvlSel"); let pop = $("lvlPop"); if (pop){ pop.remove(); return; }
   pop = document.createElement("div"); pop.id = "lvlPop"; pop.className = "lvlpop";
   const cur = cfg.custom ? -1 : cfg.lv;
-  pop.innerHTML = `<label class="lprest"><input type="checkbox" id="lpRests" ${cfg.restMode === "lots" ? "checked" : ""}> 🤫 <b>Lots of rests</b> (3–4 notes in two bars, any level)</label>` + LEVELS.map((L, i) => `${!i || tierOf(i) !== tierOf(i - 1) ? `<h4>${tierOf(i)}</h4>` : ""}<div class="lprow"><span>${i + 1}. ${esc(L.n)}</span>${[0,1,2,3].map(j => { const k = subIdx(i, j), S = SUBS[k]; return `<button type="button" data-lv="${k}" class="${k === cur ? "on" : ""}" title="${esc(S.id + " " + S.stage)}">${S.id}${cleared(k) ? " ✓" : ""}<small>${esc(S.stage)}</small></button>`; }).join("")}</div>`).join("") + `<div class="lprow"><span>Your own level</span><button type="button" data-lv="custom" class="${cur < 0 ? "on" : ""}">⚙ Builder</button></div>`;
+  const tr = n => { const t = TIERS.findIndex(x => x[1] === n), a = TIERS[t][0] + 1, z = t + 1 < TIERS.length ? TIERS[t + 1][0] : LEVELS.length; return a === z ? `LEVEL ${a}` : `LEVELS ${a}-${z}`; };
+  pop.innerHTML = `<p class="lphint">Work down the list: each level adds the new rhythm shown. Every level has 4 steps: <b>A</b> Learn → <b>B</b> Intermediate → <b>C</b> Hard → <b>D</b> Expert. ${esc(REST_NAME)} is at the bottom.</p>` + LEVELS.map((L, i) => `${!i || tierOf(i) !== tierOf(i - 1) ? `<h4>${tierOf(i)} <i>· ${tr(tierOf(i))}</i></h4>` : ""}<div class="lprow"><div class="lpname">${figSVG(LFIG[i], `Level ${i + 1}, ${L.n}: ${LFIG_SAY[i]}`)}<span><b>${i + 1}.</b> ${esc(L.n)}</span></div>${[0,1,2,3].map(j => { const k = subIdx(i, j), S = SUBS[k]; return `<button type="button" data-lv="${k}" class="${k === cur ? "on" : ""}" title="${esc(S.id + " " + S.stage)}">${S.id}${cleared(k) ? " ✓" : ""}<small>${esc(S.stage)}</small></button>`; }).join("")}</div>`).join("") + `<div class="lprow lpown"><div class="lpname"><span>Your own level</span></div><button type="button" data-lv="custom" class="${cur < 0 ? "on" : ""}">⚙ Builder</button></div>`
+    + `<h4>MODE <i>· ANY LEVEL</i></h4><label class="lprest"><input type="checkbox" id="lpRests" ${cfg.restMode === "lots" ? "checked" : ""}><span><b>${esc(REST_NAME)}</b><em>${esc(REST_SUB)}</em></span></label>`;
   document.body.appendChild(pop);
-  const r = sel.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(520, vw - 16);
+  const r = sel.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(780, vw - 16);
   pop.style.width = w + "px"; pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + "px"; pop.style.top = (r.bottom + 6) + "px"; pop.style.maxHeight = (window.innerHeight - r.bottom - 16) + "px";
   const on = pop.querySelector(".on"); if (on) on.scrollIntoView({block:"center"});
   pop.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { pop.remove(); sel.value = b.dataset.lv; sel.dispatchEvent(new Event("change")); });
@@ -3103,7 +3388,7 @@ function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const G = gs.map
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "3.44b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "3.45b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
