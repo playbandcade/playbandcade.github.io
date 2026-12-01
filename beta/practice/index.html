@@ -132,9 +132,51 @@ body[data-theme=light] .lives{background:#FFE3E3}body[data-theme=light] .lives b
 
 .diff button{border-color:var(--muted)!important}
 @media(max-width:640px){.music .cnt{font-size:30px}table.pb{font-size:13px}table.pb td,table.pb th{padding:4px 3px}}
+/* ===== v3.41 practice upgrade ===== */
+#sndPill{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 22px;border-radius:18px;border:3px solid #fff;background:#D55E00;color:#fff;font:600 20px Fredoka,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4);cursor:pointer;max-width:92vw}#sndPill[hidden]{display:none}#sndPill small{font-size:13px;font-weight:400}
+/* colour-blind safe (Okabe-Ito): perfect = blue, close = orange, missed/short = vermilion; symbols carry the meaning too */
+.music .ev.good .nh,.music .ev.good .stem{fill:#56B4E9!important}.music .beam.good{fill:#56B4E9!important}
+.music .ev.ok .nh,.music .ev.ok .stem{fill:#E69F00!important}.music .beam.ok{fill:#E69F00!important}
+.music .ev.miss .nh,.music .ev.miss .stem,.music .ev.short .nh,.music .ev.short .stem{fill:#D55E00!important}.music .beam.miss{fill:#D55E00!important}
+.music .ev.short .nh{stroke:#D55E00;stroke-width:3;stroke-dasharray:3 3}
+.music text.fbk{font-family:Fredoka,Arial,sans-serif;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--bg,#181A22);stroke-width:4px}
+.music text.fbk.good{fill:#56B4E9}.music text.fbk.ok{fill:#E69F00}.music text.fbk.miss,.music text.fbk.short{fill:#FF7A45}
+.holdtip{margin:6px auto 0;text-align:center;font:600 14px Fredoka,Arial,sans-serif;color:var(--gold,#FFC42E)}
+.pad.held{background:rgba(255,196,46,.28)!important;border-style:solid!important}
+.btn.good{background:#56B4E9!important;color:#10131a!important}.btn.stop{background:#D55E00!important;color:#fff!important}.card.ok{background:#1d4f6b!important;border-color:#56B4E9!important}.card.bad{border-color:#D55E00!important}
+/* big tap targets + visible focus */
+.btn{min-height:48px}.btn.sm{min-height:44px}.diff button{min-height:44px}
+:focus-visible{outline:3px solid #56B4E9!important;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* NO SCROLLING TO GO ON: on phones the buttons stick to the bottom of the screen */
+@media(max-width:700px){#scrGame .controls{position:sticky;bottom:0;z-index:20;background:linear-gradient(to top,var(--bg,#181A22) 78%,transparent);padding:14px 0 calc(10px + env(safe-area-inset-bottom));margin:0}
+ #scrGame.judged .pad{display:none}}
+.btn.auto{position:relative;overflow:hidden}.btn.auto::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:rgba(0,0,0,.35);transform-origin:left;animation:autobar var(--auto,2s) linear forwards}
+@keyframes autobar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* progress */
+.prog{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;width:100%;padding:12px 14px;border-radius:16px;border:2px solid var(--gold,#FFC42E);background:rgba(255,196,46,.08);color:inherit;font:500 13px Fredoka,Arial,sans-serif;cursor:pointer;text-align:left}
+.prog span{display:flex;gap:6px;align-items:baseline}.prog b{font:20px Lilita,sans-serif;color:var(--gold,#FFC42E)}.prog i{margin-left:auto;font:11px PS2,monospace;color:var(--gold,#FFC42E);font-style:normal}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.pstats div{background:rgba(255,255,255,.06);border-radius:14px;padding:10px}.pstats b{display:block;font:34px Lilita,sans-serif;color:var(--gold,#FFC42E)}.pstats span{font-size:13px}
+.pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.pcal i{font-style:normal;text-align:center;padding:7px 0;border-radius:8px;background:rgba(255,255,255,.06);font-size:13px;opacity:.6}.pcal i.on{background:#56B4E9;color:#10131a;opacity:1;font-weight:700}.pcal i.today{outline:2px solid var(--gold,#FFC42E)}
+table.plv{border-collapse:collapse;width:100%;font-size:13px}table.plv td,table.plv th{padding:3px 4px;text-align:center}table.plv td.on{color:#56B4E9;font-weight:700}table.plv td.ln{text-align:left;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.ppb{padding-left:20px}.ppb li{display:flex;justify-content:space-between;padding:3px 0}
+#scrProg h3{font:13px PS2,monospace;color:var(--gold,#FFC42E);margin:16px 0 8px}#scrProg h3 small{font:400 12px Fredoka,Arial,sans-serif;color:inherit;opacity:.7}
+/* onboarding */
+.onbl{padding-left:0;list-style:none;display:grid;gap:12px}.onbl li{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px;display:grid;gap:4px}.onbl b{font-size:19px}.onbl span{font-size:15px;opacity:.9}
+/* tap sync */
+#syncPad{min-height:220px;display:grid;place-items:center;font-size:18px;user-select:none;-webkit-user-select:none;touch-action:manipulation}#syncPad.live{border-style:solid}#syncPad.blink{animation:sblink .18s ease-out}
+@keyframes sblink{from{background:rgba(255,196,46,.45)}to{background:transparent}}
+.sdots{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:12px;opacity:.85}.sdots>div{position:relative;flex:1;height:26px;border-radius:13px;background:rgba(255,255,255,.07)}
+.sdots>div::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:2px;background:var(--gold,#FFC42E)}.sdots i{position:absolute;top:7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#56B4E9}.sdots i.warm{opacity:.35}
+/* daily tempo + mic */
+.dtempo{display:flex;align-items:center;gap:10px;justify-content:center;width:100%}.dtempo span{display:grid;text-align:center;font:22px Lilita,sans-serif}.dtempo small{font:600 12px Fredoka,Arial,sans-serif;color:var(--gold,#FFC42E)}
+.dsame{display:block;width:100%;text-align:center;opacity:.8;margin:2px 0 6px}.dsame a{color:var(--gold,#FFC42E)}
+.micl{padding-left:18px;display:grid;gap:6px}sup.beta,#micTog sup{font:9px PS2,monospace;color:#E69F00}
+.pwarn{cursor:pointer}
 </style>
 </head>
 <body>
+<script>window.ERRS = []; window.addEventListener("error", function(e){ try { ERRS.push(String(e.message || e) + " @" + (e.lineno || "") + ":" + (e.colno || "")); if (window.reportErr) reportErr(); } catch(_){} });</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="shhS" viewBox="0 0 192 208"><image href="data:image/png;base64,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" width="192" height="208"/></symbol></defs></svg>
 <div class="wrap">
 <header><div class="logo" aria-label="Bandcade Practice"><b>BAND</b><i>CADE</i><span>PRACTICE</span></div><span class="who" id="who"></span></header>
@@ -160,7 +202,7 @@ body[data-theme=light] .lives{background:#FFE3E3}body[data-theme=light] .lives b
 
 <section id="scrGame" hidden class="game">
  <div class="hudbar"><span id="hudL"></span><span id="hudM"></span><span class="lives" id="hudLives" hidden></span><span id="hudR"></span><button class="btn alt sm" id="quit">Quit</button></div>
- <div class="banner"><div class="t"><p id="msg"></p><p id="sub"></p></div><div class="count" id="count" hidden></div></div>
+ <div class="banner"><div class="t" aria-live="polite"><p id="msg"></p><p id="sub"></p></div><div class="count" id="count" hidden></div></div>
  <div class="music" id="musicWrap"><div id="music"></div></div>
  <div class="controls" id="ctl"></div>
  <div class="pad" id="pad" hidden>TAP HERE (or any key)</div>
@@ -186,10 +228,34 @@ body[data-theme=light] .lives{background:#FFE3E3}body[data-theme=light] .lives b
  <div id="bzPlay" hidden><div class="bzhead"><span id="bzWho"></span><button class="btn alt sm" id="bzSwitch">Change team</button></div><p id="bzMsg" class="bzmsg"></p><div id="bzBtns" class="bzbtns"></div></div>
 </section>
 <section id="scrSync" class="panel" hidden>
- <h2 class="big1" style="font-size:40px">TAP SYNC</h2>
- <p id="syncMsg"></p>
- <div class="pad" id="syncPad">TAP HERE (or any key) ON EVERY CLICK</div>
- <div class="row"><button class="btn" id="syncGo">Start (12 clicks)</button><button class="btn alt" id="syncBack">Done</button></div>
+ <h2 class="big1" style="font-size:40px">🎯 TAP SYNC</h2>
+ <p id="syncMsg" aria-live="polite"></p>
+ <p class="note" id="syncHow"></p>
+ <div class="pad" id="syncPad" role="button" tabindex="0">TAP HERE TO START</div>
+ <div class="sdots" aria-hidden="true"><span>early</span><div id="syncDots"></div><span>late</span></div>
+ <div class="row"><button class="btn" id="syncGo" hidden>Start</button><button class="btn alt" id="syncBack">Done</button></div>
+</section>
+<section id="scrOnb" class="panel onb" hidden>
+ <h1 class="big1">HOW TO PLAY</h1>
+ <ol class="onbl">
+  <li><b>👆 Tap the big pad on every NOTE</b><span>Not on the rests. Long notes (half notes and longer): keep your finger <b>down</b> for the whole note.</span></li>
+  <li><b>🎯 Do Tap sync once</b><span>10 seconds. Phones add a tiny delay; this stops it costing you points.</span></li>
+  <li><b>🏆 Pick a game</b><span>Clean runs speed up. After every run the music shows each note: ✓ perfect · ◀ early · late ▶ · HOLD! · ✗ missed.</span></li>
+ </ol>
+ <p class="note">🔊 Volume up. iPhone: flip the silent switch off.</p>
+ <div class="row"><button class="btn" id="onbGo">🎯 Tap sync now (10 s)</button><button class="btn alt" id="onbSkip">Skip: let's play ▶</button></div>
+</section>
+<section id="scrProg" class="panel" hidden>
+ <h2 class="big1" style="font-size:36px">📈 MY PROGRESS</h2>
+ <div id="progBody"></div>
+ <div class="row"><button class="btn alt" id="progBack">Back</button></div>
+</section>
+<section id="scrMic" class="panel" hidden>
+ <h2 class="big1" style="font-size:36px">🎺 MIC MODE <sup class="beta">BETA</sup></h2>
+ <p>Speed Run listens to you <b>play the line on your instrument</b> instead of tapping. It hears when each note starts and how long you hold it.</p>
+ <ul class="micl"><li>🔒 Your sound is analysed <b>on this phone only</b>. Nothing is recorded or uploaded.</li><li>🤫 Works best in a quiet room, phone 1–2 m away. Winds, brass and percussion.</li><li>🧪 It's a beta: if it mishears you, tell your director or bandcade@gmail.com. Mic scores stay on this phone.</li></ul>
+ <p id="micOut" class="note" aria-live="polite"></p>
+ <div class="row"><button class="btn" id="micOn">Turn on + mic check</button><button class="btn alt" id="micBack">Back</button></div>
 </section>
 
 <section id="scrLb" class="panel" hidden>
@@ -444,6 +510,8 @@ function addMarks(cfg, line, r){
     line.dyn.push({bar:0, d:a});
     if (line.bars.length >= 4){ const b = D.filter(x => x !== a); line.dyn.push({bar:2, d:b[Math.floor(r()*b.length)]}); }
   }
+  /* v3.41 (Tyler 30 Nov): never a new dynamic on a note tied FROM the previous note (no hairpins exist yet): move it to the nearest bar that starts with a fresh note or rest */
+  fixTiedDyn(line);
   if (m === "art" || m === "both"){
     const ns = attacks(line); let any = false;
     for (let t = 0; t < 30 && !any; t++) ns.forEach((e, i) => { delete e.art; if (i === ns.length - 1) return;
@@ -452,6 +520,12 @@ function addMarks(cfg, line, r){
       if (e.dur <= 1 && e.tok !== "t" && e.tok !== "tq" && r() < .22){ e.art = "stacc"; any = true; } else if (onBeat && r() < .16){ e.art = "acc"; any = true; } });
   }
 }
+function barStartsTied(line, b){ const e = line.bars[b] && line.bars[b].ev[0]; return !!(e && e.tc); }
+function fixTiedDyn(line){ if (!line.dyn) return; const used = new Set([0]), out = [];
+  line.dyn.forEach(d => { if (d.bar === 0){ out.push(d); return; } const n = line.bars.length; let pick = -1;
+    for (let k = 0; k < n && pick < 0; k++) for (const b of [d.bar + k, d.bar - k]) if (b > 0 && b < n && !used.has(b) && !barStartsTied(line, b)){ pick = b; break; }
+    if (pick > 0){ used.add(pick); out.push({...d, bar: pick}); } });
+  out.sort((a, b) => a.bar - b.bar); line.dyn = out.filter((d, i) => i === 0 || d.d !== out[i - 1].d); }
 function attackSig(line){ return line.bars.map(b => b.ev.filter(e => !e.rest && !e.tc).map(e => e.start.toFixed(3)).join(',')).join('|'); }
 function lineNotes(line){ return line.bars.flatMap(b => b.ev.filter(e => !e.rest)); }
 /* last resort (odd builder mixes): every note from one chord (home chord, else V), stepping between its tones, ending on the lowest */
@@ -737,8 +811,11 @@ function intermRhythms(L, i){
   const six = L.ts === "6/8", basic = six ? ["dq","q8","dqr"] : ["q","qr","h"];
   const own = L.focus ? [...new Set([L.focus, ...L.rhythms])] : L.rhythms.slice();
   /* bring in the simple "contrast" figures + the two most recent earlier figures, so it never sounds like Learn */
-  const extra = [...basic, ...earlierFigs(i).slice(-2)].filter(id => figFits(id, L.ts));
-  return [...new Set([...own.slice(0, L.focus ? 4 : 5), ...extra])].filter(id => figFits(id, L.ts));
+  /* v3.41 (Tyler 30 Nov: "B shouldn't be quite as difficult, e.g. 9A→9B felt big"): fewer of this level's other figures (2 not 4) and ONE earlier figure (not 2); focusW raised below */
+  const extra = [...basic, ...earlierFigs(i).slice(-1)].filter(id => figFits(id, L.ts));
+  const r = [...new Set([...own.slice(0, L.focus ? 2 : 3), ...extra])].filter(id => figFits(id, L.ts));
+  if (r.length < 5){ const e = six ? "e3" : "e"; if (!r.includes(e) && figFits(e, L.ts)) r.push(e); }   /* enough variety for Which Line cards */
+  return r;
 }
 function hardRhythms(L, i){ return [...new Set([...L.rhythms, ...earlierFigs(i).filter(id => id !== "tb" || L.bars >= 4)])].filter(id => figFits(id, L.ts)); }
 const SUBS = (() => {
@@ -748,7 +825,7 @@ const SUBS = (() => {
     const hardR = [...new Set([...hardRhythms(L, i), ...intermRhythms(L, i)])], hard = {...L, id:`${i+1}C`, stage:"Hard", tier:2, level:i, n:L.n, rhythms:hardR, focusW: L.focus ? (L.must ? 3 : 2.4) : 1, bars:Math.max(4, L.bars), bpm:L.bpm + 8, marks: i >= 4 ? "dyn" : "none", tierRests:false};
     return [
       {...L, id:`${i+1}A`, stage:"Learn", tier:0, level:i, n:L.n, rhythms:learnR, bars:Math.min(L.bars, 2), bpm:Math.max(56, L.bpm - 10), hi:Math.min(L.hi, L.lo + 2), leap:Math.min(L.leap, 2), marks:"none", tierRests:false},
-      {...L, id:`${i+1}B`, stage:"Intermediate", tier:1, level:i, n:L.n, rhythms:intermRhythms(L, i), focusW: L.focus ? 2 : 1, bpm:Math.max(56, L.bpm - 4), marks:"none", tierRests:false},
+      {...L, id:`${i+1}B`, stage:"Intermediate", tier:1, level:i, n:L.n, rhythms:intermRhythms(L, i), focusW: L.focus ? 2.6 : 1, bpm:Math.max(56, L.bpm - 6), marks:"none", tierRests:false},
       hard
     ];
   });
@@ -1203,12 +1280,25 @@ const QN = () => cfg.ts === "6/8" ? "♩." : "♩";
 /* Daily Challenge line: identical on the projector (Live) and on every phone (Practice) for a level + date */
 function dayKeyLocal(d = new Date()){ return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
 function hashStr(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+/* v3.41: ONE Daily line for everyone (Tyler 7:11pm 30 Nov): the day picks the level. Weekdays cycle levels 1-10 Intermediate; weekends = that level's Hard ("weekend boss"). Live's 📅 Today's Daily shows the same line. */
+function dailyLv(day){ const d = day || dayKeyLocal(), ms = Date.parse(d + "T12:00:00Z"), n = Math.floor(ms / 864e5), dow = new Date(ms).getUTCDay(); return subIdx(((n % 10) + 10) % 10, dow === 0 || dow === 6 ? 2 : 1); }
 function dailyLine(lv, day){ const S = SUBS[lv] || SUBS[0]; return genLine({...base, ...S, bars: Math.min(S.bars, 2), marks:"none", scale:"major", focusW: undefined}, mulberry(hashStr(`daily|${day || dayKeyLocal()}|${lv}`))); }
 
 /* ---------- audio ---------- */
 const AU = {ctx:null, buf:{}, srcs:[], cues:[], raf:0, master:null, loaded:false};
 const SBASE = {flute:70, trumpet:70, horn:70, clarinet:58, trombone:58, tuba:46, glock:91};
 function ac(){ if (!AU.ctx){ AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); AU.master = AU.ctx.createGain(); AU.master.gain.value = .9; AU.master.connect(AU.ctx.destination); } if (AU.ctx.state === "suspended" && !(typeof WU !== "undefined" && WU.paused)) AU.ctx.resume(); return AU.ctx; }
+/* v3.41 phone sound (Tyler 30 Nov: no audio on his phone): iPhone plays web audio even with the silent switch on when the session is "playback";
+   every tap/key resumes the context and plays a silent buffer (mobile unlock); if sound is still blocked after a tap, a big pill says so. */
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(_){}
+function auUnlock(){ try { const c = ac(); if (!auUnlock.done){ const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); auUnlock.done = true; }
+  clearTimeout(auUnlock._t); auUnlock._t = setTimeout(sndPillCheck, 700); } catch(_){} }
+function sndPillCheck(){ const p = document.getElementById("sndPill"); if (!p || !AU.ctx) return; const bad = AU.ctx.state !== "running" && !(typeof WU !== "undefined" && WU.paused); p.hidden = !bad; }
+(function(){ const p = document.createElement("button"); p.id = "sndPill"; p.hidden = true; p.type = "button";
+  p.innerHTML = `<b>🔊 Tap for sound</b><small>${/iPhone|iPad/.test(navigator.userAgent) ? "iPhone: flip the silent switch off and turn the volume up" : "Phone: turn up the MEDIA volume (press volume up while it plays)"}</small>`;
+  p.onclick = e => { e.stopPropagation(); try { AU.ctx && AU.ctx.resume().then(() => { sndPillCheck(); try { jingle("point"); } catch(_){} }); } catch(_){} };
+  const go = () => document.body && !document.body.classList.contains("rmphone") && document.body.appendChild(p); if (document.body) go(); else addEventListener("DOMContentLoaded", go);
+  ["pointerdown", "touchend", "keydown"].forEach(ev => addEventListener(ev, auUnlock, {capture:true, passive:true})); })();
 async function loadSamples(){
   if (AU.loaded) return; const c = ac();
   await Promise.all(Object.keys(SMP).map(id => { const bin = atob(SMP[id]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -1266,7 +1356,7 @@ function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.
 let isBusy = false;
 function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; rmPing(); }
 
-function countShow(el, label, k, n, last, down){ el.hidden = false; el.classList.remove("bars"); el.innerHTML = `<small>${label}</small><span class="beats">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${down ? n - i : i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">PLAY ▶</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+function countShow(el, label, k, n, last, down){ el.hidden = false; el.classList.remove("bars"); el.innerHTML = `<small>${label}</small><span class="beats" style="--n:${n + (last ? 1.4 : 0)}">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${down ? n - i : i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">${innerWidth < 520 ? "▶" : "PLAY ▶"}</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 /* parts: [{line, tag, inst, key, sound:true|false|fn(pass), vol}] */
 const DYNV = {p:.5, mf:.78, f:1.08};
 function bump(){ const p = $("player"); if (!p) return; p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
@@ -1390,6 +1480,10 @@ function rtRoom(code, onMsg, onStatus, prefix = "bz-"){
     get on(){ return joined; }, close(){ alive = false; clearInterval(hb); try { ws.close(); } catch(_){} } };
 }
 function newRoomCode(n = 4){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < n; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+/* v3.41: automatic error report (one per page load, no personal data: the error text, page and browser only) so phone-only bugs can be seen */
+function reportErr(){ try { if (reportErr.sent || !window.ERRS || !ERRS.length || !/^https?:/.test(location.protocol)) return; reportErr.sent = true;
+  setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").slice(0, 1500), contact: null, page: (location.pathname + location.search).slice(0, 80) + " · " + navigator.userAgent.slice(0, 160)})}).catch(() => {}); }, 1500); } catch(_){} }
+if (window.ERRS && ERRS.length) reportErr();
 </script>
 <script>/* touch phones/tablets: don't mention keys */
 const TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches, KEYS = TOUCH ? '' : ' (or any key)';
@@ -1449,10 +1543,10 @@ function recordBest(g, score){
 function bestOf(g){ const b = P.best[`${g}|${cfg.lv}`] || {}; return {today: b.day === dayKey() ? b.dayS : 0, week: b.week === weekKey() ? b.weekS : 0, all: b.allS || 0}; }
 
 /* ---------- screens ---------- */
-function show(id){ ["scrSetup","scrMenu","scrGame","scrEnd","scrBoard","scrSync","scrLb","scrBuzz"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
+function show(id){ if (id !== "scrGame") { const g = $("scrGame"); if (g) g.classList.remove("judged"); } ["scrSetup","scrMenu","scrGame","scrEnd","scrBoard","scrSync","scrLb","scrBuzz","scrOnb","scrProg","scrMic"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
 function setLevel(i){ cfg = {...cfg, ...SUBS[i], lv:i, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), restMode: P.rests ? "lots" : "normal"}; P.lv = i; psave(); }
 function menu(){
-  stopAll(); game = null;
+  stopAll(); cancelAuto(); game = null; if (SUBS[P.lv] && cfg.lv !== P.lv) setLevel(P.lv);
   $("who").textContent = `${P.nick}${P.cls ? " · CLASS " + P.cls : ""}`;
   $("lvl").innerHTML = LEVELS.map((L, i) => `<optgroup label="${tierOf(i)} · Level ${i + 1} · ${esc(L.n)}">${[0,1,2,3].map(j => { const k = subIdx(i, j), S = SUBS[k]; return `<option value="${k}">${S.id} ${S.stage} · ${esc(L.n)}</option>`; }).join("")}</optgroup>`).join("");
   $("lvl").value = String(cfg.lv);
@@ -1467,20 +1561,29 @@ function menu(){
   $("tiles").insertAdjacentHTML("beforeend", `<button class="tile bzt" id="toBuzz"><b>📱 BUZZER</b><span>Your director is running Bandcade Live on the projector? Join with the room code and buzz in for your team.</span><i>NEEDS INTERNET</i></button>`);
   $("toBuzz").onclick = () => buzzScreen();
   document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => startGame(b.dataset.g));
+  /* v3.41: progress strip + options (auto next, mic beta, how to play) */
+  if ($("progRow")) $("progRow").remove(); if ($("optRow")) $("optRow").remove();
+  $("tiles").insertAdjacentHTML("beforebegin", `<div id="progRow">${progStrip()}</div>`); $("toProg").onclick = progScreen;
+  $("restRow").insertAdjacentHTML("afterend", `<div class="row diff" id="optRow"><span>Options</span><button type="button" id="autoTog" aria-pressed="${P.auto !== false}">${P.auto !== false ? "⏩ Auto next: ON" : "⏩ Auto next: off"}</button><button type="button" id="micTog" aria-pressed="${!!P.mic}">${P.mic ? "🎺 Mic mode: ON" : "🎺 Mic mode"} <sup>BETA</sup></button><button type="button" id="howTog">❓ How to play</button><small>${P.mic ? "Speed Run listens to your instrument. Your sound stays on this phone: nothing is recorded or uploaded." : "Auto next moves on after a clean run. Mic mode (beta): play Speed Run on your instrument."}</small></div>`);
+  $("autoTog").onclick = () => { P.auto = P.auto === false; psave(); menu(); };
+  $("micTog").onclick = () => { if (P.mic){ P.mic = false; micStop(); psave(); menu(); } else micIntro(); };
+  $("howTog").onclick = () => onboard(true);
   show("scrMenu");
 }
 function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G.hud(); $("hudR").textContent = `SCORE ${G.score}`;
   const lv = $("hudLives"); if (lv){ const on = SPEEDLIKE.has(game) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}">♥</b>`).join("")}`; } }
 function livesHit(){ const lv = $("hudLives"); if (!lv) return; lv.classList.remove("hit"); void lv.offsetWidth; lv.classList.add("hit"); }
 /* a big warning banner (Expert memory mode) */
-function flashWarn(big, small){ let w = $("pwarn"); if (!w){ w = document.createElement("div"); w.id = "pwarn"; w.className = "pwarn"; document.body.appendChild(w); }
-  w.innerHTML = `<b>${esc(big)}</b><span>${esc(small)}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = ""; clearTimeout(flashWarn.t); flashWarn.t = setTimeout(() => w.hidden = true, 3200); }
+function flashWarn(big, small, ms = 3200){ let w = $("pwarn"); if (!w){ w = document.createElement("div"); w.id = "pwarn"; w.className = "pwarn"; document.body.appendChild(w); }
+  w.innerHTML = `<b>${esc(big)}</b><span>${esc(small)}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = ""; clearTimeout(flashWarn.t); flashWarn.t = setTimeout(() => w.hidden = true, ms); w.onclick = () => w.hidden = true; }
 function say(big, small){ $("msg").textContent = big; $("sub").textContent = small || ""; }
 function controls(html){ $("ctl").innerHTML = html + `<button class="btn stop" id="stop" hidden>■ Stop</button>`; $("stop").onclick = () => { stopAll(); }; }
-function startGame(g){ setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0, diff: diff()}; cfg.counts = G.diff === "normal"; if (G.diff === "expert") cfg.bpm = Math.round(cfg.bpm * 1.12); show("scrGame"); ac(); loadSamples();
+function startGame(g){ cancelAuto(); setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0, diff: diff()};
+  if (g === "daily"){ const dl = dailyLv(); cfg = {...cfg, ...SUBS[dl], lv:dl, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[dl].bars, 2), restMode:"normal"}; G.diff = "normal"; }   /* the Daily ignores difficulty + rests: one line for everyone */
+  cfg.counts = G.diff === "normal"; if (G.diff === "expert") cfg.bpm = Math.round(cfg.bpm * 1.12); show("scrGame"); ac(); loadSamples();
   ({speed: () => srStart("speed"), marathon: () => srStart("marathon"), daily: () => srStart("daily"), copy:ccStart, right:wrStart, count:ctStart})[g](); }
 function endGame(extra){
-  stopAll(); const mult = (DIFF[G.diff] || DIFF.normal).x, score = Math.round(G.score * mult), r = recordBest(game, score);
+  stopAll(); cancelAuto(); const mult = (DIFF[G.diff] || DIFF.normal).x, score = Math.round(G.score * mult), r = recordBest(game + (G.mic ? "~mic" : ""), score);
   if (mult > 1) extra = `${extra || ""}${extra ? " · " : ""}${DIFF[G.diff].n.split(" ")[0]} ×${mult}`;
   $("endT").textContent = r.newAll ? "NEW HIGH SCORE!" : r.newDay ? "BEST TODAY!" : "GAME OVER";
   $("endS").textContent = score; $("endX").textContent = extra || "";
@@ -1488,54 +1591,82 @@ function endGame(extra){
   const code = scoreCode(game, cfg.lv, score);
   $("endCode").textContent = code; $("codeBox").hidden = score <= 0;
   $("endCls").textContent = P.cls ? "Sending to your class board…" : "Add a class code (Change name / class) to join your class leaderboard.";
-  if (P.cls && P.cls.length >= 4 && score > 0) sbAddScore(P.cls, P.nick, game, cfg.lv, score).then(() => { $("endCls").textContent = `✓ On the CLASS ${P.cls} leaderboard. (Backup code for your teacher: ${code})`; $("codeBox").hidden = true; })
+  if (G.mic){ $("endCls").textContent = "🎺 Mic mode (beta) scores stay on this phone while it's in beta."; }
+  else if (P.cls && P.cls.length >= 4 && score > 0) sbAddScoreX(P.cls, P.nick, game, cfg.lv, score, game === "daily" ? {first: !!G.bestFirst, v: 2} : null).then(() => { $("endCls").textContent = `✓ On the CLASS ${P.cls} leaderboard. (Backup code for your teacher: ${code})`; $("codeBox").hidden = true; })
     .catch(() => { $("endCls").textContent = `Couldn't reach the class board. Give your teacher your nickname (${P.nick}) and this code for CLASS ${P.cls}.`; });
   jingle(r.newAll || r.newDay ? "win" : "ding"); show("scrEnd");
 }
 
 /* ---------- SPEED RUN: tap the rhythm ---------- */
 function onsetsOf(line){ const T = TS[cfg.ts], out = []; let last = null; line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { const key = `m0-${b}-${i}`;
-  if (e.tc){ if (last) last.ties.push(key); return; } if (e.rest){ last = null; return; } last = {pos: b * T.len + e.start, key, ties:[]}; out.push(last); })); return out; }
+  if (e.tc){ if (last){ last.ties.push(key); last.dur += e.dur; } return; } if (e.rest){ last = null; return; } last = {pos: b * T.len + e.start, key, ties:[], dur: e.dur}; out.push(last); }));
+  out.forEach(o => o.hold = holdNeed(o.dur)); return out; }
+/* v3.41 HOLD LONG NOTES (Tyler 30 Nov): half notes / dotted halves / tied notes worth 2+ beats must be held ≥ 75 % of their length, whole notes (4+) ≥ 80 %. Short notes are plain taps. */
+function holdNeed(dur){ return dur >= 4 - 1e-6 ? .8 : dur >= 2 - 1e-6 ? .75 : 0; }
 function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.maxLives = G.lives; G.bpm = cfg.bpm; G.lvCur = cfg.lv; G.tries = 0; G.best = 0;
-  G.hud = () => kind === "daily" ? `DAILY ${dayKey()} · TRY ${G.tries + 1} · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm} · LINE ${G.round + 1}`; srNew(); }
+  if (kind === "daily"){ const [lo, hi] = dailyRange(); G.bpm = P.dailyBpm && P.dailyBpm.day === dayKey() ? Math.max(lo, Math.min(hi, P.dailyBpm.v)) : dailyBase(); }
+  G.mic = kind === "speed" && !!P.mic && MIC.ok;
+  G.hud = () => kind === "daily" ? `DAILY ${SUBS[cfg.lv].id} · ${QN()} ${G.bpm} · TRY ${dailyState().tries + 1} · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm} · LINE ${G.round + 1}`; srNew(); }
 function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i], lv: cfg.lv, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), restMode: P.rests ? "lots" : "normal", ...keep}; G.bpm = SUBS[i].bpm + (G.diff === "expert" ? 10 : 0); }
-function srNew(){ if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
+function srNew(){ cancelAuto(); if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
   else G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `${QN()} ${G.bpm}` : GAMES[game].n, G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`);
   if (G.diff === "expert"){ say("👀 MEMORISE IT", `Expert: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("👀 MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
-function srDraw(){ hud(); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">👀 MEMORISE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
-  controls(G.diff === "normal" ? `<button class="btn alt" data-go id="hear">Hear it first (−10) ▶</button>` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${DIFF[G.diff].n.split(" ")[0]})</button>`);
-  $("hear").onclick = () => { cfg.bpm = G.bpm; G.hearing = true; perform([{line:G.line, tag:"m0", inst:"trumpet", sound:true}], {onEnd: () => { G.hearing = false; }}); G.score = Math.max(0, G.score - 10); hud(); $("hear").blur(); }; }
+function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">👀 MEMORISE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">✋ Long notes: keep your finger DOWN for the whole note${G.mic ? " (hold the sound)" : ""}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
+  const dT = G.kind === "daily" ? (() => { const [lo, hi] = dailyRange(); return `<div class="dtempo" role="group" aria-label="Daily tempo"><button class="btn alt sm" id="dtm" ${G.bpm <= lo ? "disabled" : ""} aria-label="slower">−</button><span>${QN()} <b>${G.bpm}</b><small>×${dailyTempoX(G.bpm).toFixed(2)} bonus</small></span><button class="btn alt sm" id="dtp" ${G.bpm >= hi ? "disabled" : ""} aria-label="faster">+</button></div><small class="dsame">Same line for everyone today · tempo is your only choice · <a href="#" id="dhow0">how scoring works</a></small>`; })() : "";
+  controls(dT + (G.mic ? `<button class="btn alt" id="micCal">🎺 Mic check</button>` : "") + (G.diff === "normal" ? `<button class="btn alt" data-go id="hear">Hear it first${G.kind === "daily" ? "" : " (−10)"} ▶</button>` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${DIFF[G.diff].n.split(" ")[0]})</button>`));
+  if (G.kind === "daily"){ const [lo, hi] = dailyRange(), setT = v => { G.bpm = Math.max(lo, Math.min(hi, v)); P.dailyBpm = {day: dayKey(), v: G.bpm}; psave(); srDraw(); };
+    $("dtm").onclick = () => setT(G.bpm - 4); $("dtp").onclick = () => setT(G.bpm + 4); $("dhow0").onclick = e => { e.preventDefault(); dailyHow(); }; }
+  if (G.mic){ $("pad").textContent = MIC.cal ? "🎺 TAP HERE, THEN PLAY IT ON YOUR INSTRUMENT" : "🎺 DO THE MIC CHECK FIRST"; $("micCal").onclick = micCalibrate; }
+  $("hear").onclick = () => { cfg.bpm = G.bpm; G.hearing = true; perform([{line:G.line, tag:"m0", inst:"trumpet", sound:true}], {onEnd: () => { G.hearing = false; }}); if (G.kind !== "daily") G.score = Math.max(0, G.score - 10); hud(); $("hear").blur(); }; }
 function srGo(){
-  G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.armed = true; say("READY…", G.diff === "expert" ? "Last look! The music hides after the count-in." : "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
-  perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => say("TAP!", G.diff === "expert" ? "From memory!" : ""), onEnd: () => setTimeout(srJudge, 250)});
+  if (G.mic && !MIC.cal){ micCalibrate(); return; }
+  G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.ups = []; G.armed = true; let clickSv = null; if (G.mic){ clickSv = cfg.click; cfg.click = false; micArm(); } say("READY…", G.diff === "expert" ? "Last look! The music hides after the count-in." : "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
+  perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => { if (clickSv !== null) cfg.click = clickSv; say(G.mic ? "PLAY!" : "TAP!", G.mic ? "The click stops so the phone only hears you. Keep the beat!" : G.diff === "expert" ? "From memory!" : ""); }, onEnd: () => setTimeout(() => { if (G.mic) micCollect(); srJudge(); }, G.mic ? 450 : 250)});
 }
-function tapNow(){ if (!SPEEDLIKE.has(game)) return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed) return; const c = ac(), lat = (c.outputLatency || c.baseLatency || 0) + (P.sync || 0) / 1000; G.taps.push(c.currentTime - lat);
-  const p = $("pad"); p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
+function tapLat(){ const c = ac(); return (c.outputLatency || c.baseLatency || 0) + (P.sync || 0) / 1000; }
+function tapNow(){ if (!SPEEDLIKE.has(game)) return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed || G.mic) return; const c = ac(); G.taps.push(c.currentTime - tapLat()); G.ups = G.ups || []; G.ups[G.taps.length - 1] = null; G.down = true;
+  const p = $("pad"); p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); p.classList.add("held"); }
+function tapUp(){ const p = $("pad"); if (p) p.classList.remove("held"); if (!G.down) return; G.down = false; if (!G.armed || !G.taps || !G.taps.length || G.mic) return; G.ups = G.ups || []; G.ups[G.taps.length - 1] = ac().currentTime - tapLat(); }
 function srJudge(){
-  G.armed = false; G.taps = G.taps.filter(x => x >= G.t0 - .2); const exp = onsetsOf(G.line), used = new Set(); let pts = 0, hits = 0, perfect = 0;
-  exp.forEach(o => { const t = G.t0 + o.pos * G.qs; let bi = -1, bd = 9; G.taps.forEach((x, i) => { const d = Math.abs(x - t); if (!used.has(i) && d < bd){ bd = d; bi = i; } });
+  G.armed = false; tapUp(); $("scrGame").classList.add("judged"); const tEnd = ac().currentTime - tapLat(); const keep = G.taps.map((x, i) => [x, (G.ups || [])[i]]).filter(([x]) => x >= G.t0 - .2); G.taps = keep.map(k => k[0]); G.ups = keep.map(k => k[1]);
+  const exp = onsetsOf(G.line), used = new Set(); let pts = 0, hits = 0, perfect = 0, credit = 0; const res = [];
+  const beatS = G.qs * TS[cfg.ts].beat, tight = Math.min(.07, Math.max(.04, .09 * beatS)), win = Math.min(.17, Math.max(.11, .22 * beatS));   /* Daily accuracy windows (ms scaled by the beat) */
+  exp.forEach((o, n) => { const t = G.t0 + o.pos * G.qs; let bi = -1, bd = 9; G.taps.forEach((x, i) => { const d = Math.abs(x - t); if (!used.has(i) && d < bd){ bd = d; bi = i; } });
     const el = [o.key].concat(o.ties).flatMap(k => [...document.querySelectorAll(`[data-k="${k}"]`)]);   /* a tied note lights up with its first note (Tyler 30 Nov) */
-    if (bi >= 0 && bd <= .15){ used.add(bi); hits++; if (bd <= .06){ perfect++; pts += 100; el.forEach(x => x.classList.add("good")); } else { pts += 50; el.forEach(x => x.classList.add("ok")); } }
-    else el.forEach(x => x.classList.add("miss")); });
+    const r = {key:o.key, ties:o.ties, st:"miss", d:0};
+    if (bi >= 0 && bd <= .15){ used.add(bi); r.d = G.taps[bi] - t;
+      if (o.hold){ const up = G.ups[bi], nextT = G.taps.filter(x => x > G.taps[bi] + .03).sort((a, b) => a - b)[0], end = up != null ? up : Math.min(nextT ?? tEnd, tEnd), held = end - G.taps[bi], need = o.hold * o.dur * G.qs;
+        r.held = held; r.need = need; if (held < need - .02){ r.st = "short"; el.forEach(x => x.classList.add("short")); res.push(r); pts += 20; return; } }
+      hits++; if (bd <= .06){ perfect++; pts += 100; r.st = "good"; el.forEach(x => x.classList.add("good")); } else { pts += 50; r.st = "ok"; el.forEach(x => x.classList.add("ok")); }
+      credit += bd <= tight ? 1 : Math.max(0, 1 - (bd - tight) / (win - tight)); }
+    else el.forEach(x => x.classList.add("miss"));
+    res.push(r); });
   document.querySelectorAll("[data-bk]").forEach(bm => { const ks = bm.dataset.bk.split(" "), els = ks.map(k => document.querySelector(`[data-k="${k}"]`)).filter(Boolean);
-    bm.classList.add(els.some(e => e.classList.contains("miss")) ? "miss" : els.every(e => e.classList.contains("good")) ? "good" : "ok"); });
+    bm.classList.add(els.some(e => e.classList.contains("miss") || e.classList.contains("short")) ? "miss" : els.every(e => e.classList.contains("good")) ? "good" : "ok"); });
   const extra = G.taps.length - used.size; pts = Math.max(0, pts - extra * 25);
+  G.acc = Math.max(0, Math.min(1, (credit - .5 * extra) / exp.length)); G.res = res; G.extra = extra;
+  const shorts = res.filter(r => r.st === "short").length;
   const pass = hits / exp.length >= .8 && extra <= 2;
-  if (G.kind === "daily"){ G.tries++; const sc = pass ? Math.round(pts * G.bpm / 80) : Math.round(pts * G.bpm / 160); G.best = Math.max(G.best, sc); G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
-    say(pass ? `CLEAN! ${sc}` : `${hits} of ${exp.length} in time · ${sc}`, `${perfect} perfect · ${hits - perfect} close · ${exp.length - hits} missed${extra ? " · " + extra + " extra taps" : ""}. Happy with it? Submit. Or try again: your BEST counts (${G.best}).`);
-    controls(`<button class="btn good" id="dsub">✓ Submit my best: ${G.best}</button><button class="btn alt" id="nx">↻ Try again</button>`);
-    $("dsub").onclick = () => endGame(`Daily challenge ${dayKey()} · best of ${G.tries} ${G.tries === 1 ? "try" : "tries"}`); $("nx").onclick = () => { G.taps = []; srDraw(); }; $("nx").focus(); return; }
+  markFeedback(res); const fbTxt = feedbackLine(res, extra); G.fbTxt = fbTxt; dayMark(); if (pass) clearMark(G.kind === "marathon" ? G.lvCur : cfg.lv);
+  syncHint(res);
+  if (G.kind === "daily"){ const D = dailyState(), first = !D.tries; D.tries++; psave(); G.tries++;
+    const T = dailyTempoX(G.bpm), sc = Math.round(1000 * G.acc * G.acc * T * (first ? 1.2 : 1));
+    if (sc >= G.best){ G.best = sc; G.bestFirst = first; G.bestBits = {acc: G.acc, T, first}; } G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
+    say(`${first ? "FIRST TRY! " : ""}${sc} POINTS`, `Accuracy ${Math.round(G.acc * 100)}% × tempo bonus ×${T.toFixed(2)}${first ? " × first try ×1.2" : ""}. ${fbTxt} Your BEST counts (${G.best}).`);
+    controls(`<button class="btn good" id="dsub">✓ Submit my best: ${G.best}${G.bestFirst ? " ⭐" : ""}</button><button class="btn alt" id="nx">↻ Try again</button><button class="btn alt sm" id="dhow">(i) How scoring works</button>`);
+    $("dhow").onclick = dailyHow;
+    $("dsub").onclick = () => endGame(`Daily challenge ${dayKey()} · ${SUBS[cfg.lv].id} · best of ${G.tries} ${G.tries === 1 ? "try" : "tries"}${G.bestFirst ? " · ⭐ FIRST TRY" : ""}`); $("nx").onclick = () => { G.taps = []; srDraw(); }; return; }
   if (pass && G.kind === "marathon"){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
     const nxt = nextSub(G.lvCur), top = nxt === G.lvCur;
     say(`CLEAN! +${gain}`, top ? "TOP LEVEL! Same level, faster." : `Next: ${SUBS[nxt].id} ${SUBS[nxt].stage} · ${SUBS[nxt].n}`);
-    if (top) G.bpm = Math.min(240, G.bpm + 8); else { G.lvCur = nxt; srLevel(nxt); } hud(); controls(`<button class="btn" id="nx">Next: ${SUBS[G.lvCur].id} ▶</button>`); $("nx").onclick = srNew; $("nx").focus(); return; }
+    if (top) G.bpm = Math.min(240, G.bpm + 8); else { G.lvCur = nxt; srLevel(nxt); } hud(); controls(`<button class="btn" id="nx">Next: ${SUBS[G.lvCur].id} ▶</button>`); $("nx").onclick = srNew; autoNext(srNew); return; }
   if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
-    say(`CLEAN! +${gain}`, `${perfect} perfect · ${hits - perfect} close · ${exp.length - hits} missed${extra ? " · " + extra + " extra taps" : ""}`);
-    G.bpm = Math.min(240, G.bpm + (G.round > 4 ? 12 : 8)); hud(); controls(`<button class="btn" id="nx">Next: ${QN()} ${G.bpm} ▶</button>`); $("nx").onclick = srNew; $("nx").focus(); }
+    say(`CLEAN! +${gain}`, fbTxt);
+    G.bpm = Math.min(240, G.bpm + (G.round > 4 ? 12 : 8)); hud(); controls(`<button class="btn" id="nx">Next: ${QN()} ${G.bpm} ▶</button>`); $("nx").onclick = srNew; autoNext(srNew); }
   else { G.lives--; jingle("buzz"); hud(); livesHit();
-    say(G.lives ? `OOPS! −1 ♥ · ${G.lives} ${G.lives === 1 ? "LIFE" : "LIVES"} LEFT` : "OUT OF LIVES", `${hits} of ${exp.length} notes in time${extra ? " · " + extra + " extra taps" : ""}. Green = perfect, gold = close, red = missed.`);
-    if (G.lives) { controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; $("nx").focus(); }
-    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ${QN()} ${G.bpm - (G.round ? 8 : 0)} · ${G.round} clean lines`); $("nx").focus(); } }
+    say(G.lives ? `OOPS! −1 ♥ · ${G.lives} ${G.lives === 1 ? "LIFE" : "LIVES"} LEFT` : "OUT OF LIVES", `${hits} of ${exp.length} notes in time. ${fbTxt}`);
+    if (G.lives) { controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; }
+    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ${QN()} ${G.bpm - (G.round ? 8 : 0)} · ${G.round} clean lines`); } }
 }
 
 /* ---------- COPYCAT: which line? ---------- */
@@ -1543,11 +1674,11 @@ const ROUNDS = 8;
 function ccCfgP(){ const extra = cfg.ts === "6/8" ? ["dq","q8","e3"] : ["q","e","qr"]; return {...cfg, rhythms: cfg.rhythms.length >= 3 ? cfg.rhythms : [...new Set(cfg.rhythms.concat(extra))], ccKind:"rhythm"}; }
 function cardSvgP(L, i, natMin){ const sv = [cfg.counts, cfg.faces]; cfg.counts = false; try { return renderMusic([{line:L, view:"perc", key:cfg.key, tag:"c" + i}], {per: L.bars.length, natMin, crop:true});   /* phones too: one row per card (Tyler 29 Nov) */ } finally { [cfg.counts, cfg.faces] = sv; } }
 function ccStart(){ G.hud = () => `ROUND ${Math.min(G.round + 1, ROUNDS)}/${ROUNDS} · STREAK ${G.streak}`; ccNew(); }
-function ccNew(){ G.set = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG); G.done = false; G.plays = 0; $("pad").hidden = true; ccDraw(); say("WHICH LINE?", "Press Play. It plays once. Replay costs 25 points."); }
+function ccNew(){ cancelAuto(); G.set = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG); G.done = false; G.plays = 0; $("pad").hidden = true; ccDraw(); say("WHICH LINE?", "Press Play. It plays once. Replay costs 25 points."); }
 function ccDraw(pick){ hud(); const S = G.set;
-  $("music").innerHTML = `<div class="cards">${(() => { G.nm = Math.max(...S.cards.map((L, i) => { cardSvgP(L, i); return renderMusic.lastNat || 0; })); return ""; })()}${S.cards.map((L, i) => `<button class="card ${G.done ? (i === S.answer ? "ok" : (i === pick ? "bad" : "no")) : ""}" data-c="${i}" ${G.done || !G.plays ? "disabled" : ""}><span class="L">${"ABC"[i]}</span>${cardSvgP(L, i, G.nm)}</button>`).join("")}</div>`;
+  $("music").innerHTML = `<div class="cards">${(() => { G.nm = Math.max(...S.cards.map((L, i) => { cardSvgP(L, i); return renderMusic.lastNat || 0; })); return ""; })()}${S.cards.map((L, i) => `<button class="card ${G.done ? (i === S.answer ? "ok" : (i === pick ? "bad" : "no")) : ""}" data-c="${i}" ${G.done || !G.plays ? "disabled" : ""} aria-label="line ${"ABC"[i]}"><span class="L">${"ABC"[i]}${G.done && i === S.answer ? "✓" : G.done && i === pick ? "✗" : ""}</span>${cardSvgP(L, i, G.nm)}</button>`).join("")}</div>`;
   document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => ccPick(+b.dataset.c));
-  if (G.done){ controls(`<button class="btn" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right} of ${ROUNDS} right`) : ccNew(); $("nx").focus(); return; }
+  if (G.done){ controls(`<button class="btn" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right} of ${ROUNDS} right`) : ccNew(); if (pick === G.set.answer && G.round < ROUNDS) autoNext(ccNew, 1600); else focusNx(); return; }
   controls(`<button class="btn" data-go id="pl" ${G.plays && G.diff !== "normal" ? "disabled" : ""}>${G.plays ? (G.diff !== "normal" ? "No replays" : "Replay (−25)") : "Play ▶"}</button>`); $("pl").onclick = ccPlay; }
 function ccPlay(){ if (G.plays) G.score = Math.max(0, G.score - 25); G.plays++; ccDraw(); say("LISTEN…", "");
   perform([{line:G.set.cards[G.set.answer], tag:"none", inst:"trumpet", sound:true}], {onEnd: () => { G.ended = ac().currentTime; say("A, B OR C?", "Tap the line you heard. Faster = more points."); ccDraw(); }}); }
@@ -1558,12 +1689,12 @@ function ccPick(i){ if (G.done) return; stopAll(); G.done = true; G.round++; G.r
 
 /* ---------- WHO PLAYED IT RIGHT? ---------- */
 function wrStart(){ G.hud = () => `ROUND ${Math.min(G.round + 1, ROUNDS)}/${ROUNDS} · STREAK ${G.streak}`; wrNew(); }
-function wrNew(){ const S = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms:["q","qr","e","er","h"]}, RNG);
+function wrNew(){ cancelAuto(); const S = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms:["q","qr","e","er","h"]}, RNG);
   const wrong = S.cards.find((_, i) => i !== S.answer); G.ok = RNG() < .5 ? 0 : 1; G.parts = G.ok === 0 ? [S.cards[S.answer], wrong] : [wrong, S.cards[S.answer]]; G.line = S.cards[S.answer]; G.done = false; G.heard = false; $("pad").hidden = true;
   wrDraw(); say("WHO PLAYED IT RIGHT?", "Read the line. Player 1 plays, then Player 2. One makes a mistake."); }
 function wrDraw(pick){ hud(); $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"w"}], {per: narrow()});
-  const pb = i => `<button class="btn ${G.done ? (i === G.ok ? "good" : (i === pick ? "stop" : "alt")) : "alt"} big" data-p="${i}" ${G.done || !G.heard ? "disabled" : ""}>PLAYER ${i + 1}${G.done && i === G.ok ? " ✓" : ""}</button>`;
-  if (G.done){ controls(pb(0) + pb(1) + `<button class="btn fixw" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right || 0} of ${ROUNDS} right`) : wrNew(); $("nx").focus(); return; }
+  const pb = i => `<button class="btn ${G.done ? (i === G.ok ? "good" : (i === pick ? "stop" : "alt")) : "alt"} big" data-p="${i}" ${G.done || !G.heard ? "disabled" : ""}>PLAYER ${i + 1}${G.done && i === G.ok ? " ✓" : G.done && i === pick ? " ✗" : ""}</button>`;
+  if (G.done){ controls(pb(0) + pb(1) + `<button class="btn fixw" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right || 0} of ${ROUNDS} right`) : wrNew(); if (pick === G.ok && G.round < ROUNDS) autoNext(wrNew, 1600); else focusNx(); return; }
   controls(pb(0) + pb(1) + `<button class="btn fixw ${G.heard ? "alt" : ""}" data-go id="pl" ${G.heard && G.diff !== "normal" ? "disabled" : ""}>${G.heard ? (G.diff !== "normal" ? "No replays" : "Again (−25)") : "Play ▶"}</button>`); $("pl").onclick = wrPlay;
   document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => wrPick(+b.dataset.p)); }
 function wrPlay(){ if (G.heard) G.score = Math.max(0, G.score - 25);
@@ -1573,19 +1704,6 @@ function wrPick(i){ if (G.done) return; stopAll(); G.done = true; G.round++; G.r
   if (i === G.ok){ G.streak++; G.right++; const fast = Math.max(0, 50 - Math.round((ac().currentTime - (G.ended || ac().currentTime)) * 10)), gain = 100 + fast + 20 * (G.streak - 1); G.score += gain; jingle("point"); say(`RIGHT! +${gain}`, `Player ${2 - i} changed the rhythm.`); }
   else { G.streak = 0; jingle("buzz"); say(`PLAYER ${G.ok + 1} GOT IT RIGHT`, "Listen again next time for where the rhythm changed."); }
   wrDraw(i); }
-
-/* ---------- sync (tap latency) ---------- */
-function syncRun(){
-  const c = ac(), t0 = c.currentTime + .5, beat = 60 / 90, n = 12, taps = []; let on = true;
-  $("syncMsg").textContent = "Tap on every click…"; for (let i = 0; i < n; i++) clickAt(t0 + i * beat, i % 4 === 0);
-  const h = e => { if (!on) return; if (e.type === "keydown" && e.repeat) return; e.preventDefault(); taps.push(c.currentTime - (c.outputLatency || c.baseLatency || 0)); };
-  window.addEventListener("keydown", h); $("syncPad").onpointerdown = h;
-  setTimeout(() => { on = false; window.removeEventListener("keydown", h); $("syncPad").onpointerdown = null;
-    const offs = taps.map(x => { const k = Math.round((x - t0) / beat); return k >= 3 && k < n ? x - (t0 + k * beat) : null; }).filter(x => x !== null && Math.abs(x) < .25);
-    if (offs.length < 5){ $("syncMsg").textContent = "Not enough taps. Try again."; return; }
-    offs.sort((a, b) => a - b); const med = offs[Math.floor(offs.length / 2)]; P.sync = Math.round(med * 1000); psave();
-    $("syncMsg").textContent = `Done: your taps land ${Math.abs(P.sync)} ms ${P.sync >= 0 ? "late" : "early"} on this device. Speed Run now adjusts for it.`; }, (n * beat + 1.2) * 1000);
-}
 
 /* ---------- class board (teacher) ---------- */
 function boardDraw(){
@@ -1611,19 +1729,21 @@ function boardAdd(){
 
 /* ---------- wiring ---------- */
 $("setGo").onclick = () => { const nk = cleanNick($("nick").value), cls = cleanCls($("cls").value);
-  if (!nk.ok){ $("setOut").textContent = nk.why; return; } P.nick = nk.nick; P.cls = cls; psave(); ac(); jingle("start"); menu(); };
+  if (!nk.ok){ $("setOut").textContent = nk.why; return; } P.nick = nk.nick; P.cls = cls; psave(); ac(); jingle("start"); const q = new URLSearchParams(location.search); if (q.get("buzz")) buzzScreen(q.get("buzz")); else if (!P.onb && !q.get("g")) onboard(); else menu(); };
 $("nick").addEventListener("keydown", e => { if (e.key === "Enter") $("setGo").click(); }); $("cls").addEventListener("keydown", e => { if (e.key === "Enter") $("setGo").click(); });
 $("lvl").onchange = e => { setLevel(+e.target.value); menu(); };
 $("chg").onclick = () => { $("nick").value = P.nick; $("cls").value = P.cls; show("scrSetup"); };
 $("toBoard").onclick = () => { boardDraw(); show("scrBoard"); }; $("bBack").onclick = menu; $("bAdd").onclick = boardAdd; $("bPer").onchange = boardDraw;
 $("bCls").onchange = () => { P.boardCls = cleanCls($("bCls").value); psave(); boardDraw(); };
 $("bCode").addEventListener("keydown", e => { if (e.key === "Enter") boardAdd(); });
-$("toSync").onclick = () => { $("syncMsg").textContent = P.sync ? `Current adjustment: ${P.sync} ms.` : "Tap along to 12 clicks so Speed Run knows your device's delay."; show("scrSync"); };
-$("syncGo").onclick = syncRun; $("syncBack").onclick = menu;
-$("quit").onclick = () => { stopAll(); if (G.score > 0) endGame("Quit early"); else menu(); };
+$("toSync").onclick = () => syncScreen(); $("syncGo").onclick = syncRun; $("syncBack").onclick = () => { stopAll(); SY.on = false; if (SY.after) { const f = SY.after; SY.after = null; f(); } else menu(); };
+$("quit").onclick = () => { stopAll(); cancelAuto(); if (G.score > 0) endGame("Quit early"); else menu(); };
 $("again").onclick = () => startGame(game); $("endMenu").onclick = menu;
 $("copy").onclick = () => { try { navigator.clipboard.writeText($("endCode").textContent); $("copy").textContent = "Copied ✓"; setTimeout(() => $("copy").textContent = "Copy", 1500); } catch(_){} };
-$("pad").addEventListener("pointerdown", e => { e.preventDefault(); tapNow(); });
+$("pad").addEventListener("pointerdown", e => { e.preventDefault(); try { $("pad").setPointerCapture(e.pointerId); } catch(_){} tapNow(); });
+["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => $("pad").addEventListener(ev, () => tapUp()));
+$("pad").addEventListener("contextmenu", e => e.preventDefault());   /* long press on a phone must not open a menu (hold notes) */
+document.addEventListener("keyup", e => { if (SPEEDLIKE.has(game) && !["Escape","Tab","Shift","Enter"].includes(e.key)) tapUp(); });
 document.addEventListener("keydown", e => { if (["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)) return;
   if (SPEEDLIKE.has(game) && !$("scrGame").hidden && (G.armed || G.ready) && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !["Escape","Tab","Shift","Enter"].includes(e.key)){ e.preventDefault(); tapNow(); return; }
   if (e.key === "Escape") stopAll(); });
@@ -1636,7 +1756,7 @@ function posName(ts, pos){ const T = TS[ts];
   if (ts === "6/8"){ const l = countLabel(ts, pos); return l === "&" ? `${countLabel(ts, pos - .25)} &` : l; }
   const b = Math.floor(pos + 1e-6) + 1, l = countLabel(ts, pos); return /^\d+$/.test(l) ? l : `${b} ${l}`; }
 function ctStart(){ G.hud = () => `NOTE ${Math.min(G.round + 1, 10)}/10 · STREAK ${G.streak}`; G.right = 0; ctNew(); }
-function ctNew(){ G.line = genLine({...cfg, bars: Math.min(cfg.bars, 2)}, RNG); const T = TS[cfg.ts], cand = [];
+function ctNew(){ cancelAuto(); G.line = genLine({...cfg, bars: Math.min(cfg.bars, 2)}, RNG); const T = TS[cfg.ts], cand = [];
   G.line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { if (!e.rest && !e.tc) cand.push({b, i, pos: e.start}); }));
   const pickE = cand[Math.floor(RNG() * cand.length)]; G.target = pickE; G.done = false; const ans = posName(cfg.ts, pickE.pos);
   const grid = []; const trip = G.line.bars.some(bb => bb.ev.some(e => e.tok === "t" || e.tok === "tq")), step = trip ? 1/3 : .25;
@@ -1646,16 +1766,20 @@ function ctNew(){ G.line = genLine({...cfg, bars: Math.min(cfg.bars, 2)}, RNG); 
   say("COUNT IT!", `Bar ${pickE.b + 1}: which count is the glowing note?`); }
 function ctDraw(pick){ hud(); const sv = cfg.counts; cfg.counts = false; $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow() || G.line.bars.length}); cfg.counts = sv;
   document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot")); $("pad").hidden = true;
-  controls(`<div class="ctopts">${G.opts.map(o => `<button class="btn ${G.done ? (o === G.ans ? "good" : o === pick ? "stop" : "alt") : "alt"} big" data-ct="${esc(o)}" ${G.done ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${G.done ? `<button class="btn" id="nx">${G.round >= 10 ? "See score ▶" : "Next ▶"}</button>` : ""}`);
+  controls(`<div class="ctopts">${G.opts.map(o => `<button class="btn ${G.done ? (o === G.ans ? "good" : o === pick ? "stop" : "alt") : "alt"} big" data-ct="${esc(o)}" ${G.done ? "disabled" : ""}>${G.done && o === G.ans ? "✓ " : G.done && o === pick ? "✗ " : ""}${esc(o)}</button>`).join("")}</div>${G.done ? `<button class="btn" id="nx">${G.round >= 10 ? "See score ▶" : "Next ▶"}</button>` : ""}`);
   document.querySelectorAll("[data-ct]").forEach(b => b.onclick = () => ctPick(b.dataset.ct));
-  if (G.done){ $("nx").onclick = () => G.round >= 10 ? endGame(`${G.right} of 10 counts right`) : ctNew(); $("nx").focus(); } }
+  if (G.done){ $("nx").onclick = () => G.round >= 10 ? endGame(`${G.right} of 10 counts right`) : ctNew(); } }
 function ctPick(o){ if (G.done) return; G.done = true; G.round++; const secs = (performance.now() - G.t0) / 1000;
   if (G.diff === "expert" && secs > 5){ G.streak = 0; jingle("buzz"); say("TOO SLOW!", `Expert: 5 seconds. It was “${G.ans}”.`); }
-  else if (o === G.ans){ G.streak++; G.right++; const gain = 100 + Math.max(0, Math.round(50 - secs * 10)) + 15 * (G.streak - 1); G.score += gain; jingle("point"); say(`RIGHT! +${gain}`, G.streak > 1 ? `${G.streak} in a row` : "Say the whole bar's counting out loud."); }
-  else { G.streak = 0; jingle("buzz"); say(`IT WAS “${G.ans}”`, "Count every subdivision from the start of the bar."); }
+  else if (o === G.ans){ G.streak++; G.right++; const sp = ctSpeed(secs), gain = 100 + sp + 15 * (G.streak - 1); G.score += gain; jingle("point");
+    say(`RIGHT! +${gain}`, `${sp ? `+${sp} speed bonus (${secs.toFixed(1)} s)` : `no speed bonus (${secs.toFixed(1)} s)`}${G.streak > 1 ? ` · ${G.streak} in a row` : ""}`); G.ctOk = true; }
+  else { G.streak = 0; jingle("buzz"); say(`IT WAS “${G.ans}”`, "Count every subdivision from the start of the bar."); G.ctOk = false; }
   const sv = cfg.counts; cfg.counts = true; ctDraw(o); cfg.counts = sv;
   /* show the full counting after answering */ const s2 = cfg.counts; cfg.counts = true; $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow() || G.line.bars.length}); cfg.counts = s2;
-  document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot")); }
+  document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot"));
+  if (G.ctOk && G.round < 10) autoNext(ctNew, 1800); else focusNx(); }
+/* v3.41 COUNT IT speed points (Tyler 30 Nov): full +100 within 2 s, sliding to 0 at 8 s (so a right answer is 100–200 + streak) */
+function ctSpeed(secs){ return Math.round(100 * Math.max(0, Math.min(1, (8 - secs) / 6))); }
 
 /* live class leaderboard (online) */
 async function lbDraw(){
@@ -1711,6 +1835,129 @@ function bzDraw(was){ const S = BP.st || {}, T = S.teams || [], my = BP.team, tn
 $("bzJoinBtn").onclick = bzJoin; $("bzCode").onkeydown = e => { if (e.key === "Enter") bzJoin(); };
 $("bzBack").onclick = () => { bzLeave(); menu(); }; $("bzLeave").onclick = () => { bzLeave(); menu(); }; $("bzSwitch").onclick = () => bzTeamsDraw();
 try { const qb = new URLSearchParams(location.search).get("buzz"); if (qb && P.nick) buzzScreen(qb); else if (qb) P.buzz = qb.toUpperCase(); } catch(_){}
+
+/* ===================== v3.41 PRACTICE UPGRADE (Tyler's 5 notes + run 1b list) ===================== */
+const focusNx = () => { if (!TOUCH){ const n = $("nx"); if (n) n.focus(); } };
+/* ---------- feedback ON the music: every note says ✓ / early / late / hold! / ✗ (shapes + words, so colour is never the only signal) ---------- */
+function markFeedback(res){ const svg = $("music").querySelector("svg"); if (!svg) return; const M = svg.getScreenCTM(); if (!M) return; const inv = M.inverse();
+  const vb = (svg.getAttribute("viewBox") || "0 0 1 1").split(/[ ,]+/).map(Number), ppu = svg.getBoundingClientRect().width / (vb[2] || 1), fs = Math.round(15 / (ppu || 1));
+  svg.querySelectorAll(".fbk").forEach(x => x.remove()); const ns = "http://www.w3.org/2000/svg";
+  res.forEach(r => { const g = svg.querySelector(`[data-k="${r.key}"]`); if (!g) return; const nh = g.querySelector(".nh") || g, bb = nh.getBoundingClientRect(), x = new DOMPoint((bb.left + bb.right) / 2, 0).matrixTransform(inv).x, ny = +(nh.getAttribute("y") || 0);
+    const ms = Math.round(Math.abs(r.d) * 1000), lab = r.st === "miss" ? "✗" : r.st === "short" ? "HOLD!" : r.st === "good" ? "✓" : r.d < 0 ? "◀early" : "late▶";
+    const t = document.createElementNS(ns, "text"); t.setAttribute("x", x); t.setAttribute("y", ny + (cfg.counts ? 96 : 70)); t.setAttribute("font-size", fs); t.setAttribute("class", `fbk ${r.st}`); t.textContent = lab;
+    const tt = document.createElementNS(ns, "title"); tt.textContent = r.st === "ok" ? `${ms} ms ${r.d < 0 ? "early" : "late"}` : r.st === "short" ? `held ${Math.round((r.held || 0) * 1000)} ms of ${Math.round((r.need || 0) * 1000)} ms needed` : r.st; t.appendChild(tt); svg.appendChild(t); }); }
+function feedbackLine(res, extra){ const c = k => res.filter(r => r.st === k).length, early = res.filter(r => r.st === "ok" && r.d < 0).length, late = res.filter(r => r.st === "ok" && r.d >= 0).length;
+  const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`◀ ${early} early`); if (late) bits.push(`${late} late ▶`); if (c("short")) bits.push(`HOLD! ${c("short")} held too short`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
+  let tip = ""; const hitD = res.filter(r => r.st === "good" || r.st === "ok").map(r => r.d), mean = hitD.length ? hitD.reduce((a, b) => a + b, 0) / hitD.length : 0;
+  if (c("short")) tip = "Long notes: keep your finger DOWN for the whole note.";
+  else if (early >= 2 && early > late * 2) tip = "You're rushing: wait for the beat.";
+  else if (late >= 2 && late > early * 2) tip = Math.abs(mean) > .05 ? "Always a bit late? Try Tap sync." : "A little behind: get ready one beat early.";
+  else if (extra) tip = "Rests are silent: no taps there.";
+  return bits.join(" · ") + (tip ? `. ${tip}` : ""); }
+/* consistent offset = the device's delay, not the player: offer a one-tap fix */
+function syncHint(res){ const d = res.filter(r => r.st === "good" || r.st === "ok").map(r => r.d).sort((a, b) => a - b); if (d.length < 5) return;
+  const med = d[Math.floor(d.length / 2)], spread = d[Math.floor(d.length * .8)] - d[Math.floor(d.length * .2)]; G.syncFix = Math.abs(med) > .045 && spread < .09 ? Math.round(med * 1000) : 0; }
+function syncFixBtn(){ return G.syncFix ? `<button class="btn alt sm" id="sfix" title="Your taps were ${Math.abs(G.syncFix)} ms ${G.syncFix > 0 ? "late" : "early"} every time: that's usually the phone's delay">🎯 Fix my phone's delay (${G.syncFix > 0 ? "+" : ""}${G.syncFix} ms)</button>` : ""; }
+function wireSyncFix(){ const b = $("sfix"); if (b) b.onclick = () => { P.sync = Math.round((P.sync || 0) + G.syncFix); psave(); G.syncFix = 0; b.textContent = `✓ Fixed (tap sync now ${P.sync} ms)`; b.disabled = true; }; }
+/* ---------- auto-advance after a clean run (wrong = buttons, no auto) ---------- */
+function autoNext(fn, ms = 2200){ const b = $("nx"); clearTimeout(G.autoT); if (P.auto === false || !b){ focusNx(); return; } const t0 = Date.now(), lab = b.innerHTML;
+  b.classList.add("auto"); b.style.setProperty("--auto", ms + "ms"); const id = ++G.autoId || (G.autoId = 1);
+  G.autoT = setTimeout(() => { if (G.autoId === id && document.body.contains(b) && !$("scrGame").hidden) fn(); }, ms); focusNx();
+  b.addEventListener("click", () => clearTimeout(G.autoT), {once:true}); }
+function cancelAuto(){ clearTimeout(G.autoT); G.autoId = (G.autoId || 0) + 1; }
+/* ---------- progress kept on this device: days practised, streak, levels cleared ---------- */
+function dayMark(){ P.days = P.days || {}; const d = dayKey(); P.days[d] = (P.days[d] || 0) + 1; const ks = Object.keys(P.days).sort(); if (ks.length > 400) delete P.days[ks[0]]; psave(); }
+function clearMark(i){ P.clear = P.clear || {}; if (!P.clear[i]){ P.clear[i] = dayKey(); psave(); } }
+function streakOf(){ const D = P.days || {}; let n = 0; const d = new Date(); if (!D[dayKey(d)]) d.setDate(d.getDate() - 1); while (D[dayKey(d)]){ n++; d.setDate(d.getDate() - 1); } return n; }
+function progStrip(){ const days = Object.keys(P.days || {}).length, st = streakOf(), cl = Object.keys(P.clear || {}).length;
+  return `<button class="prog" id="toProg" aria-label="My progress"><span><b>🔥 ${st}</b>day streak</span><span><b>📅 ${days}</b>days practised</span><span><b>✓ ${cl}</b>of 80 levels cleared</span><i>MY PROGRESS ▸</i></button>`; }
+function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P.clear || {}, out = [];
+  const cal = []; const d = new Date(); d.setDate(d.getDate() - 27); for (let k = 0; k < 28; k++){ const key = dayKey(d); cal.push(`<i class="${D[key] ? "on" : ""}${key === dayKey() ? " today" : ""}" title="${key}${D[key] ? " · " + D[key] + " runs" : ""}">${d.getDate()}</i>`); d.setDate(d.getDate() + 1); }
+  const lv = LEVELS.map((L, i) => `<tr><th title="${esc(L.n)}">${i + 1}</th>${[0,1,2,3].map(t => { const k = subIdx(i, t); return `<td class="${C[k] ? "on" : ""}" title="${SUBS[k].id} ${SUBS[k].stage}${C[k] ? " · cleared " + C[k] : ""}">${C[k] ? "✓" : "·"}</td>`; }).join("")}<td class="ln">${esc(L.n)}</td></tr>`).join("");
+  const pbs = Object.entries(P.best || {}).filter(([k, v]) => v.allS > 0).map(([k, v]) => { const [g, l] = k.split("|"); return {g, l:+l, s:v.allS}; }).filter(r => GAMES[r.g]).sort((a, b) => b.s - a.s).slice(0, 6);
+  $("progBody").innerHTML = `<div class="pstats"><div><b>${streakOf()}</b><span>day streak 🔥</span></div><div><b>${Object.keys(D).length}</b><span>days practised</span></div><div><b>${Object.keys(C).length}</b><span>levels cleared</span></div></div>
+    <h3>LAST 4 WEEKS</h3><div class="pcal">${cal.join("")}</div>
+    <h3>LEVELS CLEARED <small>(a clean Speed Run, Marathon or Daily line)</small></h3><table class="plv"><tr><th></th><th>Learn</th><th>Inter.</th><th>Hard</th><th>Expert</th><th></th></tr>${lv}</table>
+    <h3>PERSONAL BESTS</h3>${pbs.length ? `<ol class="ppb">${pbs.map(r => `<li><span>${GAMES[r.g].n} · ${esc(SUBS[r.l] ? SUBS[r.l].id : "")}</span><b>${r.s}</b></li>`).join("")}</ol>` : `<p class="note">Play a game: your bests show up here.</p>`}
+    <p class="note">Saved on this phone only (nothing goes online). Clearing the browser's data resets it.</p>`; }
+/* ---------- DAILY: one line for everyone, tempo-fair score, first-try bonus (claude/DAILY_SCORING_30NOV.md) ---------- */
+function dailyState(){ const d = dayKey(); if (!P.daily || P.daily.day !== d) P.daily = {day: d, tries: 0}; return P.daily; }
+function dailyBase(){ return SUBS[dailyLv()].bpm; }
+function dailyRange(){ const b = dailyBase(); return [Math.round(b * .75), Math.round(b * 1.5)]; }
+function dailyTempoX(bpm){ const [lo, hi] = dailyRange(), b = Math.max(lo, Math.min(hi, bpm)); return Math.pow(b / dailyBase(), .7); }
+function dailyHow(){ flashWarn("HOW DAILY SCORING WORKS", `Score = 1000 × accuracy² × tempo bonus (× 1.2 on your FIRST try today). Accuracy = how close every note is (missed, extra or held-too-short notes cost you). Faster tempo = bigger bonus, but accuracy counts more: slow + clean beats fast + messy. Tempo ${dailyRange()[0]}–${dailyRange()[1]}.`, 9000); }
+/* class board insert with the Daily's first-try flag + score version. If the database doesn't have those columns yet (supabase_v341.sql not run), it falls back to the old insert. */
+async function sbAddScoreX(cls, nick, g, lv, score, extra){ if (extra){ try { return await sbFetch("scores", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({cls, nick, game:g, lv, score, ...extra})}); } catch(e){ if (!/HTTP 4/.test(String(e && e.message))) throw e; } } return sbAddScore(cls, nick, g, lv, score); }
+
+/* ---------- FIRST RUN: one screen, what to do + tap sync ---------- */
+function onboard(again){ stopAll(); show("scrOnb"); P.onb = 1; psave();
+  $("onbGo").onclick = () => syncScreen(menu); $("onbSkip").onclick = menu; $("onbSkip").textContent = again ? "Back" : "Skip: let's play ▶"; }
+
+/* ---------- TAP SYNC, easier: tap the big pad, the clicks start with your first tap; every tap shows as a dot ---------- */
+const SY = {on:false, taps:[], t0:0, beat:.6, n:16, after:null};
+function syncScreen(after){ stopAll(); SY.after = after || null; SY.on = false; show("scrSync"); $("syncDots").innerHTML = ""; $("syncPad").classList.remove("live");
+  $("syncMsg").innerHTML = P.sync ? `Now: <b>${Math.abs(P.sync)} ms ${P.sync >= 0 ? "later" : "earlier"}</b> is fixed for this phone. Run it again any time.` : `Phones add a tiny delay. Fix it once (10 seconds):`;
+  $("syncHow").innerHTML = `1. Volume up 🔊 &nbsp; 2. Tap the big pad: the clicks start &nbsp; 3. Tap on <b>every</b> click`;
+  $("syncPad").textContent = "TAP HERE TO START"; $("syncGo").hidden = true; $("syncBack").textContent = after ? "Skip ▶" : "Done"; }
+function syncRun(){ const c = ac(); SY.on = true; SY.taps = []; SY.beat = 60 / 100; SY.t0 = c.currentTime + .4; $("syncDots").innerHTML = ""; $("syncGo").hidden = true;
+  for (let i = 0; i < SY.n; i++){ clickAt(SY.t0 + i * SY.beat, i % 4 === 0); cue(SY.t0 + i * SY.beat, () => { const p = $("syncPad"); p.classList.remove("blink"); void p.offsetWidth; p.classList.add("blink"); }); }
+  AU.raf = requestAnimationFrame(loop); $("syncPad").textContent = "TAP ON EVERY CLICK"; $("syncPad").classList.add("live"); $("syncMsg").textContent = "Keep going… (16 clicks)";
+  clearTimeout(SY.tm); SY.tm = setTimeout(syncDone, (SY.n * SY.beat + .9) * 1000); }
+function syncTap(e){ if (e){ if (e.type === "keydown" && (e.repeat || ["INPUT","SELECT"].includes(e.target.tagName))) return; e.preventDefault(); }
+  const c = ac(); if (!SY.on){ syncRun(); return; } const x = c.currentTime - (c.outputLatency || c.baseLatency || 0), k = Math.round((x - SY.t0) / SY.beat); if (k < 0 || k >= SY.n) return; const off = x - (SY.t0 + k * SY.beat);
+  SY.taps.push({k, off}); const d = document.createElement("i"); d.style.left = `${50 + Math.max(-48, Math.min(48, off * 1000 / 4))}%`; d.className = k < 3 ? "warm" : ""; $("syncDots").appendChild(d); }
+function syncDone(){ SY.on = false; $("syncPad").classList.remove("live"); const offs = SY.taps.filter(t => t.k >= 3 && Math.abs(t.off) < .25).map(t => t.off).sort((a, b) => a - b);
+  $("syncPad").textContent = "TAP HERE TO TRY AGAIN";
+  if (offs.length < 6){ $("syncMsg").textContent = "Not enough taps on the clicks. Try again: tap on every click."; return; }
+  const med = offs[Math.floor(offs.length / 2)], spread = offs[Math.floor(offs.length * .8)] - offs[Math.floor(offs.length * .2)]; P.sync = Math.round(med * 1000); psave(); jingle("point");
+  $("syncMsg").innerHTML = `✓ Done. Your taps land <b>${Math.abs(P.sync)} ms ${P.sync >= 0 ? "late" : "early"}</b> on this phone, so the games now move every tap by that much.${spread > .08 ? " Your taps were a bit uneven: run it once more for a better fix." : ""}`;
+  $("syncBack").textContent = SY.after ? "Let's play ▶" : "Done"; }
+(function(){ const sp = $("syncPad"); if (!sp) return; sp.onpointerdown = syncTap; document.addEventListener("keydown", e => { if (!$("scrSync").hidden && !["Escape","Tab","Shift","Enter"].includes(e.key)) syncTap(e); }); })();
+
+/* ---------- 🎺 MIC MODE (BETA): Speed Run listens to the instrument. Audio is analysed on the phone only (loudness envelope), never recorded or uploaded. ---------- */
+const MIC = {ok: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioWorkletNode), stream:null, node:null, src:null, env:[], rec:false, cal:null};
+try { if (P.micCal) MIC.cal = P.micCal; } catch(_){}
+const MIC_WORKLET = `class E extends AudioWorkletProcessor{constructor(){super();this.b=[];}process(i){const ch=i[0]&&i[0][0];if(ch){let s=0;for(let k=0;k<ch.length;k++)s+=ch[k]*ch[k];this.b.push(currentTime,Math.sqrt(s/ch.length));if(this.b.length>=16){this.port.postMessage(this.b);this.b=[];}}return true;}}registerProcessor("bc-env",E);`;
+async function micStart(){ if (MIC.node) return true; const c = ac();
+  MIC.stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+  MIC.src = c.createMediaStreamSource(MIC.stream); const z = c.createGain(); z.gain.value = 0;
+  try { await c.audioWorklet.addModule(URL.createObjectURL(new Blob([MIC_WORKLET], {type:"application/javascript"}))); MIC.node = new AudioWorkletNode(c, "bc-env");
+    MIC.node.port.onmessage = e => { if (!MIC.rec) return; const a = e.data; for (let k = 0; k < a.length; k += 2) MIC.env.push([a[k], 20 * Math.log10(a[k + 1] + 1e-9)]); }; }
+  catch(_){ /* older browsers / file pages: ScriptProcessor fallback, same 128-sample loudness frames */ MIC.node = c.createScriptProcessor(1024, 1, 1);
+    MIC.node.onaudioprocess = e => { if (!MIC.rec) return; const ch = e.inputBuffer.getChannelData(0), t0 = e.playbackTime - ch.length / c.sampleRate; for (let k = 0; k + 128 <= ch.length; k += 128){ let s2 = 0; for (let j = k; j < k + 128; j++) s2 += ch[j] * ch[j]; MIC.env.push([t0 + k / c.sampleRate, 20 * Math.log10(Math.sqrt(s2 / 128) + 1e-9)]); } }; }
+  MIC.src.connect(MIC.node); MIC.node.connect(z); z.connect(c.destination); return true; }
+function micStop(){ try { MIC.stream && MIC.stream.getTracks().forEach(t => t.stop()); MIC.src && MIC.src.disconnect(); MIC.node && MIC.node.disconnect(); } catch(_){} MIC.stream = MIC.src = MIC.node = null; MIC.rec = false; }
+/* note starts + ends from the loudness envelope [[t, dB]] (smoothed ~16 ms): start = rises above floor+12 dB, or a fresh +8 dB jump back near the note's own peak (a re-tongued note);
+   end = falls 8 dB under the start threshold (or 24 dB under the note's peak, for room echo) for 40 ms. Slurred notes (no tongue) can't be split: tongue every note. */
+function micDetect(env, floor){ const on = Math.max(floor + 12, -50), out = []; let cur = null, below = 0, pk = -99, last = -9, armed = true; const win = [], sm = [];
+  for (let k = 0; k < env.length; k++){ const t = env[k][0]; sm.push(Math.pow(10, env[k][1] / 10)); if (sm.length > 6) sm.shift(); const db = 10 * Math.log10(sm.reduce((a, b) => a + b, 0) / sm.length + 1e-12);
+    win.push([t, db]); while (win.length && win[0][0] < t - .06) win.shift(); let mn = 99; for (const w of win) if (w[1] < mn) mn = w[1];
+    if (!cur){ if (db < on) armed = true; else if ((armed || db - mn > 6) && t - last > .09){ cur = {t, up:null}; out.push(cur); below = 0; pk = db; last = t; armed = false; } continue; }
+    pk = Math.max(pk, db); const off = Math.max(on - 8, pk - 24);
+    if (db < off){ if (!below) below = t; if (t - below > .04){ cur.up = below; cur = null; } }
+    else { below = 0; if (db - mn > 8 && db > pk - 16 && t - last > .09){ cur.up = win.find(w => w[1] === mn)[0]; cur = {t, up:null}; out.push(cur); pk = db; last = t; } } }
+  return out; }
+function micIntro(){ if (!MIC.ok){ flashWarn("🎺 MIC MODE ISN'T AVAILABLE HERE", "This browser can't use the microphone for games. Try Chrome or Safari on a phone.", 5000); return; }
+  stopAll(); show("scrMic"); $("micOut").textContent = ""; $("micOn").onclick = async () => { $("micOut").textContent = "Asking for the microphone…";
+    try { await micStart(); P.mic = true; psave(); micCalibrate(); } catch(e){ $("micOut").textContent = "No microphone (permission was blocked). You can turn it on in the browser's site settings."; } };
+  $("micBack").onclick = menu; }
+async function micCalibrate(){ try { await micStart(); } catch(e){ flashWarn("🎺 NO MICROPHONE", "Permission was blocked. Mic mode needs it.", 4000); return; }
+  stopAll(); show("scrMic"); const c = ac(), beat = 60 / 80, t0 = c.currentTime + .6, n = 8; $("micOut").innerHTML = "Step 1: stay QUIET for a second…";
+  $("micOn").hidden = true; MIC.env = []; MIC.rec = true; await new Promise(r => setTimeout(r, 1000));
+  const q = MIC.env.map(x => x[1]).sort((a, b) => a - b), floor = q.length ? q[Math.floor(q.length * .9)] : -70;
+  $("micOut").innerHTML = "Step 2: 4 clicks to listen, then play a SHORT note on each of the next 4 clicks."; MIC.env = [];
+  const t1 = c.currentTime + .5; for (let i = 0; i < n; i++) clickAt(t1 + i * beat, i % 4 === 0);
+  await new Promise(r => setTimeout(r, (n * beat + 1) * 1000)); MIC.rec = false;
+  const ons = micDetect(MIC.env, floor).map(o => o.t), clicks = [4,5,6,7].map(i => t1 + i * beat), lats = clicks.map(t => { const m = ons.filter(o => o > t - .1 && o < t + .45).sort((a, b) => a - b)[0]; return m === undefined ? null : m - t; }).filter(x => x !== null).sort((a, b) => a - b);
+  if (lats.length < 3){ $("micOut").innerHTML = `Couldn't hear 4 clear notes (heard ${lats.length}). Move closer, play a bit louder, and try again.`; $("micOn").hidden = false; $("micOn").textContent = "Try the mic check again"; $("micOn").onclick = micCalibrate; return; }
+  MIC.cal = P.micCal = {lat: lats[Math.floor(lats.length / 2)], floor}; psave(); jingle("point");
+  $("micOut").innerHTML = `✓ Mic ready. Room noise ${Math.round(floor)} dB, delay ${Math.round(MIC.cal.lat * 1000)} ms (fixed for you). <br>Now open <b>Speed Run</b> and play the line on your instrument.`;
+  $("micOn").hidden = false; $("micOn").textContent = "Play Speed Run ▶"; $("micOn").onclick = () => startGame("speed"); }
+/* in a Speed Run, the mic replaces the taps: notes (and how long you held them) come from the envelope */
+function micArm(){ MIC.env = []; MIC.rec = true; }
+function micCollect(){ MIC.rec = false; if (!MIC.cal) return; const lat = MIC.cal.lat; const ons = micDetect(MIC.env, MIC.cal.floor).filter(o => o.t - lat >= G.t0 - .25);
+  G.taps = ons.map(o => o.t - lat); G.ups = ons.map(o => o.up === null ? null : o.up - lat); }
+$("progBack").onclick = menu;
 </script>
 </body>
 </html>
