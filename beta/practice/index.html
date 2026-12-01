@@ -187,7 +187,7 @@ table.plv{border-collapse:collapse;width:100%;font-size:13px}table.plv td,table.
  <label>Nickname<input type="text" id="nick" maxlength="14" autocomplete="off" placeholder="e.g. Turbo Tuba"></label>
  <label>Class code (optional)<input type="text" id="cls" maxlength="8" autocomplete="off" placeholder="e.g. BAND7"></label>
  <div class="row"><button class="btn" id="setGo">PRESS START</button><span id="setOut" class="note"></span></div>
- <p class="note">No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard.</p>
+ <p class="note">No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard. We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal.</p>
 </section>
 
 <section id="scrMenu" hidden style="display:grid;gap:12px">
@@ -1958,6 +1958,65 @@ function micArm(){ MIC.env = []; MIC.rec = true; }
 function micCollect(){ MIC.rec = false; if (!MIC.cal) return; const lat = MIC.cal.lat; const ons = micDetect(MIC.env, MIC.cal.floor).filter(o => o.t - lat >= G.t0 - .25);
   G.taps = ons.map(o => o.t - lat); G.ups = ons.map(o => o.up === null ? null : o.up - lat); }
 $("progBack").onclick = menu;
+</script>
+<script>/* v3.42 ANONYMOUS USAGE COUNTS (Tyler 30 Nov: "see how much the site is used").
+   Sends ONLY: event name, game id, level number, device class (phone/tablet/desktop/projector), page (live/practice), path (beta/live), app version.
+   Never: nickname, class code, free text, user agent, ids, cookies. The server keeps daily COUNTERS, not visits.
+   Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
+   Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
+const USE = (() => {
+  const VER = "3.42b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
+  const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
+  let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
+    || location.hostname !== "playbandcade.github.io" || localStorage.getItem("bandcade-nocount") === "1"; } catch(_){ off = true; }
+  const q = []; let t = 0, sess = false;
+  function dev(){ const w = Math.min(screen.width || innerWidth, screen.height || innerHeight), vw = innerWidth, touch = matchMedia("(pointer: coarse)").matches;
+    return w < 600 ? "phone" : touch && w < 1100 ? "tablet" : vw >= 1800 ? "projector" : "desktop"; }
+  /* the payload: only whitelisted words + a level number (exported for the privacy check in qa) */
+  function payload(list){ return {page, path, dev: dev(), ver: VER, ev: list.slice(0, 40).map(x => ({e: x.e, g: x.g, l: x.l}))}; }
+  function flush(){ /* keepalive fetch (sendBeacon can't carry the apikey header) */ clearTimeout(t); t = 0; if (!q.length) return; const body = JSON.stringify({p: payload(q.splice(0, 40))});
+    try { const url = SB.url + "/rest/v1/rpc/bandcade_usage";
+      fetch(url, {method:"POST", keepalive:true, headers:{apikey: SB.key, "Content-Type":"application/json"}, body}).catch(() => {}); } catch(_){}
+    if (q.length) t = setTimeout(flush, 30000); }
+  function add(e, g, l){ try { if (off || !EVENTS.has(e)) return; g = GAMESOK.has(g || "") ? (g || "") : ""; l = Number.isInteger(l) && l >= -1 && l <= 199 ? l : -1;
+    q.push({e, g, l}); if (q.length >= 40) flush(); else if (!t) t = setTimeout(flush, 30000); } catch(_){} }
+  if (!off){
+    add("page_open");
+    const first = () => { if (sess) return; sess = true; add("session_start"); };
+    addEventListener("pointerdown", first, {capture:true, once:true}); addEventListener("keydown", first, {capture:true, once:true});
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(true); });
+    addEventListener("pagehide", () => flush(true));
+    addEventListener("appinstalled", () => add("install_app"));
+    /* teacher pack links (run 3 adds them): any element with data-use="teacher_pack" or a link to /teachers */
+    document.addEventListener("click", ev => { const a = ev.target.closest && ev.target.closest('[data-use="teacher_pack"],a[href*="/teachers"]'); if (a) add("teacher_pack_click"); }, true);
+  }
+  /* wrap an app function by name (top-level function declarations are globals); after = (args, result) => … */
+  function wrap(name, after){ try { const f = window[name]; if (typeof f !== "function" || f.__use) return; const w = function(...a){ const r = f.apply(this, a); try { after(a, r); } catch(_){} return r; }; w.__use = true; window[name] = w; } catch(_){} }
+  return {add, flush, wrap, payload, get off(){ return off; }, page, path, VER};
+})();
+
+/* ---- hooks ---- */
+(() => {
+  const lvNow = () => { try { return cfg.custom ? -1 : (+cfg.lv | 0); } catch(_){ return -1; } };
+  if (USE.page === "live"){
+    /* a band round: GO pressed in each game type (Listen / Hear it don't count) */
+    const GO = {tgo:"together", go:"battle", ccplay:"copycat", duetgo:"duet", rvGo:"together", climb:"movedo", mdgo:"movedo"};
+    document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("button"); if (!b || b.disabled) return;
+      if (b.id && GO[b.id]) USE.add("game_start", GO[b.id], lvNow());
+      else if (b.matches("[data-tj],[data-tg],#reveal,#bfin")) USE.add("game_finish", (typeof mode === "string" ? mode : ""), lvNow());
+      else if (b.id === "tdaily") USE.add("daily_play", "daily", (typeof dailyLv === "function" ? dailyLv() : -1));
+      else if (b.id === "asMake") USE.add("assign_link", "", lvNow()); }, true);
+    USE.wrap("makePrint", () => USE.add("print_pdf", "", lvNow()));
+    USE.wrap("runWarmup", () => USE.add("game_start", "warmup", -1));
+    USE.wrap("rmPhone", () => USE.add("remote_join"));
+    if (typeof RM !== "undefined" && RM && RM.phone) USE.add("remote_join");   /* the phone remote may start before this script */
+  } else {
+    USE.wrap("startGame", a => { const g = a[0]; USE.add("game_start", g, lvNow()); if (g === "daily") USE.add("daily_play", "daily", lvNow()); });
+    USE.wrap("endGame", () => USE.add("game_finish", (typeof game === "string" ? game : ""), lvNow()));
+    USE.wrap("bzJoin", () => { if (typeof BP !== "undefined" && BP.room) USE.add("buzzer_join"); });
+  }
+})();
 </script>
 </body>
 </html>
