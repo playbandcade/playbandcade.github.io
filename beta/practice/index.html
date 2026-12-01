@@ -115,6 +115,7 @@ body[data-theme=light] .lives{background:#FFE3E3}body[data-theme=light] .lives b
 .board ol{margin:0;padding-left:24px;display:grid;gap:4px}.board li{display:grid;grid-template-columns:1fr auto auto 26px;gap:8px;align-items:center}.board li b{font:12px PS2,monospace;color:var(--gold)}.board small{color:var(--muted)}
 .board li.me span{color:var(--gold);font-weight:700}.board .x{background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer}
 .note{font-size:13px;color:var(--muted);margin:0}
+.privlink{color:var(--gold);white-space:nowrap}
 .player{display:none}
 .count .beats b.go{font:12px PS2,monospace;padding:0 10px;height:46px;display:grid;place-items:center;border-radius:12px;border:2px dashed rgba(24,26,34,.4);color:rgba(24,26,34,.55);margin-left:6px}.count .beats b.go.next{border-style:solid;background:var(--coral,#FF6B5B);color:#fff;border-color:transparent}
 .pad.start{border-style:solid;background:rgba(255,196,46,.12);animation:padpulse 1.4s ease-in-out infinite}@keyframes padpulse{50%{background:rgba(255,196,46,.28)}}
@@ -274,6 +275,12 @@ body[data-theme=light] .wrwho .p1{color:#00785A}body[data-theme=light] .wrwho .p
 .cmpg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.cmpg div{display:grid;background:var(--panel2);border-radius:12px;padding:8px 4px}.cmpg b{font:28px Lilita,sans-serif;color:var(--ink)}.cmpg span{font-size:12px;color:var(--muted)}
 .top10{font:12px PS2,monospace;background:var(--gold);color:#181A22;border-radius:8px;padding:6px 10px}
 .psaved{margin:6px 2px 0}
+/* world board */
+.wrow{justify-content:center;gap:8px}.wrow .btn{min-height:44px}
+.wbox .wname{font:26px/1.2 Lilita,sans-serif;color:var(--gold);margin:4px 0}.wbox .wwhat{color:var(--muted)}.wbox .wnote{margin:0;font-size:13px}.wbox .wnote a{color:var(--gold)}
+.wsel{justify-content:center;gap:6px}.wsel select{background:var(--panel2);max-width:48%}.wlv{color:var(--muted)}.wmsg{color:var(--good,#5fd07a)}.wsoon{font:12px/1.6 PS2,monospace;color:var(--hot)}
+.wlist{max-height:min(46dvh,420px);overflow:auto;text-align:left}.wol{margin:0;padding:0;list-style:none}.wol em{font:11px PS2,monospace;font-style:normal;color:var(--muted);display:inline-block;min-width:30px}.wol li{display:flex;justify-content:space-between;gap:8px;padding:5px 6px;border-bottom:1px solid var(--panel2)}
+.wol li b{font:13px PS2,monospace}.wol li.me{background:var(--panel2);border-radius:8px;color:var(--gold)}
 .pstats b small{font-size:18px;opacity:.7}
 </style>
 </head>
@@ -289,17 +296,17 @@ body[data-theme=light] .wrwho .p1{color:#00785A}body[data-theme=light] .wrwho .p
  <label>Nickname<input type="text" id="nick" maxlength="14" autocomplete="off" placeholder="e.g. Turbo Tuba"></label>
  <label>Class code (optional)<input type="text" id="cls" maxlength="8" autocomplete="off" placeholder="e.g. BAND7"></label>
  <div class="row"><button class="btn" id="setGo">PRESS START</button><span id="setOut" class="note"></span></div>
- <p class="note">💾 Your streak, progress and bests are saved on <b>this phone</b> (this browser). Come back on the same phone to keep them. No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard. We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal.</p>
+ <p class="note">💾 Your streak, progress and bests are saved on <b>this phone</b> (this browser). Come back on the same phone to keep them. No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard. We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
 </section>
 
 <section id="scrMenu" hidden style="display:grid;gap:12px">
  <div class="panel">
   <div class="row"><label style="flex:1">Level<select id="lvl"></select></label></div>
   <div class="row diff" id="diffRow"></div>
-  <div class="row"><button class="btn alt sm" id="chg">Change name / class</button><button class="btn alt sm" id="toSync">Tap sync</button><button class="btn sm" id="toLb" hidden>🏆 Class leaderboard</button><button class="btn alt sm" id="toBoard">Teacher: score codes</button></div>
+  <div class="row"><button class="btn alt sm" id="chg">Change name / class</button><button class="btn alt sm" id="toSync">Tap sync</button><button class="btn sm" id="toLb" hidden>🏆 Class leaderboard</button><button class="btn alt sm" id="toWorld">🌍 World</button><button class="btn alt sm" id="toBoard">Teacher: score codes</button></div>
  </div>
  <div class="tiles" id="tiles"></div>
- <p class="note">Ideas or problems? Email <a href="mailto:bandcade@gmail.com?subject=Bandcade%20Practice" style="color:var(--gold)">bandcade@gmail.com</a>. New games daily: YouTube @Bandcade · TikTok @playbandcade. Band directors: play these with your whole band in <a href="https://playbandcade.github.io/live" target="_blank" rel="noopener" style="color:var(--gold)">Bandcade Live</a>.</p>
+ <p class="note">Ideas or problems? Email <a href="mailto:bandcade@gmail.com?subject=Bandcade%20Practice" style="color:var(--gold)">bandcade@gmail.com</a>. New games daily: YouTube @Bandcade · TikTok @playbandcade. Band directors: play these with your whole band in <a href="https://playbandcade.github.io/live" target="_blank" rel="noopener" style="color:var(--gold)">Bandcade Live</a>. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
 </section>
 
 <section id="scrGame" hidden class="game">
@@ -315,6 +322,7 @@ body[data-theme=light] .wrwho .p1{color:#00785A}body[data-theme=light] .wrwho .p
  <div id="endT"></div><div id="endS"></div><p id="endX"></p><p id="endB"></p>
  <div id="codeBox" class="row" style="justify-content:center"><span class="code" id="endCode"></span><button class="btn alt sm" id="copy">Copy</button></div>
  <p id="endCls" class="note"></p>
+ <div class="row wrow" id="endWorld" hidden><button class="btn sm" id="wPost">🌍 Post to the World board</button><button class="btn alt sm" id="wView">🌍 World</button></div>
  <div id="endCmp" class="cmp" aria-live="polite" hidden></div>
  <div class="row" style="justify-content:center"><button class="btn" id="again">PLAY AGAIN</button><button class="btn alt" id="endLv">Level ▾</button><button class="btn alt" id="endMenu">MENU</button></div>
 </section>
@@ -895,6 +903,46 @@ function harmonizeLines(lines, cfg){
 function chordMidisOf(ch, key, scale){ const k = concertTonicKey(key, scale), P = ch.pat || MAJ; return TRIADS[ch.chord].map(d => 12*4 + LSEMI[k.l] + k.a + P[d - 1] + (d < TRIAD_ROOT[ch.chord] ? 12 : 0)); }
 function harmonizable(lines, cfg){ const T = TS[cfg.ts], names = chordsFor(cfg.scale);
   for (let b = 0; b < lines[0].bars.length; b++) for (let p = 0; p < T.len - 1e-9; p += T.beat){ const r = reqPcs(lines, b, p, T.beat); if (!names.some(n => [...r].every(pc => TRIADS[n].includes(pc)))) return false; } return true; }
+
+/* ===== KING OF THE HILL (run 9, 1 Dec): one-bar SIMILAR cards, one per seat, from the level's own figures.
+   Pool = many random one-bar fills from the level's cells (canStart rules, then normCells: rests merged/spelled, ties only where engraving needs them),
+   one entry per ATTACK pattern (what you hear). A set = a base bar + its nearest neighbours (1-2 beats different), every attack pattern different. */
+const KPOOL = {};
+function kothBeats(cells, ts){ const T = TS[ts], bu = T.beat, nb = Math.round(T.len / bu), out = Array.from({length:nb}, () => []);
+  cellsToEvents(cells).forEach(e => { if (!e.rest && !e.tc){ const b = Math.min(nb - 1, Math.floor(e.start / bu + 1e-9)); out[b].push((e.start - b * bu).toFixed(3)); } });
+  return out.map(a => a.join("/")); }
+const KOTH_TOPUP = {simple:["q","qr","e","h","er"], six:["dq","q8","e3","dqr","eq"]};
+function kothPool(cfg, ids){ const ts = cfg.ts, T = TS[ts], V = vocab(ts); ids = (ids || cellIds(cfg)).filter(id => V[id] && !V[id].meta);
+  const key = ts + "|" + ids.join(","); if (KPOOL[key]) return KPOOL[key];
+  const opts = ids.flatMap(id => V[id].cells.map(t => ({id, t, len:V[id].len, any:V[id].any})));
+  const r = mulberry(4242 + ids.length), bySig = new Map();
+  for (let k = 0; k < 2500; k++){ const cells = []; let pos = 0, ok = true;
+    while (pos < T.len - 1e-9){ const can = opts.filter(o => canStart(ts, o.len, pos, T.len, o.any)); if (!can.length){ ok = false; break; }
+      const id = can[Math.floor(r() * can.length)].id, same = can.filter(o => o.id === id), o = same[Math.floor(r() * same.length)];
+      cells.push({id:o.id, t:o.t, len:o.len, start:pos}); pos += o.len; }
+    if (!ok) continue;
+    const cs = normCells(cells, ts), ev = cellsToEvents(cs), atk = ev.filter(e => !e.rest && !e.tc);
+    if (atk.length < 2) continue;
+    const sig = atk.map(e => e.start.toFixed(3)).join(",");
+    if (!bySig.has(sig)) bySig.set(sig, {sig, beats:kothBeats(cs, ts), cells:cs, ids:new Set(cs.map(c => c.id)), rests:ev.some(e => e.rest)}); }
+  return KPOOL[key] = [...bySig.values()]; }
+function kothDist(a, b){ return a.beats.reduce((k, s, i) => k + (s !== b.beats[i] ? 1 : 0), 0); }
+/* n cards (4-10) for this level; returns [{bars:[{cells, ev}]}] (deg 1: rhythm cards) or null */
+function kothSet(cfg, n, seed){ const r = mulberry(seed | 0), six = cfg.ts === "6/8", V = vocab(cfg.ts);
+  let ids = cellIds(cfg), P0 = kothPool(cfg, ids);
+  for (const id of KOTH_TOPUP[six ? "six" : "simple"]){ if (P0.length >= n + 3) break; if (!ids.includes(id) && V[id]){ ids = ids.concat(id); P0 = kothPool(cfg, ids); } }   /* tiny Learn sets (e.g. half + quarter only): top up with basics */
+  if (P0.length < n) return null;
+  let P = P0; const foc = cfg.focus && P0.filter(x => x.ids.has(cfg.focus)); if (foc && foc.length >= n + 3) P = foc;   /* the level's NEW figure is in every card when it can be */
+  if (cfg.tierRests){ const R = P.filter(x => x.rests); if (R.length >= n + 3) P = R; }   /* Expert: count the rests */
+  const shuf = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let best = null;
+  for (let t = 0; t < 40; t++){ const base = P[Math.floor(r() * P.length)], by = {};
+    P.forEach(x => { if (x !== base){ const d = kothDist(base, x); (by[d] = by[d] || []).push(x); } });
+    const order = Object.keys(by).map(Number).sort((a, b) => a - b).flatMap(d => shuf(by[d])), pick = [base, ...order.slice(0, n - 1)];
+    if (pick.length < n) continue;
+    const near = pick.filter(x => kothDist(base, x) <= 2).length; if (!best || near > best.near) best = {pick, near}; if (near === n) break; }
+  if (!best) return null;
+  return shuf(best.pick.slice()).map(x => { const cells = x.cells.map(c => ({...c})), ev = cellsToEvents(cells); ev.forEach(e => { if (!e.rest) e.deg = 1; }); return {dyn:[], bars:[{cells, ev}]}; }); }
 </script>
 <script>const base={key:"Bb", ccKind:"mix", focus:null};
 const LEVELS=[
@@ -1578,7 +1626,7 @@ function jingle(kind, tonic, style){ if (cfg.sfx === false) return;   /* "Game s
   else if (kind === "buzz"){ tone(t, 220, .25, "sawtooth", .12); tone(t, 330, .25, "square", .06); }
 }
 
-function stopAll(){ const mw = $("musicWrap"); if (mw) mw.classList.remove("mem"); AU.cues = []; cancelAnimationFrame(AU.raf); AU.srcs.slice().forEach(s => { try { s.stop(); } catch(_){} }); AU.srcs = []; document.querySelectorAll(".ev.hot,.beam.hot").forEach(e => e.classList.remove("hot")); $("count").hidden = true; busy(false); }
+function stopAll(){ if (typeof KO !== "undefined" && KO.run && !KO.inStop) kHalt(false); const mw = $("musicWrap"); if (mw) mw.classList.remove("mem"); AU.cues = []; cancelAnimationFrame(AU.raf); AU.srcs.slice().forEach(s => { try { s.stop(); } catch(_){} }); AU.srcs = []; document.querySelectorAll(".ev.hot,.beam.hot").forEach(e => e.classList.remove("hot")); $("count").hidden = true; busy(false); }
 function cue(t, fn){ AU.cues.push({t, fn}); }
 function loop(){ const now = AU.ctx.currentTime; AU.cues.sort((a, b) => a.t - b.t); while (AU.cues.length && AU.cues[0].t <= now + .01){ AU.cues.shift().fn(); } if (AU.cues.length) AU.raf = requestAnimationFrame(loop); }
 let isBusy = false;
@@ -1690,6 +1738,9 @@ async function sbBoard(cls, period, o = {}){
   Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, o.top || 10));
   Object.defineProperty(out, "hiddenNames", {value: hid, enumerable: false}); return out; }
 async function sbRpc(fn, args){ return sbFetch("rpc/" + fn, {method:"POST", body: JSON.stringify(args)}); }
+/* WORLD board (practice): insert via validated RPC (returns "ok" | "dup" | an error word) + top-N read RPC. Generated names only; see supabase_world.sql. */
+async function sbWorldPost(row){ const r = await sbRpc("bandcade_world", {p: row}); if (r !== "ok" && r !== "dup") throw new Error("world: " + r); return r; }
+async function sbWorldBoard(game, lv, period, day, n = 10){ return sbRpc("bandcade_world_board", {p_game: game, p_lv: String(lv), p_period: period, p_day: day, p_n: n}); }
 function newClassCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 /* Realtime broadcast for phone buzzers (Supabase Realtime, public channel "bz-CODE"; nothing is stored). Tiny Phoenix client, no library. */
 function rtRoom(code, onMsg, onStatus, prefix = "bz-"){
@@ -1710,7 +1761,7 @@ function rtRoom(code, onMsg, onStatus, prefix = "bz-"){
 function newRoomCode(n = 4){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < n; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 /* v3.41: automatic error report (one per page load, no personal data: the error text, page and browser only) so phone-only bugs can be seen */
 function reportErr(){ try { if (reportErr.sent || !window.ERRS || !ERRS.length || !/^https?:/.test(location.protocol)) return; reportErr.sent = true;
-  setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").slice(0, 1500), contact: null, page: (location.pathname + location.search).slice(0, 80) + " · " + navigator.userAgent.slice(0, 160)})}).catch(() => {}); }, 1500); } catch(_){} }
+  setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").replace(/\?[^\s:)]*/g, "").slice(0, 1500), contact: null, page: location.pathname.slice(0, 80) + " · " + navigator.userAgent.slice(0, 160)})}).catch(() => {}); }, 1500); } catch(_){} }
 if (window.ERRS && ERRS.length) reportErr();
 </script>
 <script>/* touch phones/tablets: don't mention keys */
@@ -1854,7 +1905,7 @@ function endGame(extra){
   else if (S.send) S.send.then(() => { $("endCls").textContent = `✓ On the CLASS ${P.cls} leaderboard. (Backup code for your teacher: ${code})`; $("codeBox").hidden = true; })
     .catch(() => { $("endCls").textContent = `Couldn't reach the class board. Give your teacher your nickname (${P.nick}) and this code for CLASS ${P.cls}.`; });
   const nx = nextSub(cfg.lv), eb = $("endLv"); if (eb){ const up = (G.goodMax || 0) >= 5 && nx !== cfg.lv && game !== "daily" && game !== "marathon"; eb.hidden = game === "daily"; eb.textContent = up ? `⬆ Try ${SUBS[nx].id} ${SUBS[nx].stage}` : `Level ${SUBS[cfg.lv].id} ▾`; eb.classList.toggle("alt", !up); eb.onclick = () => up ? (setLevel(nx), startGame(game)) : lvSheet("end"); }
-  jingle(r.newAll || r.newDay ? "win" : "ding"); show("scrEnd"); cmpShow(game, S.lv, score);
+  jingle(r.newAll || r.newDay ? "win" : "ding"); show("scrEnd"); cmpShow(game, S.lv, score); worldEnd(S);
 }
 
 /* ---------- SPEED RUN: tap the rhythm ---------- */
@@ -1904,7 +1955,7 @@ function srJudge(){
   document.querySelectorAll("[data-bk]").forEach(bm => { const ks = bm.dataset.bk.split(" "), els = ks.map(k => document.querySelector(`[data-k="${k}"]`)).filter(Boolean);
     bm.classList.add(els.some(e => e.classList.contains("miss") || e.classList.contains("short")) ? "miss" : els.every(e => e.classList.contains("good")) ? "good" : "ok"); });
   const extra = G.taps.length - used.size; pts = Math.max(0, pts - extra * 25);
-  G.acc = Math.max(0, Math.min(1, (credit - .5 * extra) / exp.length)); G.res = res; G.extra = extra;
+  G.acc = Math.max(0, Math.min(1, (credit - .5 * extra) / exp.length)); G.accT = (G.accT || 0) + G.acc; G.accN = (G.accN || 0) + 1; G.res = res; G.extra = extra;
   const shorts = res.filter(r => r.st === "short").length;
   const pass = hits / exp.length >= .8 && extra <= 2;
   markFeedback(res); const fbTxt = feedbackLine(res, extra); G.fbTxt = fbTxt; dayMark(); if (pass) clearMark(G.kind === "marathon" ? G.lvCur : cfg.lv);
@@ -2298,6 +2349,69 @@ async function cmpShow(g, lv, score){ const el = $("endCmp"); if (!el) return; e
   el.hidden = false; }
 $("hudLv").onclick = () => { if (game && game !== "daily" && game !== "marathon"){ if (G.armed || AU.cues.length) return; stopAll(); cancelAuto(); lvSheet("game"); } };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("lvSheet") && !$("lvSheet").hidden) lvSheetHide(); });
+/* v3.46: privacy links are relative (../privacy/ → /privacy/ or /beta/privacy/); opened from a file, they go to the live site */
+(function(){ try { if (!/^https?:/.test(location.protocol)) document.querySelectorAll("a[data-privacy]").forEach(a => a.href = SITE + "/privacy/"); } catch(_){} })();
+
+/* ===================== 🌍 WORLD BOARD (run 9, Tyler 1 Dec): opt-in, GENERATED names only ("Rapid Tuba 417"), never typed; no class code / nickname / device id is sent.
+   The word lists MUST stay identical to supabase_world.sql (bandcade_world_nick_ok); qa/world346.py checks it. Server: rpc bandcade_world (insert, validated) + bandcade_world_board (read).
+   Offline → the buttons are hidden. If the server isn't set up yet (or any error) → "World board coming soon". Mic-mode scores stay on the phone while mic mode is in beta. ===================== */
+const WORLD_ADJ = ["Rapid","Cosmic","Sunny","Brave","Mighty","Jolly","Lucky","Swift","Bright","Gold","Silver","Super","Happy","Clever","Zippy","Groovy","Sparkly","Shiny","Speedy","Stellar","Epic","Rocket","Thunder","Pixel","Disco","Electric","Galactic","Mega","Hyper","Steady","Cheerful","Dazzling","Fearless","Glowing","Jazzy","Lively","Merry","Nimble","Noble","Peppy","Plucky","Radiant","Snappy","Breezy","Starry","Rainbow","Crystal","Comet","Arcade","Retro","Laser","Bold"];
+const WORLD_INST = ["Flute","Piccolo","Oboe","Clarinet","Bassoon","Saxophone","Trumpet","Cornet","Trombone","Euphonium","Tuba","Snare","Timpani","Marimba","Xylophone","Bells","Triangle","Vibraphone","Tambourine"];
+const WORLD_BADNUM = [143,187,420,666,911];
+function worldNumOk(k){ return Number.isInteger(k) && k >= 100 && k <= 999 && !WORLD_BADNUM.includes(k) && !/69|88/.test(String(k)); }
+function worldNameOk(n){ const m = /^([A-Z][a-z]+) ([A-Z][a-z]+) ([1-9][0-9]{2})$/.exec(String(n || "")); return !!m && WORLD_ADJ.includes(m[1]) && WORLD_INST.includes(m[2]) && worldNumOk(+m[3]); }
+function worldNewName(){ const pick = a => a[Math.floor(Math.random() * a.length)]; let k; do { k = 100 + Math.floor(Math.random() * 900); } while (!worldNumOk(k)); return `${pick(WORLD_ADJ)} ${pick(WORLD_INST)} ${k}`; }
+function worldName(){ if (!worldNameOk(P.wname)){ P.wname = worldNewName(); psave(); } return P.wname; }
+const worldOnline = () => navigator.onLine !== false;
+const W = {last:null, posted:false};
+/* end screen: remember exactly what may be posted (the row below is ALL that is ever sent) */
+function worldEnd(S){ const row = $("endWorld"); W.posted = false; W.last = null; if (!row) return;
+  if (S.score > 0 && !G.mic && GAMES[game]){ const n = G.round || 0;
+    const acc = game === "daily" ? (G.bestBits ? G.bestBits.acc : null) : SPEEDLIKE.has(game) ? (G.accN ? G.accT / G.accN : null) : n ? (G.right || 0) / n : null;
+    const bpm = Math.round(Math.max(30, Math.min(300, SPEEDLIKE.has(game) ? G.bpm : cfg.bpm)));
+    W.last = {day: dayKey(), game, lv: String(S.lv), score: S.score, acc: acc === null || !isFinite(acc) ? null : Math.round(Math.max(0, Math.min(1, acc)) * 1000) / 1000, bpm,
+      first: game === "daily" && !!G.bestFirst && P.wFirstDay !== dayKey(), mode: `tap:${game === "daily" ? "normal" : (G.diff || "normal")}`, score_v: game === "daily" ? 2 : 1}; }
+  row.hidden = !worldOnline(); $("wPost").hidden = !W.last; $("wPost").disabled = false; $("wPost").textContent = "🌍 Post to the World board"; }
+function worldSheet(){ let d = $("wSheet"); if (!d){ d = document.createElement("div"); d.id = "wSheet"; d.className = "lvsheet"; document.body.appendChild(d); } d.hidden = false; return d; }
+function worldClose(){ const d = $("wSheet"); if (d) d.hidden = true; }
+const worldNote = `<p class="note wnote">World board shows only this made-up name and your score. <a href="../privacy/" target="_blank" rel="noopener">Privacy</a></p>`;
+/* first post: show the generated name, 🎲 re-roll (never a text box) */
+function worldPick(after){ const d = worldSheet(), what = W.last ? `${GAMES[W.last.game].n} · ${SUBS[+W.last.lv] ? SUBS[+W.last.lv].id : ""} · <b>${W.last.score}</b>` : "";
+  d.innerHTML = `<div class="lvbox wbox" role="dialog" aria-modal="true" aria-labelledby="wT"><b id="wT">🌍 YOUR WORLD NAME</b>
+    <p class="wname" id="wName" aria-live="polite">${esc(worldName())}</p>
+    <button class="btn alt" id="wRoll">🎲 Another name</button>${what ? `<p class="wwhat">${what}</p>` : ""}${worldNote}
+    <div class="row lvbtns"><button class="btn" id="wOk">${after ? "Post it ▶" : "Use this name"}</button><button class="btn alt" id="wCancel">Cancel</button></div></div>`;
+  $("wRoll").onclick = () => { P.wname = worldNewName(); psave(); $("wName").textContent = P.wname; };
+  $("wCancel").onclick = worldClose; $("wOk").onclick = () => { P.wok = 1; psave(); if (after) after(); else worldClose(); }; }
+async function worldPost(){ if (!W.last || W.posted) return; if (!P.wok) return worldPick(worldPost);
+  const body = {day: W.last.day, game: W.last.game, lv: W.last.lv, nick_gen: worldName(), score: W.last.score, acc: W.last.acc, bpm: W.last.bpm, first: W.last.first, mode: W.last.mode, score_v: W.last.score_v};
+  $("wPost").disabled = true; $("wPost").textContent = "🌍 Posting…"; let ok = false;
+  try { await sbWorldPost(body); ok = true; } catch(_){}
+  if (ok){ W.posted = true; if (body.first) { P.wFirstDay = body.day; psave(); } $("wPost").textContent = "✓ On the World board"; worldBoard(body.game, +body.lv, `✓ Posted as <b>${esc(body.nick_gen)}</b>`); }
+  else { $("wPost").disabled = false; $("wPost").textContent = "🌍 Post to the World board"; worldBoard(body.game, +body.lv, null, true); } }
+/* the board: top 10 for one game + level (the Daily = today's line) */
+async function worldBoard(g, lv, msg, failed){ const d = worldSheet(); g = GAMES[g] ? g : "daily"; if (g === "daily") lv = dailyLv(); if (!SUBS[lv]) lv = cfg.lv;
+  const per = g === "daily" ? "day" : (W.per || "week"), me = P.wname;
+  d.innerHTML = `<div class="lvbox wbox" role="dialog" aria-modal="true" aria-labelledby="wT"><b id="wT">🌍 WORLD BOARD</b>
+    <div class="row wsel"><select id="wGame" aria-label="game">${Object.keys(GAMES).map(k => `<option value="${k}" ${k === g ? "selected" : ""}>${GAMES[k].n}</option>`).join("")}</select>
+    <select id="wPer" aria-label="when" ${g === "daily" ? "disabled" : ""}>${g === "daily" ? `<option>Today's line</option>` : [["day","Today"],["week","This week"],["all","All-time"]].map(([v, t]) => `<option value="${v}" ${v === per ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+    <small class="wlv">Level <b>${esc(SUBS[lv].id)}</b> ${esc(SUBS[lv].stage)}${g === "daily" ? " · same line for everyone today" : ""}</small>
+    ${msg ? `<p class="wmsg">${msg}</p>` : ""}<div class="wlist" id="wList"><p>Loading…</p></div>
+    <p class="note wnote">Made-up names only. ${me && P.wok ? `You: <b>${esc(me)}</b> · <a href="#" id="wChg">🎲 change</a> · ` : ""}<a href="../privacy/" target="_blank" rel="noopener">Privacy</a></p>
+    <div class="row lvbtns"><button class="btn alt" id="wClose">Close</button></div></div>`;
+  $("wClose").onclick = worldClose; if ($("wChg")) $("wChg").onclick = e => { e.preventDefault(); worldPick(); };
+  $("wGame").onchange = e => worldBoard(e.target.value, cfg.lv); if (g !== "daily") $("wPer").onchange = e => { W.per = e.target.value; worldBoard(g, lv); };
+  const coming = `<p class="wsoon">🌍 World board coming soon.</p>`;
+  if (failed){ $("wList").innerHTML = coming; return; }
+  const id = worldBoard.id = (worldBoard.id || 0) + 1; let rows;
+  try { rows = await sbWorldBoard(g, lv, per, dayKey(), 10); if (!Array.isArray(rows)) throw new Error("bad"); } catch(_){ if (id === worldBoard.id && $("wList")) $("wList").innerHTML = coming; return; }
+  if (id !== worldBoard.id || !$("wList")) return;
+  $("wList").innerHTML = rows.length ? `<ol class="wol">${rows.filter(r => worldNameOk(r.nick_gen)).map((r, i) => `<li class="${r.nick_gen === me ? "me" : ""}"><span><em>${i + 1}</em>${esc(r.nick_gen)}${r.first ? " ⭐" : ""}${/^mic/.test(r.mode || "") ? " 🎺" : ""}</span><b>${+r.score || 0}</b></li>`).join("")}</ol>`
+    : `<p>No world scores ${g === "daily" || per === "day" ? "today" : per === "week" ? "this week" : "yet"} at ${esc(SUBS[lv].id)}. Be first!</p>`; }
+$("wPost").onclick = worldPost; $("wView").onclick = () => worldBoard(W.last ? W.last.game : game, W.last ? +W.last.lv : cfg.lv);
+$("toWorld").onclick = () => worldBoard("daily", cfg.lv);
+{ const vis = () => { $("toWorld").hidden = !worldOnline(); if (!worldOnline()) worldClose(); }; vis(); addEventListener("online", vis); addEventListener("offline", () => { vis(); const r = $("endWorld"); if (r) r.hidden = true; }); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") worldClose(); });
 </script>
 <script>/* v3.42 ANONYMOUS USAGE COUNTS (Tyler 30 Nov: "see how much the site is used").
    Sends ONLY: event name, game id, level number, device class (phone/tablet/desktop/projector), page (live/practice), path (beta/live), app version.
@@ -2305,7 +2419,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("lvSheet
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "3.46b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "3.47b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
