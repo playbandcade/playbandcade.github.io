@@ -12,6 +12,13 @@
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACv0lEQVR42u2aX0hTURzHv+feO7e5jZgZWxqtfIqQoUVZSIQEFkagEEEPkVIP9tCDvdRDVLCwnqInE2b0kiHhS1STQAkKh0olZJP+QCJmc+VqrK253T+n9152F3c0zzm/53MO537u7/x+39/vHOKva6Dg2CRwbgKAACAACAACgAAgAAgA3Jpi9YKvBlyoryUlzVkrAL9yFOksxadlA/OLBqIxHdF5HbTMQp1YXQvEH7otW+trkiIcKWAookLTOTwCdRsJrp6y49nNamzZRPiNATsDEkavOOHzEn6DYMAnIdRt5zsLHNuvINgg8Z0GO1oUvgEcaJTZALDygyKZpjBoqZlBqmwhZNaae7MAAJeDoLNVQajbDqeJGFfjIWwdgewaxfCEiuvDeVPjdYPRLBCZ1kyNS6QMNgGsps0Fg7nPjAKorzW3lbEZjU0A5zttRccsr1I8mdLYyAKyBGxwEQQbJPQcsaF9d/GtXBrKQ9XBBoAvI6WVzf0PChh/o6HiGyJWW14FLt/L4/64ymc5HJnR8HRaA7c9wa5WBZO3q3G0ReG3IeL1EIQvOHC63cZvP4AQoP+MHQeDjFSDm09ksPVkBrvOZdF3J49UprgSlAhw46wdNpkRD1B1IJ6kGHmu4mLYXDG03S+hrUlh7wi8fGde4RzeI7MHoBS3btzGIIBDzebd2so7gv+uBN1Ogo69MkI9VabneJwMAJgddKHKBnjdBISUKo/p+gfgr/n3v/gtRfm+Hn/90eAbwKOoyi+AyZiOiVmdTwDxJEXfQB5cFkMflgx0Xcth6btR2R2hxYSBgM86romfFHfHVAw+LljeDyzLE5m2Jhm3eh0lpzlNBzI5ivRvioUVirkFHdGYjhdvdctvg8oKAOKZnAAgAAgAAgDYeSr7/vi+df+RO0anhAcIAAKAACCksPAAAUAAEAD+tj9KIdGRtghOZQAAAABJRU5ErkJggg==">
 
 <title>Bandcade Practice</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#181A22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bandcade Practice">
+<link rel="apple-touch-icon" href="icons/practice-apple-touch-icon.png">
 <style>
 /* VOICE: the Bandcade arcade in your pocket: one player, one score to beat.
    IDEA: the Shorts games, solo: Speed Run, Copycat, Who Played It Right, with daily/weekly bests and a class code.
@@ -173,6 +180,64 @@ table.plv{border-collapse:collapse;width:100%;font-size:13px}table.plv td,table.
 .dsame{display:block;width:100%;text-align:center;opacity:.8;margin:2px 0 6px}.dsame a{color:var(--gold,#FFC42E)}
 .micl{padding-left:18px;display:grid;gap:6px}sup.beta,#micTog sup{font:9px PS2,monospace;color:#E69F00}
 .pwarn{cursor:pointer}
+
+/* ===== v3.43 (Tyler 30 Nov night): PHONE GAME LAYOUT. One screen, nothing scrolls, nothing moves at the count-in, music first. ===== */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+button,.btn,.pad,.card,a,input,select{touch-action:manipulation}
+body.ingame{overflow:hidden;overscroll-behavior:none}
+body.ingame .wrap>header{display:none}
+#scrGame.game{position:fixed;inset:0;margin:0 auto;max-width:1000px;box-sizing:border-box;height:100vh;height:100dvh;min-height:0;
+  padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto var(--banH,58px) minmax(0,1fr) auto auto;gap:6px;overflow:hidden}
+#scrGame.game[hidden]{display:none}
+#scrGame .hudbar{flex-wrap:nowrap;min-width:0;white-space:nowrap;overflow:hidden;font-size:10px;gap:8px}
+#scrGame .hudbar #hudL,#scrGame .hudbar #hudR,#scrGame .hudbar .lives{flex:none}
+#scrGame .hudbar #hudM{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 0}
+#scrGame .hudbar #hudR{margin-left:0}
+@media (max-width:520px){ #scrGame .hudbar #hudL{display:none} #scrGame .hudbar #hudR{font-size:12px} }
+#scrGame .hudbar #quit{flex:none;margin-left:4px}
+#scrGame .banner{position:relative;height:var(--banH,58px);min-height:0;overflow:hidden;align-items:center}
+#scrGame .banner .t{min-width:0}
+#scrGame .banner #msg{margin:0;font-size:clamp(18px,5vw,26px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scrGame .banner #sub{margin:2px 0 0;font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#scrGame .banner .count{position:absolute!important;inset:0;margin:0!important;z-index:5;border-radius:14px;box-sizing:border-box;padding:4px 8px!important;flex-wrap:nowrap!important}
+#scrGame .banner .count small{width:auto;margin-right:6px;flex:none}
+#scrGame .banner .count .beats i{width:min(40px,calc((100vw - 150px) / var(--n,4)));height:40px}
+#scrGame .music{min-height:0;overflow:hidden;padding:4px;display:flex;flex-direction:column;justify-content:center}
+#scrGame #music{min-height:0;max-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#scrGame #music>svg{display:block;width:100%;height:auto;max-height:100%;min-height:0;flex:0 1 auto}
+#scrGame .holdtip,#scrGame .memtag{flex:none;font-size:12px;margin:2px auto}
+#scrGame .controls{position:static!important;padding:0!important;margin:0!important;background:none!important;gap:6px}
+#scrGame .controls .btn{min-height:44px;padding-top:8px;padding-bottom:8px}
+#scrGame .dsame{margin:0;font-size:12px}
+#scrGame .dtempo span{font-size:19px}
+#scrGame .pad{height:clamp(72px,17vh,170px)!important;min-height:0!important;flex:none}
+#scrGame .pad[hidden]{display:none}
+/* Copycat: small letters, big music, cards share the space */
+#scrGame .cards{height:100%;width:100%;grid-auto-rows:minmax(0,1fr);gap:6px}
+#scrGame .card{grid-template-columns:30px minmax(0,1fr);min-height:0;padding:0 6px;overflow:hidden}
+#scrGame .card .L{font-size:22px}
+#scrGame .card svg{max-height:100%!important;width:100%;height:100%}
+/* lives: plain gold pips, no red hearts (Tyler) */
+.lives{background:transparent!important;border:2px solid var(--gold,#FFC42E)!important;padding:1px 7px!important}
+.lives small{color:var(--gold,#FFC42E)!important;font-size:8px!important}
+.lives b{color:var(--gold,#FFC42E)!important;font-size:15px!important;text-shadow:none!important}
+.lives b.gone{color:rgba(255,196,46,.25)!important}
+/* landscape phones: tap pad on the right, music + buttons on the left */
+@media (orientation:landscape) and (max-height:520px){
+  #scrGame.game{--banH:44px;grid-template-columns:minmax(0,1fr) minmax(150px,30%);grid-template-rows:auto var(--banH) minmax(0,1fr) auto;column-gap:10px;max-width:none}
+  #scrGame .hudbar{grid-column:1/3}
+  #scrGame .banner{grid-column:1;grid-row:2}
+  #scrGame .music{grid-column:1;grid-row:3}
+  #scrGame .controls{grid-column:1;grid-row:4}
+  #scrGame .pad{grid-column:2;grid-row:2/5;height:auto!important;align-self:stretch}
+  #scrGame .banner #sub{-webkit-line-clamp:1}
+  #scrGame .controls .btn{min-height:40px;padding-top:6px;padding-bottom:6px}
+  #scrGame .player{display:none}
+}
+@media (orientation:landscape) and (max-height:520px){ #scrGame.judged .controls,#scrGame .pad[hidden]~.controls{grid-column:1/3} }
+@media (orientation:landscape) and (max-height:520px){ #scrGame .controls{flex-wrap:nowrap} #scrGame .controls>.btn{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #scrGame .dsame{display:none} #scrGame .dtempo{width:auto} }
+@media (max-height:700px) and (orientation:portrait){ #scrGame.game{--banH:52px} #scrGame .pad{height:clamp(64px,14vh,120px)!important} }
 </style>
 </head>
 <body>
@@ -335,7 +400,7 @@ function viewOctave(view, concert, lo, hi, scale){
 }
 
 /* ---------- rhythm vocabulary ---------- */
-const DUR = {w:4, dh:3, h:2, dq:1.5, q:1, d8:0.75, "8":0.5, "16":0.25, t:1/3, tq:2/3};
+const DUR = {wb2:2, wb3:3, wb4:4, w:4, dh:3, h:2, dq:1.5, q:1, d8:0.75, "8":0.5, "16":0.25, t:1/3, tq:2/3};
 const RHY_SIMPLE = {
   q:  {label:"Quarter notes", cells:["q"], len:1, w:3},
   qr: {label:"Quarter rests", cells:["qr"], len:1, w:1.1, rest:true},
@@ -377,6 +442,7 @@ function cellIds(cfg){ const V = vocab(cfg.ts); return cfg.rhythms.filter(id => 
 /* where a cell may start inside the bar (good beginner notation: no half note across the middle of 4/4) */
 function canStart(ts, len, pos, barLen, any){
   if (pos + len > barLen + 1e-9) return false;
+  if (any && ts === "4/4" && len === 2) return pos === 1;   /* v3.43 (Tyler 30 Nov): a tie inside a 4/4 bar only where engraving needs one: across beat 3 (else it is 8 q 8 / dq 8) */
   if (any) return ts === "6/8" ? Math.abs(pos / 1.5 - Math.round(pos / 1.5)) < 1e-9 : Math.abs(pos - Math.round(pos)) < 1e-9;
   if (ts === "6/8") return len === 3 ? pos === 0 : true;
   if (len === 1) return true;
@@ -385,6 +451,27 @@ function canStart(ts, len, pos, barLen, any){
   if (len === 2) return ts === "4/4" ? (pos === 0 || pos === 2) : pos === 0 || (ts === "3/4" && pos === 1);
   return false;
 }
+/* v3.43 NOTATION NORMS (Tyler 30 Nov night): (b,c) a tie inside the bar only where engraving needs one (never 8 8~8 8 or q~8 8 when
+   8 q 8 / dq 8 says the same without hiding beat 3 of 4/4); (a) rests that follow each other are spelled as few rests as possible on the
+   beat grid (4/4: half rests on beats 1/3), and a bar of nothing but rest is ONE whole rest (every metre). Works on a bar's cells. */
+const TIE_FIX = {"q~ 8 8":"dq 8", "8 8~ 8 8":"8 q 8", "8 8~ q":"8 dq", "q~ 8 8r":"dq 8r"};
+function tieOk(ts, t, pos){ const fix = TIE_FIX[t]; if (!fix || ts === "6/8") return true;
+  if (ts !== "4/4") return false; return pos % 2 === 1; }   /* 4/4: only when the held note crosses beat 3 */
+function pureRest(c){ return c.t.split(" ").every(x => /r$/.test(x)); }
+function normCells(cells, ts){ const T = TS[ts];
+  cells.forEach(c => { if (!tieOk(ts, c.t, c.start)) c.t = TIE_FIX[c.t]; });
+  const out = []; let i = 0;
+  while (i < cells.length){ if (!pureRest(cells[i])){ out.push(cells[i]); i++; continue; }
+    let j = i, len = 0; while (j < cells.length && pureRest(cells[j])){ len += cells[j].len; j++; }
+    const s = cells[i].start, e = s + len, base = {id: cells[i].id, rested: cells.slice(i, j).some(c => c.rested) || undefined};
+    if (Math.abs(s) < 1e-9 && Math.abs(e - T.len) < 1e-9) out.push({...base, t: "wb" + T.len + "r", len, start: s, wbar: true});
+    else if (j - i > 1 && ts !== "6/8" && Number.isInteger(s) && Number.isInteger(e)){ const tok = []; let p = s;
+      while (p < e){ if (ts === "4/4" && p % 2 === 0 && p + 2 <= e){ tok.push("hr"); p += 2; } else { tok.push("qr"); p += 1; } }
+      out.push({...base, t: tok.join(" "), len, start: s}); }
+    else out.push(...cells.slice(i, j));
+    i = j; }
+  out.forEach(c => { if (c.rested === undefined) delete c.rested; });
+  return out; }
 function tokens(cellStr, start){
   const ev = []; let p = start;
   let tieNext = false;
@@ -424,7 +511,7 @@ function genBar(cfg, r, isFirst, isLast){
     if (!ok) continue;
     if (endCell){ const V2 = cfg.ts === "6/8" ? RHY_68 : RHY_SIMPLE; cells.push({id:endCell, t:V2[endCell].cells[0], len:V2[endCell].len, start:pos}); }
     if (!cells.some(c => !V[c.id] || !V[c.id].rest)) continue;
-    return cells;
+    return normCells(cells, cfg.ts);
   }
   throw new Error("could not fill bar");
 }
@@ -458,7 +545,7 @@ function genLine(cfg, r, opts = {}){
   for (let t = 0; t < 60; t++){
     const cellBars = [];
     for (let b = 0; b < bars; b++) cellBars.push(genBar(cfg, r, b === 0, b === bars - 1));
-    if (cfg.restMode === "lots" || (cfg.tierRests && !cfg.custom)) restify(cellBars, cfg, r);
+    if (cfg.restMode === "lots" || (cfg.tierRests && !cfg.custom)){ restify(cellBars, cfg, r); cellBars.forEach((cs, b) => cellBars[b] = normCells(cs, cfg.ts)); }
     const all = cellBars.flat();
     if (cfg.focus && vocab(cfg.ts)[cfg.focus] && !all.some(c => c.id === cfg.focus) && t < 50) continue;
     if (cfg.must && bars >= 2 && t < 50 && cfg.must.some(id => cfg.rhythms.includes(id) && vocab(cfg.ts)[id] && !all.some(c => c.id === id))) continue;   /* the level's promised figures all appear */
@@ -521,11 +608,16 @@ function addMarks(cfg, line, r){
   }
 }
 function barStartsTied(line, b){ const e = line.bars[b] && line.bars[b].ev[0]; return !!(e && e.tc); }
+/* v3.43: a dynamic belongs under a NOTE: a bar with no fresh note (all rest / only a tie continuation) passes it to the next bar that has one */
+function barHasAttack(line, b){ return line.bars[b] && line.bars[b].ev.some(e => !e.rest && !e.tc); }
+function fixRestDyn(line){ if (!line.dyn) return; const n = line.bars.length;
+  line.dyn.forEach(d => { if (barHasAttack(line, d.bar)) return; let k = d.bar + 1; while (k < n && !barHasAttack(line, k)) k++; if (k < n) d.bar = k; else { k = d.bar - 1; while (k >= 0 && !barHasAttack(line, k)) k--; d.bar = Math.max(0, k); } });
+  line.dyn.sort((a, b) => a.bar - b.bar); line.dyn = line.dyn.filter((d, i, a) => (i === 0 || d.bar !== a[i - 1].bar) && (i === 0 || d.d !== a[i - 1].d)); }
 function fixTiedDyn(line){ if (!line.dyn) return; const used = new Set([0]), out = [];
   line.dyn.forEach(d => { if (d.bar === 0){ out.push(d); return; } const n = line.bars.length; let pick = -1;
     for (let k = 0; k < n && pick < 0; k++) for (const b of [d.bar + k, d.bar - k]) if (b > 0 && b < n && !used.has(b) && !barStartsTied(line, b)){ pick = b; break; }
     if (pick > 0){ used.add(pick); out.push({...d, bar: pick}); } });
-  out.sort((a, b) => a.bar - b.bar); line.dyn = out.filter((d, i) => i === 0 || d.d !== out[i - 1].d); }
+  out.sort((a, b) => a.bar - b.bar); line.dyn = out.filter((d, i) => i === 0 || d.d !== out[i - 1].d); fixRestDyn(line); }
 function attackSig(line){ return line.bars.map(b => b.ev.filter(e => !e.rest && !e.tc).map(e => e.start.toFixed(3)).join(',')).join('|'); }
 function lineNotes(line){ return line.bars.flatMap(b => b.ev.filter(e => !e.rest)); }
 /* last resort (odd builder mixes): every note from one chord (home chord, else V), stepping between its tones, ending on the lowest */
@@ -568,7 +660,8 @@ function distractor(cfg, line, r, kind){
       const ci = Math.floor(r() * lastIdx); if (ci >= bar.cells.length) continue;
       const c = bar.cells[ci];
       const alts = [];
-      cellIds(cfg).filter(id => V[id].len === c.len && canStart(cfg.ts, V[id].len, c.start, TS[cfg.ts].len, V[id].any)).forEach(id => V[id].cells.forEach(cs => { if (cs !== c.t && !(V[id].rest && bi === 0 && ci === 0)) alts.push({id, cs}); }));
+      cellIds(cfg).filter(id => V[id].len === c.len && canStart(cfg.ts, V[id].len, c.start, TS[cfg.ts].len, V[id].any)).forEach(id => V[id].cells.forEach(cs => { const restNb = V[id].rest && ((bar.cells[ci-1] && pureRest(bar.cells[ci-1])) || (bar.cells[ci+1] && pureRest(bar.cells[ci+1])));
+        if (cs !== c.t && !(V[id].rest && bi === 0 && ci === 0) && tieOk(cfg.ts, cs, c.start) && !restNb) alts.push({id, cs}); }));
       if (!alts.length) continue;
       const a = alts[Math.floor(r()*alts.length)];
       const old = bar.ev.filter(e => e.cell === c && !e.rest).map(e => e.deg);
@@ -656,6 +749,7 @@ function genDuet1(cfg, r){
       const len = (V[id] || RHY_SIMPLE.q).len;
       cells.push({id, t:cs, len, start:pos}); pos += len;
     }
+    const cellsN = normCells(cells, cfg.ts); cells.length = 0; cells.push(...cellsN);
     const ev = cellsToEvents(cells);
     let prev = null;
     ev.forEach(e => { if (e.rest) return;
@@ -1169,7 +1263,7 @@ function renderMusic(staves, o = {}){
         const inBeam = new Map(); groups.filter(g => g.idx.length > 1).forEach(g => g.idx.forEach(i => inBeam.set(i, g)));
         const P = ev.map(e => e.rest ? null : perc ? {dia:MID.G, y:mid} : (() => { const p = degPitch(k, e.deg, oc, pat); return {dia:p.dia, midi:p.midi, y:yOf(p.dia)}; })());
         const mem = {};
-        (st.line.dyn || []).filter(d => d.bar === b).forEach(d => { out += `<text x="${X(0) - .2*SP}" y="${perc ? mid + 2.8*SP : bottom + 3.1*SP}" class="mg dyn">${GL.dyn[d.d]}</text>`; });
+        (st.line.dyn || []).filter(d => d.bar === b).forEach(d => { const fa = ev.find(e => !e.rest && !e.tc); out += `<text x="${X(fa ? fa.start : 0) - .2*SP}" y="${perc ? mid + 2.8*SP : bottom + 3.1*SP}" class="mg dyn">${GL.dyn[d.d]}</text>`; });
         /* stem direction */
         const up = ev.map((e, i) => perc ? true : P[i] ? P[i].dia < MID[clef] : true);
         groups.filter(g => g.idx.length > 1).forEach(g => { const avg = g.idx.reduce((a, i) => a + P[i].dia, 0) / g.idx.length; const u = perc || avg < MID[clef]; g.up = u; g.idx.forEach(i => up[i] = u);
@@ -1179,9 +1273,11 @@ function renderMusic(staves, o = {}){
           const x = X(e.start), key = `${st.tag ?? si}-${b}-${i}`;
           hi.push(key);
           if (e.rest){
+            const wbar = /^wb/.test(e.tok); if (wbar){ e = {...e, tok: "w"}; }
             const g = e.tok === "w" ? GL.rw : e.tok === "h" ? GL.rh : (e.tok === "8" || e.tok === "t") ? GL.r8 : e.tok === "16" ? GL.r16 : GL.rq;
             const ry = perc ? mid : (e.tok === "w" ? mid - SP : mid);
-            let r = `<text x="${x + 0.15*SP}" y="${ry}" class="mg">${g}</text>`;
+            const rx = wbar ? bx + barW / 2 - 0.6*SP : x + 0.15*SP;   /* v3.43: a whole-bar rest sits in the middle of the bar */
+            let r = `<text x="${rx}" y="${ry}" class="mg">${g}</text>`;
             if (e.tok === "dq" || e.tok === "dh") r += `<text x="${x + 1.5*SP}" y="${mid - SP/2}" class="mg">${GL.dot}</text>`;
             if (cfg.faces !== "off"){ const fx = x + 0.6*SP, fy = (perc ? mid - 2.4*SP : top - 1.3*SP);
               const sw2 = 2.5*SP, sh2 = sw2 * 208 / 192; r += `<use href="#shhS" x="${fx - sw2/2}" y="${fy - sh2*.6}" width="${sw2}" height="${sh2}" class="shh"/>`; }
@@ -1368,7 +1464,7 @@ async function perform(parts, o = {}){
   const ciBars = o.countIn === false ? 0 : cfg.countIn, t0 = c.currentTime + .35;
   for (let b = 0; b < ciBars; b++){
     const {beats, beatS} = metroBar(t0 + b*barS, barS, true);
-    for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, ciBars > 1 ? `COUNT-IN · BAR ${b + 1} OF ${ciBars}` : `1-BAR COUNT-IN`, k, typeof beats === "number" ? beats : nb, b === ciBars - 1);  });
+    for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, ciBars > 1 ? `COUNT-IN` : `1-BAR COUNT-IN`, k, typeof beats === "number" ? beats : nb, b === ciBars - 1);  });
   }
   { const bk0 = o.backing || cfg.backing; if (ciBars && !o.noBacking && bk0 && bk0 !== "none") leadIn(bk0, t0 + (ciBars - 1) * barS, barS); }
   const start = t0 + ciBars * barS, nb = parts[0].line.bars.length, passes = o.passes || 1, sp = o.speed ? (cfg.speedUp || 0) : 0;
@@ -1395,7 +1491,7 @@ async function perform(parts, o = {}){
       for (let g = 0; g < gap; g++){ const last = g === gap - 1; backingBar(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar, [{...(last ? turn : first), start:0, len:TS[cfg.ts].len}], lead.key || cfg.key, g, gap + 1); if (last) leadIn(bk, PS[p].gapT + g * PS[p].gapBar, PS[p].gapBar); } BKG.calm = false; BKG.vol = 1; }
     if (o.passMsg) cue(ps, () => o.passMsg(p, PS[p].bpm));
     /* v3.40: the bar we're in, shown big beside Stop (Harmony Director style) */
-    if (cfg.barBig !== false && nb > 1 && !o.noBars) for (let b = 0; b < nb; b++) cue(ps + b * barS, () => { const el = $("count"); countShow(el, `BAR ${b + 1} OF ${nb}`, b, nb, false); el.classList.add("bars"); });
+    if (cfg.barBig === true && nb > 1 && !o.noBars) for (let b = 0; b < nb; b++) cue(ps + b * barS, () => { const el = $("count"); countShow(el, `BAR ${b + 1} OF ${nb}`, b, nb, false); el.classList.add("bars"); });
     parts.forEach(pt => {
       const k = concertTonicKey(pt.key || cfg.key, cfg.scale), pat = scaleOf(cfg.scale).pat;
       const insts = pt.inst === "band" ? ["flute","clarinet","trumpet","trombone","tuba"] : [pt.inst || "trumpet"];
@@ -1543,7 +1639,7 @@ function recordBest(g, score){
 function bestOf(g){ const b = P.best[`${g}|${cfg.lv}`] || {}; return {today: b.day === dayKey() ? b.dayS : 0, week: b.week === weekKey() ? b.weekS : 0, all: b.allS || 0}; }
 
 /* ---------- screens ---------- */
-function show(id){ if (id !== "scrGame") { const g = $("scrGame"); if (g) g.classList.remove("judged"); } ["scrSetup","scrMenu","scrGame","scrEnd","scrBoard","scrSync","scrLb","scrBuzz","scrOnb","scrProg","scrMic"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
+function show(id){ document.body.classList.toggle("ingame", id === "scrGame"); if (id !== "scrGame") { const g = $("scrGame"); if (g) g.classList.remove("judged"); } ["scrSetup","scrMenu","scrGame","scrEnd","scrBoard","scrSync","scrLb","scrBuzz","scrOnb","scrProg","scrMic"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
 function setLevel(i){ cfg = {...cfg, ...SUBS[i], lv:i, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), restMode: P.rests ? "lots" : "normal"}; P.lv = i; psave(); }
 function menu(){
   stopAll(); cancelAuto(); game = null; if (SUBS[P.lv] && cfg.lv !== P.lv) setLevel(P.lv);
@@ -1571,7 +1667,7 @@ function menu(){
   show("scrMenu");
 }
 function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G.hud(); $("hudR").textContent = `SCORE ${G.score}`;
-  const lv = $("hudLives"); if (lv){ const on = SPEEDLIKE.has(game) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}">♥</b>`).join("")}`; } }
+  const lv = $("hudLives"); if (lv){ const on = SPEEDLIKE.has(game) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}">●</b>`).join("")}`; } }
 function livesHit(){ const lv = $("hudLives"); if (!lv) return; lv.classList.remove("hit"); void lv.offsetWidth; lv.classList.add("hit"); }
 /* a big warning banner (Expert memory mode) */
 function flashWarn(big, small, ms = 3200){ let w = $("pwarn"); if (!w){ w = document.createElement("div"); w.id = "pwarn"; w.className = "pwarn"; document.body.appendChild(w); }
@@ -1672,7 +1768,7 @@ function srJudge(){
 /* ---------- COPYCAT: which line? ---------- */
 const ROUNDS = 8;
 function ccCfgP(){ const extra = cfg.ts === "6/8" ? ["dq","q8","e3"] : ["q","e","qr"]; return {...cfg, rhythms: cfg.rhythms.length >= 3 ? cfg.rhythms : [...new Set(cfg.rhythms.concat(extra))], ccKind:"rhythm"}; }
-function cardSvgP(L, i, natMin){ const sv = [cfg.counts, cfg.faces]; cfg.counts = false; try { return renderMusic([{line:L, view:"perc", key:cfg.key, tag:"c" + i}], {per: L.bars.length, natMin, crop:true});   /* phones too: one row per card (Tyler 29 Nov) */ } finally { [cfg.counts, cfg.faces] = sv; } }
+function cardSvgP(L, i, natMin){ const sv = [cfg.counts, cfg.faces]; cfg.counts = false; try { return renderMusic([{line:L, view:"perc", key:cfg.key, tag:"c" + i}], {per: (innerHeight > innerWidth * 1.4 && innerWidth < 640 && L.bars.length > 1) ? 1 : L.bars.length, natMin, crop:true});   /* v3.43: tall phones stack the bars so the music is bigger (letters shrank) */   /* phones too: one row per card (Tyler 29 Nov) */ } finally { [cfg.counts, cfg.faces] = sv; } }
 function ccStart(){ G.hud = () => `ROUND ${Math.min(G.round + 1, ROUNDS)}/${ROUNDS} · STREAK ${G.streak}`; ccNew(); }
 function ccNew(){ cancelAuto(); G.set = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG); G.done = false; G.plays = 0; $("pad").hidden = true; ccDraw(); say("WHICH LINE?", "Press Play. It plays once. Replay costs 25 points."); }
 function ccDraw(pick){ hud(); const S = G.set;
@@ -1766,7 +1862,7 @@ function ctNew(){ cancelAuto(); G.line = genLine({...cfg, bars: Math.min(cfg.bar
   say("COUNT IT!", `Bar ${pickE.b + 1}: which count is the glowing note?`); }
 function ctDraw(pick){ hud(); const sv = cfg.counts; cfg.counts = false; $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow() || G.line.bars.length}); cfg.counts = sv;
   document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot")); $("pad").hidden = true;
-  controls(`<div class="ctopts">${G.opts.map(o => `<button class="btn ${G.done ? (o === G.ans ? "good" : o === pick ? "stop" : "alt") : "alt"} big" data-ct="${esc(o)}" ${G.done ? "disabled" : ""}>${G.done && o === G.ans ? "✓ " : G.done && o === pick ? "✗ " : ""}${esc(o)}</button>`).join("")}</div>${G.done ? `<button class="btn" id="nx">${G.round >= 10 ? "See score ▶" : "Next ▶"}</button>` : ""}`);
+  controls(`<div class="ctopts">${G.opts.map(o => `<button class="btn ${G.done ? (o === G.ans ? "good" : o === pick ? "stop" : "alt") : "alt"} big" data-ct="${esc(o)}" ${G.done ? "disabled" : ""}>${G.done && o === G.ans ? "✓ " : G.done && o === pick ? "✗ " : ""}${esc(o)}</button>`).join("")}</div>${G.done ? `<button class="btn" id="nx">${G.round >= 10 ? "See score ▶" : "Next ▶"}</button>` : `<button class="btn" aria-hidden="true" tabindex="-1" style="visibility:hidden">Next ▶</button>`}`);   /* v3.43: the Next slot is always there so nothing jumps */
   document.querySelectorAll("[data-ct]").forEach(b => b.onclick = () => ctPick(b.dataset.ct));
   if (G.done){ $("nx").onclick = () => G.round >= 10 ? endGame(`${G.right} of 10 counts right`) : ctNew(); } }
 function ctPick(o){ if (G.done) return; G.done = true; G.round++; const secs = (performance.now() - G.t0) / 1000;
@@ -1965,7 +2061,7 @@ $("progBack").onclick = menu;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "3.42b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "3.43b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -2016,6 +2112,39 @@ const USE = (() => {
     USE.wrap("endGame", () => USE.add("game_finish", (typeof game === "string" ? game : ""), lvNow()));
     USE.wrap("bzJoin", () => { if (typeof BP !== "undefined" && BP.room) USE.add("buzzer_join"); });
   }
+})();
+</script>
+<script>/* v3.43 INSTALL AS AN APP (PWA): manifest + service worker live next to the page (live/ or practice/, also under beta/).
+   Android/Chrome/Edge: an "Install app" button (beforeinstallprompt). iPhone/iPad Safari: a short "Share → Add to Home Screen" tip.
+   Hidden once installed (standalone). Online-only features (Supabase) are unchanged. */
+(function(){
+  const APP = /\/practice\//.test(location.pathname) || document.title.indexOf("Practice") >= 0 ? "practice" : "live";
+  const web = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  if (web && "serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+  const ua = navigator.userAgent || "", iOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const iosSafari = iOS && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  let deferred = null;
+  const css = document.createElement("style");
+  css.textContent = ".pwabar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px auto 0;font:600 14px Fredoka,Fred,Arial,sans-serif}" +
+    ".pwabar[hidden]{display:none}.pwabar .pwatip{opacity:.85;max-width:34em;text-align:center;line-height:1.35}.pwabar .pwatip b{color:var(--gold,#FFC42E)}" +
+    ".pwabar .pwax{background:none;border:0;color:inherit;opacity:.6;font:inherit;cursor:pointer;padding:4px 8px}";
+  document.head.appendChild(css);
+  const TARGETS = APP === "live" ? ["#start .box"] : ["#scrMenu", "#scrSetup"];
+  function bars(){ return TARGETS.map(sel => { const host = document.querySelector(sel); if (!host) return null; let b = host.querySelector(":scope > .pwabar");
+    if (!b){ b = document.createElement("div"); b.className = "pwabar"; b.hidden = true; const anchor = APP === "live" ? host.querySelector("#emailBtn") : null; if (anchor) anchor.after(b); else host.appendChild(b); } return b; }).filter(Boolean); }
+  let dismissed = false; try { dismissed = localStorage.getItem("bandcade-pwa-tip") === "no"; } catch (e) {}
+  function draw(){ if (standalone()) { bars().forEach(b => b.hidden = true); return; }
+    bars().forEach(b => {
+      if (deferred){ b.innerHTML = `<button class="btn alt sm pwainstall" type="button">📲 Install ${APP === "live" ? "Bandcade Live" : "Bandcade Practice"} as an app</button>`; b.hidden = false;
+        b.querySelector(".pwainstall").onclick = async () => { const d = deferred; deferred = null; draw(); try { d.prompt(); await d.userChoice; } catch (e) {} }; }
+      else if (iosSafari && !dismissed){ b.innerHTML = `<span class="pwatip">📲 <b>Make it an app:</b> tap Share <span aria-hidden="true">⎋</span> then <b>Add to Home Screen</b>. It opens full screen and works without Wi-Fi.</span><button class="pwax" type="button" aria-label="Hide this tip">✕</button>`; b.hidden = false;
+        b.querySelector(".pwax").onclick = () => { dismissed = true; try { localStorage.setItem("bandcade-pwa-tip", "no"); } catch (e) {} draw(); }; }
+      else b.hidden = true; }); }
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; draw(); });
+  window.addEventListener("appinstalled", () => { deferred = null; draw(); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", draw); else draw();
+  window.bcPwa = {draw, state: () => ({deferred: !!deferred, iosSafari, standalone: standalone()})};
 })();
 </script>
 </body>

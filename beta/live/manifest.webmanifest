@@ -1,0 +1,38 @@
+{
+ "name": "Bandcade Live",
+ "short_name": "Bandcade Live",
+ "description": "Rhythm and note-reading games for your whole band on the projector.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#181A22",
+ "theme_color": "#181A22",
+ "categories": [
+  "education",
+  "music",
+  "games"
+ ],
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icons/live-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/live-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/live-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
