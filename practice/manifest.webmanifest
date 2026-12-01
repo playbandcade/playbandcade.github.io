@@ -1,0 +1,38 @@
+{
+ "name": "Bandcade Practice",
+ "short_name": "BC Practice",
+ "description": "Rhythm practice games for band students, on any phone.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#181A22",
+ "theme_color": "#181A22",
+ "categories": [
+  "education",
+  "music",
+  "games"
+ ],
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icons/practice-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/practice-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/practice-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
