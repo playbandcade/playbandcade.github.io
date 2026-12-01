@@ -1367,6 +1367,24 @@ function v_rhodes(t, m, d, v = .1){ v_tone(t, m, d, "sine", v); v_tone(t, m + 12
 function v_bdrum(t, hz, v = .5){ if (mixOff("drums")) return; if (BKG.on) v *= BKG.vol; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(hz * 1.5, t); o.frequency.exponentialRampToValueAtTime(hz, t + .03);
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g).connect(bus()); o.start(t); o.stop(t + .34); track(o); }
 
+/* v3.46 voices for the story-music styles (Mission control, Tavern jig, Woodland folk; colours ported from the video pipeline's music_lib.py) */
+/* plucked string (fiddle pizz / folk guitar): bright saw through a closing low-pass, fast decay; always ends by t + d */
+function v_pluck(t, m, d, v, bright = 2600){ if (mixOff("chord")) return; if (BKG.on) v *= BKG.vol; const c = ac(), o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); d = Math.max(.06, d);
+  o.type = "sawtooth"; o.frequency.setValueAtTime(mf(m), t); f.type = "lowpass"; f.Q.value = .7; f.frequency.setValueAtTime(bright, t); f.frequency.exponentialRampToValueAtTime(Math.max(300, mf(m) * 1.5), t + Math.min(d, .35));
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .003); g.gain.exponentialRampToValueAtTime(v * .25, t + Math.min(d * .5, .4)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(f).connect(g).connect(bus()); o.start(t); o.stop(t + d + .03); track(o); }
+/* spooky glow pad: sine with a slow swell and a gentle theremin-like vibrato (pitch stays centred on the chord tone) */
+function v_glow(t, m, d, v){ if (mixOff("chord")) return; if (BKG.on) v *= BKG.vol; const c = ac(), o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), g = c.createGain(); d = Math.max(.1, d);
+  o.type = "sine"; o.frequency.setValueAtTime(mf(m), t); lfo.frequency.value = 5.2; lg.gain.value = mf(m) * .006; lfo.connect(lg).connect(o.frequency);
+  const a = Math.min(.25, d * .3); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.setValueAtTime(v, t + Math.max(a, d * .7)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(bus()); o.start(t); lfo.start(t); o.stop(t + d + .03); lfo.stop(t + d + .03); track(o); track(lfo); }
+/* woodblock tap (two inharmonic partials, ~0.1 s), bodhran (frame drum: low skin thump + a little stick), foot stomp (wooden floor) */
+function v_wood(t, v = .1){ if (mixOff("drums")) return; if (BKG.on) v *= BKG.vol; const c = ac();
+  [[1180, 1, .09], [2650, .4, .04]].forEach(([f, a, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * a, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(bus()); o.start(t); o.stop(t + d + .02); track(o); }); }
+const v_bodhran = (t, v = .5) => { v_kick(t, v, 170, 72, .2); v_noise(t, .05, v * .22, "bandpass", 520); };
+const v_stomp = (t, v = .5) => { v_kick(t, v, 115, 62, .24); v_noise(t, .07, v * .28, "lowpass", 700); };
+
 /* --- metronome --- */
 const MET_SOUNDS = {wood:"Woodblock", claves:"Claves (real recording)", beep:"Beep", cow:"Cowbell", hat:"Hi-hat", clap:"Clap", stick:"Drum sticks"};
 const SUBDIV = {beat:"Beats only", "8":"Eighths", trip:"Triplets", "16":"Sixteenths"};
@@ -1414,7 +1432,10 @@ const BACKING = {
   drumline:    {n:"Music: Drumline", kind:"music"},
   oompah:      {n:"Music: Oom-pah Arcade", kind:"music"},
   lofi:        {n:"Music: Lo-fi", kind:"music"},
-  disco:       {n:"Music: Disco", kind:"music"}
+  disco:       {n:"Music: Disco", kind:"music"},
+  mission:     {n:"Music: Mission control", kind:"music"},
+  tavern:      {n:"Music: Tavern jig", kind:"music"},
+  woodland:    {n:"Music: Woodland folk", kind:"music"}
 };
 /* one bar of backing. sub = seconds per eighth (simple) or per eighth (6/8); chords: [{start,len,chord}] for this bar */
 function backingBar(style, t0, barS, chords, key, b, nbars){ BKG.on = true; try { backingBar0(style, t0, barS, chords, key, b, nbars); } finally { BKG.on = false; } }
@@ -1430,7 +1451,7 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
   const fill = lastBar && nbars > 1;
   for (let k = 0; k < beats; k++){
     const t = t0 + k * beatS, pos = posOf(k), ch = chordAt(pos), root = rootMidi(ch, key), voic = chordMidis(ch, key, 62), f5 = fifthOf(ch, key), hold = untilS(pos);
-    const back = !compound && (k % 2 === 1), down = k === 0, sub = BKG.calm ? 1 : (compound ? 3 : 2);
+    const back = !compound && (k % 2 === 1), down = k === 0, sub = BKG.calm ? 1 : (compound ? 3 : 2), sj = j => pos + j * e8 / qs;
     switch (style){
       case "beatchord": /* v3.40: plain pulse (kick on the strong beats, light snare between) + the chord held until it changes + tuba root */
         if (compound){ if (down) v_kick(t, .72); else v_snare(t, .2); }
@@ -1473,15 +1494,49 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
       case "disco": v_kick(t, down ? .75 : .55); v_hat(t + e8, true, BKG.calm ? .05 : .08); v_tone(t, root + (compound ? 0 : (k % 2 ? 12 : 0)), beatS * .45, "square", .06, 1400);
         if (!BKG.calm) v_tone(t + e8, root + 12, e8 * .8, "square", .035, 1400); if (back) v_clap(t, .18);
         if (down || startsHere(pos)) voic.forEach(m => v_tone(t, m + 12, Math.min(hold * .9, beatS * 1.5), "sawtooth", .012, 2600)); break;
+      /* v3.46 STORY MUSIC (Tyler 1 Dec: bring back the sounds from last week's video music). Accompaniment only: chord tones, no tune of its own.
+         sj(j) = quarter position of sub-step j in this beat; every pitched note stops before the chord changes. */
+      case "mission": { /* alien / Mission Control: low glowing drone (root + fifth, slow vibrato), glassy chord arp, Morse blips on the beat, light kick on 1 */
+        if (down || startsHere(pos)){ v_glow(t, root + 12, hold * .97, .1); v_glow(t, root + 12 + f5, hold * .97, .06); }
+        if (down) v_kick(t, .62, 120, 42, .26); else v_noise(t, .03, back ? .07 : .045, "bandpass", 3200);      /* radio-static tick between */
+        const blip = chordMidis(ch, key, 86)[0], dah = down || (compound && k === 1);                          /* Morse: DAH on the strong beats, dit on the rest */
+        v_tone(t, blip, Math.min(dah ? beatS * .4 : .07, hold * .95), "sine", dah ? .05 : .04);
+        if (!BKG.calm && back) v_tone(t + e8, blip, Math.min(.06, untilS(sj(1)) * .9), "sine", .025);
+        for (let j = 0; j < sub; j++){ const cj = chordAt(sj(j)), ar = chordMidis(cj, key, 74); v_tone(t + j * e8, ar[(k * sub + j) % 3], Math.min(e8 * .9, untilS(sj(j)) * .95), "triangle", j ? .018 : .026, 3200); }
+        break; }
+      case "tavern": { /* adventure / tavern: bodhran on every beat (the dotted quarters in 6/8), plucked fiddle oom-pa-pa, a low drone fifth */
+        v_bodhran(t, down ? .72 : (T.n === 4 && k === 2) ? .5 : .4);
+        if (!BKG.calm) v_noise(t + (sub - 1) * e8, .04, .05, "bandpass", 900);                                   /* light tipper tap into the next beat */
+        if (down || startsHere(pos)){ v_tone(t, root + 12, hold * .97, "sawtooth", .028, 650); v_tone(t, root + 12 + f5, hold * .97, "sawtooth", .02, 750); }
+        for (let j = 0; j < sub; j++){ const cj = chordAt(sj(j)), tj = t + j * e8, left = untilS(sj(j)) * .95, tn = chordMidis(cj, key, 66);
+          if (j === 0 && (compound || k % 2 === 0)) v_pluck(tj, rootMidi(cj, key) + 12, Math.min(e8 * 1.6, left), down ? .16 : .13, 1800);   /* OOM */
+          else v_pluck(tj, tn[(compound ? j : k + j) % 3], Math.min(e8 * 1.3, left), j ? .07 : .09, 3000); }                                  /* pa-pa */
+        if (BKG.calm && (compound || k % 2 === 0)) v_pluck(t, chordMidis(ch, key, 66)[2], Math.min(beatS * .8, hold * .95), .06, 3000);
+        break; }
+      case "woodland": { /* woodland folk: foot stomp on every beat, woodblock on the off-beats-of-the-bar, folk guitar strum when the chord changes */
+        v_stomp(t, down ? .78 : (T.n === 4 && k === 2) ? .52 : .4);
+        if (compound ? k === 1 : back) v_wood(t, .09);
+        if (!BKG.calm) for (let j = 1; j < sub; j++) v_noise(t + j * e8, .05, .025, "highpass", 5000);           /* soft shaker between beats */
+        const mid = (compound && k === 1) || (!compound && T.n === 4 && k === 2);
+        if (down || startsHere(pos) || mid){ const up = !(down || startsHere(pos)), d = Math.min(hold * .97, 2.6);
+          const st = [rootMidi(ch, key) + 12, ...chordMidis(ch, key, 60), ...chordMidis(ch, key, 66)].filter((m, i, a) => a.indexOf(m) === i).sort((a, b) => a - b).slice(0, 5);
+          (up ? st.slice().reverse().slice(0, 3) : st).forEach((m, i) => v_pluck(t + i * .0025, m, d, up ? .045 : .065, 2200)); }
+        break; }
     }
   }
   if (fill && (style === "rock" || style === "funk" || style === "march" || style === "band_arcade" || style === "drumline")){ /* little fill into the last bar's downbeat is in the next bar; here: crash on the final downbeat */ }
 }
 /* count-in / GET READY bar lead-in: a soft drum pickup on the last beat so the band "feels" the downbeat coming */
-function leadIn(style, t0, barS){ BKG.on = true; try { leadIn0(style, t0, barS); } finally { BKG.on = false; } }
-function leadIn0(style, t0, barS){ if (!style || style === "none" || !BACKING[style]) return;
+function leadIn(style, t0, barS, first){ BKG.on = true; try { leadIn0(style, t0, barS, first); } finally { BKG.on = false; } }
+function leadIn0(style, t0, barS, first){ if (!style || style === "none" || !BACKING[style]) return;
   const T = TS[cfg.ts], compound = cfg.ts === "6/8", beats = compound ? 2 : T.n, beatS = barS / beats, lb = t0 + (beats - 1) * beatS;
-  if (style === "lofi" || style === "chip_pop" || style === "retro_quest"){ v_hat(lb, false, .08); v_hat(lb + beatS / 2, false, .1); return; }
+  if (style === "lofi" || style === "chip_pop" || style === "retro_quest" || style === "mission"){ v_hat(lb, false, .08); v_hat(lb + beatS / 2, false, .1); return; }
+  if (style === "tavern"){ const n = compound ? 3 : 2; for (let j = 0; j < n; j++) v_bodhran(lb + j * beatS / n, .14 + j * .06); return; }
+  if (style === "woodland"){ /* v3.46: the birdsong trill (flute do'-re' alternating, ending on do') only before the very first downbeat (count-in), never in GET READY gaps */
+    if (first){ const I = chordMidisOf({chord:"I", pat:chordPatFor("I", cfg.scale)}, cfg.key, cfg.scale)[0] + 24, re = I + scaleOf(cfg.scale).pat[1], step = .065;
+      const n = Math.max(4, Math.min(12, Math.floor((Math.min(barS * .45, .85)) / step))), ts = t0 + barS - .06 - n * step;
+      for (let i = 0; i < n; i++){ const m = i === n - 1 || i % 2 === 0 ? I : re, d = i === n - 1 ? step * 1.6 : step * .9; v_tone(ts + i * step, m, d, "sine", .05); v_tone(ts + i * step, m, d, "triangle", .012, 4000); } }
+    v_stomp(lb, .22); return; }
   const n = compound ? 3 : 2; for (let j = 0; j < n; j++) v_snare(lb + j * beatS / n, .06 + j * .03); }   /* v3.40: a softer, shorter pickup (was a 4-note crescendo) */
 function backingPreview(){ /* 2 bars on a I-V loop so a director can audition a style */
   if (!cfg.backing || cfg.backing === "none") return;
@@ -1910,9 +1965,44 @@ function clickAt(t, strong){ const c = ac(), o = c.createOscillator(), g = c.cre
 const mf = m => 440 * Math.pow(2, (m - 69) / 12);
 function concertTonic(){ const k = parseKey(cfg.key); return 12*5 + LSEMI[k.l] + k.a - (LSEMI[k.l] + k.a > 4 ? 12 : 0); } /* tonic near middle C..E */
 
+/* v3.45 end fanfares (Tyler 1 Dec: "a few different fanfares... I like the current one"): Classic stays the default; 4 ORIGINAL extras, all built on the
+   app's concert tonic (T0) from plain chord tones, so they sit in the key of the music. Director picks one (or Rotate) in Sound > GAME SOUNDS. */
+const FAN_STYLES = [["classic","Classic"],["brass","Brass call"],["chip","Chiptune level clear"],["drum","Drumline"],["march","Victory march"]];
+function brassTone(t, f, d, v = .1){ const c = ac(), o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, t);
+  lp.type = "lowpass"; lp.Q.value = 1.2; lp.frequency.setValueAtTime(f * 1.5, t); lp.frequency.exponentialRampToValueAtTime(Math.min(f * 6, 9000), t + .05); lp.frequency.exponentialRampToValueAtTime(Math.min(f * 3.5, 6000), t + Math.max(.08, d * .6));
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .025); g.gain.setValueAtTime(v, t + d * .75); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(lp).connect(g).connect(AU.master); o.start(t); o.stop(t + d + .02); track(o); }
+function snareHit(t, v = .22){ noise(t, .11, v, 1800); tone(t, 190, .06, "triangle", v * .7); }
+const FANS = {
+  /* bugle-style call on 5-1-3-5, a dotted 3-5, then a held 8 over the tonic chord (brass = filtered sawtooth) */
+  brass: (t, T0) => { const b = .12, mel = [[-5,0,b],[0,1,b],[4,2,b],[7,3,b*2],[4,5,b],[7,6,b*2],[12,8,1.3]];
+    mel.forEach(([m, k, d]) => brassTone(t + k*b, mf(T0 + m), d * .95, .25));
+    [0,4,7].forEach(m => brassTone(t + 8*b, mf(T0 - 12 + m), 1.3, .13)); brassTone(t + 8*b, mf(T0 - 24), 1.3, .2); kick(t + 8*b, .4); noise(t + 8*b, .8, .1, 5000); },
+  /* fast square-wave run up the tonic arpeggio (2 octaves), a quick V hit, then the I hit */
+  chip: (t, T0) => { const s = .045; [0,4,7,12,16,19,24,19,24].forEach((m, i) => tone(t + i*s, mf(T0 + m), s * .95, "square", .075));
+    const h1 = t + 9*s + .08, h2 = h1 + .24;
+    [7,11,14].forEach(m => tone(h1, mf(T0 + m), .14, "square", .07)); tone(h1, mf(T0 - 5), .14, "triangle", .25); kick(h1, .45); noise(h1, .08, .15, 3000);
+    [0,4,7,12].forEach(m => tone(h2, mf(T0 + m), 1.35, "square", .06)); tone(h2, mf(T0 - 12), 1.35, "triangle", .27); kick(h2, .55); noise(h2, .6, .15, 5000);
+    [24,28,31,36].forEach((m, i) => tone(h2 + .1 + i*.05, mf(T0 + m), .06, "square", .035)); },
+  /* snare roll crescendo, three accents, then cymbal + low brass tonic hit */
+  drum: (t, T0) => { const n = 22, r = .036; for (let i = 0; i < n; i++) snareHit(t + i*r, .08 + .2 * i / n);
+    const a = t + n*r + .06; [0, .14, .28].forEach((d, i) => { snareHit(a + d, .32); if (i < 2) kick(a + d, .35); });
+    const h = a + .5; kick(h, .5); noise(h, 1.3, .16, 4500); snareHit(h, .25);
+    [-24,-17,-12,-8].forEach(m => brassTone(h, mf(T0 + m), 1.2, .17)); brassTone(h, mf(T0), 1.2, .1); },
+  /* march: oom-pah bass + snare, dotted melody over I - IV - V - I */
+  march: (t, T0) => { const bt = .24, mel = [[4,0,.75],[7,.75,.25],[12,1,1],[9,2,.75],[12,2.75,.25],[9,3,.5],[5,3.5,.5],[11,4,.75],[14,4.75,.25],[7,5,1],[12,6,2.4]],
+      bass = [[0,0],[7,1],[5,2],[12,3],[7,4],[2,5],[0,6]];
+    mel.forEach(([m, k, d]) => brassTone(t + k*bt, mf(T0 + m), d*bt*.92, .16));
+    bass.forEach(([m, k]) => tone(t + k*bt, mf(T0 - 24 + m), bt*.8, "triangle", .26));
+    [[0,4],[5,9],[7,11],[0,4]].forEach(([a, b2], i) => { const k = i*2; [a, b2].forEach(m => tone(t + (k + .5)*bt, mf(T0 - 12 + m), bt*.4, "square", .035)); });
+    for (let k = 0; k < 6; k++){ snareHit(t + k*bt, k % 2 ? .12 : .18); snareHit(t + (k + .75)*bt, .1); } kick(t, .4);
+    [0,4,7].forEach(m => brassTone(t + 6*bt, mf(T0 - 12 + m), 2.4*bt, .07)); kick(t + 6*bt, .5); noise(t + 6*bt, .9, .14, 5000); }
+};
+
 /* arcade cues */
-function jingle(kind, tonic){ if (cfg.sfx === false) return;   /* "Game sounds" off (Tyler 30 Nov): no arcade jingles, dings, buzzes or fanfares */
+function jingle(kind, tonic, style){ if (cfg.sfx === false) return;   /* "Game sounds" off (Tyler 30 Nov): no arcade jingles, dings, buzzes or fanfares */
   const c = ac(), t = c.currentTime + .06, T0 = tonic ?? (concertTonic() + 12), q = .1;
+  if ((kind === "win" || kind === "finale") && style && FANS[style]) return FANS[style](t, T0);
   const I = [0,4,7], IV = [5,9,12], V = [7,11,14];
   if (kind === "start"){
     const mel = [0,4,7,12, 11,7,9,11, 12,16,14,12, 14,null,19,null], bass = [0,0,5,5,7,7,0,0];
@@ -1951,7 +2041,7 @@ async function perform(parts, o = {}){
     const {beats, beatS} = metroBar(t0 + b*barS, barS, true);
     for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, ciBars > 1 ? `COUNT-IN` : `1-BAR COUNT-IN`, k, typeof beats === "number" ? beats : nb, b === ciBars - 1);  });
   }
-  { const bk0 = o.backing || cfg.backing; if (ciBars && !o.noBacking && bk0 && bk0 !== "none") leadIn(bk0, t0 + (ciBars - 1) * barS, barS); }
+  { const bk0 = o.backing || cfg.backing; if (ciBars && !o.noBacking && bk0 && bk0 !== "none") leadIn(bk0, t0 + (ciBars - 1) * barS, barS, true); }
   const start = t0 + ciBars * barS, nb = parts[0].line.bars.length, passes = o.passes || 1, sp = o.speed ? (cfg.speedUp || 0) : 0;
   const qsOf = bpm => cfg.ts === "6/8" ? 60 / (bpm * 1.5) : 60 / bpm, PS = []; let tt = start;
   const gap = o.gap || 0;
@@ -2138,7 +2228,8 @@ function soundPanel(){
    <h4>VOLUMES</h4>${[["volClick","Click"],["volGuide","Guide"],["musicVol","Beat / music"]].map(([k, l]) => `<label class="vol">${l}<input type="range" min="0" max="100" step="5" data-vk="${k}" value="${cfg[k] ?? 80}"><output>${cfg[k] ?? 80}</output></label>`).join("")}
    <h4>REPEATS</h4><div class="prow">${sel("qr", [[1,"Once"],[2,"Twice"],[4,"4 times"],["loop","Loop until Stop"]], cfg.repeats)}${sel("qsu", [[0,"Same speed"],[4,"+4 each time"],[8,"+8 each time"],[12,"+12 each time"],[16,"+16 each time"],[24,"+24 each time"]], cfg.speedUp)}</div>
    <label class="mm"><input type="checkbox" id="qm" ${cfg.memory ? "checked" : ""}> Memory mode: the music hides when the band plays</label>
-   <h4>GAME SOUNDS</h4><label class="mm"><input type="checkbox" id="qsfx" ${cfg.sfx !== false ? "checked" : ""}> Arcade sounds (jingles, dings, buzzes, fanfares). Untick for just the click, guide and music.</label>`;
+   <h4>GAME SOUNDS</h4><label class="mm"><input type="checkbox" id="qsfx" ${cfg.sfx !== false ? "checked" : ""}> Arcade sounds (jingles, dings, buzzes, fanfares). Untick for just the click, guide and music.</label>
+   <div class="prow">End fanfare ${sel("qfan", [...FAN_STYLES, ["rotate","🔀 Rotate (a different one each game)"]], cfg.fanStyle || "classic")}<button class="btn alt sm" id="pvFan" type="button" title="Hear the end fanfare">▶</button></div>`;
 }
 function musicPanel(){
   const sel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
@@ -2169,6 +2260,8 @@ function bindPanels(){
   $("qms").onchange = e => { cfg.metSound = e.target.value; save(); }; $("qs").onchange = e => { cfg.subdiv = e.target.value; save(); };
   $("qg").onchange = e => { cfg.guide = e.target.value; save(); }; $("qgt").onchange = e => { cfg.guideTurns = e.target.checked; save(); }; if ($("qsfx")) $("qsfx").onchange = e => { cfg.sfx = e.target.checked; save(); if (cfg.sfx) jingle("ding"); };
   $("qb").onchange = e => { cfg.backing = e.target.value; save(); };
+  if ($("qfan")) $("qfan").onchange = e => { cfg.fanStyle = e.target.value; save(); };
+  if ($("pvFan")) $("pvFan").onclick = () => { stopAll(); const st = cfg.fanStyle === "rotate" ? FAN_STYLES[(AU.pvFan = ((AU.pvFan ?? -1) + 1) % FAN_STYLES.length)][0] : (cfg.fanStyle || "classic"); jingle("win", undefined, st); };
   $("quickBox").querySelectorAll("[data-mix]").forEach(b => b.onclick = () => { const k = b.dataset.mix, on = b.getAttribute("aria-pressed") !== "true";
     if (k === "click") cfg.click = on; else cfg.mix = {...(cfg.mix || {}), [k]: on}; save(); b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); b.innerHTML = `${on ? "✓" : "✕"} ${{click:"Click", drums:"Drums", chord:"Chords + bass"}[k]}`; rmPing(); });
   if ($("qbar")) $("qbar").onchange = e => { cfg.barBig = e.target.checked; save(); };
@@ -2591,7 +2684,7 @@ ts: "2/4"|"3/4"|"4/4"|"6/8"; bars: 1|2|4; bpm: 40-160 (quarter note; in 6/8 the 
 rhythms: array of ids. For 2/4, 3/4, 4/4: ${r}. For 6/8: ${r8}. Include at least one id with notes, not only rests.
 key: "Bb"|"Eb"|"F"|"Ab"|"C" (concert); scale: major|penta|minor|harm
 lo: 1-3 and hi: 3-8 (scale degrees; 8 = high do); leap: 1-4 (1 = steps only, 2 = up to a 3rd)
-marks: none|dyn|art|both; snare: true|false (add a snare line); backing: none|rock|funk|march|hiphop|chipbeat|band_arcade|chip_pop|retro_quest|drumline|oompah|lofi|disco
+marks: none|dyn|art|both; snare: true|false (add a snare line); backing: none|rock|funk|march|hiphop|chipbeat|band_arcade|chip_pop|retro_quest|drumline|oompah|lofi|disco|mission|tavern|woodland
 view: Bb|C|Eb|F|bass|perc (which written part is on screen); path: shift|band|step|down (Move Do)
 hows: array from play|clap|buzz|count|sing|solo
 Request: """${text.replace(/"""/g, "")}"""`;
@@ -3009,7 +3102,10 @@ $("dlgClose").onclick = e => { e.preventDefault(); $("dlg").close(); };
 $("qbGo").onclick = quickBuild; $("qbText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); quickBuild(); } });
 
 $("fs").onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch(_){} };
-function endJingle(kind, t){ fanTog(); if (cfg.fanfare !== false) jingle(kind, t); }
+/* cfg.fanStyle: classic (default) | brass | chip | drum | march | rotate (cfg.fanRot = next one; advances only when a fanfare actually plays) */
+function fanPick(){ const s = cfg.fanStyle || "classic"; if (s !== "rotate") return FAN_STYLES.some(([k]) => k === s) ? s : "classic";
+  const i = (cfg.fanRot | 0) % FAN_STYLES.length; cfg.fanRot = (i + 1) % FAN_STYLES.length; save(); return FAN_STYLES[i][0]; }
+function endJingle(kind, t){ fanTog(); if (cfg.fanfare !== false && cfg.sfx !== false) jingle(kind, t, kind === "win" || kind === "finale" ? fanPick() : null); }
 function fanTog(){ const b = $("winFan"); if (b) b.textContent = cfg.fanfare !== false ? "🎺 End fanfare: ON" : "🔇 End fanfare: OFF"; }
 $("winFan").onclick = () => { cfg.fanfare = cfg.fanfare === false; save(); fanTog(); if (cfg.fanfare === false) stopAll(); };
 $("winReview").onclick = () => { const C = climbAll.last; $("win").hidden = true; if (!C) return; mode = "movedo"; state.review = {i:0, items:C.items, marked:new Set()}; state.step = C.items[0].step; lastDeg = null; draw(); };
@@ -3161,7 +3257,7 @@ function newRhythm(){ const g = $("tnew") || $("newline") || $("ccnext") || $("d
 /* v3.40 (Tyler 30 Nov: "ALL" of them): the phone also sets level + tier, tempo, backing music, Music only, Count the rests, counting and the note */
 const RM_NOTE = [["ladder","Climb: new note each round"],["fixed","Always do"],["random","Random note each line"],["clap","No notes: clap / count"]];
 function rmCfg(){ return {bpm: cfg.bpm, backing: cfg.backing || "none", styles: Object.keys(BACKING).map(k => [k, k === "none" ? "Off (just the click)" : BACKING[k].n]), zoom: cfg.zoom || "fit", rests: cfg.restMode === "lots", counts: !!cfg.counts, note: cfg.noteMode, notes: RM_NOTE,
-  lv: cfg.custom ? -1 : cfg.lv, level: cfg.custom ? -1 : levelOf(cfg.lv), tier: cfg.custom ? -1 : tierIdx(cfg.lv), levels: LEVELS.map((L, i) => `${i + 1}. ${L.n}`), tiers: TIER_NAMES, click: cfg.click !== false, mix: cfg.mix || {}}; }
+  lv: cfg.custom ? -1 : cfg.lv, level: cfg.custom ? -1 : levelOf(cfg.lv), tier: cfg.custom ? -1 : tierIdx(cfg.lv), levels: LEVELS.map((L, i) => `${i + 1}. ${L.n}`), tiers: TIER_NAMES, click: cfg.click !== false, mix: cfg.mix || {}, fan: cfg.fanStyle || "classic", fans: FAN_STYLES.concat([["rotate","🔀 Rotate"]])}; }
 function rmSet(p){ if (!p || typeof p !== "object") return; const k = String(p.k || ""), v = p.v; let redraw = false, fresh = false;
   if (k === "bpm"){ const b = Math.round(+v); if (b >= 30 && b <= 240){ cfg.bpm = b; redraw = true; } }
   else if (k === "bpmd"){ const b = Math.max(30, Math.min(240, cfg.bpm + (+v > 0 ? 4 : -4))); cfg.bpm = b; redraw = true; }
@@ -3172,6 +3268,7 @@ function rmSet(p){ if (!p || typeof p !== "object") return; const k = String(p.k
   else if (k === "note"){ if (RM_NOTE.some(([n]) => n === v)){ cfg.noteMode = v; fresh = true; } }
   else if (k === "lvl" || k === "tier"){ if (isBusy) return; const L = k === "lvl" ? Math.max(0, Math.min(LEVELS.length - 1, +v)) : (cfg.custom ? 0 : levelOf(cfg.lv)), T = k === "tier" ? Math.max(0, Math.min(3, +v)) : (cfg.custom ? 0 : tierIdx(cfg.lv)), i = subIdx(L, T);
     if (SUBS[i]){ const sel = $("lvlSel"); sel.value = String(i); sel.dispatchEvent(new Event("change")); } save(); rmPing(); return; }
+  else if (k === "fanStyle"){ if (v === "rotate" || FAN_STYLES.some(([n]) => n === v)) cfg.fanStyle = v; else return; save(); const q = $("qfan"); if (q) q.value = v; rmPing(); return; }
   else if (k === "mix"){ const m = cfg.mix = {...(cfg.mix || {})}; if (["click","drums","chord"].includes(p.part)) m[p.part] = !!v; if (p.part === "click") cfg.click = !!v; redraw = true; }
   else return;
   save(); if (!isBusy){ if (fresh) newGameKeep(); else if (redraw) draw(); } rmPing(); }
@@ -3243,7 +3340,7 @@ function rmPhone(code0){
         <div class="rgrid four">${[60,72,80,92,100,120,140].map(b => `<button class="rb${b === c.bpm ? " on" : ""}" data-set="bpm" data-v="${b}">${b}</button>`).join("")}</div></details>
       <details class="rpsec" ${RM.open.mu ? "open" : ""} data-sec="mu"><summary>🥁 MUSIC + VIEW</summary>
         <select class="rpsel" data-set="backing">${c.styles.map(([k, n]) => `<option value="${k}" ${k === c.backing ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
-        <div class="rgrid">${tog("mix", c.click, "Click", 'data-part="click"')}${tog("mix", c.mix.drums !== false, "Drums", 'data-part="drums"')}${tog("mix", c.mix.chord !== false, "Chords + bass", 'data-part="chord"')}${tog("zoom", c.zoom === "max", "Music only view")}</div></details>
+        <div class="rgrid">${tog("mix", c.click, "Click", 'data-part="click"')}${tog("mix", c.mix.drums !== false, "Drums", 'data-part="drums"')}${tog("mix", c.mix.chord !== false, "Chords + bass", 'data-part="chord"')}${tog("zoom", c.zoom === "max", "Music only view")}</div>${c.fans ? `<select class="rpsel" data-set="fanStyle">${c.fans.map(([k, n]) => `<option value="${k}" ${k === c.fan ? "selected" : ""}>🎺 End fanfare: ${esc(n)}</option>`).join("")}</select>` : ""}</details>
       <details class="rpsec" ${RM.open.nc ? "open" : ""} data-sec="nc"><summary>🎼 RESTS · COUNTING · NOTE</summary>
         <div class="rgrid">${tog("rests", c.rests, "🤫 Count the rests")}${tog("counts", c.counts, "Counting under the notes")}</div>
         <select class="rpsel" data-set="note" ${p.busy ? "disabled" : ""}>${c.notes.map(([k, n]) => `<option value="${k}" ${k === c.note ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></details>`;
@@ -3388,7 +3485,7 @@ function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const G = gs.map
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "3.45b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "3.46b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
