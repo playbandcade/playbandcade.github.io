@@ -238,6 +238,43 @@ body.ingame .wrap>header{display:none}
 @media (orientation:landscape) and (max-height:520px){ #scrGame.judged .controls,#scrGame .pad[hidden]~.controls{grid-column:1/3} }
 @media (orientation:landscape) and (max-height:520px){ #scrGame .controls{flex-wrap:nowrap} #scrGame .controls>.btn{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #scrGame .dsame{display:none} #scrGame .dtempo{width:auto} }
 @media (max-height:700px) and (orientation:portrait){ #scrGame.game{--banH:52px} #scrGame .pad{height:clamp(64px,14vh,120px)!important} }
+/* ===== v3.45 (Tyler 1 Dec): 8-bit icons, round tracker, player colours, level sheet, compare panel ===== */
+svg.pix{width:32px;height:32px;flex:none;fill:currentColor;image-rendering:pixelated}svg.pix .a{fill:var(--hot)}
+.tile b{display:flex;align-items:center;gap:10px}.tile b svg.pix{color:var(--ink)}
+.hico{display:inline-flex;flex:none;color:var(--ink)}.hico svg.pix{width:24px;height:24px}
+.rnd{flex:none;font:12px PS2,monospace;color:#181A22;background:var(--gold);border-radius:8px;padding:5px 7px;line-height:1}.rnd small{font-size:8px;margin-right:3px}
+body[data-theme=light] .rnd{background:var(--hot);color:#fff}
+#scrGame .hudbar .lvb{flex:none;min-width:48px;min-height:44px;padding:4px 8px;font:12px PS2,monospace}
+#scrGame .hudbar #quit{padding-left:10px;padding-right:10px}
+@media (max-width:520px){ #scrGame .hudbar{gap:5px} #scrGame .hudbar #hudR{font-size:12px} #scrGame .hudbar #hudR small{font-size:7px} .rnd{font-size:11px;padding:5px 5px} .rnd small{font-size:7px;margin-right:2px} #scrGame .hudbar .lvb{padding:4px 5px;font-size:11px;min-width:44px} #scrGame .hudbar .lives small{display:none} #scrGame .hudbar #quit{padding-left:8px;padding-right:8px} }
+#quit .qx{display:none}
+@media (max-width:400px){ #scrGame .hudbar #hudM{display:none} #scrGame .hudbar #hudR{margin-left:auto} #quit .qt,.lvb .dd{display:none} #quit .qx{display:inline} #scrGame .hudbar #quit{min-width:44px} }
+.pintro{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:58;pointer-events:none;display:grid;justify-items:center;gap:4px;text-align:center;background:var(--panel);color:var(--ink);border:3px solid var(--gold);border-radius:18px;padding:14px 20px;width:max-content;max-width:min(92vw,520px);box-shadow:0 10px 40px rgba(0,0,0,.45);animation:pin .25s ease-out}
+.pintro svg.pix.big{width:48px;height:48px}.pintro b{font:13px PS2,monospace;color:var(--hot)}.pintro strong{font:400 clamp(30px,8vw,44px)/1.05 Lilita,sans-serif;color:var(--ink)}.pintro span{font:600 14px Fred,sans-serif;color:var(--muted)}
+@keyframes pin{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+/* Who Played It Right: the player's name above bar 1, in that player's colour (+ a shape, so colour is never the only signal) */
+.wrwho{flex:none;align-self:stretch;display:flex;align-items:center;gap:8px;height:30px;margin:0 0 2px;padding:0 10px;border-radius:10px;font:11px PS2,monospace;color:var(--muted);white-space:nowrap;overflow:hidden}
+.wrwho i{font-style:normal;margin-right:5px}.wrwho .p1{color:#009E73}.wrwho .p2{color:#CC79A7}.wrwho .then{font:600 13px Fred,sans-serif}
+body[data-theme=light] .wrwho .p1{color:#00785A}body[data-theme=light] .wrwho .p2{color:#A4467E}
+.wrwho.on{color:#10131a;font-size:12px}.wrwho.on.p1{background:#009E73}.wrwho.on.p2{background:#CC79A7}.wrwho small{font:600 12px Fred,sans-serif;margin-left:auto;opacity:.85}
+#music.p1{outline:4px solid #009E73;border-radius:14px}#music.p2{outline:4px solid #CC79A7;border-radius:14px}
+.btn.pp1 i{color:#009E73}.btn.pp2 i{color:#CC79A7}.btn.playing.pp1{box-shadow:0 0 0 4px #009E73!important}.btn.playing.pp2{box-shadow:0 0 0 4px #CC79A7!important}.btn.playing i{color:#181A22}
+.count.cp1{background:#009E73!important}.count.cp2{background:#CC79A7!important}.count.cp1 small,.count.cp2 small{font-size:10px;color:#10131a}
+/* level sheet */
+.lvsheet{position:fixed;inset:0;z-index:70;background:rgba(10,12,18,.6);display:grid;place-items:center;padding:12px}
+.lvbox{background:var(--panel);color:var(--ink);border:3px solid var(--gold);border-radius:18px;padding:14px;display:grid;gap:8px;width:min(100%,440px);max-height:calc(100dvh - 24px);overflow:auto;text-align:center}
+.lvbox>b{font:13px/1.4 PS2,monospace;color:var(--hot)}.lvbox p{margin:0}.lvbox .btn{min-height:48px}
+.lvstep{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}.lvstep .btn{min-height:48px;min-width:64px}.lvstep span{display:grid;font:22px Lilita,sans-serif}.lvstep small{font:500 13px Fred,sans-serif;color:var(--muted)}
+.lvpick{text-align:left}.lvdf{justify-content:center}.lvdf button{min-height:48px;min-width:72px}.lvbtns{justify-content:center}
+.lvbox select{background:var(--panel2)}
+@media (orientation:landscape) and (max-height:520px){.lvbox{gap:5px;padding:10px;width:min(100%,560px)}.lvbox .note,.lvstep small,.lvpick span{display:none}.lvstep span{display:block;font-size:19px}}
+/* how you compare */
+.cmp{display:grid;gap:6px;justify-items:center;width:min(100%,460px);background:var(--panel);border-radius:16px;padding:12px}
+.cmpt{font:11px PS2,monospace;color:var(--hot)}.cmp small{color:var(--muted);font-size:12px}.cmpfirst{margin:0;color:var(--ink)!important}
+.cmpg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.cmpg div{display:grid;background:var(--panel2);border-radius:12px;padding:8px 4px}.cmpg b{font:28px Lilita,sans-serif;color:var(--ink)}.cmpg span{font-size:12px;color:var(--muted)}
+.top10{font:12px PS2,monospace;background:var(--gold);color:#181A22;border-radius:8px;padding:6px 10px}
+.psaved{margin:6px 2px 0}
+.pstats b small{font-size:18px;opacity:.7}
 </style>
 </head>
 <body>
@@ -252,7 +289,7 @@ body.ingame .wrap>header{display:none}
  <label>Nickname<input type="text" id="nick" maxlength="14" autocomplete="off" placeholder="e.g. Turbo Tuba"></label>
  <label>Class code (optional)<input type="text" id="cls" maxlength="8" autocomplete="off" placeholder="e.g. BAND7"></label>
  <div class="row"><button class="btn" id="setGo">PRESS START</button><span id="setOut" class="note"></span></div>
- <p class="note">No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard. We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal.</p>
+ <p class="note">💾 Your streak, progress and bests are saved on <b>this phone</b> (this browser). Come back on the same phone to keep them. No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard. We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal.</p>
 </section>
 
 <section id="scrMenu" hidden style="display:grid;gap:12px">
@@ -266,7 +303,7 @@ body.ingame .wrap>header{display:none}
 </section>
 
 <section id="scrGame" hidden class="game">
- <div class="hudbar"><span id="hudL"></span><span id="hudM"></span><span class="lives" id="hudLives" hidden></span><span id="hudR"></span><button class="btn alt sm" id="quit">Quit</button></div>
+ <div class="hudbar"><span id="hudIco" class="hico" aria-hidden="true"></span><span id="hudL"></span><span id="hudRnd" class="rnd" aria-live="polite" aria-atomic="true"></span><span id="hudM"></span><span class="lives" id="hudLives" hidden></span><span id="hudR"></span><button class="btn alt sm lvb" id="hudLv" aria-label="Change level">1A ▾</button><button class="btn alt sm" id="quit" aria-label="Quit"><span class="qt">Quit</span><span class="qx" aria-hidden="true">✕</span></button></div>
  <div class="banner"><div class="t" aria-live="polite"><p id="msg"></p><p id="sub"></p></div><div class="count" id="count" hidden></div></div>
  <div class="music" id="musicWrap"><div id="music"></div></div>
  <div class="controls" id="ctl"></div>
@@ -278,7 +315,8 @@ body.ingame .wrap>header{display:none}
  <div id="endT"></div><div id="endS"></div><p id="endX"></p><p id="endB"></p>
  <div id="codeBox" class="row" style="justify-content:center"><span class="code" id="endCode"></span><button class="btn alt sm" id="copy">Copy</button></div>
  <p id="endCls" class="note"></p>
- <div class="row" style="justify-content:center"><button class="btn" id="again">PLAY AGAIN</button><button class="btn alt" id="endMenu">MENU</button></div>
+ <div id="endCmp" class="cmp" aria-live="polite" hidden></div>
+ <div class="row" style="justify-content:center"><button class="btn" id="again">PLAY AGAIN</button><button class="btn alt" id="endLv">Level ▾</button><button class="btn alt" id="endMenu">MENU</button></div>
 </section>
 
 <section id="scrBuzz" class="panel bz" hidden>
@@ -1155,6 +1193,7 @@ let bandScore = 0, teams = [{name:"Team 1", score:0},{name:"Team 2", score:0}], 
 let state = {};      /* per-mode game state */
 let howNow = null;
 
+const REST_NAME = "🤫 Count the rests", REST_SUB = "Fewer notes, more rests: the band has to count, not copy (3–4 notes in two bars)";   /* v3.45 (Tyler 1 Dec): was "Lots of rests"; cfg.restMode stays "lots" */
 /* ---------- notation (SVG, Bravura) ---------- */
 const SP = 20, GL = {gClef:"", fClef:"", perc:"", black:"", half:"", whole:"", flat:"", sharp:"",
   rw:"", rh:"", rq:"", r8:"", r16:"", f8u:"\uE240", f8d:"\uE241", f16u:"\uE242", f16d:"\uE243", dot:"\uE1E7", nat:"\uE261",
@@ -1175,6 +1214,8 @@ function sigCount(k){ const v = KEYSIG[keyName(k)]; return v === undefined ? 0 :
 function gridStep(){ return cfg.ts === "6/8" ? .5 : 1; }
 function cntL(pos){ const l = countLabel(cfg.ts, pos); if (cfg.countStyle !== "beats") return l; return cfg.ts === "6/8" ? (l === "1" || l === "4" ? l : "") : (/^\d+$/.test(l) ? l : ""); }
 /* staves: [{line, view, key, label, tag}] sharing one bar grid. Returns svg markup. */
+/* chromatic degree labels (#4 / fi, b7 / te) for the print sight-reading lines */
+function srLabelU(deg, alt, style){ const pc = ((deg - 1) % 7 + 7) % 7 + 1; if (style === "solfege") return (alt > 0 ? {1:"di",2:"ri",4:"fi",5:"si",6:"li"} : {2:"ra",3:"me",5:"se",6:"le",7:"te"})[pc] || ""; return (alt > 0 ? "♯" : "♭") + pc; }
 function renderMusic(staves, o = {}){
   const T = TS[cfg.ts], nb = staves[0].line.bars.length;
   const rows0 = (cfg.labels !== "none" ? 1 : 0) + (cfg.counts ? 1 : 0);
@@ -1186,7 +1227,7 @@ function renderMusic(staves, o = {}){
   const accBefore = new Set(scaleOf(cfg.scale).minor || cfg.scale === "harm" ? [7] : []);
   const BL = Array.from({length:nb}, (_, b) => {
     const ts = new Set([0]); let acc = new Set();
-    staves.forEach(st => st.line.bars[b].ev.forEach(e => { const k = +e.start.toFixed(4); ts.add(k); if (!e.rest && accBefore.has(((e.deg - 1) % 7 + 7) % 7 + 1)) acc.add(k); }));
+    staves.forEach(st => st.line.bars[b].ev.forEach(e => { const k = +e.start.toFixed(4); ts.add(k); if (!e.rest && (accBefore.has(((e.deg - 1) % 7 + 7) % 7 + 1) || e.alt || e.acc || e.cour)) acc.add(k);   /* v3.45: chromatic notes (print sight-reading) get room for their accidental */ }));
     if (cfg.counts && cfg.countStyle === "full") for (let g = 0; g < T.len - 1e-6; g += gridStep()) ts.add(+g.toFixed(4));
     const arr = [...ts].sort((x, y) => x - y); arr.push(T.len);
     const cum = [0]; for (let i = 0; i + 1 < arr.length; i++) cum.push(cum[i] + Math.max(minG, (arr[i+1] - arr[i]) * qW) + (acc.has(arr[i+1]) ? 1.3*SP : 0));
@@ -1224,7 +1265,7 @@ function renderMusic(staves, o = {}){
       const perc = st.view === "perc", top = y + (perc ? 3.6 : 4.4) * SP, mid = top + 2*SP;
       const V = VIEWS[st.view], clef = perc ? "perc" : V.clef, mk = perc ? null : writtenKey(st.key, st.view), k = perc ? null : tonicKey(st.key, st.view, cfg.scale);
       const pat = scaleOf(cfg.scale).pat, nSig = perc ? 0 : sigCount(mk);
-      const oc = perc ? 0 : viewOctave(st.view, st.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);
+      const oc = perc ? 0 : st.oc ?? viewOctave(st.view, st.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);   /* st.oc: print pages pick the octave that fits the grade range */
       const yOf = dia => mid - (dia - MID[clef]) * SP / 2;
       if (st.label && s === 0) out += `<text x="${x0}" y="${top - 2.9*SP}" class="slab"${st.color ? ` style="fill:${st.color};font-size:34px;font-weight:700"` : ""}>${esc(st.label)}</text>`;
       /* staff */
@@ -1262,7 +1303,7 @@ function renderMusic(staves, o = {}){
           else if (bm){ cur = {beat, idx:[i], last:i}; groups.push(cur); } else cur = null;
         });
         const inBeam = new Map(); groups.filter(g => g.idx.length > 1).forEach(g => g.idx.forEach(i => inBeam.set(i, g)));
-        const P = ev.map(e => e.rest ? null : perc ? {dia:MID.G, y:mid} : (() => { const p = degPitch(k, e.deg, oc, pat); return {dia:p.dia, midi:p.midi, y:yOf(p.dia)}; })());
+        const P = ev.map(e => e.rest ? null : perc ? {dia:MID.G, y:mid} : (() => { const p = degPitch(k, e.deg, oc, pat); return {dia:p.dia, midi:p.midi + (e.alt || 0), y:yOf(p.dia)}; })());
         const mem = {};
         (st.line.dyn || []).filter(d => d.bar === b).forEach(d => { const fa = ev.find(e => !e.rest && !e.tc); out += `<text x="${X(fa ? fa.start : 0) - .2*SP}" y="${perc ? mid + 2.8*SP : bottom + 3.1*SP}" class="mg dyn">${GL.dyn[d.d]}</text>`; });
         /* stem direction */
@@ -1296,7 +1337,7 @@ function renderMusic(staves, o = {}){
           const head = e.tok === "w" ? GL.whole : (e.tok === "h" || e.tok === "dh") ? GL.half : GL.black;
           if (!perc){ const letter = ((p.dia % 7) + 7) % 7, alt = p.midi - (12*(Math.floor(p.dia / 7) + 1) + LSEMI[letter]);
             const exp = mem[p.dia] ?? sigAlter(nSig, letter);
-            if (alt !== exp) r += `<text x="${x - 1.25*SP}" y="${p.y}" fill="${col}" class="nh">${alt > 0 ? GL.sharp : alt < 0 ? GL.flat : GL.nat}</text>`;
+            if (alt !== exp || (e.cour && !e.tc)) r += `<text x="${x - 1.25*SP}" y="${p.y}" fill="${col}" class="nh">${alt > 0 ? GL.sharp : alt < 0 ? GL.flat : GL.nat}</text>`;
             mem[p.dia] = alt; }
           r += `<text x="${x}" y="${p.y}" fill="${col}" class="nh">${head}</text>`;
           heads.push({b, i, x, y:p.y, u, tie:!!e.tie, tc:!!e.tc, col, dia:p.dia});
@@ -1313,7 +1354,7 @@ function renderMusic(staves, o = {}){
           }
           out += `<g class="ev" data-k="${key}">${r}</g>`;
           /* rows: clear of the staff (rule 68) */
-          if (cfg.labels !== "none" && !perc && !e.tc) out += `<text x="${x + hw/2}" y="${rowY1}" class="deg" fill="${col}">${cfg.labels === "letters" ? (() => { const L0 = ((p.dia % 7) + 7) % 7, al = p.midi - (12*(Math.floor(p.dia / 7) + 1) + LSEMI[L0]); return LET[L0] + (al > 0 ? "♯" : al < 0 ? "♭" : ""); })() : degLabel(e.deg, cfg.labels, cfg.scale)}</text>${e.deg < 1 && cfg.labels === "numbers" ? `<circle cx="${x + hw/2}" cy="${rowY1 + .45*SP}" r="${.16*SP}" fill="${col}"/>` : ""}${e.deg > 7 && cfg.labels === "numbers" && false ? "" : ""}`;
+          if (cfg.labels !== "none" && !perc && !e.tc) out += `<text x="${x + hw/2}" y="${rowY1}" class="deg" fill="${col}">${cfg.labels === "letters" ? (() => { const L0 = ((p.dia % 7) + 7) % 7, al = p.midi - (12*(Math.floor(p.dia / 7) + 1) + LSEMI[L0]); return LET[L0] + (al > 0 ? "♯" : al < 0 ? "♭" : ""); })() : e.alt ? srLabelU(e.deg, e.alt, cfg.labels) : degLabel(e.deg, cfg.labels, cfg.scale)}</text>${e.deg < 1 && cfg.labels === "numbers" ? `<circle cx="${x + hw/2}" cy="${rowY1 + .45*SP}" r="${.16*SP}" fill="${col}"/>` : ""}${e.deg > 7 && cfg.labels === "numbers" && false ? "" : ""}`;
           if (cfg.counts) out += `<text x="${x + hw/2}" y="${cfg.labels !== "none" && !perc ? rowY2 : rowY1}" class="cnt${e.tc ? " rc" : ""}">${e.tc && cntL(e.start) ? "(" + cntL(e.start) + ")" : cntL(e.start)}</text>`;
         });
         if (cfg.counts && cfg.countStyle === "full"){ const on = new Set(ev.map(e => +e.start.toFixed(3)));
@@ -1591,13 +1632,37 @@ function psave(){ try { localStorage.setItem("bandcade-practice-me", JSON.string
 cfg.view = "perc"; cfg.labels = "none"; cfg.counts = true; cfg.countStyle = "full"; cfg.faces = "off"; cfg.guide = "trumpet"; cfg.click = true; cfg.countIn = 1; cfg.snare = false; cfg.backing = "none"; cfg.hilite = true; cfg.marks = "none";
 const GAMES = {
   speed: {n:"SPEED RUN", c:"SR", d:"Tap the rhythm. Every clean run speeds it up. ❤️❤️ 2 lives."},
-  copy:  {n:"COPYCAT", c:"CC", d:"Hear it once. Which line was it? A, B or C."},
-  right: {n:"WHO PLAYED IT RIGHT?", c:"WR", d:"Two players, one line. One of them messes it up. Who got it right?"},
-  count: {n:"COUNT IT", c:"CT", d:"One note lights up. Which count is it? 10 notes. Faster = more points."},
+  copy:  {n:"COPYCAT", c:"CC", d:"Hear it once. Which line was it? A, B or C. 8 rounds."},
+  right: {n:"WHO PLAYED IT RIGHT?", c:"WR", d:"Two players, one line. One of them messes it up. Who got it right? 8 rounds."},
+  count: {n:"COUNT IT", c:"CT", d:"One note lights up. Which count is it? 10 rounds. Faster = more points."},
   marathon: {n:"LEVEL MARATHON", c:"MR", d:"Speed Run that climbs a level after every clean line. ❤️❤️❤️ 3 lives. How far can you go?"},
   daily: {n:"DAILY CHALLENGE", c:"DC", d:"Everyone in the world gets the same line today. Try as many times as you like, then submit your best."}
 };
 const SPEEDLIKE = new Set(["speed","marathon","daily"]);
+/* v3.45 (Tyler 1 Dec "should each game have an 8-bit symbol"): original 16×16 pixel icons. # = ink (currentColor), o = accent (var(--hot): gold in dark, orange in light) */
+const PIX = {
+  speed:   ["......####......",".......##.......","....########....","...#........#..#","..#....o.....###",".#.....o......#.",".#.....o......#.","#......o.......#","#......oooo....#","#..............#",".#............#.",".#............#.","..#..........#..","...#........#...","....########....","................"],
+  copy:    ["................","...##......##...","...#.#.....#.#..","...#..#....#..#.","...#...#...#...#","...#.......#....","...#.......#....","...#.......#....","...#.......#....",".###......o#....","####.....ooo....","####....oooo....",".##......oo.....","................","..############..","................"],
+  right:   ["................","..###......ooo..",".#####....ooooo.",".#####....ooooo.",".#####....ooooo.","..###......ooo..","................",".#####....ooooo.","#######..ooooooo","#######..ooooooo","#######..ooooooo","#.###.#..o.ooo.o","..#.#......o.o..","..#.#......o.o..",".##.##....oo.oo.","................"],
+  count:   ["################","#..............#","#.o.o.o......o.#","#--------------#","#......o.o.o.o.#","#..............#","#.o.o.....o.o..#","#--------------#","#..............#","#.o......o.o.o.#","#--------------#","#..............#","################",".#............#.",".#............#.","................"],
+  marathon:["........#oooo...","........#ooo....","........#o......","........#.......",".......###......","......#...#.....","......#....#....",".....#......#...","....#...##...#..","...#...#..#...#.","..#...#....#...#",".#...#......#..#",".#..#........#.#","#..#..........##","################","................"],
+  daily:   ["..#........#....","..#........#....","################","#..............#","################","#..............#","#......o.......#","#......o.......#","#..ooooooooo...#","#....ooooo.....#","#.....ooo......#","#....oo.oo.....#","#...o.....o....#","#..............#","################","................"],
+  buzz:    ["....########....","...#........#...","...#.######.#...","...#.#....#.#...","...#.#.oo.#.#...","...#.#.oo.#.#...","...#.#....#.#...","...#.######.#...","...#........#...","...#..oooo..#...","...#.oooooo.#...","...#.oooooo.#...","...#..oooo..#...","...#........#...","....########....","................"]
+};
+function pixIcon(g, cls = "pix"){ const m = PIX[g]; if (!m) return ""; let r = "";
+  m.forEach((row, y) => { let x = 0; while (x < 16){ const c = row[x]; if (c === "." ){ x++; continue; } let w = 1; while (x + w < 16 && row[x + w] === c) w++; r += `<rect x="${x}" y="${y}" width="${w}" height="${c === "-" ? .5 : 1}"${c === "o" ? ' class="a"' : ""}/>`; x += w; } });
+  return `<svg class="${cls}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${r}</svg>`; }
+/* v3.45 (Tyler 1 Dec "there are 10 rounds... make that more obvious... have a tracker"): the REAL round count of each game (Copycat + Who Played It Right = ROUNDS = 8, Count It = 10; Speed Run / Marathon / Daily have no fixed rounds, so their tracker counts lines / tries) */
+function roundTotal(g){ return g === "copy" || g === "right" ? ROUNDS : g === "count" ? 10 : 0; }
+function roundIntro(g){ const T = roundTotal(g); return T ? `${T} ROUNDS` : g === "speed" ? "ENDLESS · 2 LIVES" : g === "marathon" ? "ENDLESS · 3 LIVES" : "SAME LINE FOR EVERYONE"; }
+function roundSmall(g){ return g === "speed" ? "Every clean line gets faster. Miss twice and it's over." : g === "marathon" ? "Every clean line climbs a level. 3 misses and it's over." : g === "daily" ? "Try as many times as you like, then submit your best." : g === "count" ? "One glowing note per round: which count is it?" : "Watch the tracker at the top: ROUND 1/" + roundTotal(g) + "."; }
+function roundChip(){ const T = roundTotal(game), now = Math.max(1, Math.min(T || 1e9, G.done ? G.round : G.round + 1));
+  return T ? `<small>ROUND</small> ${now}/${T}` : game === "daily" ? `<small>TRY</small> ${dailyState().tries + 1}` : `<small>LINE</small> ${G.round + 1}`; }
+function introFlash(g){ let w = $("pintro"); if (!w){ w = document.createElement("div"); w.id = "pintro"; w.className = "pintro"; w.setAttribute("aria-hidden", "true"); document.body.appendChild(w); }
+  w.innerHTML = `${pixIcon(g, "pix big")}<b>${esc(GAMES[g].n)}</b><strong>${esc(roundIntro(g))}</strong><span>${esc(roundSmall(g))}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = "";
+  clearTimeout(introFlash.t); introFlash.t = setTimeout(() => w.hidden = true, 2600); }
+function introHide(){ const w = $("pintro"); if (w) w.hidden = true; }
+document.addEventListener("pointerdown", introHide, true); document.addEventListener("keydown", introHide, true);
 const DIFF = {normal:{n:"Normal", x:1, d:"Counting shown"}, hard:{n:"Hard ×1.5", x:1.5, d:"No counting, no replays"}, expert:{n:"Expert ×2 (memory)", x:2, d:"⚠ MEMORY MODE: the music DISAPPEARS after the count-in, so you play it from memory. No counting, faster."}};
 const diff = () => DIFF[P.diff] ? P.diff : "normal";
 let game = null, G = {};
@@ -1640,7 +1705,7 @@ function recordBest(g, score){
 function bestOf(g){ const b = P.best[`${g}|${cfg.lv}`] || {}; return {today: b.day === dayKey() ? b.dayS : 0, week: b.week === weekKey() ? b.weekS : 0, all: b.allS || 0}; }
 
 /* ---------- screens ---------- */
-function show(id){ document.body.classList.toggle("ingame", id === "scrGame"); if (id !== "scrGame") { const g = $("scrGame"); if (g) g.classList.remove("judged"); } ["scrSetup","scrMenu","scrGame","scrEnd","scrBoard","scrSync","scrLb","scrBuzz","scrOnb","scrProg","scrMic"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
+function show(id){ document.body.classList.toggle("ingame", id === "scrGame"); if (id !== "scrGame"){ introHide(); lvSheetHide(); } if (id !== "scrGame") { const g = $("scrGame"); if (g) g.classList.remove("judged"); } ["scrSetup","scrMenu","scrGame","scrEnd","scrBoard","scrSync","scrLb","scrBuzz","scrOnb","scrProg","scrMic"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
 function setLevel(i){ cfg = {...cfg, ...SUBS[i], lv:i, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), restMode: P.rests ? "lots" : "normal"}; P.lv = i; psave(); }
 function menu(){
   stopAll(); cancelAuto(); game = null; if (SUBS[P.lv] && cfg.lv !== P.lv) setLevel(P.lv);
@@ -1650,24 +1715,27 @@ function menu(){
   $("toLb").hidden = false; $("toLb").textContent = P.cls && P.cls.length >= 4 ? "🏆 Leaderboards" : "🏅 My bests";
   if ($("restRow")) $("restRow").remove();
   $("diffRow").innerHTML = `<span>Difficulty</span>${Object.keys(DIFF).map(k => `<button type="button" data-df="${k}" aria-pressed="${diff() === k}" title="${DIFF[k].d}">${DIFF[k].n}</button>`).join("")}<small class="${diff() === "expert" ? "dwarn" : ""}">${DIFF[diff()].d}</small>`;
-  $("diffRow").insertAdjacentHTML("afterend", `<div class="row diff" id="restRow"><span>Rests</span><button type="button" id="restTog" aria-pressed="${!!P.rests}" title="Only 3 or 4 notes in two bars: count every rest!">${P.rests ? "🤫 Lots of rests: ON" : "🤫 Lots of rests: off"}</button><small>${P.rests ? "Only 3 or 4 notes in two bars. Count every rest! (Daily Challenge stays the same for everyone.)" : "Turn on for tricky lines with only 3 or 4 notes in two bars."}</small></div>`);
+  $("diffRow").insertAdjacentHTML("afterend", `<div class="row diff" id="restRow"><span>Rests</span><button type="button" id="restTog" aria-pressed="${!!P.rests}" title="Fewer notes, more rests: count, don't copy (3–4 notes in two bars)">${P.rests ? "🤫 Count the rests: ON" : "🤫 Count the rests: off"}</button><small>${P.rests ? "Fewer notes, more rests: count every rest! (3–4 notes in two bars. Daily Challenge stays the same for everyone.)" : "Fewer notes, more rests: you have to count, not copy (3–4 notes in two bars)."}</small></div>`);
   $("restTog").onclick = () => { P.rests = !P.rests; psave(); setLevel(cfg.lv); menu(); };
   document.querySelectorAll("[data-df]").forEach(b => b.onclick = () => { P.diff = b.dataset.df; psave(); menu(); if (P.diff === "expert") flashWarn("👀 EXPERT = MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); });
-  $("tiles").innerHTML = Object.keys(GAMES).map(g => { const b = bestOf(g); return `<button class="tile" data-g="${g}"><b>${GAMES[g].n}</b><span>${GAMES[g].d}</span><i>TODAY ${b.today} · WEEK ${b.week} · BEST ${b.all}</i></button>`; }).join("");
-  if (P.assigned && GAMES[P.assigned.g] && SUBS[P.assigned.lv]){ const A = P.assigned; $("tiles").insertAdjacentHTML("afterbegin", `<button class="tile assigned" id="doAssigned"><b>📌 YOUR DIRECTOR SET</b><span>${esc(SUBS[A.lv].id)} ${esc(SUBS[A.lv].stage)} · ${esc(SUBS[A.lv].n)} · ${GAMES[A.g].n}</span><i>TAP TO START</i></button>`); $("doAssigned").onclick = () => { setLevel(A.lv); startGame(A.g); }; }
-  $("tiles").insertAdjacentHTML("beforeend", `<button class="tile bzt" id="toBuzz"><b>📱 BUZZER</b><span>Your director is running Bandcade Live on the projector? Join with the room code and buzz in for your team.</span><i>NEEDS INTERNET</i></button>`);
+  $("tiles").innerHTML = Object.keys(GAMES).map(g => { const b = bestOf(g); return `<button class="tile" data-g="${g}"><b>${pixIcon(g)}${GAMES[g].n}</b><span>${GAMES[g].d}</span><i>TODAY ${b.today} · WEEK ${b.week} · BEST ${b.all}</i></button>`; }).join("");
+  if (P.assigned && GAMES[P.assigned.g] && SUBS[P.assigned.lv]){ const A = P.assigned; $("tiles").insertAdjacentHTML("afterbegin", `<button class="tile assigned" id="doAssigned"><b>${pixIcon(A.g)}📌 YOUR DIRECTOR SET</b><span>${esc(SUBS[A.lv].id)} ${esc(SUBS[A.lv].stage)} · ${esc(SUBS[A.lv].n)} · ${GAMES[A.g].n}</span><i>TAP TO START</i></button>`); $("doAssigned").onclick = () => { setLevel(A.lv); startGame(A.g); }; }
+  $("tiles").insertAdjacentHTML("beforeend", `<button class="tile bzt" id="toBuzz"><b>${pixIcon("buzz")}BUZZER</b><span>Your director is running Bandcade Live on the projector? Join with the room code and buzz in for your team.</span><i>NEEDS INTERNET</i></button>`);
   $("toBuzz").onclick = () => buzzScreen();
   document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => startGame(b.dataset.g));
   /* v3.41: progress strip + options (auto next, mic beta, how to play) */
   if ($("progRow")) $("progRow").remove(); if ($("optRow")) $("optRow").remove();
-  $("tiles").insertAdjacentHTML("beforebegin", `<div id="progRow">${progStrip()}</div>`); $("toProg").onclick = progScreen;
+  $("tiles").insertAdjacentHTML("beforebegin", `<div id="progRow">${progStrip()}<p class="note psaved">💾 Saved on <b>this phone</b> (this browser), not online. Come back on the same phone to keep your streak. Keep the same nickname so your class scores stay together.</p></div>`); $("toProg").onclick = progScreen;
   $("restRow").insertAdjacentHTML("afterend", `<div class="row diff" id="optRow"><span>Options</span><button type="button" id="autoTog" aria-pressed="${P.auto !== false}">${P.auto !== false ? "⏩ Auto next: ON" : "⏩ Auto next: off"}</button><button type="button" id="micTog" aria-pressed="${!!P.mic}">${P.mic ? "🎺 Mic mode: ON" : "🎺 Mic mode"} <sup>BETA</sup></button><button type="button" id="howTog">❓ How to play</button><small>${P.mic ? "Speed Run listens to your instrument. Your sound stays on this phone: nothing is recorded or uploaded." : "Auto next moves on after a clean run. Mic mode (beta): play Speed Run on your instrument."}</small></div>`);
   $("autoTog").onclick = () => { P.auto = P.auto === false; psave(); menu(); };
   $("micTog").onclick = () => { if (P.mic){ P.mic = false; micStop(); psave(); menu(); } else micIntro(); };
   $("howTog").onclick = () => onboard(true);
   show("scrMenu");
 }
-function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G.hud(); $("hudR").textContent = `SCORE ${G.score}`;
+function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G.hud(); $("hudR").innerHTML = `<small>SCORE </small>${G.score}`;
+  const ic = $("hudIco"); if (ic && ic.dataset.g !== game){ ic.innerHTML = pixIcon(game); ic.dataset.g = game; ic.title = GAMES[game].n; }
+  const rc = $("hudRnd"); if (rc){ const h = roundChip(); if (rc.innerHTML !== h) rc.innerHTML = h; }
+  const lb = $("hudLv"); if (lb){ lb.hidden = game === "daily" || game === "marathon"; lb.innerHTML = `${SUBS[cfg.lv].id}<span class="dd"> ▾</span>`; lb.setAttribute("aria-label", `Level ${SUBS[cfg.lv].id} ${SUBS[cfg.lv].stage}: change level or difficulty`); }
   const lv = $("hudLives"); if (lv){ const on = SPEEDLIKE.has(game) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}">●</b>`).join("")}`; } }
 function livesHit(){ const lv = $("hudLives"); if (!lv) return; lv.classList.remove("hit"); void lv.offsetWidth; lv.classList.add("hit"); }
 /* a big warning banner (Expert memory mode) */
@@ -1678,20 +1746,25 @@ function controls(html){ $("ctl").innerHTML = html + `<button class="btn stop" i
 function startGame(g){ cancelAuto(); setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0, diff: diff()};
   if (g === "daily"){ const dl = dailyLv(); cfg = {...cfg, ...SUBS[dl], lv:dl, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[dl].bars, 2), restMode:"normal"}; G.diff = "normal"; }   /* the Daily ignores difficulty + rests: one line for everyone */
   cfg.counts = G.diff === "normal"; if (G.diff === "expert") cfg.bpm = Math.round(cfg.bpm * 1.12); show("scrGame"); ac(); loadSamples();
-  ({speed: () => srStart("speed"), marathon: () => srStart("marathon"), daily: () => srStart("daily"), copy:ccStart, right:wrStart, count:ctStart})[g](); }
+  ({speed: () => srStart("speed"), marathon: () => srStart("marathon"), daily: () => srStart("daily"), copy:ccStart, right:wrStart, count:ctStart})[g](); if (!startGame.quiet) introFlash(g); startGame.quiet = false; }
+/* the score of the game in progress, saved for the level it was actually PLAYED at (cfg.lv never changes inside a game: an in-game level change banks the score first, then restarts) */
+function submitScore(){ const mult = (DIFF[G.diff] || DIFF.normal).x, score = Math.round(G.score * mult), r = recordBest(game + (G.mic ? "~mic" : ""), score), lv = cfg.lv, code = scoreCode(game, lv, score);
+  const send = !G.mic && P.cls && P.cls.length >= 4 && score > 0 ? sbAddScoreX(P.cls, P.nick, game, lv, score, game === "daily" ? {first: !!G.bestFirst, v: 2} : null) : null;
+  return {mult, score, r, lv, code, send}; }
 function endGame(extra){
-  stopAll(); cancelAuto(); const mult = (DIFF[G.diff] || DIFF.normal).x, score = Math.round(G.score * mult), r = recordBest(game + (G.mic ? "~mic" : ""), score);
+  stopAll(); cancelAuto(); lvSheetHide(); const S = submitScore(), {mult, score, r} = S;
   if (mult > 1) extra = `${extra || ""}${extra ? " · " : ""}${DIFF[G.diff].n.split(" ")[0]} ×${mult}`;
   $("endT").textContent = r.newAll ? "NEW HIGH SCORE!" : r.newDay ? "BEST TODAY!" : "GAME OVER";
   $("endS").textContent = score; $("endX").textContent = extra || "";
   $("endB").textContent = `Today ${r.today} · This week ${r.week} · All-time ${r.all} (${SUBS[cfg.lv].id})`;
-  const code = scoreCode(game, cfg.lv, score);
+  const code = S.code;
   $("endCode").textContent = code; $("codeBox").hidden = score <= 0;
   $("endCls").textContent = P.cls ? "Sending to your class board…" : "Add a class code (Change name / class) to join your class leaderboard.";
   if (G.mic){ $("endCls").textContent = "🎺 Mic mode (beta) scores stay on this phone while it's in beta."; }
-  else if (P.cls && P.cls.length >= 4 && score > 0) sbAddScoreX(P.cls, P.nick, game, cfg.lv, score, game === "daily" ? {first: !!G.bestFirst, v: 2} : null).then(() => { $("endCls").textContent = `✓ On the CLASS ${P.cls} leaderboard. (Backup code for your teacher: ${code})`; $("codeBox").hidden = true; })
+  else if (S.send) S.send.then(() => { $("endCls").textContent = `✓ On the CLASS ${P.cls} leaderboard. (Backup code for your teacher: ${code})`; $("codeBox").hidden = true; })
     .catch(() => { $("endCls").textContent = `Couldn't reach the class board. Give your teacher your nickname (${P.nick}) and this code for CLASS ${P.cls}.`; });
-  jingle(r.newAll || r.newDay ? "win" : "ding"); show("scrEnd");
+  const nx = nextSub(cfg.lv), eb = $("endLv"); if (eb){ const up = (G.goodMax || 0) >= 5 && nx !== cfg.lv && game !== "daily" && game !== "marathon"; eb.hidden = game === "daily"; eb.textContent = up ? `⬆ Try ${SUBS[nx].id} ${SUBS[nx].stage}` : `Level ${SUBS[cfg.lv].id} ▾`; eb.classList.toggle("alt", !up); eb.onclick = () => up ? (setLevel(nx), startGame(game)) : lvSheet("end"); }
+  jingle(r.newAll || r.newDay ? "win" : "ding"); show("scrEnd"); cmpShow(game, S.lv, score);
 }
 
 /* ---------- SPEED RUN: tap the rhythm ---------- */
@@ -1703,7 +1776,7 @@ function holdNeed(dur){ return dur >= 4 - 1e-6 ? .8 : dur >= 2 - 1e-6 ? .75 : 0;
 function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.maxLives = G.lives; G.bpm = cfg.bpm; G.lvCur = cfg.lv; G.tries = 0; G.best = 0;
   if (kind === "daily"){ const [lo, hi] = dailyRange(); G.bpm = P.dailyBpm && P.dailyBpm.day === dayKey() ? Math.max(lo, Math.min(hi, P.dailyBpm.v)) : dailyBase(); }
   G.mic = kind === "speed" && !!P.mic && MIC.ok;
-  G.hud = () => kind === "daily" ? `DAILY ${SUBS[cfg.lv].id} · ${QN()} ${G.bpm} · TRY ${dailyState().tries + 1} · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm} · LINE ${G.round + 1}`; srNew(); }
+  G.hud = () => kind === "daily" ? `DAILY ${SUBS[cfg.lv].id} · ${QN()} ${G.bpm} · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm}`; srNew(); }
 function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i], lv: cfg.lv, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), restMode: P.rests ? "lots" : "normal", ...keep}; G.bpm = SUBS[i].bpm + (G.diff === "expert" ? 10 : 0); }
 function srNew(){ cancelAuto(); if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
   else G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `${QN()} ${G.bpm}` : GAMES[game].n, G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`);
@@ -1721,7 +1794,7 @@ function srGo(){
   perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => { if (clickSv !== null) cfg.click = clickSv; say(G.mic ? "PLAY!" : "TAP!", G.mic ? "The click stops so the phone only hears you. Keep the beat!" : G.diff === "expert" ? "From memory!" : ""); }, onEnd: () => setTimeout(() => { if (G.mic) micCollect(); srJudge(); }, G.mic ? 450 : 250)});
 }
 function tapLat(){ const c = ac(); return (c.outputLatency || c.baseLatency || 0) + (P.sync || 0) / 1000; }
-function tapNow(){ if (!SPEEDLIKE.has(game)) return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed || G.mic) return; const c = ac(); G.taps.push(c.currentTime - tapLat()); G.ups = G.ups || []; G.ups[G.taps.length - 1] = null; G.down = true;
+function tapNow(){ if (!SPEEDLIKE.has(game) || ($("lvSheet") && !$("lvSheet").hidden)) return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed || G.mic) return; const c = ac(); G.taps.push(c.currentTime - tapLat()); G.ups = G.ups || []; G.ups[G.taps.length - 1] = null; G.down = true;
   const p = $("pad"); p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); p.classList.add("held"); }
 function tapUp(){ const p = $("pad"); if (p) p.classList.remove("held"); if (!G.down) return; G.down = false; if (!G.armed || !G.taps || !G.taps.length || G.mic) return; G.ups = G.ups || []; G.ups[G.taps.length - 1] = ac().currentTime - tapLat(); }
 function srJudge(){
@@ -1753,13 +1826,15 @@ function srJudge(){
     controls(`<button class="btn good" id="dsub">✓ Submit my best: ${G.best}${G.bestFirst ? " ⭐" : ""}</button><button class="btn alt" id="nx">↻ Try again</button><button class="btn alt sm" id="dhow">(i) How scoring works</button>`);
     $("dhow").onclick = dailyHow;
     $("dsub").onclick = () => endGame(`Daily challenge ${dayKey()} · ${SUBS[cfg.lv].id} · best of ${G.tries} ${G.tries === 1 ? "try" : "tries"}${G.bestFirst ? " · ⭐ FIRST TRY" : ""}`); $("nx").onclick = () => { G.taps = []; srDraw(); }; return; }
+  /* v3.45 LEVEL-UP: a "good" round = clean AND 90%+ of the notes in time, no extra taps, no long note let go early */
+  goodRound(pass && hits / exp.length >= .9 && !extra && !shorts);
   if (pass && G.kind === "marathon"){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
     const nxt = nextSub(G.lvCur), top = nxt === G.lvCur;
     say(`CLEAN! +${gain}`, top ? "TOP LEVEL! Same level, faster." : `Next: ${SUBS[nxt].id} ${SUBS[nxt].stage} · ${SUBS[nxt].n}`);
     if (top) G.bpm = Math.min(240, G.bpm + 8); else { G.lvCur = nxt; srLevel(nxt); } hud(); controls(`<button class="btn" id="nx">Next: ${SUBS[G.lvCur].id} ▶</button>`); $("nx").onclick = srNew; autoNext(srNew); return; }
   if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
     say(`CLEAN! +${gain}`, fbTxt);
-    G.bpm = Math.min(240, G.bpm + (G.round > 4 ? 12 : 8)); hud(); controls(`<button class="btn" id="nx">Next: ${QN()} ${G.bpm} ▶</button>`); $("nx").onclick = srNew; autoNext(srNew); }
+    G.bpm = Math.min(240, G.bpm + (G.round > 4 ? 12 : 8)); hud(); controls(`<button class="btn" id="nx">Next: ${QN()} ${G.bpm} ▶</button>`); $("nx").onclick = srNew; autoNext(srNew); lvUpCheck(); }
   else { G.lives--; jingle("buzz"); hud(); livesHit();
     say(G.lives ? `OOPS! −1 ♥ · ${G.lives} ${G.lives === 1 ? "LIFE" : "LIVES"} LEFT` : "OUT OF LIVES", `${hits} of ${exp.length} notes in time. ${fbTxt}`);
     if (G.lives) { controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; }
@@ -1770,37 +1845,50 @@ function srJudge(){
 const ROUNDS = 8;
 function ccCfgP(){ const extra = cfg.ts === "6/8" ? ["dq","q8","e3"] : ["q","e","qr"]; return {...cfg, rhythms: cfg.rhythms.length >= 3 ? cfg.rhythms : [...new Set(cfg.rhythms.concat(extra))], ccKind:"rhythm"}; }
 function cardSvgP(L, i, natMin){ const sv = [cfg.counts, cfg.faces]; cfg.counts = false; try { return renderMusic([{line:L, view:"perc", key:cfg.key, tag:"c" + i}], {per: (innerHeight > innerWidth * 1.4 && innerWidth < 640 && L.bars.length > 1) ? 1 : L.bars.length, natMin, crop:true});   /* v3.43: tall phones stack the bars so the music is bigger (letters shrank) */   /* phones too: one row per card (Tyler 29 Nov) */ } finally { [cfg.counts, cfg.faces] = sv; } }
-function ccStart(){ G.hud = () => `ROUND ${Math.min(G.round + 1, ROUNDS)}/${ROUNDS} · STREAK ${G.streak}`; ccNew(); }
-function ccNew(){ cancelAuto(); G.set = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG); G.done = false; G.plays = 0; $("pad").hidden = true; ccDraw(); say("WHICH LINE?", "Press Play. It plays once. Replay costs 25 points."); }
+function ccStart(){ G.hud = () => `STREAK ${G.streak}`; ccNew(); }
+function ccNew(){ cancelAuto(); G.set = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG); G.done = false; G.plays = 0; $("pad").hidden = true; ccDraw(); say("WHICH LINE?", `Round ${G.round + 1} of ${ROUNDS}. Press Play. It plays once. Replay costs 25 points.`); }
 function ccDraw(pick){ hud(); const S = G.set;
   $("music").innerHTML = `<div class="cards">${(() => { G.nm = Math.max(...S.cards.map((L, i) => { cardSvgP(L, i); return renderMusic.lastNat || 0; })); return ""; })()}${S.cards.map((L, i) => `<button class="card ${G.done ? (i === S.answer ? "ok" : (i === pick ? "bad" : "no")) : ""}" data-c="${i}" ${G.done || !G.plays ? "disabled" : ""} aria-label="line ${"ABC"[i]}"><span class="L">${"ABC"[i]}${G.done && i === S.answer ? "✓" : G.done && i === pick ? "✗" : ""}</span>${cardSvgP(L, i, G.nm)}</button>`).join("")}</div>`;
   document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => ccPick(+b.dataset.c));
-  if (G.done){ controls(`<button class="btn" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right} of ${ROUNDS} right`) : ccNew(); if (pick === G.set.answer && G.round < ROUNDS) autoNext(ccNew, 1600); else focusNx(); return; }
+  if (G.done){ controls(`<button class="btn" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right} of ${ROUNDS} right`) : ccNew(); if (pick === G.set.answer && G.round < ROUNDS) autoNext(ccNew, 1600); else focusNx(); if (G.round < ROUNDS) lvUpCheck(); return; }
   controls(`<button class="btn" data-go id="pl" ${G.plays && G.diff !== "normal" ? "disabled" : ""}>${G.plays ? (G.diff !== "normal" ? "No replays" : "Replay (−25)") : "Play ▶"}</button>`); $("pl").onclick = ccPlay; }
 function ccPlay(){ if (G.plays) G.score = Math.max(0, G.score - 25); G.plays++; ccDraw(); say("LISTEN…", "");
   perform([{line:G.set.cards[G.set.answer], tag:"none", inst:"trumpet", sound:true}], {onEnd: () => { G.ended = ac().currentTime; say("A, B OR C?", "Tap the line you heard. Faster = more points."); ccDraw(); }}); }
 function ccPick(i){ if (G.done) return; stopAll(); G.done = true; G.round++; G.right = G.right || 0;
   if (i === G.set.answer){ G.streak++; G.right++; const fast = Math.max(0, 50 - Math.round((ac().currentTime - (G.ended || ac().currentTime)) * 10)), gain = 100 + fast + 20 * (G.streak - 1); G.score += gain; jingle("point"); say(`RIGHT! +${gain}`, G.streak > 1 ? `${G.streak} in a row` : ""); }
   else { G.streak = 0; jingle("buzz"); say(`IT WAS ${"ABC"[G.set.answer]}`, "Look at what's different, then try the next one."); }
-  ccDraw(i); }
+  goodRound(i === G.set.answer); ccDraw(i); }
 
 /* ---------- WHO PLAYED IT RIGHT? ---------- */
-function wrStart(){ G.hud = () => `ROUND ${Math.min(G.round + 1, ROUNDS)}/${ROUNDS} · STREAK ${G.streak}`; wrNew(); }
+function wrStart(){ G.hud = () => `STREAK ${G.streak}`; wrNew(); }
 function wrNew(){ cancelAuto(); const S = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms:["q","qr","e","er","h"]}, RNG);
   const wrong = S.cards.find((_, i) => i !== S.answer); G.ok = RNG() < .5 ? 0 : 1; G.parts = G.ok === 0 ? [S.cards[S.answer], wrong] : [wrong, S.cards[S.answer]]; G.line = S.cards[S.answer]; G.done = false; G.heard = false; $("pad").hidden = true;
-  wrDraw(); say("WHO PLAYED IT RIGHT?", "Read the line. Player 1 plays, then Player 2. One makes a mistake."); }
-function wrDraw(pick){ hud(); $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"w"}], {per: narrow()});
-  const pb = i => `<button class="btn ${G.done ? (i === G.ok ? "good" : (i === pick ? "stop" : "alt")) : "alt"} big" data-p="${i}" ${G.done || !G.heard ? "disabled" : ""}>PLAYER ${i + 1}${G.done && i === G.ok ? " ✓" : G.done && i === pick ? " ✗" : ""}</button>`;
-  if (G.done){ controls(pb(0) + pb(1) + `<button class="btn fixw" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right || 0} of ${ROUNDS} right`) : wrNew(); if (pick === G.ok && G.round < ROUNDS) autoNext(wrNew, 1600); else focusNx(); return; }
+  wrDraw(); say("WHO PLAYED IT RIGHT?", `Round ${G.round + 1} of ${ROUNDS}. Player 1 plays, then Player 2 straight after. One makes a mistake.`); }
+/* v3.45 (Tyler 1 Dec): one colour per player (Okabe-Ito bluish green / reddish purple, never colour alone: the name is always written) + the name above bar 1 */
+const WRCOL = ["#009E73", "#CC79A7"];
+function wrWho(i, ready){ const t = $("wrWho"); $("music").classList.toggle("p1", i === 0); $("music").classList.toggle("p2", i === 1);
+  document.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("playing", +b.dataset.p === i)); if (!t) return;
+  t.className = "wrwho" + (i >= 0 ? " on p" + (i + 1) : "");
+  t.innerHTML = i >= 0 ? `<i aria-hidden="true">${i ? "■" : "●"}</i>PLAYER ${i + 1} ${ready ? "· GET READY" : "IS PLAYING"}<small>${i ? "clarinet" : "trumpet"}</small>` : `<span class="p1"><i aria-hidden="true">●</i>PLAYER 1</span><span class="then">then</span><span class="p2"><i aria-hidden="true">■</i>PLAYER 2</span>`; }
+function wrDraw(pick){ hud(); $("music").innerHTML = `<div id="wrWho" class="wrwho" aria-live="polite"></div>` + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"w"}], {per: narrow()}); wrWho(-1);
+  const pb = i => `<button class="btn ${G.done ? (i === G.ok ? "good" : (i === pick ? "stop" : "alt")) : "alt"} big pp${i + 1}" data-p="${i}" ${G.done || !G.heard ? "disabled" : ""}><i aria-hidden="true">${i ? "■" : "●"}</i> PLAYER ${i + 1}${G.done && i === G.ok ? " ✓" : G.done && i === pick ? " ✗" : ""}</button>`;
+  if (G.done){ controls(pb(0) + pb(1) + `<button class="btn fixw" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right || 0} of ${ROUNDS} right`) : wrNew(); if (pick === G.ok && G.round < ROUNDS) autoNext(wrNew, 1600); else focusNx(); if (G.round < ROUNDS) lvUpCheck(); return; }
   controls(pb(0) + pb(1) + `<button class="btn fixw ${G.heard ? "alt" : ""}" data-go id="pl" ${G.heard && G.diff !== "normal" ? "disabled" : ""}>${G.heard ? (G.diff !== "normal" ? "No replays" : "Again (−25)") : "Play ▶"}</button>`); $("pl").onclick = wrPlay;
   document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => wrPick(+b.dataset.p)); }
-function wrPlay(){ if (G.heard) G.score = Math.max(0, G.score - 25);
-  const one = (i, then) => { say(`PLAYER ${i + 1}`, ""); $("music").classList.toggle("p2", i === 1); document.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("playing", +b.dataset.p === i)); perform([{line:G.parts[i], tag:"x", inst: i ? "clarinet" : "trumpet", sound:true}], {onEnd: then}); };
-  one(0, () => setTimeout(() => one(1, () => { $("music").classList.remove("p2"); document.querySelectorAll("[data-p]").forEach(b => b.classList.remove("playing")); G.heard = true; G.ended = ac().currentTime; say("WHO GOT IT RIGHT?", "Player 1 or Player 2?"); wrDraw(); }), 500)); }
+/* v3.45 (Tyler 1 Dec "go straight into the count-in for player 2 after player 1 finishes"): ONE performance, two passes: Player 1, then a 1-bar PLAYER 2 count-in on the same beat, then Player 2. No tap, no pause. */
+function wrPlay(){ if (G.heard) G.score = Math.max(0, G.score - 25); hud();
+  const mk = i => ({line:G.parts[i], tag:"x", inst: i ? "clarinet" : "trumpet", sound: p => p === i});
+  G.wrGapT = 1e9; wrWho(0, true); say("PLAYER 1", "Player 2 comes straight after.");
+  perform([mk(0), mk(1)], {passes:2, gap:1, passLine:(pt, p) => G.parts[p], onTimes: PS => { G.wrGapT = PS[0].gapT || 1e9; },
+    onGap: () => { wrWho(1, true); say("PLAYER 2", "Get ready: count-in…"); }, passMsg: p => { wrWho(p); say(`PLAYER ${p + 1}`, p ? "Same line or different?" : "Player 2 comes straight after."); },
+    onEnd: () => { wrWho(-1); G.heard = true; G.ended = ac().currentTime; say("WHO GOT IT RIGHT?", "Player 1 or Player 2?"); wrDraw(); }}); }
+/* the count-in box says WHOSE count-in it is, in that player's colour */
+{ const _cs = countShow; countShow = function(el, label, ...a){ introHide(); const wr = game === "right" && !$("scrGame").hidden, p2 = wr && ac().currentTime >= (G.wrGapT || 1e9) - .1;
+    _cs(el, wr ? `PLAYER ${p2 ? 2 : 1} · COUNT-IN` : label, ...a); el.classList.toggle("cp1", wr && !p2); el.classList.toggle("cp2", wr && p2); }; }
 function wrPick(i){ if (G.done) return; stopAll(); G.done = true; G.round++; G.right = G.right || 0;
   if (i === G.ok){ G.streak++; G.right++; const fast = Math.max(0, 50 - Math.round((ac().currentTime - (G.ended || ac().currentTime)) * 10)), gain = 100 + fast + 20 * (G.streak - 1); G.score += gain; jingle("point"); say(`RIGHT! +${gain}`, `Player ${2 - i} changed the rhythm.`); }
   else { G.streak = 0; jingle("buzz"); say(`PLAYER ${G.ok + 1} GOT IT RIGHT`, "Listen again next time for where the rhythm changed."); }
-  wrDraw(i); }
+  goodRound(i === G.ok); wrDraw(i); }
 
 /* ---------- class board (teacher) ---------- */
 function boardDraw(){
@@ -1852,7 +1940,7 @@ window.addEventListener("resize", () => { if (SPEEDLIKE.has(game) && !G.armed &&
 function posName(ts, pos){ const T = TS[ts];
   if (ts === "6/8"){ const l = countLabel(ts, pos); return l === "&" ? `${countLabel(ts, pos - .25)} &` : l; }
   const b = Math.floor(pos + 1e-6) + 1, l = countLabel(ts, pos); return /^\d+$/.test(l) ? l : `${b} ${l}`; }
-function ctStart(){ G.hud = () => `NOTE ${Math.min(G.round + 1, 10)}/10 · STREAK ${G.streak}`; G.right = 0; ctNew(); }
+function ctStart(){ G.hud = () => `STREAK ${G.streak}`; G.right = 0; ctNew(); }
 function ctNew(){ cancelAuto(); G.line = genLine({...cfg, bars: Math.min(cfg.bars, 2)}, RNG); const T = TS[cfg.ts], cand = [];
   G.line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { if (!e.rest && !e.tc) cand.push({b, i, pos: e.start}); }));
   const pickE = cand[Math.floor(RNG() * cand.length)]; G.target = pickE; G.done = false; const ans = posName(cfg.ts, pickE.pos);
@@ -1860,21 +1948,21 @@ function ctNew(){ cancelAuto(); G.line = genLine({...cfg, bars: Math.min(cfg.bar
   for (let p = 0; p < T.len - 1e-6; p += step){ const n = posName(cfg.ts, +p.toFixed(4)); if (n && !grid.includes(n)) grid.push(n); }
   const nOpt = G.diff === "normal" ? 4 : 6, others = grid.filter(x => x !== ans).sort(() => RNG() - .5).sort((x, y) => Math.abs(grid.indexOf(x) - grid.indexOf(ans)) - Math.abs(grid.indexOf(y) - grid.indexOf(ans))).slice(0, nOpt - 1);
   G.opts = others.concat(ans).sort((x, y) => grid.indexOf(x) - grid.indexOf(y)); G.ans = ans; G.t0 = performance.now(); ctDraw();
-  say("COUNT IT!", `Bar ${pickE.b + 1}: which count is the glowing note?`); }
+  say("COUNT IT!", `Round ${G.round + 1} of 10. Bar ${pickE.b + 1}: which count is the glowing note?`); }
 function ctDraw(pick){ hud(); const sv = cfg.counts; cfg.counts = false; $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow() || G.line.bars.length}); cfg.counts = sv;
   document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot")); $("pad").hidden = true;
   controls(`<div class="ctopts">${G.opts.map(o => `<button class="btn ${G.done ? (o === G.ans ? "good" : o === pick ? "stop" : "alt") : "alt"} big" data-ct="${esc(o)}" ${G.done ? "disabled" : ""}>${G.done && o === G.ans ? "✓ " : G.done && o === pick ? "✗ " : ""}${esc(o)}</button>`).join("")}</div>${G.done ? `<button class="btn" id="nx">${G.round >= 10 ? "See score ▶" : "Next ▶"}</button>` : `<button class="btn" aria-hidden="true" tabindex="-1" style="visibility:hidden">Next ▶</button>`}`);   /* v3.43: the Next slot is always there so nothing jumps */
   document.querySelectorAll("[data-ct]").forEach(b => b.onclick = () => ctPick(b.dataset.ct));
   if (G.done){ $("nx").onclick = () => G.round >= 10 ? endGame(`${G.right} of 10 counts right`) : ctNew(); } }
 function ctPick(o){ if (G.done) return; G.done = true; G.round++; const secs = (performance.now() - G.t0) / 1000;
-  if (G.diff === "expert" && secs > 5){ G.streak = 0; jingle("buzz"); say("TOO SLOW!", `Expert: 5 seconds. It was “${G.ans}”.`); }
+  if (G.diff === "expert" && secs > 5){ G.streak = 0; jingle("buzz"); say("TOO SLOW!", `Expert: 5 seconds. It was “${G.ans}”.`); G.ctOk = false; }
   else if (o === G.ans){ G.streak++; G.right++; const sp = ctSpeed(secs), gain = 100 + sp + 15 * (G.streak - 1); G.score += gain; jingle("point");
     say(`RIGHT! +${gain}`, `${sp ? `+${sp} speed bonus (${secs.toFixed(1)} s)` : `no speed bonus (${secs.toFixed(1)} s)`}${G.streak > 1 ? ` · ${G.streak} in a row` : ""}`); G.ctOk = true; }
   else { G.streak = 0; jingle("buzz"); say(`IT WAS “${G.ans}”`, "Count every subdivision from the start of the bar."); G.ctOk = false; }
   const sv = cfg.counts; cfg.counts = true; ctDraw(o); cfg.counts = sv;
   /* show the full counting after answering */ const s2 = cfg.counts; cfg.counts = true; $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow() || G.line.bars.length}); cfg.counts = s2;
   document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot"));
-  if (G.ctOk && G.round < 10) autoNext(ctNew, 1800); else focusNx(); }
+  goodRound(G.ctOk); if (G.ctOk && G.round < 10) autoNext(ctNew, 1800); else focusNx(); if (G.round < 10) lvUpCheck(); }
 /* v3.41 COUNT IT speed points (Tyler 30 Nov): full +100 within 2 s, sliding to 0 at 8 s (so a right answer is 100–200 + streak) */
 function ctSpeed(secs){ return Math.round(100 * Math.max(0, Math.min(1, (8 - secs) / 6))); }
 
@@ -1967,16 +2055,18 @@ function dayMark(){ P.days = P.days || {}; const d = dayKey(); P.days[d] = (P.da
 function clearMark(i){ P.clear = P.clear || {}; if (!P.clear[i]){ P.clear[i] = dayKey(); psave(); } }
 function streakOf(){ const D = P.days || {}; let n = 0; const d = new Date(); if (!D[dayKey(d)]) d.setDate(d.getDate() - 1); while (D[dayKey(d)]){ n++; d.setDate(d.getDate() - 1); } return n; }
 function progStrip(){ const days = Object.keys(P.days || {}).length, st = streakOf(), cl = Object.keys(P.clear || {}).length;
-  return `<button class="prog" id="toProg" aria-label="My progress"><span><b>🔥 ${st}</b>day streak</span><span><b>📅 ${days}</b>days practised</span><span><b>✓ ${cl}</b>of 80 levels cleared</span><i>MY PROGRESS ▸</i></button>`; }
+  /* v3.45 (Tyler 1 Dec "what does level one of 80 cleared mean"): 80 = 20 levels × 4 tiers (1A Learn … 20D Expert). A tier is CLEARED by one clean line of it in Speed Run, Level Marathon or the Daily (80%+ of the notes in time, at most 2 extra taps) */
+  return `<button class="prog" id="toProg" aria-label="My progress"><span><b>🔥 ${st}</b>${st === 1 ? "day" : "days"} in a row</span><span><b>📅 ${days}</b>${days === 1 ? "day" : "days"} practised</span><span><b>✓ ${cl}/80</b>levels cleared (1A to 20D)</span><i>MY PROGRESS ▸</i></button>`; }
 function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P.clear || {}, out = [];
   const cal = []; const d = new Date(); d.setDate(d.getDate() - 27); for (let k = 0; k < 28; k++){ const key = dayKey(d); cal.push(`<i class="${D[key] ? "on" : ""}${key === dayKey() ? " today" : ""}" title="${key}${D[key] ? " · " + D[key] + " runs" : ""}">${d.getDate()}</i>`); d.setDate(d.getDate() + 1); }
   const lv = LEVELS.map((L, i) => `<tr><th title="${esc(L.n)}">${i + 1}</th>${[0,1,2,3].map(t => { const k = subIdx(i, t); return `<td class="${C[k] ? "on" : ""}" title="${SUBS[k].id} ${SUBS[k].stage}${C[k] ? " · cleared " + C[k] : ""}">${C[k] ? "✓" : "·"}</td>`; }).join("")}<td class="ln">${esc(L.n)}</td></tr>`).join("");
   const pbs = Object.entries(P.best || {}).filter(([k, v]) => v.allS > 0).map(([k, v]) => { const [g, l] = k.split("|"); return {g, l:+l, s:v.allS}; }).filter(r => GAMES[r.g]).sort((a, b) => b.s - a.s).slice(0, 6);
-  $("progBody").innerHTML = `<div class="pstats"><div><b>${streakOf()}</b><span>day streak 🔥</span></div><div><b>${Object.keys(D).length}</b><span>days practised</span></div><div><b>${Object.keys(C).length}</b><span>levels cleared</span></div></div>
+  $("progBody").innerHTML = `<div class="pstats"><div><b>${streakOf()}</b><span>day streak 🔥</span></div><div><b>${Object.keys(D).length}</b><span>days practised</span></div><div><b>${Object.keys(C).length}<small>/80</small></b><span>levels cleared</span></div></div>
+    <p class="note">🔥 Streak = days in a row you played at least one line. ✓ A level (like 2A) is cleared when you play <b>one clean line</b> of it in Speed Run, Level Marathon or the Daily: 80%+ of the notes in time. There are 80: 20 levels × 4 tiers (Learn, Intermediate, Hard, Expert).</p>
     <h3>LAST 4 WEEKS</h3><div class="pcal">${cal.join("")}</div>
-    <h3>LEVELS CLEARED <small>(a clean Speed Run, Marathon or Daily line)</small></h3><table class="plv"><tr><th></th><th>Learn</th><th>Inter.</th><th>Hard</th><th>Expert</th><th></th></tr>${lv}</table>
+    <h3>LEVELS CLEARED <small>(✓ = one clean Speed Run, Marathon or Daily line, 80%+ in time)</small></h3><table class="plv"><tr><th></th><th>Learn</th><th>Inter.</th><th>Hard</th><th>Expert</th><th></th></tr>${lv}</table>
     <h3>PERSONAL BESTS</h3>${pbs.length ? `<ol class="ppb">${pbs.map(r => `<li><span>${GAMES[r.g].n} · ${esc(SUBS[r.l] ? SUBS[r.l].id : "")}</span><b>${r.s}</b></li>`).join("")}</ol>` : `<p class="note">Play a game: your bests show up here.</p>`}
-    <p class="note">Saved on this phone only (nothing goes online). Clearing the browser's data resets it.</p>`; }
+    <p class="note">💾 Saved on <b>this phone</b> (this browser) only, not online, so come back on the same phone to keep your streak. It doesn't depend on your nickname, but keep the same nickname so your class leaderboard scores stay together. Clearing the browser's data resets it.</p>`; }
 /* ---------- DAILY: one line for everyone, tempo-fair score, first-try bonus (claude/DAILY_SCORING_30NOV.md) ---------- */
 function dailyState(){ const d = dayKey(); if (!P.daily || P.daily.day !== d) P.daily = {day: d, tries: 0}; return P.daily; }
 function dailyBase(){ return SUBS[dailyLv()].bpm; }
@@ -2055,6 +2145,69 @@ function micArm(){ MIC.env = []; MIC.rec = true; }
 function micCollect(){ MIC.rec = false; if (!MIC.cal) return; const lat = MIC.cal.lat; const ons = micDetect(MIC.env, MIC.cal.floor).filter(o => o.t - lat >= G.t0 - .25);
   G.taps = ons.map(o => o.t - lat); G.ups = ons.map(o => o.up === null ? null : o.up - lat); }
 $("progBack").onclick = menu;
+
+/* ===================== v3.45 (Tyler 1 Dec): LEVEL-UP + in-game level change, HOW YOU COMPARE ===================== */
+/* 5 good rounds in a row → suggest the next tier (2A → 2B). Good = Speed Run: clean + 90%+ notes in time, no extra taps, no short holds; Copycat / Who Played It Right / Count It: a right answer.
+   Marathon climbs by itself and the Daily is one fixed line, so they never suggest. */
+const LVUP_N = 5;
+function goodRound(ok){ G.good = ok ? (G.good || 0) + 1 : 0; G.goodMax = Math.max(G.goodMax || 0, G.good); }
+function lvUpCheck(){ if (game === "daily" || game === "marathon" || (G.good || 0) < LVUP_N) return false; const nx = nextSub(cfg.lv);
+  G.offered = G.offered || {}; if (nx === cfg.lv || G.offered[cfg.lv]) return false; G.offered[cfg.lv] = 1; cancelAuto(); lvSheet("up"); return true; }
+function lvSheetHide(){ const d = $("lvSheet"); if (d) d.hidden = true; }
+/* one sheet for: the level-up suggestion ("up"), the HUD level button ("game") and the end screen ("end") */
+function lvSheet(mode){ let d = $("lvSheet"); if (!d){ d = document.createElement("div"); d.id = "lvSheet"; d.className = "lvsheet"; document.body.appendChild(d); }
+  const cur = cfg.lv, S = SUBS[cur], nx = nextSub(cur), p = SUB_ORDER.indexOf(cur), pv = p > 0 ? SUB_ORDER[p - 1] : cur, sel = { v: cur, df: diff() }, saved = mode === "end" ? 0 : Math.round(G.score * (DIFF[G.diff] || DIFF.normal).x);
+  const nm = i => `${SUBS[i].id} ${SUBS[i].stage}`;
+  d.innerHTML = `<div class="lvbox" role="dialog" aria-modal="true" aria-labelledby="lvT">
+    <b id="lvT">${mode === "up" ? `${LVUP_N} GREAT ROUNDS IN A ROW!` : "CHANGE LEVEL"}</b>
+    ${mode === "up" ? `<p>Ready for <b>${esc(nm(nx))}</b> · ${esc(SUBS[nx].n)}?</p><button class="btn" id="lvGo">⬆ Try ${esc(SUBS[nx].id)} now</button>` : ""}
+    <div class="lvstep"><button class="btn alt sm" id="lvPrev" ${pv === cur ? "disabled" : ""} aria-label="easier: ${esc(nm(pv))}">◀ ${esc(SUBS[pv].id)}</button><span id="lvNow"><b>${esc(S.id)}</b> ${esc(S.stage)}<small>${esc(S.n)}</small></span><button class="btn alt sm" id="lvNext" ${nx === cur ? "disabled" : ""} aria-label="harder: ${esc(nm(nx))}">${esc(SUBS[nx].id)} ▶</button></div>
+    <label class="lvpick"><span>Any level</span><select id="lvSel">${LEVELS.map((L, i) => `<optgroup label="Level ${i + 1} · ${esc(L.n)}">${[0,1,2,3].map(j => { const k = subIdx(i, j); return `<option value="${k}" ${k === cur ? "selected" : ""}>${SUBS[k].id} ${SUBS[k].stage}</option>`; }).join("")}</optgroup>`).join("")}</select></label>
+    <div class="row diff lvdf" role="group" aria-label="Difficulty">${Object.keys(DIFF).map(k => `<button type="button" data-ldf="${k}" aria-pressed="${diff() === k}">${DIFF[k].n.split(" ")[0]}</button>`).join("")}</div>
+    <p class="note">${saved > 0 ? `Changing restarts the game. Your ${esc(S.id)} score so far (${saved}) is saved for ${esc(S.id)}.` : "Changing starts a new game at that level."}</p>
+    <div class="row lvbtns"><button class="btn" id="lvApply" hidden>Play it ▶</button><button class="btn alt" id="lvStay">${mode === "up" ? `Stay on ${esc(S.id)}` : "Cancel"}</button></div></div>`;
+  d.hidden = false;
+  const dirty = () => { const ch = sel.v !== cur || sel.df !== diff(); $("lvApply").hidden = !ch; $("lvApply").textContent = `Play ${SUBS[sel.v].id}${sel.df !== "normal" ? " · " + DIFF[sel.df].n.split(" ")[0] : ""} ▶`;
+    $("lvNow").innerHTML = `<b>${esc(SUBS[sel.v].id)}</b> ${esc(SUBS[sel.v].stage)}<small>${esc(SUBS[sel.v].n)}</small>`; $("lvSel").value = String(sel.v);
+    const q = SUB_ORDER.indexOf(sel.v), a = q > 0 ? SUB_ORDER[q - 1] : sel.v, z = nextSub(sel.v); $("lvPrev").textContent = `◀ ${SUBS[a].id}`; $("lvPrev").disabled = a === sel.v; $("lvPrev").setAttribute("aria-label", `easier: ${nm(a)}`);
+    $("lvNext").textContent = `${SUBS[z].id} ▶`; $("lvNext").disabled = z === sel.v; $("lvNext").setAttribute("aria-label", `harder: ${nm(z)}`); };
+  const go = (v, df) => switchLevel(v, df, mode === "end");
+  if ($("lvGo")) $("lvGo").onclick = () => go(nx, diff());
+  $("lvPrev").onclick = () => { const q = SUB_ORDER.indexOf(sel.v); if (q > 0){ sel.v = SUB_ORDER[q - 1]; dirty(); } };
+  $("lvNext").onclick = () => { sel.v = nextSub(sel.v); dirty(); };
+  $("lvSel").onchange = e => { sel.v = +e.target.value; dirty(); };
+  d.querySelectorAll("[data-ldf]").forEach(b => b.onclick = () => { sel.df = b.dataset.ldf; d.querySelectorAll("[data-ldf]").forEach(x => x.setAttribute("aria-pressed", x === b)); dirty(); });
+  $("lvApply").onclick = () => go(sel.v, sel.df);
+  $("lvStay").onclick = () => { lvSheetHide(); if (mode !== "end") focusNx(); };
+  setTimeout(() => { const f = $("lvGo") || $("lvStay"); if (f && !TOUCH) f.focus(); }, 30); }
+/* in-game change: bank the score for the level that was played, then a fresh game at the new level (scores never mix levels) */
+function switchLevel(i, df, fromEnd){ lvSheetHide(); stopAll(); cancelAuto(); const was = SUBS[cfg.lv].id; let banked = 0;
+  if (!fromEnd && G.score > 0 && game !== "daily"){ try { const S = submitScore(); banked = S.score; if (S.send) S.send.catch(() => {}); } catch(_){} }
+  if (df && DIFF[df]){ P.diff = df; psave(); } setLevel(i); startGame.quiet = !!banked; startGame(game);
+  if (banked) flashWarn(`NOW ${SUBS[i].id} ${SUBS[i].stage.toUpperCase()}`, `Your ${was} score (${banked}) is saved for ${was}.`, 2800); }
+/* ---------- HOW YOU COMPARE (end screen) ----------
+   Honest-comparison note: public.scores stores only cls, nick, game, lv, score, day (+ first, v for the Daily). There is NO accuracy column and NO difficulty
+   column, and every player gets different random lines at the same level. So we compare SCORE, only within the same game + level (and the same day for the Daily,
+   where everyone plays the identical line, so it is the fairest). Lines at one level come from the same rhythms and tempo, so scores are comparable on average,
+   but Hard/Expert multipliers are mixed in, and only players with a class code send scores; the panel says this in plain words. Each player counts once (their best);
+   you are left out of "everyone else". Read-only, anon key, aggregates only (no names shown). Offline / error → the panel stays hidden. */
+function cmpStats(rows, score){ const me = `${cleanCls(P.cls)}|${String(P.nick).toUpperCase()}`, best = {};
+  (rows || []).forEach(r => { if (!r || typeof r.score !== "number") return; const k = `${r.cls || ""}|${String(r.nick || "").toUpperCase()}`; if (k === me) return; if (!(best[k] >= r.score)) best[k] = r.score; });
+  const v = Object.values(best), n = v.length; if (!n) return {n:0};
+  return {n, avg: Math.round(v.reduce((a, b) => a + b, 0) / n), rank: v.filter(x => x > score).length + 1, pct: Math.round(100 * v.filter(x => x < score).length / n)}; }
+async function cmpShow(g, lv, score){ const el = $("endCmp"); if (!el) return; el.hidden = true; el.innerHTML = ""; const id = cmpShow.id = (cmpShow.id || 0) + 1;
+  if (!(score > 0) || G.mic) return;
+  let rows; try { rows = await sbFetch(`scores?game=eq.${g}&lv=eq.${+lv}&select=cls,nick,score${g === "daily" ? "&day=eq." + nyDay() : ""}&order=score.desc&limit=3000`); } catch(_){ return; }
+  if (id !== cmpShow.id || $("scrEnd").hidden || !Array.isArray(rows)) return;
+  const C = cmpStats(rows, score), where = `${GAMES[g].n.replace("?", "")} ${SUBS[lv].id}${g === "daily" ? " today" : ""}`;
+  if (!C.n){ el.innerHTML = `<b class="cmpt">HOW YOU COMPARE</b><p class="cmpfirst">🥇 First score on <b>${esc(where)}</b>! Nobody else has one yet.</p>`; el.hidden = false; return; }
+  const top = C.rank <= 10 && C.n >= 10;
+  el.innerHTML = `<b class="cmpt">HOW YOU COMPARE · ${esc(where)}</b>${top ? `<span class="top10">★ TOP 10!</span>` : ""}
+    <div class="cmpg"><div><b>#${C.rank}</b><span>of ${C.n + 1} players</span></div><div><b>${C.avg}</b><span>average score</span></div><div><b>${C.pct}%</b><span>of players you beat</span></div></div>
+    <small>${g === "daily" ? "Everyone had the same line today. " : "Same level, different random lines. "}Best score per player${g === "daily" ? "" : ", any difficulty"}; only players with a class code send scores.</small>`;
+  el.hidden = false; }
+$("hudLv").onclick = () => { if (game && game !== "daily" && game !== "marathon"){ if (G.armed || AU.cues.length) return; stopAll(); cancelAuto(); lvSheet("game"); } };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("lvSheet") && !$("lvSheet").hidden) lvSheetHide(); });
 </script>
 <script>/* v3.42 ANONYMOUS USAGE COUNTS (Tyler 30 Nov: "see how much the site is used").
    Sends ONLY: event name, game id, level number, device class (phone/tablet/desktop/projector), page (live/practice), path (beta/live), app version.
@@ -2062,7 +2215,7 @@ $("progBack").onclick = menu;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "3.44b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "3.45b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
