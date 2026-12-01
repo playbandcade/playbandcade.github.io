@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Bandcade Stats</title>
+<style>
+@font-face{font-family:Lilita;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:PS2;src:url(data:font/woff2;base64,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) format('woff2')}
+:root{color-scheme:dark;--bg:#181A22;--panel:#2C2E3A;--panel2:#22242E;--ink:#FFF6E4;--muted:#9AA0B8;--gold:#FFC42E;--bar:#FFC42E;--grid:#3A3D4B;--coral:#F06E5A}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#EFE9DC;--panel:#FFFFFF;--panel2:#E4DDCD;--ink:#1B1D26;--muted:#5D6275;--gold:#B07A00;--bar:#D99A00;--grid:#E2DACB;--coral:#C2410C}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px;padding-bottom:40px}
+main{max-width:980px;margin:0 auto}
+h1{font:28px Lilita,system-ui,sans-serif;letter-spacing:.5px;margin:4px 0 2px;color:var(--gold)}
+h1 small{font:11px PS2,monospace;color:var(--muted);margin-left:8px;letter-spacing:0}
+h2{font:20px Lilita,system-ui,sans-serif;margin:0 0 10px;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:var(--panel);border-radius:14px;padding:16px;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,button{font:inherit;color:var(--ink);background:var(--panel2);border:2px solid var(--grid);border-radius:10px;padding:10px 12px;min-height:48px}
+button{background:var(--gold);color:#1B1D26;border-color:var(--gold);font-weight:700;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border-color:var(--grid)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--panel);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font:30px Lilita,system-ui,sans-serif;line-height:1.1}
+.tile span{color:var(--muted);font-size:13px}
+.tile i{font-style:normal;font-size:12px;color:var(--muted);display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+@media (max-width:560px){.hb{grid-template-columns:1fr auto;gap:2px 8px}.hb .l{grid-column:1/-1;white-space:normal;margin-top:6px}}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:6px 8px;align-items:center;font-size:14px}
+.hb .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{height:14px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.hb .t div{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.hb .v{font-variant-numeric:tabular-nums;text-align:right;min-width:3ch}
+.empty{color:var(--muted);font-size:14px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;border-radius:8px;display:none;z-index:9}
+.msg{color:var(--coral);font-weight:600;margin:6px 0 0}.msg:empty{display:none}
+.note{color:var(--muted);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
+details summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:8px}
+</style></head><body><main>
+<h1>BANDCADE STATS <small>PRIVATE</small></h1>
+<p class="sub">Anonymous counts from Bandcade Live + Practice: which games and levels get played, on what kind of screen. No names, no class codes, nothing personal is collected.</p>
+
+<section class="card" id="login">
+  <div class="row"><input id="pin" type="password" autocomplete="current-password" placeholder="Stats PIN" aria-label="Stats PIN" style="flex:1;min-width:160px">
+  <button id="go">Show stats</button></div>
+  <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="rem" style="min-height:auto;width:20px;height:20px"> Remember the PIN on this device</label>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+</section>
+
+<section id="out" hidden>
+  <div class="card row">
+    <label>Range <select id="days"><option value="7">7 days</option><option value="28" selected>28 days</option><option value="90">90 days</option><option value="365">1 year</option></select></label>
+    <label>Site <select id="path"><option value="live">Live site</option><option value="beta">Beta</option><option value="all">Both</option></select></label>
+    <button class="alt" id="reload">↻ Refresh</button>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="grid2">
+    <section class="card"><h2>Bandcade Live · sessions per day</h2><div id="chLive"></div></section>
+    <section class="card"><h2>Bandcade Practice · sessions per day</h2><div id="chPrac"></div></section>
+  </div>
+  <section class="card"><h2>Per week</h2><div id="weeks"></div></section>
+  <div class="grid2">
+    <section class="card"><h2>Games played</h2><div id="games"></div></section>
+    <section class="card"><h2>Top levels</h2><div id="levels"></div></section>
+  </div>
+  <div class="grid2">
+    <section class="card"><h2>Screens (sessions)</h2><div id="devs"></div></section>
+    <section class="card"><h2>Teacher tools</h2><div id="tools"></div></section>
+  </div>
+  <section class="card"><h2>Notes</h2>
+    <p class="note">Session = a page that someone tapped or typed in. Live counts every band round (GO pressed); Practice counts every game started. Projector = a screen 1800+ px wide. Robots, Do Not Track browsers and devices marked below are not counted.</p>
+    <label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="nocount" style="min-height:auto;width:20px;height:20px"> Don't count this browser (use on your own laptop + phone)</label>
+  </section>
+</section>
+<div id="tip" role="tooltip"></div>
+</main>
+<script>/* Supabase (free tier): class leaderboards. Publishable key = safe in the browser; table rules only allow reading and adding fresh scores. */
+const SB = {url:"https://nhcawhfoemijwkzepdpc.supabase.co", key:"sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz"};
+const SITE = "https://playbandcade.github.io";
+async function sbFetch(path, opt = {}){
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
+  try { const r = await fetch(SB.url + "/rest/v1/" + path, {...opt, signal: ctl.signal, headers: {apikey: SB.key, "Content-Type": "application/json", ...(opt.headers || {})}});
+    if (!r.ok) throw new Error("HTTP " + r.status); const txt = await r.text(); return txt ? JSON.parse(txt) : null; } finally { clearTimeout(t); } }
+async function sbAddScore(cls, nick, game, lv, score){ return sbFetch("scores", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({cls, nick, game, lv, score})}); }
+function nyDay(d = new Date()){ return new Date(d.toLocaleString("en-US", {timeZone:"America/New_York"})).toLocaleDateString("en-CA"); }
+async function sbHidden(cls){ try { const r = await sbFetch(`hidden?cls=eq.${encodeURIComponent(cls)}&select=nick`); return new Set((r || []).map(x => String(x.nick).toUpperCase())); } catch(_){ return new Set(); } }
+/* class board: period day | week | all; o.lv = one level only; names a teacher hid are left out (o.withHidden keeps them, flagged) */
+async function sbBoard(cls, period, o = {}){
+  let q = `scores?cls=eq.${encodeURIComponent(cls)}&select=nick,game,lv,score,day&order=score.desc&limit=1000`;
+  if (period !== "all"){ const since = new Date(); since.setDate(since.getDate() - (period === "week" ? 6 : 0)); q += `&day=gte.${nyDay(since)}`; }
+  if (o.lv !== undefined && o.lv !== null && o.lv !== "") q += `&lv=eq.${+o.lv}`;
+  const [rows, hid] = await Promise.all([sbFetch(q), sbHidden(cls)]);
+  const out = {}; (rows || []).forEach(r => { const k = r.nick.toUpperCase(), h = hid.has(k); if (h && !o.withHidden) return; const g = out[r.game] = out[r.game] || {}; if (!g[k] || r.score > g[k].score) g[k] = {...r, hidden: h}; });
+  Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, o.top || 10));
+  Object.defineProperty(out, "hiddenNames", {value: hid, enumerable: false}); return out; }
+async function sbRpc(fn, args){ return sbFetch("rpc/" + fn, {method:"POST", body: JSON.stringify(args)}); }
+function newClassCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+/* Realtime broadcast for phone buzzers (Supabase Realtime, public channel "bz-CODE"; nothing is stored). Tiny Phoenix client, no library. */
+function rtRoom(code, onMsg, onStatus, prefix = "bz-"){
+  const url = SB.url.replace(/^https/, "wss") + "/realtime/v1/websocket?apikey=" + SB.key + "&vsn=1.0.0", topic = "realtime:" + prefix + code;
+  let ws, ref = 0, hb = 0, alive = true, joined = false; const q = [];
+  const open = () => { try { ws = new WebSocket(url); } catch(_){ onStatus && onStatus("error"); return; }
+    ws.onopen = () => { ws.send(JSON.stringify({topic, event:"phx_join", payload:{config:{broadcast:{self:false, ack:false}, presence:{key:""}, private:false}}, ref:String(++ref)}));
+      hb = setInterval(() => { try { ws.send(JSON.stringify({topic:"phoenix", event:"heartbeat", payload:{}, ref:String(++ref)})); } catch(_){} }, 25000); };
+    ws.onmessage = m => { let d; try { d = JSON.parse(m.data); } catch(_){ return; }
+      if (d.event === "phx_reply" && d.topic === topic && !joined){ joined = !!(d.payload && d.payload.status === "ok"); onStatus && onStatus(joined ? "on" : "error"); if (joined) q.splice(0).forEach(f => f()); }
+      else if (d.event === "broadcast" && d.payload) onMsg(d.payload.event, d.payload.payload || {}); };
+    ws.onclose = () => { clearInterval(hb); joined = false; onStatus && onStatus("off"); if (alive) setTimeout(open, 1500); };
+    ws.onerror = () => {}; };
+  open();
+  return { code, send(ev, payload){ const f = () => { try { ws.send(JSON.stringify({topic, event:"broadcast", payload:{type:"broadcast", event:ev, payload}, ref:String(++ref)})); } catch(_){} }; if (joined) f(); else q.push(f); },
+    get on(){ return joined; }, close(){ alive = false; clearInterval(hb); try { ws.close(); } catch(_){} } };
+}
+function newRoomCode(n = 4){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < n; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+/* v3.41: automatic error report (one per page load, no personal data: the error text, page and browser only) so phone-only bugs can be seen */
+function reportErr(){ try { if (reportErr.sent || !window.ERRS || !ERRS.length || !/^https?:/.test(location.protocol)) return; reportErr.sent = true;
+  setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").slice(0, 1500), contact: null, page: (location.pathname + location.search).slice(0, 80) + " · " + navigator.userAgent.slice(0, 160)})}).catch(() => {}); }, 1500); } catch(_){} }
+if (window.ERRS && ERRS.length) reportErr();
+</script>
+<script>/* ===== Bandcade Band Room: theory + generator core (no DOM) ===== */
+const LET = "CDEFGAB", LSEMI = [0,2,4,5,7,9,11], MAJ = [0,2,4,5,7,9,11];
+const KEYSIG = {"C":0,"G":1,"D":2,"A":3,"E":4,"B":5,"F#":6,"C#":7,"F":-1,"Bb":-2,"Eb":-3,"Ab":-4,"Db":-5,"Gb":-6,"Cb":-7};
+const SOLF = ["do","re","mi","fa","sol","la","ti"];
+function parseKey(s){ return {l:LET.indexOf(s[0]), a:(s.slice(1).match(/#/g)||[]).length - (s.slice(1).match(/b/g)||[]).length}; }
+function keyName(k){ return LET[k.l] + (k.a > 0 ? "#".repeat(k.a) : "b".repeat(-k.a)); }
+function keyLabel(s){ return s.replace("b","♭").replace("#","♯"); }
+function transKey(k, d, s){ const l = (k.l + d) % 7; let a = ((LSEMI[k.l] + k.a + s - LSEMI[l]) % 12 + 12) % 12; if (a > 6) a -= 12; return {l, a}; }
+
+/* views = written transposition for one family of players */
+const VIEWS = {
+  Bb:   {name:"B♭ instruments", who:"clarinet, trumpet, tenor sax, baritone T.C.", clef:"G", d:1, s:2, center:65},
+  C:    {name:"C treble", who:"flute, oboe, mallets, piano, guitar", clef:"G", d:0, s:0, center:72},
+  Eb:   {name:"E♭ instruments", who:"alto sax, bari sax", clef:"G", d:5, s:9, center:71},
+  F:    {name:"F horn", who:"horn", clef:"G", d:4, s:7, center:67},
+  bass: {name:"Bass clef", who:"trombone, euphonium, bassoon, tuba, bass guitar", clef:"F", d:0, s:0, center:50},
+  perc: {name:"Rhythm only", who:"everyone (one line)", clef:"perc"}
+};
+const MID = {G:34, F:22}; /* diatonic index of the middle line: B4 treble, D3 bass */
+
+/* pitch of scale degree n (1 = do; 0 = ti below; 8 = do above) in key k with tonic in octave oc */
+const SCALES = {
+  major: {label:"Major", pat:[0,2,4,5,7,9,11]},
+  penta: {label:"Pentatonic (do re mi sol la)", pat:[0,2,4,5,7,9,11], allow:[1,2,3,5,6]},
+  minor: {label:"Natural minor", pat:[0,2,3,5,7,8,10], minor:true},
+  harm:  {label:"Harmonic minor", pat:[0,2,3,5,7,8,11], minor:true}
+};
+function scaleOf(name){ return SCALES[name] || SCALES.major; }
+function allowedDeg(n, scale){ const A = scaleOf(scale).allow; return !A || A.includes(((n - 1) % 7 + 7) % 7 + 1); }
+function degPitch(k, n, oc, pat){
+  pat = pat || MAJ;
+  const o = n - 1, i = ((o % 7) + 7) % 7, up = Math.floor(o / 7);
+  return {midi: 12*(oc+1) + LSEMI[k.l] + k.a + 12*up + pat[i], dia: 7*oc + k.l + o};
+}
+/* tonic of the line as written for a view (minor scales use the relative minor of the concert key: Bb -> G minor) */
+function tonicKey(concert, view, scale){ const mk = writtenKey(concert, view); return scaleOf(scale).minor ? transKey(mk, 5, 9) : mk; }
+function concertTonicKey(concert, scale){ const mk = parseKey(concert); return scaleOf(scale).minor ? transKey(mk, 5, 9) : mk; }
+function writtenKey(concert, view){ const v = VIEWS[view]; return transKey(parseKey(concert), v.d || 0, v.s || 0); }
+/* octave for the tonic so the line's average written pitch sits nearest the view's centre (ties go lower) */
+function pickOctave(k, degs, center, lim, pat){
+  let best = 4, bd = 1e9;
+  for (let oc = 1; oc <= 6; oc++){
+    const ps = degs.map(n => degPitch(k, n, oc, pat).midi);
+    const m = ps.reduce((a,b) => a + b, 0) / Math.max(1, ps.length);
+    const out = lim ? ps.reduce((a,p) => a + Math.max(0, lim[0] - p, p - lim[1]), 0) : 0;
+    const d = Math.abs(m - center) + out * 100;
+    if (d < bd - 1e-9){ bd = d; best = oc; }
+  }
+  return best;
+}
+/* written range a beginner can reach on each family (MIDI, written pitch) */
+const LIMITS = {Bb:[55,79], C:[60,88], Eb:[58,84], F:[55,79], bass:[40,65]};
+/* octave for a view: decided by the level's range (not the line) so the register stays put round to round */
+function viewOctave(view, concert, lo, hi, scale){
+  const k = tonicKey(concert, view, scale), degs = []; for (let x = lo; x <= hi; x++) degs.push(x);
+  return pickOctave(k, degs, VIEWS[view].center, LIMITS[view], scaleOf(scale).pat);
+}
+
+/* ---------- rhythm vocabulary ---------- */
+const DUR = {w:4, dh:3, h:2, dq:1.5, q:1, d8:0.75, "8":0.5, "16":0.25, t:1/3, tq:2/3};
+const RHY_SIMPLE = {
+  q:  {label:"Quarter notes", cells:["q"], len:1, w:3},
+  qr: {label:"Quarter rests", cells:["qr"], len:1, w:1.1, rest:true},
+  e:  {label:"Eighth pairs", cells:["8 8"], len:1, w:3},
+  er: {label:"Off-beats (eighth rests)", cells:["8r 8","8 8r"], len:1, w:2},
+  h:  {label:"Half notes", cells:["h"], len:2, w:1.8},
+  hr: {label:"Half rests", cells:["hr"], len:2, w:.5, rest:true},
+  dh: {label:"Dotted halves", cells:["dh"], len:3, w:1.4},
+  w:  {label:"Whole notes", cells:["w"], len:4, w:.8},
+  dq: {label:"Dotted quarter + eighth", cells:["dq 8"], len:2, w:2},
+  s:  {label:"Sixteenths", cells:["16 16 16 16","8 16 16","16 16 8"], len:1, w:2.4},
+  sy: {label:"Syncopation (eighth–quarter–eighth)", cells:["8 q 8"], len:2, w:1.6},
+  ss: {label:"16th syncopation (notes on e + a)", cells:["16 8 16","16r 16 8","16r 16 16 16","d8 16","16 d8","16r 8 16"], len:1, w:2.2},
+  t3: {label:"Triplets", cells:["t t t"], len:1, w:1.8},
+  /* v3.20 harder vocabulary. "~" = tied to the next note. any:true = may start on any beat (ties keep every beat visible) */
+  ti: {label:"Ties across the beat", cells:["q~ 8 8","8 8~ 8 8","8 8~ q","q~ 8 8r"], len:2, w:2, any:true},
+  tb: {label:"Ties over the bar line", cells:[], len:0, w:0, meta:true},
+  de: {label:"Dotted eighth + sixteenth", cells:["d8 16"], len:1, w:2.2},
+  tm: {label:"Triplet mixes (quarter–eighth, rests)", cells:["tq t","t tq","tr t t","t t tr","t tr t"], len:1, w:2}
+};
+const RHY_68 = {
+  dq:  {label:"Dotted quarters", cells:["dq"], len:1.5, w:2.4},
+  q8:  {label:"Quarter + eighth", cells:["q 8"], len:1.5, w:3},
+  e3:  {label:"Three eighths", cells:["8 8 8"], len:1.5, w:3},
+  dqr: {label:"Dotted-quarter rests", cells:["dqr"], len:1.5, w:.9, rest:true},
+  eq:  {label:"Eighth + quarter", cells:["8 q"], len:1.5, w:1.5},
+  er:  {label:"Eighth rests", cells:["8r 8 8","8 8 8r"], len:1.5, w:1.4},
+  dh:  {label:"Dotted halves", cells:["dh"], len:3, w:1},
+  s68: {label:"Sixteenths in 6/8", cells:["16 16 8 8","8 16 16 8","8 8 16 16","16 16 16 16 8"], len:1.5, w:2},
+  dot68: {label:"Dotted-eighth figure (siciliano)", cells:["d8 16 8"], len:1.5, w:1.6},
+  ti68: {label:"Ties in 6/8", cells:["q 8~ 8 q","8 8 8~ 8 8 8","dq~ 8 8 8"], len:3, w:1.4},
+  hem: {label:"Hemiola (three quarters)", cells:["q q q"], len:3, w:1},
+  tb:  {label:"Ties over the bar line", cells:[], len:0, w:0, meta:true}
+};
+const TS = {"2/4":{n:2,d:4,len:2,beat:1}, "3/4":{n:3,d:4,len:3,beat:1}, "4/4":{n:4,d:4,len:4,beat:1}, "6/8":{n:6,d:8,len:3,beat:1.5}};
+function vocab(ts){ return ts === "6/8" ? RHY_68 : RHY_SIMPLE; }
+function cellIds(cfg){ const V = vocab(cfg.ts); return cfg.rhythms.filter(id => V[id] && !V[id].meta); }
+
+/* where a cell may start inside the bar (good beginner notation: no half note across the middle of 4/4) */
+function canStart(ts, len, pos, barLen, any){
+  if (pos + len > barLen + 1e-9) return false;
+  if (any) return ts === "6/8" ? Math.abs(pos / 1.5 - Math.round(pos / 1.5)) < 1e-9 : Math.abs(pos - Math.round(pos)) < 1e-9;
+  if (ts === "6/8") return len === 3 ? pos === 0 : true;
+  if (len === 1) return true;
+  if (len === 4) return pos === 0;
+  if (len === 3) return pos === 0 || (ts === "4/4" && pos === 1);
+  if (len === 2) return ts === "4/4" ? (pos === 0 || pos === 2) : pos === 0 || (ts === "3/4" && pos === 1);
+  return false;
+}
+function tokens(cellStr, start){
+  const ev = []; let p = start;
+  let tieNext = false;
+  for (const t0 of cellStr.split(" ")){
+    const tie = t0.endsWith("~"), t = tie ? t0.slice(0, -1) : t0;
+    const rest = t.endsWith("r"), tok = rest ? t.slice(0,-1) : t;
+    const e = {tok, rest, start:p, dur:DUR[tok]}; if (tie && !rest) e.tie = true; if (tieNext && !rest) e.tc = true;
+    ev.push(e); p += DUR[tok]; tieNext = tie && !rest;
+  }
+  return ev;
+}
+function rnd(r){ return r(); }
+function pickW(items, w, r){ const s = w.reduce((a,b) => a+b, 0); let x = r()*s; for (let i=0;i<items.length;i++){ x -= w[i]; if (x <= 0) return items[i]; } return items[items.length-1]; }
+function mulberry(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* one bar of cells; endCell forces the bar to finish on a held note */
+function genBar(cfg, r, isFirst, isLast){
+  const T = TS[cfg.ts], V = vocab(cfg.ts), ids = cellIds(cfg);
+  for (let tries = 0; tries < 200; tries++){
+    const cells = []; let pos = 0, lastRest = false, ok = true;
+    let endLen = 0, endCell = null;
+    if (isLast){
+      const ends = cfg.ts === "6/8" ? ["dq","dh"] : ["h","q","dh","w"];
+      const cand = ends.filter(e => ids.includes(e) || e === (cfg.ts === "6/8" ? "dq" : "q"));
+      const fit = cand.filter(e => { const L = (cfg.ts === "6/8" ? RHY_68 : RHY_SIMPLE)[e].len; return canStart(cfg.ts, L, T.len - L, T.len); });
+      const e = fit.includes("h") && r() < .7 ? "h" : fit.includes("dh") && cfg.ts === "3/4" && r() < .5 ? "dh" : fit.includes("dq") ? "dq" : "q";
+      endCell = e; endLen = (cfg.ts === "6/8" ? RHY_68 : RHY_SIMPLE)[e].len;
+    }
+    while (pos < T.len - endLen - 1e-9){
+      let opts = ids.filter(id => canStart(cfg.ts, V[id].len, pos, T.len - endLen, V[id].any) && !(V[id].rest && (lastRest || (isFirst && pos === 0))));
+      if (!opts.length && tries > 20) opts = (cfg.ts === "6/8" ? ["dq","q8","e3"] : ["q","e"]).filter(id => canStart(cfg.ts, V[id].len, pos, T.len - endLen));   /* custom mixes that can't fill a bar: top up with basics */
+      if (!opts.length){ ok = false; break; }
+      const id = pickW(opts, opts.map(o => V[o].w * (o === cfg.focus || (cfg.tier >= 2 && cfg.must && cfg.must.includes(o)) ? (cfg.focusW || 1.6) : 1)), r);
+      const cs = V[id].cells[Math.floor(r()*V[id].cells.length)];
+      cells.push({id, t:cs, len:V[id].len, start:pos}); pos += V[id].len; lastRest = !!V[id].rest;
+    }
+    if (!ok) continue;
+    if (endCell){ const V2 = cfg.ts === "6/8" ? RHY_68 : RHY_SIMPLE; cells.push({id:endCell, t:V2[endCell].cells[0], len:V2[endCell].len, start:pos}); }
+    if (!cells.some(c => !V[c.id] || !V[c.id].rest)) continue;
+    return cells;
+  }
+  throw new Error("could not fill bar");
+}
+function cellsToEvents(cells){ return cells.flatMap(c => tokens(c.t, c.start).map(e => ({...e, cell:c}))); }
+
+/* stepwise-leaning melody over the note onsets, ending on do */
+function walk(n, lo, hi, leap, r, start, end, scale){
+  start = start ?? lo; end = end ?? lo;
+  for (let t = 0; t < 400; t++){
+    const s = [start];
+    for (let i = 1; i < n; i++){
+      const prev = s[i-1], left = n - 1 - i;
+      const c = []; const w = [];
+      for (let x = lo; x <= hi; x++){
+        const d = Math.abs(x - prev); if (d > leap || !allowedDeg(x, scale)) continue;
+        if (Math.abs(x - end) > leap * left) continue;
+        if (i === n - 1 && x !== end) continue;
+        c.push(x); w.push(d === 0 ? (n < 6 ? .4 : .8) : d === 1 ? 4 : d === 2 ? 1.6 : d === 3 ? .7 : .45);
+      }
+      if (!c.length) break;
+      s.push(pickW(c, w, r));
+    }
+    if (s.length === n && (n < 3 || new Set(s).size > 1)) return s;
+  }
+  return Array.from({length:n}, (_, i) => i === n-1 ? end : start);
+}
+
+/* a whole line: bars of events with degrees */
+function genLine(cfg, r, opts = {}){
+  const bars = opts.bars || cfg.bars;
+  for (let t = 0; t < 60; t++){
+    const cellBars = [];
+    for (let b = 0; b < bars; b++) cellBars.push(genBar(cfg, r, b === 0, b === bars - 1));
+    if (cfg.restMode === "lots" || (cfg.tierRests && !cfg.custom)) restify(cellBars, cfg, r);
+    const all = cellBars.flat();
+    if (cfg.focus && vocab(cfg.ts)[cfg.focus] && !all.some(c => c.id === cfg.focus) && t < 50) continue;
+    if (cfg.must && bars >= 2 && t < 50 && cfg.must.some(id => cfg.rhythms.includes(id) && vocab(cfg.ts)[id] && !all.some(c => c.id === id))) continue;   /* the level's promised figures all appear */
+    const line = {bars: cellBars.map(cells => ({cells, ev: cellsToEvents(cells)}))};
+    if (cfg.rhythms.includes("tb")) barTies(line, r, cfg);
+    if (cfg.rhythms.includes("tb") && !line.bars.some(b => b.ev[0] && b.ev[0].tc) && t < 50 && bars > 1) continue;
+    const notes = attacks(line);
+    const degs = walk(notes.length, cfg.lo, cfg.hi, cfg.leap, r, opts.start ?? cfg.lo, opts.end ?? cfg.lo, cfg.scale);
+    notes.forEach((e, i) => e.deg = degs[i]); syncTies(line);
+    addMarks(cfg, line, r);
+    if (!opts.anyHarmony && t < 59 && !harmonizable([line], cfg)) continue;   /* the backing must be able to fit every beat */
+    if (!opts.anyHarmony && !harmonizable([line], cfg)) chordToneFallback(line, cfg);   /* odd custom mixes: notes from the home chord only */
+    if (opts.anyHarmony || opts.raw) return line;
+    /* musical backing: of a few fitting lines, keep the one that needs the fewest chord changes inside a half bar */
+    const busy = L => { const segs = cfg.ts === "4/4" ? 2 : TS[cfg.ts].len; return harmonizeLines([L], cfg).filter(h => h.len < segs - 1e-9).length; };
+    let best = line, bb = busy(line);
+    for (let k = 0; k < 3 && bb > 0; k++){ const alt = genLine(cfg, r, {...opts, raw:true}); if (!alt || !harmonizable([alt], cfg)) continue; const b2 = busy(alt); if (b2 < bb){ best = alt; bb = b2; } }
+    return best;
+  }
+}
+/* "Lots of rests" (Tyler 30 Nov): any level, about 3-4 notes per two bars. Whole on-beat cells become rests of the same length;
+   never the last note, tied cells, off-beat-starting cells, or the last cell of each figure the level promises (focus / must). */
+function restify(cellBars, cfg, r){
+  const six = cfg.ts === "6/8", nAtt = c => tokens(c.t, 0).filter(e => !e.rest && !e.tc).length;
+  const restOf = c => { const out = []; let p = c.start, L = c.len; const tok = [];
+    while (L > 1e-9){ if (six){ tok.push("dqr"); L -= 1.5; p += 1.5; } else if (L >= 2 - 1e-9 && cfg.ts === "4/4" && Math.abs(p % 2) < 1e-9){ tok.push("hr"); L -= 2; p += 2; } else { tok.push("qr"); L -= 1; p += 1; } }
+    return {id: six ? "dqr" : "qr", t: tok.join(" "), len: c.len, start: c.start, rested: true}; };
+  const keep = new Set([cfg.focus].concat(cfg.must || []).filter(Boolean));
+  const target = Math.max(3, Math.round(cellBars.length * (1.5 + r() * .5)));
+  const cand = []; cellBars.forEach((cells, b) => cells.forEach((c, i) => { const last = b === cellBars.length - 1 && i === cells.length - 1;
+    const onGrid = six ? Math.abs(c.start % 1.5) < 1e-9 : Math.abs(c.start % 1) < 1e-9;
+    if (!last && onGrid && !/~/.test(c.t) && nAtt(c) > 0 && !(c.len % (six ? 1.5 : 1) > 1e-9)) cand.push([b, i]); }));
+  let total = cellBars.flat().reduce((a, c) => a + nAtt(c), 0);
+  for (let k = cand.length - 1; k > 0; k--){ const j = Math.floor(r() * (k + 1)); [cand[k], cand[j]] = [cand[j], cand[k]]; }
+  for (const [b, i] of cand){ if (total <= target) break; const c = cellBars[b][i];
+    if (keep.has(c.id) && cellBars.flat().filter(x => x.id === c.id).length <= 1) continue;
+    if (total - nAtt(c) < Math.min(3, target)) continue;   /* never fewer than 3 notes in the line */
+    total -= nAtt(c); cellBars[b][i] = restOf(c); }
+}
+/* dynamics + articulations (optional): one dynamic per line (a second, different one halfway through a 4-bar line) */
+function addMarks(cfg, line, r){
+  const m = cfg.marks || "none", T = TS[cfg.ts];
+  line.dyn = [];
+  const dm = cfg.dynMode || "level";   /* director's choice: level (as the level sets), off, random, p, mf, f, pf (p then f), fp (f then p) */
+  if (dm === "p" || dm === "mf" || dm === "f") line.dyn.push({bar:0, d:dm});
+  else if (dm === "pf" || dm === "fp"){ const h = Math.max(1, Math.floor(line.bars.length / 2)); line.dyn.push({bar:0, d: dm === "pf" ? "p" : "f"}); if (line.bars.length >= 2) line.dyn.push({bar:h, d: dm === "pf" ? "f" : "p"}); }
+  else if (dm !== "off" && (m === "dyn" || m === "both" || dm === "random")){
+    const D = ["p","mf","f"], a = D[Math.floor(r()*3)];
+    line.dyn.push({bar:0, d:a});
+    if (line.bars.length >= 4){ const b = D.filter(x => x !== a); line.dyn.push({bar:2, d:b[Math.floor(r()*b.length)]}); }
+  }
+  /* v3.41 (Tyler 30 Nov): never a new dynamic on a note tied FROM the previous note (no hairpins exist yet): move it to the nearest bar that starts with a fresh note or rest */
+  fixTiedDyn(line);
+  if (m === "art" || m === "both"){
+    const ns = attacks(line); let any = false;
+    for (let t = 0; t < 30 && !any; t++) ns.forEach((e, i) => { delete e.art; if (i === ns.length - 1) return;
+      const onBeat = Math.abs(e.start / T.beat - Math.round(e.start / T.beat)) < 1e-6;
+      if (e.tie || e.tc) return;
+      if (e.dur <= 1 && e.tok !== "t" && e.tok !== "tq" && r() < .22){ e.art = "stacc"; any = true; } else if (onBeat && r() < .16){ e.art = "acc"; any = true; } });
+  }
+}
+function barStartsTied(line, b){ const e = line.bars[b] && line.bars[b].ev[0]; return !!(e && e.tc); }
+function fixTiedDyn(line){ if (!line.dyn) return; const used = new Set([0]), out = [];
+  line.dyn.forEach(d => { if (d.bar === 0){ out.push(d); return; } const n = line.bars.length; let pick = -1;
+    for (let k = 0; k < n && pick < 0; k++) for (const b of [d.bar + k, d.bar - k]) if (b > 0 && b < n && !used.has(b) && !barStartsTied(line, b)){ pick = b; break; }
+    if (pick > 0){ used.add(pick); out.push({...d, bar: pick}); } });
+  out.sort((a, b) => a.bar - b.bar); line.dyn = out.filter((d, i) => i === 0 || d.d !== out[i - 1].d); }
+function attackSig(line){ return line.bars.map(b => b.ev.filter(e => !e.rest && !e.tc).map(e => e.start.toFixed(3)).join(',')).join('|'); }
+function lineNotes(line){ return line.bars.flatMap(b => b.ev.filter(e => !e.rest)); }
+/* last resort (odd builder mixes): every note from one chord (home chord, else V), stepping between its tones, ending on the lowest */
+function chordToneFallback(line, cfg){ const names = ["I","V","IV","vi"], ns = attacks(line);
+  for (const n of names){ const tones = []; for (let x = cfg.lo; x <= cfg.hi; x++) if (allowedDeg(x, cfg.scale) && TRIADS[n].includes(pcOf(x))) tones.push(x);
+    if (!tones.length) continue; if (cfg.leap < 2 || tones.length === 1){ ns.forEach(e => e.deg = tones[0]); syncTies(line); return line; }
+    let i = 0, dir = 1; ns.forEach((e, k) => { if (k === ns.length - 1){ e.deg = tones[0]; return; } e.deg = tones[i]; if (i + dir < 0 || i + dir >= tones.length || Math.abs(tones[i + dir] - tones[i]) > cfg.leap) dir = -dir; if (i + dir >= 0 && i + dir < tones.length && Math.abs(tones[i + dir] - tones[i]) <= cfg.leap) i += dir; });
+    syncTies(line); return line; }
+  ns.forEach(e => e.deg = cfg.lo); syncTies(line); return line; }
+/* attacks = notes you actually play (tie continuations are held, not played) */
+function attacks(line){ return line.bars.flatMap(b => b.ev.filter(e => !e.rest && !e.tc)); }
+/* tied notes share one pitch; a continuation with nothing tied into it becomes a normal note */
+function syncTies(line){ let prev = null; line.bars.forEach(b => b.ev.forEach(e => { if (e.tc){ if (prev && !prev.rest && prev.tie) e.deg = prev.deg; else delete e.tc; } prev = e; }));
+  let all = line.bars.flatMap(b => b.ev); all.forEach((e, i) => { if (e.tie && !(all[i + 1] && all[i + 1].tc)) delete e.tie; }); return line; }
+/* ties over the bar line: last note of a bar held into the first note of the next */
+function barTies(line, r, cfg){ const n = line.bars.length; let any = false;
+  for (let b = 0; b < n - 1; b++){ const a = line.bars[b].ev[line.bars[b].ev.length - 1], z = line.bars[b + 1].ev[0];
+    if (!a || !z || a.rest || z.rest || z.tc || a.tc || z.tie) continue; if (b === n - 2 && line.bars[b + 1].ev.length === 1) continue;
+    if (r() < (any ? .35 : .7)){ a.tie = true; z.tc = true; any = true; } } }
+/* how long a note really sounds (through its ties) in beats */
+function tiedDur(line, b, i){ let d = line.bars[b].ev[i].dur, bb = b, ii = i; for (;;){ const e = line.bars[bb].ev[ii]; if (!e.tie) break; ii++; if (ii >= line.bars[bb].ev.length){ bb++; ii = 0; if (bb >= line.bars.length) break; } const nx = line.bars[bb].ev[ii]; if (!nx || !nx.tc) break; d += nx.dur; } return d; }
+function lineSig(line){ return line.bars.map(b => b.ev.map(e => (e.rest ? "r" : e.deg) + ":" + e.tok + (e.tie ? "~" : "") + (e.tc ? "^" : "") + "@" + e.start).join(",")).join("|"); }
+function cloneLine(line){ return {dyn: line.dyn ? line.dyn.map(d => ({...d})) : [], bars: line.bars.map(b => { const cells = b.cells.map(c => ({...c})); return {cells, ev: b.ev.map(e => ({...e, cell: cells[b.cells.indexOf(e.cell)]}))}; })}; }
+function shiftLine(line, k){ const L = cloneLine(line); lineNotes(L).forEach(e => e.deg += k); return L; }
+
+/* Which Line?: two wrong cards, each exactly one change */
+function distractor(cfg, line, r, kind){
+  for (let t = 0; t < 200; t++){
+    const L = cloneLine(line), V = vocab(cfg.ts);
+    const k = kind === "mix" ? (r() < .5 ? "rhythm" : "notes") : kind;
+    if (k === "notes"){
+      const ns = attacks(L); if (ns.length < 3) continue;
+      const i = 1 + Math.floor(r() * (ns.length - 2));
+      const opts = [-2,-1,1,2].map(d => ns[i].deg + d).filter(x => x >= cfg.lo && x <= cfg.hi && allowedDeg(x, cfg.scale) && x !== ns[i-1].deg && x !== ns[i+1].deg);
+      if (!opts.length) continue;
+      ns[i].deg = opts[Math.floor(r()*opts.length)];
+    } else {
+      const bi = Math.floor(r() * L.bars.length), bar = L.bars[bi];
+      const lastIdx = bi === L.bars.length - 1 ? bar.cells.length - 1 : bar.cells.length;
+      const ci = Math.floor(r() * lastIdx); if (ci >= bar.cells.length) continue;
+      const c = bar.cells[ci];
+      const alts = [];
+      cellIds(cfg).filter(id => V[id].len === c.len && canStart(cfg.ts, V[id].len, c.start, TS[cfg.ts].len, V[id].any)).forEach(id => V[id].cells.forEach(cs => { if (cs !== c.t && !(V[id].rest && bi === 0 && ci === 0)) alts.push({id, cs}); }));
+      if (!alts.length) continue;
+      const a = alts[Math.floor(r()*alts.length)];
+      const old = bar.ev.filter(e => e.cell === c && !e.rest).map(e => e.deg);
+      const base = old.length ? old[0] : (lineNotes(L).find(e => e.start >= 0)?.deg ?? cfg.lo);
+      const nc = {id:a.id, t:a.cs, len:c.len, start:c.start};
+      bar.cells[ci] = nc;
+      const nev = tokens(a.cs, c.start).map(e => ({...e, cell:nc}));
+      let j = 0; nev.forEach(e => { if (!e.rest) e.deg = old[j++] ?? old[old.length-1] ?? base; });
+      bar.ev = bar.cells.flatMap(cc => cc === nc ? nev : bar.ev.filter(e => e.cell === cc));
+      if (!lineNotes(L).length) continue;
+      syncTies(L);
+    }
+    /* rule 51: a rhythm change must change the ATTACKS (q vs 8 8r sound the same on snare or glock) */
+    if (k === "notes") syncTies(L);
+    if (k !== "notes" && attackSig(L) === attackSig(line)) continue;
+    if (lineSig(L) !== lineSig(line)) return L;
+  }
+  return null;
+}
+function copycatSet(cfg, r){
+  const bars = Math.min(cfg.bars, 2);
+  for (let t = 0; t < 50; t++){
+    const ans = genLine(cfg, r, {bars});
+    const a = distractor(cfg, ans, r, cfg.ccKind), b = distractor(cfg, ans, r, cfg.ccKind);
+    if (!a || !b) continue;
+    const sigs = new Set([lineSig(ans), lineSig(a), lineSig(b)]);
+    if (sigs.size < 3) continue;
+    if (cfg.ccKind === "rhythm" && new Set([attackSig(ans), attackSig(a), attackSig(b)]).size < 3) continue;
+    const cards = [ans, a, b]; for (let i = 2; i > 0; i--){ const j = Math.floor(r()*(i+1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+    return {cards, answer: cards.indexOf(ans)};
+  }
+}
+
+/* Which Line HARD: two of four lines play at once (same sound); every pair must sound different from every other pair */
+const PAIRS = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+function unionSig(lines, rhythmOnly){ const S = new Set(); lines.forEach(L => L.bars.forEach((b, bi) => b.ev.forEach(e => { if (!e.rest && !e.tc) S.add(bi + ":" + e.start.toFixed(3) + (rhythmOnly ? "" : ":" + e.deg)); }))); return [...S].sort().join(","); }
+function pairSet(cfg, r){
+  const bars = Math.min(cfg.bars, 2), rhy = cfg.ccKind === "rhythm";
+  for (let t = 0; t < 300; t++){
+    const base = genLine(cfg, r, {bars}), cards = [base];
+    for (let g = 0; g < 80 && cards.length < 4; g++){ const d = r() < .5 ? distractor(cfg, base, r, cfg.ccKind) : genLine(cfg, r, {bars, anyHarmony:true}); if (d && !cards.some(c => lineSig(c) === lineSig(d)) && (!rhy || !cards.some(c => attackSig(c) === attackSig(d)))) cards.push(d); }
+    if (cards.length < 4) continue;
+    const sigs = PAIRS.map(([i, j]) => unionSig([cards[i], cards[j]], rhy)), solo = cards.map(c => unionSig([c], rhy));
+    if (new Set(sigs).size < PAIRS.length) continue;
+    if (PAIRS.some(([i, j], k) => sigs[k] === solo[i] || sigs[k] === solo[j])) continue;   /* both lines must be heard in every pair (no line hidden inside another) */
+    for (let i = 3; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+    return {cards, answer: Math.floor(r() * PAIRS.length), pairs: PAIRS};
+  }
+  return null;
+}
+
+/* Duet: B moves when A holds, holds when A moves; B sits on a chord tone at or below A */
+const CHORD = {1:[1,3,5], 3:[1,3,5], 5:[1,3,5], 2:[5,7,2], 4:[4,6,1], 6:[4,6,1], 7:[5,7,2]};
+function soundingAt(line, barIdx, pos){ const ev = line.bars[barIdx].ev; let cur = null; ev.forEach(e => { if (e.start <= pos + 1e-9 && !e.rest) cur = e; if (e.start <= pos + 1e-9 && e.rest) cur = (e.start + e.dur > pos + 1e-9) ? null : cur; }); return cur; }
+/* Split parts: retry until one chord can hold A + B on every beat (no clashes with the backing music) */
+function genDuet(cfg, r){ let d = null; for (let t = 0; t < 60; t++){ d = genDuet1(cfg, r); if (harmonizable([d.A, d.B], cfg)) return d; } repairDuet(d.A, d.B, cfg); return d; }
+/* last resort for odd custom mixes: move each B note to the nearest degree that one chord can hold with A on every beat it sounds */
+function repairDuet(A, B, cfg){ const T = TS[cfg.ts], bu = T.beat, names = chordsFor(cfg.scale);
+  B.bars.forEach((bar, b) => bar.ev.forEach(e => { if (e.rest || e.tc) return;
+    let dur = e.dur, bb = b, ii = bar.ev.indexOf(e), spans = [[b, e.start, e.start + e.dur]];
+    for (let x = bar.ev[ii]; x && x.tie;){ ii++; if (ii >= B.bars[bb].ev.length){ bb++; ii = 0; } x = B.bars[bb] && B.bars[bb].ev[ii]; if (x && x.tc) spans.push([bb, x.start, x.start + x.dur]); else break; }
+    const needs = []; spans.forEach(([sb, s0, s1]) => { for (let p = Math.ceil(s0 / bu - 1e-9) * bu; p < s1 - 1e-9; p += bu) needs.push(reqPcs([A], sb, p, bu)); if (Math.abs(s0 / bu - Math.round(s0 / bu)) > 1e-9 && s1 - s0 >= bu - 1e-9) needs.push(reqPcs([A], sb, Math.floor(s0 / bu) * bu, bu)); });
+    const ok = x => needs.every(req => names.some(n => [...req, pcOf(x)].every(pc => TRIADS[n].includes(pc))));
+    if (ok(e.deg)) return; const cands = []; for (let x = Math.min(cfg.lo, 1) - 1; x <= Math.max(cfg.hi, 8); x++) if (allowedDeg(x, cfg.scale) && ok(x)) cands.push(x);
+    if (cands.length){ cands.sort((x, y) => Math.abs(x - e.deg) - Math.abs(y - e.deg)); e.deg = cands[0]; } }));
+  syncTies(B);
+  /* a bar that still can't be held by one chord per beat: B joins A in unison there ("together" bar) */
+  B.bars.forEach((bar, b) => { const one = L => ({bars:[L.bars[b]]}); if (!harmonizable([one(A), one(B)], cfg)){ const c = cloneLine({bars:[A.bars[b]]}).bars[0]; B.bars[b] = c; } });
+  syncTies(B); return B; }
+function genDuet1(cfg, r){
+  const A = genLine(cfg, r), V = vocab(cfg.ts), T = TS[cfg.ts];
+  const busy = id => /16|8 8|8r|8 q|q 8/.test(V[id].cells[0]);
+  const ids = cellIds(cfg), longIds = ids.filter(id => !V[id].rest && !busy(id)), moveIds = ids.filter(id => !V[id].rest && busy(id));
+  const B = {bars: []};
+  A.bars.forEach((bar, bi) => {
+    const cells = []; let pos = 0;
+    const isLast = bi === A.bars.length - 1;
+    while (pos < T.len - 1e-9){
+      const aCell = bar.cells.find(c => c.start <= pos + 1e-9 && c.start + c.len > pos + 1e-9);
+      const aBusy = aCell && busy(aCell.id);
+      let pool = (aBusy ? longIds : moveIds).filter(id => canStart(cfg.ts, V[id].len, pos, T.len, V[id].any));
+      if (!pool.length) pool = ids.filter(id => !V[id].rest && canStart(cfg.ts, V[id].len, pos, T.len, V[id].any));
+      if (isLast){ const rem = T.len - pos; const hold = pool.filter(id => V[id].len === rem && !busy(id)); if (hold.length) pool = hold; else pool = pool.filter(id => !busy(id) || V[id].len < rem); if (!pool.length) pool = [cfg.ts === "6/8" ? "dq" : "q"]; }
+      const id = pickW(pool, pool.map(p => V[p] ? V[p].w : 1), r), cs = (V[id] || RHY_SIMPLE.q).cells[Math.floor(r()*(V[id] || RHY_SIMPLE.q).cells.length)];
+      const len = (V[id] || RHY_SIMPLE.q).len;
+      cells.push({id, t:cs, len, start:pos}); pos += len;
+    }
+    const ev = cellsToEvents(cells);
+    let prev = null;
+    ev.forEach(e => { if (e.rest) return;
+      const a = soundingAt(A, bi, e.start) || lineNotes({bars:[bar]})[0] || lineNotes(A)[0] || {deg:1};   /* v3.40: Expert can rest a whole bar of A */
+      const ad = a.deg, pc = ((ad - 1) % 7 + 7) % 7 + 1;
+      const tones = CHORD[pc] || [1,3,5];
+      const cand = [];
+      for (let x = Math.min(cfg.lo, 1) - 1; x <= ad; x++){ const xp = ((x - 1) % 7 + 7) % 7 + 1; if (tones.includes(xp) && allowedDeg(x, cfg.scale)) cand.push(x); }
+      let pick = cand.filter(x => x < ad && ad - x <= 5);
+      if (!pick.length) pick = [ad];
+      if (prev !== null){ pick.sort((x, y) => Math.abs(x - prev) - Math.abs(y - prev)); }
+      e.deg = prev === null ? pick[0] : (r() < .75 ? pick[0] : pick[Math.min(1, pick.length - 1)]);
+      prev = e.deg;
+    });
+    B.bars.push({cells, ev});
+  });
+  syncTies(B);
+  /* B ends on do (or the do below) so the duet cadences */
+  const bn = attacks(B); if (bn.length){ const an = lineNotes(A), ad = an[an.length-1].deg; bn[bn.length-1].deg = ad >= 8 ? 5 : 1; }
+  syncTies(B); addMarks({...cfg, marks: (cfg.marks === "art" || cfg.marks === "both") ? "art" : "none"}, B, r); B.dyn = (A.dyn || []).map(d => ({...d}));
+  return {A, B};
+}
+
+/* snare line: rhythm-only, steady, different from the winds */
+function genSnare(cfg, r){
+  const c = {...cfg, rhythms: cfg.ts === "6/8" ? ["dq","q8","e3"] : ["q","e"].concat(cfg.rhythms.includes("s") ? ["s"] : []), focus:null, lo:1, hi:1, leap:0};
+  return genLine(c, r);
+}
+
+/* count labels for rule 68 counting row */
+function countLabel(ts, pos){
+  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "&" : String((k / 2) % 6 + 1); } /* 6/8 counted in six: 1 & 2 & 3 & 4 & 5 & 6 & (Tyler 30 Nov 6:48am) */
+  const b = Math.floor(pos + 1e-6), f = +(pos - b).toFixed(3);
+  return f === 0 ? String(b + 1) : f === .5 ? "&" : f === .25 ? "e" : f === .75 ? "a" : f === .333 ? "trip" : f === .667 ? "let" : "";
+}
+const SOLF_MIN = ["do","re","me","fa","sol","le","te"]; /* do-based minor (Tyler 30 Nov) */
+function degLabel(n, style, scale){
+  const i = ((n - 1) % 7 + 7) % 7;
+  if (style === "solfege") return scaleOf(scale).minor ? (scale === "harm" && i === 6 ? "ti" : SOLF_MIN[i]) : SOLF[i];
+  return String(n === 8 ? 8 : i + 1);
+}
+
+/* key paths for Move Do */
+const PATHS = {
+  shift: {label:"Same key, new starting note", keys:null},
+  band:  {label:"Band keys: B♭ → E♭ → F → A♭", keys:["Bb","Eb","F","Ab"]},
+  step:  {label:"Up a step: B♭ → C → D (hard for E♭ instruments)", keys:["Bb","C","D"]},
+  down:  {label:"Down the circle: B♭ → F → C", keys:["Bb","F","C"]}
+};
+
+/* ---------- harmony: chords that fit EVERY note sounding on every beat (shared by the backing music + the tests) ---------- */
+const TRIADS = {I:[1,3,5], ii:[2,4,6], iii:[3,5,7], IV:[4,6,1], V:[5,7,2], vi:[6,1,3]};
+const TRIAD_ROOT = {I:1, ii:2, iii:3, IV:4, V:5, vi:6};
+const pcOf = d => ((d - 1) % 7 + 7) % 7 + 1;
+/* minor: no ii° (diminished) as a band chord; harmonic minor also drops the augmented III */
+function chordsFor(scale){ if (scale === "harm") return ["I","IV","V","vi"]; if (scaleOf(scale).minor) return ["I","iii","IV","V","vi"]; return ["I","ii","iii","IV","V","vi"]; }
+/* the scale a chord is built from: the line's own scale; natural minor raises the 7th in V only when the line doesn't play ti/sol-natural there */
+function chordPatFor(name, scale, spanPcs){ const S = scaleOf(scale); if (!S.minor) return MAJ; if (scale === "harm") return SCALES.harm.pat; return name === "V" && !(spanPcs && spanPcs.has(7)) ? SCALES.harm.pat : SCALES.minor.pat; }
+const HPREF = {I:.35, V:.25, IV:.2, vi:.08, ii:.05, iii:.03};
+function soundingPcs(lines, b, p){ return new Set(lines.flatMap(L => L.bars[b].ev.filter(e => !e.rest && e.start <= p + 1e-9 && e.start + e.dur > p + 1e-9).map(e => pcOf(e.deg)))); }
+/* notes the chord on beat p must hold: everything sounding ON the beat + any long note (a beat or more) that starts inside it (syncopation) */
+function reqPcs(lines, b, p, bu){ const s = soundingPcs(lines, b, p); lines.forEach(L => L.bars[b].ev.forEach(e => { if (!e.rest && e.start > p + 1e-9 && e.start < p + bu - 1e-9 && e.dur >= bu - 1e-9) s.add(pcOf(e.deg)); })); return s; }
+/* lines = every pitched line the band plays at once (Split parts = A and B). Harmonic rhythm: one chord per half bar (4/4) or bar;
+   if no chord fits every beat of that span, one chord per beat. Returns [{bar,start,len,chord,pat}] */
+function harmonizeLines(lines, cfg){
+  const T = TS[cfg.ts], bu = T.beat, seg = cfg.ts === "4/4" ? 2 : T.len, nb = lines[0].bars.length, out = [], names = chordsFor(cfg.scale);
+  const pcsIn = (b, s0, len) => new Set(lines.flatMap(L => L.bars[b].ev.filter(e => !e.rest && e.start < s0 + len - 1e-9 && e.start + e.dur > s0 + 1e-9).map(e => pcOf(e.deg))));
+  const push = (b, s0, len, chord) => out.push({bar:b, start:s0, len, chord, pat: chordPatFor(chord, cfg.scale, pcsIn(b, s0, len))});
+  const all = new Set(lines.flatMap(L => lineNotes(L).map(e => pcOf(e.deg))));
+  if (all.size === 1){ /* one repeated note (Note Ladder): cycle the chords that contain it, home chord first and last */
+    const pc = [...all][0], has = ["I","V","IV","vi","ii","iii"].filter(n => names.includes(n) && TRIADS[n].includes(pc));
+    const seq = [has[0], has[1] || has[0], has[2] || has[1] || has[0], has[0]], per = Math.max(1, Math.round(T.len / seg)), total = nb * per; let n = 0;
+    for (let b = 0; b < nb; b++) for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){ push(b, s0, seg, n === total - 1 ? seq[0] : seq[Math.floor(n / per) % seq.length]); n++; }
+    return out;
+  }
+  const fits = (name, req) => [...req].every(pc => TRIADS[name].includes(pc));
+  let prev = null;
+  const best = (cands, b, s0, len, isFirst, isLast, isPen) => {
+    const notes = lines.flatMap(L => L.bars[b].ev.filter(e => !e.rest && e.start < s0 + len - 1e-9 && e.start + e.dur > s0 + 1e-9));
+    let bn = cands[0], bs = -1e9;
+    for (const name of cands){
+      let sc = HPREF[name];
+      notes.forEach(e => { const on = Math.max(e.start, s0), w = Math.min(e.start + e.dur, s0 + len) - on; sc += TRIADS[name].includes(pcOf(e.deg)) ? w * .5 : -w * .5; });
+      if (isFirst || isLast) sc += name === "I" ? 3 : 0;
+      if (isPen && name === "V") sc += .8;
+      if (name === prev) sc += .15;
+      if (sc > bs){ bs = sc; bn = name; }
+    }
+    return bn;
+  };
+  for (let b = 0; b < nb; b++) for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){
+    const ps = []; for (let p = s0; p < s0 + seg - 1e-9; p += bu) ps.push(p);
+    const reqs = ps.map(p => reqPcs(lines, b, p, bu));
+    const isFirst = b === 0 && s0 === 0, isLast = b === nb - 1 && s0 + seg >= T.len - 1e-9, isPen = !isLast && (b === nb - 1 || (b === nb - 2 && s0 + seg >= T.len - 1e-9));
+    const cands = names.filter(n => reqs.every(r => fits(n, r)));
+    const endsDo = isLast && lines.every(L => { const ns = lineNotes(L); return ns.length && pcOf(ns[ns.length - 1].deg) === 1; });
+    if (cands.length && !(endsDo && !cands.includes("I") && ps.length > 1)){ prev = best(cands, b, s0, seg, isFirst, isLast, isPen); push(b, s0, seg, prev); continue; }
+    ps.forEach((p, i) => { let c2 = names.filter(n => fits(n, reqs[i])); if (!c2.length) c2 = names;
+      prev = best(c2, b, p, bu, isFirst && i === 0, isLast && i === ps.length - 1, isPen && i === ps.length - 1); push(b, p, bu, prev); });
+  }
+  return out;
+}
+/* every beat: can ONE allowed chord hold all the notes sounding there? (used to keep Split-parts B consonant with A) */
+/* concert MIDI of a chord's root, 3rd, 5th (near octave 4) — the backing plays exactly these */
+function chordMidisOf(ch, key, scale){ const k = concertTonicKey(key, scale), P = ch.pat || MAJ; return TRIADS[ch.chord].map(d => 12*4 + LSEMI[k.l] + k.a + P[d - 1] + (d < TRIAD_ROOT[ch.chord] ? 12 : 0)); }
+function harmonizable(lines, cfg){ const T = TS[cfg.ts], names = chordsFor(cfg.scale);
+  for (let b = 0; b < lines[0].bars.length; b++) for (let p = 0; p < T.len - 1e-9; p += T.beat){ const r = reqPcs(lines, b, p, T.beat); if (!names.some(n => [...r].every(pc => TRIADS[n].includes(pc)))) return false; } return true; }
+</script>
+<script>const base={key:"Bb", ccKind:"mix", focus:null};
+const LEVELS=[
+ {n:"Quarter notes + rests", ts:"4/4", bars:2, bpm:84, rhythms:["q","qr"], lo:1, hi:3, leap:1, focus:"qr"},
+ {n:"Eighth notes", ts:"4/4", bars:2, bpm:88, rhythms:["q","qr","e"], lo:1, hi:4, leap:2, focus:"e"},
+ {n:"Half + whole notes", ts:"4/4", bars:2, bpm:88, rhythms:["q","qr","e","h","w"], lo:1, hi:5, leap:2, focus:"h"},
+ {n:"3/4 time", ts:"3/4", bars:4, bpm:96, rhythms:["q","qr","e","h","dh"], lo:1, hi:5, leap:2, focus:"dh"},
+ {n:"Off-beats", ts:"4/4", bars:2, bpm:92, rhythms:["q","qr","e","er","h"], lo:1, hi:5, leap:2, focus:"er"},
+ {n:"Dotted quarters", ts:"4/4", bars:2, bpm:92, rhythms:["q","qr","e","h","dq"], lo:1, hi:6, leap:3, focus:"dq"},
+ {n:"Sixteenths in 2/4", ts:"2/4", bars:4, bpm:72, rhythms:["q","qr","e","s"], lo:1, hi:5, leap:2, focus:"s"},
+ {n:"6/8 time", ts:"6/8", bars:4, bpm:56, rhythms:["dq","q8","e3","dqr"], lo:1, hi:5, leap:2, focus:"q8"},
+ {n:"Syncopation", ts:"4/4", bars:4, bpm:96, rhythms:["q","e","er","sy","h"], lo:1, hi:8, leap:3, focus:"sy"},
+ {n:"Hard mode mix", ts:"4/4", bars:4, bpm:100, rhythms:["q","qr","e","er","dq","s","sy","h"], lo:1, hi:8, leap:4, focus:null},
+ /* v3.20 (30 Nov): EXPERT + MASTER tiers, ending in the FINAL BOSS. Appended so saved progress + leaderboards keep their numbers */
+ {n:"Ties across the beat", ts:"4/4", bars:2, bpm:84, rhythms:["q","e","h","ti"], lo:1, hi:5, leap:2, focus:"ti"},
+ {n:"Ties over the bar line", ts:"4/4", bars:4, bpm:88, rhythms:["q","qr","e","h","tb"], lo:1, hi:5, leap:2, focus:"tb"},
+ {n:"Dotted eighth + sixteenth", ts:"4/4", bars:2, bpm:72, rhythms:["q","e","s","de"], lo:1, hi:5, leap:2, focus:"de", must:["de","s"]},
+ {n:"16th syncopation", ts:"2/4", bars:4, bpm:66, rhythms:["q","e","s","ss"], lo:1, hi:5, leap:2, focus:"ss"},
+ {n:"Triplet mixes", ts:"4/4", bars:2, bpm:76, rhythms:["q","e","t3","tm"], lo:1, hi:5, leap:2, focus:"tm"},
+ {n:"6/8: sixteenths + dotted eighths", ts:"6/8", bars:4, bpm:50, rhythms:["dq","q8","e3","s68","dot68"], lo:1, hi:5, leap:2, focus:"s68", must:["s68","dot68"]},
+ {n:"6/8: ties + hemiola", ts:"6/8", bars:4, bpm:52, rhythms:["dq","q8","e3","ti68","hem"], lo:1, hi:6, leap:3, focus:"ti68", must:["ti68","hem"]},
+ {n:"Combinations", ts:"4/4", bars:4, bpm:88, rhythms:["q","e","er","dq","s","sy","ti","de"], lo:1, hi:8, leap:3, focus:null},
+ {n:"Syncopation boss", ts:"4/4", bars:4, bpm:92, rhythms:["e","er","sy","ss","ti","tb","de"], lo:1, hi:8, leap:3, focus:null},
+ {n:"FINAL BOSS", ts:"4/4", bars:8, bpm:96, rhythms:["q","e","er","dq","s","sy","ss","ti","tb","de","tm"], lo:1, hi:8, leap:4, focus:null}
+];
+/* tiers shown in the level menu */
+const TIERS = [[0,"ROOKIE"],[5,"PRO"],[10,"EXPERT"],[15,"MASTER"],[19,"FINAL BOSS"]];
+function tierOf(i){ let t = TIERS[0][1]; TIERS.forEach(([k, n]) => { if (i >= k) t = n; }); return t; }
+/* v3.40 (30 Nov, Tyler's class feedback): FOUR tiers per level, replacing A Learn / B Mix / C Boss.
+   A Learn        = the new figure + one old one, slower, 2 bars, small range (unchanged)
+   B Intermediate = the new figure MIXED with earlier/basic figures (half notes, rests, ...) so it sounds different from Learn
+   C Hard         = everything so far (this level + earlier figures in the same metre), 4 bars, faster, markings from level 5
+   D Expert       = Hard + lots of rests (restify), same tempo
+   INDICES NEVER MOVE: A/B/C keep their old SUBS numbers (level*3 + 0/1/2) so saved levels, ?lv= links, Practice P.lv,
+   Supabase lv, cleared ids and dailyLine stay valid. Expert is appended at 60 + level. Menus use SUB_ORDER. */
+const TIER_NAMES = ["Learn", "Intermediate", "Hard", "Expert"];
+const FIG_LEN = {q:1,qr:1,e:1,er:1,h:2,hr:2,dh:3,w:4,dq:2,s:1,sy:2,ss:1,t3:1,ti:2,de:1,tm:1,  /* simple metre, beats */
+                 "68:dq":1.5,"68:q8":1.5,"68:e3":1.5,"68:dqr":1.5,"68:eq":1.5,"68:er":1.5,"68:dh":3,"68:s68":1.5,"68:dot68":1.5,"68:ti68":3,"68:hem":3,"68:tb":0};
+const BAR_LEN = {"2/4":2, "3/4":3, "4/4":4, "6/8":3};
+function figFits(id, ts){ if (id === "tb") return true; const k = ts === "6/8" ? "68:" + id : id; return FIG_LEN[k] !== undefined && FIG_LEN[k] <= BAR_LEN[ts]; }
+/* figures taught before level i in the same metre family (simple vs 6/8), in teaching order */
+function earlierFigs(i){ const six = LEVELS[i].ts === "6/8", out = [];
+  for (let k = 0; k < i; k++) if ((LEVELS[k].ts === "6/8") === six) LEVELS[k].rhythms.forEach(id => { if (!out.includes(id)) out.push(id); });
+  return out.filter(id => figFits(id, LEVELS[i].ts)); }
+function intermRhythms(L, i){
+  const six = L.ts === "6/8", basic = six ? ["dq","q8","dqr"] : ["q","qr","h"];
+  const own = L.focus ? [...new Set([L.focus, ...L.rhythms])] : L.rhythms.slice();
+  /* bring in the simple "contrast" figures + the two most recent earlier figures, so it never sounds like Learn */
+  /* v3.41 (Tyler 30 Nov: "B shouldn't be quite as difficult, e.g. 9A→9B felt big"): fewer of this level's other figures (2 not 4) and ONE earlier figure (not 2); focusW raised below */
+  const extra = [...basic, ...earlierFigs(i).slice(-1)].filter(id => figFits(id, L.ts));
+  const r = [...new Set([...own.slice(0, L.focus ? 2 : 3), ...extra])].filter(id => figFits(id, L.ts));
+  if (r.length < 5){ const e = six ? "e3" : "e"; if (!r.includes(e) && figFits(e, L.ts)) r.push(e); }   /* enough variety for Which Line cards */
+  return r;
+}
+function hardRhythms(L, i){ return [...new Set([...L.rhythms, ...earlierFigs(i).filter(id => id !== "tb" || L.bars >= 4)])].filter(id => figFits(id, L.ts)); }
+const SUBS = (() => {
+  const abc = LEVELS.flatMap((L, i) => {
+    const simple = L.ts !== "6/8", basic = simple ? "q" : "dq";
+    const learnR = L.focus ? [...new Set([L.focus, basic, L.focus === "qr" ? "q" : basic])] : L.rhythms.slice(0, 4);
+    const hardR = [...new Set([...hardRhythms(L, i), ...intermRhythms(L, i)])], hard = {...L, id:`${i+1}C`, stage:"Hard", tier:2, level:i, n:L.n, rhythms:hardR, focusW: L.focus ? (L.must ? 3 : 2.4) : 1, bars:Math.max(4, L.bars), bpm:L.bpm + 8, marks: i >= 4 ? "dyn" : "none", tierRests:false};
+    return [
+      {...L, id:`${i+1}A`, stage:"Learn", tier:0, level:i, n:L.n, rhythms:learnR, bars:Math.min(L.bars, 2), bpm:Math.max(56, L.bpm - 10), hi:Math.min(L.hi, L.lo + 2), leap:Math.min(L.leap, 2), marks:"none", tierRests:false},
+      {...L, id:`${i+1}B`, stage:"Intermediate", tier:1, level:i, n:L.n, rhythms:intermRhythms(L, i), focusW: L.focus ? 2.6 : 1, bpm:Math.max(56, L.bpm - 6), marks:"none", tierRests:false},
+      hard
+    ];
+  });
+  const exp = LEVELS.map((L, i) => ({...abc[i*3 + 2], id:`${i+1}D`, stage:"Expert", tier:3, tierRests:true}));
+  return abc.concat(exp);
+})();
+function subIdx(level, tier){ return tier < 3 ? level*3 + tier : 60 + level; }
+function levelOf(i){ return i >= 60 ? i - 60 : Math.floor(i / 3); }
+function tierIdx(i){ return i >= 60 ? 3 : i % 3; }
+const SUB_ORDER = LEVELS.flatMap((L, i) => [0,1,2,3].map(t => subIdx(i, t)));
+function nextSub(i){ const p = SUB_ORDER.indexOf(i); return p < 0 || p === SUB_ORDER.length - 1 ? i : SUB_ORDER[p + 1]; }
+const LAST_SUB = SUB_ORDER[SUB_ORDER.length - 1];</script>
+<script>/* Bandcade Stats (private): reads AGGREGATES from bandcade_stats(pin, days). Nothing personal exists to show. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const ls = { get(k){ try { return localStorage.getItem(k); } catch(_){ return null; } }, set(k, v){ try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(_){} } };
+  const GN = {together:"Live · Everyone together", battle:"Live · Team battle", copycat:"Live · Which Line?", duet:"Live · Split parts", movedo:"Live · Scale Climb", warmup:"Live · Warm-up autopilot",
+    speed:"Practice · Speed Run", copy:"Practice · Copycat", right:"Practice · Who Played It Right?", count:"Practice · Count It", marathon:"Practice · Level Marathon", daily:"Practice · Daily Challenge"};
+  const DV = {phone:"📱 Phone", tablet:"Tablet", desktop:"💻 Laptop / desktop", projector:"📽 Projector-size screen"};
+  const fmt = n => (n || 0).toLocaleString("en-US");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const lvName = l => { if (l < 0) return "Custom / none"; const S = typeof SUBS !== "undefined" && SUBS[l]; return S ? `${S.id} ${S.stage} · ${S.n}` : "Level #" + l; };
+  let DATA = null;
+  const tip = $("tip");
+  function showTip(e, html){ tip.innerHTML = html; tip.style.display = "block"; const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8), y = Math.max(8, e.clientY - tip.offsetHeight - 10); tip.style.left = x + "px"; tip.style.top = y + "px"; }
+  function hideTip(){ tip.style.display = "none"; }
+  const pathOk = r => $("path").value === "all" || r.path === $("path").value;
+
+  async function load(){
+    const pin = $("pin").value.trim(); if (!pin){ $("msg").textContent = "Type the stats PIN."; return; }
+    $("msg").textContent = "Loading…"; $("go").disabled = true;
+    try { const r = await sbRpc("bandcade_stats", {p_pin: pin, p_days: +$("days").value});
+      const st = r && r.status;
+      if (st !== "ok"){ $("msg").textContent = st === "wrong" ? "Wrong PIN." : st === "locked" ? "Too many wrong PINs. Wait 15 minutes." : st === "nopin" ? "No stats PIN is set yet (see the SQL file)." : "Couldn't load the stats."; $("out").hidden = true; return; }
+      ls.set("bandcade-stats-pin", $("rem").checked ? pin : null);
+      DATA = r; $("msg").textContent = ""; $("out").hidden = false; render();
+    } catch(e){ $("msg").textContent = "Can't reach the stats (check the internet, or the SQL hasn't been run yet)."; }
+    finally { $("go").disabled = false; }
+  }
+
+  function days(){ const out = [], to = new Date(DATA.to + "T12:00:00Z"), from = new Date(DATA.from + "T12:00:00Z"); for (let d = from; d <= to; d = new Date(+d + 864e5)) out.push(d.toISOString().slice(0, 10)); return out; }
+  function sum(rows, f){ return rows.filter(f).reduce((a, r) => a + r.n, 0); }
+
+  function render(){
+    const D = DATA.daily.filter(pathOk), dl = days();
+    const tiles = [
+      ["Live sessions", sum(D, r => r.page === "live" && r.event === "session_start"), "projector + remote pages"],
+      ["Practice sessions", sum(D, r => r.page === "practice" && r.event === "session_start"), "student phones + laptops"],
+      ["Band rounds (Live)", sum(D, r => r.page === "live" && r.event === "game_start"), "GO pressed"],
+      ["Practice games", sum(D, r => r.page === "practice" && r.event === "game_start"), "games started"],
+      ["Daily plays", sum(D, r => r.event === "daily_play"), "Live + Practice"],
+      ["Page opens", sum(D, r => r.event === "page_open"), "incl. no tap"]];
+    $("tiles").innerHTML = tiles.map(([n, v, s]) => `<div class="tile"><span>${n}</span><b>${fmt(v)}</b><i>${s}</i></div>`).join("");
+    $("chLive").innerHTML = barsByDay(dl, D, "live"); $("chPrac").innerHTML = barsByDay(dl, D, "practice");
+    bindTips();
+    /* weeks (Mon-start) */
+    const wk = {}; D.forEach(r => { const d = new Date(r.day + "T12:00:00Z"), k = new Date(+d - ((d.getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10);
+      const w = wk[k] = wk[k] || {lo:0, po:0, ls:0, ps:0, lg:0, pg:0, pr:0, rm:0}; const L = r.page === "live";
+      if (r.event === "page_open") w[L ? "lo" : "po"] += r.n; if (r.event === "session_start") w[L ? "ls" : "ps"] += r.n; if (r.event === "game_start") w[L ? "lg" : "pg"] += r.n;
+      if (r.event === "print_pdf") w.pr += r.n; if (r.event === "remote_join") w.rm += r.n; });
+    const ks = Object.keys(wk).sort().reverse();
+    $("weeks").innerHTML = ks.length ? `<div style="overflow-x:auto"><table><tr><th>Week of</th><th>Live opens</th><th>Live sessions</th><th>Rounds</th><th>Practice opens</th><th>Practice sessions</th><th>Games</th><th>Prints</th><th>Remotes</th></tr>${ks.map(k => { const w = wk[k]; return `<tr><td>${new Date(k + "T12:00:00Z").toLocaleDateString("en-US", {month:"short", day:"numeric"})}</td><td>${fmt(w.lo)}</td><td>${fmt(w.ls)}</td><td>${fmt(w.lg)}</td><td>${fmt(w.po)}</td><td>${fmt(w.ps)}</td><td>${fmt(w.pg)}</td><td>${fmt(w.pr)}</td><td>${fmt(w.rm)}</td></tr>`; }).join("")}</table></div>` : `<p class="empty">No data yet.</p>`;
+    /* games, levels, devices */
+    const agg = (rows, key, name) => { const m = {}; rows.filter(pathOk).forEach(r => { const k = r[key]; m[k] = (m[k] || 0) + r.n; }); return Object.entries(m).map(([k, n]) => [name(k), n]).sort((a, b) => b[1] - a[1]); };
+    $("games").innerHTML = hbars(agg(DATA.games, "game", k => GN[k] || k || "Other"));
+    $("levels").innerHTML = hbars(agg(DATA.levels, "lv", k => lvName(+k)).slice(0, 12));
+    $("devs").innerHTML = hbars(agg(DATA.devices, "dev", k => DV[k] || k));
+    const T = ev => sum(D, r => r.event === ev);
+    $("tools").innerHTML = hbars([["🖨 Prints / PDFs", T("print_pdf")], ["📌 Assign links made", T("assign_link")], ["🎮 Phone remotes joined", T("remote_join")], ["📱 Buzzer phones joined", T("buzzer_join")], ["🎁 Teacher pack clicks", T("teacher_pack_click")], ["⬇ App installs", T("install_app")]], true);
+  }
+
+  function barsByDay(dl, D, page){
+    const v = dl.map(d => ({d, s: sum(D, r => r.day === d && r.page === page && r.event === "session_start"), g: sum(D, r => r.day === d && r.page === page && r.event === "game_start"), o: sum(D, r => r.day === d && r.page === page && r.event === "page_open")}));
+    const max = Math.max(1, ...v.map(x => x.s)); if (!v.some(x => x.s || x.o)) return `<p class="empty">No sessions in this range yet.</p>`;
+    const W = 420, H = 190, L = 30, B = 22, T = 8, iw = W - L - 4, bw = iw / v.length, nice = niceMax(max);
+    const y = n => T + (H - T - B) * (1 - n / nice);
+    let g = ""; [0, .5, 1].forEach(f => { const n = Math.round(nice * f), yy = y(n); g += `<line x1="${L}" x2="${W - 4}" y1="${yy}" y2="${yy}" stroke="var(--grid)" stroke-width="1"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="13" fill="var(--muted)">${n}</text>`; });
+    const step = Math.ceil(v.length / 5);
+    v.forEach((x, i) => { const xx = L + i * bw + Math.min(2, bw * .15), w = Math.max(1, bw - Math.min(4, bw * .3)), yy = y(x.s), h = Math.max(0, H - B - yy), r = Math.min(4, w / 2, h);
+      if (h > 0) g += `<path d="M${xx},${H - B} V${yy + r} Q${xx},${yy} ${xx + r},${yy} H${xx + w - r} Q${xx + w},${yy} ${xx + w},${yy + r} V${H - B} Z" fill="var(--bar)"/>`;
+      g += `<rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent" data-t="${esc(new Date(x.d + "T12:00:00Z").toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"}))}<br><b>${x.s}</b> sessions · ${x.g} ${page === "live" ? "rounds" : "games"} · ${x.o} opens"/>`;
+      if (i % step === 0) g += `<text x="${L + i * bw + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="13" fill="var(--muted)">${new Date(x.d + "T12:00:00Z").toLocaleDateString("en-US", {month:"numeric", day:"numeric"})}</text>`; });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${page} sessions per day">${g}<line x1="${L}" x2="${W - 4}" y1="${H - B}" y2="${H - B}" stroke="var(--muted)" stroke-width="1"/></svg>`;
+  }
+  function niceMax(m){ const p = Math.pow(10, Math.floor(Math.log10(m))), f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+  function hbars(rows, keepZero){ rows = keepZero ? rows : rows.filter(r => r[1] > 0); if (!rows.length) return `<p class="empty">Nothing yet.</p>`;
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    return `<div class="hb">${rows.map(([n, v]) => `<span class="l" title="${esc(n)}">${esc(n)}</span><span class="t"><div style="width:${(v / max * 100).toFixed(1)}%"></div></span><span class="v">${fmt(v)}</span>`).join("")}</div>`; }
+  function bindTips(){ document.querySelectorAll("rect.hit").forEach(r => { r.onpointermove = e => showTip(e, r.dataset.t); r.onpointerleave = hideTip; r.onpointerdown = e => showTip(e, r.dataset.t); }); }
+
+  $("go").onclick = load; $("pin").onkeydown = e => { if (e.key === "Enter") load(); };
+  $("days").onchange = load; $("reload").onclick = load; $("path").onchange = () => DATA && render();
+  const saved = ls.get("bandcade-stats-pin"); if (saved){ $("pin").value = saved; $("rem").checked = true; }
+  if (/\/beta\//.test(location.pathname)) $("path").value = "beta";
+  $("nocount").checked = ls.get("bandcade-nocount") === "1"; $("nocount").onchange = () => ls.set("bandcade-nocount", $("nocount").checked ? "1" : null);
+  if (saved) load();
+})();
+</script>
+</body></html>
