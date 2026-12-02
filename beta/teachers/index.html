@@ -43,7 +43,7 @@ h2{font:400 clamp(28px,3.6vw,38px)/1.1 "Lilita One",sans-serif;margin:0 0 10px}
 .sec{padding:40px 0;border-top:1px solid var(--line)}
 .pack{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:28px}
 .pack ul{padding-left:0;list-style:none;margin:14px 0 20px}.pack li{padding:6px 0 6px 34px;position:relative}.pack li::before{content:"✓";position:absolute;left:4px;top:5px;width:22px;height:22px;border-radius:6px;background:var(--gold);color:#181A22;display:grid;place-items:center;font:700 14px Fredoka,sans-serif}
-.sheets{position:relative;min-height:300px}
+.sheets{position:relative;aspect-ratio:1/1}
 .sheets img{position:absolute;width:62%;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.18);background:#fff}
 .sheets img:nth-child(1){left:0;top:20px;transform:rotate(-4deg)}.sheets img:nth-child(2){right:0;top:0;transform:rotate(3deg)}
 .small{font-size:14px;color:var(--muted)}
@@ -55,14 +55,40 @@ h2{font:400 clamp(28px,3.6vw,38px)/1.1 "Lilita One",sans-serif;margin:0 0 10px}
 .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px}
 .feat b{display:block;font:400 19px "Lilita One",sans-serif;margin-bottom:2px}
 .split{display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:center}
-.phone{width:220px;border-radius:26px;border:6px solid #181A22;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.phone{width:220px;height:auto;border-radius:26px;border:6px solid #181A22;box-shadow:0 18px 40px rgba(0,0,0,.25)}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
 .faq summary{cursor:pointer;font:600 18px Fredoka,sans-serif}
 .faq p{margin:8px 0 2px;color:var(--muted)}
 footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
 .final{text-align:center;padding:48px 0}
 .final .ctas{justify-content:center}
-@media(max-width:860px){.hero,.pack,.split{grid-template-columns:1fr}.steps,.games,.feats{grid-template-columns:1fr}.sheets{min-height:260px}.phone{margin:0 auto}header.top .btn{display:none}.logo small{display:none}}
+.btn .sh{display:none}
+@media(max-width:860px){.hero,.pack,.split{grid-template-columns:1fr}.steps,.games,.feats{grid-template-columns:1fr}.phone{margin:0 auto}.logo small{display:none}}
+/* PHONES (beta 2 Dec): tighter spacing, full-width buttons, games as a swipe row, header keeps a small pack button */
+@media(max-width:600px){
+ body{font-size:17px}
+ header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+ .logo{font-size:14px}
+ header.top .btn{min-height:38px;font-size:15px;padding:4px 12px;box-shadow:0 3px 0 #8A6A12}.btn .lg{display:none}.btn .sh{display:inline}
+ .hero{gap:20px;padding:18px 0 28px}
+ h1{font-size:clamp(30px,8.6vw,40px)}
+ .lead{font-size:17px;margin-bottom:18px}
+ .ctas{flex-direction:column;align-items:stretch}.ctas .btn{width:100%}
+ .trust{font-size:14px}
+ .steps{gap:10px;margin-bottom:28px}.step{padding:12px 14px;border-radius:14px}.step h3{font-size:20px}.step p{font-size:15px}
+ .sec{padding:28px 0}
+ .pack{padding:18px;gap:18px;border-radius:18px}.pack li{font-size:16px}.pack .btn{width:100%}
+ .games{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+ .games::-webkit-scrollbar{display:none}
+ .game{flex:0 0 84%;scroll-snap-align:center}
+ .game div{padding:10px 12px}.game p{font-size:15px}
+ .feats{gap:8px;margin-top:16px}.feat{padding:10px 12px;font-size:15px}.feat b{font-size:17px}
+ .split{gap:18px}.phone{width:180px;border-width:5px;border-radius:22px}
+ .faq summary{font-size:17px}
+ .final{padding:32px 0}
+ footer{font-size:14px;padding:22px 0 36px;overflow-wrap:anywhere}
+}
+.swipe{display:none}@media(max-width:600px){.swipe{display:block;margin:6px 0 0;font-size:14px;color:var(--muted)}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
@@ -70,7 +96,7 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 <div class="wrap">
 <header class="top">
   <a class="logo" href="#top">BAND<i>CADE</i> <small>for band directors</small></a>
-  <a class="btn gold sm" href="#pack">Free Band Room Pack</a>
+  <a class="btn gold sm" href="#pack"><span class="lg">Free Band Room Pack</span><span class="sh">🎁 Free pack</span></a>
 </header>
 
 <main id="top">
@@ -119,6 +145,7 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
     <div class="game"><img src="live-which-line.jpg" width="1280" height="720" loading="lazy" alt="Which Line Is Playing screen with lines A, B and C"><div><h3>Which Line?</h3><p>Three lines on screen, one plays. Hands up for A, B or C. Then everyone plays it.</p></div></div>
     <div class="game"><img src="live-scale-climb.jpg" width="1280" height="720" loading="lazy" alt="Scale Climb screen"><div><h3>Scale Climb</h3><p>The same rhythm on do, re, mi… with music between notes to get ready.</p></div></div>
   </div>
+  <p class="swipe" aria-hidden="true">Swipe for more games →</p>
   <div class="feats">
     <div class="feat"><b>📲 Phone remote</b>Walk the room and press GO from your phone.</div>
     <div class="feat"><b>🖨 Print / PDF</b>Sight-reading sheets with an answer key, for any level.</div>
@@ -129,7 +156,7 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 <section class="sec split">
   <div>
     <h2>Practice at home: Bandcade Practice</h2>
-    <p class="lead">Students open playbandcade.github.io/practice on a phone, type a nickname and your class code, and play Speed Run, Copycat, Count It and the Daily Challenge. Their best scores show on your class leaderboard.</p>
+    <p class="lead">Students open playbandcade.github.io/practice on a phone, pick a made-up nickname, type your class code, and play Speed Run, Copycat, Count It and the Daily Challenge. Their best scores show on your class leaderboard.</p>
     <p class="small">Nicknames only: no student accounts, emails or real names. Practice progress stays on the student's device.</p>
   </div>
   <img class="phone" src="practice-phone.jpg" width="390" height="844" loading="lazy" alt="Bandcade Practice on a phone: the game menu">
@@ -139,7 +166,7 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   <h2>Questions</h2>
   <details><summary>Is it really free?</summary><p>Yes. Bandcade Live and Bandcade Practice are free to use in your band room.</p></details>
   <details><summary>What do I need?</summary><p>A computer with a browser and speakers, and a projector or big screen. Open playbandcade.github.io/live and press Light or Dark mode to start.</p></details>
-  <details><summary>Do students need accounts?</summary><p>No. Bandcade Live runs on your screen. For Bandcade Practice, students type a nickname (no real names) and optionally your class code.</p></details>
+  <details><summary>Do students need accounts?</summary><p>No. Bandcade Live runs on your screen. For Bandcade Practice, students pick a made-up nickname (never a real name) and optionally type your class code.</p></details>
   <details><summary>Where does the music come from?</summary><p>All backing music, sounds and rhythms are original to Bandcade. No copyrighted songs.</p></details>
 </section>
 
