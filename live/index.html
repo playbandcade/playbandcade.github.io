@@ -1640,12 +1640,19 @@ async function sbFetch(path, opt = {}){
 async function sbAddScore(cls, nick, game, lv, score){ return sbFetch("scores", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({cls, nick, game, lv, score})}); }
 function nyDay(d = new Date()){ return new Date(d.toLocaleString("en-US", {timeZone:"America/New_York"})).toLocaleDateString("en-CA"); }
 async function sbHidden(cls){ try { const r = await sbFetch(`hidden?cls=eq.${encodeURIComponent(cls)}&select=nick`); return new Set((r || []).map(x => String(x.nick).toUpperCase())); } catch(_){ return new Set(); } }
-/* class board: period day | week | all; o.lv = one level only; names a teacher hid are left out (o.withHidden keeps them, flagged) */
-async function sbBoard(cls, period, o = {}){
+/* class board: period day | week | all; o.lv = one level only; names a teacher hid are left out (o.withHidden + o.pin = the teacher's moderation view, flagged).
+   Privacy (2 Dec): read through the bandcade_class_board RPC (you need the class code; no ids, no timestamps, no other classes). Falls back to the old direct read
+   only while the RPC doesn't exist yet (HTTP 404 before supabase_privacy.sql is run). */
+async function sbBoardRows(cls, period, o){
+  try { const rows = await sbRpc("bandcade_class_board", {p_cls: cls, p_period: period, p_lv: (o.lv !== undefined && o.lv !== null && o.lv !== "") ? +o.lv : null, p_day: nyDay(), p_pin: o.withHidden && o.pin ? String(o.pin) : null});
+    return {rows: rows || [], hid: new Set((rows || []).filter(r => r.hidden).map(r => String(r.nick).toUpperCase()))}; }
+  catch(e){ if (!/HTTP 404/.test(String(e && e.message))) throw e; }
   let q = `scores?cls=eq.${encodeURIComponent(cls)}&select=nick,game,lv,score,day&order=score.desc&limit=1000`;
   if (period !== "all"){ const since = new Date(); since.setDate(since.getDate() - (period === "week" ? 6 : 0)); q += `&day=gte.${nyDay(since)}`; }
   if (o.lv !== undefined && o.lv !== null && o.lv !== "") q += `&lv=eq.${+o.lv}`;
-  const [rows, hid] = await Promise.all([sbFetch(q), sbHidden(cls)]);
+  const [rows, hid] = await Promise.all([sbFetch(q), sbHidden(cls)]); return {rows: rows || [], hid}; }
+async function sbBoard(cls, period, o = {}){
+  const {rows, hid} = await sbBoardRows(cls, period, o);
   const out = {}; (rows || []).forEach(r => { const k = r.nick.toUpperCase(), h = hid.has(k); if (h && !o.withHidden) return; const g = out[r.game] = out[r.game] || {}; if (!g[k] || r.score > g[k].score) g[k] = {...r, hidden: h}; });
   Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, o.top || 10));
   Object.defineProperty(out, "hiddenNames", {value: hid, enumerable: false}); return out; }
@@ -1671,9 +1678,15 @@ function rtRoom(code, onMsg, onStatus, prefix = "bz-"){
     get on(){ return joined; }, close(){ alive = false; clearInterval(hb); try { ws.close(); } catch(_){} } };
 }
 function newRoomCode(n = 4){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < n; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
-/* v3.41: automatic error report (one per page load, no personal data: the error text, page and browser only) so phone-only bugs can be seen */
+/* privacy (2 Dec): error reports carry only the browser family + version and the OS family (e.g. "Safari 18 · iOS"), never the full user-agent string */
+function uaShort(ua = navigator.userAgent || ""){
+  const os = /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /CrOS/.test(ua) ? "ChromeOS" : /Mac OS X|Macintosh/.test(ua) ? "macOS" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "other";
+  const m = /(Edg|OPR|SamsungBrowser|Firefox|FxiOS|CriOS|Chrome)\/(\d+)/.exec(ua) || (/Safari\//.test(ua) && /Version\/(\d+)/.exec(ua) ? ["", "Safari", /Version\/(\d+)/.exec(ua)[1]] : null);
+  const name = m ? ({Edg:"Edge", OPR:"Opera", SamsungBrowser:"Samsung", FxiOS:"Firefox", CriOS:"Chrome"}[m[1]] || m[1]) + " " + m[2] : "browser";
+  return name + " · " + os; }
+/* v3.41: automatic error report (one per page load, no personal data: the error text, page and browser family only) so phone-only bugs can be seen */
 function reportErr(){ try { if (reportErr.sent || !window.ERRS || !ERRS.length || !/^https?:/.test(location.protocol)) return; reportErr.sent = true;
-  setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").replace(/\?[^\s:)]*/g, "").slice(0, 1500), contact: null, page: location.pathname.slice(0, 80) + " · " + navigator.userAgent.slice(0, 160)})}).catch(() => {}); }, 1500); } catch(_){} }
+  setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").replace(/\?[^\s:)]*/g, "").slice(0, 1500), contact: null, page: location.pathname.slice(0, 80) + " · " + uaShort()})}).catch(() => {}); }, 1500); } catch(_){} }
 if (window.ERRS && ERRS.length) reportErr();
 </script>
 <script>/* QR code (byte mode, error correction M, versions 1-10, auto mask): returns a boolean matrix. Follows the ISO 18004 / Nayuki reference layout. */
@@ -3106,7 +3119,7 @@ async function showBoard(c, per = "day", o = {}){
         html = rows.length > 1 ? `<div class="cvc">${rows.map((r, i) => `<div class="cvcrow"><b>${i === 0 && r.tot ? "👑 " : ""}${esc(r.k.name)}</b><span class="bar"><i style="width:${Math.round(100 * r.tot / mx)}%"></i></span><em>${r.tot.toLocaleString()}</em><small>${r.players} player${r.players === 1 ? "" : "s"}</small></div>`).join("")}</div><p class="hint">Total of each class's top-10 best scores in every game (${per === "day" ? "today" : per === "week" ? "this week" : "all-time"}). Hidden names don't count.</p>`
           : `<p>Add a second class in 👥 Classes to compare classes.</p>`;
       } else {
-        const B = await sbBoard(c.code, per, {lv: scope === "level" ? cfg.lv : null, withHidden: mod});
+        const B = await sbBoard(c.code, per, {lv: scope === "level" ? cfg.lv : null, withHidden: mod, pin});
         html = Object.keys(PGAMES_ALL).filter(g => (B[g] || []).length || ["speed","copy","right"].includes(g)).map(g => { const top = B[g] || []; return `<div class="lbcol"><h3>${PGAMES_ALL[g]}</h3>${top.length ? `<ol>${top.map((r, i) => `<li class="${r.hidden ? "hid" : ""}"><span>${i === 0 && !r.hidden ? "👑 " : ""}${esc(r.nick)}${mod ? ` <button class="hidebtn" data-hide="${esc(r.nick)}" data-on="${r.hidden ? 0 : 1}">${r.hidden ? "Show" : "Hide"}</button>` : ""}</span><b>${r.score}</b></li>`).join("")}</ol>` : `<p>No scores ${per === "day" ? "today" : per === "week" ? "this week" : "yet"}.</p>`}</div>`; }).join("");
       }
     } catch(e){ html = `<p>Can't reach the leaderboard from here. It works on the website version (playbandcade.github.io/live), or check the internet connection.</p>`; }
@@ -3723,7 +3736,7 @@ function kRmBtns(out, keys){ if (!KO.open) return; const add = (k, t, o = {}) =>
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "3.48b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "3.49b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
