@@ -115,6 +115,7 @@ body[data-theme=light] .lives{background:#FFE3E3}body[data-theme=light] .lives b
 .board ol{margin:0;padding-left:24px;display:grid;gap:4px}.board li{display:grid;grid-template-columns:1fr auto auto 26px;gap:8px;align-items:center}.board li b{font:12px PS2,monospace;color:var(--gold)}.board small{color:var(--muted)}
 .board li.me span{color:var(--gold);font-weight:700}.board .x{background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer}
 .note{font-size:13px;color:var(--muted);margin:0}
+.nickerr{margin:2px 0 6px;padding:10px 12px;border-radius:10px;background:rgba(240,110,90,.16);border:2px solid var(--coral);color:var(--ink);font:700 16px/1.3 Fred,sans-serif}
 .privlink{color:var(--gold);white-space:nowrap}
 .player{display:none}
 .count .beats b.go{font:12px PS2,monospace;padding:0 10px;height:46px;display:grid;place-items:center;border-radius:12px;border:2px dashed rgba(24,26,34,.4);color:rgba(24,26,34,.55);margin-left:6px}.count .beats b.go.next{border-style:solid;background:var(--coral,#FF6B5B);color:#fff;border-color:transparent}
@@ -282,7 +283,7 @@ body[data-theme=light] .wrwho .p1{color:#00785A}body[data-theme=light] .wrwho .p
 .wlist{max-height:min(46dvh,420px);overflow:auto;text-align:left}.wol{margin:0;padding:0;list-style:none}.wol em{font:11px PS2,monospace;font-style:normal;color:var(--muted);display:inline-block;min-width:30px}.wol li{display:flex;justify-content:space-between;gap:8px;padding:5px 6px;border-bottom:1px solid var(--panel2)}
 .wol li b{font:13px PS2,monospace}.wol li.me{background:var(--panel2);border-radius:8px;color:var(--gold)}
 .pstats b small{font-size:18px;opacity:.7}
-/* v3.48 (run 12, Tyler 30 Nov + 1 Dec "cramped"): on phones the GAMES come first, settings below them (reviewer P18) */
+/* v3.49 (run 12, Tyler 30 Nov + 1 Dec "cramped"): on phones the GAMES come first, settings below them (reviewer P18) */
 @media (max-width:700px){#scrMenu>.tiles{order:-1}#scrMenu>.panel{order:0}#scrMenu>.note{order:1}}
 </style>
 </head>
@@ -294,8 +295,9 @@ body[data-theme=light] .wrwho .p1{color:#00785A}body[data-theme=light] .wrwho .p
 
 <section id="scrSetup" class="panel" hidden>
  <h1 class="big1">PLAYER 1, ENTER YOUR NAME</h1>
- <p>Pick a nickname (no real names). Your teacher may give you a class code for the class board.</p>
- <label>Nickname<input type="text" id="nick" maxlength="14" autocomplete="off" placeholder="e.g. Turbo Tuba"></label>
+ <p>Make up a <b>one-word nickname</b>. Never your real name. Your teacher may give you a class code for the class board.</p>
+ <label>Nickname<input type="text" id="nick" maxlength="14" autocomplete="off" placeholder="e.g. TurboTuba"></label>
+ <p id="nickErr" class="nickerr" role="alert" hidden></p>
  <label>Class code (optional)<input type="text" id="cls" maxlength="8" autocomplete="off" placeholder="e.g. BAND7"></label>
  <div class="row"><button class="btn" id="setGo">PRESS START</button><span id="setOut" class="note"></span></div>
  <p class="note">💾 Your streak, progress and bests are saved on <b>this phone</b> (this browser). Come back on the same phone to keep them. No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard. We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
@@ -308,7 +310,7 @@ body[data-theme=light] .wrwho .p1{color:#00785A}body[data-theme=light] .wrwho .p
   <div class="row"><button class="btn alt sm" id="chg">Change name / class</button><button class="btn alt sm" id="toSync">Tap sync</button><button class="btn sm" id="toLb" hidden>🏆 Class leaderboard</button><button class="btn alt sm" id="toWorld">🌍 World</button><button class="btn alt sm" id="toBoard">Teacher: score codes</button></div>
  </div>
  <div class="tiles" id="tiles"></div>
- <p class="note">Ideas or problems? Email <a href="mailto:bandcade@gmail.com?subject=Bandcade%20Practice" style="color:var(--gold)">bandcade@gmail.com</a>. New games daily: YouTube @Bandcade · TikTok @playbandcade. Band directors: play these with your whole band in <a href="https://playbandcade.github.io/live" target="_blank" rel="noopener" style="color:var(--gold)">Bandcade Live</a>. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
+ <p class="note">Teachers and parents: questions or ideas? Email <a href="mailto:bandcade@gmail.com?subject=Bandcade%20Practice" style="color:var(--gold)">bandcade@gmail.com</a>. Students: please ask a grown-up to email for you. New games daily: YouTube @Bandcade · TikTok @playbandcade. Band directors: play these with your whole band in <a href="https://playbandcade.github.io/live" target="_blank" rel="noopener" style="color:var(--gold)">Bandcade Live</a>. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
 </section>
 
 <section id="scrGame" hidden class="game">
@@ -375,7 +377,7 @@ body[data-theme=light] .wrwho .p1{color:#00785A}body[data-theme=light] .wrwho .p
  <h2 class="big1" style="font-size:36px" id="lbTitle">CLASS LEADERBOARD</h2>
  <div class="row"><select id="lbView" aria-label="which board"><option value="class">Class board</option><option value="mine">My bests</option></select><label>Show<select id="lbPer"><option value="day">Today</option><option value="week">This week</option><option value="all">All-time</option></select></label><label>Levels<select id="lbScope"><option value="all">All levels</option><option value="level">This level only</option></select></label><button class="btn alt sm" id="lbRef">↻ Refresh</button></div>
  <div class="boards" id="lbList"></div>
- <p class="note">Nicknames only. Your teacher can remove names that break the rules.</p>
+ <p class="note">One-word nicknames only, never real names. Only people with your class code can see this board. Your teacher can hide names that break the rules.</p>
  <div class="row"><button class="btn alt" id="lbBack">Back</button></div>
 </section>
 <section id="scrBoard" class="panel" hidden>
@@ -1730,12 +1732,19 @@ async function sbFetch(path, opt = {}){
 async function sbAddScore(cls, nick, game, lv, score){ return sbFetch("scores", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({cls, nick, game, lv, score})}); }
 function nyDay(d = new Date()){ return new Date(d.toLocaleString("en-US", {timeZone:"America/New_York"})).toLocaleDateString("en-CA"); }
 async function sbHidden(cls){ try { const r = await sbFetch(`hidden?cls=eq.${encodeURIComponent(cls)}&select=nick`); return new Set((r || []).map(x => String(x.nick).toUpperCase())); } catch(_){ return new Set(); } }
-/* class board: period day | week | all; o.lv = one level only; names a teacher hid are left out (o.withHidden keeps them, flagged) */
-async function sbBoard(cls, period, o = {}){
+/* class board: period day | week | all; o.lv = one level only; names a teacher hid are left out (o.withHidden + o.pin = the teacher's moderation view, flagged).
+   Privacy (2 Dec): read through the bandcade_class_board RPC (you need the class code; no ids, no timestamps, no other classes). Falls back to the old direct read
+   only while the RPC doesn't exist yet (HTTP 404 before supabase_privacy.sql is run). */
+async function sbBoardRows(cls, period, o){
+  try { const rows = await sbRpc("bandcade_class_board", {p_cls: cls, p_period: period, p_lv: (o.lv !== undefined && o.lv !== null && o.lv !== "") ? +o.lv : null, p_day: nyDay(), p_pin: o.withHidden && o.pin ? String(o.pin) : null});
+    return {rows: rows || [], hid: new Set((rows || []).filter(r => r.hidden).map(r => String(r.nick).toUpperCase()))}; }
+  catch(e){ if (!/HTTP 404/.test(String(e && e.message))) throw e; }
   let q = `scores?cls=eq.${encodeURIComponent(cls)}&select=nick,game,lv,score,day&order=score.desc&limit=1000`;
   if (period !== "all"){ const since = new Date(); since.setDate(since.getDate() - (period === "week" ? 6 : 0)); q += `&day=gte.${nyDay(since)}`; }
   if (o.lv !== undefined && o.lv !== null && o.lv !== "") q += `&lv=eq.${+o.lv}`;
-  const [rows, hid] = await Promise.all([sbFetch(q), sbHidden(cls)]);
+  const [rows, hid] = await Promise.all([sbFetch(q), sbHidden(cls)]); return {rows: rows || [], hid}; }
+async function sbBoard(cls, period, o = {}){
+  const {rows, hid} = await sbBoardRows(cls, period, o);
   const out = {}; (rows || []).forEach(r => { const k = r.nick.toUpperCase(), h = hid.has(k); if (h && !o.withHidden) return; const g = out[r.game] = out[r.game] || {}; if (!g[k] || r.score > g[k].score) g[k] = {...r, hidden: h}; });
   Object.keys(out).forEach(g => out[g] = Object.values(out[g]).sort((a, b) => b.score - a.score).slice(0, o.top || 10));
   Object.defineProperty(out, "hiddenNames", {value: hid, enumerable: false}); return out; }
@@ -1761,9 +1770,15 @@ function rtRoom(code, onMsg, onStatus, prefix = "bz-"){
     get on(){ return joined; }, close(){ alive = false; clearInterval(hb); try { ws.close(); } catch(_){} } };
 }
 function newRoomCode(n = 4){ const A = "ABCDEFGHJKMNPRTUVWXY346789";   /* no O/Q/0, I/L/1, S/5, Z/2: easy to read in the pixel font */ let s = ""; for (let i = 0; i < n; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
-/* v3.41: automatic error report (one per page load, no personal data: the error text, page and browser only) so phone-only bugs can be seen */
+/* privacy (2 Dec): error reports carry only the browser family + version and the OS family (e.g. "Safari 18 · iOS"), never the full user-agent string */
+function uaShort(ua = navigator.userAgent || ""){
+  const os = /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /CrOS/.test(ua) ? "ChromeOS" : /Mac OS X|Macintosh/.test(ua) ? "macOS" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "other";
+  const m = /(Edg|OPR|SamsungBrowser|Firefox|FxiOS|CriOS|Chrome)\/(\d+)/.exec(ua) || (/Safari\//.test(ua) && /Version\/(\d+)/.exec(ua) ? ["", "Safari", /Version\/(\d+)/.exec(ua)[1]] : null);
+  const name = m ? ({Edg:"Edge", OPR:"Opera", SamsungBrowser:"Samsung", FxiOS:"Firefox", CriOS:"Chrome"}[m[1]] || m[1]) + " " + m[2] : "browser";
+  return name + " · " + os; }
+/* v3.41: automatic error report (one per page load, no personal data: the error text, page and browser family only) so phone-only bugs can be seen */
 function reportErr(){ try { if (reportErr.sent || !window.ERRS || !ERRS.length || !/^https?:/.test(location.protocol)) return; reportErr.sent = true;
-  setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").replace(/\?[^\s:)]*/g, "").slice(0, 1500), contact: null, page: location.pathname.slice(0, 80) + " · " + navigator.userAgent.slice(0, 160)})}).catch(() => {}); }, 1500); } catch(_){} }
+  setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").replace(/\?[^\s:)]*/g, "").slice(0, 1500), contact: null, page: location.pathname.slice(0, 80) + " · " + uaShort()})}).catch(() => {}); }, 1500); } catch(_){} }
 if (window.ERRS && ERRS.length) reportErr();
 </script>
 <script>/* touch phones/tablets: don't mention keys */
@@ -1816,8 +1831,10 @@ const BAD_STEMS = ["fuck","fuk","fck","shit","bitch","cunt","pussy","penis","vag
 const BAD_WORDS = ["ass","arse","cum","sex","tit","hoe","piss","poop","crap","damn","hell","butt","nude","naked","pee","fart","kkk","milf","wtf","stfu","omfg","kill","killer","murder","drugs","weed","kys","die","dead","gay"].map(w => normName(w));
 function normName(s){ return s.toLowerCase().replace(/[@4]/g,"a").replace(/3/g,"e").replace(/[1!|]/g,"i").replace(/0/g,"o").replace(/[5$]/g,"s").replace(/7/g,"t").replace(/(.)\1+/g,"$1"); }
 function cleanNick(raw){
-  const s = String(raw || "").replace(/[^A-Za-z0-9 ]/g, "").replace(/\s+/g, " ").trim().slice(0, 14);
-  if (s.length < 2) return {ok:false, why:"Use 2–14 letters or numbers."};
+  /* privacy (Tyler 2 Dec): ONE word only, so a first + last name can't go on a class board (COPPA: a full name is personal information) */
+  const t = String(raw || "").trim(); if (/\s/.test(t)) return {ok:false, why:"No spaces: nicknames are ONE word, and never your real name. Try something like TurboTuba."};
+  const s = t.replace(/[^A-Za-z0-9]/g, "").slice(0, 14);
+  if (s.length < 2) return {ok:false, why:"Use 2–14 letters or numbers (one word)."};
   const n = normName(s), squash = n.replace(/ /g, ""), words = n.split(" ");
   if (BAD_STEMS.some(w => squash.includes(w)) || words.some(w => BAD_WORDS.includes(w) || /^(dick|cock|dik|cok)/.test(w))) return {ok:false, why:"Pick a different nickname (keep it school-friendly)."};
   if (/^(mr|mrs|ms|miss|dr)\b/i.test(s)) return {ok:false, why:"Nickname only, not a teacher's name."};
@@ -2057,8 +2074,10 @@ function boardAdd(){
 
 /* ---------- wiring ---------- */
 $("setGo").onclick = () => { const nk = cleanNick($("nick").value), cls = cleanCls($("cls").value);
-  if (!nk.ok){ $("setOut").textContent = nk.why; return; } P.nick = nk.nick; P.cls = cls; psave(); ac(); jingle("start"); const q = new URLSearchParams(location.search); if (q.get("buzz")) buzzScreen(q.get("buzz")); else if (!P.onb && !q.get("g")) onboard(); else menu(); };
-$("nick").addEventListener("keydown", e => { if (e.key === "Enter") $("setGo").click(); }); $("cls").addEventListener("keydown", e => { if (e.key === "Enter") $("setGo").click(); });
+  if (!nk.ok){ nickErr("⚠ " + nk.why); $("nick").focus(); return; } nickErr(""); P.nick = nk.nick; P.cls = cls; psave(); ac(); jingle("start"); const q = new URLSearchParams(location.search); if (q.get("buzz")) buzzScreen(q.get("buzz")); else if (!P.onb && !q.get("g")) onboard(); else menu(); };
+$("nick").addEventListener("keydown", e => { if (e.key === "Enter") $("setGo").click(); });
+function nickErr(m){ const e = $("nickErr"); e.textContent = m; e.hidden = !m; if (m) e.scrollIntoView({block:"nearest"}); }
+$("nick").addEventListener("input", () => { const v = $("nick").value; nickErr(/\s/.test(v.trim()) || / {1}\S/.test(v) ? "⚠ No spaces: nicknames are ONE word (and never your real name). Try something like TurboTuba." : ""); }); $("cls").addEventListener("keydown", e => { if (e.key === "Enter") $("setGo").click(); });
 $("lvl").onchange = e => { setLevel(+e.target.value); menu(); };
 $("chg").onclick = () => { $("nick").value = P.nick; $("cls").value = P.cls; show("scrSetup"); };
 $("toBoard").onclick = () => { boardDraw(); show("scrBoard"); }; $("bBack").onclick = menu; $("bAdd").onclick = boardAdd; $("bPer").onchange = boardDraw;
@@ -2076,7 +2095,9 @@ document.addEventListener("keydown", e => { if (["INPUT","SELECT","TEXTAREA"].in
   if (SPEEDLIKE.has(game) && !$("scrGame").hidden && (G.armed || G.ready) && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !["Escape","Tab","Shift","Enter"].includes(e.key)){ e.preventDefault(); tapNow(); return; }
   if (e.key === "Escape") stopAll(); });
 if (SUBS[P.lv]) setLevel(P.lv); else setLevel(0);
-if (P.nick) menu(); else show("scrSetup");
+/* privacy (2 Dec): a nickname saved before the one-word rule must be changed before any score is sent */
+if (P.nick && !cleanNick(P.nick).ok){ $("nick").value = P.nick; P.nick = ""; psave(); show("scrSetup"); nickErr("⚠ New rule: nicknames are ONE word (no spaces), and never your real name. Please pick a new one."); }
+else if (P.nick) menu(); else show("scrSetup");
 window.addEventListener("resize", () => { if (SPEEDLIKE.has(game) && !G.armed && G.line) $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); });
 
 /* ---------- COUNT IT: which count is the lit-up note? ---------- */
@@ -2340,7 +2361,11 @@ function cmpStats(rows, score){ const me = `${cleanCls(P.cls)}|${String(P.nick).
   return {n, avg: Math.round(v.reduce((a, b) => a + b, 0) / n), rank: v.filter(x => x > score).length + 1, pct: Math.round(100 * v.filter(x => x < score).length / n)}; }
 async function cmpShow(g, lv, score){ const el = $("endCmp"); if (!el) return; el.hidden = true; el.innerHTML = ""; const id = cmpShow.id = (cmpShow.id || 0) + 1;
   if (!(score > 0) || G.mic) return;
-  let rows; try { rows = await sbFetch(`scores?game=eq.${g}&lv=eq.${+lv}&select=cls,nick,score${g === "daily" ? "&day=eq." + nyDay() : ""}&order=score.desc&limit=3000`); } catch(_){ return; }
+  /* privacy (2 Dec): the bandcade_compare RPC returns only the other players' best scores (numbers, no names or class codes); the old direct read is the fallback until it exists */
+  let rows; try { const best = await sbRpc("bandcade_compare", {p_game: g, p_lv: +lv, p_day: g === "daily" ? nyDay() : null, p_cls: cleanCls(P.cls), p_nick: P.nick});
+      rows = (best || []).map((sc, i) => ({cls: "#", nick: String(i), score: sc})); }
+    catch(e){ if (!/HTTP 404/.test(String(e && e.message))) return;
+      try { rows = await sbFetch(`scores?game=eq.${g}&lv=eq.${+lv}&select=cls,nick,score${g === "daily" ? "&day=eq." + nyDay() : ""}&order=score.desc&limit=3000`); } catch(_){ return; } }
   if (id !== cmpShow.id || $("scrEnd").hidden || !Array.isArray(rows)) return;
   const C = cmpStats(rows, score), where = `${GAMES[g].n.replace("?", "")} ${SUBS[lv].id}${g === "daily" ? " today" : ""}`;
   if (!C.n){ el.innerHTML = `<b class="cmpt">HOW YOU COMPARE</b><p class="cmpfirst">🥇 First score on <b>${esc(where)}</b>! Nobody else has one yet.</p>`; el.hidden = false; return; }
@@ -2421,7 +2446,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") worldClose()
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "3.48b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "3.49b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
