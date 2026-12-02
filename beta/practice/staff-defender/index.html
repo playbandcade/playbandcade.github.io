@@ -52,7 +52,7 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
 .hud{display:flex;align-items:center;gap:8px;font:clamp(10px,1.3vw,18px)/1 PS2,monospace;min-height:44px;white-space:nowrap}
 .hud .sc{color:var(--gold);font-size:clamp(13px,2vw,30px)}.hud .lv{color:var(--muted)}
 .hud .mul{color:var(--lime);min-width:3.6em}
-.lives{display:flex;gap:4px;margin-left:auto;align-items:center}.lives small{font:8px PS2,monospace;color:var(--muted);margin-right:2px}.lives svg{width:clamp(20px,2.4vw,36px);height:clamp(20px,2.4vw,36px)}.lives svg.gone{opacity:.22}
+.lives{display:flex;gap:4px;margin-left:auto;align-items:center}.lives small{font:8px PS2,monospace;color:var(--muted);margin-right:2px}.lives svg{width:clamp(20px,2.4vw,36px);height:clamp(20px,2.4vw,36px)}.lives svg.gone{opacity:.25;filter:grayscale(1)}
 .lives.hit{animation:shake .5s}@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .pz{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--panel);border:0;color:var(--ink);border-radius:10px;min-width:46px;height:44px;padding:0 10px;margin-left:6px;font:10px PS2,monospace}.pz svg{width:20px;height:20px;flex:none}.pz span{display:none}@media (min-width:700px){.pz span{display:inline}}
 .stage{flex:1;min-height:150px;position:relative;background:#20222C;border-radius:20px;overflow:hidden}
@@ -114,6 +114,12 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
 @media (pointer:coarse){.chips button,.tog button,select{min-height:44px}}
 .linkbtn{min-height:44px;padding:12px 0}
 </style>
+<style>/* d39 readability: more air in the all-caps arcade text (Tyler 2 Dec) */
+.title h1,.overlay h2,.go,#rT,#rB,.kb b,#iL b,.accrow button span{letter-spacing:.07em!important;word-spacing:.12em}
+.lab,.hud .lv,.hud .mul,.lives small,.pz,.brand{letter-spacing:.12em;word-spacing:.2em}
+.pxi{display:inline-flex;vertical-align:-3px;width:1.15em;height:1.15em}.pxi svg{width:100%;height:100%}
+.lives svg{image-rendering:pixelated;height:clamp(22px,2.6vw,38px)!important;width:auto!important}
+</style>
 </head>
 <body>
 <!-- SETUP -->
@@ -131,13 +137,13 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
     <div><p class="lab">NOTE COLOUR</p><div class="look" id="lookChips"></div></div>
     <div><p class="lab">SPEED</p><div class="chips" id="spdChips"></div></div>
     <button class="go" id="start">START</button>
-    <div class="foot"><span id="bestTxt"></span><button class="linkbtn" id="assignBtn">📌 Assign link (directors)</button></div>
+    <div class="foot"><span id="bestTxt"></span><button class="linkbtn" id="assignBtn"><i class="pxi" id="pinIco"></i> Assign link (directors)</button></div>
   </div>
 </section>
 
 <!-- GAME -->
 <section id="game" class="scr" hidden>
-  <div class="hud"><span class="sc" id="hSc">0</span><span class="lv" id="hLv">LV 1</span><span class="mul" id="hMul"></span><div class="lives" id="lives"></div><button class="pz mus" id="musBtn" type="button" aria-label="Music on or off" aria-pressed="true" title="Music on/off (M)">🎵</button><button class="pz" id="pause" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3" width="4.6" height="14" rx="1.6" fill="currentColor"/><rect x="11.9" y="3" width="4.6" height="14" rx="1.6" fill="currentColor"/></svg><span>PAUSE</span></button></div>
+  <div class="hud"><span class="sc" id="hSc">0</span><span class="lv" id="hLv">LV 1</span><span class="mul" id="hMul"></span><div class="lives" id="lives"></div><button class="pz mus" id="musBtn" type="button" aria-label="Music on or off" aria-pressed="true" title="Music on/off (M)"></button><button class="pz" id="pause" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3" width="4.6" height="14" rx="1.6" fill="currentColor"/><rect x="11.9" y="3" width="4.6" height="14" rx="1.6" fill="currentColor"/></svg><span>PAUSE</span></button></div>
   <div class="stage" id="stage"><svg id="sv" aria-label="Staff"></svg><div class="kb" id="kb" role="status" hidden></div></div>
   <div class="info"><span id="iL"></span><span id="iR"></span></div>
   <p class="padhint" id="padHint" hidden>♯ ♭ ♮ on a note? Tap the sign, then the letter.</p>
@@ -157,6 +163,18 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
 <div class="overlay" id="ov" hidden><div class="box" id="ovBox"></div></div>
 <div id="linkBox" hidden><b class="lab">ASSIGN THIS SETUP · students open the link and press START</b><input id="linkTxt" readonly><div class="row"><button class="sbtn alt" id="linkClose">Close</button><button class="sbtn" id="linkCopy">Copy link</button></div></div>
 
+<script>/* d39: our own pixel icons (no emojis) */
+function pixSVG(map, col, cls){ const w = map[0].length, h = map.length; let r = "";
+  map.forEach((row, y) => [...row].forEach((ch, x) => { if (col[ch]) r += `<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${col[ch]}"/>`; }));
+  return `<svg ${cls ? `class="${cls}" ` : ""}viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`; }
+const PIX_MUSIC = ["....OOOOOOOO", "...OGGGGGGGO", "...OGOOOOOGO", "...OGO...OGO", "...OGO...OGO", "...OGO...OGO", ".OOOGO.OOOGO", "OGGGGOOGGGGO", "OGWGGOOGWGGO", "OGGGGOOGGGGO", ".OGGO..OGGO.", "..OO....OO.."];
+const PIX_MUSIC_OFF = ["....OOOOOOORR", "...OGGGGGGRRR", "...OGOOOORRR.", "...OGO..RRR..", "...OGO.RRR...", "...OGORRR....", ".OOOGRRR.OOGO", "OGGGRRROGGGGO", "OGWRRROOGWGGO", "OGRRRGOOGGGGO", ".RRRO..OGGO..", "RRR......OO.."];
+const PIX_FLAME = ["...O....", "..ORO...", "..ORRO.O", ".ORRYROR", "ORRYYRRO", "ORYYWYRO", "ORYWWYRO", ".OYWWYO.", "..OOOO.."];
+const PIX_PIN = ["..OOOO..", ".ORRRRO.", ".ORWRRO.", ".ORRRRO.", "..ORRO..", "...OO...", "...OO...", "....O..."];
+const PIX_HEART = [".OOO.OOO.", "OWRROORRO", "OWRRRRRRO", "ORRRRRRRO", "ORRRRRRDO", ".ORRRRDO.", "..ORRDO..", "...ODO...", "....O...."];
+const PIX_WNOTE = ["...OOOOOOO...", ".OORRRRRRROO.", "ORRWRRRRKKRRO", "ORRRRRKKKKRRO", "ORRRKKKKRRRRO", "ORRKKRRRRRRDO", ".OORRRRRRDOO.", "...OOOOOOO..."];
+const PCOL = {O: "#181622", G: "#FFC42E", W: "#FFF6E4", R: "#F0464A", D: "#A8232B", Y: "#FFC42E", K: "#181A22"};
+</script>
 <script>
 const GAME_NAME = "Staff Defender";
 const GL = {"gClef":{"d":"M376 415C374 427 376 428 382 434C398 449 419 470 438 491C522 583 572 702 572 815C572 902 548 988 507 1048C492 1070 466 1098 455 1098C441 1098 410 1072 390 1050C316 968 292 843 292 739C292 681 299 616 306 575C308 563 309 561 297 551C233 498 164 437 112 373C43 287 0 194 0 87C0 -87 119 -252 364 -252C387 -252 413 -250 433 -246C444 -244 446 -243 448 -255C460 -322 475 -409 475 -456C475 -604 375 -622 316 -622C262 -622 236 -606 236 -593C236 -586 245 -583 268 -576C299 -567 335 -540 335 -482C335 -427 300 -380 239 -380C172 -380 132 -433 132 -495C132 -560 171 -658 322 -658C389 -658 519 -628 519 -458C519 -401 501 -306 490 -244C488 -232 489 -233 503 -227C604 -187 671 -102 671 11C671 139 577 252 430 252C404 252 404 252 401 270ZM470 943C503 943 530 916 530 861C530 792 497 728 419 650C403 634 379 611 356 591C349 585 345 586 343 599C339 625 337 659 337 691C337 847 409 943 470 943ZM361 262C364 243 364 244 346 238C258 208 201 129 201 44C201 -46 248 -110 316 -133C324 -136 336 -139 343 -139C351 -139 355 -134 355 -128C355 -121 347 -118 340 -115C298 -97 268 -54 268 -8C268 49 307 92 368 109C384 113 386 112 388 101L438 -197C440 -208 439 -208 424 -211C408 -214 388 -216 368 -216C193 -216 80 -119 80 20C80 79 90 158 173 252C233 319 279 356 326 394C336 402 338 401 340 390ZM430 103C428 115 429 118 441 117C522 110 589 42 589 -46C589 -109 551 -160 495 -188C483 -194 481 -194 479 -182Z","bb":[0,-658,671,1098],"w":671},"fClef":{"d":"M252 262C78 262 0 135 0 39C0 -41 42 -110 123 -110C186 -110 229 -66 229 -4C229 60 182 100 133 100C106 100 96 93 83 93C70 93 67 101 67 111C67 151 127 224 229 224C335 224 381 120 381 -37C381 -140 359 -260 297 -356C237 -449 134 -534 10 -605C1 -610 -5 -615 -5 -623C-5 -629 -1 -635 8 -635C13 -635 19 -633 25 -630C158 -565 286 -489 392 -375C479 -281 531 -159 531 -28C531 146 425 262 252 262ZM629 180C598 180 574 156 574 125C574 94 598 70 629 70C660 70 684 94 684 125C684 156 660 180 629 180ZM630 -71C599 -71 576 -94 576 -125C576 -156 599 -179 630 -179C661 -179 684 -156 684 -125C684 -94 661 -71 630 -71Z","bb":[-5,-635,684,262],"w":684},"cClef":{"d":"M230 482C230 496 223 503 209 503H208C194 503 187 496 187 482V-482C187 -496 194 -503 208 -503H209C223 -503 230 -496 230 -482V-44C230 -36 235 -37 239 -38C265 -45 307 -71 328 -184C331 -200 337 -209 347 -209C358 -209 363 -199 368 -182C381 -138 404 -89 475 -89C540 -89 558 -153 558 -284C558 -415 535 -474 452 -474C430 -474 410 -471 394 -466C377 -461 367 -454 367 -447C367 -442 383 -436 394 -432C414 -425 434 -405 434 -367C434 -323 405 -298 366 -298C323 -298 289 -327 289 -380C289 -443 344 -506 463 -506C627 -506 699 -391 699 -287C699 -149 623 -53 490 -53C461 -53 442 -58 429 -62C424 -64 418 -65 413 -65C409 -65 404 -64 400 -61C386 -52 364 -20 364 0C364 20 386 52 400 61C404 64 409 65 413 65C418 65 424 64 429 62C442 58 461 53 490 53C623 53 699 149 699 287C699 391 627 506 463 506C344 506 289 443 289 380C289 327 323 298 366 298C405 298 434 323 434 367C434 405 414 425 394 432C383 436 367 442 367 447C367 454 377 461 394 466C410 471 430 474 452 474C535 474 558 415 558 284C558 153 540 89 475 89C404 89 381 138 368 182C363 199 358 209 347 209C337 209 331 200 328 184C307 71 265 45 239 38C235 37 230 36 230 44ZM21 503C7 503 0 496 0 482V-482C0 -496 7 -503 21 -503H107C121 -503 128 -496 128 -482V482C128 496 121 503 107 503Z","bb":[0,-506,699,506],"w":699},"whole":{"d":"M216 125C83 125 0 70 0 2C0 -65 57 -125 206 -125C370 -125 422 -68 422 2C422 73 309 125 216 125ZM111 63C122 98 159 103 190 103C259 103 314 29 314 -31C314 -38 313 -44 312 -50C307 -75 293 -92 268 -98C258 -101 247 -102 237 -102C228 -102 220 -101 211 -98C194 -93 178 -84 164 -72C156 -65 149 -58 143 -50C123 -27 108 7 108 39C108 47 109 55 111 63Z","bb":[0,-125,422,125],"w":422},"flat":{"d":"M12 -170C15 -174 18 -175 21 -175C24 -175 27 -173 27 -173C57 -156 81 -129 106 -112C195 -50 226 11 226 57C226 114 182 150 136 153C129 153 122 152 115 150C104 147 92 143 81 136C75 131 64 122 59 122C57 122 56 122 54 123C47 126 43 133 43 140C44 162 50 402 50 422C50 433 41 439 31 439C17 439 1 429 0 411C0 411 4 -160 12 -170ZM47 -81C47 -81 44 -21 44 19C44 35 45 47 46 51C50 63 76 85 90 93C99 98 108 100 116 100C126 100 135 96 141 89C151 78 157 61 157 42C157 24 152 3 140 -18C127 -42 98 -74 68 -93C64 -95 61 -96 58 -96C49 -96 47 -86 47 -81Z","bb":[0,-175,226,439],"w":226},"natural":{"d":"M141 181C139 181 138 180 137 180C137 180 73 157 47 157C41 157 37 158 37 162V329C37 336 31 341 25 341H12C5 341 0 336 0 329V-186C0 -192 3 -195 8 -195C9 -195 11 -194 12 -194C12 -194 14 -194 15 -193C29 -187 85 -163 114 -163C124 -163 131 -166 131 -174V-323C131 -330 136 -335 143 -335H156C162 -335 168 -330 168 -323V179C168 184 164 187 160 187C159 187 157 187 156 186ZM37 39C37 53 98 79 122 79C128 79 131 78 131 74V-29C131 -47 74 -70 49 -70C42 -70 37 -68 37 -64Z","bb":[0,-335,168,341],"w":168},"sharp":{"d":"M237 118C244 121 249 129 249 135V206C249 211 246 214 242 214C240 214 239 214 237 213C237 213 217 205 212 204C205 204 198 209 198 217V339C198 345 192 350 184 350C174 350 168 345 168 339V209C167 199 164 186 155 180C143 173 109 159 92 155C83 155 80 167 80 175V295C80 301 73 306 66 306C56 306 50 301 50 295V160C50 146 44 136 38 133C32 130 12 122 12 122C5 120 0 112 0 106V35C0 29 3 26 8 26C9 26 11 27 12 27C12 27 27 33 34 37C35 37 36 38 37 38C44 38 50 28 50 20V-79C50 -90 45 -99 39 -102C33 -104 12 -113 12 -113C5 -115 0 -123 0 -129V-200C0 -206 3 -209 8 -209C9 -209 11 -208 12 -208C12 -208 26 -202 35 -199C36 -198 37 -198 38 -198C45 -198 50 -209 50 -214V-337C50 -343 56 -348 63 -348C73 -348 80 -343 80 -337V-198C80 -185 85 -178 90 -176L151 -151C152 -151 154 -150 155 -150C163 -150 168 -162 168 -168V-293C168 -299 174 -304 181 -304C192 -304 198 -299 198 -293V-151C198 -143 202 -131 209 -128C216 -125 237 -117 237 -117C244 -114 249 -106 249 -100V-29C249 -24 246 -21 242 -21C240 -21 239 -21 237 -22L211 -32C205 -32 198 -26 198 -14V79C198 86 203 105 211 108ZM168 -45C162 -65 115 -85 92 -85C86 -85 81 -83 80 -80C78 -76 77 -54 77 -30C77 1 78 36 80 44C82 61 128 82 153 82C160 82 166 80 168 76C170 71 172 46 172 19C172 -8 170 -36 168 -45Z","bb":[0,-348,249,350],"w":249},"brace":{"d":"M0 500C24 463 37 435 37 397C37 330 2 251 2 175C2 121 20 48 61 1C64 -3 71 1 69 6C45 45 37 91 37 131C37 212 69 285 69 354C69 404 56 452 16 500C55 547 69 595 69 645C69 714 37 788 37 868C37 909 44 954 68 993C71 999 63 1003 60 999C19 951 2 879 2 824C2 748 37 669 37 602C37 564 24 537 0 500Z","bb":[0,-0.6326530612244898,69.35373866023978,1000.6101229340817],"w":70}};
@@ -341,6 +359,18 @@ const REDUCED = () => { try { return matchMedia("(prefers-reduced-motion: reduce
 /* ---------- GLITCH (our villain: a corrupted eighth note, pixel art) ---------- */
 const GMAP = [".........SA...", ".........SAA..", ".........S.AA.", ".........S..A.", "...OOOOO.S....", "..OBBBBBOO....", ".OBBEEEBBBO...", "OBBEEPEBXBBO..", "OBBEEEBBBXBO..", "OBMBMBMBBBBO..", ".OBMBMBMBDO...", "..ODDDDDDO....", "...O.OO.O....."];
 const GCOL = {B: "#B0FF5A", D: "#62BE32", O: "#181622", E: "#FAFAFA", P: "#181622", M: "#181622", A: "#FF5AC8", X: "#FF5AC8", S: "#62BE32"};
+/* d39: Glitch look options (?glitch=1..4; 0 = the d38 look). Same 14x13 grid. */
+const GLOOKS = {
+  1: {name: "Bandit", map: [".........SAA..", ".........SAAA.", ".........S.AA.", ".........S..A.", "...OOOOO.S....", "..OBBBBBOO....", ".OBHBBBBBBO...", "OKKKKKKKKKKO..", "OKEPKKKEPKKO..", "OBKKKKKKKKBO..", "OBBOWOWOWBBO..", ".OBDDDDDDBO...", "..OOOOOOOO...."],
+       col: {B: "#B0FF5A", D: "#62BE32", H: "#E4FFC4", O: "#181622", K: "#181622", E: "#FAFAFA", P: "#FF3B6B", W: "#FAFAFA", A: "#FF5AC8", S: "#62BE32"}},
+  2: {name: "Visor", map: [".........SAA..", ".........SAAA.", ".........S.AA.", "..O..O...S..A.", "..OOOOOO.S....", "..OBBBBBOO....", ".OBBBBBBBBO...", "OBVVVVVVVVBO..", "OBVCVVVCVVBO..", "OBBBBBBBBBBO..", "OBBOOOOOOBBO..", ".OBDDDDDDBO...", "..OOOOOOOO...."],
+       col: {B: "#9B5CFF", D: "#6A35C8", O: "#181622", V: "#3BE8FF", C: "#FAFAFA", A: "#B0FF5A", S: "#6A35C8"}},
+  3: {name: "Gremlin", map: [".........SAA..", ".........SAAA.", ".........S.AA.", ".........S..A.", "...OOOOO.S....", "..OBBBBBOO....", ".OBOOBBOOBO...", "OBBEEBBEEBBO..", "OBBEPBBPEBBO..", "OBBBBBBBBBBO..", "OBOWOWOWOWBO..", ".OBDDDDDDBO...", "..OOOOOOOO...."],
+       col: {B: "#B0FF5A", D: "#62BE32", O: "#181622", E: "#FAFAFA", P: "#FF3B6B", W: "#FAFAFA", A: "#FF5AC8", S: "#62BE32"}},
+  4: {name: "Shadow", map: [".........SAA..", ".........SAAA.", ".........S.AA.", ".........S..A.", "...LLLLL.S....", "..LBBBBBLL....", ".LBBBBBBBBL...", "LBBEEBBBEEBL..", "LBBBEBBBEBBL..", "LBBBBBBBBBBL..", "LBBBMMMMBBBL..", ".LBBBBBBBBL...", "..LLLLLLLL...."],
+       col: {B: "#2A2640", L: "#FF5AC8", E: "#B0FF5A", M: "#FF5AC8", A: "#FF5AC8", S: "#FF5AC8"}},
+};
+try { const gq = +new URLSearchParams(location.search).get("glitch"); if (GLOOKS[gq]){ GMAP.length = 0; GLOOKS[gq].map.forEach(r => GMAP.push(r)); Object.keys(GCOL).forEach(k => delete GCOL[k]); Object.assign(GCOL, GLOOKS[gq].col); } } catch(_){}
 function glitchSprite(parent, px, ghost){ const g = el("g", {class: "glitch"}, parent);
   if (ghost){ for (const [dx, c] of [[-.5, "#FF3BD0"], [.5, "#3BE8FF"]]){ const gg = el("g", {opacity: .45, transform: `translate(${dx * px},0)`}, g); GMAP.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") el("rect", {x: x * px, y: y * px, width: px, height: px, fill: c}, gg); })); } }
   const body = el("g", {}, g); GMAP.forEach((row, y) => [...row].forEach((ch, x) => { if (GCOL[ch]) el("rect", {x: x * px, y: y * px, width: px + .05, height: px + .05, fill: GCOL[ch], "data-c": ch}, body); }));
@@ -411,7 +441,7 @@ function drawSetup(){
   drawLook();
   const b = store.get("best", {})[bestKey()]; $("bestTxt").textContent = b ? `Best here: ${b.toLocaleString()}` : "No best yet for this setup";
   if (ASG){ const ai = E.instById(ASG.inst), same = ["inst", "grade", "lv", "acc", "any", "spd", "lo", "hi"].every(k => ASG[k] === cfg[k]); $("assigned").hidden = false;
-    $("assigned").innerHTML = `<b>📌 YOUR DIRECTOR SET</b><br>${ai.name} · ${ASG.grade === "custom" ? "custom range" : "Grade " + ASG.grade} · Level ${ASG.lv}${same ? "" : ` · <button class="linkbtn" id="asgBack">You changed it: go back</button>`}`;
+    $("assigned").innerHTML = `<b><i class="pxi">${pixSVG(PIX_PIN, PCOL)}</i> YOUR DIRECTOR SET</b><br>${ai.name} · ${ASG.grade === "custom" ? "custom range" : "Grade " + ASG.grade} · Level ${ASG.lv}${same ? "" : ` · <button class="linkbtn" id="asgBack">You changed it: go back</button>`}`;
     if (!same) $("asgBack").onclick = () => { Object.assign(cfg, ASG); save(); drawSetup(); }; }
   $("gIcon").innerHTML = ""; glitchSprite($("gIcon"), 1.5, true);
 }
@@ -489,8 +519,8 @@ function startLevel(n, first){ G.lv = n; G.lvRight = 0; G.seg = 0; G.segCount = 
   let c = 3; SFX.start(); const iv = setInterval(() => { c--; if (c > 0){ $("rd").textContent = c; SFX.tick(); } else { clearInterval(iv); $("ov").hidden = true; G.running = true; G.lastT = performance.now(); requestAnimationFrame(frame); } }, first ? 650 : 550); }
 function show(id){ ["setup", "game", "results"].forEach(s => $(s).hidden = s !== id); }
 function overlay(html){ $("ovBox").innerHTML = html; $("ov").hidden = false; }
-const LIFE = `<svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="8.5" ry="6" fill="#FFC42E" transform="rotate(-20 10 10)"/><ellipse cx="10" cy="10" rx="3.6" ry="2.4" fill="#181A22" transform="rotate(-50 10 10)"/></svg>`;
-function hud(){ $("hSc").textContent = G.score.toLocaleString(); $("hLv").textContent = "LV " + G.lv; const m = E.mult(G.streak); $("hMul").textContent = G.streak >= 5 ? `x${m}` : G.streak ? `${G.streak}🔥` : "";
+const LIFE_KIND = (new URLSearchParams(location.search).get("lives") === "notes") ? "notes" : "hearts"; const LIFE = LIFE_KIND === "notes" ? pixSVG(PIX_WNOTE, PCOL) : pixSVG(PIX_HEART, PCOL);
+function hud(){ $("hSc").textContent = G.score.toLocaleString(); $("hLv").textContent = "LV " + G.lv; const m = E.mult(G.streak); $("hMul").innerHTML = G.streak >= 5 ? `x${m}` : G.streak ? `${G.streak}<i class="pxi">${pixSVG(PIX_FLAME, PCOL)}</i>` : "";
   $("lives").innerHTML = `<small>LIVES</small>` + [0, 1, 2].map(i => LIFE.replace("<svg", `<svg class="${i < G.lives ? "" : "gone"}"`)).join("");
   $("iL").innerHTML = `<b>${E.LEVELS[G.lv - 1].name}</b> ${G.lvRight}/${E.LEVELS[G.lv - 1].clear}`; $("iR").innerHTML = SC && (SC.key || (cfg.acc && E.LEVELS[G.lv - 1].keys)) ? "Key: " + E.keyName(SC.key) : (cfg.clef === "grand" ? "Grand staff" : E.CLEFS[cfg.clef].name + " clef"); }
 function accMode(){ const L = E.LEVELS[G.lv - 1]; return cfg.acc && !!L.accs; }
@@ -639,55 +669,76 @@ window.CK = {E, cfg, G, staticRender(c, names, key = 0){ Object.assign(cfg, c); 
 
 </script>
 
-<style>.pz.mus{min-width:44px;min-height:44px;font-size:18px;line-height:1;margin-right:6px}.pz.mus[aria-pressed=false]{opacity:.4;filter:grayscale(1)}</style>
+<style>.pz.mus{min-width:48px;min-height:44px;padding:0 8px;margin-right:6px;background:#2C2F3D;box-shadow:inset 0 0 0 2px #FFC42E}.pz.mus svg{width:28px;height:28px}.pz.mus[aria-pressed=false]{box-shadow:inset 0 0 0 2px #5A5E70}.pz.mus[aria-pressed=false] svg{opacity:.85}</style>
 <script>/* 2 Dec PM: BGM (Tyler: background music on by default, arcade/boss style, changes by level, more intense as the tempo rises, off switch) */
 const BGM = (() => {
-  const ROOT = [45, 43, 41, 38, 40, 42, 45];            /* bass root per level (A, G, F, D, E, F#, A boss) */
-  const PROG = [[0, 8, 3, 10], [0, 5, 8, 7], [0, 10, 8, 10], [0, 3, 8, 7], [0, 8, 5, 7], [0, 5, 10, 3]], BOSS = [0, 0, 8, 7];
-  const QUAL = {0: [0, 3, 7], 3: [0, 4, 7], 5: [0, 3, 7], 7: [0, 4, 7], 8: [0, 4, 7], 10: [0, 4, 7]};  /* i, III, iv, V (major in boss), VI, VII */
-  let bus = null, duck = null, noise = null, next = 0, step = 0, iv = 0, on = false;
+  /* d39: key-matched battle-arcade music. Every pitch is diatonic to the CONCERT key of the notes on screen. */
+  const MAJ = [0, 2, 4, 5, 7, 9, 11];
+  /* chord roots as scale degrees (0 = I). 5 = vi = the relative minor (battle mode). */
+  const PROG = [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [5, 4, 3, 4], [5, 3, 4, 5], [5, 5, 3, 4], [5, 3, 1, 4]];
+  const n_ = null, MEL = [[0, n_, n_, 0, 2, n_, 4, n_, 7, n_, n_, 6, 4, n_, n_, n_], [4, n_, n_, 2, 4, n_, 5, n_, 4, n_, 2, n_, 0, n_, n_, n_],
+                          [7, n_, 6, n_, 4, n_, 2, 4, n_, n_, 4, n_, 2, n_, 1, n_], [0, n_, 2, n_, 4, n_, 7, n_, 9, n_, n_, 7, n_, n_, n_, n_]];
+  let bus = null, duck = null, noise = null, next = 0, step = 0, iv = 0, on = false, lastKey = null;
   const hzM = m => 440 * Math.pow(2, (m - 69) / 12);
   function want(){ try { return !!(cfg.sound && cfg.music && G && G.running && !G.paused && !document.hidden && !$("game").hidden); } catch(_){ return false; } }
-  function bpm(){ const T = (G && G.T) || 8; return Math.max(88, Math.min(176, Math.round(92 + (8 - T) * 14))); }
-  function tier(){ const lv = (G && G.lv) || 1, b = bpm(); return lv >= 7 ? 4 : Math.min(3, (lv >= 5 ? 2 : lv >= 3 ? 1 : 0) + (b >= 140 ? 1 : 0)); }
+  function bpm(){ const T = (G && G.T) || 8, lv = (G && G.lv) || 1; return Math.max(112, Math.min(184, Math.round(116 + (8 - T) * 14 + (lv >= 7 ? 12 : 0)))); }
+  function lvl(){ return Math.max(1, Math.min(7, (G && G.lv) || 1)); }
+  function tier(){ return lvl(); }                       /* one new layer per level */
+  /* concert tonic pitch class of the key on screen */
+  function tonicPC(){ try { const inst = E.instById(cfg.inst) || {trans: 0}, f = (SC && typeof SC.key === "number") ? SC.key : 0;
+    return ((((f * 7) % 12) + 12 + (inst.trans % 12) + 12) % 12); } catch(_){ return 10; } }
+  /* MIDI of scale degree d (any integer) with the tonic placed at MIDI base + pc */
+  function deg(base, d){ const o = Math.floor(d / 7), k = ((d % 7) + 7) % 7; return base + MAJ[k] + 12 * o; }
   function init(c){ if (bus) return; bus = c.createGain(); bus.gain.value = .55; duck = c.createGain(); duck.gain.value = 1; bus.connect(duck); duck.connect(c.destination);
     noise = c.createBuffer(1, c.sampleRate * .5, c.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
   function osc(c, t, f, d, type, v){ const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .005); g.gain.exponentialRampToValueAtTime(.0005, t + d); o.connect(g); g.connect(bus); o.start(t); o.stop(t + d + .02); }
-  function kick(c, t, v){ const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .12);
+  function kick(c, t, v){ const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .12);
     g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g); g.connect(bus); o.start(t); o.stop(t + .18); }
   function hit(c, t, d, v, type, f){ const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = noise; fl.type = type; fl.frequency.value = f;
     g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(fl); fl.connect(g); g.connect(bus); s.start(t, Math.random() * .3); s.stop(t + d + .02); }
   function play(c, t, st, sp){                          /* one 16th step; st = 0..63 (4 bars) */
-    const lv = (G && G.lv) || 1, tr = tier(), boss = tr === 4, prog = boss ? BOSS : PROG[(lv - 1) % PROG.length];
-    const bar = Math.floor(st / 16) % 4, s16 = st % 16, deg = prog[bar], root = ROOT[(lv - 1) % ROOT.length] + deg, q = boss && deg === 7 ? [0, 4, 7] : (QUAL[deg] || [0, 3, 7]);
-    /* bass: 8ths (root / octave / fifth); boss = driving saw 8ths */
-    if (s16 % 2 === 0){ const pat = [0, 0, 12, 0, 7, 0, 12, 7], n = root + pat[s16 / 2]; osc(c, t, hzM(n), sp * 1.7, boss ? "sawtooth" : "triangle", boss ? .07 : .16); }
-    /* drums */
-    if (boss ? s16 % 4 === 0 : (s16 === 0 || s16 === 8 || (tr >= 2 && s16 === 10))) kick(c, t, .5);
-    if (tr >= 1 && (s16 === 4 || s16 === 12)) hit(c, t, .12, .18, "bandpass", 1800);
-    if (boss && s16 === 14 && bar === 3) hit(c, t, .1, .14, "bandpass", 2200);
-    if (tr >= 1 && (tr >= 3 ? true : s16 % 2 === 0)) hit(c, t, .03, tr >= 3 ? .05 : .06, "highpass", 7000);
-    /* lead arpeggio (square, quiet), 2 octaves up: tier 2+ = 8ths, tier 3+ = 16ths; boss adds the octave */
-    if (tr >= 2 && (tr >= 3 || s16 % 2 === 0)){ const a = [0, 1, 2, 1, 0, 2, 1, 2][(s16 >> (tr >= 3 ? 0 : 1)) % 8], n = root + 24 + q[a] + (boss && s16 >= 8 ? 12 : 0); osc(c, t, hzM(n), sp * .9, "square", .022); }
-    /* level 1-2: a soft pulse chord on beat 1 so it isn't just bass */
-    if (tr === 0 && s16 === 0) q.forEach(x => osc(c, t, hzM(root + 24 + x), sp * 6, "square", .012));
+    const L = tier(), boss = L >= 7, prog = PROG[L - 1], pc = tonicPC();
+    const bar = Math.floor(st / 16) % 4, s16 = st % 16, r = prog[bar];
+    const bassBase = 36 + pc, hiBase = 60 + pc;          /* bass C2..B2, upper parts C4..B4 */
+    const triad = [r, r + 2, r + 4];
+    /* L1 bass: 8ths root/octave/fifth (diatonic fifth); L6+ pumping 16ths; L7 saw */
+    const bassPat = [0, 0, 7, 0, 4, 0, 7, 4];
+    if (L >= 6 || s16 % 2 === 0){ const k = L >= 6 ? s16 % 8 : (s16 / 2) % 8, dd = r + (bassPat[k] === 7 ? 7 : bassPat[k] === 4 ? 4 : 0);
+      osc(c, t, hzM(deg(bassBase, dd)), sp * (L >= 6 ? .9 : 1.7), boss ? "sawtooth" : "triangle", boss ? .06 : L >= 6 ? .13 : .16); }
+    /* L1 kick (1 + 3); L4+ adds the push on the "and" of 2; L7 four-on-the-floor */
+    if (boss ? s16 % 4 === 0 : (s16 === 0 || s16 === 8 || (L >= 4 && s16 === 6))) kick(c, t, .5);
+    /* L1 chord stab on beat 1 (square, soft) */
+    if (s16 === 0) triad.forEach(d => osc(c, t, hzM(deg(hiBase - 12, d)), sp * 5, "square", .014));
+    /* L2 snare backbeat; L6+ ghost notes; L7 roll into every 4th bar */
+    if (L >= 2 && (s16 === 4 || s16 === 12)) hit(c, t, .13, .2, "bandpass", 1800);
+    if (L >= 6 && (s16 === 7 || s16 === 15)) hit(c, t, .05, .06, "bandpass", 2000);
+    if (L >= 5 && bar === 3 && s16 >= 12) hit(c, t, .07, .09 + (s16 - 12) * .03, "bandpass", 2100);
+    /* L3 closed hats (8ths), L6+ 16ths */
+    if (L >= 3 && (L >= 6 || s16 % 2 === 0)) hit(c, t, .03, .055, "highpass", 7500);
+    /* L6+ crash on bar 1 */
+    if (L >= 6 && st === 0) hit(c, t, .9, .09, "highpass", 5000);
+    /* L4 arpeggio (square, quiet): 8ths, L7 16ths, chord tones only */
+    if (L >= 4 && (boss || s16 % 2 === 0)){ const a = [0, 1, 2, 1, 2, 0, 1, 2][(s16 >> (boss ? 0 : 1)) % 8]; osc(c, t, hzM(deg(hiBase, triad[a])), sp * .9, "square", .02); }
+    /* L5 heroic lead (diatonic degrees from the chord root); L7 an octave up */
+    if (L >= 5){ const m = MEL[bar % MEL.length][s16]; if (m !== null){ osc(c, t, hzM(deg(hiBase + (boss ? 12 : 0), r + m)), sp * 1.8, "square", .028); } }
   }
   function tick(){ const w = want(); if (!w){ on = false; return; } const c = ac(); if (!c) return; init(c);
-    if (!on){ on = true; next = c.currentTime + .08; step = 0; }
+    const k = (SC && typeof SC.key === "number") ? SC.key : 0;
+    if (!on || k !== lastKey){ if (on && lastKey !== null) hit(c, c.currentTime + .02, .8, .08, "highpass", 5000); on = true; lastKey = k; next = c.currentTime + .08; step = 0; }
     const sp = 60 / bpm() / 4; while (next < c.currentTime + .14){ try { play(c, next, step, sp); } catch(_){} next += sp; step = (step + 1) % 64; } }
   function start(){ if (!iv) iv = setInterval(tick, 25); }
   function duckFor(sec){ try { const c = ac(); if (!c || !duck) return; const t = c.currentTime; duck.gain.cancelScheduledValues(t); duck.gain.setTargetAtTime(.25, t, .01); duck.gain.setTargetAtTime(1, t + sec, .08); } catch(_){} }
-  return {start, duckFor, bpm, tier, get playing(){ return on; }};
+  return {start, duckFor, bpm, tier, tonicPC, _play: play, get playing(){ return on; }};
 })();
 (() => {
   /* duck the music under each note's real pitch (ear training stays clear) */
   try { const r = SFX.right; SFX.right = function(...a){ BGM.duckFor(.45); return r.apply(this, a); }; } catch(_){}
-  const b = $("musBtn"), paint = () => { b.setAttribute("aria-pressed", String(!!cfg.music)); b.title = cfg.music ? "Music ON (M to turn off)" : "Music OFF (M to turn on)"; };
+  const b = $("musBtn"), paint = () => { b.innerHTML = pixSVG(cfg.music ? PIX_MUSIC : PIX_MUSIC_OFF, PCOL); b.setAttribute("aria-pressed", String(!!cfg.music)); b.title = cfg.music ? "Music ON (M to turn off)" : "Music OFF (M to turn on)"; };
   b.onclick = e => { e.stopPropagation(); cfg.music = !cfg.music; save(); paint(); b.blur(); };
   document.addEventListener("keydown", e => { if ((e.key === "m" || e.key === "M") && !$("game").hidden && !e.metaKey && !e.ctrlKey){ cfg.music = !cfg.music; save(); paint(); } });
   if (cfg.music === undefined){ cfg.music = true; }
-  paint(); BGM.start();
+  paint(); BGM.start(); try { $("pinIco").innerHTML = pixSVG(PIX_PIN, PCOL); } catch(_){}
 })();
 </script>
 </body>
