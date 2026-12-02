@@ -1,25 +1,19 @@
 <!doctype html>
 <!--
-  Bandcade privacy page (beta, v3.46). Served at /beta/privacy/ now, /privacy/ after Tyler promotes.
-  Every statement was checked against the v3.45b source (sb.js, usage.js, practice.js, ui.js, supabase_*.sql) on 1 Dec 2026. Not legal advice.
-  OPEN ITEMS (kept out of the visible text on purpose):
-  [DECIDE] Retention: nothing deletes class-board scores, hidden names, teacher PIN rows or feedback/error reports automatically. The page says "kept until a teacher asks us to remove them or we remove them". If you pick a period (e.g. 12 months), add a scheduled delete in Supabase FIRST, then change the text.
-  [DECIDE] The draft's "remove the Practice feedback box for students": Practice has NO feedback box (only a mailto link on the menu screen). Only Live (the teacher's screen) has one. Nothing to remove; the page says so.
-  [DONE run 9] error reports no longer send location.search and strip "?..." from error text. [DECIDE] Error reports are still sent even with Do Not Track / GPC / "don't count" on, and include the page address WITH its query string (an assign link ?c=CLASSCODE or a remote ?remote=CODE can end up in a report). Consider dropping location.search in sb.js reportErr() and/or honouring DNT; the page describes the current behaviour honestly.
-  [DECIDE] Scores and nicknames in public.scores are readable by anyone with the publishable key (anon select), not only by people who know the class code. The page says so in plain words. Option: an RPC that only returns one class at a time.
-  [CHECK] Supabase project region: unknown, so left out of the text.
-  [CHECK] The original public.scores and public.feedback table definitions are not in the repo (only later ALTERs): confirm there is no extra column (e.g. created_at, ip) beyond cls, nick, game, lv, score, day, first, v / app, message, contact, page.
-  [CHECK] /teachers/ currently 404s on the live site; /beta/teachers/ loads Google Fonts (fonts.googleapis.com / fonts.gstatic.com). The page says the teacher page loads Google Fonts; remove that sentence if the fonts are self-hosted.
-  PROMOTE: remove <meta name="robots" content="noindex"> when this moves to /privacy/.
+  Bandcade privacy page, privacy review 2 Dec 2026 (v3.49b). Every line checked against the r13 source (sb.js, usage.js, practice.js, ui.js, supabase_*.sql incl.
+  supabase_privacy.sql + supabase_privacy_lock.sql) and the live /teachers page. Not legal advice.
+  PUBLISH ONLY AFTER supabase_privacy.sql (retention + class-board RPC) AND supabase_privacy_lock.sql (no direct reads, one-word rule) have run,
+  else lines 1 (class-code-only reading, one-word), the retention table and "deleted every 1 August" are not yet true. Replace [PUBLISH DATE].
+  OPEN (lawyer / Tyler): COPPA 312.4(d) asks for the operator's name, address and phone: Tyler chose "Bandcade + email" for now (2 Dec). Supabase region [CHECK].
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandcade privacy</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="What Bandcade Live and Bandcade Practice keep, what stays on your device, and what we never do. Plain English.">
+<meta name="description" content="What Bandcade Live and Bandcade Practice keep, for how long, what stays on your device, and what we never do. Plain English.">
 <style>
 :root{color-scheme:dark;--bg:#181A22;--panel:#22242E;--ink:#FFF6E4;--muted:#AEB3C8;--gold:#FFC42E;--link:#FFC42E;--line:#3A3D4C;--chip:#2C2E3A}
 @media (prefers-color-scheme: light){:root{color-scheme:light;--bg:#EFE9DC;--panel:#FFFFFF;--ink:#1B1D26;--muted:#555A6B;--gold:#FFC42E;--link:#8A4B00;--line:#D6CDB8;--chip:#F6F1E6}}
@@ -46,92 +40,124 @@ a{color:var(--link);text-underline-offset:2px}
 .opt input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold)}
 #optOut{margin:6px 0 0;font-size:15px}
 footer{margin-top:34px;padding-top:14px;border-top:2px solid var(--line);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 12px}th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.short li{margin:2px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="../live/" aria-label="Bandcade Live">BAND<b>CADE</b></a><span class="beta">Beta</span></header>
+<header><a class="logo" href="../live/" aria-label="Bandcade Live">BAND<b>CADE</b></a></header>
 <main>
 <h1>Bandcade privacy</h1>
-<p class="lead">Plain English. Bandcade Live and Bandcade Practice are free music-reading games made by a band director. You don't need an account to play, and we never ask for your real name.</p>
+<p class="lead">Bandcade Live (for the band room screen) and Bandcade Practice (for students' phones) are free music-reading games made by a band director. Bandcade Practice is made for band students, <b>including children under 13</b>. No accounts, no real names, no ads, no cookies of ours.</p>
+
+<div class="card"><b>In short</b>
+<ul class="short">
+<li>Nothing about a student leaves the phone unless they type a <b>class code</b> (class board) or tap <b>Post to the World board</b>.</li>
+<li>Class boards hold a <b>one-word nickname</b> (never a real name) and scores. You need the class code to see them.</li>
+<li>Scores are deleted every <b>1 August</b> (end of the school year). Error reports and feedback after <b>90 days</b>.</li>
+<li>We never sell data, show ads, track for advertising, build profiles or use student data to train AI.</li>
+<li>Parents and teachers can ask us to see or delete anything: <a href="mailto:bandcade@gmail.com?subject=Bandcade%20privacy">bandcade@gmail.com</a>.</li>
+</ul></div>
+
+<h2>Who runs Bandcade</h2>
+<p>Bandcade is run by a band director in New York. Contact: <a href="mailto:bandcade@gmail.com?subject=Bandcade%20privacy">bandcade@gmail.com</a>.</p>
 
 <h2>What goes online, and what we keep</h2>
 
-<h3>1. Class leaderboards (only if you type a class code)</h3>
-<p>In Bandcade Practice, if you type the class code your teacher gave you, each finished game sends: your <b>nickname</b>, the <b>class code</b>, the <b>game</b>, the <b>level</b> and your <b>score</b>. For the Daily Challenge it also sends whether it was your first try that day and which scoring version was used. The database adds the date.</p>
+<h3>1. Class boards (only if a student types a class code)</h3>
+<p>With a class code, each finished game in Practice sends: the <b>nickname</b>, the <b>class code</b>, the <b>game</b>, the <b>level</b> and the <b>score</b>. For the Daily Challenge it also sends whether it was the first try that day and which scoring version was used. The database adds the date.</p>
 <ul>
-<li>No class code: your scores never leave your phone.</li>
-<li>Scores from microphone mode are never sent.</li>
-<li>Use a nickname, not your real name (2 to 14 letters or numbers; rude nicknames are blocked).</li>
-<li>Class boards are public, like a scoreboard on the wall: anyone with the class code can see the nicknames and scores, and the score list can be read by anyone through the game's public database key. Practice's "How you compare" box uses all posted scores for the same game and level, but only shows ranks and averages, not other players' nicknames.</li>
-<li>How long: scores are kept until a teacher asks us to remove them or we remove them. Nothing deletes them automatically yet.</li>
+<li>No class code: scores never leave the phone. Microphone-mode scores are never sent.</li>
+<li>Nicknames must be <b>one word</b> (2 to 14 letters or numbers), so a first and last name can't be posted. Rude nicknames are blocked, and the app asks students not to use their real name.</li>
+<li>Only someone who has the class code can see that class's board. The "How you compare" box shows ranks and averages only: no other player's nickname or class.</li>
+<li>Deleted every 1 August (everything from the school year before).</li>
 </ul>
 
-<h3>2. The World board (only if you tap "Post to the World board")</h3>
-<p>Bandcade Practice can post a score to a public World board. It never uses the nickname you typed or your class code. Instead the app makes up a name from a list of words (for example "Rapid Tuba 417"); you can pick another made-up name, but you can't type one. A post sends: that made-up name, the game, the level, the score, your accuracy, the tempo, the date, whether it was your first try at the Daily that day, whether it was played in a special mode, and the scoring version.</p>
+<h3>2. The World board (only if a student taps "Post to the World board")</h3>
+<p>The World board never uses the typed nickname or the class code. The app makes up a name from a word list (for example "Rapid Tuba 417"); students can roll another, but can't type one. A post sends that made-up name, the game, the level, the score, the accuracy, the tempo, the date, the difficulty (Normal, Hard or Expert), whether it was the first Daily try that day, and the scoring version.</p>
 <ul>
-<li>Nothing is posted unless you tap the button. Scores from microphone mode are not offered.</li>
-<li>Anyone can see the World board: it shows the made-up name, the score, the first-try star and the date.</li>
-<li>We can hide any entry. How long: kept until we remove it. Nothing deletes it automatically yet.</li>
+<li>Anyone can see the World board: made-up name, score, first-try star and date.</li>
+<li>We can hide any entry. Deleted every 1 August.</li>
 </ul>
 
 <h3>3. Teacher moderation</h3>
-<p>If a teacher protects a class board with a PIN, we store the class code and a scrambled (hashed) form of the PIN, never the PIN itself. When a teacher hides a nickname, we store the class code and that nickname so the board can leave it out. Hiding does not delete the scores: email us to have them deleted.</p>
+<p>A teacher can protect a class board with a PIN. We store the class code and a scrambled (hashed) form of the PIN, never the PIN itself. When a teacher hides a nickname, we store the class code and that nickname so the board leaves it out (deleted every 1 August). Hiding doesn't delete scores: email us to delete them.</p>
 
 <h3>4. Phone buzzers and the phone remote</h3>
-<p>When students use their phones as buzzers, each phone sends its nickname, its team, each buzz and a random temporary code for that phone to the band-room screen, and the screen sends back the game state and team names. The teacher's phone remote works the same way (button presses and what's on the screen). These messages pass straight through our database provider's live connection and are not saved in our database.</p>
+<p>When students use phones as buzzers, each phone sends its nickname, its team, each buzz and a random temporary code for that phone to the band-room screen; the teacher's phone remote sends button presses. These messages pass straight through our database provider's live connection and are <b>not saved</b>.</p>
 
 <h3>5. Anonymous usage counts</h3>
-<p>To see which games and levels get used, the games send: what happened (for example "page opened", "game started", "game finished"), which game, the level number, the kind of screen (phone, tablet, computer or projector), Live or Practice, the main site or beta, and the app version.</p>
-<ul>
-<li>Never sent with them: nickname, class code, anything you type, cookies, device IDs or the browser's user agent.</li>
-<li>We keep them only as daily totals (for example "Tuesday: 41 Speed Run games at level 3 on phones"), not one record per visit or per person.</li>
-<li>Nothing is counted when your browser sends Do Not Track or Global Privacy Control, in automated test browsers, on copies of the games outside playbandcade.github.io, or in a browser where counting is switched off:</li>
-</ul>
+<p>To see which games and levels get used, the games send: what happened (for example "game started"), which game, the level number, the kind of screen (phone, tablet, computer or projector), Live or Practice, main site or beta, and the app version. Never a nickname, class code, typed text, cookie, device ID or user-agent string. We keep only <b>daily totals</b> (for example "Tuesday: 41 Speed Runs at level 3 on phones"), for up to 25 months.</p>
+<p>Nothing is counted when the browser sends Do Not Track or Global Privacy Control, or when counting is switched off here:</p>
 <div class="card">
 <label class="opt"><input type="checkbox" id="nocount"> Don't count this browser</label>
 <p id="optOut" class="muted" aria-live="polite">This switch works on this device and browser only, for both Bandcade Live and Bandcade Practice.</p>
 </div>
 
 <h3>6. Automatic error reports</h3>
-<p>If a page in Live or Practice breaks, it sends one report per visit so we can fix the bug: the error messages, which app, the page address (without anything after the "?", so class codes and room codes in links are not sent) and the browser and device type (user agent). No nickname or scores. Error reports are sent even when usage counting is off. They are kept until we delete them.</p>
+<p>If a page breaks, it sends one report per visit so we can fix the bug: the error messages, which app, the page address (without anything after the "?", so class codes and room codes are not sent) and the browser family and system (for example "Safari 18 · iOS"). No nickname, scores or full browser string. Deleted after 90 days.</p>
 
-<h3>7. The feedback box (Bandcade Live)</h3>
-<p>The 💬 Feedback box on the Live teacher screen sends your message, an email address only if you choose to add one for a reply, and which level and game were on screen. Please don't type students' names or other personal details. Bandcade Practice has no feedback box; its email link just opens your own email app. Feedback is kept until we delete it.</p>
+<h3>7. The feedback box (Bandcade Live, the teacher's screen)</h3>
+<p>The 💬 Feedback box sends the message, an email address only if you add one for a reply, and which level and game were on screen. Please don't type students' names. Deleted after 90 days. Bandcade Practice has no feedback box; it asks students to have a grown-up email us.</p>
 
-<h2>What stays on your device and is never sent</h2>
+<h2>What stays on the device and is never sent</h2>
 <ul>
-<li><b>Practice:</b> your progress, streaks, personal bests, settings, and your nickname and class code (these two are only sent with scores, as above).</li>
-<li><b>Live:</b> your settings, the class names you type, class progress and team names (team names go to students' buzzer phones only while buzzers are on).</li>
-<li><b>Microphone mode (beta, Practice):</b> the mic is only used after you switch it on and allow it. Your phone measures how loud the sound is to find when each note starts and stops. No sound is recorded, saved or uploaded.</li>
+<li>Practice: progress, streaks, personal bests, settings, and the nickname and class code (sent only with scores, as above).</li>
+<li>Live: settings, the class names you type, class progress and team names (team names go to buzzer phones only while buzzers are on).</li>
+<li>Microphone mode (beta, Practice): the mic is used only after the student switches it on and the browser asks permission. The phone measures loudness to find when notes start and stop. <b>No sound is recorded, saved or uploaded</b>, and no voice or audio file is ever collected.</li>
 </ul>
-<p class="muted">Clearing your browser's site data erases all of this. We don't use cookies.</p>
+<p>Clearing the browser's site data erases all of this.</p>
 
-<h2>Where the data lives</h2>
-<p>Class boards, the World board, moderation, feedback, error reports and usage totals are stored with <b>Supabase</b>, our database provider. Like most online services, Supabase keeps standard server request logs for a short time for security and operations; these can include IP addresses and browser type. The website itself is hosted on <b>GitHub Pages</b>, which, like any web host, can log visitors' IP addresses.</p>
-
-<h2>Other services we link to</h2>
+<h2>Internet addresses and the services Bandcade uses</h2>
+<p>Like every website, Bandcade can't work without devices' internet (IP) addresses. Two services see them:</p>
 <ul>
-<li>The free teacher pack sign-up is handled by <b>Kit</b> (bandcade.kit.com), a separate email service with its own privacy policy. You only give them your email if you choose to sign up there.</li>
-<li>Our teacher page (/teachers/) loads its fonts from <b>Google Fonts</b>, so Google receives your IP address and browser type when you open that page. The games themselves and this page load nothing from Google or any other outside site.</li>
-<li>Our videos on YouTube, TikTok and Instagram are covered by those platforms' own policies.</li>
+<li><b>Supabase</b> (our database: class boards, World board, moderation, feedback, error reports, usage totals). Its request logs include the IP address and browser type and are kept for <b>1 day</b> on our plan. Its network may set a short-lived security cookie to block bots.</li>
+<li><b>GitHub Pages</b> (hosts the website). GitHub logs visitors' IP addresses for security.</li>
 </ul>
+<p>We use IP addresses and these logs only to run, fix and protect Bandcade: never to identify, contact or track anyone, build profiles, or advertise. We store no IP address in our own tables.</p>
+<p>Teachers only: the free teacher pack sign-up on our <a href="../teachers/">teacher page</a> is run by <b>Kit</b> (bandcade.kit.com), a separate email service with its own privacy policy. It is for adults; students are never asked for an email address. Our videos on YouTube and TikTok are covered by those platforms' own policies. The games and this page load nothing from Google or any other outside site.</p>
+
+<h2>How long we keep things</h2>
+<table>
+<tr><th>What</th><th>Why we keep it</th><th>Deleted</th></tr>
+<tr><td>Class-board nicknames + scores</td><td>To show the class board</td><td>Every 1 August</td></tr>
+<tr><td>World board made-up names + scores</td><td>To show the World board</td><td>Every 1 August</td></tr>
+<tr><td>Names a teacher hid</td><td>To keep them off the board</td><td>Every 1 August</td></tr>
+<tr><td>Error reports, feedback</td><td>To fix bugs and answer teachers</td><td>After 90 days</td></tr>
+<tr><td>Usage daily totals (no personal information)</td><td>To see what gets used</td><td>After 25 months</td></tr>
+<tr><td>Class code + hashed teacher PIN (no student data)</td><td>So the teacher keeps the board</td><td>On request</td></tr>
+<tr><td>Supabase request logs (IP address)</td><td>Security and keeping the site running</td><td>After 1 day</td></tr>
+</table>
+<p>Deletion runs automatically in the database. Anything can be deleted sooner on request.</p>
+
+<h2>Parents</h2>
+<p>A student can use every game without sending anything: just don't type a class code or post to the World board. You can ask us at any time to <b>show you</b> what we hold for your child, <b>delete</b> it, or <b>stop</b> any further collection. Email <a href="mailto:bandcade@gmail.com?subject=Bandcade%20privacy%20request">bandcade@gmail.com</a> with the class code and nickname (or the World board name). We'll check the request with you or the teacher before sharing anything.</p>
+
+<h2>Schools and teachers</h2>
+<ul>
+<li>Class boards are for school music practice at a teacher's direction. We use student information only to run the games for the class.</li>
+<li>We don't sell, rent or share student information, show ads, build profiles, or use it to train AI.</li>
+<li>Deletion on request: email us the class code and we delete that class's board (scores, hidden names, PIN) at any time.</li>
+<li>Happy to fill in your district's privacy questionnaire: email us.</li>
+</ul>
+
+<h2>Security</h2>
+<p>The public key in the games can only add new scores, messages and counts, and call checked database functions; it can't read, change or delete stored rows directly. Teacher and admin PINs are stored hashed (admin PINs lock after repeated wrong tries). World board posts and usage counts are rate-limited. If we ever learn that student information was exposed, we'll tell the affected teachers and update this page as soon as we can.</p>
 
 <h2>What we never do</h2>
 <ul class="never">
-<li>Sell data.</li>
+<li>Sell or rent data.</li>
 <li>Show ads or use advertising trackers.</li>
-<li>Ask students for email addresses, phone numbers or real names.</li>
+<li>Ask students for real names, email addresses or phone numbers.</li>
+<li>Record or upload sound from the microphone.</li>
 </ul>
-
-<h2>Teachers and families</h2>
-<p>Teachers can hide a nickname from their class board with the class PIN. To have a class board, any entry or any feedback deleted, or to ask what we hold for a class code, email <a href="mailto:bandcade@gmail.com?subject=Bandcade%20privacy">bandcade@gmail.com</a>.</p>
 <p>If we change what Bandcade collects, we'll update this page and the date below first.</p>
 </main>
 <footer>
 <p>Contact: <a href="mailto:bandcade@gmail.com?subject=Bandcade%20privacy">bandcade@gmail.com</a></p>
-<p class="muted">Last updated: 1 December 2026</p>
-<p><a href="../live/">Bandcade Live</a> · <a href="../practice/">Bandcade Practice</a></p>
+<p class="muted">Last updated: [PUBLISH DATE]</p>
+<p><a href="../live/">Bandcade Live</a> · <a href="../practice/">Bandcade Practice</a> · <a href="../teachers/">For teachers</a></p>
 </footer>
 </div>
 <script>
