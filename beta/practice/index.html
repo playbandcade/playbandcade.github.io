@@ -438,6 +438,17 @@ html.bcp-on,html.bcp-on body{overflow:hidden}
 @media(max-width:420px){#bcpL .bl-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}#bcpL .bl-names{grid-template-columns:minmax(0,1fr)}}
 
 </style>
+<style>
+/* d46: plain how-to line, MY PHONE tag, centred NEW PLAYER, own-phone question */
+#bcpL .bl-how{background:rgba(255,196,46,.1);border:2px solid #FFC42E;border-radius:12px;padding:10px 12px;margin:8px 0 6px;line-height:1.45}
+#bcpL .bl-mine{font:400 8px/1.6 PS2,"Press Start 2P",monospace;letter-spacing:.12em;word-spacing:.3em;color:#181A22;background:#7BD88F;border-radius:6px;padding:3px 6px;align-self:flex-start}
+#bcpL .bl-new{text-align:center!important;align-items:center!important;justify-content:center!important}#bcpL .bl-new>span{display:block;width:100%;text-align:center}
+#bcpL .bl-ctr>.bl-tag,#bcpL .bl-ctr>h1,#bcpL .bl-ctr>p{text-align:center}
+#bcpL .bl-col{display:flex;flex-direction:column;gap:10px;margin:14px auto 6px;max-width:320px}#bcpL .bl-col button{min-height:52px}
+#bcpL .bl-own-big{display:flex;gap:10px;align-items:center;background:#2B2F3B;border-radius:12px;padding:10px 12px;margin-top:14px}#bcpL .bl-own-big input{width:24px;height:24px;flex:none}
+#bcpL .bl-own-big span{display:grid;gap:2px}#bcpL .bl-own-big small{color:#B9B3C9;font-size:13px}
+.bcp-k{text-align:center}
+</style>
 </head>
 <body>
 <script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
@@ -459,30 +470,30 @@ html.bcp-on,html.bcp-on body{overflow:hidden}
     screen:["bbbbbbbb","bwwwwwwb","bwwwwwwb","bwwwwwwb","bbbbbbbb","...ss...","..ssss..","........"],
     speaker:["...x..x.","..xx...x","xxxx.x.x","xxxx.x.x","xxxx.x.x","..xx...x","...x..x.","........"],
     mute:["...x....","..xx....","xxxx.c.c","xxxx..c.","xxxx.c.c","..xx....","...x....","........"],
-    note:["..xxxxxx","..xxxxxx","..x....x","..x....x","..x....x","xxx..xxx","xxx..xxx","........"],
+    note:["................", "......xxxxxxxxxx", "......xxxxxxxxxx", "......x........x", "......x........x", "......x........x", "......x........x", "......x........x", "......x........x", "...xxxx.....xxxx", ".xxxxxx...xxxxxx", "xxxxxxx..xxxxxxx", "xxxxxx...xxxxxx.", ".xxxx.....xxxx..", "................", "................"],
     people:[".gg..cc.",".gg..cc.","........","gggg.ccc","gggg.ccc","gggg.ccc","........","........"],
-    bell:["...gg...","..gggg..","..gggg..",".gggggg.",".gggggg.","gggggggg","...oo...","........"],
+    bell:[".......kk.......", "......kggk......", ".....kgggok.....", "....kgwgggok....", "....kgwgggok....", "...kgwggggook...", "...kgwggggook...", "...kggggggook...", "..kgwggggggook..", "..kggggggggook..", ".kggggggggggook.", "kkkkkkkkkkkkkkkk", "kooooooooooooook", ".kkkkkkkkkkkkkk.", "......kggk......", ".......kk......."],
     palette:[".wwwww..","wwcwwbw.","wwwwwwww","wnwwkkw.","wwwwk...",".wwgwww.","..wwww..","........"],
-    puzzle:["...nn...",".nnnnnn.",".nnnnnn.","nnnnnnn.","nnnnnnn.",".nnnnnn.",".nnnnnn.","...nn..."],
+    puzzle:[".....kkkk.......", "....knnnnk......", "....knwnnk......", ".....knnk.......", "kkkkkknnkkkkk...", "knwnnnnnnnnnk...", "knnnnnnnnnnnkkk.", "kkknnnnnnnnnnnnk", "..knnnnnnnnnnnnk", "..knnnnnnnnnnnnk", "kkknnnnnnnnnnnnk", "knnnnnnnnnnnkkk.", "knnnnnnnnnnnk...", "knnnnnnnnnnnk...", "kkkkkkkkkkkkk..."],
     chat:[".wwwwww.","wwwwwwww","wkwwkwwk","wwwwwwww",".wwwwww.","..ww....",".w......","........"],
-    pencil:["......cc",".....gcc","....ggg.","...ggg..","..ggg...",".wgg....",".kw.....","k......."],
+    pencil:[".............kkk", "............kccc", "...........kccck", "..........ksssk.", ".........kggok..", "........kwgok...", ".......kwgok....", "......kwgok.....", ".....kggok......", "....kggok.......", "...kggok........", "..kwwwk.........", "..kwkk..........", "..kk............", "................", "................"],
     mic:["..ssss..","..ssss..","..ssss..","..ssss..",".x.ss.x.","..xxxx..","...xx...","..xxxx.."],
     repeat:["..xxxxx.",".x....xx","x....xxx","x.......",".......x","xxx....x","xx....x.",".xxxxx.."],
-    shuffle:["xx....xx","..x..x..","...xx...","...xx...","..x..x..","xx....xx","........","........"],
-    trumpet:["......g.","g.....gg","gggggggg","g.ooo.gg","..ooo..g","........","........","........"],
-    rest:["..x.....","...x....","..xx....",".xx.....","..xx....","...xx...","..x.....","...x...."],
+    shuffle:["............xx..", "............xxx.", "xxxxx....xxxxxxx", "xxxxxx..xxxxxxxx", "....xxx.xx..xxx.", "....xxxxxx..xx..", ".....xxxx...x...", "......xxx...x...", "....xxxxxx..xx..", "....xxxxxx..xxx.", "xxxxxx..xxxxxxxx", "xxxxx....xxxxxxx", "............xxx.", "............xx.."],
+    trumpet:[".....k.k.k......", "....kwkwkwk.....", "....ksksksk....k", "....ksksksk...kw", "....ksksksk..kgw", "....kgggggk.kggw", "kkkkkgggggkkgggw", "kggggggggggggggw", "kkkgkoooookkooow", "..kgkkkkkkgkkoow", "..kggggggggk.kow", "...kkkkkkkk...kw", "...............k"],
+    rest:[".xx.....", "..xx....", "..xxx...", "...xxx..", "...xxxx.", "..xxxx..", ".xxxx...", ".xxx....", "..xxx...", "...xxx..", "...xxxx.", "..xxx...", ".xxx....", ".xx.....", "..xxx...", "....xx.."],
     calendar:[".k....k.","cccccccc","wwwwwwww","wkwkwkww","wwwwwwww","wkwkwkww","wwwwwwww","........"],
     megaphone:["......cc","....cccc","wwcccccc","wwcccccc","....cccc","..s...cc","..s.....","........"],
-    gear:["...xx...",".x.xx.x.","..xxxx..","xxx..xxx","xxx..xxx","..xxxx..",".x.xx.x.","...xx..."],
-    check:[".......n","......nn","n....nn.","nn..nn..",".nnnn...","..nn....","........","........"],
+    gear:[".......xx.......", ".......xx.......", "..xxx..xx..xxx..", "..xxxxxxxxxxxx..", "..xxxxxxxxxxxx..", "...xxxxxxxxxx...", "...xxx....xxx...", "xxxxxx....xxxxxx", "xxxxxx....xxxxxx", "...xxx....xxx...", "...xxxxxxxxxx...", "..xxxxxxxxxxxx..", "..xxxxxxxxxxxx..", "..xxx..xx..xxx..", ".......xx.......", ".......xx......."],
+    check:[".............kkk", "............knnn", "...........knnnn", "..........knnnnn", ".........knnnnnk", ".kkk....knnnnnk.", "knnnk..knnnnnk..", "knnnnk.knnnnnk..", "knnnnnknnnnnk...", ".knnnnnnnnnk....", "..knnnnnnnk.....", "...knnnnnk......", "....knnnk......."],
     headphones:["..xxxx..",".x....x.","x......x","x......x","cc....cc","cc....cc","cc....cc","........"],
     flag:["x.......","xkwkwkw.","xwkwkwk.","xkwkwkw.","xwkwkwk.","x.......","x.......","x......."],
     bolt:["....gg..","...gg...","..gg....",".ggggg..","...gg...","..gg....",".gg.....",".g......"],
-    drum:["g......g",".g....g.",".wwwwww.","cwwwwwwc","cccccccc","cwcwcwcc","cccccccc","........"],
+    drum:["g.............g.", ".g...........g..", "..g.........g...", "...g.......g....", "....g.....g.....", "..kkkkkkkkkkkk..", ".kwwwwwwwwwwwwk.", ".kssssssssssssk.", ".kcwcccwcccwcck.", ".kcwcccwcccwcck.", ".kcwcccwcccwcck.", ".kcwcccwcccwcck.", ".kssssssssssssk.", "..kkkkkkkkkkkk..", "................", "................"],
     swords:["x......x",".x....x.","..x..x..","...xx...","...xx...","..x..x..","gg....gg","gg....gg"],
     moon:["...yyy..","..yy....",".yy.....",".yy.....",".yy.....","..yy....","...yyy..","........"],
     sun:["...y....",".y.y.y..","..yyy...","yyyyyyy.","..yyy...",".y.y.y..","...y....","........"],
-    trophy:["gggggggg","gggggggg",".gggggg.","..gggg..","...gg...","...gg...","..oooo..","..oooo.."],
+    trophy:["..kkkkkkkkkkkk..", "kkkgwggggggookkk", "kgkgwggggggookgk", "kgkgwgggggoookgk", "kgkggggggggookgk", ".kkggggggggookk.", "...kggggggook...", "....kgggggok....", ".....kgggok.....", "......kgok......", "......kgok......", ".....kggook.....", "....kkkkkkkk....", "...kwwwwwwwwk...", "...kssssssssk...", "...kkkkkkkkkk..."],
     shield:[".bbbbbb.","bbbwwbbb","bbbwwbbb","bwwwwwwb",".bbwwbb.",".bbwwbb.","..bbbb..","...bb..."],
     pin:["...ccc..","..ccccc.","..ccccc.","...ccc..","....s...","....s...","....s...","........"],
     party:[".c...g..","...b....","g.....c.","..n.c...",".....b..",".g.c....","....n.g.","........"],
@@ -494,18 +505,18 @@ html.bcp-on,html.bcp-on body{overflow:hidden}
     doty:["........",".yyyyyy.",".yyyyyy.",".yyyyyy.",".yyyyyy.",".yyyyyy.",".yyyyyy.","........"],
     /* run B (Practice d44): 15 more */
     globe:["..bbbb..",".bnnbbb.","bnnnbbnb","bbnnbnnb","bbbnbnnb","bbbbbnbb",".bbbbbb.","..bbbb.."],
-    eyes:["........",".ww..ww.","wwkwwwkw","wwkwwwkw",".ww..ww.","........","........","........"],
-    disk:["bbbbbbb.","bwwwwbbb","bwwwwbkb","bbbbbbbb","bwwwwwwb","bwkkkkwb","bwwwwwwb","bbbbbbbb"],
+    eyes:["................", "..kkkk....kkkk..", ".kwwwwk..kwwwwk.", "kwwwwwwkkwwwwwwk", "kwwkkwwkkwwkkwwk", "kwwkwkwkkwwkwkwk", "kwwkkwwkkwwkkwwk", ".kwwwwk..kwwwwk.", "..kkkk....kkkk..", "................"],
+    disk:["kkkkkkkkkkkkkk..", "kbbbsssssssbbbk.", "kbbbskkssssbbbbk", "kbbbskkssssbbbbk", "kbbbsssssssbbbbk", "kbbbbbbbbbbbbbbk", "kbbbbbbbbbbbbbbk", "kbbwwwwwwwwwwbbk", "kbbwkkkkkkkkwbbk", "kbbwwwwwwwwwwbbk", "kbbwkkkkkkwwwbbk", "kbbwwwwwwwwwwbbk", "kkkkkkkkkkkkkkkk"],
     fire:["...c....","..cc..c.","..ccc.cc",".ccgcccc",".cggccc.","ccggggcc",".cgyygc.","..cccc.."],
     medal:["c......c",".c....c.","..c..c..","...gg...","..gggg..",".ggoogg.",".ggoogg.","..gggg.."],
-    star:["...gg...","...gg...","gggggggg",".gggggg.","..gggg..",".gggggg.",".gg..gg.","g......g"],
+    star:["................", ".......kk.......", "......kggk......", "......kggk......", "......kwgk......", "..kkkkgwggkkkk..", ".kggggwgggggggk.", "..kggggggooook..", "...kgggggoook...", "....kggggook....", "....kggggook....", "...kgggggoook...", "...kggkkkkook...", "...kgk....kok...", "....k......k...."],
     heart:[".cc..cc.","cccccccc","cwcccccc","cccccccc",".cccccc.","..cccc..","...cc...","........"],
     warn:["...gg...","...gg...","..gkkg..","..gkkg..",".ggkkgg.",".gggggg.","gggkkggg","gggggggg"],
     ff:["........","x...x...","xx..xx..","xxx.xxx.","xxx.xxx.","xx..xx..","x...x...","........"],
     up:["...xx...","..xxxx..",".xxxxxx.","xxxxxxxx","..xxxx..","..xxxx..","..xxxx..","..xxxx.."],
     question:["..xxxx..",".xx..xx.",".....xx.","....xx..","...xx...","...xx...","........","...xx..."],
-    hand:["...w....","...w.w..","...wwww.",".w.wwwww",".wwwwwww","..wwwwww","..wwwww.","...www.."],
-    chart:["x.......","x.....n.","x....nn.","x.n..nn.","x.nn.nn.","x.nn.nn.","x.nn.nn.","xxxxxxxx"],
+    hand:["......kk........", "...kk.kwk.kk....", "..kwwkkwkkwwk...", "..kwwkkwkkwwk...", "..kwwkkwkkwwkkk.", "..kwwkkwkkwwkwwk", "..kwwkkwkkwwkwwk", "kkkwwwwwwwwwkwwk", "kwwkwwwwwwwwwwwk", "kwwwkwwwwwwwwwwk", ".kwwwwwwwwwwwwk.", "..kwwwwwwwwwwwk.", "...kwwwwwwwwwk..", "....kwwwwwwwk...", ".....kwwwwwwk...", ".....kkkkkkkk..."],
+    chart:["x...............", "x.............c.", "x............cc.", "x...........c.c.", "x..........c....", "x.........c.nn..", "x........c..nn..", "x......cc...nn..", "x.....c.nn..nn..", "x....c..nn..nn..", "x.nn....nn..nn..", "x.nn....nn..nn..", "x.nn....nn..nn..", "xxxxxxxxxxxxxxxx"],
     lock:["..ssss..",".s....s.",".s....s.","gggggggg","gggkkggg","gggkkggg","gggggggg","oooooooo"],
     flask:["..ssss..","...ss...","...ss...","..s..s..",".s.nn.s.","s.nnnn.s","snnnnnns",".ssssss."]
   };
@@ -514,11 +525,11 @@ html.bcp-on,html.bcp-on body{overflow:hidden}
     "\u{1F501}":"repeat","\u{1F500}":"shuffle","\u{1F3BA}":"trumpet","\u{1F92B}":"rest","\u{1F4C5}":"calendar","\u{1F4E3}":"megaphone","⚙":"gear","\u{1F6E0}":"gear","☑":"check","✅":"check",
     "\u{1F3A7}":"headphones","\u{1F3C1}":"flag","⚡":"bolt","\u{1F941}":"drum","⚔":"swords","\u{1F319}":"moon","☀":"sun","\u{1F3C6}":"trophy","\u{1F6E1}":"shield","\u{1F4CC}":"pin",
     "\u{1F389}":"party","\u{1F4E7}":"mail","\u{1F3AF}":"target","⏱":"stopwatch","⏸":"pause","▶":"play","◀":"back","⤴":"climb","\u{1F7E2}":"dotg","\u{1F534}":"dotr","\u{1F7E1}":"doty", "\u{1F30D}":"globe","\u{1F30E}":"globe","\u{1F30F}":"globe","\u{1F440}":"eyes","\u{1F4BE}":"disk","\u{1F525}":"fire","\u{1F3C5}":"medal","\u{1F947}":"medal","⭐":"star","❤":"heart","⚠":"warn","⏩":"ff","⬆":"up","❓":"question","\u{1F446}":"hand","✋":"hand","\u{1F4C8}":"chart","\u{1F512}":"lock","\u{1F9EA}":"flask"};
-  const cache = {};
+  const cache = {}; const BIG46 = new Set(["bell", "chart", "check", "disk", "drum", "eyes", "gear", "hand", "note", "pencil", "puzzle", "rest", "shuffle", "star", "trophy", "trumpet"]); const ICS = (n, w, h) => BIG46.has(n) ? Math.max(8, w, h) : 8;   /* d46: redrawn 12-16 px icons stay 1em */
   function svg(name){ if (cache[name]) return cache[name]; const g = G[name], h = g.length, w = g[0].length, by = {};
     g.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === ".") return; (by[ch] = by[ch] || []).push(`M${x} ${y}h1v1h-1z`); }));
     const paths = Object.entries(by).map(([ch, d]) => `<path fill="${ch === "x" ? "currentColor" : PAL[ch]}" d="${d.join("")}"/>`).join("");
-    return cache[name] = `<svg class="pxi pxi-${name}" viewBox="0 0 ${w} ${h}" width="${(w / 8).toFixed(3)}em" height="${(h / 8).toFixed(3)}em" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${paths}</svg>`; }
+    return cache[name] = `<svg class="pxi pxi-${name}" viewBox="0 0 ${w} ${h}" width="${(w / ICS(name, w, h)).toFixed(3)}em" height="${(h / ICS(name, w, h)).toFixed(3)}em" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${paths}</svg>`; }
   window.PXI = svg;
   /* any pictographic emoji (incl. ones without an icon) + the emoji-style symbols we draw ourselves */
   const RX = /(?:[\u{1F000}-\u{1FAFF}]|[☀☑⚔⚙⚡✅✍✏⏱⏸▶◀⤴⭐❤⚠⏩⬆❓✋])️?|️/gu;
@@ -3065,6 +3076,10 @@ const BCSP = (() => {
     R(x + 1, y, w - 2, 1, ol); R(x + 1, y + h - 1, w - 2, 1, ol); R(x, y + 1, 1, h - 2, ol); R(x + w - 1, y + 1, 1, h - 2, ol);
     R(x + 1, y + 1, w - 2, h - 2, fill);
   }
+  // d46 (Tyler: cuter, less square): rounded pixel shape with a 1 px outline; r = corner radius in pixels
+  const ins = (r, j) => Math.round(r - Math.sqrt(Math.max(0, r * r - (r - j - .5) * (r - j - .5))));
+  function shp(x, y, w, h, r, col) { for (let j = 0; j < h; j++) { const i = j < r ? ins(r, j) : j >= h - r ? ins(r, h - 1 - j) : 0; R(x + i, y + j, w - 2 * i, 1, col); } }
+  function rbox(x, y, w, h, fill, r = 3, ol = DK) { shp(x, y, w, h, r, ol); shp(x + 1, y + 1, w - 2, h - 2, Math.max(1, r - 1), fill); }
   function line(x0, y0, x1, y1, fn) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) fn(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n)); }
   function arm(sx, sy, hx, hy, col) { // thick sleeve from shoulder to hand
     line(sx, sy, hx, hy, (x, y) => R(x - 2, y - 2, 5, 5, DK));
@@ -3148,18 +3163,15 @@ const BCSP = (() => {
         if (p.eng) { R(21, 21, 1, 2, p.k); R(14, 21, 1, 2, p.k); }       // rings
         if (p.gem) P(24, 21, CORAL);
       } },
-    clarinet: { kind: 'wood', hands: [[21, 36], [27, 29]],
-      front(p) {
-        R(23, 21, 3, 4, DK); P(24, 22, '#111'); P(24, 23, '#111');        // mouthpiece + ligature
-        R(21, 24, 7, 16, DK); R(22, 25, 5, 14, p.b); R(22, 25, 1, 14, p.l); R(26, 25, 1, 14, p.d);
-        R(21, 26, 7, 1, p.k); R(21, 32, 7, 1, p.k);                       // barrel + tenon rings
-        // bell flare
-        R(21, 39, 7, 2, DK); R(20, 41, 9, 2, DK); R(19, 43, 11, 2, DK);
-        R(22, 39, 5, 2, p.b); R(21, 41, 7, 2, p.b); R(20, 43, 9, 1, p.b); R(21, 41, 1, 2, p.l);
-        if (p.eng) R(20, 44, 9, 1, p.k); else R(20, 44, 9, 1, p.d);
-        for (const y of [28, 30, 34, 36]) { P(24, y, CREAM); P(25, y, p.k); }  // tone holes + keys
-        R(26, 27, 1, 10, p.k);                                            // key rods
-        if (p.gem) P(24, 42, CORAL);
+    clarinet: { kind: 'wood', hands: [[22, 33], [26, 28]],
+      front(p) { // d46: shorter + slimmer (Tyler: clarinet too big)
+        R(23, 21, 3, 3, DK); P(24, 22, '#111');                          // mouthpiece + ligature
+        R(22, 24, 5, 12, DK); R(23, 25, 3, 10, p.b); R(23, 25, 1, 10, p.l); R(25, 25, 1, 10, p.d);
+        R(22, 27, 5, 1, p.k); R(22, 31, 5, 1, p.k);                       // barrel + tenon rings
+        R(21, 35, 7, 2, DK); R(20, 37, 9, 2, DK); R(22, 35, 5, 2, p.b); R(21, 37, 7, 1, p.b); R(21, 35, 1, 2, p.l);   // small bell
+        if (p.eng) R(21, 37, 7, 1, p.k);
+        for (const y of [29, 33]) P(24, y, CREAM);
+        if (p.gem) P(24, 36, CORAL);
       } },
     trumpet: { kind: 'brass', hands: [[14, 19], [11, 27]],
       front(p) {
@@ -3240,6 +3252,62 @@ const BCSP = (() => {
         if (p.eng) { P(36, 30, GOLDL); P(38, 14, GOLDL); P(41, 18, GOLDL); }
         if (p.gem) { P(38, 27, CORAL); P(38, 36, BLUE); }
       } },
+    /* ---------- d46 instrument review card: the rest of the band (drawn in playing position) ---------- */
+    piccolo: { kind: 'silver', hands: [[13, 24], [19, 24]],
+      front(p) { R(9, 20, 18, 4, DK); R(10, 21, 16, 2, p.b); R(10, 21, 16, 1, p.l); R(24, 20, 3, 4, DK); R(22, 19, 3, 2, DK); P(23, 20, p.l);
+        for (let x = 12; x <= 19; x += 3) P(x, 21, p.k); if (p.gem) P(23, 21, CORAL); } },
+    oboe: { kind: 'wood', hands: [[22, 34], [26, 28]],
+      front(p) { R(24, 20, 1, 3, '#C9A46A'); P(24, 19, '#8A6A3A');                       // double reed
+        R(22, 23, 5, 14, DK); R(23, 24, 3, 12, p.b); R(23, 24, 1, 12, p.l); R(25, 24, 1, 12, p.d);
+        R(22, 29, 5, 1, p.k); R(21, 36, 7, 3, DK); R(22, 36, 5, 2, p.b);                  // tiny flared bell
+        for (const y of [26, 31, 33]) { P(24, y, p.k); } R(26, 25, 1, 10, p.k); if (p.gem) P(24, 37, CORAL); } },
+    bassclarinet: { kind: 'wood', hands: [[20, 37], [24, 30]],
+      front(p) { tube([[24, 22], [23, 24], [22, 27]], {b: '#BFC4CF'});                   // metal neck
+        R(19, 27, 6, 15, DK); R(20, 28, 4, 13, p.b); R(20, 28, 1, 13, p.l); R(23, 28, 1, 13, p.d);
+        for (const y of [31, 34, 37]) { P(21, y, CREAM); P(22, y, p.k); }
+        R(19, 41, 11, 4, DK); R(20, 42, 9, 2, p.b);                                      // bottom bow
+        cone(30, 43, 4, 31, 33, 9, {b: '#BFC4CF', d: '#7E8494', l: '#E3E6EC'}); bellRim(31, 32, 5, 2, {l: '#E3E6EC', d: '#7E8494'});   // upturned metal bell
+        if (p.gem) P(21, 40, CORAL); } },
+    bassoon: { kind: 'wood', hands: [[14, 36], [16, 25]],
+      back(p) { // long joint rises past the head on the viewer's left
+        R(11, 2, 6, 44, DK); R(12, 3, 4, 42, '#7A3E2A'); R(12, 3, 1, 42, '#A65A3E'); R(15, 3, 1, 42, '#4E2618');
+        R(11, 2, 6, 3, DK); R(12, 3, 4, 1, p.k); R(11, 30, 6, 1, p.k); },
+      front(p) { R(10, 38, 9, 9, DK); R(11, 39, 7, 7, '#6A3424'); R(11, 39, 7, 1, '#A65A3E');   // boot joint at the hip
+        tube([[17, 19], [19, 18], [22, 20], [23, 22]], {b: '#BFC4CF'});                   // bocal into the mouth
+        for (const y of [24, 28, 33]) R(12, y, 4, 1, p.k); if (p.gem) P(14, 42, CORAL); } },
+    altosax: { kind: 'brass', hands: [[15, 37], [18, 29]],
+      front(p) { tube([[23, 22], [20, 23], [17, 26]], p); P(23, 22, '#222');             // neck + mouthpiece
+        cone(15, 40, 6, 16, 26, 5, p);                                                    // body at the player's right side
+        R(7, 39, 12, 6, DK); R(8, 40, 10, 4, p.b); R(8, 40, 10, 1, p.l); R(8, 43, 10, 1, p.d);                  // bow
+        cone(9, 41, 6, 7, 31, 10, p); bellRim(7, 30, 5, 2, p);                            // bell up on the viewer's left
+        for (const y of [29, 32, 35]) P(17, y, p.k); if (p.eng) P(7, 36, GOLDL); if (p.gem) P(15, 34, CORAL); } },
+    tenorsax: { kind: 'brass', hands: [[14, 39], [17, 30]],
+      front(p) { tube([[23, 22], [21, 20], [18, 21], [16, 25]], p); P(23, 22, '#222');   // crook neck (the bump)
+        cone(14, 42, 7, 15, 25, 6, p);
+        R(5, 41, 13, 6, DK); R(6, 42, 11, 4, p.b); R(6, 42, 11, 1, p.l); R(6, 45, 11, 1, p.d);
+        cone(7, 43, 7, 6, 30, 12, p); bellRim(6, 29, 6, 2, p);
+        for (const y of [30, 33, 36, 39]) P(17, y, p.k); if (p.eng) P(6, 36, GOLDL); if (p.gem) P(14, 36, CORAL); } },
+    barisax: { kind: 'brass', hands: [[15, 38], [16, 27]],
+      back(p) { // goes up past the head with a loop at the top
+        cone(14, 40, 8, 14, 6, 6, p);
+        tube([[14, 5], [16, 2], [20, 2], [21, 6], [19, 9]], p); },
+      front(p) { tube([[19, 9], [21, 14], [22, 19], [23, 22]], p); P(23, 22, '#222');
+        R(8, 39, 10, 7, DK); R(9, 40, 8, 5, p.b); R(9, 40, 8, 1, p.l);
+        cone(8, 43, 8, 5, 32, 13, p); bellRim(5, 31, 7, 2, p);
+        for (const y of [18, 24, 30, 35]) P(16, y, p.k); if (p.eng) P(5, 37, GOLDL); if (p.gem) P(14, 30, CORAL); } },
+    bells: { kind: 'silver', hands: [[13, 31], [35, 31]],
+      front(p) { R(4, 34, 40, 9, DK); R(5, 35, 38, 7, '#3A3D48');                          // case
+        for (let i = 0; i < 9; i++) { const x = 6 + i * 4, h = 6 - Math.floor(i / 3); R(x, 35 + (6 - h) / 2, 3, h, p.b); P(x, 35 + (6 - h) / 2, p.l); }
+        line(13, 31, 19, 36, (x, y) => P(x, y, '#D9A066')); line(35, 31, 29, 36, (x, y) => P(x, y, '#D9A066'));   // mallets
+        R(18, 36, 3, 2, CORAL); R(28, 36, 3, 2, CORAL); if (p.gem) P(24, 38, CORAL); } },
+    timpani: { kind: 'drum', hands: [[12, 30], [36, 30]],
+      front(p) { C.fillStyle = DK; C.beginPath(); C.ellipse(24, 37, 17, 11, 0, 0, Math.PI); C.fill(); R(7, 33, 35, 5, DK);
+        C.fillStyle = '#C46A2E'; C.beginPath(); C.ellipse(24, 37, 16, 10, 0, 0, Math.PI); C.fill(); R(8, 34, 33, 3, '#C46A2E');   // copper bowl
+        C.fillStyle = '#E8955A'; C.fillRect(10, 38, 6, 2); C.fillStyle = '#8A4320'; C.fillRect(32, 38, 6, 3);
+        R(7, 32, 35, 2, '#BFC4CF'); R(8, 31, 33, 1, CREAM);                                 // rim + head
+        for (const x of [10, 18, 30, 38]) R(x, 34, 1, 3, '#9AA0AE');                      // tuning lugs
+        line(12, 30, 18, 30, (x, y) => P(x, y, '#D9A066')); line(36, 30, 30, 30, (x, y) => P(x, y, '#D9A066'));
+        R(18, 29, 3, 3, CREAM); R(28, 29, 3, 3, CREAM); if (p.gem) P(24, 40, GOLD); } },
     percussion: { kind: 'drum', hands: [[13, 30], [35, 30]],
       front(p) { // snare at the waist, two sticks
         R(13, 33, 23, 11, DK);
@@ -3297,31 +3365,31 @@ const BCSP = (() => {
     if (inst.back) inst.back(pal);
     // legs + shoes
     const pants = L.jacket ? '#1F2440' : '#2B3350';
-    box(17, 37, 7, 9, pants); box(24, 37, 7, 9, pants);
+    rbox(17, 37, 7, 9, pants, 2); rbox(24, 37, 7, 9, pants, 2);
     if (L.jacket) { R(19, 38, 1, 7, GOLD); R(28, 38, 1, 7, GOLD); }
-    box(15, 43, 9, 5, '#20232C'); box(24, 43, 9, 5, '#20232C'); R(16, 44, 3, 1, '#4A4F60'); R(25, 44, 3, 1, '#4A4F60');
+    rbox(15, 43, 9, 5, '#20232C', 2); rbox(24, 43, 9, 5, '#20232C', 2); R(16, 44, 3, 1, '#4A4F60'); R(25, 44, 3, 1, '#4A4F60');
     R(16, 46, 7, 1, '#6A6F80'); R(25, 46, 7, 1, '#6A6F80'); P(19, 44, CREAM); P(28, 44, CREAM);   // soles + laces
     // torso
-    box(15, 25, 18, 14, top); R(30, 26, 2, 12, top2);
+    rbox(15, 25, 18, 14, top, 4); R(30, 28, 1, 9, top2); R(29, 37, 2, 1, top2);
     if (L.jacket) { R(20, 25, 8, 2, GOLD); for (const y of [28, 31, 34]) { P(22, y, GOLD); P(25, y, GOLD); } R(15, 25, 4, 2, GOLD); R(29, 25, 4, 2, GOLD); R(16, 36, 16, 1, GOLD); }
     else { R(20, 25, 8, 1, DK); R(21, 26, 6, 1, sk2); P(20, 26, DK); P(27, 26, DK); P(21, 27, DK); P(26, 27, DK);   // collar
       box(17, 29, 5, 4, top2); R(18, 30, 3, 1, shade(top, 1.15)); R(15, 36, 18, 2, '#2A2230'); P(23, 36, GOLD); P(24, 36, GOLD); }   // pocket + belt
     // neck + head
     R(21, 24, 6, 2, sk2);
-    box(14, 15, 3, 5, skin); box(31, 15, 3, 5, skin);                     // ears
-    box(16, 10, 16, 15, skin); R(30, 12, 1, 11, sk2); R(17, 23, 14, 1, sk2);
+    rbox(13, 15, 4, 5, skin, 2); rbox(31, 15, 4, 5, skin, 2);                     // ears
+    rbox(15, 9, 18, 16, skin, 6); R(31, 14, 1, 6, sk2); R(19, 23, 10, 1, sk2);
     // face
     const hcD = shade(HAIRS[L.hairCol] || HAIRS.brown, .75);
-    R(18, 15, 4, 1, hcD); R(26, 15, 4, 1, hcD);                                     // eyebrows
-    R(18, 17, 4, 3, WHITE); R(26, 17, 4, 3, WHITE);                                 // eye whites
-    R(19, 17, 2, 3, DK); R(27, 17, 2, 3, DK); P(20, 17, WHITE); P(28, 17, WHITE);   // pupils + shine
-    R(18, 20, 4, 1, sk2); R(26, 20, 4, 1, sk2);                                     // lower lids
-    R(23, 19, 2, 2, sk2); P(23, 19, shade(skin, 1.08));                             // nose
-    R(17, 21, 2, 1, '#EE9A8A'); R(29, 21, 2, 1, '#EE9A8A');                         // cheeks
-    P(15, 17, sk2); P(32, 17, sk2);                                                 // inner ears
+    R(19, 14, 3, 1, hcD); R(26, 14, 3, 1, hcD);                                     // eyebrows (shorter, softer)
+    R(18, 16, 4, 4, WHITE); R(26, 16, 4, 4, WHITE); P(18, 16, skin); P(21, 16, skin); P(26, 16, skin); P(29, 16, skin);   // round eye whites
+    R(19, 16, 3, 4, DK); R(26, 16, 3, 4, DK); P(21, 16, WHITE); P(28, 16, WHITE); P(19, 19, '#3A3F55'); P(26, 19, '#3A3F55');   // big pupils + shine (cute)
+    
+    P(23, 20, sk2); P(24, 20, sk2);                                                 // button nose
+    R(17, 20, 3, 2, '#F5A39A'); R(28, 20, 3, 2, '#F5A39A'); P(17, 20, '#F7B9B0'); P(28, 20, '#F7B9B0');   // rosy cheeks
+    P(14, 17, sk2); P(33, 17, sk2);                                                 // inner ears
     if (!['flute', 'trumpet', 'trombone', 'clarinet', 'horn', 'euphonium', 'tuba'].includes(L.inst)) { P(21, 21, DK); R(22, 22, 4, 1, DK); P(26, 21, DK); R(22, 23, 4, 1, '#C0485A'); }   // smile
     else { R(22, 22, 4, 1, shade(skin, .55)); P(21, 22, sk2); P(26, 22, sk2); }        // lips set on the mouthpiece
-    R(18, 24, 12, 1, sk2);                                                          // chin shadow                            // lips on the mouthpiece
+                                // lips on the mouthpiece
     // hair + headwear
     const hc = HAIRS[L.hairCol] || HAIRS.brown;
     if (L.head !== 'shako' && L.head !== 'beanie') hair(L.hairStyle || 'short', hc);
@@ -3446,16 +3514,26 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   function close(){ if (!L) return; L.hidden = true; document.documentElement.classList.remove("bcp-on"); document.onkeydown = null; sync(); }
   let tt = null; function toast(m){ const t = $("blToast"); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2800); }
   function go(v, c = {}){ view = v; ctx = c; render(); if (L) L.scrollTop = 0; }
-  function render(){ const app = $("blApp"); if (!app) return; ({who: whoView, new: newView, pin: pinView, locker: lockerView, about: aboutView}[view] || whoView)(app); }
+  function render(){ const app = $("blApp"); if (!app) return; ({who: whoView, new: newView, pin: pinView, locker: lockerView, about: aboutView, ownq: ownView}[view] || whoView)(app); }
+  /* d46: asked once, right after a correct PIN */
+  function ownView(app){ const p = S.profiles[ctx.idx]; if (!p) return go("who");
+    app.innerHTML = `<div class="bl-card bl-narrow bl-ctr"><div class="bl-tag">PIN OK</div><h1>Is this your own phone?</h1>
+      <p class="bl-dim">If it is, <b>${esc(p.name)}</b> opens with one tap next time, no PIN. If other people use this phone or computer, keep the PIN.</p>
+      <div class="bl-col"><button class="bl-go bl-caps" id="blOwnY">YES, MY PHONE</button><button id="blOwnN">No, ask for my PIN</button></div>
+      <p class="bl-dim bl-small">You can change this any time in your locker (ME).</p></div>`;
+    $("blOwnY").onclick = () => { p.own = true; p.askedOwn = true; save(); go("locker", {tab: "look"}); toast("Done. Next time: one tap, no PIN."); };
+    $("blOwnN").onclick = () => { p.askedOwn = true; save(); go("locker", {tab: "look"}); }; }
 
   function whoView(app){
     app.innerHTML = `<div class="bl-card"><div class="bl-tag">WHO'S PLAYING?</div><h1>Pick your player</h1>
-      <p class="bl-dim">Players live on this phone or computer only. Names are made for you, so nobody types a real name.</p>
+      <p class="bl-how"><b>First time?</b> Tap <b>+ NEW PLAYER</b>. <b>Coming back?</b> Tap your player and type your PIN. On your own phone, tick <b>This is my phone</b> once and it opens with one tap.</p>
+      <p class="bl-dim bl-small">Players live on this phone or computer only. Names are made for you, so nobody types a real name.</p>
       <div class="bl-players" id="blPls"></div><p class="bl-dim bl-small" style="margin-top:12px"><button class="bl-link" id="blAbout">How players work (privacy)</button></p></div>`;
     const box = $("blPls");
     S.profiles.forEach((p, i) => { const b = document.createElement("button"); b.className = "bl-pl"; b.appendChild(cv(p.look, "bl-av"));
-      b.insertAdjacentHTML("beforeend", `<span class="bl-nm">${esc(p.name)}</span><span class="bl-tag">${p.pts} PTS</span>`); b.onclick = () => go("pin", {idx: i}); box.appendChild(b); });
-    const nb = document.createElement("button"); nb.className = "bl-pl bl-new"; nb.innerHTML = `<span class="bl-caps">+ NEW PLAYER</span><span class="bl-dim bl-small">about 1 minute</span>`;
+      b.insertAdjacentHTML("beforeend", `<span class="bl-nm">${esc(p.name)}</span><span class="bl-tag">${p.pts} PTS</span>${p.own ? `<span class="bl-mine">MY PHONE</span>` : ""}`);
+      b.onclick = () => { if (p.own){ setOpen(p.name); sync(); go("locker", {tab: "look"}); toast(`Welcome back, ${p.name}!`); } else go("pin", {idx: i}); }; box.appendChild(b); });
+    const nb = document.createElement("button"); nb.className = "bl-pl bl-new"; nb.innerHTML = `<span class="bl-caps">+ NEW PLAYER</span><span class="bl-dim bl-small">first time here</span>`;
     nb.onclick = () => go("new", {step: 1, names: [], pick: null, look: {skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, head: "", face: "", back: "", jacket: false, bg: "bandroom"}});
     box.appendChild(nb); $("blAbout").onclick = () => go("about", {back: "who"}); }
 
@@ -3463,7 +3541,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     const taken = S.profiles.map(p => p.name);
     if (ctx.step === 1){
       if (!ctx.names.length){ const seen = []; while (ctx.names.length < 4){ const n = newName(taken.concat(seen)); seen.push(cls(n)); ctx.names.push(n); } }
-      app.innerHTML = `<div class="bl-card"><div class="bl-tag">NEW PLAYER &nbsp;1 OF 3</div><h1>Pick your player name</h1>
+      app.innerHTML = `<div class="bl-card bl-ctr"><div class="bl-tag">NEW PLAYER &nbsp;1 OF 3</div><h1>Pick your player name</h1>
         <p class="bl-dim">This is your name on the class board and the World board too. Want different ones? Tap More names.</p>
         <div class="bl-names" role="radiogroup" aria-label="Player names">${ctx.names.map((n, i) => `<button role="radio" aria-checked="${ctx.pick === i}" data-i="${i}"><b>${esc(cls(n))}</b><small>World board: ${esc(world(n))}</small></button>`).join("")}</div>
         <div class="bl-row"><button id="blMore">More names</button><button class="bl-go bl-caps" id="blNext" ${ctx.pick != null ? "" : "disabled"}>NEXT</button><button class="bl-ghost" id="blBack">Back</button></div></div>`;
@@ -3480,12 +3558,12 @@ if (typeof module !== 'undefined') module.exports = BCSP;
         ctx.pin = ""; ctx.pin1 = null; ctx.step = 3; render(); },   /* the PIN itself is dropped here: only salt + hash go on */
       onBack: () => { ctx.step = 1; render(); }});
     if (ctx.step === 3){
-      app.innerHTML = `<div class="bl-card"><div class="bl-tag">NEW PLAYER &nbsp;3 OF 3</div><h1>${esc(cls(nm))}</h1>
+      app.innerHTML = `<div class="bl-card bl-ctr"><div class="bl-tag">NEW PLAYER &nbsp;3 OF 3</div><h1>${esc(cls(nm))}</h1>
         <div class="bl-locker"><div><canvas class="bl-av" id="blCv" width="48" height="48" aria-label="Your player"></canvas></div>
         <div><h3>Your instrument</h3><div class="bl-grid" id="blIns"></div>
         <h3 class="bl-sec">Skin tone</h3><div class="bl-row" id="blSk"></div>
         <h3 class="bl-sec">Hair</h3><div class="bl-row" id="blHs"></div><div class="bl-row" style="margin-top:8px" id="blHc"></div>
-        <label class="bl-own"><input type="checkbox" id="blOwn"> This is my own phone (skip the PIN when I come back)</label>
+        <label class="bl-own bl-own-big"><input type="checkbox" id="blOwn"> <span><b>This is my phone</b><small>Next time it opens with one tap, no PIN</small></span></label>
         <div class="bl-row" style="margin-top:14px"><button class="bl-go bl-caps" id="blDone">LET'S GO</button></div>
         <p class="bl-dim bl-small">You start with a student instrument. Finish Practice games to upgrade it.</p></div></div></div>`;
       BCSP.draw($("blCv").getContext("2d"), ctx.look, 0);
@@ -3523,7 +3601,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       after: () => { $("blForgot").onclick = () => { ctx.err = "A PIN can't be reset on this device. Make a new player (your bests in Practice stay)."; ctx.pin = ""; render(); };
         if (Date.now() < f.until){ $("blErr").textContent = `Too many tries. Wait ${Math.ceil((f.until - Date.now()) / 1000)} s.`; setTimeout(() => view === "pin" && L && !L.hidden && render(), 1000); } },
       onDone: async pin => { let h; try { h = await hashPin(pin, p.salt); } catch(_){ return "This browser can't check PINs."; }
-        if (h === p.hash){ f.n = 0; setOpen(p.name); sync(); go("locker", {tab: "look"}); return; }
+        if (h === p.hash){ f.n = 0; setOpen(p.name); sync(); if (!p.own && !p.askedOwn) go("ownq", {idx: ctx.idx}); else go("locker", {tab: "look"}); return; }
         f.n++; if (f.n >= 5){ f.until = Date.now() + 30000; f.n = 0; render(); return; }
         return `Not that one. ${5 - f.n} ${5 - f.n === 1 ? "try" : "tries"} before a 30 s wait.`; },
       onBack: () => go("who")}); }
@@ -3609,7 +3687,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     if (pr){ if (pr.day !== today()){ pr.day = today(); pr.today = 0; save(); } const nx = nextUnlock(pr), pv = prevStep(pr), pct = nx ? Math.round((pr.pts - pv) / (nx[0] - pv) * 100) : 100;
       box.innerHTML = `<button class="bcp-in" id="bcpOpen" aria-label="Open your player locker"><img class="bcp-av" alt="" src="${avURL(pr.look)}"><span class="bcp-t"><b>${esc(pr.name)}</b><span class="bcp-bar"><i style="width:${pct}%"></i></span><small>${pr.pts} pts${nx ? ` · next: ${esc(nx[3])}` : " · all unlocked"}</small></span><span class="bcp-k">LOCKER</span></button>`;
     } else if (S.profiles.length){
-      box.innerHTML = `<button class="bcp-in" id="bcpOpen"><span class="bcp-avs">${S.profiles.slice(0, 3).map(p => `<img class="bcp-av" alt="" src="${avURL(p.look)}">`).join("")}</span><span class="bcp-t"><b>Who's playing?</b><small>Tap your player and type your PIN</small></span><span class="bcp-k">PLAYERS</span></button>`;
+      box.innerHTML = `<button class="bcp-in" id="bcpOpen"><span class="bcp-avs">${S.profiles.slice(0, 3).map(p => `<img class="bcp-av" alt="" src="${avURL(p.look)}">`).join("")}</span><span class="bcp-t"><b>Who's playing?</b><small>${S.profiles.some(p => p.own) ? "Tap your player (your own phone: no PIN)" : "Tap your player and type your PIN"}</small></span><span class="bcp-k">PLAYERS</span></button>`;
     } else {
       box.innerHTML = `<button class="bcp-in" id="bcpOpen"><img class="bcp-av" alt="" src="${avURL({skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, bg: "bandroom"})}"><span class="bcp-t"><b>Make your player</b><small>Keep your name with a PIN and earn new gear as you play</small></span><span class="bcp-k">NEW</span></button>`; }
     $("bcpOpen").onclick = () => openL(); }
