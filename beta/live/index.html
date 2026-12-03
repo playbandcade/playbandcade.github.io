@@ -563,9 +563,169 @@ window.addEventListener("unhandledrejection", function(e){ try { ERRS.push("prom
 #start .smore[open]{display:block;margin-top:8px}#start .smore .newbar{margin:0 auto 6px}#start .smore p{margin:0;color:#C9CCDA}
 @media(min-width:1600px){.start .box{zoom:1.25}}@media(max-width:700px){#start .fsx{display:none}#start .fsopt{font-size:14px}#start .sinline{display:inline-flex;margin:6px auto 0}#start .box{gap:7px}#start .row .btn{font-size:15px}#start .sline{font-size:14px}}
 </style>
+<style>
+/* d43 KotH: next call = gold + pulsing from the START of the echo bar; level chip + picker; pixel crown */
+.kcall.next{opacity:1;border-color:var(--gold);animation:kpulse var(--kbeat,.75s) ease-in-out infinite}.kcall.next .kcmus{opacity:1}.kcall.next .ktag{color:var(--gold)}
+@keyframes kpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,46,0)}50%{box-shadow:0 0 0 5px rgba(255,196,46,.55),0 0 30px rgba(255,196,46,.45)}}
+@media(prefers-reduced-motion:reduce){.kcall.next{animation:none;box-shadow:0 0 0 4px rgba(255,196,46,.55)}}
+.kcrown{width:1.45em;height:1em;vertical-align:-.08em;image-rendering:pixelated}nav .kni{display:inline-flex;align-items:center}nav .kni .kcrown{width:1.3em;height:.9em}
+.klvchip{font:12px/1.3 PS2,monospace;letter-spacing:.08em;word-spacing:.2em;color:var(--ink);background:var(--panel);border:3px solid var(--gold);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:left;max-width:min(40vw,520px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.klvchip b{color:var(--gold);font-weight:400}.klvchip .kcar{font-style:normal;color:var(--gold)}.klvchip:hover,.klvchip[aria-expanded=true]{background:var(--gold);color:#181A22}.klvchip:hover b,.klvchip[aria-expanded=true] b,.klvchip:hover .kcar,.klvchip[aria-expanded=true] .kcar{color:#181A22}
+.klvpop{position:absolute;z-index:30;left:50%;top:64px;transform:translateX(-50%);width:min(560px,94vw);background:var(--bg);border:4px solid var(--gold);border-radius:20px;padding:14px 16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.klvhead{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}.klvhead b{font:400 24px Lilita,sans-serif;letter-spacing:.06em;color:var(--gold)}.klvhead span{color:var(--muted)}
+.kpick{display:flex;flex-direction:column;gap:10px;margin:6px 0}.kpl{display:flex;flex-direction:column;gap:6px}.kpl span{font:11px PS2,monospace;letter-spacing:.1em;color:var(--gold)}
+.kpl select{min-height:48px;font:600 18px Fred,Fredoka,sans-serif;border-radius:12px;padding:6px 10px;max-width:100%}
+.kpt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.kpt button{min-height:48px;font:9px PS2,monospace;letter-spacing:.06em;border-radius:12px;border:3px solid var(--edge);background:var(--panel);color:var(--ink);cursor:pointer;padding:4px}
+.kpt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#181A22}.kperr{color:var(--coral);margin:0;min-height:0}
+.kgame{position:relative}
+@media(max-width:820px){.kpt{grid-template-columns:repeat(2,minmax(0,1fr))}.klvchip{font-size:10px}}
+body[data-theme=light] .klvchip b,body[data-theme=light] .kpl span{color:#A86A00}
+
+/* d43 Scale Climb warm-up view */
+.cview{background:var(--panel);border-radius:20px;padding:10px 16px 12px;margin:0 0 8px;display:flex;flex-direction:column;gap:8px}
+.cvtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.cvtag{font:12px PS2,monospace;letter-spacing:.12em;word-spacing:.25em;color:var(--coral)}.cvn{font:12px PS2,monospace;letter-spacing:.1em;color:var(--gold)}
+.cvlad{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;align-items:end;min-height:clamp(90px,16vh,170px)}
+.cvs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:3px solid var(--edge);border-radius:12px;background:var(--bg);padding:6px 2px;margin-bottom:calc(var(--i) * clamp(6px,1.4vh,14px));min-width:0}
+.cvs b{font:400 clamp(20px,2.6vw,44px)/1 Lilita,sans-serif;letter-spacing:.04em;color:var(--ink)}.cvs span{font:600 clamp(12px,1.2vw,20px) Fred,Fredoka,sans-serif;color:var(--muted)}
+.cvs.done{background:rgba(123,216,143,.18);border-color:#7BD88F}.cvs.done b{color:#7BD88F}
+.cvs.now{background:var(--gold);border-color:var(--gold);transform:scale(1.06)}.cvs.now b,.cvs.now span{color:#181A22}
+.cvbar{height:10px;border-radius:6px;background:var(--bg);overflow:hidden}.cvbar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .3s}
+body.climbview .banner #sub{display:none}
+@media(prefers-reduced-motion:reduce){.cvbar i{transition:none}.cvs.now{transform:none}}
+
+/* d43 TUNE: full instrument names on the projector, short ones on phones */
+.tune .tw-s{display:none}@media(max-width:700px),(max-height:500px){.tune .tw-f{display:none}.tune .tw-s{display:inline}}
+
+/* d43 phones */
+.phbar{display:none}.phgames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.phgames .btn{gap:8px;justify-content:center;min-height:48px;font-size:11px;letter-spacing:.08em}
+.phlt{display:flex;flex-direction:column;gap:10px;align-items:stretch}.phlt .lvlpick select{max-width:100%!important;width:100%}.phlt .htempo{justify-content:center}
+@media (max-width:700px) and (orientation:portrait){
+  header.hud{flex-wrap:nowrap!important;justify-content:space-between;padding:6px 12px!important;gap:8px}
+  header.hud nav{display:none!important}
+  header.hud .hright{flex-wrap:nowrap!important;width:auto}
+  header.hud .hright>*:not(#moreBtn){display:none!important}
+  #moreBtn{display:flex!important;background:var(--gold);color:#181A22;padding:6px 14px}#moreBtn span{display:inline!important;font:12px PS2,monospace;letter-spacing:.1em}
+  .phbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:12;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);pointer-events:none}
+  .phbar.none{display:none}
+  .phbar .btn{pointer-events:auto;flex:1;min-height:60px;justify-content:center;font-size:18px;letter-spacing:.06em;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  .phbar .btn.stop{background:var(--coral);color:#181A22}
+  main{padding-bottom:96px}
+  #ctl .phprox{display:none!important}
+  .cvlad{min-height:0}.cvs{margin-bottom:calc(var(--i) * 4px)}
+}
+@media (max-height:500px) and (orientation:landscape) and (max-width:1000px){
+  header.hud{flex-wrap:nowrap!important;padding:3px 10px!important;gap:8px;min-height:0}
+  header.hud .logo{font-size:12px}header.hud .logo span{display:none}
+  header.hud nav{order:0;flex:1 1 auto;flex-wrap:nowrap!important;flex-basis:auto!important;gap:3px;overflow-x:auto;scrollbar-width:none}
+  header.hud nav button{flex:0 0 auto!important;font-size:8px!important;padding:6px 7px!important;min-height:34px;letter-spacing:.06em}
+  header.hud nav button i{display:none}
+  header.hud .hright{flex-wrap:nowrap!important;width:auto}
+  header.hud .hright>*:not(#moreBtn){display:none!important}
+  #moreBtn{display:flex!important;min-height:36px!important;padding:4px 12px;background:var(--gold);color:#181A22}#moreBtn span{display:inline!important;font:10px PS2,monospace;letter-spacing:.1em}
+}
+
+/* d43 rule 75: Press Start 2P caps get letter + word spacing everywhere in Live */
+#moreBody h3,#msg,#winSub,.anyc b,.beta,.card .L small,.codebox small,.count .beats b.go,.count small,.cvcrow em,.instk button,.judge .whyl,.kbadge,.khud,.knames span,.knew,.koth h4,.kprev span,.kseg button,.ktag,.ktempo b,.lbcol b,.logo,.logo span,.lrow .ln b,.lvlpop h4,.notes .big em,.notes .big span,.notes .big>span,.notes .edit,.notes .fam span,.popbox h4,.pre b,.rmw h4,.rmw header b,.rmw header span,.setup h3,.start .newbar b,.start .press,.strip .chip b,.styles button,.team .key,.team b,.tune .tone,.tune th,.tune th.solnote,.vs i,.win .wt,.wubar .wut,.wubar b,kbd,nav button{letter-spacing:.08em;word-spacing:.18em}
+svg.pxi{display:inline-block!important;vertical-align:-.12em;flex:0 0 auto;overflow:visible}
+</style>
+<script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
+   Every emoji in the Live UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
+   whatever code wrote it (static HTML, innerHTML, textContent). Where an icon can't go (option text, title, aria-label,
+   placeholder, the tab title), the emoji is simply removed. Music signs (sharp/flat/natural, notes) are notation: kept. */
+(function(){
+  const PAL = {k:"#181A22", g:"#FFC42E", o:"#C98A12", c:"#F06E5A", w:"#FFF6E4", b:"#5EC8FF", n:"#7BD88F", r:"#E8414E", y:"#FFE066", s:"#9AA3B5"};
+  const G = {
+    play:["x.......","xxx.....","xxxxx...","xxxxxxx.","xxxxxxx.","xxxxx...","xxx.....","x......."],
+    back:[".......x",".....xxx","...xxxxx",".xxxxxxx",".xxxxxxx","...xxxxx",".....xxx",".......x"],
+    pause:["........","xx...xx.","xx...xx.","xx...xx.","xx...xx.","xx...xx.","xx...xx.","........"],
+    climb:["......xx","......xx","....xxxx","....xx..","..xxxx..","..xx....","xxxx....","xx......"],
+    crown:["k.....k.....k","kk...kgk...kk","kgk.kgcgk.kgk","kggkgggggkggk","kgggggcgggggk","kgbggcccggbgk","kgggggcgggggk","koooooooooook","kkkkkkkkkkkkk"],
+    dice:[".kkkkkk.","kwwwwwwk","kwcwwcwk","kwwwwwwk","kwwwwwwk","kwcwwcwk","kwwwwwwk",".kkkkkk."],
+    phone:["kkkkkk..","kbbbbk..","kbbbbk..","kbbbbk..","kbbbbk..","kbbbbk..","kkwwkk..","kkkkkk.."],
+    gift:[".cc..cc.","...cc...","ggggcggg","oooocooo",".gggcgg.",".gggcgg.",".gggcgg.",".oooooo."],
+    print:["..wwww..","..wwww..","ssssssss","ssssssns","ssssssss",".swwwws.","..wkkw..","..wwww.."],
+    screen:["bbbbbbbb","bwwwwwwb","bwwwwwwb","bwwwwwwb","bbbbbbbb","...ss...","..ssss..","........"],
+    speaker:["...x..x.","..xx...x","xxxx.x.x","xxxx.x.x","xxxx.x.x","..xx...x","...x..x.","........"],
+    mute:["...x....","..xx....","xxxx.c.c","xxxx..c.","xxxx.c.c","..xx....","...x....","........"],
+    note:["..xxxxxx","..xxxxxx","..x....x","..x....x","..x....x","xxx..xxx","xxx..xxx","........"],
+    people:[".gg..cc.",".gg..cc.","........","gggg.ccc","gggg.ccc","gggg.ccc","........","........"],
+    bell:["...gg...","..gggg..","..gggg..",".gggggg.",".gggggg.","gggggggg","...oo...","........"],
+    palette:[".wwwww..","wwcwwbw.","wwwwwwww","wnwwkkw.","wwwwk...",".wwgwww.","..wwww..","........"],
+    puzzle:["...nn...",".nnnnnn.",".nnnnnn.","nnnnnnn.","nnnnnnn.",".nnnnnn.",".nnnnnn.","...nn..."],
+    chat:[".wwwwww.","wwwwwwww","wkwwkwwk","wwwwwwww",".wwwwww.","..ww....",".w......","........"],
+    pencil:["......cc",".....gcc","....ggg.","...ggg..","..ggg...",".wgg....",".kw.....","k......."],
+    mic:["..ssss..","..ssss..","..ssss..","..ssss..",".x.ss.x.","..xxxx..","...xx...","..xxxx.."],
+    repeat:["..xxxxx.",".x....xx","x....xxx","x.......",".......x","xxx....x","xx....x.",".xxxxx.."],
+    shuffle:["xx....xx","..x..x..","...xx...","...xx...","..x..x..","xx....xx","........","........"],
+    trumpet:["......g.","g.....gg","gggggggg","g.ooo.gg","..ooo..g","........","........","........"],
+    rest:["..x.....","...x....","..xx....",".xx.....","..xx....","...xx...","..x.....","...x...."],
+    calendar:[".k....k.","cccccccc","wwwwwwww","wkwkwkww","wwwwwwww","wkwkwkww","wwwwwwww","........"],
+    megaphone:["......cc","....cccc","wwcccccc","wwcccccc","....cccc","..s...cc","..s.....","........"],
+    gear:["...xx...",".x.xx.x.","..xxxx..","xxx..xxx","xxx..xxx","..xxxx..",".x.xx.x.","...xx..."],
+    check:[".......n","......nn","n....nn.","nn..nn..",".nnnn...","..nn....","........","........"],
+    headphones:["..xxxx..",".x....x.","x......x","x......x","cc....cc","cc....cc","cc....cc","........"],
+    flag:["x.......","xkwkwkw.","xwkwkwk.","xkwkwkw.","xwkwkwk.","x.......","x.......","x......."],
+    bolt:["....gg..","...gg...","..gg....",".ggggg..","...gg...","..gg....",".gg.....",".g......"],
+    drum:["g......g",".g....g.",".wwwwww.","cwwwwwwc","cccccccc","cwcwcwcc","cccccccc","........"],
+    swords:["x......x",".x....x.","..x..x..","...xx...","...xx...","..x..x..","gg....gg","gg....gg"],
+    moon:["...yyy..","..yy....",".yy.....",".yy.....",".yy.....","..yy....","...yyy..","........"],
+    sun:["...y....",".y.y.y..","..yyy...","yyyyyyy.","..yyy...",".y.y.y..","...y....","........"],
+    trophy:["gggggggg","gggggggg",".gggggg.","..gggg..","...gg...","...gg...","..oooo..","..oooo.."],
+    shield:[".bbbbbb.","bbbwwbbb","bbbwwbbb","bwwwwwwb",".bbwwbb.",".bbwwbb.","..bbbb..","...bb..."],
+    pin:["...ccc..","..ccccc.","..ccccc.","...ccc..","....s...","....s...","....s...","........"],
+    party:[".c...g..","...b....","g.....c.","..n.c...",".....b..",".g.c....","....n.g.","........"],
+    mail:["wwwwwwww","kwwwwwwk","wkwwwwkw","wwkwwkww","wwwkkwww","wwwwwwww","........","........"],
+    target:["..cccc..",".cwwwwc.","cwccccwc","cwcwwcwc","cwcwwcwc","cwccccwc",".cwwwwc.","..cccc.."],
+    stopwatch:["...xx...","..xxxx..",".x....x.","x...x..x","x...x..x","x...xx.x",".x....x.","..xxxx.."],
+    dotg:["........",".nnnnnn.",".nnnnnn.",".nnnnnn.",".nnnnnn.",".nnnnnn.",".nnnnnn.","........"],
+    dotr:["........",".rrrrrr.",".rrrrrr.",".rrrrrr.",".rrrrrr.",".rrrrrr.",".rrrrrr.","........"],
+    doty:["........",".yyyyyy.",".yyyyyy.",".yyyyyy.",".yyyyyy.",".yyyyyy.",".yyyyyy.","........"]
+  };
+  const MAP = {"\u{1F451}":"crown","\u{1F3B2}":"dice","\u{1F4F2}":"phone","\u{1F4F1}":"phone","\u{1F381}":"gift","\u{1F5A8}":"print","\u{1F5A5}":"screen","\u{1F50A}":"speaker","\u{1F507}":"mute",
+    "\u{1F3BC}":"note","\u{1F3B5}":"note","\u{1F465}":"people","\u{1F514}":"bell","\u{1F3A8}":"palette","\u{1F9E9}":"puzzle","\u{1F4AC}":"chat","✍":"pencil","✏":"pencil","\u{1F3A4}":"mic",
+    "\u{1F501}":"repeat","\u{1F500}":"shuffle","\u{1F3BA}":"trumpet","\u{1F92B}":"rest","\u{1F4C5}":"calendar","\u{1F4E3}":"megaphone","⚙":"gear","\u{1F6E0}":"gear","☑":"check","✅":"check",
+    "\u{1F3A7}":"headphones","\u{1F3C1}":"flag","⚡":"bolt","\u{1F941}":"drum","⚔":"swords","\u{1F319}":"moon","☀":"sun","\u{1F3C6}":"trophy","\u{1F6E1}":"shield","\u{1F4CC}":"pin",
+    "\u{1F389}":"party","\u{1F4E7}":"mail","\u{1F3AF}":"target","⏱":"stopwatch","⏸":"pause","▶":"play","◀":"back","⤴":"climb","\u{1F7E2}":"dotg","\u{1F534}":"dotr","\u{1F7E1}":"doty"};
+  const cache = {};
+  function svg(name){ if (cache[name]) return cache[name]; const g = G[name], h = g.length, w = g[0].length, by = {};
+    g.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === ".") return; (by[ch] = by[ch] || []).push(`M${x} ${y}h1v1h-1z`); }));
+    const paths = Object.entries(by).map(([ch, d]) => `<path fill="${ch === "x" ? "currentColor" : PAL[ch]}" d="${d.join("")}"/>`).join("");
+    return cache[name] = `<svg class="pxi pxi-${name}" viewBox="0 0 ${w} ${h}" width="${(w / 8).toFixed(3)}em" height="${(h / 8).toFixed(3)}em" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${paths}</svg>`; }
+  window.PXI = svg;
+  /* any pictographic emoji (incl. ones without an icon) + the emoji-style symbols we draw ourselves */
+  const RX = /(?:[\u{1F000}-\u{1FAFF}]|[☀☑⚔⚙⚡✅✍✏⏱⏸▶◀⤴])️?|️/gu;
+  const TEST = /[\u{1F000}-\u{1FAFF}☀☑⚔⚙⚡✅✍✏⏱⏸▶◀⤴️]/u;
+  const PLAIN = /^(OPTION|TITLE|TEXTAREA|SELECT|INPUT)$/;
+  const strip = s => s.replace(RX, m => /^[\u25B6\u25C0\u2934]/u.test(m) ? m[0] : "").replace(/ {2,}/g, " ");
+  function fixText(n){ const v = n.nodeValue; if (!v || !TEST.test(v)) return; const p = n.parentNode; if (!p || p.nodeName === "SCRIPT" || p.nodeName === "STYLE" || p.nodeName === "NOSCRIPT") return;   /* never touch code */
+    if (PLAIN.test(p.nodeName) || p.closest && p.closest("svg")){ const t = strip(v); if (t !== v) n.nodeValue = t; return; }
+    const frag = document.createDocumentFragment(); let last = 0; RX.lastIndex = 0; let m;
+    while ((m = RX.exec(v))){ const ch = m[0].replace(/️/g, ""), name = MAP[ch];
+      if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index)));
+      if (name){ const tp = document.createElement("template"); tp.innerHTML = svg(name); frag.appendChild(tp.content.firstChild); }
+      last = m.index + m[0].length; }
+    if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+    p.replaceChild(frag, n); }
+  const ATTRS = ["title", "aria-label", "placeholder", "alt", "label"];
+  function fixAttrs(el){ ATTRS.forEach(a => { const v = el.getAttribute && el.getAttribute(a); if (v && TEST.test(v)){ const t = strip(v).trim(); if (t !== v) el.setAttribute(a, t); } }); }
+  function scan(root){ if (!root) return; if (root.nodeType === 3){ fixText(root); return; } if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1){ if (root.nodeName === "SCRIPT" || root.nodeName === "STYLE") return; fixAttrs(root); }
+    const tw = document.createTreeWalker(root, 5, {acceptNode: n => n.nodeType === 1 ? (n.nodeName === "SCRIPT" || n.nodeName === "STYLE" ? 2 : 3) : (TEST.test(n.nodeValue) ? 1 : 3)});
+    const texts = []; let n; while ((n = tw.nextNode())){ if (n.nodeType === 3) texts.push(n); }
+    texts.forEach(fixText); if (root.querySelectorAll) root.querySelectorAll("[title],[aria-label],[placeholder],[alt],[label]").forEach(fixAttrs); }
+  const mo = new MutationObserver(recs => { for (const r of recs){
+      if (r.type === "characterData") fixText(r.target);
+      else if (r.type === "attributes") fixAttrs(r.target);
+      else r.addedNodes.forEach(scan); } });
+  mo.observe(document.documentElement, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:ATTRS});
+  const titleFix = () => { if (TEST.test(document.title)) document.title = strip(document.title).trim(); };
+  document.addEventListener("DOMContentLoaded", () => { scan(document.body); titleFix(); });
+  setInterval(titleFix, 3000);
+})();
+</script>
 <header class="hud">
  <div class="logo" aria-label="Bandcade Live"><b>BAND</b><i>CADE</i><span>LIVE</span></div>
- <nav aria-label="games"><button data-m="play"><i>♪</i>PLAY IT</button><button data-m="copycat"><i>?</i>WHICH LINE?</button><button data-m="movedo"><i>⤴</i>SCALE CLIMB</button><button data-m="tune"><i>♫</i>TUNE</button><button data-m="koth" title="King of the Hill: call + echo, one seat card each" aria-label="King of the Hill"><i>♛</i><span class="nlong">KING OF THE HILL</span><span class="nshort">KING</span></button></nav>
+ <nav aria-label="games"><button data-m="play"><i>♪</i>PLAY IT</button><button data-m="copycat"><i>?</i>WHICH LINE?</button><button data-m="movedo"><i>⤴</i>SCALE CLIMB</button><button data-m="tune"><i>♫</i>TUNE</button><button data-m="koth" title="King of the Hill: call + echo, one seat card each" aria-label="King of the Hill"><i class="kni"><svg class="kcrown" viewBox="0 0 13 9" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1A1420" d="M0 0h1v1h-1zM6 0h1v1h-1zM12 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM0 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM12 6h1v1h-1zM0 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1z"/><path fill="#FFC42E" d="M6 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1z"/><path fill="#FFF6E4" d="M6 2h1v1h-1z"/><path fill="#F06E5A" d="M6 4h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM6 6h1v1h-1z"/><path fill="#5EC8FF" d="M2 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#C98A12" d="M1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1z"/></svg></i><span class="nlong">KING OF THE HILL</span><span class="nshort">KING OF THE HILL</span></button></nav>
  <div class="hright">
   <label class="lvlpick"><span class="sr">Level</span><select id="lvlSel" aria-label="level"></select></label>
   <div class="htempo" id="hTempo" title="Tempo (beats per minute)"><button type="button" class="tb" data-hb="-1" aria-label="slower">−</button><label><i id="hQn">♩</i>=<input id="hBpm" type="number" inputmode="numeric" min="30" max="240" aria-label="tempo"></label><button type="button" class="tb" data-hb="1" aria-label="faster">+</button></div>
@@ -1105,10 +1265,19 @@ function harmonizeLines(lines, cfg){
   if (all.size === 1){ /* one repeated note (Note Ladder): cycle the chords that contain it, home chord first and last */
     const pc = [...all][0], has = ["I","V","IV","vi","ii","iii"].filter(n => names.includes(n) && TRIADS[n].includes(pc));
     const seq = [has[0], has[1] || has[0], has[2] || has[1] || has[0], has[0]], per = Math.max(1, Math.round(T.len / seg)), total = nb * per; let n = 0;
-    for (let b = 0; b < nb; b++) for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){ push(b, s0, seg, n === total - 1 ? seq[0] : seq[Math.floor(n / per) % seq.length]); n++; }
+    /* d43 (Tyler 2 Dec: never jump back to chord I in the last bar): close on I only through V or IV (... IV | I);
+       if the note has no V/IV chord (mi), the last bar keeps the chord it already has */
+    const appr = has[0] === "I" ? ["V","IV"].find(c => has.includes(c)) : null, plan = [];
+    for (let k = 0; k < total; k++) plan.push(seq[Math.floor(k / per) % seq.length]);
+    if (total >= 3 && has[0] === "I"){ if (appr){ plan[total - 2] = appr; plan[total - 1] = "I"; } else plan[total - 1] = plan[total - 2]; }
+    else plan[total - 1] = has[0];
+    for (let b = 0; b < nb; b++) for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){ push(b, s0, seg, plan[n]); n++; }
     return out;
   }
   const fits = (name, req) => [...req].every(pc => TRIADS[name].includes(pc));
+  /* d43 (Tyler 2 Dec: "a progression must not jump back to chord I in the last bar"): the closing I is only favoured when the
+     line really ends on do; otherwise the last chord follows the melody, and a sudden I after anything but V or IV is avoided */
+  const endDo = lines.every(L => { const ns = lineNotes(L); return ns.length && pcOf(ns[ns.length - 1].deg) === 1; });
   let prev = null;
   const best = (cands, b, s0, len, isFirst, isLast, isPen) => {
     const notes = lines.flatMap(L => L.bars[b].ev.filter(e => !e.rest && e.start < s0 + len - 1e-9 && e.start + e.dur > s0 + 1e-9));
@@ -1116,7 +1285,8 @@ function harmonizeLines(lines, cfg){
     for (const name of cands){
       let sc = HPREF[name];
       notes.forEach(e => { const on = Math.max(e.start, s0), w = Math.min(e.start + e.dur, s0 + len) - on; sc += TRIADS[name].includes(pcOf(e.deg)) ? w * .5 : -w * .5; });
-      if (isFirst || isLast) sc += name === "I" ? 3 : 0;
+      if (isFirst || (isLast && endDo)) sc += name === "I" ? 3 : 0;
+      else if (isLast && name === "I" && prev && prev !== "I" && prev !== "V" && prev !== "IV") sc -= .8;
       if (isPen && name === "V") sc += .8;
       if (name === prev) sc += .15;
       if (sc > bs){ bs = sc; bn = name; }
@@ -2446,6 +2616,8 @@ const ENH = {"C♭":"B","F♭":"E","E♯":"F","B♯":"C"};
 function anyWritten(view, t){ const V = VIEWS[view], w = transKey(t, V.d || 0, V.s || 0), n = accName(w);
   if (ENH[n]) return n + "|" + ENH[n]; if (Math.abs(w.a) === 2){ const semi = ((LSEMI[w.l] + w.a) % 12 + 12) % 12, names = ["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"]; return n + "|" + names[semi]; } return n; }
 function anyMidis(root, type){ const k = parseKey(root), T = ANY_TYPES[type] || ANY_TYPES.maj; let r = 12*4 + LSEMI[k.l] + k.a; while (r > 55) r -= 12; while (r < 46) r += 12; return T.iv.map(([d, st]) => r + st); }
+const TUNE_FULL = {FL:"Flute", OB:"Oboe", MLT:"Mallets", PNO:"Piano", GTR:"Guitar", CL:"Clarinet", BCL:"Bass clarinet", TPT:"Trumpet", "T SAX":"Tenor sax", "BAR TC":"Baritone T.C.", "A SAX":"Alto sax", "B SAX":"Bari sax", HN:"Horn", TBN:"Trombone", EUPH:"Euphonium", BSN:"Bassoon", TUBA:"Tuba", BASS:"Bass", PERC:"Percussion"};
+function tuneWho(who){ const a = who.split(" · "); return `<span class="tw-s">${esc(who)}</span><span class="tw-f">${a.map(x => esc(TUNE_FULL[x] || x)).join(" · ")}</span>`; }
 function tuneDraw(){
   setMsg("TUNE + CHORDS", state.tuneMsg || "Hold the note. Listen down to the lowest player, then match.");
   CHORDS = tuneChords(); if (state.chord && state.chord !== "ANY" && !CHORDS[state.chord]) state.chord = null;
@@ -2453,7 +2625,7 @@ function tuneDraw(){
   const n = TUNE_NOTES[state.tnote || "Bb"], ch = any ? aTones : state.chord ? CHORDS[state.chord] : null, tp = state.chord && !any ? tunePat(state.chord) : null, tsc = state.chord && !any ? tuneScale(state.chord) : cfg.scale;
   const off = state.toneOff || {}, cell = (v, d) => any ? anyWritten(v, d) : noteName(v, ((d - 1) % 7) + 1, cfg.key, tp);
   const cellH = x => { const [a, e] = String(x).split("|"); return nl(a) + (e ? `<small class="enh">= ${e}</small>` : ""); };
-  const famRow = ([v, who]) => ch ? `<tr><th>${who}</th>${ch.map((d, i) => `<td class="${off[i] ? "toff" : ""}">${cellH(cell(v, d))}</td>`).join("")}</tr>` : `<tr><th>${who}</th><td>${nl(n.w[v])}</td></tr>`;
+  const famRow = ([v, who]) => ch ? `<tr><th>${tuneWho(who)}</th>${ch.map((d, i) => `<td class="${off[i] ? "toff" : ""}">${cellH(cell(v, d))}</td>`).join("")}</tr>` : `<tr><th>${tuneWho(who)}</th><td>${nl(n.w[v])}</td></tr>`;
   const head = ch ? `<tr><th></th>${ch.map((d, i) => `<th><button type="button" class="tone ${off[i] ? "" : "on"}" data-tone="${i}" title="Leave this chord tone in or out">${off[i] ? "☐" : "☑"} ${(aT === "sus4" && any ? ["ROOT","4TH","5TH"] : ["ROOT","3RD","5TH","7TH"])[i]}${any ? "" : " · " + degLabel(((d - 1) % 7) + 1, "solfege", tsc)}</button></th>`).join("")}${!any && scaleOf(cfg.scale).minor ? `<th class="solnote">do-based minor</th>` : ""}</tr>` : `<tr><th></th><th>PLAY</th></tr>`;
   let tip = "Tuning tip: start soft, listen for the 'wobble' (beats) and move until it disappears.";
   if (ch && !any){ const P0 = tp || scaleOf(cfg.scale).pat, r = P0[(ch[0] - 1) % 7], th = P0[(ch[1] - 1) % 7], q = ((th - r) % 12 + 12) % 12; tip = `Balance like a pyramid: root loudest (low brass), 5th next, 3rd softest. This is a <b>${q === 4 ? "MAJOR" : "MINOR"} chord</b>: its 3rd sits a hair ${q === 4 ? "LOW" : "HIGH"} (players on the 3rd, ${q === 4 ? "lower" : "raise"} it slightly).`; }
@@ -2540,15 +2712,15 @@ function draw(){
   } else if (mode === "movedo"){
     const R = moveDoRound(), auto = isRhythm() && !PATHS[cfg.path].keys && noteOn();
     setMsg(`SCALE CLIMB · ${auto ? "NOTE " + (state.step + 1) + " OF " + ladder().length : "ROUND " + (state.step + 1)}`, auto ? `The notes (concert): ${ladder().map((n, i) => i === state.step % ladder().length ? "[" + concertName(n) + "]" : concertName(n)).join(" → ")}. Press CLIMB: ${cfg.climbGap} bar${cfg.climbGap > 1 ? "s" : ""} to get ready between notes.` : R.note);
-    $("music").innerHTML = renderMusic(lineStaves(R.line, R.key).concat(state.snare ? [snareStave(state.snare)] : []));
+    $("music").innerHTML = climbMusic(lineStaves(R.line, R.key).concat(state.snare ? [snareStave(state.snare)] : []));
     html = (auto ? `<button class="btn" data-go id="climb">⤴ CLIMB!</button>` : "") + `<button class="btn alt" data-go id="mdhear">Hear it ▶</button><button class="btn ${auto ? "alt" : ""}" data-go id="mdgo">Band: GO${auto ? " (this note)" : ""}</button><button class="btn alt" data-go id="mdnext">${auto ? "Next note ⤴" : "Next key ⤴"}</button>
-      ${hold}<button class="btn newr" data-go id="mdnew" title="A new rhythm on this note">🎲 New rhythm</button>`;
+      ${hold}<button class="btn newr" data-go id="mdnew" title="A new rhythm on this note">🎲 New rhythm</button><button class="btn alt" id="mdView" aria-pressed="${!!cfg.climbView}" title="Big ladder view for the projector">${cfg.climbView ? "Normal view" : "Warm-up view"}</button>`;
   } else if (mode === "tune"){
     html = tuneDraw();
   }
   C.innerHTML = html + `<button class="btn stop" id="stop" hidden>■ Stop</button>`;
   $("quickBox").innerHTML = soundPanel(); $("musBox").innerHTML = musicPanel(); $("tbpm").textContent = cfg.bpm; if ($("tqn")) $("tqn").textContent = QN(); bindPanels(); hdrSync();
-  renderTeams(); bindCtl(); rmPing();
+  renderTeams(); bindCtl(); cviewUpd(); rmPing();
   const mh2 = fitMusic(); if (Math.abs(mh2 - window.__mh) > 30 && !draw._again){ draw._again = true; draw(); draw._again = false; }
 }
 
@@ -2650,11 +2822,32 @@ function climbAll(opt = {}){
   if (!opt.auto) climbAll.last = {items: lines.map((ln, p) => ({line: ln, deg: L[from + p], step: from + p}))};
   setMsg(`CLIMB! START ON CONCERT ${concertName(L[from])}`, `Notes: ${L.slice(from).map(n => concertName(n)).join(" → ")}`);
   const cm = cfg.backing !== "none" ? cfg.backing : (cfg.climbMusic || "none"); climbAll.music = cm !== "none";
-  perform(parts, {passes:n, gap:cfg.climbGap || 1, speed:false, backing: cm, holdGap: !!cfg.holdNew, passLine: (pt, p) => withDeg(lines[p], L[from + p]),
-    onTimes: (PS) => { if (cfg.holdNew) PS.forEach((ps, p) => { if (ps.gapT) drone([droneMidi(L[from + p + 1]), droneMidi(L[from + p + 1]) - 12], ps.gapT, (cfg.climbGap || 1) * ps.gapBar - .05, .12); }); },
-    onGap: p => { state.step = from + p; if (cfg.climbNew) state.line = lines[p]; renderNotes(cfg.key); $("music").innerHTML = renderMusic(lineStaves(lines[p]).concat(state.snare ? [snareStave(state.snare)] : [])); setMsg(`NEXT: CONCERT ${concertName(L[from + p])} (${degLabel(L[from + p], "solfege", cfg.scale)})`, cfg.holdNew ? "Everyone play the new note together…" : "Get ready…"); },
+  perform(parts, {passes:n, gap:cfg.climbGap || 1, speed:false, backing: cm, holdGap: false, passLine: (pt, p) => withDeg(lines[p], L[from + p]),
+    onTimes: (PS) => { PS.forEach((ps, p) => { if (ps.gapT && L[from + p + 1] !== undefined) climbCue(ps.gapT + ((cfg.climbGap || 1) - 1) * ps.gapBar, ps.gapBar, L[from + p + 1]); }); },
+    onGap: p => { state.step = from + p; if (cfg.climbNew) state.line = lines[p]; renderNotes(cfg.key); $("music").innerHTML = climbMusic(lineStaves(lines[p]).concat(state.snare ? [snareStave(state.snare)] : [])); setMsg(`NEXT: CONCERT ${concertName(L[from + p])} (${degLabel(L[from + p], "solfege", cfg.scale)})`, "Listen: the new note. Then play!"); cviewUpd(); },
     onEnd: () => { if (opt.auto){ state.step = 0; draw(); jingle("point"); return opt.onDone && opt.onDone(); } logClass("climb", {n}); const k = concertTonicKey(cfg.key, cfg.scale); endJingle("finale", 12*5 + LSEMI[k.l] + k.a); $("win").hidden = false; $("winName").textContent = "TOP OF THE LADDER!"; $("winSub").textContent = `${n} notes · ${cfg.custom ? "Custom" : subName(cfg.lv)}`; $("winReview").hidden = false; state.step = 0; draw(); }});
 }
+
+/* ===== d43 Scale Climb (Tyler 1 + 2 Dec) =====
+   SET-UP CUE: no held note. In the get-ready bar the guide plays the NEW note on the beats (in time, over the music),
+   leaving the last beat free to breathe, then the band plays the line on it.
+   WARM-UP VIEW: the warm-up Short's look on the projector: a scale ladder that fills in note by note (concert name +
+   solfege), both bars of music in one big line, a progress bar. */
+function climbCue(t, barS, deg){ const six = cfg.ts === "6/8", beats = six ? 2 : TS[cfg.ts].n, bs = barS / beats, m = droneMidi(deg),
+    id = ["trumpet","flute","clarinet","horn","trombone","tuba"].includes(cfg.guide) ? cfg.guide : "trumpet";
+  const hits = beats <= 2 ? [0, 1] : [...Array(beats - 1).keys()];
+  hits.forEach((k, j) => playSample(id, t + k * bs, m, Math.min(bs * (beats <= 2 && j === hits.length - 1 ? .3 : .55), .55), j === 0 ? .9 : .75)); }
+function climbMusic(st){ return renderMusic(st, cfg.climbView && mode === "movedo" && innerWidth >= 900 ? {per:4} : {}); }
+function cviewUpd(){ let v = $("cview"); const on = mode === "movedo" && !!cfg.climbView && !state.review;
+  document.body.classList.toggle("climbview", on);
+  if (!on){ if (v) v.hidden = true; return; }
+  if (!v){ v = document.createElement("div"); v.id = "cview"; v.className = "cview"; const mw = $("musicWrap"); mw.parentNode.insertBefore(v, mw); }
+  const L = ladder(), cur = (state.step || 0) % L.length, n = L.length;
+  v.innerHTML = `<div class="cvtop"><span class="cvtag">SCALE CLIMB</span><span class="cvn">NOTE ${cur + 1} OF ${n}</span></div>
+   <div class="cvlad" style="--n:${n}">${L.map((d, i) => `<div class="cvs ${i < cur ? "done" : i === cur ? "now" : ""}" style="--i:${i}"><b>${accH(concertName(d))}</b><span>${esc(degLabel(d, "solfege", cfg.scale))}</span></div>`).join("")}</div>
+   <div class="cvbar"><i style="width:${Math.round((cur + 1) / n * 100)}%"></i></div>`;
+  v.hidden = false; }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#mdView"); if (!b) return; cfg.climbView = !cfg.climbView; save(); draw(); }, true);
 /* team setup: choose the split, or spin, or name your own; rounds */
 function openSetup(style){
   const box = $("setupBox"), ids = Object.keys(SPLITS).filter(id => style !== "split" || !SPLITS[id].three);
@@ -3597,17 +3790,41 @@ const MENU_GROUPS = {
   music: ["🎵 MUSIC + SOUND", [["sndPop","🔊","Sound","Backing music, click, volumes"],["musPop","🎼","Notes + counting","Which note, counting, rests, rounds"],["disp","🎨","Look","Theme, colours, music size, your band"]]],
   class: ["👥 CLASS + PHONES", [["wuBtn","▶","Warm-up autopilot","Runs 5, 10 or 15 minutes for you"],["clsBtn","👥","Classes","Codes, progress, leaderboard"],["rmBtn","📲","Phone remote","Run this screen from your phone"],["bzBtn","🔔","Buzzers","Students buzz in on their phones"]]],
   tools: ["🛠 TOOLS", [["gear","🧩","Level builder","Make your own level"],["prBtn","🖨","Print / PDF","Sheets + answer key"],["fs","⛶","Full screen","Best on a projector (F)"],["helpBtn","?","How to run it","Keys and quick start"],["fbBtn","💬","Feedback","Tell the maker what to fix"],["emailBtn","🎁","Free teacher pack","Printable rhythm sheets + quick-start"]]]};
-function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const G = gs.map(g => MENU_GROUPS[g]);
-  $("moreBody").innerHTML = G.map(([h, ts]) => `<h3>${h}</h3><div class="mtiles">${ts.map(([id, ic, n, sub]) => `<button type="button" class="mtile" data-mt="${id}"><i>${ic}</i><b>${n}</b><span>${sub}</span></button>`).join("")}</div>`).join("");
+function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const ph = gs.includes("phone"); gs = gs.filter(g => g !== "phone"); const G = gs.map(g => MENU_GROUPS[g]);
+  $("moreBody").innerHTML = (ph ? phoneMenuHTML() : "") + G.map(([h, ts]) => `<h3>${h}</h3><div class="mtiles">${ts.map(([id, ic, n, sub]) => `<button type="button" class="mtile" data-mt="${id}"><i>${ic}</i><b>${n}</b><span>${sub}</span></button>`).join("")}</div>`).join("");
   $("moreBody").querySelectorAll("[data-mt]").forEach(b => b.onclick = () => { d.close(); const t = $(b.dataset.mt); if (!t) return; if (t.tagName === "DETAILS"){ document.querySelectorAll("details.hpop").forEach(x => x.open = false); setTimeout(() => { t.open = true; t.classList.add("float"); }, 30); } else t.click(); });
+  if (ph) phoneMenuBind(d);
   d.showModal(); }
 (function(){ const hr = document.querySelector(".hright"); if (!hr) return;
   const mk = (id, ic, n, gs) => { const b = document.createElement("button"); b.className = "ibtn grp"; b.id = id; b.type = "button"; b.innerHTML = `${ic}<span>${n}</span> ▾`; b.onclick = () => openGroup(gs); return b; };
   hr.appendChild(mk("gMusic", "🎵", "Music", ["music"])); hr.appendChild(mk("gClass", "👥", "Class", ["class"])); hr.appendChild(mk("gTools", "🛠", "Tools", ["tools"]));
-  const mb = $("moreBtn"); if (mb) mb.onclick = () => cfg.menu === "lesson" || innerWidth < 700 ? openGroup(["class","music","tools"]) : openMore();
+  const mb = $("moreBtn"); if (mb) mb.onclick = () => phoneUI() ? openGroup(["phone","music","class","tools"]) : cfg.menu === "lesson" || innerWidth < 700 ? openGroup(["class","music","tools"]) : openMore();
   document.querySelectorAll("details.hpop").forEach(d => d.addEventListener("toggle", () => { if (!d.open) d.classList.remove("float"); }));
 })();
 
+
+/* ===== d43 PHONES (Tyler cards 2 Dec) =====
+   Landscape phone: ONE thin header row: logo + game tabs + MENU (level, tempo and the rest live in MENU).
+   Portrait phone: logo + MENU at the top and one big PLAY at the bottom; game tabs, level and tempo live in MENU.
+   Projector / laptop: unchanged. */
+function phoneUI(){ return (innerWidth <= 700 && innerHeight > innerWidth) || (innerHeight <= 500 && innerWidth <= 1000); }
+const PH = {home:null};
+function phoneMenuHTML(){ const games = [...document.querySelectorAll("header.hud nav button")];
+  return `<h3>GAME</h3><div class="phgames">${games.map(b => `<button type="button" class="btn ${b.getAttribute("aria-pressed") === "true" ? "" : "alt"}" data-phm="${b.dataset.m}">${b.innerHTML.replace(/<span class="nshort">[\s\S]*?<\/span>/, "")}</button>`).join("")}</div>
+   <h3>LEVEL + TEMPO</h3><div class="phlt" id="phLT"></div>`; }
+function phoneMenuBind(d){ const box = $("phLT"), lp = document.querySelector(".lvlpick"), ht = $("hTempo");
+  if (box && lp && ht){ PH.home = [[lp, lp.parentNode, lp.nextSibling], [ht, ht.parentNode, ht.nextSibling]]; box.appendChild(lp); box.appendChild(ht); }
+  d.querySelectorAll("[data-phm]").forEach(b => b.onclick = () => { d.close(); const t = document.querySelector(`header.hud nav [data-m="${b.dataset.phm}"]`); if (t) t.click(); });
+  if (!d._phClose){ d._phClose = true; d.addEventListener("close", () => { (PH.home || []).forEach(([el, par, nx]) => { if (nx && nx.parentNode === par) par.insertBefore(el, nx); else par.appendChild(el); }); PH.home = null; }); } }
+(function(){ const bar = document.createElement("div"); bar.className = "phbar"; bar.id = "phBar"; bar.innerHTML = `<button type="button" class="btn" id="phPlay">PLAY</button>`; document.body.appendChild(bar);
+  const pb = $("phPlay");
+  const primary = () => { const st = $("stop"); if (st && !st.hidden) return st;
+    const C = $("ctl"); if (!C) return null; return [...C.querySelectorAll("button.btn")].find(b => !b.hidden && !b.classList.contains("alt") && !b.classList.contains("newr") && !b.classList.contains("stop") && (b.classList.contains("phprox") || b.offsetParent !== null)) || null; };
+  const sync = () => { const t = primary(); document.querySelectorAll(".phprox").forEach(x => { if (x !== t) x.classList.remove("phprox"); }); bar.classList.toggle("none", !t || (typeof KO !== "undefined" && KO.open)); if (!t) return; if (t.id !== "stop" && !t.classList.contains("phprox")) t.classList.add("phprox"); pb.innerHTML = t.innerHTML; pb.disabled = !!t.disabled; pb.classList.toggle("stop", t.id === "stop"); };
+  pb.onclick = () => { const t = primary(); if (t && !t.disabled) t.click(); setTimeout(sync, 50); };
+  const C = $("ctl"); if (C) new MutationObserver(sync).observe(C, {subtree:true, childList:true, attributes:true, attributeFilter:["hidden","disabled","class"]});
+  new MutationObserver(sync).observe(document.body, {attributes:true, attributeFilter:["class"]});
+  setInterval(sync, 1500); sync(); })();
 /* v3.44: teacher pack links follow the page (beta → /beta/teachers/) */
 (function(){ try { if (/^\/beta\//.test(location.pathname)) document.querySelectorAll('[data-use="teacher_pack"]').forEach(a => a.href = "/beta/teachers/"); } catch(_){} })();
 
@@ -3618,7 +3835,7 @@ function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const G = gs.map
    and gets the card of their NEW seat (the rhythm belongs to the seat). Optional RE-DEAL bar after an OUT, then the KING calls. */
 var KO = {open:false, run:false, paused:false, N:6, seatTeam:[], names:[], cards:[], nat:0, vis:[], log:[], last:null, cur:null, nextT:0, barNo:0, timer:0, forced:null, nextType:"COUNT", upcoming:null, echo:null, kingTeam:0, reign:0, best:{team:-1, n:0}, suggest:null, seed:1, planId:0};
 const K_SECTIONS = ["Flutes","Clarinets","Saxes","Trumpets","Horns","Trombones","Low brass","Percussion","Oboes + bassoons","Mallets"];
-const K_CROWN = `<svg class="kcrown" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 5l5 5 5-8 5 8 5-5-2 11H4z" fill="#FFC42E" stroke="#181A22" stroke-width="1.4" stroke-linejoin="round"/><circle cx="2" cy="4.5" r="1.8" fill="#FFC42E" stroke="#181A22"/><circle cx="12" cy="1.8" r="1.8" fill="#FFC42E" stroke="#181A22"/><circle cx="22" cy="4.5" r="1.8" fill="#FFC42E" stroke="#181A22"/></svg>`;
+const K_CROWN = `<svg class="kcrown" viewBox="0 0 13 9" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1A1420" d="M0 0h1v1h-1zM6 0h1v1h-1zM12 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM0 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM12 6h1v1h-1zM0 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1z"/><path fill="#FFC42E" d="M6 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1z"/><path fill="#FFF6E4" d="M6 2h1v1h-1z"/><path fill="#F06E5A" d="M6 4h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM6 6h1v1h-1z"/><path fill="#5EC8FF" d="M2 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#C98A12" d="M1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1z"/></svg>`;
 const kSel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
 function kN(){ return Math.max(4, Math.min(10, +cfg.kN || 6)); }
 function kNames(){ const n = kN(), a = (cfg.kNames || []).slice(0, n); for (let i = a.length; i < n; i++) a.push("Seat " + (i + 1)); return a.map((s, i) => String(s || "").trim().slice(0, 18) || "Seat " + (i + 1)); }
@@ -3628,17 +3845,17 @@ function kEl(){ let d = $("koth"); if (d) return d;
   d = document.createElement("div"); d.id = "koth"; d.className = "overlay koth"; d.hidden = true; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "King of the Hill");
   d.innerHTML = `<button type="button" class="xclose" id="kX" title="Close (Esc)" aria-label="Close">✕</button><div id="kSetup" class="ksetup"></div>
    <div id="kGame" class="kgame" hidden>
-    <div class="khud"><b class="kt">${K_CROWN} KING OF THE HILL</b><span id="kLv"></span><span class="ktempo"><button type="button" class="tb" id="kSlow" aria-label="slower">−</button><b id="kBpm"></b><button type="button" class="tb" id="kFast" aria-label="faster">+</button></span><span class="kking">KING <b id="kKing"></b> · reign <b id="kReign">0</b></span><span class="kbest">best <b id="kBest">—</b></span></div>
-    <div class="ktop"><div class="kphase" id="kPhase"><b id="kPLab">READY</b><span id="kPSub"></span><div class="klights" id="kLights"></div></div>
+    <div class="khud"><b class="kt">${K_CROWN} KING OF THE HILL</b><button type="button" class="klvchip" id="kLv" aria-haspopup="true" aria-expanded="false" title="Change level + difficulty (L)"></button><span class="ktempo"><button type="button" class="tb" id="kSlow" aria-label="slower">−</button><b id="kBpm"></b><button type="button" class="tb" id="kFast" aria-label="faster">+</button></span><span class="kking">KING <b id="kKing"></b> · reign <b id="kReign">0</b></span><span class="kbest">best <b id="kBest">—</b></span></div>
+    <div class="klvpop" id="kLvPop" hidden></div><div class="ktop"><div class="kphase" id="kPhase"><b id="kPLab">READY</b><span id="kPSub"></span><div class="klights" id="kLights"></div></div>
      <div class="kcall" id="kCall"><span class="ktag" id="kTag"></span><div class="music kcmus" id="kNota"></div><div class="kmsg" id="kMsg"></div></div>
      <div class="kctl"><button type="button" class="btn kout" id="kOut">OUT! <small id="kOutWho">tap a seat</small></button><div class="row"><button type="button" class="btn alt" id="kPause">⏸ Pause</button><button type="button" class="btn alt" id="kStop">■ Stop</button></div><p class="hint">Enter = OUT · 1–9, 0 = seat · Space = pause</p></div></div>
     <div class="kladder" id="kLadder"></div></div>`;
   document.body.appendChild(d);
   $("kX").onclick = kClose; $("kOut").onclick = () => { if (KO.suggest !== null) kOutSeat(KO.suggest, "btn"); };
   $("kPause").onclick = kPauseToggle; $("kStop").onclick = () => kHalt(true);
-  $("kSlow").onclick = () => kTempo(-4); $("kFast").onclick = () => kTempo(4);
+  $("kSlow").onclick = () => kTempo(-4); $("kFast").onclick = () => kTempo(4); $("kLv").onclick = kLvToggle;
   return d; }
-function kTempo(d){ cfg.bpm = Math.max(30, Math.min(240, cfg.bpm + d)); save(); try { hdrSync(); } catch(_){} const b = $("kBpm"); if (b) b.textContent = (cfg.ts === "6/8" ? "♩. " : "♩ ") + cfg.bpm; }
+function kTempo(d){ cfg.bpm = Math.max(30, Math.min(240, cfg.bpm + d)); save(); try { $("koth").style.setProperty("--kbeat", (60 / cfg.bpm * (cfg.ts === "6/8" ? 1.5 : 1)).toFixed(3) + "s"); } catch(_){} try { hdrSync(); } catch(_){} const b = $("kBpm"); if (b) b.textContent = (cfg.ts === "6/8" ? "♩. " : "♩ ") + cfg.bpm; }
 function kOpen(){ if (WU.on) wuStop(); if (typeof TMET !== "undefined" && TMET.on) tmetToggle(false); stopAll(); kEl(); KO.open = true; $("koth").hidden = false; kSetup(); kNav(); rmPing(); }
 function kClose(){ if (KO.run) kHalt(false); KO.open = false; if ($("koth")) $("koth").hidden = true; kNav(); rmPing(); }
 function kNav(){ document.querySelectorAll("nav button").forEach(b => { if (KO.open) b.setAttribute("aria-pressed", b.dataset.m === "koth"); else if (b.dataset.m === "koth") b.setAttribute("aria-pressed", "false"); }); if (!KO.open) try { draw(); } catch(_){} }
@@ -3653,18 +3870,18 @@ const kDealKey = () => JSON.stringify([cfg.lv, cfg.custom, cfg.ts, cfg.rhythms, 
 function kDeal(){ KO.dealKey = kDealKey(); KO.cards = kothSet(cfg, KO.N, KO.seed) || []; KO.nat = 0; KO.cards.forEach((L, i) => { kCardSvg(L, "kx" + i, false, true); KO.nat = Math.max(KO.nat, renderMusic.lastNat || 0); }); return KO.cards.length === KO.N; }
 function kSetup(){ $("kGame").hidden = true; const s = $("kSetup"); s.hidden = false; const n = kN(), names = kNames(), lvn = cfg.custom ? "Custom level" : subName(cfg.lv);
   s.innerHTML = `<h2>${K_CROWN} KING OF THE HILL <small class="beta">BETA</small></h2>
-   <p class="kintro">Every seat owns a one-bar rhythm card. The <b>KING</b> (seat #1) plays someone else's card: the <b>CALL</b>. The team that owns it plays it back: the <b>ECHO</b>, then calls the next card in the very next bar. No gaps! Miss it and you're <b>OUT</b>: down to the last seat, everyone below moves up and reads the card of their new seat.</p>
+   <p class="kintro">Every seat owns a one-bar card. <b>CALL</b>: play the card in the box. <b>ECHO</b>: if it's yours, play it back, then call the next one. Miss it: <b>OUT</b>, to the last seat.</p>
    <div class="kgrid"><div><h4>SEATS</h4><div class="kseg" id="kNseg">${[4,5,6,7,8,9,10].map(k => `<button type="button" data-kn="${k}" aria-pressed="${k === n}">${k}</button>`).join("")}</div>
      <div class="knames">${names.map((nm, i) => `<label><span>#${i + 1}</span><input type="text" maxlength="18" data-kname="${i}" value="${esc(nm)}" aria-label="seat ${i + 1} name"></label>`).join("")}</div>
      <div class="row"><button type="button" class="btn alt sm" id="kSec">Use section names</button><button type="button" class="btn alt sm" id="kNum">Seat 1, 2, 3…</button></div><p class="hint">Sections, rows or team names (no student names).</p></div>
-    <div><h4>CARDS</h4><p class="klv">From the level you're on: <b>${esc(lvn)}</b> · ${cfg.ts} · ${cfg.ts === "6/8" ? "♩." : "♩"} = ${cfg.bpm}</p><p class="hint">Change the level and tempo at the top of Bandcade Live. Every card is one bar, all different by ear, most only 1–2 beats apart.</p>
+    <div>${kLvPick()}<p class="klv"><b>${esc(lvn)}</b> · ${cfg.ts} · ${cfg.ts === "6/8" ? "♩." : "♩"} = ${cfg.bpm}</p><p class="hint">You can change the level and difficulty during the game too (tap the level at the top, or press L).</p><h4>CARDS</h4>
      <div class="kprev music" id="kPrev"></div><div class="row"><button type="button" class="btn alt sm" id="kNew">🎲 New cards</button></div>
      <h4>OPTIONS</h4><label class="mm"><input type="checkbox" id="kReset" ${cfg.kReset !== false ? "checked" : ""}> One RE-DEAL bar after an OUT (find your new card)</label>
-     <label class="mm"><input type="checkbox" id="kGuide" ${cfg.kGuide ? "checked" : ""}> Claves play the CALL quietly (easier)</label>
+     <label class="mm"><input type="checkbox" id="kGuide" ${cfg.kGuide !== false ? "checked" : ""}> The app plays the CALL on an 8-bit lead (easier)</label>
      <label class="mm"><input type="checkbox" id="kCounts" ${cfg.kCounts ? "checked" : ""}> Counting under the CALL card</label>
      <div class="prow">Groove ${kSel("kGrv", Object.keys(BACKING).map(k => [k, k === "none" ? "Off (click only)" : BACKING[k].n]), kGroove())}</div></div></div>
    <div class="row kgo"><button type="button" class="btn" id="kGo">▶ START</button><button type="button" class="btn alt" id="kCancel">Close</button></div><p class="kerr" id="kErr"></p>`;
-  KO.N = n; if (!KO.seed) KO.seed = 1; kPrev();
+  KO.N = n; if (!KO.seed) KO.seed = 1; kPickBind(s); kPrev();
   s.querySelectorAll("[data-kn]").forEach(b => b.onclick = () => { kKeepNames(); cfg.kN = +b.dataset.kn; save(); kSetup(); });
   s.querySelectorAll("[data-kname]").forEach(i => { i.oninput = kKeepNames; i.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); i.blur(); } e.stopPropagation(); }; });
   $("kSec").onclick = () => { cfg.kNames = K_SECTIONS.slice(0, 10); save(); kSetup(); }; $("kNum").onclick = () => { cfg.kNames = []; save(); kSetup(); };
@@ -3680,9 +3897,8 @@ async function kStart(){ kKeepNames(); KO.N = kN(); KO.names = kNames(); if (KO.
   stopAll(); await loadSamples();
   KO.seatTeam = KO.names.map((_, i) => i); KO.kingTeam = 0; KO.reign = 0; KO.best = {team:-1, n:0}; KO.log = []; KO.barNo = 0; if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   $("kSetup").hidden = true; $("kGame").hidden = false; $("kGame").style.setProperty("--krows", Math.ceil(KO.N / 2));
-  $("kLv").textContent = (cfg.custom ? "Custom" : SUBS[cfg.lv].id + " " + SUBS[cfg.lv].stage) + " · " + cfg.ts; kTempo(0);
-  const nl = cfg.ts === "6/8" ? 6 : TS[cfg.ts].n; $("kLights").innerHTML = Array.from({length:nl}, (_, i) => `<i class="${cfg.ts === "6/8" && i % 3 === 0 ? "big" : ""}"></i>`).join("");
-  kLadder(); kHud(); KO.run = true; busy(true); kBegin(.3); setMsg("👑 KING OF THE HILL", `KING: ${KO.names[KO.kingTeam]} · OUT = the team that missed`); }
+  kLvText(); kTempo(0); kLights();
+  kLadder(); kHud(); KO.run = true; busy(true); kBegin(.3); setMsg("KING OF THE HILL", `KING: ${KO.names[KO.kingTeam]} · OUT = the team that missed`); }
 function kBegin(delay){ const c = ac(); KO.paused = false; KO.nextType = "COUNT"; KO.countLeft = KO.barNo ? 1 : 2; KO.forced = null; KO.vis = []; KO.cur = null; KO.last = null; KO.nextT = c.currentTime + delay;
   clearInterval(KO.timer); KO.timer = setInterval(kTick, 20); kTick(); }
 function kHalt(toSetup){ if (!KO.run) return; KO.run = false; KO.paused = false; clearInterval(KO.timer); KO.vis = []; KO.inStop = true; try { stopAll(); } finally { KO.inStop = false; } busy(false);
@@ -3705,7 +3921,9 @@ function kSched(p, t){ const T = TS[cfg.ts], barS = kBarS(), six = cfg.ts === "6
   if (p.type === "COUNT" || p.type === "RESET"){ metroBar(t, barS, true); if (g !== "none" && (p.type === "RESET" || !p.first)) leadIn(g, t, barS); }
   else { if (g !== "none"){ const ch = K_LOOP[p.bar % 4]; backingBar(g, t, barS, [{start:0, len:T.len, chord:ch, pat:chordPatFor(ch, cfg.scale)}], cfg.key, p.bar % 4, 1e6); }
     if (g === "none" || cfg.click !== false) metroBar(t, barS, false);
-    if (p.type === "CALL" && cfg.kGuide) KO.cards[p.target].bars[0].ev.forEach(e => { if (!e.rest && !e.tc) playSample("claves", t + e.start * qs, 0, .2, .45); }); }
+    if (p.type === "CALL" && cfg.kGuide !== false){ const hz = kCallHz(), evs = KO.cards[p.target].bars[0].ev;
+      evs.forEach((e, i) => { if (e.rest || e.tc) return; let len = e.dur; for (let j = i + 1; j < evs.length && evs[j].tc; j++) len += evs[j].dur;
+        const d = Math.max(.07, Math.min(len * qs * .8, .7)), at = t + e.start * qs; tone(at, hz, d, "square", .2); tone(at, hz * 2, Math.min(d, .05), "square", .07); }); } }
   p.srcs = AU.srcs.slice(n0);
   const at = (tt, fn) => KO.vis.push({t:tt, fn, p});
   at(t, () => kEnter(p)); for (let i = 0; i < nl; i++) at(t + i * stepS, () => kBeat(p, i));
@@ -3736,9 +3954,41 @@ function kOutSeat(s, src){ if (!KO.run || KO.paused || !(s >= 0 && s < KO.N)) re
   kSuggest(null); kPhase("out", "OUT!", `${esc(KO.names[team])} → seat ${KO.N}`);
   kMsg(`<div><span class="kco">OUT!</span> ${esc(KO.names[team])} → seat ${KO.N}</div>${wasKing ? `<div class="m2">${K_CROWN} NEW KING: ${esc(KO.names[KO.kingTeam])}</div>` : ""}<div class="m3">${cfg.kReset !== false ? "Next bar: RE-DEAL, find your new card" : "The KING calls next bar!"}</div>`);
   KO.forced = cfg.kReset !== false ? "RESET" : "KINGCALL";
-  const L = KO.last; if (L && L !== KO.cur && L.t > now + .004){   /* the next bar is already scheduled (look-ahead): re-plan it in place, same downbeat, no gap */
-    L.dead = true; (L.srcs || []).forEach(x => { try { x.stop(); } catch(_){} }); KO.barNo--; KO.nextT = L.t; KO.log = KO.log.filter(x => x.t !== L.t); kTick(); }
-  setMsg("👑 KING OF THE HILL", `OUT: ${KO.names[team]} · KING: ${KO.names[KO.kingTeam]}`); }
+  kReplanNext();
+  setMsg("KING OF THE HILL", `OUT: ${KO.names[team]} · KING: ${KO.names[KO.kingTeam]}`); }
+
+/* ===== d43 (overnight run A, 3 Dec): KotH level + difficulty INSIDE the game (Tyler, asked twice) =====
+   The director taps the LEVEL chip (or presses L) mid-game: pick level 1-20 + Learn / Intermediate / Hard / Expert.
+   Every seat gets a new card, the seat ladder, KING, reign and best reign stay exactly as they were, the tempo stays
+   the director's (rule 73), and the very next bar is a RE-DEAL bar so every team can find its new card. */
+function kCallHz(){ let m = droneMidi(1); while (m < 67) m += 12; while (m > 79) m -= 12; return 440 * Math.pow(2, (m - 69) / 12); }
+function kLights(){ const el = $("kLights"); if (!el) return; const nl = cfg.ts === "6/8" ? 6 : TS[cfg.ts].n; el.innerHTML = Array.from({length:nl}, (_, i) => `<i class="${cfg.ts === "6/8" && i % 3 === 0 ? "big" : ""}"></i>`).join(""); }
+function kLvText(){ const b = $("kLv"); if (!b) return; if (cfg.custom){ b.innerHTML = `LEVEL <b>CUSTOM</b> · ${cfg.ts} <i class="kcar">▾</i>`; return; }
+  const S = SUBS[cfg.lv]; b.innerHTML = `LEVEL <b>${esc(S.id)}</b> · ${esc(S.n)} · ${esc(String(S.stage).toUpperCase())} <i class="kcar">▾</i>`; }
+function kLvPick(){ const cur = cfg.custom ? -1 : cfg.lv, lv = cur < 0 ? 0 : levelOf(cur), tr = cur < 0 ? -1 : tierIdx(cur);
+  return `<div class="kpick"><label class="kpl"><span>LEVEL</span><select id="kPickLv" aria-label="level">${LEVELS.map((L, i) => `<option value="${i}" ${i === lv ? "selected" : ""}>${i + 1} · ${esc(L.n)} (${L.ts})</option>`).join("")}</select></label>
+   <div class="kpt" role="group" aria-label="difficulty">${TIER_NAMES.map((n, j) => `<button type="button" data-kt="${j}" aria-pressed="${j === tr}">${n.toUpperCase()}</button>`).join("")}</div><p class="kperr" id="kPickErr"></p></div>`; }
+function kPickBind(root){ const sel = root.querySelector("#kPickLv"); if (!sel) return; const tierNow = () => cfg.custom ? 0 : tierIdx(cfg.lv);
+  sel.onchange = () => kSetLevel(subIdx(+sel.value, tierNow())); sel.onkeydown = e => e.stopPropagation();
+  root.querySelectorAll("[data-kt]").forEach(b => b.onclick = () => kSetLevel(subIdx(+sel.value, +b.dataset.kt))); }
+function kLvToggle(){ const p = $("kLvPop"); if (!p) return; if (!p.hidden){ kLvClose(); return; }
+  p.innerHTML = `<div class="klvhead"><b>CHANGE LEVEL</b><span>New cards for every seat. The ladder, KING and reign stay.</span></div>${kLvPick()}<div class="row"><button type="button" class="btn alt sm" id="kLvDone">Done</button></div>`;
+  kPickBind(p); $("kLvDone").onclick = kLvClose; p.hidden = false; $("kLv").setAttribute("aria-expanded", "true"); rmPing(); }
+function kLvClose(){ const p = $("kLvPop"); if (p){ p.hidden = true; p.innerHTML = ""; } const b = $("kLv"); if (b) b.setAttribute("aria-expanded", "false"); }
+function kReplanNext(){ const c = ac(), now = c.currentTime, L = KO.last;
+  if (L && L !== KO.cur && L.t > now + .004){   /* the next bar is already scheduled (look-ahead): re-plan it in place, same downbeat, no gap */
+    L.dead = true; (L.srcs || []).forEach(x => { try { x.stop(); } catch(_){} }); KO.barNo--; KO.nextT = L.t; KO.log = KO.log.filter(x => x.t !== L.t); kTick(); } }
+function kSetLevel(i){ const S = SUBS[i]; if (!S) return; if (!cfg.custom && cfg.lv === i){ if (KO.run) kLvClose(); return; }
+  const old = cfg, keep = {cards:KO.cards, nat:KO.nat, key:KO.dealKey}, sameTs = old.ts === S.ts;
+  cfg = {...cfg, ...S, lv:i, custom:false}; if (KO.run && sameTs) cfg.bpm = old.bpm;   /* mid-game: the tempo stays where the director put it */
+  if (!kDeal()){ cfg = old; KO.cards = keep.cards; KO.nat = keep.nat; KO.dealKey = keep.key; const e = $("kPickErr"); if (e) e.textContent = `${S.id} can't make ${KO.N} different one-bar cards. Pick another level or difficulty.`; return; }
+  save(); try { const ls = $("lvlSel"); if (ls && ls.options.length) ls.value = String(i); const lt = $("lvl"); if (lt) lt.textContent = lvlText(); hdrSync(); } catch(_){}
+  if (!KO.run){ kSetup(); return; }
+  kLvText(); kTempo(0); kLights(); kLadder([...Array(KO.N).keys()]); kHud(); kLvClose();
+  if (KO.cur) KO.cur.outHit = true; document.querySelectorAll("#kNota .hot").forEach(x => x.classList.remove("hot"));
+  kPhase("reset", "NEW LEVEL", `${esc(S.id)} · ${esc(S.n)} · ${esc(S.stage)}`); kSuggest(null);
+  kMsg(`<div>NEW LEVEL <span class="kco">${esc(S.id)}</span></div><div class="m3">New card for every seat. Next bar: RE-DEAL, find your card</div>`);
+  KO.forced = "RESET"; kReplanNext(); setMsg("KING OF THE HILL", `LEVEL ${S.id} · KING: ${KO.names[KO.kingTeam]}`); }
 /* phone remote: OUT (suggested team), any seat, pause, stop, start */
 function kRmBtns(out, keys){ if (!KO.open) return; const add = (k, t, o = {}) => { keys.add(k); out.push({k, t, d:false, p:!!o.p, ko:true, big:!!o.big}); };
   if (!KO.run){ add("#kGo", "▶ START KING OF THE HILL", {p:true}); return; }
@@ -3747,13 +3997,14 @@ function kRmBtns(out, keys){ if (!KO.open) return; const add = (k, t, o = {}) =>
   add("#kPause", KO.paused ? "▶ Go on" : "⏸ Pause"); add("#kStop", "■ End game"); }
 (function(){ const nb = document.querySelector('nav [data-m="koth"]'); if (nb) nb.onclick = kOpen;
   window.addEventListener("keydown", e => { if (!KO.open) return; const inField = ["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName), k = e.key;
-    if (k === "Escape"){ e.preventDefault(); e.stopImmediatePropagation(); kClose(); return; }
+    if (k === "Escape"){ e.preventDefault(); e.stopImmediatePropagation(); if ($("kLvPop") && !$("kLvPop").hidden){ kLvClose(); return; } kClose(); return; }
     if (inField) return;
     e.stopImmediatePropagation();
     if (!KO.run){ if (k === "Enter" && document.activeElement === document.body){ e.preventDefault(); kStart(); } return; }
     if (k === "Enter" || k === "o" || k === "O"){ e.preventDefault(); if (KO.suggest !== null) kOutSeat(KO.suggest, "key"); }
     else if (/^[0-9]$/.test(k)){ e.preventDefault(); kOutSeat(k === "0" ? 9 : +k - 1, "key"); }
     else if (k === " "){ e.preventDefault(); kPauseToggle(); }
+    else if (k === "l" || k === "L"){ e.preventDefault(); kLvToggle(); }
     else if (k === "+" || k === "="){ kTempo(4); } else if (k === "-" || k === "_"){ kTempo(-4); } }, true);
   window.addEventListener("keyup", e => { if (KO.open && e.key === " " && !["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);   /* Space must not also "click" a focused seat button */
   const ls = $("lvlSel"); if (ls) ls.addEventListener("change", () => setTimeout(() => { if (KO.open && !KO.run) kSetup(); }, 0));   /* level changed (header or phone) while the setup is open: new cards */
