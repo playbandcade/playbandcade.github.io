@@ -125,20 +125,21 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
 <!-- SETUP -->
 <section id="setup" class="scr">
   <a class="brand" href="../" aria-label="Back to Bandcade Practice">← <b>BAND</b><i>CADE</i>&nbsp;PRACTICE</a>
-  <div class="title"><svg id="gIcon" viewBox="0 0 21 20" aria-hidden="true"></svg><div><h1>STAFF DEFENDER</h1><p>Name each note before Glitch steals it!</p></div></div>
+  <div class="title"><svg id="gIcon" viewBox="-4 -4.5 28 28" aria-hidden="true"></svg><div><h1>STAFF DEFENDER</h1><p>Name each note before Glitch steals it!</p></div></div>
   <div id="assigned" class="assigned" hidden></div>
   <div id="boardBar" class="boardbar" hidden></div>
   <div class="form">
-    <div><p class="lab">CLEF</p><div class="chips" id="clefChips"></div></div>
-    <div class="two"><div><p class="lab">INSTRUMENT</p><select id="inst" aria-label="Instrument"></select></div><div><p class="lab">LEVEL</p><select id="lv" aria-label="Level"></select></div></div>
-    <div><p class="lab">GRADE (RANGE)</p><div class="chips" id="gradeChips"></div></div>
-    <div class="cust" id="cust" hidden><select id="lo" aria-label="Lowest note"></select><select id="hi" aria-label="Highest note"></select></div>
-    <p class="range" id="range"></p>
-    <div><p class="lab">MODE</p><div class="chips" id="modeChips"></div><p class="mnote" id="modeNote"></p></div>
-    <div><p class="lab">SPEED</p><div class="chips" id="spdChips"></div></div>
+    <div class="step"><p class="lab"><span class="sn">1</span>RANGE <em>the notes your players know</em></p>
+      <div class="chips" id="clefChips"></div>
+      <div class="r2"><select id="inst" aria-label="Instrument"></select><div class="chips" id="gradeChips"></div></div>
+      <div class="cust" id="cust" hidden><select id="lo" aria-label="Lowest note"></select><select id="hi" aria-label="Highest note"></select></div>
+      <p class="range" id="range"></p></div>
+    <div class="step"><p class="lab"><span class="sn">2</span>WHAT TO READ <em>each step adds one thing</em></p><div class="ladder" id="lvChips" role="group" aria-label="What to read"></div></div>
+    <div class="step sm"><div><p class="lab"><span class="sn">3</span>SPEED</p><div class="chips" id="spdChips"></div></div><div><p class="lab"><span class="sn">4</span>MODE</p><div class="chips" id="modeChips"></div></div></div>
+    <p class="mnote" id="modeNote"></p>
     <details class="more" id="moreOpts"><summary>MORE OPTIONS <span>sharps + flats, sound, music, note colour</span></summary><div class="morein">
     <div class="tog" id="togs"></div>
-    <div><p class="lab">NOTE COLOUR</p><div class="look" id="lookChips"></div></div></div></details>
+    <div><p class="lab">NOTE COLOUR</p><div class="look" id="lookChips"></div></div><button type="button" class="go alt mdone" id="moreDone">DONE</button></div></details>
     <button class="go" id="start">START</button>
     <div class="foot"><span id="bestTxt"></span><button class="linkbtn" id="assignBtn"><i class="pxi" id="pinIco"></i> Assign link (directors)</button></div>
   </div>
@@ -377,7 +378,18 @@ const GLOOKS = {
        col: {B: "#2A2640", L: "#FF5AC8", E: "#B0FF5A", M: "#FF5AC8", A: "#FF5AC8", S: "#FF5AC8"}},
 };
 try { const gq = +new URLSearchParams(location.search).get("glitch"); if (GLOOKS[gq]){ GMAP.length = 0; GLOOKS[gq].map.forEach(r => GMAP.push(r)); Object.keys(GCOL).forEach(k => delete GCOL[k]); Object.assign(GCOL, GLOOKS[gq].col); } } catch(_){}
-function glitchSprite(parent, px, ghost){ const g = el("g", {class: "glitch"}, parent);
+/* d46: Glitch option B "Bad Note" (picked 2 Dec), 7 level stages: 1 head + torn flag -> L4 2 heads, beam, red eye -> L5 2 beams -> L6 red outline -> L7 3 heads + crown. Generator glitch.py (B, colour on stem + beam). */
+const GLB = {"1":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABaklEQVR42u1ZPU/DMBQ8Vx0hlZIlRVR0hiLWLvwGSnakMkZMXVHGTCxMiBWpO4KNnQWJkWZipBJdGomCWM3kKB/d+mI76N0Sxbbiu7zzs/wMMBgMBoPRYAhdE7mOL/Pv6WpBMndLF/neZIDeZIDl6RXCJKgIslpAHlH8Qvq9lkn/UkRBu4Dbg3sAILOSkQjE0ZDMSkYElMlvEgUjApSNKKwkdKZRAPi4niFdLQTVvtA2lYEatZHVCRbAAlgAC2ABLIAFsAAW0GC0bTukGxGgiIdJUGifvb4DAJ7Hb/ZayHV8GSZBRj7evamMOb47RP9I2FdaVOSzakOe/HhaGDs6mWbRoDqN1bKIvU4XXqdbqDwo8tZnoWh+geXXJ8IkQBwNs/aHxzNYWZ0uW6gMtYjzoLaQoFrEABB7l2vHjJ7OayFPmv9dx5d7O/tS/s4rT9Vv9QWH6/hye8td2/f9k9b254WOndhK2zAY/wR/fK+Itw9DpmIAAAAASUVORK5CYII=","p1":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAj0lEQVR42u3YMQ6AMAxD0RhxK+6/cyOzM1WitDX8bHQhT0lohHyclRxbhQcAAAAAAHgU+8B3+faspAq48YwZGB3+QgVMCyVXYaUKOAmgxrOlLrJKvsjYhQAAAAAAAAAAAAC8v047FeDkFnLyDJghBvBzgGrS34ieFdCs5Hu2kGYk33sGNDr5N1YJ8RUCEBYXclcNdnuHBLMAAAAASUVORK5CYII=","c1":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAj0lEQVR42u2YwQ2AMAwDY8RW7L8LW5g/r0qUtobzs5/m5LiJquN0JWurcAEAAAAAAPBI+8C77hNTSQ648YwMjJa/4IBpoWQXVnLASQBqPFtqkFXyIGMXAgAAAAAAAAAAAADg/XXaqQBObiEnZ8CEGICfA6gm/Ub0dECziu/ZQppRfO8MaHTxb6wS4hUCIEwX1eENjvkCUtQAAAAASUVORK5CYII=","2":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABf0lEQVR42u2YsUvDQBTGv5SMGiEuCS4i4pD+B9mEks4dC0LF+XDzX3Bo18xCcQi4OBsEt05dK6KbIO2SgLWzcTEhsdelvctd8f2W5Lgj9313792RBxAEQRD/GaOuiWzLycrtdD4TMnejLvEu8+AyD0mnj+4oWDKktYEy7OpR6PcaKuNXxC7UbiDyYwAQFkpG3SvuMg8AMA2fkXT6RUhFfrxWYhsqhHdHwdKOrHsqKcmBXLSIUFKaxOGgtfGpZKoQns5nRuTHWYQYuN/sYjNVrf5W3cQyIQNkgAyQATJABsgAGSADW4ypU4VBmQHbcrLyf27O2/i9eP941TSEyuLD5hBhc8gdd3DyDe1qo3/FVzi/rTTbpzcAgPHli7C/MSlJvL/nAqiWEHPxWp9CbNIDACSfU7BJD+GgVfQ9PF1Ay/L6quTlJXGO6BAyhCbx0TV3TPvuTIp4ISH0W+MBABweB9ynLPFCa6O25WS7Oza372uRShEvvLi76jaWJZ4gCOAHxSGP7MZ4EswAAAAASUVORK5CYII=","p2":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAlklEQVR42u2YQQ6AMAgEu6a/8v93f7TevWgMgujsrb2UAZYmyOs2OmsZzQUAAAAAUKuZ+JYPZ3WqgC/e4YFs+QsVcAcAnZjWd0Hmi7Ks7iY2UyhRimqhWZg88ZEBAAAAAAAAAAAAADBYbEXueaoq4M4t5M4eMCYG4OcAGkXbiMgKqCr4yBZSRfDRHlB28E9s5sQUAqCZdscED3c8g3i8AAAAAElFTkSuQmCC","c2":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAl0lEQVR42u2YwQ2AQAgEb811Zf+92MX696MxCKKzz/scAywkaN08OmsZzQUAAAAAUKuZ+Ndx4ahTBXzxDQ9ky1+ogDsA6MS0vgsyX5RldTexmUKJUlQLzcLkiUUGAAAAAAAAAAAAAMDgsBV556mqgDu3kDt7wJgYgJ8DaBRdIyIroKrgI1tIFcFHe0DZwT9xmRNTCIBm2gEqnQ+PvxVYXAAAAABJRU5ErkJggg==","3":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABrklEQVR42mNgGAWjAC/4H7/o///4Rf9xyTONBtEoGOGAkV4WCfFJoGTEd59eUMVuJno5XjRRnUE0UZ3hbWAXg+c2CwwPDWoPIIOY1HVUNW9Ai1FssUCo3B9wD2z3OsHAwMBAtaTESO8QF01UZ2BgYGB4Pf8mw9vALniS2u51gqyMzTgQDvfcZoERI+SWSgOSB2COpkZSGtBMvGR2EMWlEtNQdjwDAwMDy0A4/t2nF4zC68v+M6ynvGZmGagYGFJNCVqCUQ+MemDUA6MeGPXAqAdGPTDqgVEP0KALSa1xn+gjAf+jjwT8p3lzGtnBsD7vdq8T/xkG+9AizOHIHXUYeHz2JZz98h4bvFNPrb4AxTEgxCfxH9nhS6whXayYo4EYasWVfkE8MFhiAJfjYSDmaCDDktlBKGL2RtMZGBgYGK7U3h+8PTJhfkkMB6OzBzQG0EMeW9KhR8hTPQlhA8iZGBlQ0yOMVM3ERlOwqrOfHUoTx1O10oo+EvBfXkrr//9vTzBou4mW/6lZudFkcFeIT+I/L48QVrnPX97RLNQZaT1hwcDAMLiSzCgYBcMMAADIScEnRzGpRAAAAABJRU5ErkJggg==","p3":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u2YwQqAMAxDF/Gv/P+7fxQvgt6czM1EU9hliPTRpu0KLmtxtqmYmwMA9/PNCMwGPiIaSAodYqxODbUIsPIufeCNGn+r7itGgA4ixoWzPH0HRQC2NiwHETNVKABtAxrcplEkhQIQgAAEIAABCEAAAjB+o/zkv2aH5VXv9wCdt9N01gAVwH+5XqfCW7glAmh0giopBIUoTC+kA9T6ACq1gSI+SmC08z02c90czTQagE62ARXuHXn/IKa5AAAAAElFTkSuQmCC","c3":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u2YUQqAMAxDF/FW3v8u3iL+CPrnZG4mmsJ+hkgfbdquWFYWZ5uKuTkAcD/fjMBs4COigaTQIcbq1FCLACvv0gfeqPG36r5iBOggYlw4y9N3UARga8NyEDFThQLQNqDBbRpFUigAAQhAAAIQgAAEIADjN8pP/mt2WF71fg/QeTtNZw1QAfyX63UqvIVbIoBGJ6iSQlCIwvRCOkCtD6BSGyjiowRGO99jM9fN0UyjAehkG3l4HZH3HYjbAAAAAElFTkSuQmCC","4":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAB9UlEQVR42mNgGAWjYBSMgoEEjNQ2UIhP4j81zHn36QUj1T3gv8HrPwMDA8PGgG2MuBz/NrCLKgEhvL6MKE8wUT1OU3uoy6dnEhqIGGChdgSosM9lYGBgYHi/4iZZ+gUj1Ac2E8NiAuaQ9ytuEp0hydHPOFQdTrtMTGcw6oFB6YH/8Yv+/49f9H80BugAsNYDjAvjGIltPozGAC1iABkM1pCnalMClswOx50bTUIDEgOwZEatzsxoRTbqgYHywFBqQgzPUgi5CUErgKukIrXzQ7M+MSGH2y4yQhF/dv41hNHP8H/QekCIT+I/usPRgXKhLCQmntPYA6QmAWIcj6Je8hvDu+dc1PcAOUkAm+Nh7SWY+KkHuSjyZgqTGYQkvzG8p6YHaJkEzBQmwz1hpjCZ+nkA2fEb/LfCxQM2epOVBNADAjkGTj3IJdkTLOSG/Ab/rQwBG70pTgLkhDplFZm+DQRjcQC6Y959esFITh/hbv9jyobX0UMeW9LZsD4Ca0giW44vBuGZnwxHEz20SEzmRXcILgcRKsXu9j8mq0ZmJCkTu83CqkZBxY1BLJWbqNCkdlOCiZipHlg6VlBxw0qTkhTefXrBiA0z0HqOTIhP4j8vjxBO+c9f3lEUklTxAKwvgKtViq/PS2+Hk9UWGihHjoJRQEMAAK0SFPCrp2LeAAAAAElFTkSuQmCC","p4":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA3ElEQVR42u1ZQRIDIQgzO/yq/7/3R+m905ZZBxRqvMMYCAQUfDxH53ON5kcABOB0AJbgk0F+kJEBOhfk6kAcRyGoiIsXMb7wF5P8p2dvyR0I2fYSMgFIAuAJljKQ3UbxoTNAGdgkZDhBiSkKbQaAXVRTBgQgGECbEeJvhWxFJ2GkYNrCYHEkiOFV5PJLR4m7FGCVWWiGAqzShdi5jbKzDvB0IUO2rSVFHpN+EL3UzwLhj8cBzw6RFIqkgLf0IDID744jqYAdRYyqnyB39gFU3IvbfzFZp0csLfUVzwt7RieLZfcAKwAAAABJRU5ErkJggg==","c4":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA3UlEQVR42u1ZUQ5DIQizL9xq97/LbtH9L9vIM6Aw6z/GSmlB8XhydF7XaL4EQABOB2AJe0bJGjIyQOeAXH0Rx1EIKuLiRYwv/MUk/+nFW7ICITteRiYASQA8w1IGsmUUH5QBysAmI8MJTkxRaDMA7KKaMiAAwQDatBB/a2QrlISRhmkLL4sjwQyvIodf2krcpQCr9EIzFGAVFWJnGWVnH+DpRobsWEu6eUzug+ihfhYIfzwOeHGIpFAkBbyhB5EZeN84kgrYUcSo+glyZx5Axbm4/ReTdXrE0lBfcb0A3tAno7NJ1RgAAAAASUVORK5CYII=","5":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACEElEQVR42u1Zv07CQBz+nSFxQYa60I3BUeIDoIEFVsNOYZL4AEQHn0BD4mpgMLQPYFhhgRhnY7o6sJUBOqD7OeDFUtvrXbkegvclDb0A1+/7/b27AijsAIqdMi52yngTz95T5t8wkOgJtUxWSCi5iymSLkDLZPG8eidkrsOnKyYR4nPgoi12vOseSPFOjBsmBgBAvXrg5DevcwAAeJjcxiJ+mbsW4wE/UVLnRy8G0ATI9gR3DqBeHdHIy86F/5cDUZCdA8IFxGlG6zTBrV8LKQGbXoZvhQdww8SkL0lN4jCrAwCMm0M0bg7XLuOpbfAArXFKFyDC6qoKKQFKgBKgBAiD1D4g6sxIugBCPN/OB34/e5sBAIBjOX9PgJbJ4jDifuiGDn0w4fy5nowA3hDgIe9F/8wEmAgUIDIE7JYN3rnIMQ3BcfpebBUiVmSxpG7oS+t9g+U/pYIVSF43dCaPI54QGF0Mfh7crfzygBeO5TAJoHnAsZyVgwHvXoI7B7zkybjUrVAJ2C07UkSpYIUaYK3T6dAEPDldXgwhkMRewr+fQCzEg0InyvUsOeC3PKvVY+cAKxE/Gd4qxiOCqw+Mao8r49xRBSbvA4Da8j5d3QfaCZ3dAizyJC+yjLqLKSJ1mxD2fvrvo0LBXUwR7UrsJR8JgYO0Rv3dx6cb25KJLqd5CMkkz/1+IKozyiavoCAAX8zDI+FgSFRZAAAAAElFTkSuQmCC","p5":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA4klEQVR42u1ZQQ7DIAzDiF/1//f9yLusl06TSgngTI7EFdmQODiAx6tkjlqSRxQBfpZvoDda0D7ITuCaTssOpYqCv72XVSgjgW2S2VvEvBQTOwqPwXWASBVCSdIH8AB4dGrBnXhxh6Zl1AQW95QsN/CTaNsE5ixwqKvQdDVrSmCsQiZgAiZgAn/3nJ5teJYRYOYUolIKUQl8DwGWxCq0EzxHCaid/JexqVl9QM9oUZpQEwSO0SJGlF99uA8VO/HdqTWi+wAGUgorJtt1kgmH2nMaqv8HNRgY1P2A1O+MLaVCvAGZTCSOzyxEEAAAAABJRU5ErkJggg==","c5":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA4UlEQVR42u1ZQQ7DIAzDiF/1/3/ZL7zLeuk0qZQAzuRIXJENiYMDjhdL5qgleUQR4Gf5BnqjBe2D7ASu6bTsUKoo+Nt7WYUyEtgmmb1FzEsxsaPwGFwHiFQhlCR9AA+AR6cW3IkXd2haRk1gcU/JcgM/ibZNYM4Ch7oKTVezpgTGKmQCJmACJvB3z+nZhmcZAWZOISqlEJXA9xBgZhXaCZ6jBNRO/svY1Kw+oGe0KE2oCQLHaBEjyq8+3IeKnfju1BrRfQADKYUVk+06yYRD7TkN1f+DGgwM6n5A6nfGllIh3vzWJKaM9hskAAAAAElFTkSuQmCC","6":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAClklEQVR42u1Zv2/TQBh9jjJ0gIKaDiyVjGBBapPsphtF6j/R7gxIZaiZiulUQKISAxLKgInYM7YibNAZByqVgaqWqkYMLQptpXTiGNq72o5/3MV3Dgn+ltiRfXnv+95393IH5JHH/x2aikFJ2SBSwH3d0jInQMoGKbm7UsY60m8lktBUgD+aeSRlvNK3l4kkCkqE+ey93PtRrkBRRQFenFwHAKy5K329/1hfHfwslFUlWA+QxTohi3UybL2geQkAgPZuQRvKHkgDfJA9oKSJg4uRUNYFF0HlBHgtQb8WpIAhj6EnUPwXQFSe3DuXTqObV2Ag0Xr68bzJ8yZWqHGm81GYhWQSKmaq8VFp4n4JhRnOfBqVse3C65XCHHMx7erJIwf2R+nLm1DHmWYfKdMKUOBTS9P+79e3s5UQKRuE+ZayQZIkUGosY2ppugc4jfH5SXZ9vHGohoC3zCISKLm7PuCO1UTVmov8nfH5SWBHMoHgdqGIBOizjtX0kQAQSeT1nVd4sPNQDgEKPqr8cRKIe4eRcReAscv7m2fPGQm4Ka1EGHhvJpPIhMZWBajcZbdVvd4DXooXCoJ3rCYD772OkkBkGC2g9dlfgYvYG1uWMwvxyIZHAtdw4zLTF3oPNnFVr+P3958ZulEBCewHmtsxbaB7AMe04Zg2OrU2HNPG3ttNkE9/fM8ebxyKnw/war5qzflKHwRPG5mO06m14f74AP32ffYJgF1rswUh0LGbu9Qi7K9vh0oobB6PkgAFRJPSqbXjwcwWhElEEnAa3d5FyLR9z9KM0muayWA2aWWvXpmIBXNy+it9BeIklUYKPGdnPOCDJlITWcjSSiDJdfJkXpiAl4QKCSCrc2JZEhjoQbcMCeQxavEXa1iszXa27x8AAAAASUVORK5CYII=","p6":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA4ElEQVR42u2Y0RHDMAhD83zeqvv/dyN1hDoYYmhhAM4KCElBr/dVucZVvBrA6ZpBfeXUhxMT0JO9RuLHL/VsEjeAZABYuRxGHugbAAWRsJQORH0AVgDQHPghK3HbElhXsM/ov6xQ2PXqFTqt4D2BXS9TdYXcAGUTsjJnlM1zSwuZs3Bhndx0eAQOSttKvLMCqsIBHYiSbhNQ5RVSZQ6oMolV+Qqp7fRDvmkm/fJYJ0C1kD+SWmd2AOD4mxwDCO6kuRGYpDD0IsILYSA3gdESCwfIkH93SUy2x1sSGa3EzvUBVd0lhxw7NoIAAAAASUVORK5CYII=","c6":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA4ElEQVR42u2YgRHDMAgD8z5v1f136RZ0hDoYYmjFAJwVEJLC621X5xpX8xKA0zWT+kYRixMTsCd7jcKPX+opEgtAMQCsXA4nD+wbAEsiYSsdyPoArABAHPghK3HbEnhXUGf0X1Yo7XpphU4ruCaw62W6rlAYoGpC1uaMsnlukZAFCxfeyc2ARxCgtFLinRWwLhywA1EybALWeYWsMwesM4mt8xUy2emHfNMs+uXxToBuIX8Utc7sACDwNzkOENxJcyMxSeHoRYYXwkFuEqMlHg5QIf/ukphqj/ckMqTEwfUBuWcln1iixHsAAAAASUVORK5CYII=","7":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADA0lEQVR42u1ZQWsTQRT+JqzUQyu2OVish8VdKPSQ3kRosDn5Azz1pAehAU+eRAShIBS95aRU6UEh4KmC5CQeKjSX3MxBEDYhB1NaQmohgVYauh6S2cxudyY72Uk20TxYdofdee97730z82YWmMhE/m8hYRXYiRU7EuDFPAntgJ1YseOVUiSRr+sGSDFPSFjwdf1eJA7EKzuo6wZioTW93ou0PfYZ0MIqete6AwB4+uuxVL+XNzKh+gE77QzMXZm36YAYx0zElGmKaCxMxkDUY0CD4sUlWPRKSvopd4Bd4mVLD/N2G0rp7Tci0y+GMRduBoz1VVsUEdXSr51/NwPDivzoLGQTB0bIAXsvYYvuY5GBYYAfLIUezYjbw3LAWF+16ZogV502xO1BT6OhyolkkQzrFEMbxArJAym7aQpSDSjPgOioZRBnSEIH7AcfbAAg7+8TmXJ3dm3xwrtm+RDxQklZ5KUy4I2cHxX8QHvl0q2r3cY+347paYuop4nAxj89CeTQq+Qb59na2u3W+OkU15nn1zfwYn/Dn3qVjv0A1CMi/vKocFY49v2GBe91olk+9AXA08Wzx25FXXtiCl6aCn6ynAS+d08RrD8PgYXu6/nqpjLqxXjgra1d5+LJ9M1r/EVsOdnNwtS2L3i2fxB7lHouB3jgWeml1LeM8GagIwcLz3zBy9hjndBCUaG86QJiplNt450+lP/m1DZ3DPRLPScDQt4HpIJLTqrOZWWyaOVqsDJZHHz+iss/YkqoR8dFvFICYQs1J3VMJMx0ykUBVhkLpJWroWJ9gW7ede4AnOfTpfMLwGXteWeu2bVFEN7sw5vPeVSg4Fq5mpAlp0vnvlmQtXdWOO5xtHhS7SrPZJ3IAnAiysrvjz8BADPTc0IHnDndSyNJe84YIMU8qeuGA4AKpQC9e5/9olHXDTSaR8KLfqfCnusfmZdKQanAKgtScbLfqbDHLSV6UaHRPAIAyPwc8VaZKuxp3ujQCPb6fUpPlPv9s6PKXt9bvzDAR8HeRFTJX5VILcAAPIbgAAAAAElFTkSuQmCC","p7":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA8klEQVR42u2ZSw7DIAxEGcStev99bzRdVaJSJQJ2bBzMJivAD38YHPD1LpFHLcFHAniPprAGnWyHhgfoePiUAnCDCGImcQIoAHAxnvGtBOkB4T2AwFUok/gRUuLvFS8IPczMe7QHePFErTx3Xg6gZBVKADcADr4hPHC78ceEEHcRblZSYlSCaQ0ARamNxXVgmQO0fEM06QncXMGglQM0khmcBWmLbuYuoVd3fOeu3gPhjO8BQhrfN7ZSjSZAAiSAHwAC24+qqG2u/i+A4n4/WgiCOwETjxl2EOL9qoLKhHE7ESM1CmEXeXaOaL+dWotnNnc/a/0ugug/75sAAAAASUVORK5CYII=","c7":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA7klEQVR42u1ZQQ7DIAzDiF/t/3/ZL9zTpE2a1ELSQIpz6QmCSeKYFK83S2arJbkJwGxrDnvMKiJ4RGAmA9AKYAX6oopYABwAcDCf8WECRcDYB5CYhVTEj5ASf1u8IfXQs+7REeDFG42K3H41gCIWEoBpAHjyTRGB2w+/TQpxFeEWJSXOKJjRAOAotTG4DyJrgJFviGa9gZsZDF41wCCZwV4gbTDMXCX16orv3NE+wMyNjNkHW1KjAiAAAjAPABKfH9VR21z9XwBHfz9aCIaegI7HDL9AmP1VB5WJ4HEiztQojFPk3jUmfyuNFvcc7h7Phy6aCwXPSQAAAABJRU5ErkJggg=="};
+let GSTAGE = 1;
+function glitchSprite(parent, px, ghost){ const st = Math.max(1, Math.min(7, GSTAGE | 0 || 1)), g = el("g", {class: "glitch", "data-stage": st}, parent), W = 18 * px, x0 = -2.5 * px, y0 = -2.75 * px;
+  const img = (href, dx, op) => { const im = document.createElementNS("http://www.w3.org/2000/svg", "image"); im.setAttribute("href", href); im.setAttribute("x", (x0 + dx).toFixed(2)); im.setAttribute("y", y0.toFixed(2)); im.setAttribute("width", W); im.setAttribute("height", W); im.setAttribute("preserveAspectRatio", "none"); if (op < 1) im.setAttribute("opacity", op); g.appendChild(im); return im; };
+  if (ghost){ img(GLB["p" + st], -.5 * px, .45); img(GLB["c" + st], .5 * px, .45); }
+  img(GLB[st], 0, 1); return g; }
+/* set Glitch's stage; redraws him in place (keeps his position). Returns true when he levels up. */
+function setGStage(n){ n = Math.max(1, Math.min(7, n | 0)); if (n === GSTAGE) return false; const up = n > GSTAGE; GSTAGE = n;
+  try { if (typeof SC !== "undefined" && SC && SC.gl){ SC.gl.querySelectorAll(":scope > .glitch").forEach(x => x.remove()); const g = glitchSprite(SC.gl, 1.5, true); const bag = SC.gl.querySelector(".bag"); if (bag) SC.gl.appendChild(bag);
+    if (up){ SC.gl.classList.remove("up"); void SC.gl.getBoundingClientRect(); SC.gl.classList.add("up"); } } } catch(_){} return up; }
+function glitchSpriteOld(parent, px, ghost){ const g = el("g", {class: "glitch"}, parent);
   if (ghost){ for (const [dx, c] of [[-.5, "#FF3BD0"], [.5, "#3BE8FF"]]){ const gg = el("g", {opacity: .45, transform: `translate(${dx * px},0)`}, g); GMAP.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") el("rect", {x: x * px, y: y * px, width: px, height: px, fill: c}, gg); })); } }
   const body = el("g", {}, g); GMAP.forEach((row, y) => [...row].forEach((ch, x) => { if (GCOL[ch]) el("rect", {x: x * px, y: y * px, width: px + .05, height: px + .05, fill: GCOL[ch], "data-c": ch}, body); }));
   return g; }
@@ -438,20 +450,24 @@ function drawSetup(){
   chips($("clefChips"), [["treble", "Treble"], ["bass", "Bass"], ["alto", "Alto"], ["tenor", "Tenor"], ["grand", "Piano"]], cfg.clef, v => { cfg.clef = v; cfg.inst = E.INST.find(i => i.clef === v).id; cfg.lo = cfg.hi = null; if (cfg.grade === "custom") cfg.grade = "1"; save(); drawSetup(); });
   $("inst").innerHTML = E.INST.filter(i => i.clef === cfg.clef).map(i => `<option value="${i.id}" ${i.id === cfg.inst ? "selected" : ""}>${i.name}</option>`).join("");
   $("inst").onchange = e => { cfg.inst = e.target.value; save(); drawSetup(); };
-  $("lv").innerHTML = E.LEVELS.map(l => `<option value="${l.n}" ${l.n === cfg.lv ? "selected" : ""}>${l.n} · ${l.name}${!cfg.acc && (l.keys || l.accs) ? " (plain)" : ""}</option>`).join("");
-  $("lv").onchange = e => { cfg.lv = +e.target.value; save(); drawSetup(); };
+  /* d46: the 7 levels ARE layers (each adds one thing). Shown honestly as a ladder; cfg.lv unchanged so links + bests keep working. */
+  const LAD = [[1, "First 5 notes", "the notes you learn first"], [2, "First octave", "your first scale"], [3, "Staff notes", "lines + spaces, no ledger lines"], [4, "+ Ledger lines", "your whole range"],
+               [5, "+ Key signatures", "the key changes every 5 notes"], [6, "+ Sharps + flats", "accidentals"], [7, "Boss: all of it", "keys + accidentals, full range"]];
+  $("lvChips").innerHTML = ""; LAD.forEach(([n, t, sub]) => { const L = E.LEVELS[n - 1], plain = !cfg.acc && (L.keys || L.accs); const b = document.createElement("button"); b.type = "button"; b.dataset.lv = n;
+    b.setAttribute("aria-pressed", String(n === cfg.lv)); if (n < cfg.lv) b.className = "under"; b.innerHTML = `<i>${n}</i><span>${t}${plain ? " (plain)" : ""}<small>${plain ? "sharps + flats are off" : sub}</small></span>`;
+    b.title = `Level ${n}: ${L.name}`; b.onclick = () => { SFX.tick(); cfg.lv = n; save(); drawSetup(); }; $("lvChips").appendChild(b); });
   chips($("gradeChips"), [["0.5", "Gr ½"], ["1", "Gr 1"], ["2", "Gr 2"], ["3", "Gr 3+"], ["custom", "Custom"]], cfg.grade, v => { cfg.grade = v; if (v === "custom" && !(cfg.lo && cfg.hi)){ const r = E.instById(cfg.inst).r["1"]; cfg.lo = r[0].replace(/#|b/, ""); cfg.hi = r[1].replace(/#|b/, ""); } save(); drawSetup(); });
   $("cust").hidden = cfg.grade !== "custom";
   if (cfg.grade === "custom"){ const ns = naturalsFor(cfg.clef); [cfg.lo, cfg.hi].forEach(v => { if (v && !ns.includes(v)) ns.push(v); }); ns.sort((x, y) => E.midi(E.P(x)) - E.midi(E.P(y))); const opt = (sel, lab) => ns.map(n => `<option value="${n}" ${n === sel ? "selected" : ""}>${lab} ${n}</option>`).join("");
     $("lo").innerHTML = opt(cfg.lo, "Lowest:"); $("hi").innerHTML = opt(cfg.hi, "Highest:"); $("lo").onchange = e => { cfg.lo = e.target.value; save(); drawSetup(); }; $("hi").onchange = e => { cfg.hi = e.target.value; save(); drawSetup(); }; }
   const inst = E.instById(cfg.inst), [lo, hi] = E.rangeOf(cfg), tl = E.transLabel(inst.trans);
   const pl = E.pool(cfg, cfg.lv, 0);
-  $("range").innerHTML = `Written range <b>${E.full(lo)}–${E.full(hi)}</b>${tl ? ` · ${inst.name.replace(/ \(.*/, "")} ${tl}: you read the <b>written</b> note` : ""}.<br>Level ${cfg.lv}: ${!cfg.acc && (E.LEVELS[cfg.lv - 1].keys || E.LEVELS[cfg.lv - 1].accs) ? "plain notes (♯♭ off)" : E.LEVELS[cfg.lv - 1].sub}${pl.key || (cfg.acc && E.LEVELS[cfg.lv - 1].keys) ? ` (starts in ${E.keyName(pl.key)})` : ""} · ${new Set(pl.notes.map(E.ascii)).size} notes.`;
+  $("range").innerHTML = `Written range <b>${E.full(lo)}–${E.full(hi)}</b>${tl ? ` · ${inst.name.replace(/ \(.*/, "")} ${tl}: you read the <b>written</b> note` : ""} · step ${cfg.lv} uses <b>${new Set(pl.notes.map(E.ascii)).size} notes</b>${pl.key || (cfg.acc && E.LEVELS[cfg.lv - 1].keys) ? ` (starts in ${E.keyName(pl.key)})` : ""}.`;
   const T = [["acc", cfg.acc ? "♯♭ ON" : "♯♭ OFF"], ["any", cfg.any ? "Any spelling ON" : "Any spelling OFF"], ["sound", cfg.sound ? "Sound ON" : "Sound OFF"], ["music", cfg.music ? "Music ON" : "Music OFF"]]; $("togs").innerHTML = "";
   T.forEach(([k, t]) => { const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", String(!!cfg[k])); b.title = {acc: "Off = plain notes only (no key signatures or accidentals)", any: "On = F♯ and G♭ both count. Off = name the note as written", sound: "Arcade sounds + each note's real pitch", music: "Background music (gets faster as the notes speed up)"}[k]; b.onclick = () => { cfg[k] = !cfg[k]; save(); drawSetup(); SFX.tick(); }; $("togs").appendChild(b); });
   chips($("spdChips"), [["easy", "Easy"], ["normal", "Normal"], ["fast", "Fast"]], cfg.spd, v => { cfg.spd = v; save(); drawSetup(); });
-  chips($("modeChips"), [["levels", "Levels 1-7"], ["inf", "Infinite"]], cfg.mode, v => { cfg.mode = v; save(); drawSetup(); });
-  $("modeNote").innerHTML = cfg.mode === "inf" ? `<b>Infinite:</b> stay on Level ${cfg.lv} until Glitch takes all 3 lives. Your score = notes named. It speeds up as you go.` : "Clear each level to move up. Beat Glitch on Level 7.";
+  chips($("modeChips"), [["levels", "Climb"], ["inf", "Infinite"]], cfg.mode, v => { cfg.mode = v; save(); drawSetup(); });
+  $("modeNote").innerHTML = cfg.mode === "inf" ? `<b>Infinite:</b> stay on step ${cfg.lv} until Glitch takes all 3 lives. Score = notes named. Every 10 notes the music and Glitch level up.` : cfg.lv === 7 ? "<b>Climb:</b> straight to the boss. Beat Glitch to win." : `<b>Climb:</b> start at step ${cfg.lv}, clear each step to move up, beat Glitch at step 7.`;
   if (BOARD){ $("boardBar").hidden = false; $("boardBar").innerHTML = `<b>SMART BOARD &nbsp;ONE PLAYER AT A TIME</b>Best on an interactive whiteboard. One student comes up and plays until Glitch takes 3 lives, then the next. ${TURNS.list.length ? `${TURNS.list.length} turn${TURNS.list.length === 1 ? "" : "s"} so far, best ${Math.max(...TURNS.list.map(t => t.s))} notes. <button class="linkbtn" id="turnsClear">Clear turns</button>` : "Turns are kept until you close this tab."}`;
     if ($("turnsClear")) $("turnsClear").onclick = () => { TURNS.list = []; TURNS.n = 0; turnsSave(); drawSetup(); }; }
   drawLook();
@@ -459,7 +475,7 @@ function drawSetup(){
   if (ASG){ const ai = E.instById(ASG.inst), same = ["inst", "grade", "lv", "acc", "any", "spd", "lo", "hi"].every(k => ASG[k] === cfg[k]); $("assigned").hidden = false;
     $("assigned").innerHTML = `<b><i class="pxi">${pixSVG(PIX_PIN, PCOL)}</i> YOUR DIRECTOR SET</b><br>${ai.name} · ${ASG.grade === "custom" ? "custom range" : "Grade " + ASG.grade} · Level ${ASG.lv}${same ? "" : ` · <button class="linkbtn" id="asgBack">You changed it: go back</button>`}`;
     if (!same) $("asgBack").onclick = () => { Object.assign(cfg, ASG); save(); drawSetup(); }; }
-  $("gIcon").innerHTML = ""; glitchSprite($("gIcon"), 1.5, true);
+  GSTAGE = cfg.lv; $("gIcon").innerHTML = ""; glitchSprite($("gIcon"), 1.5, true);
   if (BOARD && Q.get("from") === "live"){ const br = document.querySelector("#setup .brand"); if (br && !br.dataset.live){ br.dataset.live = 1; br.href = "../../live/"; br.setAttribute("aria-label", "Back to Bandcade Live"); br.innerHTML = "← <b>BAND</b><i>CADE</i>&nbsp;LIVE"; } }
 }
 /* note colour swatches (a mini whole note on the current stage colour) + staff theme toggle */
@@ -472,6 +488,8 @@ function drawLook(){ const box = $("lookChips"); box.innerHTML = ""; const th = 
   t.onclick = () => { SFX.tick(); cfg.theme = cfg.theme === "paper" ? "dark" : "paper"; save(); drawLook(); }; box.appendChild(t); }
 $("assignBtn").onclick = () => { const i = E.instById(cfg.inst); document.querySelector("#linkBox b").textContent = `ASSIGN: ${i.name} · ${cfg.grade === "custom" ? "custom range" : "Grade " + cfg.grade} · Level ${cfg.lv} ${E.LEVELS[cfg.lv - 1].name}${cfg.acc ? "" : " · ♯♭ off"}. Students open the link and press START.`; $("linkTxt").value = assignURL(); if (!LIVE_HOST) document.querySelector("#linkBox b").textContent += ` (PREVIEW: this link starts working once ${GAME_NAME} is on playbandcade.github.io)`; $("linkBox").hidden = false; $("linkTxt").select(); };
 $("linkClose").onclick = () => $("linkBox").hidden = true;
+$("moreDone").onclick = () => { $("moreOpts").open = false; $("start").focus({preventScroll: true}); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("moreOpts").open){ $("moreOpts").open = false; } });
 $("linkCopy").onclick = async () => { try { await navigator.clipboard.writeText($("linkTxt").value); $("linkCopy").textContent = "Copied!"; } catch(_){ $("linkTxt").select(); document.execCommand && document.execCommand("copy"); $("linkCopy").textContent = "Copied!"; } setTimeout(() => $("linkCopy").textContent = "Copy link", 1500); };
 
 /* ---------- STAFF SCENE ---------- */
@@ -528,18 +546,24 @@ function drawNote(n){ const g = el("g", {class: "nt", "data-name": E.ascii(n.p),
 const G = {};
 function newGame(){ Object.assign(G, {inf: cfg.mode === "inf", won: false, lv: cfg.lv, score: 0, lives: 3, streak: 0, bestStreak: 0, right: 0, wrong: 0, stolen: 0, lvRight: 0, seg: 0, segCount: 0, notes: [], misses: {}, times: [], mod: null, freeze: 0, running: false, paused: false, pendingKey: false, keyHold: 0, stealing: 0, last: null, spawnWait: .3, reached: cfg.lv});
   startLevel(G.lv, true); }
-function startLevel(n, first){ G.lv = n; G.lvRight = 0; G.seg = 0; G.segCount = 0; G.T = E.LEVELS[n - 1].T * E.SPEED[cfg.spd]; G.pool = E.pool(cfg, n, 0);
+function startLevel(n, first){ G.lv = n; GSTAGE = G.inf ? Math.min(7, n + Math.floor((G.right || 0) / 10)) : n; G.lvRight = 0; G.seg = 0; G.segCount = 0; G.T = E.LEVELS[n - 1].T * E.SPEED[cfg.spd]; G.pool = E.pool(cfg, n, 0);
   G.notes.forEach(x => x.el && x.el.remove()); G.notes = []; G.mod = null; G.keyHold = 0; clearTimeout(G.kbT); $("kb").hidden = true;
   show("game"); buildScene(G.pool.key); drawKeys(); hud();
   const L = E.LEVELS[n - 1]; const plain = !cfg.acc && (L.keys || L.accs);
-  overlay(`<small>${G.inf ? `INFINITE &nbsp;· &nbsp;LEVEL ${n}` : `LEVEL ${n}${n === 7 ? "" : " OF 7"}`}</small><h2>${L.name}</h2>${G.inf ? "<p><b>3 lives. How many notes can you name?</b></p>" : ""}<p>${plain ? "Plain notes (♯ ♭ are off)" : L.sub}${G.pool.key ? `<br>Key: <b>${E.keyName(G.pool.key)}</b>` : ""}</p><div class="ready" id="rd">3</div><small>Name the GLOWING note before it reaches the GOLD line</small>`);
+  overlay(`<small>${G.inf ? `INFINITE &nbsp;· &nbsp;STEP ${n}` : `LEVEL ${n}${n === 7 ? "" : " OF 7"}`}</small><h2>${L.name}</h2>${G.inf ? "<p><b>3 lives. How many notes can you name? Every 10, Glitch levels up.</b></p>" : ""}<p>${plain ? "Plain notes (♯ ♭ are off)" : L.sub}${G.pool.key ? `<br>Key: <b>${E.keyName(G.pool.key)}</b>` : ""}</p><div class="ready" id="rd">3</div><small>Name the GLOWING note before it reaches the GOLD line</small>`);
   let c = 3; SFX.start(); const iv = setInterval(() => { c--; if (c > 0){ $("rd").textContent = c; SFX.tick(); } else { clearInterval(iv); $("ov").hidden = true; G.trans = false; G.running = true; G.lastT = performance.now(); requestAnimationFrame(frame); } }, first ? 650 : 550); }
 function show(id){ ["setup", "game", "results"].forEach(s => $(s).hidden = s !== id); }
 function overlay(html){ $("ovBox").innerHTML = html; $("ov").hidden = false; }
 const LIFE_KIND = (new URLSearchParams(location.search).get("lives") === "notes") ? "notes" : "hearts"; const LIFE = LIFE_KIND === "notes" ? pixSVG(PIX_WNOTE, PCOL) : pixSVG(PIX_HEART, PCOL);
-function hud(){ $("hSc").textContent = G.score.toLocaleString(); $("hLv").textContent = "LV " + G.lv + (G.inf ? " INF" : ""); const m = E.mult(G.streak); $("hMul").innerHTML = G.streak >= 5 ? `x${m}` : G.streak ? `${G.streak}<i class="pxi">${pixSVG(PIX_FLAME, PCOL)}</i>` : "";
+const FL = () => `<i class="fl">${pixSVG(PIX_FLAME, PCOL)}</i>`;
+function infHeat(n){ return n >= 50 ? 3 : n >= 30 ? 2 : n >= 20 ? 1 : 0; }
+function hud(){ const sc = $("hSc");
+  if (G.inf){ const n = G.right, h = infHeat(n); sc.innerHTML = `<span>${n}</span>` + (h ? `<span class="fl">${FL().repeat(h)}</span>` : ""); sc.setAttribute("aria-label", n + " notes");
+    sc.classList.add("inf"); sc.classList.toggle("near", n % 10 >= 7); sc.classList.toggle("hot", h === 1); sc.classList.toggle("fire", h === 2); sc.classList.toggle("blaze", h === 3); }
+  else { sc.className = "sc"; sc.textContent = G.score.toLocaleString(); sc.removeAttribute("aria-label"); }
+  if (G.inf){ queueMicrotask(() => { $("hLv").textContent = "INFINITE"; $("hMul").innerHTML = ""; }); } $("hLv").textContent = "LV " + G.lv + (G.inf ? " INF" : ""); const m = E.mult(G.streak); $("hMul").innerHTML = G.streak >= 5 ? `x${m}` : G.streak ? `${G.streak}<i class="pxi">${pixSVG(PIX_FLAME, PCOL)}</i>` : "";
   $("lives").innerHTML = `<small>LIVES</small>` + [0, 1, 2].map(i => LIFE.replace("<svg", `<svg class="${i < G.lives ? "" : "gone"}"`)).join("");
-  $("iL").innerHTML = `<b>${E.LEVELS[G.lv - 1].name}</b> ${G.lvRight}/${E.LEVELS[G.lv - 1].clear}`; $("iR").innerHTML = SC && (SC.key || (cfg.acc && E.LEVELS[G.lv - 1].keys)) ? "Key: " + keyShort(SC.key) : (cfg.clef === "grand" ? "Grand staff" : E.CLEFS[cfg.clef].name + " clef"); }
+  $("iL").innerHTML = G.inf ? `<b>${E.LEVELS[G.lv - 1].name}</b> · Glitch level ${GSTAGE}` : `<b>${E.LEVELS[G.lv - 1].name}</b> ${G.lvRight}/${E.LEVELS[G.lv - 1].clear}`; $("iR").innerHTML = SC && (SC.key || (cfg.acc && E.LEVELS[G.lv - 1].keys)) ? "Key: " + keyShort(SC.key) : (cfg.clef === "grand" ? "Grand staff" : E.CLEFS[cfg.clef].name + " clef"); }
 function accMode(){ const L = E.LEVELS[G.lv - 1]; return cfg.acc && !!L.accs; }
 /* ANSWER PAD: one row of 7 letters in keyboard order (C D E F G A B). Each letter already carries the key signature
    (in D major the F button says F♯). On ♯/♭ levels a ♭ ♮ ♯ toggle sits beside/above it: tap the sign FIRST, then the letter
@@ -588,11 +612,11 @@ function keyBanner(key){ const kb = $("kb"), st = $("stage").getBoundingClientRe
 function answer(l){ if (!G.running || G.paused || G.keyHold > 0 || G.lives <= 0) return; const n = front(); if (!n) return; ac();
   const a = G.mod !== null ? G.mod : E.keyAcc(l, SC.key); const ok = E.isRight(n.p, {l, a}, cfg.any);
   G.mod = null; drawKeys(); const btn = $("keys").querySelector(`[data-l="${l}"]`);
-  if (ok){ const frac = (n.x - n.accW - SC.xGate) / SC.lane; const pts = E.points(frac, G.streak); G.score += G.inf ? 0 : pts; G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak); G.right++; G.lvRight++; G.segCount++; if (G.inf) G.score = G.right; G.times.push((performance.now() - n.born) / 1000);
+  if (ok){ const frac = (n.x - n.accW - SC.xGate) / SC.lane; const pts = E.points(frac, G.streak); G.score += G.inf ? 0 : pts; G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak); G.right++; G.lvRight++; G.segCount++; if (G.inf){ G.score = G.right; infTick(); } G.times.push((performance.now() - n.born) / 1000);
     SFX.right(E.concert(n.p, E.instById(cfg.inst))); burst(n); toast(G.inf ? `${G.right}` : `+${pts}`, n.x + HEAD_W / 2, n.yc - 14, "#FFC42E", .8); flash(btn, "ok");
     n.dead = true; n.el.remove(); G.notes = G.notes.filter(x => x !== n); target();
     const L = E.LEVELS[G.lv - 1];
-    if (G.right % 5 === 0){ const T = E.nextT(G.T, G.lv, E.SPEED[cfg.spd]); if (T < G.T - .01){ G.T = T; fasterSign(); SFX.faster(); } }
+    if (G.right % 5 === 0){ const T = E.nextT(G.T, G.lv, E.SPEED[cfg.spd]); if (T < G.T - .01){ G.T = T; if (!(G.inf && G.right % 10 === 0)) fasterSign(); SFX.faster(); } }
     if (!G.inf && G.lvRight >= L.clear) return G.lv < 7 ? levelClear() : bossBeaten();
     if ((L.keys && cfg.acc) && G.segCount >= (G.lv === 7 ? 6 : 5)){ G.segCount = 0; G.pendingKey = true; }
   } else { flash(btn, "bad"); const right = $("keys").querySelector(`[data-l="${n.p.l}"]`); if (right) flash(right, "hint", 1400);
@@ -648,6 +672,12 @@ function pixelBurst(cx, cy){ const fx = SC.fx, cols = ["#FF3BD0", "#3BE8FF", "#B
   requestAnimationFrame(step); }
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 function flash(b, c, ms = 220){ if (!b) return; b.classList.add(c); setTimeout(() => b.classList.remove(c), ms); }
+function infTick(){ const sc = $("hSc"), n = G.right; sc.classList.remove("bump", "boom"); void sc.offsetWidth;
+  if (n % 10 === 0){ sc.classList.add("boom"); const up = setGStage(G.lv + n / 10); bigSign(n + " NOTES!", .34, "#FFC42E", SC.W < 300 ? 11 : 15); if (up) setTimeout(() => { if (G.running) bigSign("GLITCH LEVEL " + GSTAGE, .5, "#B0FF5A", SC.W < 300 ? 8 : 11); }, 380);
+    try { [0, 4, 7, 12].forEach((m, i) => tone(hz(72 + m), i * .06, .1, "square", .05 * FAN)); } catch(_){} }
+  else sc.classList.add("bump"); }
+function bigSign(txt, fy, col, fs){ const t = el("text", {x: (SC.W / 2).toFixed(1), y: (SC.H * fy).toFixed(1), "text-anchor": "middle", fill: col, "font-family": "PS2,monospace", "font-size": fs, "letter-spacing": 1.4, stroke: "#181A22", "stroke-width": 3.2, "paint-order": "stroke", class: "toast"}, SC.fx); t.textContent = txt;
+  const t0 = performance.now(), cx = SC.W / 2, cy = SC.H * fy; const step = now => { const k = (now - t0) / 1300; if (k >= 1) return t.remove(); const sc = k < .15 ? .5 + k / .15 * .7 : 1.2 - Math.min(.2, (k - .15)); t.setAttribute("opacity", k < .75 ? 1 : 1 - (k - .75) / .25); t.setAttribute("transform", `translate(${cx},${cy}) scale(${sc.toFixed(3)}) translate(${-cx},${-cy})`); requestAnimationFrame(step); }; requestAnimationFrame(step); }
 function fasterSign(){ const t = el("text", {x: (SC.W / 2).toFixed(1), y: (SC.H * .24).toFixed(1), "text-anchor": "middle", fill: "#F06E5A", "font-family": "PS2,monospace", "font-size": 12, "letter-spacing": 1.4, stroke: "#181A22", "stroke-width": 3.2, "paint-order": "stroke", class: "toast"}, SC.fx); t.textContent = "FASTER!";
   const t0 = performance.now(); const step = now => { const k = (now - t0) / 1100; if (k >= 1) return t.remove(); const sc = k < .15 ? .6 + k / .15 * .55 : 1.15 - Math.min(.15, (k - .15)); t.setAttribute("opacity", k < .75 ? 1 : 1 - (k - .75) / .25); t.setAttribute("transform", `translate(${SC.W / 2},${SC.H * .24}) scale(${sc.toFixed(3)}) translate(${-SC.W / 2},${-SC.H * .24})`); requestAnimationFrame(step); }; requestAnimationFrame(step); }
 function toast(txt, x, y, col, dur = 1, big){ const hw = txt.length * (big ? 4.4 : 3.6) + 4; x = Math.max(SC.xGate + hw, Math.min(SC.W - hw, x)); y = Math.max(14, Math.min(SC.H - 6, y)); const t = el("text", {x: x.toFixed(1), y: y.toFixed(1), "text-anchor": "middle", fill: col, "font-family": "Lilita,sans-serif", "font-size": big ? 15 : 12, stroke: "#181A22", "stroke-width": 3, "paint-order": "stroke", class: "toast"}, SC.fx); t.textContent = txt;
@@ -663,7 +693,7 @@ function bossBeaten(){ G.running = false; G.trans = false; G.won = true; G.score
 function gameOver(){ if (!$("results").hidden) return; G.running = false; G.trans = false; clearTimeout(G.lcT); clearTimeout(G.overT); $("ov").hidden = true; G.paused = false; if (!G.won) SFX.over();
   const best = store.get("best", {}); const k = bestKey(); const isBest = G.score > (best[k] || 0); if (isBest){ best[k] = G.score; store.set("best", best); }
   const tot = G.right + G.wrong + G.stolen; const acc = tot ? Math.round(G.right / tot * 100) : 0; const avg = G.times.length ? (G.times.reduce((a, b) => a + b, 0) / G.times.length).toFixed(1) : "–";
-  $("rT").textContent = G.inf ? `INFINITE · LEVEL ${G.lv}` : G.won ? "GLITCH DEFEATED!" : G.right >= 10 ? "GLITCH GOT YOU... THIS TIME" : "GAME OVER"; $("rS").textContent = G.score.toLocaleString() + (G.inf ? (G.score === 1 ? " NOTE" : " NOTES") : "");
+  $("rT").textContent = G.inf ? `INFINITE · STEP ${G.lv}` : G.won ? "GLITCH DEFEATED!" : G.right >= 10 ? "GLITCH GOT YOU... THIS TIME" : "GAME OVER"; $("rS").textContent = G.score.toLocaleString() + (G.inf ? (G.score === 1 ? " NOTE" : " NOTES") : "");
   if (BOARD){ TURNS.n++; TURNS.list.push({t: TURNS.n, s: G.inf ? G.right : G.score}); TURNS.list = TURNS.list.slice(-40); turnsSave(); const top = Math.max(...TURNS.list.map(t => t.s));
     $("rTurns").hidden = false; $("rTurns").innerHTML = `<b>THIS CLASS, THIS TAB${G.inf ? " · NOTES" : " · SCORE"}</b>` + TURNS.list.slice(-12).map(t => `<span class="${t.t === TURNS.n ? "me" : ""} ${t.s === top ? "top" : ""}">Turn ${t.t}: ${t.s}</span>`).join(""); $("again").textContent = "NEXT PLAYER"; } $("rB").textContent = isBest && G.score ? "NEW BEST FOR THIS SETUP" : best[k] ? `Best: ${best[k].toLocaleString()}${G.inf ? " notes" : ""}` : "";
   $("rStats").innerHTML = [[G.right, "NOTES NAMED"], [acc + "%", "ACCURACY"], [G.bestStreak, "BEST STREAK"], [avg + "s", "AVG ANSWER"], ["LV " + G.lv, E.LEVELS[G.lv - 1].name], [E.instById(cfg.inst).name.replace(/ \(.*/, ""), cfg.grade === "custom" ? "CUSTOM" : "GRADE " + cfg.grade]].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
@@ -714,6 +744,51 @@ window.CK = {E, cfg, G, staticRender(c, names, key = 0){ Object.assign(cfg, c); 
   #setup .chips button{font-size:15px}
 }
 @media (min-width:700px) and (max-height:760px){#setup{padding-block:8px}#setup .title h1{font-size:38px}#setup .form{padding:14px 18px 10px;gap:8px}}
+
+/* d46 (Tyler 3 Dec): RANGE first, then the layers; Infinite count that heats up; Glitch B */
+.step{display:flex;flex-direction:column;gap:6px}
+.lab .sn{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--gold);color:#181A22;margin-right:.7em;letter-spacing:0;font-size:9px;vertical-align:middle}
+.lab em{font:500 13px Fred,sans-serif;font-style:normal;color:var(--muted);letter-spacing:0;word-spacing:0;margin-left:.6em}
+.r2{display:flex;flex-direction:column;gap:6px}
+.ladder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.ladder button{display:flex;align-items:center;gap:8px;text-align:left;font:600 14px/1.15 Fred,sans-serif;border:2px solid var(--panel);background:var(--panel);color:var(--ink);border-radius:11px;padding:6px 8px;min-height:44px}
+.ladder button i{font:9px PS2,monospace;font-style:normal;flex:0 0 auto;width:1.9em;height:1.9em;display:grid;place-items:center;border-radius:6px;background:rgba(255,255,255,.08);color:var(--gold)}
+.ladder button small{display:block;font:500 12px Fred,sans-serif;color:var(--muted)}
+.ladder button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#181A22}
+.ladder button[aria-pressed=true] i{background:#181A22;color:var(--gold)}.ladder button[aria-pressed=true] small{color:#3a3020}
+.ladder button.under{border-color:rgba(255,196,46,.45)}
+.step.sm{display:flex;flex-direction:column;gap:7px}
+.mnote{margin:0 2px}
+@media (min-width:700px){
+  .r2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px;align-items:center}
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .step.sm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #setup .range{min-height:0}
+}
+@media (min-width:700px) and (max-height:760px){#setup .form{gap:7px}.ladder button{min-height:40px;padding:4px 7px}.ladder button small{font-size:11px}}
+/* MORE OPTIONS panel + scroll fallback */
+#setup{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mdone{min-height:46px!important;font-size:20px!important;margin-top:4px}
+@media (min-width:700px){
+  #setup{height:100%}
+  #setup .form{position:relative}
+  #setup .more[open]{border-color:var(--gold)}
+  #setup .more[open] .morein{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;background:var(--panel2);border:2px solid var(--gold);border-radius:16px;padding:14px 16px;box-shadow:0 -10px 40px rgba(0,0,0,.55);max-height:calc(100% - 24px);overflow-y:auto}
+}
+/* Infinite count */
+.hud .sc.inf{display:inline-flex;align-items:center;gap:.25em;transform-origin:left center;transition:color .2s,text-shadow .2s}
+.hud .sc.inf .fl{display:inline-flex;gap:1px}.hud .sc.inf .fl svg{height:.95em;width:auto;image-rendering:pixelated}
+.hud .sc.bump{animation:scbump .28s ease-out}@keyframes scbump{0%{transform:scale(1.45)}100%{transform:scale(1)}}
+.hud .sc.near{color:#FFE38A;animation:scnear .5s ease-in-out infinite alternate}@keyframes scnear{from{text-shadow:0 0 0 rgba(255,196,46,0)}to{text-shadow:0 0 12px rgba(255,196,46,.9)}}
+.hud .sc.boom{animation:scboom .7s ease-out}@keyframes scboom{0%{transform:scale(2);color:#fff;text-shadow:0 0 18px #fff}40%{transform:scale(1.5);color:#FFC42E}100%{transform:scale(1)}}
+.hud .sc.hot{color:#FFB13B;text-shadow:0 0 8px rgba(240,110,90,.7)}
+.hud .sc.fire{color:#FF9A3C;text-shadow:0 -2px 10px rgba(240,110,90,.95),0 0 3px #FFC42E}.hud .sc.fire .fl svg{animation:flick .18s steps(2) infinite alternate}
+.hud .sc.blaze{color:#FFF6E4;text-shadow:0 -3px 14px #F06E5A,0 0 6px #FFC42E,0 0 22px rgba(255,90,60,.8)}.hud .sc.blaze .fl svg{animation:flick .12s steps(2) infinite alternate}
+@keyframes flick{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-1px) scaleY(1.12)}}
+#gIcon image,.gl image{image-rendering:pixelated}
+.gl.up{animation:glup .9s steps(6)}@keyframes glup{0%,33%,66%{opacity:.25}16%,50%,83%,100%{opacity:1}}
+@media (max-width:520px){.hud .lv{font-size:8px}.hud .sc.inf .fl svg{height:.8em}}
+@media (prefers-reduced-motion:reduce){.hud .sc.bump,.hud .sc.near,.hud .sc.boom,.hud .sc .fl svg,.gl.up{animation:none!important}}
 </style>
 <script>/* 2 Dec PM: BGM (Tyler: background music on by default, arcade/boss style, changes by level, more intense as the tempo rises, off switch) */
 const BGM = (() => {
@@ -729,7 +804,7 @@ const BGM = (() => {
   function want(){ try { return !!(cfg.sound && cfg.music && G && (G.running || G.trans) && !G.paused && !document.hidden && !$("game").hidden); } catch(_){ return false; } }
   function bpm(){ const T = (G && G.T) || 8, lv = (G && G.lv) || 1; return Math.max(112, Math.min(184, Math.round(116 + (8 - T) * 14 + (lv >= 7 ? 12 : 0)))); }
   function lvl(){ return Math.max(1, Math.min(7, (G && G.lv) || 1)); }
-  function tier(){ return lvl(); }                       /* one new layer per level */
+  function tier(){ try { if (G && G.inf) return Math.min(7, lvl() + Math.floor((G.right || 0) / 10)); } catch(_){} return lvl(); }                       /* one new layer per level */
   /* concert tonic pitch class of the key on screen */
   function tonicPC(){ try { const inst = E.instById(cfg.inst) || {trans: 0}, f = (SC && typeof SC.key === "number") ? SC.key : 0;
     return ((((f * 7) % 12) + 12 + (inst.trans % 12) + 12) % 12); } catch(_){ return 10; } }
