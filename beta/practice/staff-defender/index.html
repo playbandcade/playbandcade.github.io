@@ -578,7 +578,7 @@ function answer(l){ if (!G.running || G.paused || G.keyHold > 0 || G.lives <= 0)
     SFX.right(E.concert(n.p, E.instById(cfg.inst))); burst(n); toast(`+${pts}`, n.x + HEAD_W / 2, n.yc - 14, "#FFC42E", .8); flash(btn, "ok");
     n.dead = true; n.el.remove(); G.notes = G.notes.filter(x => x !== n); target();
     const L = E.LEVELS[G.lv - 1];
-    if (G.right % 5 === 0){ const T = E.nextT(G.T, G.lv, E.SPEED[cfg.spd]); if (T < G.T - .01){ G.T = T; toast("FASTER!", SC.W / 2, SC.H * .2, "#F06E5A", .9); SFX.faster(); } }
+    if (G.right % 5 === 0){ const T = E.nextT(G.T, G.lv, E.SPEED[cfg.spd]); if (T < G.T - .01){ G.T = T; fasterSign(); SFX.faster(); } }
     if (G.lvRight >= L.clear) return G.lv < 7 ? levelClear() : bossBeaten();
     if ((L.keys && cfg.acc) && G.segCount >= (G.lv === 7 ? 6 : 5)){ G.segCount = 0; G.pendingKey = true; }
   } else { flash(btn, "bad"); const right = $("keys").querySelector(`[data-l="${n.p.l}"]`); if (right) flash(right, "hint", 1400);
@@ -634,6 +634,8 @@ function pixelBurst(cx, cy){ const fx = SC.fx, cols = ["#FF3BD0", "#3BE8FF", "#B
   requestAnimationFrame(step); }
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 function flash(b, c, ms = 220){ if (!b) return; b.classList.add(c); setTimeout(() => b.classList.remove(c), ms); }
+function fasterSign(){ const t = el("text", {x: (SC.W / 2).toFixed(1), y: (SC.H * .24).toFixed(1), "text-anchor": "middle", fill: "#F06E5A", "font-family": "PS2,monospace", "font-size": 22, "letter-spacing": 2.5, stroke: "#181A22", "stroke-width": 5, "paint-order": "stroke", class: "toast"}, SC.fx); t.textContent = "FASTER!";
+  const t0 = performance.now(); const step = now => { const k = (now - t0) / 1100; if (k >= 1) return t.remove(); const sc = k < .15 ? .6 + k / .15 * .55 : 1.15 - Math.min(.15, (k - .15)); t.setAttribute("opacity", k < .75 ? 1 : 1 - (k - .75) / .25); t.setAttribute("transform", `translate(${SC.W / 2},${SC.H * .24}) scale(${sc.toFixed(3)}) translate(${-SC.W / 2},${-SC.H * .24})`); requestAnimationFrame(step); }; requestAnimationFrame(step); }
 function toast(txt, x, y, col, dur = 1, big){ const hw = txt.length * (big ? 4.4 : 3.6) + 4; x = Math.max(SC.xGate + hw, Math.min(SC.W - hw, x)); y = Math.max(14, Math.min(SC.H - 6, y)); const t = el("text", {x: x.toFixed(1), y: y.toFixed(1), "text-anchor": "middle", fill: col, "font-family": "Lilita,sans-serif", "font-size": big ? 15 : 12, stroke: "#181A22", "stroke-width": 3, "paint-order": "stroke", class: "toast"}, SC.fx); t.textContent = txt;
   const t0 = performance.now(); const step = now => { const k = (now - t0) / 1000 / dur; if (k >= 1) return t.remove(); t.setAttribute("opacity", k < .7 ? 1 : 1 - (k - .7) / .3); t.setAttribute("transform", `translate(0,${(-6 * k).toFixed(1)})`); requestAnimationFrame(step); }; requestAnimationFrame(step); }
 function burst(n){ const cx = n.x + HEAD_W / 2, cy = n.yc; const parts = [...Array(10)].map((_, i) => ({a: i / 10 * Math.PI * 2, r: el("rect", {x: cx, y: cy, width: 2.4, height: 2.4, fill: i % 2 ? "#FFC42E" : noteCol()}, SC.fx)}));
@@ -747,7 +749,7 @@ const BGM = (() => {
     [0, 3, 7, 12].forEach((m, i) => T(t0 + i * sp, b + 12 + m, sp * 1.1, "square", v));          /* i arpeggio up */
     [[8, 12, 15], [10, 14, 17]].forEach((ch, j) => ch.forEach(m => T(t0 + (4 + j * 3) * sp, b + m, sp * 2.6, "sawtooth", v * .55)));   /* VI - VII stabs */
     [0, 3, 7, 12].forEach(m => T(t0 + 10 * sp, b + 12 + m, sp * 6, "square", v * .8));             /* i (minor) held */
-    T(t0 + 10 * sp, b - 12, sp * 6, "triangle", .2 * FAN); kick(c, t0 + 10 * sp, .5); }
+  }
   function start(){ if (!iv) iv = setInterval(tick, 25); }
   function duckFor(sec, lv = .25){ try { const c = ac(); if (!c || !duck) return; const t = c.currentTime; duck.gain.cancelScheduledValues(t); duck.gain.setTargetAtTime(lv, t, .03); duck.gain.setTargetAtTime(1, t + sec, .08); } catch(_){} }
   return {start, duckFor, bpm, tier, tonicPC, fan, _play: play, get playing(){ return on; }, get curBpm(){ return cur; }};
