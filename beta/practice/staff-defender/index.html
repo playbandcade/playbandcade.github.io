@@ -711,7 +711,7 @@ const BGM = (() => {
     /* L1 bass: 8ths root/octave/fifth (diatonic fifth); L6+ pumping 16ths; L7 saw */
     /* d40 PEDAL: bars 1-3 the bass pumps the minor tonic (degree 5) under the changing chords (octave jumps from L3); bar 4 follows the root */
     const ped = bar < 3, pr = ped ? 5 : r, oct = L >= 3 && (s16 % 4 === 2) ? 7 : 0;
-    if (L >= 6 || s16 % 2 === 0){ osc(c, t, hzM(deg(bassBase, pr + oct)), sp * (L >= 6 ? .9 : 1.7), boss ? "sawtooth" : "triangle", boss ? .06 : L >= 6 ? .13 : .16); }
+    if (L >= 4 || s16 % 2 === 0){ const bf = hzM(deg(bassBase, pr + oct)); osc(c, t, bf, sp * (L >= 4 ? .9 : 1.7), "triangle", L >= 4 ? .19 : .21); if (L >= 2) osc(c, t, bf, sp * (L >= 4 ? .8 : 1.4), "sawtooth", boss ? .07 : .045); }
     /* L1 kick (1 + 3); L4+ adds the push on the "and" of 2; L7 four-on-the-floor */
     if (boss ? s16 % 4 === 0 : (s16 === 0 || s16 === 8 || (L >= 4 && s16 === 6))) kick(c, t, .5);
     /* L1 chord stab on beat 1 (square, soft) */
@@ -726,7 +726,7 @@ const BGM = (() => {
     /* L6+ crash on bar 1 */
     if (L >= 6 && st === 0) hit(c, t, .9, .09, "highpass", 5000);
     /* L4 arpeggio (square, quiet): 8ths, L7 16ths, chord tones only */
-    if (L >= 4 && (boss || s16 % 2 === 0)){ const a = [0, 1, 2, 1, 2, 0, 1, 2][(s16 >> (boss ? 0 : 1)) % 8]; osc(c, t, hzM(deg(hiBase, triad[a])), sp * .9, "square", .02); }
+    if (L >= 4 && (boss || s16 % 2 === 0)){ const a = [0, 1, 2, 1, 2, 0, 1, 2][(s16 >> (boss ? 0 : 1)) % 8]; osc(c, t, hzM(deg(hiBase - 12, triad[a])), sp * .9, "square", .024); }
     /* L5 heroic lead (diatonic degrees from the chord root); L7 an octave up */
     if (L >= 5){ const m = MEL[bar % MEL.length][s16]; if (m !== null){ osc(c, t, hzM(deg(hiBase + (boss ? 12 : 0), r + m)), sp * 1.8, "square", .028); } }
   }
