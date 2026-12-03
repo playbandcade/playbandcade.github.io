@@ -703,7 +703,7 @@ const BGM = (() => {
   function hit(c, t, d, v, type, f){ const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = noise; fl.type = type; fl.frequency.value = f;
     g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(fl); fl.connect(g); g.connect(bus); s.start(t, Math.random() * .3); s.stop(t + d + .02); }
   function play(c, t, st, sp){                          /* one 16th step; st = 0..63 (4 bars) */
-    if (st % 16 === 0 || curPC === null){ const np = tonicPC(); if (curPC !== null && np !== curPC) hit(c, t, .8, .08, "highpass", 5000); curPC = np; }
+    if (st % 16 === 0 || curPC === null){ const np = tonicPC(); if (curPC !== null && np !== curPC) hit(c, t, .6, .035, "highpass", 6000); curPC = np; }
     const L = tier(), boss = L >= 7, prog = PROG[L - 1], pc = curPC;
     const bar = Math.floor(st / 16) % 4, s16 = st % 16, r = prog[bar];
     const bassBase = 36 + pc, hiBase = 60 + pc;          /* bass C2..B2, upper parts C4..B4 */
@@ -740,16 +740,16 @@ const BGM = (() => {
   /* d41: key-matched MINOR boss fanfare on the BGM grid (relative minor of the key on screen) */
   function fan(kind){ const c = ac(); if (!c || !cfg.sound) return; init(c);
     const mt = ((curPC === null ? tonicPC() : curPC) + 9) % 12, b = 57 + mt > 64 ? 45 + mt : 57 + mt;   /* minor tonic MIDI near A3 */
-    const sp = 60 / Math.max(112, cur || bpm()) / 4, t0 = (on && next > c.currentTime) ? next : c.currentTime + .03, v = .06 * FAN;
+    const sp = 60 / Math.max(112, cur || bpm()) / 4, t0 = (on && next > c.currentTime) ? next + ((4 - step % 4) % 4) * sp : c.currentTime + .03, v = .06 * FAN;
     const T = (t, f, d, ty, vv) => osc(c, t, hzM(f), d, ty, vv);
     if (kind === "start"){ [0, 3, 7, 12].forEach((m, i) => T(t0 + i * sp * 2, b + 12 + m, sp * 1.8, "square", v)); return; }
-    duckFor(sp * 16);
+    duckFor(Math.max(.3, t0 - c.currentTime) + sp * 14, .55);
     [0, 3, 7, 12].forEach((m, i) => T(t0 + i * sp, b + 12 + m, sp * 1.1, "square", v));          /* i arpeggio up */
     [[8, 12, 15], [10, 14, 17]].forEach((ch, j) => ch.forEach(m => T(t0 + (4 + j * 3) * sp, b + m, sp * 2.6, "sawtooth", v * .55)));   /* VI - VII stabs */
     [0, 3, 7, 12].forEach(m => T(t0 + 10 * sp, b + 12 + m, sp * 6, "square", v * .8));             /* i (minor) held */
     T(t0 + 10 * sp, b - 12, sp * 6, "triangle", .2 * FAN); kick(c, t0 + 10 * sp, .5); }
   function start(){ if (!iv) iv = setInterval(tick, 25); }
-  function duckFor(sec){ try { const c = ac(); if (!c || !duck) return; const t = c.currentTime; duck.gain.cancelScheduledValues(t); duck.gain.setTargetAtTime(.25, t, .01); duck.gain.setTargetAtTime(1, t + sec, .08); } catch(_){} }
+  function duckFor(sec, lv = .25){ try { const c = ac(); if (!c || !duck) return; const t = c.currentTime; duck.gain.cancelScheduledValues(t); duck.gain.setTargetAtTime(lv, t, .03); duck.gain.setTargetAtTime(1, t + sec, .08); } catch(_){} }
   return {start, duckFor, bpm, tier, tonicPC, fan, _play: play, get playing(){ return on; }, get curBpm(){ return cur; }};
 })();
 (() => {
