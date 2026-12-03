@@ -396,8 +396,9 @@ const SFX = {
   wrong(){ tone(196, 0, .28, "sawtooth", .1); tone(185, 0, .28, "square", .05); },
   steal(){ for (let i = 0; i < 7; i++) tone(900 + Math.random() * 900, i * .045, .04, "square", .05); tone(700, .32, .25, "square", .06, 120); noise(.3, .2, .08); },
   faster(){ tone(300, 0, .35, "square", .05, 1200); },
-  level(){ [0, 4, 7, 12, 16, 19, 24].forEach((m, i) => tone(hz(72 + m), i * .07, .14, "square", .07 * FAN)); tone(hz(48), 0, .55, "triangle", .2 * FAN); },
-  start(){ [0, 4, 7, 12].forEach((m, i) => tone(hz(67 + m), i * .09, .12, "square", .07 * FAN)); },
+  level(){ try { if (typeof BGM !== "undefined") return BGM.fan("level"); } catch(_){} [0, 3, 7, 12, 15, 19, 24].forEach((m, i) => tone(hz(69 + m), i * .07, .14, "square", .07 * FAN)); },
+  win(){ [0, 4, 7, 12, 16, 19, 24].forEach((m, i) => tone(hz(72 + m), i * .07, .14, "square", .07 * FAN)); tone(hz(48), 0, .55, "triangle", .2 * FAN); },
+  start(){ try { if (typeof BGM !== "undefined") return BGM.fan("start"); } catch(_){} [0, 3, 7, 12].forEach((m, i) => tone(hz(67 + m), i * .09, .12, "square", .07 * FAN)); },
   over(){ [12, 7, 4, 0, -5].forEach((m, i) => tone(hz(64 + m), i * .14, .16, "square", .06 * FAN)); tone(hz(40), .7, .6, "triangle", .2 * FAN); },
   tick(){ tone(hz(84), 0, .05, "square", .04); },
 };
@@ -518,7 +519,7 @@ function startLevel(n, first){ G.lv = n; G.lvRight = 0; G.seg = 0; G.segCount = 
   show("game"); buildScene(G.pool.key); drawKeys(); hud();
   const L = E.LEVELS[n - 1]; const plain = !cfg.acc && (L.keys || L.accs);
   overlay(`<small>LEVEL ${n}${n === 7 ? "" : " OF 7"}</small><h2>${L.name}</h2><p>${plain ? "Plain notes (♯ ♭ are off)" : L.sub}${G.pool.key ? `<br>Key: <b>${E.keyName(G.pool.key)}</b>` : ""}</p><div class="ready" id="rd">3</div><small>Name the GLOWING note before it reaches the GOLD line</small>`);
-  let c = 3; SFX.start(); const iv = setInterval(() => { c--; if (c > 0){ $("rd").textContent = c; SFX.tick(); } else { clearInterval(iv); $("ov").hidden = true; G.running = true; G.lastT = performance.now(); requestAnimationFrame(frame); } }, first ? 650 : 550); }
+  let c = 3; SFX.start(); const iv = setInterval(() => { c--; if (c > 0){ $("rd").textContent = c; SFX.tick(); } else { clearInterval(iv); $("ov").hidden = true; G.trans = false; G.running = true; G.lastT = performance.now(); requestAnimationFrame(frame); } }, first ? 650 : 550); }
 function show(id){ ["setup", "game", "results"].forEach(s => $(s).hidden = s !== id); }
 function overlay(html){ $("ovBox").innerHTML = html; $("ov").hidden = false; }
 const LIFE_KIND = (new URLSearchParams(location.search).get("lives") === "notes") ? "notes" : "hearts"; const LIFE = LIFE_KIND === "notes" ? pixSVG(PIX_WNOTE, PCOL) : pixSVG(PIX_HEART, PCOL);
@@ -550,7 +551,7 @@ function spawn(){ const p = choose(); G.last = E.ascii(p); const staff = E.staff
 function place(n){ n.el.setAttribute("transform", `translate(${n.x.toFixed(2)},0)`); }
 function front(){ return G.notes.filter(n => !n.dead).sort((a, b) => a.x - b.x)[0]; }
 /* the note to name glows (gold halo); heads keep the player's note colour */
-const NOHALO = (() => { try { return new URLSearchParams(location.search).get("halo") === "0"; } catch(_){ return false; } })();
+const NOHALO = (() => { try { return new URLSearchParams(location.search).get("halo") !== "1"; } catch(_){ return true; } })();
 function target(){ const f = front(); G.notes.forEach(n => { if (n.halo && !n.dead){ n.halo.setAttribute("opacity", n === f && !NOHALO ? 1 : 0); n.el.classList.toggle("front", n === f); } }); }
 function frame(now){ if (!G.running) return; const dt = Math.min(.05, (now - G.lastT) / 1000); G.lastT = now;
   if (!G.paused){
@@ -639,11 +640,11 @@ function burst(n){ const cx = n.x + HEAD_W / 2, cy = n.yc; const parts = [...Arr
   const t0 = performance.now(); const step = now => { const k = (now - t0) / 420; if (k >= 1) return parts.forEach(p => p.r.remove()); parts.forEach(p => { p.r.setAttribute("x", (cx + Math.cos(p.a) * 18 * k).toFixed(1)); p.r.setAttribute("y", (cy + Math.sin(p.a) * 18 * k).toFixed(1)); p.r.setAttribute("opacity", 1 - k); }); requestAnimationFrame(step); }; requestAnimationFrame(step); }
 
 /* ---------- LEVELS / END ---------- */
-function levelClear(){ G.running = false; const bonus = 250 * G.lv; G.score += bonus; G.lives = Math.min(3, G.lives + 1); SFX.level(); hud();
+function levelClear(){ G.running = false; G.trans = true; const bonus = 250 * G.lv; G.score += bonus; G.lives = Math.min(3, G.lives + 1); SFX.level(); hud();
   overlay(`<small>LEVEL ${G.lv} CLEAR!</small><h2>+${bonus}</h2><p>${G.lives === 3 ? "Lives full" : "+1 life"} · next: <b>${E.LEVELS[G.lv].name}</b></p>`);
   G.lcT = setTimeout(() => { G.reached = Math.max(G.reached, G.lv + 1); startLevel(G.lv + 1); }, 1900); }
-function bossBeaten(){ G.running = false; G.won = true; G.score += 5000; SFX.level(); hud(); setTimeout(gameOver, 300); }
-function gameOver(){ if (!$("results").hidden) return; G.running = false; clearTimeout(G.lcT); clearTimeout(G.overT); $("ov").hidden = true; G.paused = false; if (!G.won) SFX.over();
+function bossBeaten(){ G.running = false; G.trans = false; G.won = true; G.score += 5000; SFX.win(); hud(); setTimeout(gameOver, 300); }
+function gameOver(){ if (!$("results").hidden) return; G.running = false; G.trans = false; clearTimeout(G.lcT); clearTimeout(G.overT); $("ov").hidden = true; G.paused = false; if (!G.won) SFX.over();
   const best = store.get("best", {}); const k = bestKey(); const isBest = G.score > (best[k] || 0); if (isBest){ best[k] = G.score; store.set("best", best); }
   const tot = G.right + G.wrong + G.stolen; const acc = tot ? Math.round(G.right / tot * 100) : 0; const avg = G.times.length ? (G.times.reduce((a, b) => a + b, 0) / G.times.length).toFixed(1) : "–";
   $("rT").textContent = G.won ? "★ GLITCH DEFEATED! ★" : G.right >= 10 ? "GLITCH GOT YOU... THIS TIME" : "GAME OVER"; $("rS").textContent = G.score.toLocaleString(); $("rB").textContent = isBest && G.score ? "★ NEW BEST FOR THIS SETUP ★" : best[k] ? `Best: ${best[k].toLocaleString()}` : "";
@@ -682,9 +683,9 @@ const BGM = (() => {
   const PROG = [[5, 3, 4, 5], [5, 3, 4, 4], [5, 1, 3, 4], [5, 3, 0, 4], [5, 1, 2, 5], [5, 3, 1, 4], [5, 3, 4, 2]];
   const n_ = null, MEL = [[0, n_, n_, 0, 2, n_, 4, n_, 7, n_, n_, 6, 4, n_, n_, n_], [4, n_, n_, 2, 4, n_, 5, n_, 4, n_, 2, n_, 0, n_, n_, n_],
                           [7, n_, 6, n_, 4, n_, 2, 4, n_, n_, 4, n_, 2, n_, 1, n_], [0, n_, 2, n_, 4, n_, 7, n_, 9, n_, n_, 7, n_, n_, n_, n_]];
-  let bus = null, duck = null, noise = null, next = 0, step = 0, iv = 0, on = false, lastKey = null;
+  let bus = null, duck = null, noise = null, next = 0, step = 0, iv = 0, on = false, lastKey = null, cur = 0, curPC = null;
   const hzM = m => 440 * Math.pow(2, (m - 69) / 12);
-  function want(){ try { return !!(cfg.sound && cfg.music && G && G.running && !G.paused && !document.hidden && !$("game").hidden); } catch(_){ return false; } }
+  function want(){ try { return !!(cfg.sound && cfg.music && G && (G.running || G.trans) && !G.paused && !document.hidden && !$("game").hidden); } catch(_){ return false; } }
   function bpm(){ const T = (G && G.T) || 8, lv = (G && G.lv) || 1; return Math.max(112, Math.min(184, Math.round(116 + (8 - T) * 14 + (lv >= 7 ? 12 : 0)))); }
   function lvl(){ return Math.max(1, Math.min(7, (G && G.lv) || 1)); }
   function tier(){ return lvl(); }                       /* one new layer per level */
@@ -702,7 +703,8 @@ const BGM = (() => {
   function hit(c, t, d, v, type, f){ const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = noise; fl.type = type; fl.frequency.value = f;
     g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(fl); fl.connect(g); g.connect(bus); s.start(t, Math.random() * .3); s.stop(t + d + .02); }
   function play(c, t, st, sp){                          /* one 16th step; st = 0..63 (4 bars) */
-    const L = tier(), boss = L >= 7, prog = PROG[L - 1], pc = tonicPC();
+    if (st % 16 === 0 || curPC === null){ const np = tonicPC(); if (curPC !== null && np !== curPC) hit(c, t, .8, .08, "highpass", 5000); curPC = np; }
+    const L = tier(), boss = L >= 7, prog = PROG[L - 1], pc = curPC;
     const bar = Math.floor(st / 16) % 4, s16 = st % 16, r = prog[bar];
     const bassBase = 36 + pc, hiBase = 60 + pc;          /* bass C2..B2, upper parts C4..B4 */
     const triad = [r, r + 2, r + 4];
@@ -730,11 +732,25 @@ const BGM = (() => {
   }
   function tick(){ const w = want(); if (!w){ on = false; return; } const c = ac(); if (!c) return; init(c);
     const k = (SC && typeof SC.key === "number") ? SC.key : 0;
-    if (!on || k !== lastKey){ if (on && lastKey !== null) hit(c, c.currentTime + .02, .8, .08, "highpass", 5000); on = true; lastKey = k; next = c.currentTime + .08; step = 0; }
-    const sp = 60 / bpm() / 4; while (next < c.currentTime + .14){ try { play(c, next, step, sp); } catch(_){} next += sp; step = (step + 1) % 64; } }
+    if (!on){ on = true; lastKey = k; next = c.currentTime + .08; step = 0; cur = bpm(); curPC = null; }
+    lastKey = k;
+    while (next < c.currentTime + .14){
+      if (step % 16 === 0){ const tg = bpm(); cur = tg >= cur ? tg : Math.max(tg, cur - 2); }   /* d41: never drops more than 2 BPM a bar */
+      const sp = 60 / cur / 4; try { play(c, next, step, sp); } catch(_){} next += sp; step = (step + 1) % 64; } }
+  /* d41: key-matched MINOR boss fanfare on the BGM grid (relative minor of the key on screen) */
+  function fan(kind){ const c = ac(); if (!c || !cfg.sound) return; init(c);
+    const mt = ((curPC === null ? tonicPC() : curPC) + 9) % 12, b = 57 + mt > 64 ? 45 + mt : 57 + mt;   /* minor tonic MIDI near A3 */
+    const sp = 60 / Math.max(112, cur || bpm()) / 4, t0 = (on && next > c.currentTime) ? next : c.currentTime + .03, v = .06 * FAN;
+    const T = (t, f, d, ty, vv) => osc(c, t, hzM(f), d, ty, vv);
+    if (kind === "start"){ [0, 3, 7, 12].forEach((m, i) => T(t0 + i * sp * 2, b + 12 + m, sp * 1.8, "square", v)); return; }
+    duckFor(sp * 16);
+    [0, 3, 7, 12].forEach((m, i) => T(t0 + i * sp, b + 12 + m, sp * 1.1, "square", v));          /* i arpeggio up */
+    [[8, 12, 15], [10, 14, 17]].forEach((ch, j) => ch.forEach(m => T(t0 + (4 + j * 3) * sp, b + m, sp * 2.6, "sawtooth", v * .55)));   /* VI - VII stabs */
+    [0, 3, 7, 12].forEach(m => T(t0 + 10 * sp, b + 12 + m, sp * 6, "square", v * .8));             /* i (minor) held */
+    T(t0 + 10 * sp, b - 12, sp * 6, "triangle", .2 * FAN); kick(c, t0 + 10 * sp, .5); }
   function start(){ if (!iv) iv = setInterval(tick, 25); }
   function duckFor(sec){ try { const c = ac(); if (!c || !duck) return; const t = c.currentTime; duck.gain.cancelScheduledValues(t); duck.gain.setTargetAtTime(.25, t, .01); duck.gain.setTargetAtTime(1, t + sec, .08); } catch(_){} }
-  return {start, duckFor, bpm, tier, tonicPC, _play: play, get playing(){ return on; }};
+  return {start, duckFor, bpm, tier, tonicPC, fan, _play: play, get playing(){ return on; }, get curBpm(){ return cur; }};
 })();
 (() => {
   /* duck the music under each note's real pitch (ear training stays clear) */
