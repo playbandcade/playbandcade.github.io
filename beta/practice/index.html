@@ -342,6 +342,102 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
  .lvsfoot{grid-column:2;grid-row:1;position:static;box-shadow:none;padding:0}.lvsstep{grid-column:2;grid-row:2}#lvsNumOut{grid-column:2;grid-row:3}.lvsdfrow{grid-column:2;grid-row:4}#lvsAll{grid-column:1/-1;grid-row:6}}
 #quit.arm .qt{display:inline!important}#quit.arm .qx{display:none!important}#quit.arm{flex:none;width:auto!important}
 .pxi{display:inline-block!important;vertical-align:-.12em;flex:0 0 auto;overflow:visible}</style>
+<style>
+/* ===== BANDCADE PLAYER (d45): menu card + locker overlay. Rule 75: caps letter-spaced. Locker = committed dark arcade look. ===== */
+#bcpCard{padding:0;overflow:hidden}#scrMenu>#bcpCard{order:-2}
+.bcp-in{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 14px;background:var(--panel,#2C2E3A);color:var(--ink,#FFF6E4);border:2px solid var(--gold,#FFC42E);border-radius:14px;cursor:pointer;text-align:left;font:500 16px/1.3 Fredoka,system-ui,sans-serif}
+.bcp-in:focus-visible{outline:3px solid var(--coral,#F06E5A);outline-offset:2px}
+.bcp-av{width:56px;height:56px;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:10px;border:2px solid #0E1016;flex:none;background:#14161D}
+.bcp-av.sm{width:40px;height:40px;border-radius:8px}.bcp-av.xs{width:24px;height:24px;border-radius:5px;border-width:1px;vertical-align:middle;margin-right:6px}
+.bcp-avs{display:flex}.bcp-avs .bcp-av{width:44px;height:44px;margin-right:-10px}
+.bcp-t{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.bcp-t b{font:400 19px/1.15 "Lilita One",Lilita,Fredoka,sans-serif;letter-spacing:.045em;word-spacing:.12em;overflow-wrap:anywhere}
+.bcp-t small{font-size:13px;color:var(--muted,#9AA0B8)}
+.bcp-bar{display:block;height:8px;background:#14161D;border-radius:5px;overflow:hidden;max-width:240px}.bcp-bar i{display:block;height:100%;background:var(--gold,#FFC42E)}
+.bcp-k{font:400 10px PS2,"Press Start 2P",monospace;letter-spacing:.1em;word-spacing:.25em;color:#181A22;background:var(--gold,#FFC42E);padding:7px 8px;border-radius:7px;flex:none}
+#endPl{display:flex;align-items:center;gap:10px;justify-content:center;text-align:left;margin:6px auto;max-width:560px}
+#endPl.bcp-new{border:2px solid var(--gold,#FFC42E);border-radius:12px;padding:8px 10px}
+#endPl[hidden],.bcp-note[hidden]{display:none}
+html.bcp-on,html.bcp-on body{overflow:hidden}
+#bcpL{position:fixed;inset:0;z-index:9000;background:#181A22;color:#FFF6E4;overflow-y:auto;-webkit-overflow-scrolling:touch;font:500 16px/1.5 Fredoka,system-ui,sans-serif;color-scheme:dark}
+#bcpL[hidden]{display:none}
+#bcpL *{box-sizing:border-box;min-width:0}
+#bcpL .bl-wrap{max-width:1000px;margin:0 auto;padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#bcpL h1,#bcpL h3{font-family:"Lilita One",Lilita,Fredoka,sans-serif;font-weight:400;letter-spacing:.045em;word-spacing:.12em;margin:0;text-wrap:balance;color:#FFF6E4}
+#bcpL h1{font-size:clamp(24px,5vw,34px)}#bcpL h3{font-size:19px}
+#bcpL p{margin:.35em 0}#bcpL ul{padding-left:1.2em;margin:.5em 0}#bcpL li{margin:.3em 0}
+#bcpL button{font:600 16px Fredoka,system-ui,sans-serif;letter-spacing:.02em;color:#FFF6E4;background:#2B2F3B;border:2px solid #3A3F4E;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;text-transform:none;box-shadow:none;width:auto}
+#bcpL button:focus-visible,#bcpL input:focus-visible{outline:3px solid #F06E5A;outline-offset:2px}
+#bcpL button:disabled{opacity:.45;cursor:default}
+#bcpL .bl-go{background:#FFC42E;border-color:#FFC42E;color:#181A22}
+#bcpL .bl-ghost{background:transparent}
+#bcpL .bl-danger{color:#F06E5A;border-color:#6B3A36}
+#bcpL .bl-link{background:none;border:0;min-height:44px;padding:4px 0;color:#FFC42E;text-decoration:underline}
+#bcpL .bl-caps{font-family:"Lilita One",Lilita,Fredoka,sans-serif;font-weight:400;letter-spacing:.045em;word-spacing:.12em;font-size:19px}
+#bcpL .bl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#bcpL .bl-logo{font:400 14px PS2,"Press Start 2P",monospace;letter-spacing:.1em;word-spacing:.2em}#bcpL .bl-logo b{color:#FFC42E;font-weight:400}
+#bcpL .bl-tag{font:400 10px/1.7 PS2,"Press Start 2P",monospace;letter-spacing:.12em;word-spacing:.3em;color:#FFC42E}
+#bcpL .bl-dim{color:#B9B3C9}#bcpL .bl-small{font-size:14px}#bcpL .bl-c{text-align:center}
+#bcpL .bl-card{background:#22252F;border:2px solid #3A3F4E;border-radius:16px;padding:16px}
+#bcpL .bl-narrow{max-width:460px;margin:0 auto}
+#bcpL canvas.bl-av{image-rendering:pixelated;image-rendering:crisp-edges;display:block;width:100%;max-width:100%;aspect-ratio:1;border-radius:10px;border:3px solid #0E1016}
+#bcpL .bl-players{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+#bcpL .bl-pl{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;padding:10px;border-radius:14px}
+#bcpL .bl-nm{font:400 17px "Lilita One",Lilita,sans-serif;letter-spacing:.03em;overflow-wrap:anywhere}
+#bcpL .bl-new{align-items:center;justify-content:center;border-style:dashed;min-height:180px;color:#FFC42E}
+#bcpL .bl-pinrow{display:flex;gap:10px;justify-content:center;margin:14px 0}
+#bcpL .bl-dot{width:22px;height:22px;border-radius:6px;border:3px solid #3A3F4E;background:#14161D}#bcpL .bl-dot.on{background:#FFC42E;border-color:#FFC42E}
+#bcpL .bl-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:300px;margin:0 auto}
+#bcpL .bl-keys button{font:400 18px PS2,"Press Start 2P",monospace;letter-spacing:.08em;min-height:58px}
+#bcpL .bl-err{color:#F06E5A;min-height:1.5em;text-align:center;font-weight:600}
+#bcpL .bl-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#bcpL .bl-names button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;text-align:left}
+#bcpL .bl-names b{font:400 18px "Lilita One",Lilita,sans-serif;letter-spacing:.03em;overflow-wrap:anywhere}
+#bcpL .bl-names small{font-size:12px;color:#B9B3C9}
+#bcpL .bl-names button[aria-checked=true]{background:#FFC42E;color:#181A22;border-color:#FFC42E}#bcpL .bl-names button[aria-checked=true] small{color:#3A3020}
+#bcpL .bl-locker{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+@media(max-width:760px){#bcpL .bl-locker{grid-template-columns:minmax(0,1fr)}#bcpL .bl-me canvas.bl-av{max-width:240px;margin:0 auto}}
+#bcpL .bl-plate{font:400 22px "Lilita One",Lilita,sans-serif;letter-spacing:.04em;margin-top:10px;overflow-wrap:anywhere}
+#bcpL .bl-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#bcpL .bl-chip{font:400 9px/1 PS2,"Press Start 2P",monospace;letter-spacing:.1em;word-spacing:.25em;padding:6px 8px;border-radius:6px;background:#2B2F3B;border:1px solid #3A3F4E}
+#bcpL .bl-chip.gold{background:#FFC42E;color:#181A22;border-color:#FFC42E}#bcpL .bl-chip.prev{background:#F06E5A;color:#181A22;border-color:#F06E5A}
+#bcpL .bl-pts{font:400 11px/1.9 PS2,"Press Start 2P",monospace;letter-spacing:.08em;word-spacing:.2em;margin-top:10px;font-variant-numeric:tabular-nums}
+#bcpL .bl-bar{height:14px;background:#14161D;border:2px solid #3A3F4E;border-radius:8px;overflow:hidden;margin:8px 0 4px}
+#bcpL .bl-bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#FFC42E 0 8px,#FFD86A 8px 10px)}
+#bcpL .bl-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#bcpL .bl-tabs button{font:400 10px PS2,"Press Start 2P",monospace;letter-spacing:.1em;padding:10px;min-height:40px}
+#bcpL .bl-tabs button[aria-selected=true]{background:#FFC42E;color:#181A22;border-color:#FFC42E}
+#bcpL .bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+#bcpL .bl-it{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:12px;font-size:14px;line-height:1.2;text-align:center}
+#bcpL .bl-it canvas{width:72px;height:72px;image-rendering:pixelated;border-radius:8px}
+#bcpL .bl-it[aria-pressed=true]{border-color:#FFC42E;box-shadow:0 0 0 2px #FFC42E inset}
+#bcpL .bl-it.locked{opacity:.75}
+#bcpL .bl-lkt{font:400 8px PS2,"Press Start 2P",monospace;letter-spacing:.08em;color:#F06E5A}
+#bcpL .bl-sw{width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;border:3px solid #0E1016}
+#bcpL .bl-sw[aria-pressed=true]{outline:3px solid #FFC42E}#bcpL .bl-sw.bl-lk{opacity:.45}
+#bcpL .bl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bcpL .bl-sec{margin:14px 0 8px}
+#bcpL .bl-own{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;min-height:44px}
+#bcpL .bl-own input{width:22px;height:22px;accent-color:#FFC42E}
+#bcpL .bl-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+#bcpL .bl-tier{display:flex;flex-direction:column;align-items:stretch;background:#14161D;padding:6px;text-align:center}
+#bcpL .bl-tier.on{border-color:#FFC42E}
+#bcpL .bl-tier canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:6px}
+#bcpL .bl-tier .t{font:400 8px PS2,"Press Start 2P",monospace;letter-spacing:.08em;margin-top:6px}
+#bcpL .bl-tier .s{font-size:12px;color:#B9B3C9;font-weight:500}#bcpL .bl-tier .ok{color:#7BD88F}#bcpL .bl-tier .no{color:#F06E5A}
+#bcpL .bl-track{display:grid;gap:6px;margin-top:8px}
+#bcpL .bl-step{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#14161D;border:1px solid #3A3F4E;font-variant-numeric:tabular-nums}
+#bcpL .bl-step.got{border-color:#4E8F5B}#bcpL .bl-step.next{border-color:#FFC42E}
+#bcpL .bl-step .p{font:400 10px PS2,"Press Start 2P",monospace;letter-spacing:.06em;color:#FFC42E}
+#bcpL .bl-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+#bcpL .bl-bd{display:flex;gap:10px;align-items:center;background:#14161D;border:2px solid #3A3F4E;border-radius:12px;padding:8px}
+#bcpL .bl-bd canvas{width:48px;height:48px;image-rendering:pixelated;flex:none}#bcpL .bl-bd.no{opacity:.45}
+#bcpL .bl-bd b{font:400 16px "Lilita One",Lilita,sans-serif;letter-spacing:.03em;display:block}
+#bcpL .bl-toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#FFC42E;color:#181A22;font:600 16px Fredoka,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 6px 0 #0E1016;max-width:calc(100% - 32px);z-index:9001}
+#bcpL .bl-toast[hidden]{display:none}
+@media(max-width:420px){#bcpL .bl-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}#bcpL .bl-names{grid-template-columns:minmax(0,1fr)}}
+
+</style>
 </head>
 <body>
 <script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
@@ -481,6 +577,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
 </section>
 
 <section id="scrMenu" hidden style="display:grid;gap:12px">
+  <div class="panel" id="bcpCard" aria-live="polite"></div>
  <div class="panel" id="menuTop">
   <div class="row"><button class="btn alt sm" id="chg">Change name / class</button><button class="btn alt sm" id="toSync">Tap sync</button><button class="btn sm" id="toLb" hidden>🏆 Class leaderboard</button><button class="btn alt sm" id="toWorld">🌍 World</button><button class="btn alt sm" id="toBoard">Teacher: score codes</button></div>
  </div>
@@ -508,7 +605,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
 </section>
 
 <section id="scrEnd" class="panel end" hidden>
- <div id="endT"></div><div id="endS"></div><p id="endX"></p><p id="endB"></p>
+ <div id="endT"></div><div id="endS"></div><p id="endX"></p><p id="endB"></p><p id="endPl" class="note" aria-live="polite" hidden></p>
  <div id="codeBox" class="row" style="justify-content:center"><span class="code" id="endCode"></span><button class="btn alt sm" id="copy">Copy</button></div>
  <p id="endCls" class="note"></p>
  <div class="row wrow" id="endWorld" hidden><button class="btn sm" id="wPost">🌍 Post to the World board</button><button class="btn alt sm" id="wView">🌍 World</button></div>
@@ -2163,7 +2260,7 @@ function bestOf(g){ const b = P.best[`${g}|${cfg.lv}`] || {}; return {today: b.d
 function show(id){ document.body.classList.toggle("ingame", id === "scrGame"); if (id !== "scrGame"){ introHide(); lvSheetHide(); const sa = $("syncAsk"); if (sa) sa.hidden = true; } if (id !== "scrGame") { const g = $("scrGame"); if (g) g.classList.remove("judged"); } ["scrSetup","scrMenu","scrLv","scrGame","scrEnd","scrBoard","scrSync","scrLb","scrBuzz","scrOnb","scrProg","scrMic"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
 function setLevel(i){ cfg = {...cfg, ...SUBS[i], lv:i, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), restMode: diff() === "rests" ? "lots" : "normal"}; P.lv = i; psave(); }
 function menu(){
-  stopAll(); cancelAuto(); game = null; if (SUBS[P.lv] && cfg.lv !== P.lv) setLevel(P.lv);
+  stopAll(); cancelAuto(); game = null; try { if (window.BCP) BCP.sync(); } catch(_){} if (SUBS[P.lv] && cfg.lv !== P.lv) setLevel(P.lv);
   $("who").textContent = `${P.nick}${P.cls ? " · CLASS " + P.cls : ""}`;
   runBWire(); $("toLb").hidden = false; $("toLb").textContent = P.cls && P.cls.length >= 4 ? "🏆 Leaderboards" : "🏅 My bests";
   $("tiles").innerHTML = contTile() + Object.keys(GAMES).map(g => { const b = bestOf(g); return `<button class="tile" data-g="${g}"><b>${pixIcon(g)}${GAMES[g].n}</b><span>${GAMES[g].d}</span><i>TODAY ${b.today} · WEEK ${b.week} · BEST ${b.all}</i></button>`; }).join("");
@@ -2217,6 +2314,7 @@ function endGame(extra){
     .catch(() => { $("endCls").textContent = `Couldn't reach the class board. Give your teacher your nickname (${P.nick}) and this code for CLASS ${P.cls}.`; });
   const nx = nextSub(cfg.lv), eb = $("endLv"); if (eb){ const up = (G.goodMax || 0) >= 5 && nx !== cfg.lv && game !== "daily" && game !== "marathon"; eb.hidden = game === "daily"; eb.textContent = up ? `⬆ Try ${SUBS[nx].id} ${SUBS[nx].stage}` : `Level ${SUBS[cfg.lv].id} ▾`; eb.classList.toggle("alt", !up); eb.onclick = () => up ? (setLevel(nx), startGame(game)) : lvSheet("end"); }
   jingle(r.newAll || r.newDay ? "win" : "ding"); show("scrEnd"); cmpShow(game, S.lv, score); worldEnd(S);
+   try { if (window.BCP) BCP.award({game, diff: G.diff || "normal", score, acc: W.last ? W.last.acc : null, daily: game === "daily"}); } catch(_){}
 }
 
 /* ---------- SPEED RUN: tap the rhythm ---------- */
@@ -2369,7 +2467,8 @@ $("setGo").onclick = () => {
   /* typed nickname (Tyler 1 Dec: allowed, but only with the "It's NOT my real name" tick) */
   if ($("nickOwn").open && $("nickTyped").value.trim()){ const ty = cleanNick($("nickTyped").value); if (!ty.ok){ nickErr("⚠ " + ty.why); $("nickTyped").focus(); return; }
     if (!$("nickReal").checked){ nickErr("⚠ Tick “It's NOT my real name”, or tap a made-up name above."); return; } $("nick").value = ty.nick; }
-  const nk = cleanNick($("nick").value), cls = cleanCls($("cls").value);
+  if (window.BCP && BCP.active()) $("nick").value = BCP.name();
+   const nk = cleanNick($("nick").value), cls = cleanCls($("cls").value);
   if (!$("nick").value){ nickErr("⚠ Tap a nickname first (or 🎲 for new ones)."); return; } if (!nk.ok){ nickErr("⚠ " + nk.why); return; } nickErr(""); P.nick = nk.nick; P.cls = cls; psave(); ac(); jingle("start"); const q = new URLSearchParams(location.search); if (q.get("buzz")) buzzScreen(q.get("buzz")); else if (!P.onb && !q.get("g")) onboard(); else menu(); };
 
 function nickErr(m){ const e = $("nickErr"); e.textContent = m; e.hidden = !m; if (m) e.scrollIntoView({block:"nearest"}); }
@@ -2722,7 +2821,7 @@ function worldPick(after){ const d = worldSheet(), what = W.last ? `${GAMES[W.la
     <p class="wname" id="wName" aria-live="polite">${esc(worldName())}</p>
     <button class="btn alt" id="wRoll">🎲 Another name</button>${what ? `<p class="wwhat">${what}</p>` : ""}${worldNote}
     <div class="row lvbtns"><button class="btn" id="wOk">${after ? "Post it ▶" : "Use this name"}</button><button class="btn alt" id="wCancel">Cancel</button></div></div>`;
-  $("wRoll").onclick = () => { P.wname = worldNewName(); psave(); $("wName").textContent = P.wname; };
+  if (window.BCP && BCP.active() && $("wRoll")) $("wRoll").hidden = true; $("wRoll").onclick = () => { P.wname = worldNewName(); psave(); $("wName").textContent = P.wname; };
   $("wCancel").onclick = worldClose; $("wOk").onclick = () => { P.wok = 1; psave(); if (after) after(); else worldClose(); }; }
 async function worldPost(){ if (!W.last || W.posted) return; if (!P.wok) return worldPick(worldPost);
   const body = {day: W.last.day, game: W.last.game, lv: W.last.lv, nick_gen: worldName(), score: W.last.score, acc: W.last.acc, bpm: W.last.bpm, first: W.last.first, mode: W.last.mode, score_v: W.last.score_v};
@@ -2941,6 +3040,615 @@ const USE = (() => {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", draw); else draw();
   window.bcPwa = {draw, state: () => ({deferred: !!deferred, iosSafari, standalone: standalone()})};
 })();
+</script>
+<script>
+/* Bandcade player sprite: original 48x48 8-bit character, drawn in code (no image files).
+   draw(ctx, look, t) paints one frame. look = {skin, hairStyle, hairCol, top, inst, tier, head, face, back, jacket, bg}
+   t = animation tick (sparkles on legendary). Brand palette only. */
+const BCSP = (() => {
+  const DK = '#181A22', CREAM = '#FFF6E4', GOLD = '#FFC42E', GOLDD = '#C98A12', GOLDL = '#FFE9A0',
+        CORAL = '#F06E5A', CORALD = '#B8483A', BLUE = '#4F8FE8', BLUED = '#2F5FB0', WHITE = '#FFFFFF';
+  const SKINS = ['#FCDCC4', '#F1C27D', '#E0A877', '#C68642', '#8D5524', '#5C3A1E'];
+  const HAIRS = { brown: '#4A3122', black: '#1F1B1E', blonde: '#E8C15A', red: '#B5532E', blue: '#4F8FE8', coral: '#F06E5A' };
+  const TOPS = { gold: '#FFC42E', blue: '#4F8FE8', green: '#4E9F6A', coral: '#F06E5A', purple: '#8A6BE0' };
+
+  function shade(hex, f) { // f<1 darker, f>1 lighter
+    const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    if (f < 1) { r *= f; g *= f; b *= f; } else { r += (255 - r) * (f - 1); g += (255 - g) * (f - 1); b += (255 - b) * (f - 1); }
+    return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  }
+
+  let C = null;
+  const R = (x, y, w, h, c) => { C.fillStyle = c; C.fillRect(x, y, w, h); };
+  const P = (x, y, c) => R(x, y, 1, 1, c);
+  function box(x, y, w, h, fill, ol = DK) { // rounded pixel box with 1 px outline
+    R(x + 1, y, w - 2, 1, ol); R(x + 1, y + h - 1, w - 2, 1, ol); R(x, y + 1, 1, h - 2, ol); R(x + w - 1, y + 1, 1, h - 2, ol);
+    R(x + 1, y + 1, w - 2, h - 2, fill);
+  }
+  function line(x0, y0, x1, y1, fn) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) fn(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n)); }
+  function arm(sx, sy, hx, hy, col) { // thick sleeve from shoulder to hand
+    line(sx, sy, hx, hy, (x, y) => R(x - 2, y - 2, 5, 5, DK));
+    line(sx, sy, hx, hy, (x, y) => R(x - 1, y - 1, 3, 3, col));
+  }
+  const hand = (x, y, skin) => { box(x - 2, y - 2, 5, 5, skin); const d = shade(skin, .72); P(x - 1, y - 1, d); P(x + 1, y - 1, d); R(x - 1, y + 1, 3, 1, shade(skin, .86)); P(x, y - 2, shade(skin, 1.12)); };   // knuckles + a lit fingertip
+  // bell flaring upward: rim row at y0 (width rimW) narrowing to tubeW over fh rows, centred on cx
+  function bellUp(cx, y0, rimW, tubeW, fh, p) {
+    for (let i = 0; i < fh; i++) { const k = Math.pow(i / (fh - 1), .55), w = Math.round(rimW - (rimW - tubeW) * k); R(Math.round(cx - w / 2) - 1, y0 + i, w + 2, 1, DK); }
+    R(Math.round(cx - rimW / 2), y0 - 1, rimW, 1, DK);
+    for (let i = 0; i < fh; i++) { const k = Math.pow(i / (fh - 1), .55), w = Math.round(rimW - (rimW - tubeW) * k), x = Math.round(cx - w / 2);
+      R(x, y0 + i, w, 1, p.b); P(x, y0 + i, p.l); P(x + 1, y0 + i, p.l); R(x + w - 2, y0 + i, 2, 1, p.d); }
+    const x = Math.round(cx - rimW / 2); R(x, y0, rimW, 1, p.l); R(x + 2, y0 + 1, rimW - 4, 2, shade(p.d, .55));   // rim + dark opening
+  }
+  // bell flaring to the viewer's left: rim column at x0 (height rimH) narrowing to tubeH over fw columns, centred on cy
+  function bellLeft(x0, cy, rimH, tubeH, fw, p) {
+    for (let i = 0; i < fw; i++) { const k = Math.pow(i / (fw - 1), .55), h = Math.round(rimH - (rimH - tubeH) * k); R(x0 + i, Math.round(cy - h / 2) - 1, 1, h + 2, DK); }
+    R(x0 - 1, Math.round(cy - rimH / 2), 1, rimH, DK);
+    for (let i = 0; i < fw; i++) { const k = Math.pow(i / (fw - 1), .55), h = Math.round(rimH - (rimH - tubeH) * k), y = Math.round(cy - h / 2);
+      R(x0 + i, y, 1, h, p.b); P(x0 + i, y, p.l); P(x0 + i, y + h - 1, p.d); }
+    const y = Math.round(cy - rimH / 2); R(x0, y, 1, rimH, p.l); R(x0 + 1, y + 2, 1, rimH - 4, shade(p.d, .55));
+  }
+
+  // conical tube (rows), outline + 3-tone shading; bottom (cx0,y0,w0) to top (cx1,y1,w1)
+  function cone(cx0, y0, w0, cx1, y1, w1, p) {
+    const n = y0 - y1; for (let i = 0; i <= n; i++) { const k = i / n, cx = cx0 + (cx1 - cx0) * k, w = Math.round(w0 + (w1 - w0) * k), x = Math.round(cx - w / 2), y = y0 - i; R(x - 1, y, w + 2, 1, DK); }
+    for (let i = 0; i <= n; i++) { const k = i / n, cx = cx0 + (cx1 - cx0) * k, w = Math.round(w0 + (w1 - w0) * k), x = Math.round(cx - w / 2), y = y0 - i;
+      R(x, y, w, 1, p.b); R(x, y, Math.max(1, Math.round(w * .22)), 1, p.l); R(x + w - Math.max(1, Math.round(w * .2)), y, Math.max(1, Math.round(w * .2)), 1, p.d); P(x + Math.round(w * .38), y, shade(p.l, 1.15)); }
+  }
+  // bell seen from the front-top: an ellipse rim with the dark opening
+  function bellRim(cx, cy, rx, ry, p) {
+    C.fillStyle = DK; C.beginPath(); C.ellipse(cx, cy, rx + 1, ry + 1, 0, 0, 7); C.fill();
+    C.fillStyle = p.l; C.beginPath(); C.ellipse(cx, cy, rx, ry, 0, 0, 7); C.fill();
+    C.fillStyle = shade(p.d, .45); C.beginPath(); C.ellipse(cx, cy + .5, rx - 1.6, ry - 1, 0, 0, 7); C.fill();
+    C.fillStyle = p.d; C.beginPath(); C.ellipse(cx + rx * .35, cy + .8, rx * .45, ry * .45, 0, 0, 7); C.fill();
+  }
+  // a thin tube between points (outline + colour + highlight)
+  function tube(pts, p) { for (let i = 1; i < pts.length; i++) line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], (x, y) => R(x - 1, y - 1, 3, 3, DK));
+    for (let i = 1; i < pts.length; i++) line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], (x, y) => P(x, y, p.b)); }
+
+  /* ---------- tier palettes ---------- */
+  function tierPal(kind, tier) {
+    const T = {
+      brass: [
+        { b: '#CDAA5C', d: '#94763A', l: '#E2C98A', k: '#B9BEC9' },            // student: plain lacquer
+        { b: '#E6BC4C', d: '#A57D22', l: '#FFE08A', k: '#D9DDE5' },            // step-up
+        { b: GOLD, d: GOLDD, l: GOLDL, k: '#FFF6C8', eng: true },               // pro: gold lacquer + engraving
+        { b: '#FFD54A', d: '#D08A14', l: WHITE, k: CORAL, eng: true, gem: true } // legendary
+      ],
+      silver: [
+        { b: '#BFC4CF', d: '#7E8494', l: '#E3E6EC', k: '#9AA0AE' },
+        { b: '#D6DAE2', d: '#8C92A2', l: WHITE, k: '#A9AFBC' },
+        { b: '#D6DAE2', d: '#8C92A2', l: WHITE, k: GOLD, eng: true },
+        { b: '#FFD54A', d: '#D08A14', l: WHITE, k: CORAL, eng: true, gem: true }
+      ],
+      wood: [
+        { b: '#3A3D48', d: '#24262E', l: '#6A6E7E', k: '#D6DAE2' },            // student: black plastic
+        { b: '#3A2626', d: '#241616', l: '#5A3B36', k: '#D6DAE2' },            // step-up: wood
+        { b: '#3A2626', d: '#241616', l: '#6A463E', k: GOLD, eng: true },      // pro: wood + gold keys
+        { b: '#2A1E3A', d: '#171022', l: '#5B4A80', k: '#FFD54A', eng: true, gem: true }
+      ],
+      drum: [
+        { b: '#E8E2D5', d: '#B5AE9F', l: WHITE, k: '#BFC4CF' },
+        { b: BLUE, d: BLUED, l: '#9CC2F5', k: '#D6DAE2' },
+        { b: CORAL, d: CORALD, l: '#FFB0A2', k: GOLD, eng: true },
+        { b: '#FFD54A', d: '#D08A14', l: WHITE, k: CORAL, eng: true, gem: true }
+      ]
+    };
+    return T[kind][tier];
+  }
+
+  /* ---------- instruments: back() before the body, front() after the arms, hands = [right(viewer-left), left(viewer-right)] ---------- */
+  const INST = {
+    flute: { kind: 'silver', hands: [[8, 24], [18, 24]],
+      front(p) { // held to the player's right (viewer's left), across the mouth
+        R(1, 20, 28, 4, DK); R(2, 21, 26, 2, p.b); R(2, 21, 26, 1, p.l); R(2, 22, 26, 1, p.d === p.b ? p.b : p.b);
+        R(2, 22, 26, 1, shade(p.b, .85));
+        R(26, 20, 3, 4, DK); R(27, 21, 1, 2, p.d);                       // crown end cap
+        R(22, 19, 4, 2, DK); R(23, 20, 2, 1, p.l);                       // lip plate
+        for (let x = 4; x <= 18; x += 3) { P(x, 21, p.k); P(x + 1, 21, p.k); }    // key cups
+        if (p.eng) { R(21, 21, 1, 2, p.k); R(14, 21, 1, 2, p.k); }       // rings
+        if (p.gem) P(24, 21, CORAL);
+      } },
+    clarinet: { kind: 'wood', hands: [[21, 36], [27, 29]],
+      front(p) {
+        R(23, 21, 3, 4, DK); P(24, 22, '#111'); P(24, 23, '#111');        // mouthpiece + ligature
+        R(21, 24, 7, 16, DK); R(22, 25, 5, 14, p.b); R(22, 25, 1, 14, p.l); R(26, 25, 1, 14, p.d);
+        R(21, 26, 7, 1, p.k); R(21, 32, 7, 1, p.k);                       // barrel + tenon rings
+        // bell flare
+        R(21, 39, 7, 2, DK); R(20, 41, 9, 2, DK); R(19, 43, 11, 2, DK);
+        R(22, 39, 5, 2, p.b); R(21, 41, 7, 2, p.b); R(20, 43, 9, 1, p.b); R(21, 41, 1, 2, p.l);
+        if (p.eng) R(20, 44, 9, 1, p.k); else R(20, 44, 9, 1, p.d);
+        for (const y of [28, 30, 34, 36]) { P(24, y, CREAM); P(25, y, p.k); }  // tone holes + keys
+        R(26, 27, 1, 10, p.k);                                            // key rods
+        if (p.gem) P(24, 42, CORAL);
+      } },
+    trumpet: { kind: 'brass', hands: [[14, 19], [11, 27]],
+      front(p) {
+        // leadpipe from the mouth to the viewer's left
+        R(6, 20, 19, 4, DK); R(7, 21, 18, 2, p.b); R(7, 21, 18, 1, p.l);
+        P(24, 21, '#888'); P(24, 22, '#888');                             // mouthpiece
+        // tuning slide loop
+        R(7, 25, 14, 4, DK); R(8, 26, 12, 2, p.b); R(8, 26, 12, 1, p.l); R(19, 23, 2, 3, DK); R(7, 23, 2, 3, DK);
+        // valve casing + 3 valve buttons
+        R(11, 19, 9, 8, DK); R(12, 20, 7, 6, p.d); R(12, 20, 1, 6, p.b); R(15, 20, 1, 6, p.b); R(18, 20, 1, 6, p.b);
+        for (const x of [12, 15, 18]) { R(x - 1, 16, 3, 4, DK); P(x, 17, p.k); P(x, 18, shade(p.k, .8)); }
+        // bell flare (facing the viewer's left)
+        bellLeft(1, 22, 13, 2, 9, p);
+        if (p.eng) { P(5, 19, GOLDL); P(5, 25, GOLDL); }
+        if (p.gem) P(15, 23, CORAL);
+      } },
+    trombone: { kind: 'brass', hands: [[10, 25], [27, 22]],
+      back(p) { // bell over the player's left shoulder (viewer's right), behind the head
+        R(29, 17, 8, 4, DK); R(30, 18, 7, 2, p.b);
+        // bell faces the viewer: a round flare
+        for (let a = 0; a < 360; a += 3) { const r = a * Math.PI / 180; R(Math.round(40 + 6 * Math.cos(r)) - 1, Math.round(17 + 7 * Math.sin(r)) - 1, 3, 3, DK); }
+        C.fillStyle = p.b; C.beginPath(); C.ellipse(40.5, 17.5, 6, 7, 0, 0, 7); C.fill();
+        C.fillStyle = shade(p.d, .55); C.beginPath(); C.ellipse(40.5, 17.5, 3.4, 4.2, 0, 0, 7); C.fill();
+        R(35, 13, 1, 8, p.l); R(36, 11, 1, 3, p.l);
+        if (p.eng) { P(44, 13, GOLDL); P(45, 18, GOLDL); }
+      },
+      front(p) { // the slide reaches forward to the viewer's left
+        R(1, 19, 24, 3, DK); R(1, 23, 24, 3, DK); R(0, 19, 3, 7, DK);
+        R(2, 20, 22, 1, p.b); R(2, 24, 22, 1, p.b); R(1, 20, 1, 5, p.b);
+        R(9, 19, 3, 7, DK); R(10, 20, 1, 5, p.k);                         // slide brace
+        R(22, 20, 3, 6, DK); R(23, 21, 1, 4, p.d);                        // inner slide stocking
+        P(25, 22, '#888');
+        if (p.gem) P(10, 22, CORAL);
+      } },
+    horn: { kind: 'brass', hands: [[7, 37], [19, 27]],
+      back(p) {},
+      front(p) { // coil in front of the body, bell low on the viewer's left (player's right hand inside)
+        // leadpipe from the mouth down to the valves
+        line(24, 23, 20, 27, (x, y) => R(x - 1, y - 1, 3, 3, DK)); line(24, 23, 20, 27, (x, y) => P(x, y, p.b));
+        // coil ring
+        for (let a = 0; a < 360; a += 4) { const r = a * Math.PI / 180;
+          R(Math.round(15 + 8 * Math.cos(r)) - 1, Math.round(33 + 7 * Math.sin(r)) - 1, 3, 3, DK); }
+        for (let a = 0; a < 360; a += 4) { const r = a * Math.PI / 180;
+          P(Math.round(15 + 8 * Math.cos(r)), Math.round(33 + 7 * Math.sin(r)), p.b); }
+        for (let a = 0; a < 360; a += 6) { const r = a * Math.PI / 180;
+          P(Math.round(15 + 5 * Math.cos(r)), Math.round(33 + 4 * Math.sin(r)), p.d); }
+        // rotary valves (left hand)
+        R(16, 25, 7, 5, DK); R(17, 26, 5, 3, p.d); P(18, 27, p.k); P(20, 27, p.k);
+        // bell
+        R(1, 34, 9, 10, DK); R(2, 35, 7, 8, p.b); R(2, 36, 2, 6, p.l); R(5, 37, 3, 4, p.d);
+        if (p.eng) { P(15, 26, p.l); P(9, 31, p.l); }
+        if (p.gem) P(19, 28, CORAL);
+      } },
+    euphonium: { kind: 'brass', hands: [[27, 31], [39, 31]],
+      front(p) { // held in front, bell up over the player's left shoulder: a cone that flares, not a column
+        tube([[24, 22], [28, 24], [31, 26]], p);                                   // mouthpipe to the valves
+        tube([[30, 42], [24, 42], [22, 38], [24, 34], [29, 34]], p);              // tubing loop on the viewer's left
+        cone(35, 42, 5, 36, 21, 7, p);                                             // conical body
+        cone(36, 21, 7, 37, 9, 15, p);                                             // flare
+        bellRim(37, 8, 8, 3, p);                                                   // bell rim from the front
+        R(27, 41, 13, 5, DK); R(28, 42, 11, 3, p.b); R(28, 42, 11, 1, p.l); R(28, 44, 11, 1, p.d);   // bottom bow
+        R(25, 28, 9, 9, DK); R(26, 29, 7, 7, p.d); for (const x of [26, 28, 30, 32]) R(x, 29, 1, 7, p.b);  // valve block
+        for (const x of [27, 29, 31]) { R(x - 1, 25, 3, 4, DK); P(x, 26, p.k); P(x, 27, shade(p.k, .8)); }  // 3 valve caps
+        if (p.eng) { P(35, 16, GOLDL); P(34, 33, GOLDL); P(38, 13, GOLDL); }
+        if (p.gem) { P(35, 30, CORAL); P(36, 37, BLUE); }
+      } },
+    tuba: { kind: 'brass', hands: [[25, 32], [41, 28]],
+      front(p) { // big cone from the lap up to a wide bell over the player's left shoulder + its tubing, so it never reads as a column
+        tube([[24, 22], [27, 26], [27, 29]], p);                                   // mouthpipe
+        tube([[33, 45], [23, 45], [20, 41], [21, 36], [24, 34]], p);              // big branch loop on the viewer's left
+        tube([[44, 30], [46, 30], [46, 38], [44, 38]], p);                        // main tuning slide on the right
+        cone(37, 44, 6, 39, 24, 9, p);                                            // conical body
+        cone(39, 24, 9, 40, 7, 20, p);                                            // flare
+        bellRim(40, 5, 8, 3, p);                                                   // bell rim from the front
+        R(25, 42, 20, 6, DK); R(26, 43, 18, 4, p.b); R(26, 43, 18, 1, p.l); R(26, 46, 18, 1, p.d);   // bottom bow on the lap
+        R(21, 29, 12, 11, DK); R(22, 30, 10, 9, p.d); for (const x of [22, 24, 26, 28, 30]) R(x, 30, 1, 9, p.b);  // valve block
+        for (const x of [23, 25, 27, 29]) { R(x - 1, 26, 3, 4, DK); P(x, 27, p.k); P(x, 28, shade(p.k, .8)); }   // 4 valve caps
+        if (p.eng) { P(36, 30, GOLDL); P(38, 14, GOLDL); P(41, 18, GOLDL); }
+        if (p.gem) { P(38, 27, CORAL); P(38, 36, BLUE); }
+      } },
+    percussion: { kind: 'drum', hands: [[13, 30], [35, 30]],
+      front(p) { // snare at the waist, two sticks
+        R(13, 33, 23, 11, DK);
+        R(14, 34, 21, 2, CREAM);                                           // head
+        R(14, 36, 21, 6, p.b); R(14, 36, 21, 1, p.l); R(14, 41, 21, 1, p.d); // shell
+        R(13, 36, 23, 1, p.k === CORAL ? GOLD : '#9AA0AE'); R(13, 42, 23, 1, p.k === CORAL ? GOLD : '#9AA0AE');  // rims
+        for (const x of [16, 21, 26, 31]) { R(x, 37, 2, 4, p.k); }        // lugs
+        if (p.eng) { P(19, 39, p.l); P(29, 39, p.l); }
+        if (p.gem) { P(24, 39, CORAL); }
+        const st = p.gem ? GOLD : '#D9A066';
+        line(10, 26, 21, 34, (x, y) => R(x, y, 2, 1, DK)); line(10, 26, 21, 33, (x, y) => P(x, y, st));
+        line(38, 26, 27, 34, (x, y) => R(x - 1, y, 2, 1, DK)); line(38, 26, 27, 33, (x, y) => P(x, y, st));
+      } }
+  };
+
+  /* ---------- backgrounds ---------- */
+  const BG = {
+    bandroom(t) { R(0, 0, 48, 48, '#2A2D3A'); R(0, 37, 48, 11, '#4A3628'); for (let x = 0; x < 48; x += 6) R(x, 37, 1, 11, '#3E2D21');
+      for (let i = 0; i < 5; i++) R(3, 6 + i * 2, 42, 1, '#3A3E4F');     // staff on the whiteboard
+      R(8, 6, 1, 9, '#3A3E4F'); R(38, 4, 6, 9, '#3A3E4F'); },             // bar line + clock
+    practice(t) { R(0, 0, 48, 48, '#233040'); for (let y = 0; y < 37; y += 4) for (let x = (y / 4) % 2 * 4; x < 48; x += 8) R(x, y, 4, 4, '#283648');
+      R(0, 37, 48, 11, '#30333F'); R(2, 22, 6, 15, '#1D2330'); R(4, 18, 2, 4, '#1D2330'); },   // acoustic panels + stand
+    stage(t) { R(0, 0, 48, 48, '#1A1420'); R(0, 0, 9, 40, '#8E2F2A'); R(39, 0, 9, 40, '#8E2F2A'); for (let x = 1; x < 9; x += 3) { R(x, 0, 1, 40, '#6E221E'); R(39 + x, 0, 1, 40, '#6E221E'); }
+      R(0, 0, 48, 4, '#6E221E'); C.globalAlpha = .18; C.fillStyle = CREAM; C.beginPath(); C.moveTo(20, 0); C.lineTo(28, 0); C.lineTo(38, 44); C.lineTo(10, 44); C.fill(); C.globalAlpha = 1;
+      R(0, 40, 48, 8, '#5A3E2A'); R(0, 40, 48, 1, '#7A5638'); },
+    stadium(t) { R(0, 0, 48, 48, '#141B33'); for (const [x, y] of [[6, 4], [15, 9], [40, 6], [30, 3], [44, 14]]) P(x, y, CREAM);
+      for (const x of [3, 41]) { R(x + 1, 6, 1, 26, '#59607A'); R(x - 1, 4, 5, 3, DK); for (let i = 0; i < 4; i++) P(x + i, 5, (t + i) % 6 ? GOLD : GOLDL); }
+      R(0, 32, 48, 16, '#2F7A45'); for (let x = 0; x < 48; x += 8) R(x, 32, 1, 16, '#3E9157'); R(0, 32, 48, 1, CREAM); },
+    arcade(t) { R(0, 0, 48, 48, '#1C1236'); R(16, 8, 16, 8, CORAL); R(18, 6, 12, 2, GOLD); R(16, 11, 16, 1, '#1C1236'); R(16, 14, 16, 1, '#1C1236');
+      R(0, 18, 48, 30, '#140C28'); for (let y = 18, s = 1; y < 48; y += s, s++) R(0, y, 48, 1, '#8A3FD0');
+      for (let i = -6; i <= 6; i++) line(24 + i * 2, 18, 24 + i * 9, 47, (x, y) => P(x, y, '#8A3FD0')); }
+  };
+
+  /* ---------- hair ---------- */
+  function hair(style, col) {
+    const d = shade(col, .7);
+    if (style === 'short') { box(15, 7, 18, 8, col); R(16, 14, 3, 4, col); R(29, 14, 3, 4, col); R(15, 14, 1, 4, DK); R(32, 14, 1, 4, DK); R(19, 14, 6, 1, col); P(19, 15, col); R(17, 9, 10, 1, shade(col, 1.25)); R(20, 11, 1, 3, d); R(26, 10, 1, 3, d); P(28, 9, shade(col, 1.25)); }
+    if (style === 'spiky') { box(15, 8, 18, 7, col); for (const x of [16, 20, 24, 28]) { R(x, 5, 3, 3, DK); R(x + 1, 6, 1, 2, col); } R(16, 14, 2, 3, col); R(30, 14, 2, 3, col); R(20, 14, 4, 2, col); R(17, 10, 8, 1, shade(col, 1.25)); }
+    if (style === 'long') { box(14, 7, 20, 9, col); R(14, 15, 4, 14, DK); R(15, 15, 2, 13, col); R(30, 15, 4, 14, DK); R(31, 15, 2, 13, col); R(17, 9, 10, 1, shade(col, 1.25)); R(22, 14, 7, 1, d); }
+    if (style === 'puffs') { box(11, 4, 8, 8, col); box(29, 4, 8, 8, col); box(15, 8, 18, 6, col); R(12, 6, 3, 1, shade(col, 1.25)); R(30, 6, 3, 1, shade(col, 1.25)); }
+    if (style === 'curly') { for (const [x, y] of [[14, 9], [18, 6], [23, 5], [28, 6], [31, 9], [14, 13], [31, 13]]) box(x, y, 6, 6, col); R(17, 9, 14, 5, col); for (const [x, y] of [[16, 8], [21, 7], [26, 8], [30, 11]]) P(x, y, shade(col, 1.3)); }
+  }
+
+  /* ---------- the whole character ---------- */
+  function draw(ctx, L, t = 0) {
+    C = ctx; ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, 48, 48);
+    (BG[L.bg] || BG.bandroom)(t);
+    const skin = SKINS[L.skin] || SKINS[0], sk2 = shade(skin, .82);
+    const top = L.jacket ? (L.jacketCol || '#2F3E8C') : (TOPS[L.top] || GOLD), top2 = shade(top, .75);
+    const inst = INST[L.inst] || INST.trumpet, pal = tierPal(inst.kind, L.tier || 0);
+    // cape (behind everything)
+    if (L.back === 'cape') { for (let y = 26; y < 45; y++) { const s = Math.floor((y - 26) / 3); R(12 - s, y, 24 + 2 * s, 1, DK); R(13 - s, y, 22 + 2 * s, 1, y > 42 ? CORALD : CORAL); } }
+    // long hair behind the body
+    if (L.hairStyle === 'long') { R(14, 22, 4, 8, DK); R(15, 22, 2, 7, HAIRS[L.hairCol] || HAIRS.brown); R(30, 22, 4, 8, DK); R(31, 22, 2, 7, HAIRS[L.hairCol] || HAIRS.brown); }
+    if (inst.back) inst.back(pal);
+    // legs + shoes
+    const pants = L.jacket ? '#1F2440' : '#2B3350';
+    box(17, 37, 7, 9, pants); box(24, 37, 7, 9, pants);
+    if (L.jacket) { R(19, 38, 1, 7, GOLD); R(28, 38, 1, 7, GOLD); }
+    box(15, 43, 9, 5, '#20232C'); box(24, 43, 9, 5, '#20232C'); R(16, 44, 3, 1, '#4A4F60'); R(25, 44, 3, 1, '#4A4F60');
+    R(16, 46, 7, 1, '#6A6F80'); R(25, 46, 7, 1, '#6A6F80'); P(19, 44, CREAM); P(28, 44, CREAM);   // soles + laces
+    // torso
+    box(15, 25, 18, 14, top); R(30, 26, 2, 12, top2);
+    if (L.jacket) { R(20, 25, 8, 2, GOLD); for (const y of [28, 31, 34]) { P(22, y, GOLD); P(25, y, GOLD); } R(15, 25, 4, 2, GOLD); R(29, 25, 4, 2, GOLD); R(16, 36, 16, 1, GOLD); }
+    else { R(20, 25, 8, 1, DK); R(21, 26, 6, 1, sk2); P(20, 26, DK); P(27, 26, DK); P(21, 27, DK); P(26, 27, DK);   // collar
+      box(17, 29, 5, 4, top2); R(18, 30, 3, 1, shade(top, 1.15)); R(15, 36, 18, 2, '#2A2230'); P(23, 36, GOLD); P(24, 36, GOLD); }   // pocket + belt
+    // neck + head
+    R(21, 24, 6, 2, sk2);
+    box(14, 15, 3, 5, skin); box(31, 15, 3, 5, skin);                     // ears
+    box(16, 10, 16, 15, skin); R(30, 12, 1, 11, sk2); R(17, 23, 14, 1, sk2);
+    // face
+    const hcD = shade(HAIRS[L.hairCol] || HAIRS.brown, .75);
+    R(18, 15, 4, 1, hcD); R(26, 15, 4, 1, hcD);                                     // eyebrows
+    R(18, 17, 4, 3, WHITE); R(26, 17, 4, 3, WHITE);                                 // eye whites
+    R(19, 17, 2, 3, DK); R(27, 17, 2, 3, DK); P(20, 17, WHITE); P(28, 17, WHITE);   // pupils + shine
+    R(18, 20, 4, 1, sk2); R(26, 20, 4, 1, sk2);                                     // lower lids
+    R(23, 19, 2, 2, sk2); P(23, 19, shade(skin, 1.08));                             // nose
+    R(17, 21, 2, 1, '#EE9A8A'); R(29, 21, 2, 1, '#EE9A8A');                         // cheeks
+    P(15, 17, sk2); P(32, 17, sk2);                                                 // inner ears
+    if (!['flute', 'trumpet', 'trombone', 'clarinet', 'horn', 'euphonium', 'tuba'].includes(L.inst)) { P(21, 21, DK); R(22, 22, 4, 1, DK); P(26, 21, DK); R(22, 23, 4, 1, '#C0485A'); }   // smile
+    else { R(22, 22, 4, 1, shade(skin, .55)); P(21, 22, sk2); P(26, 22, sk2); }        // lips set on the mouthpiece
+    R(18, 24, 12, 1, sk2);                                                          // chin shadow                            // lips on the mouthpiece
+    // hair + headwear
+    const hc = HAIRS[L.hairCol] || HAIRS.brown;
+    if (L.head !== 'shako' && L.head !== 'beanie') hair(L.hairStyle || 'short', hc);
+    else R(16, 13, 16, 2, hc);
+    if (L.face === 'shades') { box(18, 16, 6, 4, DK, DK); box(25, 16, 6, 4, DK, DK); R(23, 17, 3, 1, DK); P(19, 17, '#7FA7E8'); P(26, 17, '#7FA7E8'); R(15, 17, 3, 1, DK); R(30, 17, 3, 1, DK); }
+    if (L.head === 'headphones') { R(15, 6, 18, 2, DK); R(16, 7, 16, 1, CORAL); R(13, 8, 3, 6, DK); R(32, 8, 3, 6, DK); box(11, 13, 6, 8, CORAL); box(31, 13, 6, 8, CORAL); R(12, 15, 1, 4, '#FFB0A2'); R(32, 15, 1, 4, '#FFB0A2'); }
+    if (L.head === 'beanie') { box(15, 5, 18, 10, BLUE); R(16, 6, 6, 1, '#9CC2F5'); R(15, 11, 18, 4, DK); R(16, 12, 16, 2, BLUED); for (let x = 17; x < 32; x += 2) P(x, 12, BLUE); box(21, 1, 6, 5, CREAM); }
+
+    if (L.head === 'shako') { box(17, 2, 14, 10, '#2F3E8C'); R(18, 3, 3, 8, '#4757A8'); R(17, 8, 14, 2, GOLD); box(22, 3, 4, 4, GOLD); P(23, 4, GOLDL);
+      R(16, 11, 16, 2, DK); R(23, 0, 2, 3, DK); P(23, 0, CREAM); P(24, 0, CORAL); R(21, 0, 1, 2, CORAL); R(26, 0, 1, 2, CORAL); box(20, -2, 8, 5, CORAL); R(22, 0, 4, 1, CREAM); }
+    // arms, instrument, hands
+    const [hr, hl] = inst.hands;
+    const sleeve = top;
+    arm(16, 28, hr[0], hr[1], sleeve); arm(31, 28, hl[0], hl[1], sleeve);
+    if (L.jacket) { P(hr[0], hr[1] + 2, GOLD); P(hl[0], hl[1] + 2, GOLD); }
+    inst.front(pal);
+    hand(hr[0], hr[1], skin); hand(hl[0], hl[1], skin);
+    if (L.head === 'bow') { box(9, 5, 6, 6, CORAL); box(16, 5, 6, 6, CORAL); box(14, 6, 3, 4, CORALD); R(10, 7, 2, 1, '#FFB0A2'); R(17, 7, 2, 1, '#FFB0A2'); P(13, 11, CORAL); P(17, 11, CORAL); }   // drawn last + on the viewer's left: never behind a bell
+    // legendary sparkle
+    if (pal.gem) { const pts = [[4, 8], [42, 18], [8, 40], [44, 38], [38, 4], [2, 26]]; for (let i = 0; i < pts.length; i++) { if ((t + i) % 3 === 0) { const [x, y] = pts[i]; P(x, y, WHITE); P(x - 1, y, GOLD); P(x + 1, y, GOLD); P(x, y - 1, GOLD); P(x, y + 1, GOLD); } } }
+  }
+
+  /* ---------- 12x12 badge icons ---------- */
+  const BADGE = {
+    first(c) { C = c; R(0, 0, 12, 12, '#2B2F3B'); R(6, 2, 1, 7, CREAM); R(7, 2, 2, 1, CREAM); R(8, 3, 1, 2, CREAM); box(3, 7, 4, 3, GOLD); },               // a note
+    hat(c) { C = c; R(0, 0, 12, 12, '#2B2F3B'); for (const x of [2, 5, 8]) R(x, 3, 2, 6, GOLD); R(1, 9, 10, 1, CREAM); },                                  // 3 bars
+    rest(c) { C = c; R(0, 0, 12, 12, '#2B2F3B'); P(5, 2, CREAM); P(6, 3, CREAM); P(6, 4, CREAM); P(5, 5, CREAM); P(4, 6, CREAM); P(5, 7, CREAM); P(6, 8, CREAM); P(5, 9, CREAM); P(4, 10, CREAM); R(4, 4, 1, 1, CREAM); },   // quarter rest
+    expert(c) { C = c; R(0, 0, 12, 12, '#2B2F3B'); R(5, 1, 2, 10, CORAL); R(1, 5, 10, 2, CORAL); P(5, 1, GOLD); P(6, 10, GOLD); },
+    ten(c) { C = c; R(0, 0, 12, 12, '#2B2F3B'); box(1, 2, 10, 8, GOLD); R(3, 4, 1, 4, DK); R(5, 4, 4, 1, DK); R(5, 7, 4, 1, DK); R(5, 4, 1, 4, DK); R(8, 4, 1, 4, DK); },  // "10"
+    daily(c) { C = c; R(0, 0, 12, 12, '#2B2F3B'); box(2, 2, 8, 8, CREAM); R(2, 2, 8, 3, CORAL); P(4, 7, DK); P(6, 7, DK); P(8, 7, DK); }
+  };
+
+  return { draw, SKINS, HAIRS, TOPS, INST, BG, BADGE, shade };
+})();
+if (typeof module !== 'undefined') module.exports = BCSP;
+
+</script>
+<script>
+/* ===== BANDCADE PLAYER (Practice d45, 3 Dec; Tyler's review answers c1-c6 + note B1) =====
+   Device-only player profile (option A): a generated name, a 4-digit PIN kept ONLY as a salted PBKDF2-SHA256 hash,
+   an original 48x48 8-bit player (SP from sprite.js), earn-only points from finished Practice games.
+   - c1: everything stays in this browser (localStorage "bandcade-player-v1"); nothing is sent anywhere by this module.
+   - c3: fixed unlock path, something new every 2-3 sessions (110-160 pts per step; a session earns 40-60).
+   - c4: only the first 4 finished sessions a day earn points.
+   - c6: the player's name is the class-board name (JazzyTuba427) and the World-board name (Jazzy Tuba 427); the avatar is shown
+     next to the player's own row on the class board and the World board on this device.
+   No money, no random rewards, nothing to buy. Never claims COPPA/FERPA compliance. Rule 74: no emoji; rule 75: caps spaced. */
+(function(){
+  "use strict";
+  const KEY = "bandcade-player-v1", SKEY = "bandcade-player-open";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- names: World-board word lists, so ONE name works on both boards ---------- */
+  const W_ADJ = (typeof WORLD_ADJ !== "undefined" && WORLD_ADJ) || ["Rapid","Cosmic","Sunny","Brave","Mighty","Jolly","Lucky","Swift","Bright","Gold","Silver","Super","Happy","Clever","Zippy","Groovy","Sparkly","Shiny","Speedy","Stellar","Epic","Rocket","Thunder","Pixel","Disco","Electric","Galactic","Mega","Hyper","Steady","Cheerful","Dazzling","Fearless","Glowing","Jazzy","Lively","Merry","Nimble","Noble","Peppy","Plucky","Radiant","Snappy","Breezy","Starry","Rainbow","Crystal","Comet","Arcade","Retro","Laser","Bold"];
+  const W_INST = (typeof WORLD_INST !== "undefined" && WORLD_INST) || ["Flute","Piccolo","Oboe","Clarinet","Bassoon","Saxophone","Trumpet","Cornet","Trombone","Euphonium","Tuba","Snare","Timpani","Marimba","Xylophone","Bells","Triangle","Vibraphone","Tambourine"];
+  const BADW = [143, 187, 420, 666, 911];
+  const numOk = k => k >= 100 && k <= 999 && !BADW.includes(k) && !/13|67|69|88/.test(String(k));
+  const PAIRS = W_ADJ.flatMap(a => W_INST.map(i => [a, i])).filter(([a, i]) => (a + i).length <= 11);
+  function newName(taken){ for (let t = 0; t < 300; t++){ const [a, i] = PAIRS[Math.floor(Math.random() * PAIRS.length)]; let k; do { k = 100 + Math.floor(Math.random() * 900); } while (!numOk(k));
+      const n = {adj: a, inst: i, num: k}; if (!taken.includes(cls(n))) return n; } return {adj: "Brave", inst: "Tuba", num: 100 + Date.now() % 800}; }
+  const cls = n => n.adj + n.inst + n.num;            /* class board: one word, <= 14 */
+  const world = n => `${n.adj} ${n.inst} ${n.num}`;   /* World board format */
+
+  /* ---------- unlock track (fixed order, earn-only) ---------- */
+  const INSTS = [["flute","Flute"],["clarinet","Clarinet"],["trumpet","Trumpet"],["trombone","Trombone"],["horn","Horn"],["euphonium","Euphonium"],["tuba","Tuba"],["percussion","Percussion"]];
+  const TIERS = ["Student","Step-up","Pro","Legendary"];
+  const TIER_NOTE = {brass:["Plain lacquer","Brighter lacquer","Gold lacquer, engraved bell","Gold, gems, sparkles"], silver:["Plain silver","Polished silver","Gold keys + lip plate","All gold, gems, sparkles"],
+    wood:["Black plastic","Wood body","Wood + gold keys","Midnight + gold, gems, sparkles"], drum:["White shell","Blue shell","Coral shell, gold rims","Gold shell, gems, sparkles"]};
+  const TRACK = [[110,"head","headphones","Headphones"],[230,"tier",1,"Step-up instrument"],[350,"top","coral","Coral shirt"],[480,"face","shades","Shades"],[610,"bg","stage","Stage background"],
+    [740,"head","beanie","Beanie"],[870,"top","purple","Purple shirt"],[1000,"tier",2,"Pro instrument"],[1130,"head","bow","Bow"],[1260,"jacket",true,"Band jacket"],[1390,"bg","stadium","Stadium background"],
+    [1520,"hair","blue","Arcade blue hair"],[1650,"back","cape","Cape"],[1780,"hair","coral","Coral hair"],[1910,"head","shako","Shako + plume"],[2040,"bg","arcade","Arcade background"],[2200,"tier",3,"Legendary instrument"]];
+  const FREE = {top:["gold","blue","green"], hair:["brown","black","blonde","red"], bg:["bandroom","practice"]};
+  const DAILY_CAP = 4;
+  const PTS = {normal:40, hard:50, rests:55, expert:60};
+  const DNAME = {normal:"Normal", hard:"Hard", rests:"Sneaky Rests", expert:"Expert"};
+  const BADGES = [["first","First Note","Finish your first session",s => s.sessions >= 1],["hat","Hat Trick","3 sessions",s => s.sessions >= 3],
+    ["rest","Rest Detective","Clear a Sneaky Rests game",s => s.clears.includes("rests")],["expert","Expert Ears","Clear an Expert game",s => s.clears.includes("expert")],
+    ["daily","Daily Regular","Play 3 Bandcade Dailies",s => s.dailies >= 3],["ten","Ten Sessions","10 sessions",s => s.sessions >= 10]];
+  const unlocked = (pr, kind, val) => { if (kind === "skin" || kind === "style" || kind === "inst") return true; if (FREE[kind] && FREE[kind].includes(val)) return true;
+    if (kind === "tier" && val === 0) return true; if ((kind === "head" || kind === "face" || kind === "back") && !val) return true; if (kind === "jacket" && !val) return true;
+    const t = TRACK.find(r => r[1] === kind && r[2] === val); return !!t && pr.pts >= t[0]; };
+  const costOf = (kind, val) => (TRACK.find(r => r[1] === kind && r[2] === val) || [0])[0];
+  const labelOf = (kind, val) => { const t = TRACK.find(r => r[1] === kind && r[2] === val); return t ? t[3] : "This"; };
+  const nextUnlock = pr => TRACK.find(r => r[0] > pr.pts);
+  const prevStep = pr => { let p = 0; for (const r of TRACK) if (r[0] <= pr.pts) p = r[0]; return p; };
+  const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+
+  /* ---------- storage: this device only, every access guarded ---------- */
+  let S = {profiles: []}, open = null, canSave = true;
+  function load(){ try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && Array.isArray(v.profiles)) S = v; } catch(_){}
+    try { open = sessionStorage.getItem(SKEY); } catch(_){}
+    if (!S.profiles.some(p => p.name === open)){ open = null; const own = S.profiles.find(p => p.own); if (own && S.profiles.length === 1) open = own.name; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch(_){ canSave = false; } }
+  function setOpen(n){ open = n; try { if (n) sessionStorage.setItem(SKEY, n); else sessionStorage.removeItem(SKEY); } catch(_){} }
+  const me = () => S.profiles.find(p => p.name === open) || null;
+
+  /* ---------- PIN: PBKDF2-SHA256, random 16-byte salt per player, 100k rounds; only salt + hash are ever stored ---------- */
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  async function hashPin(pin, saltHex){ if (!window.crypto || !crypto.subtle) throw new Error("nosubtle");
+    const salt = new Uint8Array(saltHex.match(/../g).map(h => parseInt(h, 16)));
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveBits"]);
+    return hex(await crypto.subtle.deriveBits({name: "PBKDF2", hash: "SHA-256", salt, iterations: 100000}, key, 256)); }
+  const newSalt = () => hex(crypto.getRandomValues(new Uint8Array(16)));
+  const easyPin = p => /^(\d)\1{3}$/.test(p) || ["1234","4321","0123","3210","2345","5432","6789","9876","1212","2580","0852"].includes(p);
+
+  /* ---------- drawing ---------- */
+  let TICK = 0;
+  function cv(look, cls){ const c = document.createElement("canvas"); c.width = 48; c.height = 48; if (cls) c.className = cls; try { BCSP.draw(c.getContext("2d"), look, TICK); } catch(_){} return c; }
+  const urlCache = {};
+  function avURL(look){ const k = JSON.stringify(look); if (urlCache[k]) return urlCache[k]; try { return urlCache[k] = cv(look).toDataURL(); } catch(_){ return ""; } }
+  const instKind = i => (BCSP.INST[i] || BCSP.INST.trumpet).kind;
+
+  /* ---------- the Locker overlay ---------- */
+  let L = null, view = "who", ctx = {};
+  function ensure(){ if (L) return; L = document.createElement("div"); L.id = "bcpL"; L.hidden = true; L.setAttribute("role", "dialog"); L.setAttribute("aria-modal", "true"); L.setAttribute("aria-label", "Your player");
+    L.innerHTML = `<div class="bl-wrap"><div class="bl-top"><div class="bl-logo">BAND<b>CADE</b>&nbsp; PLAYER</div><button class="bl-x" id="blClose">Back to Practice</button></div><main id="blApp"></main></div><div class="bl-toast" id="blToast" hidden></div>`;
+    document.body.appendChild(L); $("blClose").onclick = close;
+    L.addEventListener("keydown", e => { if (e.key === "Escape") close(); }); }
+  function openL(v, c){ ensure(); L.hidden = false; document.documentElement.classList.add("bcp-on"); go(v || (me() ? "locker" : "who"), c || {}); }
+  function close(){ if (!L) return; L.hidden = true; document.documentElement.classList.remove("bcp-on"); document.onkeydown = null; sync(); }
+  let tt = null; function toast(m){ const t = $("blToast"); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2800); }
+  function go(v, c = {}){ view = v; ctx = c; render(); if (L) L.scrollTop = 0; }
+  function render(){ const app = $("blApp"); if (!app) return; ({who: whoView, new: newView, pin: pinView, locker: lockerView, about: aboutView}[view] || whoView)(app); }
+
+  function whoView(app){
+    app.innerHTML = `<div class="bl-card"><div class="bl-tag">WHO'S PLAYING?</div><h1>Pick your player</h1>
+      <p class="bl-dim">Players live on this phone or computer only. Names are made for you, so nobody types a real name.</p>
+      <div class="bl-players" id="blPls"></div><p class="bl-dim bl-small" style="margin-top:12px"><button class="bl-link" id="blAbout">How players work (privacy)</button></p></div>`;
+    const box = $("blPls");
+    S.profiles.forEach((p, i) => { const b = document.createElement("button"); b.className = "bl-pl"; b.appendChild(cv(p.look, "bl-av"));
+      b.insertAdjacentHTML("beforeend", `<span class="bl-nm">${esc(p.name)}</span><span class="bl-tag">${p.pts} PTS</span>`); b.onclick = () => go("pin", {idx: i}); box.appendChild(b); });
+    const nb = document.createElement("button"); nb.className = "bl-pl bl-new"; nb.innerHTML = `<span class="bl-caps">+ NEW PLAYER</span><span class="bl-dim bl-small">about 1 minute</span>`;
+    nb.onclick = () => go("new", {step: 1, names: [], pick: null, look: {skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, head: "", face: "", back: "", jacket: false, bg: "bandroom"}});
+    box.appendChild(nb); $("blAbout").onclick = () => go("about", {back: "who"}); }
+
+  function newView(app){
+    const taken = S.profiles.map(p => p.name);
+    if (ctx.step === 1){
+      if (!ctx.names.length){ const seen = []; while (ctx.names.length < 4){ const n = newName(taken.concat(seen)); seen.push(cls(n)); ctx.names.push(n); } }
+      app.innerHTML = `<div class="bl-card"><div class="bl-tag">NEW PLAYER &nbsp;1 OF 3</div><h1>Pick your player name</h1>
+        <p class="bl-dim">This is your name on the class board and the World board too. Want different ones? Tap More names.</p>
+        <div class="bl-names" role="radiogroup" aria-label="Player names">${ctx.names.map((n, i) => `<button role="radio" aria-checked="${ctx.pick === i}" data-i="${i}"><b>${esc(cls(n))}</b><small>World board: ${esc(world(n))}</small></button>`).join("")}</div>
+        <div class="bl-row"><button id="blMore">More names</button><button class="bl-go bl-caps" id="blNext" ${ctx.pick != null ? "" : "disabled"}>NEXT</button><button class="bl-ghost" id="blBack">Back</button></div></div>`;
+      app.querySelectorAll(".bl-names button").forEach(b => b.onclick = () => { ctx.pick = +b.dataset.i; render(); });
+      $("blMore").onclick = () => { ctx.names = []; ctx.pick = null; render(); };
+      $("blNext").onclick = () => { ctx.step = 2; ctx.pin = ""; ctx.pin1 = null; render(); };
+      $("blBack").onclick = () => go("who"); return; }
+    const nm = ctx.names[ctx.pick];
+    if (ctx.step === 2) return pinPad(app, {title: ctx.pin1 ? "Type it again" : "Make a 4-digit PIN", tag: "NEW PLAYER  2 OF 3",
+      sub: ctx.pin1 ? "Same 4 numbers, to be sure." : `It keeps <b>${esc(cls(nm))}</b> yours on this device. Pick something you'll remember, not 1234.`,
+      onDone: async pin => { if (!ctx.pin1){ if (easyPin(pin)) return "Too easy to guess. Try another."; ctx.pin1 = pin; ctx.pin = ""; render(); return; }
+        if (pin !== ctx.pin1){ ctx.pin1 = null; ctx.pin = ""; render(); toast("Those didn't match. Start the PIN again."); return; }
+        try { ctx.salt = newSalt(); ctx.hash = await hashPin(pin, ctx.salt); } catch(_){ return "This browser can't lock a PIN safely, so no player was made."; }
+        ctx.pin = ""; ctx.pin1 = null; ctx.step = 3; render(); },   /* the PIN itself is dropped here: only salt + hash go on */
+      onBack: () => { ctx.step = 1; render(); }});
+    if (ctx.step === 3){
+      app.innerHTML = `<div class="bl-card"><div class="bl-tag">NEW PLAYER &nbsp;3 OF 3</div><h1>${esc(cls(nm))}</h1>
+        <div class="bl-locker"><div><canvas class="bl-av" id="blCv" width="48" height="48" aria-label="Your player"></canvas></div>
+        <div><h3>Your instrument</h3><div class="bl-grid" id="blIns"></div>
+        <h3 class="bl-sec">Skin tone</h3><div class="bl-row" id="blSk"></div>
+        <h3 class="bl-sec">Hair</h3><div class="bl-row" id="blHs"></div><div class="bl-row" style="margin-top:8px" id="blHc"></div>
+        <label class="bl-own"><input type="checkbox" id="blOwn"> This is my own phone (skip the PIN when I come back)</label>
+        <div class="bl-row" style="margin-top:14px"><button class="bl-go bl-caps" id="blDone">LET'S GO</button></div>
+        <p class="bl-dim bl-small">You start with a student instrument. Finish Practice games to upgrade it.</p></div></div></div>`;
+      BCSP.draw($("blCv").getContext("2d"), ctx.look, 0);
+      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", ctx.look.inst === k); b.appendChild(cv({...ctx.look, inst: k, tier: 0})); b.append(n); b.onclick = () => { ctx.look.inst = k; render(); }; $("blIns").appendChild(b); });
+      swatches($("blSk"), BCSP.SKINS.map((c, i) => [i, c, "Skin tone " + (i + 1)]), ctx.look.skin, v => { ctx.look.skin = v; render(); });
+      ["short","spiky","long","puffs","curly"].forEach(st => { const b = document.createElement("button"); b.textContent = st[0].toUpperCase() + st.slice(1); b.setAttribute("aria-pressed", ctx.look.hairStyle === st); if (ctx.look.hairStyle === st) b.className = "bl-go"; b.onclick = () => { ctx.look.hairStyle = st; render(); }; $("blHs").appendChild(b); });
+      swatches($("blHc"), FREE.hair.map(h => [h, BCSP.HAIRS[h], h + " hair"]), ctx.look.hairCol, v => { ctx.look.hairCol = v; render(); });
+      $("blOwn").checked = !!ctx.own; $("blOwn").onchange = e => ctx.own = e.target.checked;
+      $("blDone").onclick = () => { const name = cls(nm);
+        S.profiles.push({name, world: world(nm), salt: ctx.salt, hash: ctx.hash, iter: 100000, own: !!ctx.own, look: ctx.look, pts: 0, sessions: 0, dailies: 0, clears: [], day: today(), today: 0, made: Date.now()});
+        save(); setOpen(name); sync(); go("locker", {tab: "look"}); toast(canSave ? `Welcome, ${name}!` : "This browser isn't saving (private mode?). Your player lasts until you close it."); };
+    }
+  }
+  function swatches(box, list, cur, on, lockFn){ list.forEach(([v, col, label]) => { const b = document.createElement("button"); b.className = "bl-sw"; b.style.background = col;
+    b.setAttribute("aria-label", label); b.setAttribute("aria-pressed", cur === v); const lk = lockFn && lockFn(v); if (lk) b.classList.add("bl-lk"); b.onclick = () => on(v, lk); box.appendChild(b); }); }
+
+  function pinPad(app, o){ ctx.pin = ctx.pin || "";
+    app.innerHTML = `<div class="bl-card bl-narrow"><div class="bl-tag">${esc(o.tag)}</div><h1>${esc(o.title)}</h1><p class="bl-dim">${o.sub || ""}</p>
+      <div class="bl-pinrow">${[0,1,2,3].map(i => `<span class="bl-dot${i < ctx.pin.length ? " on" : ""}"></span>`).join("")}</div>
+      <div class="bl-err" id="blErr" aria-live="polite">${esc(ctx.err || "")}</div>
+      <div class="bl-keys">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-k="${n}">${n}</button>`).join("")}<button data-k="back" aria-label="Delete">DEL</button><button data-k="0">0</button><button data-k="x" aria-label="Back">BACK</button></div>${o.extra || ""}</div>`;
+    let busy = false;
+    const press = async k => { if (busy || (o.locked && o.locked())) return; if (k === "x") return o.onBack();
+      if (k === "back"){ ctx.pin = ctx.pin.slice(0, -1); ctx.err = ""; return pinPad(app, o); }
+      if (ctx.pin.length >= 4) return; ctx.pin += k; ctx.err = ""; pinPad(app, o);
+      if (ctx.pin.length === 4){ busy = true; const p = ctx.pin; const r = await o.onDone(p); busy = false; if (typeof r === "string"){ ctx.pin = ""; ctx.err = r; pinPad(app, o); } } };
+    app.querySelectorAll(".bl-keys button").forEach(b => b.onclick = () => press(b.dataset.k));
+    document.onkeydown = e => { if (!L || L.hidden) return; if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("back"); };
+    if (o.after) o.after(); }
+
+  const fails = {};
+  function pinView(app){ const p = S.profiles[ctx.idx]; if (!p) return go("who"); const f = fails[p.name] || (fails[p.name] = {n: 0, until: 0});
+    pinPad(app, {tag: "WELCOME BACK", title: p.name, sub: "Type your 4-digit PIN.", locked: () => Date.now() < f.until,
+      extra: `<p class="bl-c"><button class="bl-link" id="blForgot">Forgot your PIN?</button></p>`,
+      after: () => { $("blForgot").onclick = () => { ctx.err = "A PIN can't be reset on this device. Make a new player (your bests in Practice stay)."; ctx.pin = ""; render(); };
+        if (Date.now() < f.until){ $("blErr").textContent = `Too many tries. Wait ${Math.ceil((f.until - Date.now()) / 1000)} s.`; setTimeout(() => view === "pin" && L && !L.hidden && render(), 1000); } },
+      onDone: async pin => { let h; try { h = await hashPin(pin, p.salt); } catch(_){ return "This browser can't check PINs."; }
+        if (h === p.hash){ f.n = 0; setOpen(p.name); sync(); go("locker", {tab: "look"}); return; }
+        f.n++; if (f.n >= 5){ f.until = Date.now() + 30000; f.n = 0; render(); return; }
+        return `Not that one. ${5 - f.n} ${5 - f.n === 1 ? "try" : "tries"} before a 30 s wait.`; },
+      onBack: () => go("who")}); }
+
+  function lockerView(app){
+    const pr = me(); if (!pr) return go("who");
+    if (pr.day !== today()){ pr.day = today(); pr.today = 0; save(); }
+    const look = {...pr.look, ...(ctx.preview || {})}, nx = nextUnlock(pr), pv = prevStep(pr);
+    const pct = nx ? Math.round((pr.pts - pv) / (nx[0] - pv) * 100) : 100, left = nx ? Math.max(1, Math.ceil((nx[0] - pr.pts) / 50)) : 0, tab = ctx.tab || "look";
+    app.innerHTML = `<div class="bl-locker">
+      <div class="bl-card bl-me"><canvas class="bl-av" id="blCv" width="48" height="48" aria-label="Your player"></canvas>
+        <div class="bl-plate">${esc(pr.name)}</div><div class="bl-dim bl-small">World board: ${esc(pr.world || pr.name)}</div>
+        <div class="bl-chips"><span class="bl-chip gold">${esc(TIERS[look.tier || 0].toUpperCase())} &nbsp;${esc((INSTS.find(i => i[0] === look.inst) || INSTS[2])[1].toUpperCase())}</span>${ctx.preview ? '<span class="bl-chip prev">PREVIEW ONLY</span>' : ""}</div>
+        <div class="bl-pts">${pr.pts} PTS &nbsp;·&nbsp; ${pr.sessions} SESSIONS</div>
+        <div class="bl-bar" role="progressbar" aria-label="Progress to the next unlock" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+        <p class="bl-dim bl-small">${nx ? `Next: <b>${esc(nx[3])}</b> at ${nx[0]} pts, about ${left} more ${left === 1 ? "game" : "games"}.` : "Everything unlocked. Legend."}</p>
+        <p class="bl-dim bl-small">Points today: ${Math.min(pr.today, DAILY_CAP)} of ${DAILY_CAP} games${pr.today >= DAILY_CAP ? " (come back tomorrow for more)" : ""}.</p>
+        <div class="bl-row" style="margin-top:8px"><button class="bl-go bl-caps" id="blPlay">PLAY</button><button class="bl-ghost" id="blOut">Switch player</button></div>
+      </div>
+      <div class="bl-card"><div class="bl-tabs" role="tablist">${[["look","LOOK"],["inst","INSTRUMENT"],["gear","GEAR"],["stage","STAGE"],["badges","BADGES"],["path","UNLOCKS"],["me","ME"]].map(([k, n]) => `<button role="tab" aria-selected="${tab === k}" data-t="${k}">${n}</button>`).join("")}</div><div id="blPane"></div></div></div>`;
+    BCSP.draw($("blCv").getContext("2d"), look, TICK);
+    app.querySelectorAll(".bl-tabs button").forEach(b => b.onclick = () => { ctx.tab = b.dataset.t; ctx.preview = null; render(); });
+    $("blOut").onclick = () => { setOpen(null); sync(); go("who"); }; $("blPlay").onclick = close;
+    const pane = $("blPane"), set = (k, v) => { pr.look[k] = v; ctx.preview = null; save(); sync(); render(); };
+    const tryLocked = (k, v, kind, val) => { ctx.preview = {[k]: v}; render(); toast(`${labelOf(kind, val)}: unlocks at ${costOf(kind, val)} pts. Earn it by playing.`); };
+    if (tab === "look"){
+      pane.innerHTML = `<h3>Skin tone</h3><p class="bl-dim bl-small">Every skin tone is free, always.</p><div class="bl-row" id="blSk"></div><h3 class="bl-sec">Hair style</h3><div class="bl-row" id="blHs"></div><h3 class="bl-sec">Hair colour</h3><div class="bl-row" id="blHc"></div><h3 class="bl-sec">Shirt</h3><div class="bl-row" id="blTp"></div>`;
+      swatches($("blSk"), BCSP.SKINS.map((c, i) => [i, c, "Skin tone " + (i + 1)]), pr.look.skin, v => set("skin", v));
+      ["short","spiky","long","puffs","curly"].forEach(st => { const b = document.createElement("button"); b.textContent = st[0].toUpperCase() + st.slice(1); if (pr.look.hairStyle === st) b.className = "bl-go"; b.setAttribute("aria-pressed", pr.look.hairStyle === st); b.onclick = () => set("hairStyle", st); $("blHs").appendChild(b); });
+      swatches($("blHc"), Object.entries(BCSP.HAIRS).map(([k, c]) => [k, c, k + " hair"]), pr.look.hairCol, (v, lk) => lk ? tryLocked("hairCol", v, "hair", v) : set("hairCol", v), v => unlocked(pr, "hair", v) ? "" : "locked");
+      swatches($("blTp"), Object.entries(BCSP.TOPS).map(([k, c]) => [k, c, k + " shirt"]), pr.look.top, (v, lk) => lk ? tryLocked("top", v, "top", v) : set("top", v), v => unlocked(pr, "top", v) ? "" : "locked"); }
+    if (tab === "inst"){ const kind = instKind(pr.look.inst);
+      pane.innerHTML = `<h3>Your instrument</h3><p class="bl-dim bl-small">Switch any time. Upgrades count for every instrument.</p><div class="bl-grid" id="blIns"></div><h3 class="bl-sec">Upgrades</h3><div class="bl-tiers" id="blTr"></div>`;
+      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", pr.look.inst === k); b.appendChild(cv({...pr.look, inst: k, bg: "practice", head: "", face: "", back: ""})); b.append(n); b.onclick = () => set("inst", k); $("blIns").appendChild(b); });
+      TIERS.forEach((tn, t) => { const ok = unlocked(pr, "tier", t); const d = document.createElement("button"); d.className = "bl-tier" + (pr.look.tier === t ? " on" : ""); d.appendChild(cv({...pr.look, tier: t}));
+        d.insertAdjacentHTML("beforeend", `<span class="t">${tn.toUpperCase()}</span><span class="s">${esc(TIER_NOTE[kind][t])}</span><span class="s ${ok ? "ok" : "no"}">${ok ? (pr.look.tier === t ? "Using" : "Unlocked") : costOf("tier", t) + " pts"}</span>`);
+        d.onclick = () => ok ? set("tier", t) : tryLocked("tier", t, "tier", t); $("blTr").appendChild(d); }); }
+    if (tab === "gear"){
+      pane.innerHTML = `<h3>Head</h3><div class="bl-grid" id="blHd"></div><h3 class="bl-sec">Face</h3><div class="bl-grid" id="blFc"></div><h3 class="bl-sec">Back</h3><div class="bl-grid" id="blBk"></div><h3 class="bl-sec">Uniform</h3><div class="bl-grid" id="blJk"></div>`;
+      const tile = (box, k, kind, v, name) => { const ok = unlocked(pr, kind, v); const b = document.createElement("button"); b.className = "bl-it" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", pr.look[k] === v);
+        b.appendChild(cv({...pr.look, [k]: v})); b.append(name); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${costOf(kind, v)} PTS</span>`); b.onclick = () => ok ? set(k, v) : tryLocked(k, v, kind, v); box.appendChild(b); };
+      [["","None"],["headphones","Headphones"],["beanie","Beanie"],["bow","Bow"],["shako","Shako + plume"]].forEach(([v, n]) => tile($("blHd"), "head", "head", v, n));
+      [["","None"],["shades","Shades"]].forEach(([v, n]) => tile($("blFc"), "face", "face", v, n));
+      [["","None"],["cape","Cape"]].forEach(([v, n]) => tile($("blBk"), "back", "back", v, n));
+      [[false,"Shirt"],[true,"Band jacket"]].forEach(([v, n]) => tile($("blJk"), "jacket", "jacket", v, n)); }
+    if (tab === "stage"){ pane.innerHTML = `<h3>Background</h3><div class="bl-grid" id="blBg"></div>`;
+      [["bandroom","Band room"],["practice","Practice room"],["stage","Stage"],["stadium","Stadium"],["arcade","Arcade"]].forEach(([v, n]) => { const ok = unlocked(pr, "bg", v); const b = document.createElement("button"); b.className = "bl-it" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", pr.look.bg === v);
+        b.appendChild(cv({...pr.look, bg: v})); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${costOf("bg", v)} PTS</span>`); b.onclick = () => ok ? set("bg", v) : tryLocked("bg", v, "bg", v); $("blBg").appendChild(b); }); }
+    if (tab === "badges"){ pane.innerHTML = `<h3>Badges</h3><p class="bl-dim bl-small">Badges come from what you play, not from points.</p><div class="bl-badges" id="blBd"></div>`;
+      BADGES.forEach(([k, n, how, test]) => { const has = test(pr); const d = document.createElement("div"); d.className = "bl-bd" + (has ? "" : " no"); const c = document.createElement("canvas"); c.width = 12; c.height = 12; try { BCSP.BADGE[k](c.getContext("2d")); } catch(_){} d.appendChild(c);
+        d.insertAdjacentHTML("beforeend", `<div><b>${esc(n)}</b><span class="bl-dim bl-small">${esc(how)}${has ? "" : " (not yet)"}</span></div>`); $("blBd").appendChild(d); }); }
+    if (tab === "path"){ pane.innerHTML = `<h3>Unlock path</h3><p class="bl-dim bl-small">The same path for everyone, in this order. A finished game earns 40 to 60 points (Normal 40, Hard 50, Sneaky Rests 55, Expert 60; half if under 60% right), so something new arrives every 2 to 3 games. Only your first ${DAILY_CAP} games a day earn points. No random prizes, nothing to buy, ever.</p><div class="bl-track" id="blTk"></div>`;
+      const nxx = nextUnlock(pr); TRACK.forEach(r => { const got = pr.pts >= r[0]; const d = document.createElement("div"); d.className = "bl-step" + (got ? " got" : (r === nxx ? " next" : ""));
+        d.innerHTML = `<span class="p">${r[0]}</span><span>${esc(r[3])}</span><span class="bl-dim bl-small">${got ? "Unlocked" : (r === nxx ? "Next" : "")}</span>`; $("blTk").appendChild(d); }); }
+    if (tab === "me"){
+      pane.innerHTML = `<h3>This player</h3><p class="bl-dim bl-small">Saved on this device only. A new phone or a cleared browser starts a new player. A PIN can't be reset.</p>
+        <label class="bl-own"><input type="checkbox" id="blOwn2" ${pr.own ? "checked" : ""}> This is my own phone (skip the PIN when I come back)</label>
+        <div class="bl-row" style="margin-top:12px"><button class="bl-ghost" id="blAbout2">How players work (privacy)</button><button class="bl-ghost bl-danger" id="blDel">Delete this player</button></div>`;
+      $("blOwn2").onchange = e => { pr.own = e.target.checked; save(); };
+      $("blAbout2").onclick = () => go("about", {back: "locker"});
+      let armed = false; $("blDel").onclick = e => { if (!armed){ armed = true; e.target.textContent = "Sure? Tap again to delete"; setTimeout(() => { armed = false; if (e.target.isConnected) e.target.textContent = "Delete this player"; }, 3000); return; }
+        S.profiles = S.profiles.filter(p => p !== pr); save(); setOpen(null); sync(); go("who"); toast("Player deleted from this device."); }; }
+  }
+
+  function aboutView(app){
+    app.innerHTML = `<div class="bl-card"><div class="bl-tag">HOW PLAYERS WORK</div><h1>Your player stays on this device</h1>
+      <ul><li>Your player name is made for you (nobody types a real name). It's your name on the class board and the World board.</li>
+      <li>Your PIN is never saved. Only a scrambled check of it (a salted hash) is kept, so it can be checked when you come back.</li>
+      <li>Your look, points and badges are saved in this browser only. Nothing about your player is sent anywhere.</li>
+      <li>A new phone, another browser or clearing this one starts a new player. A PIN can't be reset.</li>
+      <li>Points only come from finishing Practice games, the first ${DAILY_CAP} each day. No money, no random prizes, nothing to buy.</li></ul>
+      <p class="bl-dim bl-small">Class-board and World-board scores work the same as before: see the Privacy page.</p>
+      <div class="bl-row" style="margin-top:12px"><button class="bl-go bl-caps" id="blBk">BACK</button></div></div>`;
+    $("blBk").onclick = () => go(ctx.back === "locker" && me() ? "locker" : "who"); }
+
+  /* ---------- link to Practice: names, menu card, points, boards ---------- */
+  function sync(){ const pr = me(); try {
+      if (pr && typeof P !== "undefined"){ let ch = false; if (P.nick !== pr.name){ P.nick = pr.name; ch = true; } if (pr.world && P.wname !== pr.world){ P.wname = pr.world; ch = true; } if (ch && typeof psave === "function") psave();
+        if (typeof $ === "function" && $("who")) $("who").textContent = `${P.nick}${P.cls ? " · CLASS " + P.cls : ""}`; }
+    } catch(_){}
+    card(); setupNote(); }
+  function card(){ const box = $("bcpCard"); if (!box) return; const pr = me();
+    if (pr){ if (pr.day !== today()){ pr.day = today(); pr.today = 0; save(); } const nx = nextUnlock(pr), pv = prevStep(pr), pct = nx ? Math.round((pr.pts - pv) / (nx[0] - pv) * 100) : 100;
+      box.innerHTML = `<button class="bcp-in" id="bcpOpen" aria-label="Open your player locker"><img class="bcp-av" alt="" src="${avURL(pr.look)}"><span class="bcp-t"><b>${esc(pr.name)}</b><span class="bcp-bar"><i style="width:${pct}%"></i></span><small>${pr.pts} pts${nx ? ` · next: ${esc(nx[3])}` : " · all unlocked"}</small></span><span class="bcp-k">LOCKER</span></button>`;
+    } else if (S.profiles.length){
+      box.innerHTML = `<button class="bcp-in" id="bcpOpen"><span class="bcp-avs">${S.profiles.slice(0, 3).map(p => `<img class="bcp-av" alt="" src="${avURL(p.look)}">`).join("")}</span><span class="bcp-t"><b>Who's playing?</b><small>Tap your player and type your PIN</small></span><span class="bcp-k">PLAYERS</span></button>`;
+    } else {
+      box.innerHTML = `<button class="bcp-in" id="bcpOpen"><img class="bcp-av" alt="" src="${avURL({skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, bg: "bandroom"})}"><span class="bcp-t"><b>Make your player</b><small>Keep your name with a PIN and earn new gear as you play</small></span><span class="bcp-k">NEW</span></button>`; }
+    $("bcpOpen").onclick = () => openL(); }
+  function setupNote(){ const pr = me(), pick = $("nickPick"); if (!pick) return; let n = $("bcpSetNote");
+    if (!n){ n = document.createElement("p"); n.id = "bcpSetNote"; n.className = "note bcp-note"; pick.parentNode.insertBefore(n, pick); }
+    n.hidden = !pr; if (pr) n.innerHTML = `You're playing as your player <b>${esc(pr.name)}</b>. To change the name, tap <b>Switch player</b> in your player's locker.`;
+    [pick, $("nickRoll"), $("nickOwn"), $("nickLab")].forEach(e => { if (e) e.hidden = !!pr; }); if (pr && $("nick")) $("nick").value = pr.name; }
+
+  /* one finished Practice game -> points (first 4 a day), unlocks, badges; returns the end-screen line */
+  function award(o){ const pr = me(); const out = $("endPl"); if (out) out.hidden = true; if (!pr || !o || !(o.score > 0)) return "";
+    if (pr.day !== today()){ pr.day = today(); pr.today = 0; }
+    const d = PTS[o.diff] ? o.diff : "normal", cleared = o.acc == null ? true : o.acc >= .6;
+    let pts = o.daily ? 50 : PTS[d]; if (!cleared) pts = Math.round(pts / 2);
+    const capped = pr.today >= DAILY_CAP, before = pr.pts, bb = BADGES.filter(b => b[3](pr)).length;
+    pr.sessions++; if (o.daily) pr.dailies++; if (cleared && !o.daily && !pr.clears.includes(d)) pr.clears.push(d);
+    if (!capped){ pr.pts += pts; pr.today++; }
+    const got = TRACK.filter(r => r[0] > before && r[0] <= pr.pts).map(r => r[3]), nb = BADGES.filter(b => b[3](pr)).length - bb; save();
+    const line = capped ? `${pr.name}: game saved. Points are done for today (${DAILY_CAP} games a day), back tomorrow.`
+      : `${pr.name}: +${pts} pts${cleared ? "" : " (half: under 60% right)"}.` + (got.length ? ` UNLOCKED: ${got.join(", ")}!` : (nextUnlock(pr) ? ` Next: ${nextUnlock(pr)[3]} at ${nextUnlock(pr)[0]}.` : "")) + (nb ? " New badge!" : "");
+    if (out){ out.innerHTML = `<img class="bcp-av sm" alt="" src="${avURL(pr.look)}"><span>${esc(line)}</span>`; out.hidden = false; out.classList.toggle("bcp-new", got.length > 0); }
+    card(); return line; }
+
+  /* avatar next to MY row on the class board + World board (only lists inside these boxes; never touches scripts) */
+  const BOARDS = ["bList", "wList", "lbList", "scrLb"];
+  function decorate(root){ const pr = me(); if (!pr || !root || !root.querySelectorAll) return; const names = [pr.name.toUpperCase(), (pr.world || "").toUpperCase()].filter(Boolean);
+    root.querySelectorAll("li, tr").forEach(r => { if (r.querySelector(".bcp-av") || r.tagName === "SCRIPT") return; const t = (r.textContent || "").toUpperCase();
+      if (!names.some(n => t.includes(n))) return; const first = r.querySelector("span, td") || r; const im = document.createElement("img"); im.className = "bcp-av xs"; im.alt = ""; im.src = avURL(pr.look); first.insertBefore(im, first.firstChild); }); }
+  function watch(){ BOARDS.forEach(id => { const el = $(id); if (!el || el._bcp) return; el._bcp = 1; decorate(el); new MutationObserver(() => decorate(el)).observe(el, {childList: true, subtree: true}); }); }
+
+  /* legendary sparkle on the open locker */
+  if (!REDUCED) setInterval(() => { TICK++; const pr = me(); if (L && !L.hidden && view === "locker" && pr){ const look = {...pr.look, ...(ctx.preview || {})}; if ((look.tier || 0) === 3 && $("blCv")) BCSP.draw($("blCv").getContext("2d"), look, TICK); } }, 220);
+
+  load();
+  window.BCP = {open: openL, close, award, sync, name: () => (me() || {}).name || "", world: () => (me() || {}).world || "", active: () => !!me(), _hashPin: hashPin, _store: KEY};
+  const boot = () => { sync(); watch(); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  setInterval(watch, 2000);
+})();
+
 </script>
 </body>
 </html>
