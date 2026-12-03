@@ -212,7 +212,9 @@ const KS_POS = {
 };
 function keyAcc(l, fifths){ if (fifths > 0 && SHARP_L.slice(0, fifths).includes(l)) return 1; if (fifths < 0 && FLAT_L.slice(0, -fifths).includes(l)) return -1; return 0; }
 const KEY_NAMES = ["C♭","G♭","D♭","A♭","E♭","B♭","F","C","G","D","A","E","B","F♯","C♯"];
-const keyName = f => KEY_NAMES[f + 7] + " major";
+const MINOR_NAMES = ["A♭","E♭","B♭","F","C","G","D","A","E","B","F♯","C♯","G♯","D♯","A♯"];
+const keyName = f => KEY_NAMES[f + 7] + " major / " + MINOR_NAMES[f + 7] + " minor";
+const keyShort = f => KEY_NAMES[f + 7] + " / " + MINOR_NAMES[f + 7] + "m";
 /* key-signature accidentals as names, in engraving order (F♯ C♯ … / B♭ E♭ …), and the key-change banner text */
 function keySigNames(fifths){ const n = Math.abs(fifths); return (fifths > 0 ? SHARP_L : FLAT_L).slice(0, n).map(l => LET[l] + (fifths > 0 ? "♯" : "♭")); }
 function listAnd(a){ return a.length <= 1 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
@@ -522,7 +524,7 @@ function overlay(html){ $("ovBox").innerHTML = html; $("ov").hidden = false; }
 const LIFE_KIND = (new URLSearchParams(location.search).get("lives") === "notes") ? "notes" : "hearts"; const LIFE = LIFE_KIND === "notes" ? pixSVG(PIX_WNOTE, PCOL) : pixSVG(PIX_HEART, PCOL);
 function hud(){ $("hSc").textContent = G.score.toLocaleString(); $("hLv").textContent = "LV " + G.lv; const m = E.mult(G.streak); $("hMul").innerHTML = G.streak >= 5 ? `x${m}` : G.streak ? `${G.streak}<i class="pxi">${pixSVG(PIX_FLAME, PCOL)}</i>` : "";
   $("lives").innerHTML = `<small>LIVES</small>` + [0, 1, 2].map(i => LIFE.replace("<svg", `<svg class="${i < G.lives ? "" : "gone"}"`)).join("");
-  $("iL").innerHTML = `<b>${E.LEVELS[G.lv - 1].name}</b> ${G.lvRight}/${E.LEVELS[G.lv - 1].clear}`; $("iR").innerHTML = SC && (SC.key || (cfg.acc && E.LEVELS[G.lv - 1].keys)) ? "Key: " + E.keyName(SC.key) : (cfg.clef === "grand" ? "Grand staff" : E.CLEFS[cfg.clef].name + " clef"); }
+  $("iL").innerHTML = `<b>${E.LEVELS[G.lv - 1].name}</b> ${G.lvRight}/${E.LEVELS[G.lv - 1].clear}`; $("iR").innerHTML = SC && (SC.key || (cfg.acc && E.LEVELS[G.lv - 1].keys)) ? "Key: " + keyShort(SC.key) : (cfg.clef === "grand" ? "Grand staff" : E.CLEFS[cfg.clef].name + " clef"); }
 function accMode(){ const L = E.LEVELS[G.lv - 1]; return cfg.acc && !!L.accs; }
 /* ANSWER PAD: one row of 7 letters in keyboard order (C D E F G A B). Each letter already carries the key signature
    (in D major the F button says F♯). On ♯/♭ levels a ♭ ♮ ♯ toggle sits beside/above it: tap the sign FIRST, then the letter
@@ -548,7 +550,8 @@ function spawn(){ const p = choose(); G.last = E.ascii(p); const staff = E.staff
 function place(n){ n.el.setAttribute("transform", `translate(${n.x.toFixed(2)},0)`); }
 function front(){ return G.notes.filter(n => !n.dead).sort((a, b) => a.x - b.x)[0]; }
 /* the note to name glows (gold halo); heads keep the player's note colour */
-function target(){ const f = front(); G.notes.forEach(n => { if (n.halo && !n.dead){ n.halo.setAttribute("opacity", n === f ? 1 : 0); n.el.classList.toggle("front", n === f); } }); }
+const NOHALO = (() => { try { return new URLSearchParams(location.search).get("halo") === "0"; } catch(_){ return false; } })();
+function target(){ const f = front(); G.notes.forEach(n => { if (n.halo && !n.dead){ n.halo.setAttribute("opacity", n === f && !NOHALO ? 1 : 0); n.el.classList.toggle("front", n === f); } }); }
 function frame(now){ if (!G.running) return; const dt = Math.min(.05, (now - G.lastT) / 1000); G.lastT = now;
   if (!G.paused){
     if (G.keyHold > 0) G.keyHold -= dt;
@@ -675,7 +678,8 @@ const BGM = (() => {
   /* d39: key-matched battle-arcade music. Every pitch is diatonic to the CONCERT key of the notes on screen. */
   const MAJ = [0, 2, 4, 5, 7, 9, 11];
   /* chord roots as scale degrees (0 = I). 5 = vi = the relative minor (battle mode). */
-  const PROG = [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [5, 4, 3, 4], [5, 3, 4, 5], [5, 5, 3, 4], [5, 3, 1, 4]];
+  /* d40: chord roots as MAJOR-scale degrees, all in the relative minor (5 = i, 3 = VI, 4 = VII, 1 = iv, 2 = v, 0 = III) */
+  const PROG = [[5, 3, 4, 5], [5, 3, 4, 4], [5, 1, 3, 4], [5, 3, 0, 4], [5, 1, 2, 5], [5, 3, 1, 4], [5, 3, 4, 2]];
   const n_ = null, MEL = [[0, n_, n_, 0, 2, n_, 4, n_, 7, n_, n_, 6, 4, n_, n_, n_], [4, n_, n_, 2, 4, n_, 5, n_, 4, n_, 2, n_, 0, n_, n_, n_],
                           [7, n_, 6, n_, 4, n_, 2, 4, n_, n_, 4, n_, 2, n_, 1, n_], [0, n_, 2, n_, 4, n_, 7, n_, 9, n_, n_, 7, n_, n_, n_, n_]];
   let bus = null, duck = null, noise = null, next = 0, step = 0, iv = 0, on = false, lastKey = null;
@@ -703,13 +707,14 @@ const BGM = (() => {
     const bassBase = 36 + pc, hiBase = 60 + pc;          /* bass C2..B2, upper parts C4..B4 */
     const triad = [r, r + 2, r + 4];
     /* L1 bass: 8ths root/octave/fifth (diatonic fifth); L6+ pumping 16ths; L7 saw */
-    const bassPat = [0, 0, 7, 0, 4, 0, 7, 4];
-    if (L >= 6 || s16 % 2 === 0){ const k = L >= 6 ? s16 % 8 : (s16 / 2) % 8, dd = r + (bassPat[k] === 7 ? 7 : bassPat[k] === 4 ? 4 : 0);
-      osc(c, t, hzM(deg(bassBase, dd)), sp * (L >= 6 ? .9 : 1.7), boss ? "sawtooth" : "triangle", boss ? .06 : L >= 6 ? .13 : .16); }
+    /* d40 PEDAL: bars 1-3 the bass pumps the minor tonic (degree 5) under the changing chords (octave jumps from L3); bar 4 follows the root */
+    const ped = bar < 3, pr = ped ? 5 : r, oct = L >= 3 && (s16 % 4 === 2) ? 7 : 0;
+    if (L >= 6 || s16 % 2 === 0){ osc(c, t, hzM(deg(bassBase, pr + oct)), sp * (L >= 6 ? .9 : 1.7), boss ? "sawtooth" : "triangle", boss ? .06 : L >= 6 ? .13 : .16); }
     /* L1 kick (1 + 3); L4+ adds the push on the "and" of 2; L7 four-on-the-floor */
     if (boss ? s16 % 4 === 0 : (s16 === 0 || s16 === 8 || (L >= 4 && s16 === 6))) kick(c, t, .5);
     /* L1 chord stab on beat 1 (square, soft) */
     if (s16 === 0) triad.forEach(d => osc(c, t, hzM(deg(hiBase - 12, d)), sp * 5, "square", .014));
+    if (s16 === 0 || s16 === 8) triad.forEach(d => osc(c, t, hzM(deg(hiBase, d)), sp * 7.5, "triangle", .018));
     /* L2 snare backbeat; L6+ ghost notes; L7 roll into every 4th bar */
     if (L >= 2 && (s16 === 4 || s16 === 12)) hit(c, t, .13, .2, "bandpass", 1800);
     if (L >= 6 && (s16 === 7 || s16 === 15)) hit(c, t, .05, .06, "bandpass", 2000);
