@@ -536,7 +536,46 @@ html.light .moonic,body.light .moonic{color:#181A22}
 }
 @media (max-width:700px){nav button{font-size:10px}}
 </style>
-</head>
+
+<style>
+/* ===== d45 (Tyler 3 Dec feedback) ===== */
+/* Scale Climb warm-up view: one note card that slides up */
+.cvstage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cvcard{position:relative;overflow:hidden;height:clamp(96px,17vh,180px);border-radius:16px;background:var(--gold);color:#181A22}
+.cvf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cvf b{font:400 clamp(44px,7vw,110px)/1 Lilita,sans-serif;letter-spacing:.04em;color:#181A22}
+.cvf span{font:600 clamp(14px,1.5vw,24px) Fred,Fredoka,sans-serif;color:#3A2E10}
+.cvout{animation:cvOut .6s cubic-bezier(.5,0,.3,1) forwards}.cvin{animation:cvIn .6s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes cvOut{to{transform:translateY(-105%);opacity:.2}}@keyframes cvIn{from{transform:translateY(105%)}to{transform:translateY(0)}}
+.cvnext{font:12px/1.6 PS2,monospace;letter-spacing:.1em;word-spacing:.25em;color:var(--muted);text-align:center;min-width:110px}
+.cvnext b{display:block;font:400 clamp(24px,3vw,44px)/1.1 Lilita,sans-serif;letter-spacing:.04em;color:var(--ink)}
+.cvup{display:block;width:16px;height:16px;margin:0 auto 6px;background:var(--gold);clip-path:polygon(50% 0,100% 60%,68% 60%,68% 100%,32% 100%,32% 60%,0 60%)}
+@media(prefers-reduced-motion:reduce){.cvout,.cvin{animation:none}}
+@media (max-width:700px){.cvstage{grid-template-columns:minmax(0,1fr)}.cvnext{min-width:0}}
+/* home tabs: one-colour symbols on every tab (the crown was the only coloured one) */
+header nav .kni svg path{fill:currentColor!important}
+/* start screen: laptop + projector line, phone notice */
+.beston{margin:4px auto 2px;max-width:560px;font-size:15px;line-height:1.4;color:var(--muted);text-align:center}.beston a,.phonenote a,.phnote a{color:var(--gold);font-weight:600}
+.phonenote{display:none;margin:6px auto;max-width:360px;border:2px solid var(--gold);border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.4;text-align:left}
+.phonenote b{display:block;font:11px PS2,monospace;letter-spacing:.1em;word-spacing:.25em;color:var(--gold);margin-bottom:2px}
+@media (max-width:700px),(max-height:500px) and (max-width:1000px){.phonenote{display:block}.beston{display:none}}
+.phnote{margin:0 0 10px;font-size:14px;line-height:1.35;color:var(--muted)}
+/* KotH: the KING / reign / best line gets its own row under the title (was under the header at 1280x720) + readable READY sub-text */
+.kgame>.khud{flex:none;height:auto!important;min-height:0;row-gap:6px;align-items:center}
+.kgame .khud .kking,.kgame .khud .kbest{line-height:28px}
+.kgame .ktop{margin-top:4px}
+#kPSub{color:var(--ink)}
+/* Staff Defender tab (smart board) + its sheet */
+#sdTab .sdi svg,.phgames .sdi svg{width:22px;height:16px;display:block}
+.phgames .kni svg path{fill:currentColor!important}
+#sdDlg{max-width:min(620px,calc(100% - 32px));border:2px solid var(--gold);border-radius:18px;background:var(--panel);color:var(--ink);padding:18px 20px}
+#sdDlg::backdrop{background:rgba(10,11,16,.7)}
+#sdDlg h2{margin:0 0 4px;font:400 30px Lilita,sans-serif;letter-spacing:.05em;word-spacing:.12em;color:var(--gold)}
+#sdDlg .sdtag{font:11px PS2,monospace;letter-spacing:.1em;word-spacing:.25em;color:var(--coral)}
+#sdDlg ol{margin:8px 0 12px;padding-left:1.3em;line-height:1.45}#sdDlg li{margin:3px 0}
+#sdDlg .row{display:flex;gap:10px;flex-wrap:wrap}
+#sdDlg .btn{min-height:48px}
+</style></head>
 <body>
 <script>/* v3.41 remote join first: hide the start screen before anything else runs (Tyler 30 Nov: QR landed on the home screen) */
 (function(){ try { var s = location.search + "&" + location.hash.replace(/^#/, ""), m = s.match(/[?&#](?:remote|r)(?:=([A-Za-z0-9]*))?(?:&|$)/);
@@ -550,6 +589,8 @@ window.addEventListener("unhandledrejection", function(e){ try { ERRS.push("prom
  <div class="row"><button class="btn" id="startBtn" data-th="dark"><span class="moonic" aria-hidden="true">☾</span> DARK MODE</button><button class="btn alt" id="startLight" data-th="light">☀️ LIGHT MODE</button></div>
  <div class="fsrow"><label class="fsopt"><input type="checkbox" id="fsStart" checked> Open in full screen<span class="fsx"> (best on a projector)</span></label><label class="fsopt"><input type="checkbox" id="sfxStart" checked> Arcade sounds</label></div>
  <div class="press">PLAY IT AS A BAND</div>
+  <p class="beston">Best on a laptop or computer + projector. Playing on your own phone? <a href="../practice/">Bandcade Practice</a> is the phone app.</p>
+  <div class="phonenote" role="note"><b>ON A PHONE?</b> Live is made for the band-room screen. Students: open <a href="../practice/">Bandcade Practice</a>. Directors: use your phone as the remote (below).</div>
  <div class="srow" id="startLinks"><span id="pwaSlot"></span><button class="btn alt sm" id="rmJoinBtn" type="button" onclick="rmPhone('')">📲 Use your phone as the remote</button></div>
  <div class="sline">Free projector games for your whole band · no logins · nothing personal · <a class="btn alt sm sinline" id="emailBtn" data-use="teacher_pack" href="https://playbandcade.github.io/teachers/" target="_blank" rel="noopener">🎁 Free Band Room Pack</a> <details class="smore"><summary>more</summary><div class="newbar"><b>NEW</b> 📱&nbsp;phones&nbsp;as&nbsp;buzzers · 20&nbsp;levels&nbsp;to&nbsp;a&nbsp;FINAL&nbsp;BOSS · ties · 🖨&nbsp;PDF&nbsp;sheets&nbsp;for&nbsp;every&nbsp;section · ★&nbsp;Which&nbsp;Line&nbsp;hard&nbsp;mode</div><p>Watch the Shorts, then play them live: the Bandcade games for your whole band on the projector. Free beta, made by a band director. No logins. Settings stay on this computer; only class leaderboards and phone buzzers go online (nicknames only). We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p></details></div>
 </div></div>
@@ -650,7 +691,7 @@ svg.pxi{display:inline-block!important;vertical-align:-.12em;flex:0 0 auto;overf
     note:["..xxxxxx","..xxxxxx","..x....x","..x....x","..x....x","xxx..xxx","xxx..xxx","........"],
     people:[".gg..cc.",".gg..cc.","........","gggg.ccc","gggg.ccc","gggg.ccc","........","........"],
     bell:["...gg...","..gggg..","..gggg..",".gggggg.",".gggggg.","gggggggg","...oo...","........"],
-    palette:[".wwwww..","wwcwwbw.","wwwwwwww","wnwwkkw.","wwwwk...",".wwgwww.","..wwww..","........"],
+    palette:["..........oo.","........ooo..","..wwwwwsso...",".wwccwsswww..","wwwccwcwwwww.","wwwwwwwwbbww.","wnnwwkkwbbww.","wnnwk..kwwww.","wwwwwkkwggw..",".wwwwwwwggw..","..wwwwwwww..."],
     puzzle:["...nn...",".nnnnnn.",".nnnnnn.","nnnnnnn.","nnnnnnn.",".nnnnnn.",".nnnnnn.","...nn..."],
     chat:[".wwwwww.","wwwwwwww","wkwwkwwk","wwwwwwww",".wwwwww.","..ww....",".w......","........"],
     pencil:["......cc",".....gcc","....ggg.","...ggg..","..ggg...",".wgg....",".kw.....","k......."],
@@ -736,7 +777,7 @@ svg.pxi{display:inline-block!important;vertical-align:-.12em;flex:0 0 auto;overf
   <button class="ibtn" id="clsBtn" title="Your classes and their progress">👥<span>Class</span></button>
   <button class="ibtn" id="bzBtn" title="Students buzz in on their phones">🔔<span>Buzzers</span></button>
   <button class="ibtn" id="rmBtn" title="Run this screen from your phone">📲<span>Remote</span></button>
-  <button class="ibtn" id="disp" title="Colours and what you see" aria-label="Look">🎨<span>Look</span></button>
+  <button class="ibtn" id="disp" title="Look: theme, colours, music size, your band" aria-label="Look (theme, colours, music size)">🎨<span>Look</span></button>
   <button class="ibtn" id="gear" title="Level builder: make your own level" aria-label="Level builder">🧩<span>Builder</span></button>
   <button class="ibtn" id="prBtn" title="Print a sight-reading sheet + answer key">🖨<span>Print</span></button>
   <button class="ibtn" id="fbBtn" title="Send feedback" aria-label="Feedback">💬<span>Feedback</span></button>
@@ -1271,6 +1312,12 @@ function harmonizeLines(lines, cfg){
     for (let k = 0; k < total; k++) plan.push(seq[Math.floor(k / per) % seq.length]);
     if (total >= 3 && has[0] === "I"){ if (appr){ plan[total - 2] = appr; plan[total - 1] = "I"; } else plan[total - 1] = plan[total - 2]; }
     else plan[total - 1] = has[0];
+    /* d45 (Tyler 3 Dec: "if Scale Climb ends on mi, a progression that leads to 1 for the last note"): when this one-note line is the
+       TOP of the Scale Climb ladder (cfg.climbTop, or the page's ladder() in Scale Climb) and the note is mi, the last chord is I
+       (mi = its 3rd, the last 2 beats in 4/4 or the last bar) and the one before is iii (mi sol ti: ti -> do). Every chord still holds mi. */
+    try { if (pc === 3 && total >= 2 && has.includes("I") && has.includes("iii") && !cfg.noClimbHome){
+      let top = cfg.climbTop; if (top === undefined && typeof mode !== "undefined" && mode === "movedo" && typeof ladder === "function"){ const Ld = ladder(); top = Ld[Ld.length - 1]; }
+      const ns = lineNotes(lines[0]); if (top !== undefined && ns.length && ns[0].deg === top){ if (total >= 3) plan[total - 2] = "iii"; plan[total - 1] = "I"; } } } catch(_){}
     for (let b = 0; b < nb; b++) for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){ push(b, s0, seg, plan[n]); n++; }
     return out;
   }
@@ -2842,10 +2889,20 @@ function cviewUpd(){ let v = $("cview"); const on = mode === "movedo" && !!cfg.c
   document.body.classList.toggle("climbview", on);
   if (!on){ if (v) v.hidden = true; return; }
   if (!v){ v = document.createElement("div"); v.id = "cview"; v.className = "cview"; const mw = $("musicWrap"); mw.parentNode.insertBefore(v, mw); }
-  const L = ladder(), cur = (state.step || 0) % L.length, n = L.length;
-  v.innerHTML = `<div class="cvtop"><span class="cvtag">SCALE CLIMB</span><span class="cvn">NOTE ${cur + 1} OF ${n}</span></div>
-   <div class="cvlad" style="--n:${n}">${L.map((d, i) => `<div class="cvs ${i < cur ? "done" : i === cur ? "now" : ""}" style="--i:${i}"><b>${accH(concertName(d))}</b><span>${esc(degLabel(d, "solfege", cfg.scale))}</span></div>`).join("")}</div>
-   <div class="cvbar"><i style="width:${Math.round((cur + 1) / n * 100)}%"></i></div>`;
+  /* d45 (Tyler 3 Dec): no climbing boxes (they mean nothing to players on other notes). One big note card: solfege (the same
+     for every instrument) + the concert name; when the note changes the card slides UP to the next note. */
+  const L = ladder(), cur = (state.step || 0) % L.length, n = L.length, d = L[cur], nxt = L[cur + 1];
+  const face = dd => `<b>${esc(degLabel(dd, "solfege", cfg.scale))}</b><span>concert ${accH(concertName(dd))}</span>`;
+  if (!v._b){ v._b = 1; v.innerHTML = `<div class="cvtop"><span class="cvtag">SCALE CLIMB</span><span class="cvn" id="cvN"></span></div>
+   <div class="cvstage"><div class="cvcard" id="cvCard"></div><div class="cvnext" id="cvNext"></div></div><div class="cvbar"><i id="cvBar"></i></div>`; }
+  $("cvN").textContent = `NOTE ${cur + 1} OF ${n}`; $("cvBar").style.width = Math.round((cur + 1) / n * 100) + "%";
+  $("cvNext").innerHTML = nxt !== undefined ? `<i class="cvup" aria-hidden="true"></i>NEXT <b>${esc(degLabel(nxt, "solfege", cfg.scale))}</b>` : "LAST NOTE";
+  const card = $("cvCard"), key = cur + "|" + d + "|" + cfg.key + "|" + cfg.scale;
+  if (card.dataset.k !== key){ const up = v._cur !== undefined && cur > v._cur, old = card.dataset.k ? card.innerHTML : "";
+    card.dataset.k = key; v._cur = cur; const red = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!old || red || !up){ card.innerHTML = `<div class="cvf">${face(d)}</div>`; }
+    else { card.innerHTML = `<div class="cvf cvout">${old.replace(/^<div class="cvf[^"]*">|<\/div>$/g, "")}</div><div class="cvf cvin">${face(d)}</div>`;
+      setTimeout(() => { if (card.dataset.k === key) card.innerHTML = `<div class="cvf">${face(d)}</div>`; }, 650); } }
   v.hidden = false; }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#mdView"); if (!b) return; cfg.climbView = !cfg.climbView; save(); draw(); }, true);
 /* team setup: choose the split, or spin, or name your own; rounds */
@@ -3810,7 +3867,7 @@ function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const ph = gs.in
 function phoneUI(){ return (innerWidth <= 700 && innerHeight > innerWidth) || (innerHeight <= 500 && innerWidth <= 1000); }
 const PH = {home:null};
 function phoneMenuHTML(){ const games = [...document.querySelectorAll("header.hud nav button")];
-  return `<h3>GAME</h3><div class="phgames">${games.map(b => `<button type="button" class="btn ${b.getAttribute("aria-pressed") === "true" ? "" : "alt"}" data-phm="${b.dataset.m}">${b.innerHTML.replace(/<span class="nshort">[\s\S]*?<\/span>/, "")}</button>`).join("")}</div>
+  return `<p class="phnote">Live works best on a laptop + projector. On your own phone, use <a href="../practice/">Bandcade Practice</a>.</p><h3>GAME</h3><div class="phgames">${games.map(b => `<button type="button" class="btn ${b.getAttribute("aria-pressed") === "true" ? "" : "alt"}" data-phm="${b.dataset.m}">${b.innerHTML.replace(/<span class="nshort">[\s\S]*?<\/span>/, "")}</button>`).join("")}</div>
    <h3>LEVEL + TEMPO</h3><div class="phlt" id="phLT"></div>`; }
 function phoneMenuBind(d){ const box = $("phLT"), lp = document.querySelector(".lvlpick"), ht = $("hTempo");
   if (box && lp && ht){ PH.home = [[lp, lp.parentNode, lp.nextSibling], [ht, ht.parentNode, ht.nextSibling]]; box.appendChild(lp); box.appendChild(ht); }
@@ -4104,5 +4161,23 @@ const USE = (() => {
   window.bcPwa = {draw, state: () => ({deferred: !!deferred, iosSafari, standalone: standalone()})};
 })();
 </script>
-</body>
+
+<script>
+/* ===== d45: STAFF DEFENDER on Bandcade Live (Tyler 3 Dec): a smart-board game, one student at a time ===== */
+(function(){
+  const nav = document.querySelector("header.hud nav"); if (!nav) return;
+  const ICON = '<svg viewBox="0 0 11 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 1h11v1H0zM0 3h11v1H0zM0 5h11v1H0zM0 7h11v1H0zM6 2h3v3H6zM8 0h1v3H8z"/></svg>';
+  const b = document.createElement("button"); b.type = "button"; b.id = "sdTab"; b.dataset.m = "sdboard"; b.title = "Staff Defender: name the notes (best on an interactive whiteboard)"; b.setAttribute("aria-label", "Staff Defender, smart board game");
+  b.innerHTML = `<i class="sdi">${ICON}</i><span class="nlong">STAFF DEFENDER</span><span class="nshort">STAFF DEFENDER</span>`; nav.appendChild(b);
+  const d = document.createElement("dialog"); d.id = "sdDlg"; d.setAttribute("aria-labelledby", "sdT");
+  d.innerHTML = `<div class="sdtag">SMART BOARD &nbsp;ONE PLAYER AT A TIME</div><h2 id="sdT">STAFF DEFENDER</h2>
+    <p>Name each note before Glitch steals it. <b>Best on an interactive whiteboard</b>: the notes need a tap or a click, so it is not a whole-band game.</p>
+    <ol><li>One student comes up to the board and plays <b>Infinite</b>: as many notes as they can before Glitch takes 3 lives.</li><li>Their score goes in the turn list. Tap <b>NEXT PLAYER</b> for the next student.</li><li>Pick the clef, instrument, level and range first. The turn list stays until you close the tab.</li></ol>
+    <div class="row"><a class="btn" id="sdGo" href="../practice/staff-defender/?board=1&amp;from=live">OPEN STAFF DEFENDER</a><button type="button" class="btn alt" id="sdX">Close</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector("#sdX").onclick = () => d.close();
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && d.open){ e.preventDefault(); e.stopImmediatePropagation(); d.close(); } }, true);
+  b.onclick = e => { e.preventDefault(); try { if (window.KO && KO.open) kClose(); } catch(_){} try { d.showModal(); } catch(_){ d.setAttribute("open", ""); } };
+})();
+</script></body>
 </html>
