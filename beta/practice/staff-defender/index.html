@@ -357,8 +357,8 @@ const accHTML = txt => txt.replace(/[♯♭♮]/g, c => accSVG(ACC_CH[c]));
 const REDUCED = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(_){ return false; } };
 
 /* ---------- GLITCH (our villain: a corrupted eighth note, pixel art) ---------- */
-const GMAP = [".........SA...", ".........SAA..", ".........S.AA.", ".........S..A.", "...OOOOO.S....", "..OBBBBBOO....", ".OBBEEEBBBO...", "OBBEEPEBXBBO..", "OBBEEEBBBXBO..", "OBMBMBMBBBBO..", ".OBMBMBMBDO...", "..ODDDDDDO....", "...O.OO.O....."];
-const GCOL = {B: "#B0FF5A", D: "#62BE32", O: "#181622", E: "#FAFAFA", P: "#181622", M: "#181622", A: "#FF5AC8", X: "#FF5AC8", S: "#62BE32"};
+const GMAP = [".........SA...", ".........SAA..", ".........S.AA.", ".........S..A.", "...OOOOO.S....", "..OBBBBBOO....", ".OBEEEBXBXBO..", "OBBEPEBBXBBO..", "OBBEEEBXBXBO..", "OBMMMMMMMBBO..", ".OBWMWMWMBO...", "..ODDDDDDO....", "...O.OO.O....."]; /* d39b (Tyler 2 Dec): same green Glitch, clearer face: 3x3 eye + full pink X eye + teeth */
+const GCOL = {B: "#B0FF5A", D: "#62BE32", O: "#181622", E: "#FAFAFA", P: "#181622", M: "#181622", W: "#FAFAFA", A: "#FF5AC8", X: "#FF3BA8", S: "#62BE32"};
 /* d39: Glitch look options (?glitch=1..4; 0 = the d38 look). Same 14x13 grid. */
 const GLOOKS = {
   1: {name: "Bandit", map: [".........SAA..", ".........SAAA.", ".........S.AA.", ".........S..A.", "...OOOOO.S....", "..OBBBBBOO....", ".OBHBBBBBBO...", "OKKKKKKKKKKO..", "OKEPKKKEPKKO..", "OBKKKKKKKKBO..", "OBBOWOWOWBBO..", ".OBDDDDDDBO...", "..OOOOOOOO...."],
