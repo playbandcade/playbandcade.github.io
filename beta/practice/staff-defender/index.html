@@ -843,11 +843,11 @@ const BGM = (() => {
     if (L >= 6 && (s16 === 7 || s16 === 15)) hit(c, t, .05, .06, "bandpass", 2000);
     if (L >= 5 && bar === 3 && s16 >= 12) hit(c, t, .07, .09 + (s16 - 12) * .03, "bandpass", 2100);
     /* L3 closed hats (8ths), L6+ 16ths */
-    if (L >= 3 && s16 % 2 === 0) hit(c, t, .03, .055, "highpass", 7500);   /* d47: 8ths only (Tyler: too much with the sixteenths) */
+    if (L >= 3 && (boss || s16 % 2 === 0)) hit(c, t, .03, boss && s16 % 2 ? .04 : .055, "highpass", 7500);   /* d47: 8ths; d48 (Tyler: "Bring some sixteenths back at level 7"): 16ths at L7 only, off-16ths softer */
     /* L6+ crash on bar 1 */
     if (L >= 6 && st === 0) hit(c, t, .9, .09, "highpass", 5000);
     /* L4 arpeggio (square, quiet): 8ths, L7 16ths, chord tones only */
-    if (L >= 4 && s16 % 2 === 0){ const a = [0, 1, 2, 1, 2, 0, 1, 2][(s16 >> 1) % 8]; osc(c, t, hzM(deg(hiBase - 12, triad[a])), sp * .9, "square", .024); }
+    if (L >= 4 && (boss || s16 % 2 === 0)){ const a = [0, 1, 2, 1, 2, 0, 1, 2][(s16 >> (boss ? 0 : 1)) % 8];   /* d48: 16ths at L7 */ osc(c, t, hzM(deg(hiBase - 12, triad[a])), sp * .9, "square", .024); }
     /* L5 heroic lead (diatonic degrees from the chord root); L7 an octave up */
     if (L >= 5){ const m = MEL[bar % MEL.length][s16]; if (m !== null){ osc(c, t, hzM(deg(hiBase + (boss ? 12 : 0), r + m)), sp * 1.8, "square", .028); } }
   }
