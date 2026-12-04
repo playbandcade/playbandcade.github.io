@@ -1965,7 +1965,7 @@ function dailyLine(lv, day){ const S = SUBS[lv] || SUBS[0]; return genLine({...b
 /* ---------- audio ---------- */
 const AU = {ctx:null, buf:{}, srcs:[], cues:[], raf:0, master:null, loaded:false};
 const SBASE = {flute:70, trumpet:70, horn:70, clarinet:58, trombone:58, tuba:46, glock:91};
-function ac(){ if (!AU.ctx){ AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); AU.master = AU.ctx.createGain(); AU.master.gain.value = .9; AU.master.connect(AU.ctx.destination); } if (AU.ctx.state === "suspended" && !(typeof WU !== "undefined" && WU.paused)) AU.ctx.resume(); return AU.ctx; }
+function ac(){ if (!AU.ctx){ AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); AU.master = AU.ctx.createGain(); AU.master.gain.value = .9; AU.master.connect(AU.ctx.destination); } if (AU.ctx.state !== "running" && AU.ctx.state !== "closed" && !(typeof WU !== "undefined" && WU.paused)) { try { const _p = AU.ctx.resume(); _p && _p.catch && _p.catch(() => {}); } catch(_){} } return AU.ctx; }
 /* v3.41 phone sound (Tyler 30 Nov: no audio on his phone): iPhone plays web audio even with the silent switch on when the session is "playback";
    every tap/key resumes the context and plays a silent buffer (mobile unlock); if sound is still blocked after a tap, a big pill says so. */
 try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(_){}
@@ -1973,10 +1973,30 @@ function auUnlock(){ try { const c = ac(); if (!auUnlock.done){ const b = c.crea
   clearTimeout(auUnlock._t); auUnlock._t = setTimeout(sndPillCheck, 700); } catch(_){} }
 function sndPillCheck(){ const p = document.getElementById("sndPill"); if (!p || !AU.ctx) return; const bad = AU.ctx.state !== "running" && !(typeof WU !== "undefined" && WU.paused); p.hidden = !bad; }
 (function(){ const p = document.createElement("button"); p.id = "sndPill"; p.hidden = true; p.type = "button";
-  p.innerHTML = `<b>🔊 Tap for sound</b><small>${/iPhone|iPad/.test(navigator.userAgent) ? "iPhone: flip the silent switch off and turn the volume up" : "Phone: turn up the MEDIA volume (press volume up while it plays)"}</small>`;
+  p.innerHTML = `<b>Tap for sound</b><small>${/iPhone|iPad/.test(navigator.userAgent) ? "iPhone: flip the silent switch off and turn the volume up" : "Phone: turn up the MEDIA volume (press volume up while it plays)"}</small>`;
   p.onclick = e => { e.stopPropagation(); try { AU.ctx && AU.ctx.resume().then(() => { sndPillCheck(); try { jingle("point"); } catch(_){} }); } catch(_){} };
   const go = () => document.body && !document.body.classList.contains("rmphone") && document.body.appendChild(p); if (document.body) go(); else addEventListener("DOMContentLoaded", go);
   ["pointerdown", "touchend", "keydown"].forEach(ev => addEventListener(ev, auUnlock, {capture:true, passive:true})); })();
+/* d51a sound recovery (Tyler 4 Dec: sound lost after leaving the app; iPhone 'interrupted' state) */
+(function(){
+  const wuP = () => typeof WU !== "undefined" && WU.paused;
+  function tryResume(){ try { if (AU.ctx && AU.ctx.state !== "running" && AU.ctx.state !== "closed" && !wuP()) { const _p = AU.ctx.resume(); _p && _p.catch && _p.catch(() => {}); } } catch(_){} }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tryResume(); });
+  addEventListener("pageshow", tryResume); addEventListener("focus", tryResume);
+  let failT = 0;
+  function rebuild(){ const old = AU.ctx; if (!old) return; const t0 = old.currentTime;
+    try { AU.srcs.forEach(x => { try { x.stop(); } catch(_){} }); } catch(_){} AU.srcs.length = 0;
+    try { old.close(); } catch(_){}
+    AU.ctx = null; auUnlock.done = false; const c = ac(); const d = c.currentTime - t0; AU.cues.forEach(q => { q.t += d; });
+    try { const b = c.createBuffer(1, 1, 22050), x = c.createBufferSource(); x.buffer = b; x.connect(c.destination); x.start(0); auUnlock.done = true; } catch(_){}
+    window.BC_AU_REBUILDS = (window.BC_AU_REBUILDS || 0) + 1; }
+  function onTap(){ const c = AU.ctx; if (!c || wuP()) return;
+    if (c.state === "running") { failT = 0; return; }
+    const now = performance.now();
+    if (!failT) { failT = now; tryResume(); return; }
+    if (now - failT > 600) { failT = 0; rebuild(); } }
+  ["pointerdown", "touchend", "keydown"].forEach(ev => addEventListener(ev, onTap, {capture:true, passive:true}));
+})();
 async function loadSamples(){
   if (AU.loaded) return; const c = ac();
   await Promise.all(Object.keys(SMP).map(id => { const bin = atob(SMP[id]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
