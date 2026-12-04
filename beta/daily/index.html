@@ -368,9 +368,10 @@ function drawBar(svg,groups,o){
 
 /* ---------- audio ---------- */
 let ac=null,BUF={};
+document.addEventListener("visibilitychange", () => { try { if (document.visibilityState === "visible" && ac && ac.state !== "running" && ac.state !== "closed") ac.resume().catch(() => {}); } catch(_){} });
 async function initAudio(){
  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();}
- if(ac.state!=="running")await ac.resume();
+ /* d43a: never wait forever for resume (Tyler 4 Dec: won't start after refresh) */ const _wait = p => Promise.race([Promise.resolve(p).catch(() => {}), new Promise(r => setTimeout(r, 800))]); if(ac.state!=="running"){ await _wait(ac.resume()); if(ac.state!=="running"&&ac.state!=="closed"){ try{ac.close();}catch(_){} ac=new (window.AudioContext||window.webkitAudioContext)(); BUF={}; window.BC_AU_REBUILDS=(window.BC_AU_REBUILDS||0)+1; await _wait(ac.resume()); } }
  const keys=Object.keys(SND).filter(k=>!BUF[k]);
  await Promise.all(keys.map(async k=>{const bin=atob(SND[k]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);BUF[k]=await new Promise((res,rej)=>ac.decodeAudioData(u.buffer,res,rej))}));
 }
