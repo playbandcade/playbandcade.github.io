@@ -129,6 +129,20 @@ button.sec{background:#2d3040;color:var(--cream);box-shadow:0 5px 0 #1d1f2a;font
 .plabel{white-space:nowrap;overflow:hidden;min-height:1.4em}
 .cast8 .pl img{image-rendering:pixelated;image-rendering:crisp-edges}
 </style>
+<style id="glb43">/* d43: Glitch B in the Daily (floats in his corner, as in Staff Defender d47) */
+.stage .glb{position:absolute;right:1.6%;top:3%;width:17%;aspect-ratio:1/1;z-index:3;pointer-events:none;animation:glbob 2.4s ease-in-out infinite}
+.stage .glb img{width:100%;height:100%;image-rendering:pixelated;display:block}
+.stage .glb .fx{position:absolute;inset:0;opacity:0}
+@keyframes glbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+.stage .glb.beat{animation:glbeat .9s ease-in forwards}
+@keyframes glbeat{20%{transform:translateY(-10%) rotate(-8deg)}100%{transform:translateY(160%) rotate(25deg);opacity:0}}
+.stage .glb.win{animation:glwin .7s steps(2) 2}
+.stage .glb.win .fx{animation:glfx .7s steps(2) 2}
+@keyframes glwin{0%,100%{transform:translateY(0)}50%{transform:translateY(-14%) scale(1.08)}}
+@keyframes glfx{0%,49%{opacity:.85}50%,100%{opacity:0}}
+html.cast8 .stage .glb{width:16%}
+@media (prefers-reduced-motion:reduce){.stage .glb,.stage .glb.win,.stage .glb.win .fx{animation:none}.stage .glb.beat{animation:none;opacity:0}}
+</style>
 </head>
 <body>
 <div id="app">
@@ -529,5 +543,24 @@ function fit(){try{app.style.maxWidth="";document.body.classList.remove("fitc");
 addEventListener("resize",fit);new MutationObserver(fit).observe(g,{attributes:true,attributeFilter:["class"]});
 const rs=window.startRound;if(typeof rs==="function"){window.startRound=function(){const r=rs.apply(this,arguments);requestAnimationFrame(fit);return r}}
 setInterval(()=>{if(!g.classList.contains("hide"))fit()},1500);window.__fit=fit})();</script>
+<script>
+/* ===== d43 Glitch B in the Daily (OPEN LOOPS row 37; run D 4 Dec). Art = gen_glitchB48.py v2 (face first).
+   Display only: nothing here reads or changes the puzzle lines, the seed, scores or streaks. ===== */
+(function(){
+  const GLB = {"1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABm0lEQVR42u1YsUrDUBQ9CfmA2kJ1suDgZnar+AOumQQ/oISC0E06dnUqxdEf6Nof6BD3uDnpaMG2f1AHueWSpMb67suLcA+URwg059xz3rvvPUChUCgUBvCq+lCj2d7w5/VyIfJtvyrynX6ITj/E6vYJcRLlBNVaAMewNxP9P99lfiVcqFzApDsFALEoOXFg9HgtFiUnArLkTVxwIoBiJBElp5NYIkpelX0AAN7HKdbLhSfV2AJX1f9XndgmVIAKUAEqQAWoABXgEkHdjohOBBDxOIkK3788v37vRN9Qr3uhMuK7hMwHqfvdaKPZ3hBxfsL6CWfnp/VwgMhfHF0CAG5O7rbvytyQdsE3qTyRX31+bH/ZIyMfbbgQ7Ev+6iHMkQeAg9ZhzoVhbyZ6hSLiAK9gWVyIPHeAIlSbRkaVJye4KKq8TQc8k/zvC159Z5M4GwFaQstGG+RFOnGcRBgd3wMJdo6T7hQ0+SXJ/6kP0Er0m+Uw65Y0eSMHODkupmiVmQ9SABAnb9SJAYD3hCLYJC66mYPl60OFwiK+ABJJzB9RDYX/AAAAAElFTkSuQmCC", "3": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACHElEQVR42u1Yv0sCYRh+7pRwy1PwCApMJ6EhtwgCae0mB4UiQl2D/gGHIuegP0BBnHK4yfabLGhojogIIVDwxxJFy9f0xaVn9+u7O4XvWT49Ps/n8X3e7zlfgIODg8MKorEEicYShL4221/uFki5WzDdJ05fIGe3hJzdEtbk5eMM5OMMorEEyXdylkRYQdjvSuQ7OUv7Grtt4b/q0D0zAoTrA8FPW01GA1ffJ/pdAVXR/lTDiZUau22BVigcREPXb06ADpt7iUEIkFqlGSstlQCjxnYqIhwkcRZWEoMkz8JKgQiYjAaC1CrNZIITKwVmocloIKiKRqbf282FQHtgmqyTUFuIU2gpm5gL4AK4AC6AC+ACuACWz0KsxiS+C6DEzcYlr/c9vL+tMBcguCVvdc5DRQDAY+0FbscprnuAklcVDaqiYT+5Z/qZzZ0NAEC2mmZmOcENeUr6dOvS1uTt9b7HrAqiW9scrZ1iPOxjPOwb/2nXrXqwqoLohrz+l5fiMsbD/p/JW6XYRP3mBJVic7FzQIrLhhai5I0q4PspFI0lSLaa/m1E6Gad1D5SXLZ0nLI8icIspmqVu6Kt0flCWYh63mz1KgdCVjd+fX5cTB6+zyOpEKT11d/rmcMk6ttXeN5/mruqioZIKsScvO0coH2gDyWr6esFeUdBphcxT4ietJfkXSUxDSMzPNZeAMAT8kwe5mBzfMjBsWD4Ad1f+NJChueuAAAAAElFTkSuQmCC", "5": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACgElEQVR42u1ZPWvbQBh+ZPQDHAcUEF0N2ZrBFEMKgaRkaZP4J5hAl2Lw0qV08NgOWQxyx+Kf4KaE0tIUPHQT1Euh4DUIInDdf6AO5cTpdCfdySfLSe8FI8m+j+d53+e993QG7pOdXR5HZ5fH0V3CXMN9MzoKUf8qivpXGx0RW9dA9Yajleif36El0y7ViHjcGj61VMAvTy60enbr48uYBFHEh9MvFjcHRFJRltDzC73PshEQeV02GmVHIDcHWIAkZNapvIxe/1gAAN7dvCkM+sWDV/EYhXMgT3ObFoHaquA3IgdWJVBlBCxoqgG0fteZAzZKMNnJdRTCO78XMgQMAUPAEDAEDAFDwBD4nwnYVQNY9TjGrhpws+cCAOZesH4CKt4jbQ/Ge9zf3bGDn/iEwA8BryQCRb1XbziRCHiKSMsBesDcQ6TtlTLPe8QCP8TcCxJvZAT84e5+ou23X9+Vxyq0CqnIxG05aPbcuA/P84P2CIP2KNV32p1h2p2BjXDe/LZM6A939zFoj+IJsiJBS4DXjnw37c6499rqAO29QXuE5eI2/tCemlz3E1c2P2jJENlMTj4nfmPHJCYjIVsm6ZaL2383Dx+n2naOhphc99E5Gsqf+WzvZD4Hfri+OkDAq5Bg5UI/q4AXrkJsBKbdWRyFre2dTL3SANyWI2zHSuZgvJfoKyMfLoF6w4maPTdz8ixQdG0QjcNLWrav7OFYTRZY3jXwwxSAuRcg8MOULFjJ8PquLCHWe5Mn79H5es69Pnr7LPY4r5CxKxLPSDVXPZa0spZRMrFITqxnRd6ji5Fo+1HkPDV3K1GG9wiZooCV90Jleq+Slw/d/wcbM1ax/QUN/JslPsJ/xAAAAABJRU5ErkJggg==", "p1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAoElEQVR42u2YMQ7AIAwDY9Rf9f97f+TunRBDsKmzgVQ1hxM5AN5POcco8whAAAJgHlfjv/hZw0kBTu6lB7qDJyjAlJCzCkoKMCXUGJjck3LicnbiDHMBCEAAAhCAAFReJRquiLsA6FpCXEyeCgB0bmKqlN1wPflVAKnkY2QBMAfAae9CLQBQSn6HAlDoASx+gxKaRjFpbCjxcRpV8YF/A7xp6hRzIDvYhAAAAABJRU5ErkJggg==", "p3": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAx0lEQVR42u2YwQrDMAxDrdC/2v/f90faZYcxKCRdV0tUgdIWWuJnOXZi8PEs5zHKfAQgAEYAfF/1cZ/9fgmAkxOsGv/9fMocm3B0YMIhGDs/4sKwsl/EPKgOkoUUQklJAaaQOaowhHO8vALYeYdTJcaCMlnEAQhAAAIQgAAE4OyxKR3QuwDoHELshh6NnmcnAMs4C9G5Myfj+VsWMl7cnYgC1dgb+gsA1IzvUgCdIQQl448qABXjf9mNYiG1Qnk7japU4nsDvACO5x9xXDTWDwAAAABJRU5ErkJggg==", "p5": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA6ElEQVR42u2ZSw7DIAxEOxa36v33vdF000UUqQoBY+xoImWRKBA/f7Ax4PvzqnzZ6Zm/uyxAeQvgYIkSFmmOc3mDwsOF0DnRCiuxJzbt4oOSLoSEcuIKAH/Mh4xCV1lGOQrAxK70vESWOYgRnchmlUDVQgIQgAAEIAABCEAAKqdz7rwyATCTBbix8TUEwECts2djZDcm4waXoQcAJ37M1TFjO7W3Og+wQnfCkguvUiJ9c8uq+n6EBRAx1hb1RjExFzxiwFN7uDEOnrUQBuIBHe9dzx9ah0B0Njuiq1FkPr1pgSuLMvEjAb4+SyyAhzTG3AAAAABJRU5ErkJggg=="};
+  const stOf = () => { try { return practice ? "1" : round && round.lv === 3 ? "5" : round && round.lv === 2 ? "3" : "1"; } catch(_){ return "1"; } };
+  function put(stage, st){ if (!stage) return null; let g = stage.querySelector(".glb");
+    if (!g){ g = document.createElement("div"); g.className = "glb"; g.setAttribute("role", "img"); g.innerHTML = '<img alt=""><img class="fx" alt="">'; stage.appendChild(g); }
+    g.className = "glb"; g.setAttribute("aria-label", "Glitch, the bad note");
+    const im = g.querySelectorAll("img"); if (im[0].getAttribute("src") !== GLB[st]) im[0].setAttribute("src", GLB[st]); if (im[1].getAttribute("src") !== GLB["p" + st]) im[1].setAttribute("src", GLB["p" + st]); return g; }
+  put(document.getElementById("heroStage"), "1");
+  const _start = startRound;
+  startRound = function(){ const r = _start.apply(this, arguments); try { put(document.getElementById("stage"), stOf()); } catch(e){} return r; };
+  const _ans = answer;
+  answer = async function(){ const n = res.length; const r = await _ans.apply(this, arguments);
+    try { if (res.length > n){ const g = put(document.getElementById("stage"), stOf()); void g.offsetWidth; g.classList.add(res[res.length - 1] ? "beat" : "win"); } } catch(e){}
+    return r; };
+})();
+</script>
 </body>
 </html>
