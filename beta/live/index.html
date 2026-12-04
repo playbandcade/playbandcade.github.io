@@ -676,7 +676,7 @@ body.climbview .banner #sub{display:none}
 #moreBody h3,#msg,#winSub,.anyc b,.beta,.card .L small,.codebox small,.count .beats b.go,.count small,.cvcrow em,.instk button,.judge .whyl,.kbadge,.khud,.knames span,.knew,.koth h4,.kprev span,.kseg button,.ktag,.ktempo b,.lbcol b,.logo,.logo span,.lrow .ln b,.lvlpop h4,.notes .big em,.notes .big span,.notes .big>span,.notes .edit,.notes .fam span,.popbox h4,.pre b,.rmw h4,.rmw header b,.rmw header span,.setup h3,.start .newbar b,.start .press,.strip .chip b,.styles button,.team .key,.team b,.tune .tone,.tune th,.tune th.solnote,.vs i,.win .wt,.wubar .wut,.wubar b,kbd,nav button{letter-spacing:.08em;word-spacing:.18em}
 svg.pxi{display:inline-block!important;vertical-align:-.12em;flex:0 0 auto;overflow:visible}
 </style>
-</head>
+<style>/* d47 */ #doTab .sdi svg,.phgames #doTab .sdi svg{width:22px;height:auto}</style></head>
 <body>
 <script>/* v3.41 remote join first: hide the start screen before anything else runs (Tyler 30 Nov: QR landed on the home screen) */
 (function(){ try { var s = location.search + "&" + location.hash.replace(/^#/, ""), m = s.match(/[?&#](?:remote|r)(?:=([A-Za-z0-9]*))?(?:&|$)/);
@@ -708,7 +708,7 @@ window.addEventListener("unhandledrejection", function(e){ try { ERRS.push("prom
    whatever code wrote it (static HTML, innerHTML, textContent). Where an icon can't go (option text, title, aria-label,
    placeholder, the tab title), the emoji is simply removed. Music signs (sharp/flat/natural, notes) are notation: kept. */
 (function(){
-  const PAL = {k:"#181A22", g:"#FFC42E", o:"#C98A12", c:"#F06E5A", w:"#FFF6E4", b:"#5EC8FF", n:"#7BD88F", r:"#E8414E", y:"#FFE066", s:"#9AA3B5"};
+  const PAL = {k:"#181A22", g:"#FFC42E", o:"#C98A12", c:"#F06E5A", w:"#FFF6E4", b:"#5EC8FF", n:"#7BD88F", r:"#E8414E", y:"#FFE066", s:"#9AA3B5", d:"#3E9A5C", e:"#B8BFCE"};   /* d48 shades */
   const G = {
     play:["x.......","xxx.....","xxxxx...","xxxxxxx.","xxxxxxx.","xxxxx...","xxx.....","x......."],
     back:[".......x",".....xxx","...xxxxx",".xxxxxxx",".xxxxxxx","...xxxxx",".....xxx",".......x"],
@@ -726,17 +726,17 @@ window.addEventListener("unhandledrejection", function(e){ try { ERRS.push("prom
     people:[".gg..cc.",".gg..cc.","........","gggg.ccc","gggg.ccc","gggg.ccc","........","........"],
     bell:[".......kk.......", "......kggk......", ".....kgggok.....", "....kgwgggok....", "....kgwgggok....", "...kgwggggook...", "...kgwggggook...", "...kggggggook...", "..kgwggggggook..", "..kggggggggook..", ".kggggggggggook.", "kkkkkkkkkkkkkkkk", "kooooooooooooook", ".kkkkkkkkkkkkkk.", "......kggk......", ".......kk......."],
     palette:["..........oo.","........ooo..","..wwwwwsso...",".wwccwsswww..","wwwccwcwwwww.","wwwwwwwwbbww.","wnnwwkkwbbww.","wnnwk..kwwww.","wwwwwkkwggw..",".wwwwwwwggw..","..wwwwwwww..."],
-    puzzle:[".....kkkk.......", "....knnnnk......", "....knwnnk......", ".....knnk.......", "kkkkkknnkkkkk...", "knwnnnnnnnnnk...", "knnnnnnnnnnnkkk.", "kkknnnnnnnnnnnnk", "..knnnnnnnnnnnnk", "..knnnnnnnnnnnnk", "kkknnnnnnnnnnnnk", "knnnnnnnnnnnkkk.", "knnnnnnnnnnnk...", "knnnnnnnnnnnk...", "kkkkkkkkkkkkk..."],
+    puzzle:["................", "......kkkk......", ".....knwnnk.....", ".....knnnnk.....", "..kkkkknnkkkkk..", "..knwnnnnnnnnk..", "..knnnnnnnnnnkkk", "..kkknnnnnnnnndk", "....knnnnnnnnndk", "..kkknnnnnnnnndk", "..knnnnnnnnnnkkk", "..knnnnnnnnnndk.", "..knnnnnnnnnndk.", "..kddddddddddk..", "..kkkkkkkkkkkk..", "................"],
     chat:[".wwwwww.","wwwwwwww","wkwwkwwk","wwwwwwww",".wwwwww.","..ww....",".w......","........"],
     pencil:[".............kkk", "............kccc", "...........kccck", "..........ksssk.", ".........kggok..", "........kwgok...", ".......kwgok....", "......kwgok.....", ".....kggok......", "....kggok.......", "...kggok........", "..kwwwk.........", "..kwkk..........", "..kk............", "................", "................"],
     mic:["..ssss..","..ssss..","..ssss..","..ssss..",".x.ss.x.","..xxxx..","...xx...","..xxxx.."],
     repeat:["..xxxxx.",".x....xx","x....xxx","x.......",".......x","xxx....x","xx....x.",".xxxxx.."],
     shuffle:["............xx..", "............xxx.", "xxxxx....xxxxxxx", "xxxxxx..xxxxxxxx", "....xxx.xx..xxx.", "....xxxxxx..xx..", ".....xxxx...x...", "......xxx...x...", "....xxxxxx..xx..", "....xxxxxx..xxx.", "xxxxxx..xxxxxxxx", "xxxxx....xxxxxxx", "............xxx.", "............xx.."],
-    trumpet:[".....k.k.k......", "....kwkwkwk.....", "....ksksksk....k", "....ksksksk...kw", "....ksksksk..kgw", "....kgggggk.kggw", "kkkkkgggggkkgggw", "kggggggggggggggw", "kkkgkoooookkooow", "..kgkkkkkkgkkoow", "..kggggggggk.kow", "...kkkkkkkk...kw", "...............k"],
+    trumpet:["................", "................", "....k.k.k.......", "...kwkwkwk......", "...kskskskk...kk", "...kskskskk..kgk", "..kkkkkkkkkkkggk", "kkkgwwwwwwwwwggk", "kwkggggggggggggk", "kkkgggggggggoogg", "..kkkkookkkkkoog", "...kggggggk..kog", "....kkkkkkk...kk", "................", "................", "................"],
     rest:[".xx.....", "..xx....", "..xxx...", "...xxx..", "...xxxx.", "..xxxx..", ".xxxx...", ".xxx....", "..xxx...", "...xxx..", "...xxxx.", "..xxx...", ".xxx....", ".xx.....", "..xxx...", "....xx.."],
     calendar:[".k....k.","cccccccc","wwwwwwww","wkwkwkww","wwwwwwww","wkwkwkww","wwwwwwww","........"],
     megaphone:["......cc","....cccc","wwcccccc","wwcccccc","....cccc","..s...cc","..s.....","........"],
-    gear:[".......xx.......", ".......xx.......", "..xxx..xx..xxx..", "..xxxxxxxxxxxx..", "..xxxxxxxxxxxx..", "...xxxxxxxxxx...", "...xxx....xxx...", "xxxxxx....xxxxxx", "xxxxxx....xxxxxx", "...xxx....xxx...", "...xxxxxxxxxx...", "..xxxxxxxxxxxx..", "..xxxxxxxxxxxx..", "..xxx..xx..xxx..", ".......xx.......", ".......xx......."],
+    gear:["......xxxx......", "......xxxx......", "..xx.xxxxxx.xx..", ".xxxxxxxxxxxxxx.", "..xxxxxxxxxxxx..", "..xxxxx..xxxxx..", "xxxxxx....xxxxxx", "xxxxx......xxxxx", "xxxxx......xxxxx", "xxxxxx....xxxxxx", "..xxxxx..xxxxx..", "..xxxxxxxxxxxx..", ".xxxxxxxxxxxxxx.", "..xx.xxxxxx.xx..", "......xxxx......", "......xxxx......"],
     check:[".............kkk", "............knnn", "...........knnnn", "..........knnnnn", ".........knnnnnk", ".kkk....knnnnnk.", "knnnk..knnnnnk..", "knnnnk.knnnnnk..", "knnnnnknnnnnk...", ".knnnnnnnnnk....", "..knnnnnnnk.....", "...knnnnnk......", "....knnnk......."],
     headphones:["..xxxx..",".x....x.","x......x","x......x","cc....cc","cc....cc","cc....cc","........"],
     flag:["x.......","xkwkwkw.","xwkwkwk.","xkwkwkw.","xwkwkwk.","x.......","x.......","x......."],
@@ -3944,7 +3944,7 @@ function kEl(){ let d = $("koth"); if (d) return d;
   d = document.createElement("div"); d.id = "koth"; d.className = "overlay koth"; d.hidden = true; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "King of the Hill");
   d.innerHTML = `<button type="button" class="xclose" id="kX" title="Close (Esc)" aria-label="Close">✕</button><div id="kSetup" class="ksetup"></div>
    <div id="kGame" class="kgame" hidden>
-    <div class="khud"><b class="kt">${K_CROWN} KING OF THE HILL</b><button type="button" class="klvchip" id="kLv" aria-haspopup="true" aria-expanded="false" title="Change level + difficulty (L)"></button><span class="ktempo"><button type="button" class="tb" id="kSlow" aria-label="slower">−</button><b id="kBpm"></b><button type="button" class="tb" id="kFast" aria-label="faster">+</button></span><span class="kking">KING <b id="kKing"></b> · reign <b id="kReign">0</b></span><span class="kbest">best <b id="kBest">—</b></span></div>
+    <div class="khud"><b class="kt">${K_CROWN} KING OF THE HILL</b><button type="button" class="klvchip" id="kLv" aria-haspopup="true" aria-expanded="false" title="Change level + difficulty (L)"></button><button type="button" id="kLvDn" hidden tabindex="-1">Level down</button><button type="button" id="kLvUp" hidden tabindex="-1">Level up</button><span class="ktempo"><button type="button" class="tb" id="kSlow" aria-label="slower">−</button><b id="kBpm"></b><button type="button" class="tb" id="kFast" aria-label="faster">+</button></span><span class="kking">KING <b id="kKing"></b> · reign <b id="kReign">0</b></span><span class="kbest">best <b id="kBest">—</b></span></div>
     <div class="klvpop" id="kLvPop" hidden></div><div class="ktop"><div class="kphase" id="kPhase"><b id="kPLab">READY</b><span id="kPSub"></span><div class="klights" id="kLights"></div></div>
      <div class="kcall" id="kCall"><span class="ktag" id="kTag"></span><div class="music kcmus" id="kNota"></div><div class="kmsg" id="kMsg"></div></div>
      <div class="kctl"><button type="button" class="btn kout" id="kOut">OUT! <small id="kOutWho">tap a seat</small></button><div class="row"><button type="button" class="btn alt" id="kPause">⏸ Pause</button><button type="button" class="btn alt" id="kStop">■ Stop</button></div><p class="hint">Enter = OUT · 1–9, 0 = seat · Space = pause</p></div></div>
@@ -4093,6 +4093,8 @@ function kRmBtns(out, keys){ if (!KO.open) return; const add = (k, t, o = {}) =>
   if (!KO.run){ add("#kGo", "▶ START KING OF THE HILL", {p:true}); return; }
   add("#kOut", KO.suggest === null ? "OUT!" : "OUT! " + (KO.suggest !== null && KO.cur && KO.cur.type === "CALL" ? KO.names[KO.seatTeam[KO.suggest]] : "(echo team)"), {big:true});
   KO.seatTeam.forEach((team, s) => add(`[data-ko="${s}"]`, `#${s + 1} ${KO.names[team]}`));
+  { const p = SUB_ORDER.indexOf(cfg.lv), dn = p > 0 ? SUB_ORDER[p - 1] : null, up = p >= 0 && p < SUB_ORDER.length - 1 ? SUB_ORDER[p + 1] : null;   /* d47: level from the phone */
+    if (dn !== null && SUBS[dn]) add("#kLvDn", "LEVEL " + SUBS[dn].id + " (easier)"); if (up !== null && SUBS[up]) add("#kLvUp", "LEVEL " + SUBS[up].id + " (harder)"); }
   add("#kPause", KO.paused ? "▶ Go on" : "⏸ Pause"); add("#kStop", "■ End game"); }
 (function(){ const nb = document.querySelector('nav [data-m="koth"]'); if (nb) nb.onclick = kOpen;
   window.addEventListener("keydown", e => { if (!KO.open) return; const inField = ["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName), k = e.key;
@@ -4208,7 +4210,7 @@ const USE = (() => {
 /* ===== d45: STAFF DEFENDER on Bandcade Live (Tyler 3 Dec): a smart-board game, one student at a time ===== */
 (function(){
   const nav = document.querySelector("header.hud nav"); if (!nav) return;
-  const ICON = '<svg viewBox="0 0 16 13" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1z"/></svg>';   /* d46: staff + whole note (Tyler: old one unclear, blocky) */
+  const ICON = '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM1 1h1v1h-1zM14 1h1v1h-1zM1 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1z"/></svg>';   /* d46: staff + whole note (Tyler: old one unclear, blocky) */
   const b = document.createElement("button"); b.type = "button"; b.id = "sdTab"; b.dataset.m = "sdboard"; b.title = "Staff Defender: name the notes (best on an interactive whiteboard)"; b.setAttribute("aria-label", "Staff Defender, smart board game");
   b.innerHTML = `<i class="sdi">${ICON}</i><span class="nlong">STAFF DEFENDER</span><span class="nshort">STAFF DEFENDER</span>`; nav.appendChild(b);
   const d = document.createElement("dialog"); d.id = "sdDlg"; d.setAttribute("aria-labelledby", "sdT");
@@ -4223,6 +4225,21 @@ const USE = (() => {
   b.onclick = e => { e.preventDefault(); try { if (window.KO && KO.open) kClose(); } catch(_){} try { d.showModal(); } catch(_){ d.setAttribute("open", ""); }
     const v = d.querySelector(".sdprev"); if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches){ try { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch(_){} } };
   d.addEventListener("close", () => { const v = d.querySelector(".sdprev"); if (v) try { v.pause(); } catch(_){} });
+})();
+</script><script>
+/* ===== d47 ===== */
+(function(){
+  /* King of the Hill: the phone remote presses these (hidden) buttons; same path as the in-game level picker */
+  const step = d => { try { const p = SUB_ORDER.indexOf(cfg.lv), n = SUB_ORDER[p + d]; if (p >= 0 && n !== undefined) { kSetLevel(n); try { rmPing(); } catch(_){} } } catch(e){ console.warn(e); } };
+  document.addEventListener("click", e => { const t = e.target && e.target.id; if (t === "kLvDn") step(-1); else if (t === "kLvUp") step(1); });   /* the KotH panel is built when it opens */
+  /* DROP-OUT tab (Tyler 1 Dec notes built into the Drop-Out page) */
+  const nav = document.querySelector("header.hud nav"); if (!nav || document.getElementById("doTab")) return;
+  const g = ["..xxxxxxxxxxxx..", "................", "x.x.x.....x.x.x.", "x.x.x.....x.x.x.", "x.x.x.....x.x.x.", "x.x.x.....x.x.x.", "x.x.x.....x.x.x.", "................", "..xxxxxxxxxxxx.."];
+  const d = g.map((r, y) => [...r].map((c, x) => c === "x" ? `M${x} ${y}h1v1h-1z` : "").join("")).join("");
+  const b = document.createElement("button"); b.type = "button"; b.id = "doTab"; b.title = "Drop-Out: the music drops out, the band keeps the beat"; b.setAttribute("aria-label", "Drop-Out game");
+  b.innerHTML = `<i class="sdi"><svg viewBox="0 0 16 9" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="${d}"/></svg></i><span class="nlong">DROP-OUT</span><span class="nshort">DROP-OUT</span>`;
+  b.onclick = () => { location.href = "drop-out/"; };
+  const sd = document.getElementById("sdTab"); if (sd && sd.parentNode === nav) nav.insertBefore(b, sd); else nav.appendChild(b);
 })();
 </script></body>
 </html>
