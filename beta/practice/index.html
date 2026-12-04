@@ -491,7 +491,7 @@ body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:non
 .rrank{margin:0;font:500 15px Fredoka,Fred,sans-serif}.rrank b{color:#FFC42E}
 .rpanel .rgo{font:400 clamp(24px,6vw,32px)/1 "Lilita One",Lilita,sans-serif!important;letter-spacing:.06em!important;min-height:60px;width:100%}
 @media(min-width:900px){#tiles.roster{grid-template-columns:repeat(6,minmax(0,1fr))}#tiles.roster > .rpanel{grid-column:1/-1}}
-</style></head>
+</style><style>/* d49 */ .endshare{justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}.endshare .note{white-space:pre-line}</style></head>
 <body>
 <script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live (d43) and Practice (d44) UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
@@ -659,7 +659,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
 </section>
 
 <section id="scrEnd" class="panel end" hidden>
- <div id="endT"></div><div id="endS"></div><p id="endX"></p><p id="endB"></p><p id="endRank" class="endrank"></p><div id="endSync" class="endsync" hidden></div><p id="endPl" class="note" aria-live="polite" hidden></p>
+ <div id="endT"></div><div id="endS"></div><p id="endX"></p><p id="endB"></p><p id="endRank" class="endrank"></p><div id="endSync" class="endsync" hidden></div><div id="endShare" class="row endshare" hidden></div><p id="endPl" class="note" aria-live="polite" hidden></p>
  <div id="codeBox" class="row" style="justify-content:center"><span class="code" id="endCode"></span><button class="btn alt sm" id="copy">Copy</button></div>
  <p id="endCls" class="note"></p>
  <div class="row wrow" id="endWorld" hidden><button class="btn sm" id="wPost">🌍 Post to the World board</button><button class="btn alt sm" id="wView">🌍 World</button></div>
@@ -2361,7 +2361,7 @@ function endGame(extra){
   $("endS").textContent = score; $("endX").textContent = extra || "";
   $("endB").textContent = `Today ${r.today} · This week ${r.week} · All-time ${r.all} (${SUBS[cfg.lv].id})`;
   { const RK = rankNow(), up = G.rankUp; $("endRank").innerHTML = up ? `<b class="up">RANK UP: ${esc(up.toUpperCase())}</b> ${esc(rankNextLine(RK))}` : `Rank: <b>${esc(RK.name)}</b>. ${esc(rankNextLine(RK))}`; G.rankUp = null; }
-  endSyncShow();
+  endSyncShow(); dailyShareShow();
   const code = S.code;
   $("endCode").textContent = code; $("codeBox").hidden = score <= 0;
   $("endCls").textContent = P.cls ? "Sending to your class board…" : "Add a class code (Change name / class) to join your class leaderboard.";
@@ -2427,7 +2427,7 @@ function srJudge(){
   syncHint(res); syncAskCheck(res, hits, exp.length);
   if (G.kind === "daily"){ const D = dailyState(), first = !D.tries; D.tries++; psave(); G.tries++;
     const T = dailyTempoX(G.bpm), sc = Math.round(1000 * G.acc * G.acc * T * (first ? 1.2 : 1));
-    if (sc >= G.best){ G.best = sc; G.bestFirst = first; G.bestBits = {acc: G.acc, T, first}; } G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
+    if (sc >= G.best){ G.best = sc; G.bestFirst = first; G.bestBits = {acc: G.acc, T, first}; G.bestRes = (res || []).map(r => r.st); } G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
     say(`${first ? "FIRST TRY! " : ""}${sc} POINTS`, `Accuracy ${Math.round(G.acc * 100)}% × tempo bonus ×${T.toFixed(2)}${first ? " × first try ×1.2" : ""}. ${fbTxt} Your BEST counts (${G.best}).`);
     controls(`<button class="btn good" id="dsub">✓ Submit my best: ${G.best}${G.bestFirst ? " ⭐" : ""}</button><button class="btn alt" id="nx">↻ Try again</button><button class="btn alt sm" id="dhow">(i) How scoring works</button>`);
     $("dhow").onclick = dailyHow;
@@ -2687,6 +2687,17 @@ function endSyncShow(){ const box = $("endSync"); if (!box) return; const o = (G
   box.hidden = false;
   $("esFix").onclick = () => { P.sync = Math.round((P.sync || 0) + ms); P.synced = true; psave(); $("esFix").textContent = `FIXED: TAP SYNC NOW ${P.sync} MS`; $("esFix").disabled = true; };
   $("esSync").onclick = () => syncScreen(() => show("scrEnd")); }
+
+/* d49 DAILY SHARE: spoiler-free (no rhythm, no nickname) */
+function dailyShareText(){ const d = new Date(), M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const sq = (G.bestRes || []).map(st => st === "good" ? "■" : (st === "ok" || st === "short") ? "▣" : "□").join("");
+  return `BANDCADE DAILY · ${d.getDate()} ${M[d.getMonth()]}\n${G.best} pts${G.bestFirst ? " · first try" : ""}\n${sq}\nplaybandcade.github.io/practice`; }
+function dailyShareShow(){ const box = $("endShare"); if (!box) return; box.hidden = true; if (game !== "daily" || !(G.best > 0)) return;
+  box.innerHTML = `<button class="btn" id="dShare" type="button">SHARE MY RESULT</button><span class="note" id="dShareOk" aria-live="polite"></span>`; box.hidden = false;
+  $("dShare").onclick = async () => { const t = dailyShareText(), ok = $("dShareOk");
+    try { if (navigator.share && TOUCH){ await navigator.share({text: t}); return; } } catch(e){ if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(t); ok.textContent = "Copied. Paste it in your class chat."; }
+    catch(e){ ok.textContent = t; } }; }
 function wireSyncFix(){ const b = $("sfix"); if (b) b.onclick = () => { P.sync = Math.round((P.sync || 0) + G.syncFix); psave(); G.syncFix = 0; b.textContent = `✓ Fixed (tap sync now ${P.sync} ms)`; b.disabled = true; }; }
 /* ---------- auto-advance after a clean run (wrong = buttons, no auto) ---------- */
 function autoNext(fn, ms = 2200){ const b = $("nx"); clearTimeout(G.autoT); if (P.auto === false || !b){ focusNx(); return; } const t0 = Date.now(), lab = b.innerHTML;
