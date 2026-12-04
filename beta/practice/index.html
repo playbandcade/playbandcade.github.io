@@ -491,7 +491,44 @@ body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:non
 .rrank{margin:0;font:500 15px Fredoka,Fred,sans-serif}.rrank b{color:#FFC42E}
 .rpanel .rgo{font:400 clamp(24px,6vw,32px)/1 "Lilita One",Lilita,sans-serif!important;letter-spacing:.06em!important;min-height:60px;width:100%}
 @media(min-width:900px){#tiles.roster{grid-template-columns:repeat(6,minmax(0,1fr))}#tiles.roster > .rpanel{grid-column:1/-1}}
-</style><style>/* d49 */ .endshare{justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}.endshare .note{white-space:pre-line}</style><!-- d50: instruments round 2 + icons r3 --></head>
+</style><style>/* d49 */ .endshare{justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}.endshare .note{white-space:pre-line}</style><!-- d50: instruments round 2 + icons r3 --><style id="sc51css">
+/* d51 Scale Climb (Practice) */
+#scrClimb .schd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#scrClimb .sch{margin:0;font:400 clamp(26px,7vw,40px)/1 Lilita,sans-serif;color:var(--gold);letter-spacing:.06em;word-spacing:.14em}
+#scrClimb .sctag{font:400 10px/1.4 PS2,monospace;letter-spacing:.12em;word-spacing:.2em;color:var(--muted)}
+#scrClimb .scp{margin:0;color:var(--muted)}
+#scrClimb .scgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#scrClimb select{font:16px Fred,sans-serif;min-height:44px;border-radius:10px;padding:6px 8px;background:var(--panel);color:var(--ink);border:2px solid #3A3D4C;width:100%}
+#scrClimb .scyours{background:var(--panel);border-radius:14px;padding:10px 12px;display:grid;gap:4px;color:var(--ink);font-size:18px}
+#scrClimb .scyours > b{font:400 10px/1.4 PS2,monospace;letter-spacing:.12em;word-spacing:.2em;color:var(--gold)}
+#scrClimb .scyours small{color:var(--muted);font-size:14px}
+#scrClimb .row{display:flex;flex-wrap:wrap;gap:8px}
+#scrClimb .scstage{position:relative;background:var(--musicbg,#20222C);border-radius:18px;min-height:230px;display:grid;align-content:center;overflow:hidden;padding:10px}
+#scrClimb .sccard{width:100%;display:grid;place-items:center;position:relative;min-height:200px}
+#scrClimb .sccard.play{box-shadow:inset 0 0 0 4px var(--gold);border-radius:14px}
+#scrClimb .scf{display:grid;place-items:center;gap:4px;width:100%}
+#scrClimb .scstaff{width:min(100%,560px);height:auto}
+#scrClimb .scl{fill:var(--line,#FFF6E4)}
+#scrClimb .scg{font-family:Brav;font-size:56px;fill:var(--line,#FFF6E4)}
+#scrClimb .sclab{font:400 26px Lilita,sans-serif;color:var(--ink)}#scrClimb .sclab b{color:var(--gold);font-weight:400}
+#scrClimb .wv .scsol{font:400 clamp(80px,26vw,150px)/1 Lilita,sans-serif;color:var(--gold);letter-spacing:.02em}
+#scrClimb .wv .scnm{font:400 clamp(30px,9vw,54px)/1 Lilita,sans-serif;color:var(--ink)}
+#scrClimb .wv{min-height:300px}
+#scrClimb .scnext{text-align:right;margin-top:6px;font:400 10px/1.4 PS2,monospace;letter-spacing:.12em;word-spacing:.2em;color:var(--muted)}
+#scrClimb .scnext b{color:var(--ink);font-weight:400;text-transform:none}
+#scrClimb .scf.scout{position:absolute;inset:0;animation:scOut .6s ease forwards}#scrClimb .scf.scin{animation:scIn .6s ease}
+@keyframes scOut{to{transform:translateY(-70%);opacity:0}}@keyframes scIn{from{transform:translateY(70%);opacity:0}}
+#scrClimb .scbar{height:10px;background:var(--panel);border-radius:6px;overflow:hidden}#scrClimb .scbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+#scrClimb .scdots{display:flex;gap:10px;justify-content:center}#scrClimb .scdots i{width:18px;height:18px;border-radius:50%;background:#3A3D4C}#scrClimb .scdots i.on{background:var(--muted)}#scrClimb .scdots i.on.play{background:var(--gold)}
+#scrClimb .scmsg{margin:0;text-align:center;font:400 22px Lilita,sans-serif;color:var(--ink);letter-spacing:.05em;word-spacing:.12em;min-height:30px}
+#scrClimb .screv{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+#scrClimb .scrv{display:grid;gap:2px;place-items:center;background:var(--panel);color:var(--ink);border:3px solid #3A3D4C;border-radius:12px;padding:8px 4px;cursor:pointer;font:16px Fred,sans-serif}
+#scrClimb .scrv b{font:400 26px Lilita,sans-serif;color:var(--gold);font-weight:400}#scrClimb .scrv small,#scrClimb .scrv em{font:400 8px/1.4 PS2,monospace;letter-spacing:.12em;word-spacing:.2em;font-style:normal;color:var(--muted)}
+#scrClimb .scrv em{visibility:hidden}#scrClimb .scrv[aria-pressed=true]{border-color:var(--coral)}#scrClimb .scrv[aria-pressed=true] em{visibility:visible;color:var(--coral)}
+#scrClimb .scrv small.r-ok{color:#5ED38A}
+@media (prefers-reduced-motion:reduce){#scrClimb .scf.scout,#scrClimb .scf.scin{animation:none}}
+</style>
+</head>
 <body>
 <script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live (d43) and Practice (d44) UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
@@ -3999,6 +4036,225 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 })();
 </script>
 <script>
+/* ===== d51 SCALE CLIMB in Practice (OPEN LOOPS row 40; run D 4 Dec). Port of Live's Scale Climb as a SOLO game:
+   pick your instrument -> YOUR written scale (transposition + clef + a beginner range per instrument), climb card by card.
+   As in Live d47: SET-UP CUE in the get-ready bar (the new note on the beats, last beat free to breathe, no held drone),
+   the WARM-UP VIEW (one big card: solfege + your note name, slides up to the next note, NEXT preview, progress bar),
+   and the MI ENDING (a climb that tops out on mi ends iii | I under it; mid-climb mi stays on I).
+   Checking: tap/self-check (mark the tricky ones) or, if Mic mode is on + checked, the mic hears WHEN you play (not which note).
+   No points, no boards, no rank change (rank rules untouched). Rule 74: no emoji. Rule 75: caps letter-spaced. ===== */
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const H = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const SKEY = "bandcade-climb-v1";
+  const LETS = ["C","D","E","F","G","A","B"], LSE = [0,2,4,5,7,9,11], MAJP = [0,2,4,5,7,9,11];
+  const SOL = ["do","re","mi","fa","sol","la","ti","do"];
+  /* written = concert + (d letter steps, s semitones). clef G/F/C(alto). lim = beginner written range (MIDI), c = centre.
+     cue = sample used for the set-up cue. */
+  const INST = {
+    flute:       {n:"Flute",          clef:"G", d:0,   s:0,   lim:[60,86], c:74, cue:"flute"},
+    piccolo:     {n:"Piccolo",        clef:"G", d:-7,  s:-12, lim:[62,86], c:74, cue:"flute", tip:"Piccolo sounds an octave higher than written."},
+    oboe:        {n:"Oboe",           clef:"G", d:0,   s:0,   lim:[60,84], c:70, cue:"flute"},
+    clarinet:    {n:"Clarinet",       clef:"G", d:1,   s:2,   lim:[55,79], c:64, cue:"clarinet"},
+    bassclarinet:{n:"Bass Clarinet",  clef:"G", d:8,   s:14,  lim:[55,79], c:64, cue:"clarinet", tip:"Bass clarinet reads treble clef, sounding a 9th lower."},
+    bassoon:     {n:"Bassoon",        clef:"F", d:0,   s:0,   lim:[36,64], c:50, cue:"trombone"},
+    altosax:     {n:"Alto Sax",       clef:"G", d:5,   s:9,   lim:[60,84], c:70, cue:"clarinet"},
+    tenorsax:    {n:"Tenor Sax",      clef:"G", d:8,   s:14,  lim:[60,82], c:66, cue:"clarinet", tip:"Tenor sax sounds a 9th lower than written."},
+    barisax:     {n:"Bari Sax",       clef:"G", d:12,  s:21,  lim:[60,82], c:68, cue:"clarinet", tip:"Bari sax sounds an octave and a 6th lower than written."},
+    trumpet:     {n:"Trumpet",        clef:"G", d:1,   s:2,   lim:[56,79], c:64, cue:"trumpet"},
+    horn:        {n:"Horn",           clef:"G", d:4,   s:7,   lim:[55,77], c:66, cue:"horn"},
+    trombone:    {n:"Trombone",       clef:"F", d:0,   s:0,   lim:[40,65], c:52, cue:"trombone"},
+    euphonium:   {n:"Euphonium",      clef:"F", d:0,   s:0,   lim:[40,65], c:52, cue:"trombone", tip:"Bass clef euphonium. Treble clef baritone reads the Trumpet scale."},
+    tuba:        {n:"Tuba",           clef:"F", d:0,   s:0,   lim:[29,55], c:41, cue:"tuba"},
+    percussion:  {n:"Snare Drum",     clef:"G", d:-14, s:-24, lim:[55,84], c:72, cue:"glock", tip:"A snare drum has no pitches, so this is the bells part (bells sound 2 octaves higher than written).", as:"bells"},
+    bells:       {n:"Bells",          clef:"G", d:-14, s:-24, lim:[55,84], c:72, cue:"glock", tip:"Bells sound 2 octaves higher than written."},
+    timpani:     {n:"Timpani",        clef:"F", d:0,   s:0,   lim:[38,60], c:46, cue:"tuba", tip:"Timpani: tune each note with the pedal, then play it. High notes need the smallest drum."},
+    violin:      {n:"Violin",         clef:"G", d:0,   s:0,   lim:[55,84], c:64, cue:"flute"},
+    viola:       {n:"Viola",          clef:"C", d:0,   s:0,   lim:[48,74], c:58, cue:"clarinet", tip:"Viola reads alto clef: the middle line is middle C."},
+    cello:       {n:"Cello",          clef:"F", d:0,   s:0,   lim:[36,64], c:50, cue:"trombone"},
+    bass:        {n:"String Bass",    clef:"F", d:7,   s:12,  lim:[40,67], c:50, cue:"tuba", tip:"String bass sounds an octave lower than written."},
+    piano:       {n:"Piano",          clef:"G", d:0,   s:0,   lim:[60,84], c:70, cue:"flute", tip:"Right hand: 1 2 3, thumb under, 1 2 3 4 5 (B flat scale: start with finger 2)."},
+    guitar:      {n:"Guitar",         clef:"G", d:7,   s:12,  lim:[52,76], c:64, cue:"flute", tip:"Guitar sounds an octave lower than written."}
+  };
+  const ORDER = ["flute","piccolo","oboe","clarinet","bassclarinet","bassoon","altosax","tenorsax","barisax","trumpet","horn","trombone","euphonium","tuba","percussion","bells","timpani","violin","viola","cello","bass","piano","guitar"];
+  const KEYS = [["Bb","Concert B♭"],["Eb","Concert E♭"],["F","Concert F"],["Ab","Concert A♭"],["C","Concert C"]];
+  const TOPS = [[3,"do re mi"],[5,"do to sol"],[8,"do to high do"]];
+  const pk = s => ({l: LETS.indexOf(s[0]), a: (s.slice(1).match(/#/g) || []).length - (s.slice(1).match(/b/g) || []).length});
+  function tk(k, d, s){ const l = ((k.l + d) % 7 + 7) % 7; let a = ((LSE[k.l] + k.a + s - LSE[l]) % 12 + 12) % 12; if (a > 6) a -= 12; return {l, a}; }
+  const accStr = a => a > 0 ? "♯".repeat(a) : a < 0 ? "♭".repeat(-a) : "";
+  const kName = k => LETS[k.l] + accStr(k.a);
+  /* the climb for one instrument: [{deg, sol, name, midi (written), dia (written), snd (sounding MIDI)}] */
+  function scaleFor(inst, concert, top){
+    const I = INST[inst] || INST.trumpet, ck = pk(concert || "Bb"), wk = tk(ck, I.d, I.s), n = Math.max(1, top || 3);
+    const at = oc => Array.from({length:n}, (_, i) => { const up = Math.floor(i / 7), j = i % 7, l = (wk.l + j) % 7, wrap = Math.floor((wk.l + j) / 7);
+      const midi = 12 * (oc + 1) + LSE[wk.l] + wk.a + 12 * up + MAJP[j], dia = 7 * (oc + wrap + up) + l, alt = midi - (12 * (oc + wrap + up + 1) + LSE[l]);
+      return {deg: i + 1, sol: SOL[i], l, alt, name: LETS[l] + accStr(alt), midi, dia, snd: midi - I.s}; });
+    let best = null, bd = 1e9;
+    for (let oc = 1; oc <= 6; oc++){ const ns = at(oc), mean = ns.reduce((a, b) => a + b.midi, 0) / n, out = ns.reduce((a, b) => a + Math.max(0, I.lim[0] - b.midi, b.midi - I.lim[1]), 0);
+      const dd = Math.abs(mean - I.c) + out * 100; if (dd < bd - 1e-9){ bd = dd; best = ns; } }
+    return best; }
+  function wKey(inst, concert){ const I = INST[inst] || INST.trumpet; return tk(pk(concert || "Bb"), I.d, I.s); }
+  const KSIG = {"C":0,"G":1,"D":2,"A":3,"E":4,"B":5,"F#":6,"F":-1,"Bb":-2,"Eb":-3,"Ab":-4,"Db":-5,"Gb":-6};
+  const SH_G = [38,35,39,36,33,37,34], FL_G = [34,37,33,36,32,35,31], CLOFF = {G:0, F:-14, C:-7}, MIDL = {G:34, F:22, C:28};
+  function sigN(k){ const nm = LETS[k.l] + (k.a > 0 ? "#".repeat(k.a) : "b".repeat(-k.a)); return KSIG[nm] || 0; }
+
+  /* ---------- notation: one staff, one note, Bravura glyphs from the page font ---------- */
+  const GC = "", FC = "", CC = "", WH = "", QN = "", SHP = "", FLT = "";
+  function staffSvg(inst, concert, note, rhy){
+    const I = INST[inst] || INST.trumpet, sp = 14, top = 40, mid = top + 2 * sp, clef = I.clef, k = wKey(inst, concert), ns = sigN(k);
+    const yOf = dia => mid - (dia - MIDL[clef]) * sp / 2;
+    const W = rhy === "q" ? 330 : 230; let o = "";
+    for (let i = 0; i < 5; i++) o += `<rect x="6" y="${top + i * sp - 1}" width="${W - 12}" height="2" class="scl"/>`;
+    o += `<rect x="${W - 8}" y="${top - 1}" width="2" height="${4 * sp + 2}" class="scl"/>`;
+    const cy = clef === "G" ? top + 3 * sp : clef === "F" ? top + sp : mid;
+    if (clef === "C"){ /* alto clef drawn as a path (the page font has no C clef): two bars + two curls meeting on the middle line */
+      const t = top, bt = top + 4 * sp, m = mid;
+      o += `<rect x="14" y="${t - 1}" width="6" height="${4 * sp + 2}" class="scl"/><rect x="23" y="${t - 1}" width="2.4" height="${4 * sp + 2}" class="scl"/>`;
+      o += `<path d="M25 ${m} L30 ${m - 6} C34 ${m - 14} 36 ${t + 4} 42 ${t + 1} C50 ${t - 2} 52 ${t + 12} 47 ${t + 14} C43 ${t + 15} 41 ${t + 10} 44 ${t + 8} C40 ${t + 4} 37 ${t + 12} 33 ${m - 3} Z M25 ${m} L30 ${m + 6} C34 ${m + 14} 36 ${bt - 4} 42 ${bt - 1} C50 ${bt + 2} 52 ${bt - 12} 47 ${bt - 14} C43 ${bt - 15} 41 ${bt - 10} 44 ${bt - 8} C40 ${bt - 4} 37 ${bt - 12} 33 ${m + 3} Z" class="scl"/>`; }
+    else o += `<text x="12" y="${cy}" class="scg">${clef === "G" ? GC : FC}</text>`;
+    let x = 56; const pos = (ns > 0 ? SH_G : FL_G).slice(0, Math.abs(ns));
+    pos.forEach(d => { o += `<text x="${x}" y="${yOf(d + CLOFF[clef])}" class="scg">${ns > 0 ? SHP : FLT}</text>`; x += 12; });
+    x += 18;
+    if (note){ const y = yOf(note.dia), heads = rhy === "q" ? 4 : 1, gap = rhy === "q" ? 52 : 0, x0 = rhy === "q" ? x + 6 : Math.max(x + 22, W / 2 - 4);
+      for (let h = 0; h < heads; h++){ const hx = x0 + h * gap;
+        for (let ld = MIDL[clef] - 6; ld >= note.dia; ld -= 2) o += `<rect x="${hx - 6}" y="${yOf(ld) - 1}" width="${rhy === "q" ? 26 : 34}" height="2" class="scl"/>`;
+        for (let ld = MIDL[clef] + 6; ld <= note.dia; ld += 2) o += `<rect x="${hx - 6}" y="${yOf(ld) - 1}" width="${rhy === "q" ? 26 : 34}" height="2" class="scl"/>`;
+        o += `<text x="${hx}" y="${y}" class="scg">${heads > 1 ? QN : WH}</text>`;
+        if (heads > 1){ const up = note.dia < MIDL[clef], sx = up ? hx + 15.6 : hx + .8; o += `<rect x="${sx}" y="${up ? y - 3.5 * sp : y}" width="1.8" height="${3.5 * sp}" class="scl"/>`; } } }
+    return `<svg class="scstaff" viewBox="0 0 ${W} ${top + 4 * sp + 44}" role="img" aria-label="${note ? H(note.name) + " written for " + H(I.n) : "staff"}">${o}</svg>`; }
+
+  /* ---------- sound ---------- */
+  const CH = {1:[1,3,5], 2:[5,7,9], 3:[1,3,5], 4:[4,6,8], 5:[1,3,5], 6:[4,6,8], 7:[5,7,9], 8:[1,3,5]}, CH_III = [3,5,7];
+  function concertMidi(concert, deg, base){ const k = pk(concert), o = deg - 1, j = ((o % 7) + 7) % 7, up = Math.floor(o / 7); return base + ((LSE[k.l] + k.a + 120) % 12) + 12 * up + MAJP[j]; }
+  function pad(concert, degs, t, dur, vol){ if (vol <= 0) return; const c = ac(), g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .12); g.gain.setValueAtTime(vol, t + dur - .15); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1100; lp.connect(g); g.connect(AU.master);
+    degs.forEach((d, i) => { const m = concertMidi(concert, d, i === 0 ? 36 : 48); [["triangle", .55], ["sine", 1]].forEach(([ty, gg]) => { const os = c.createOscillator(), og = c.createGain(); os.type = ty; os.frequency.value = 440 * Math.pow(2, (m - 69) / 12); og.gain.value = gg / degs.length; os.connect(og).connect(lp); os.start(t); os.stop(t + dur + .05); track(os); }); }); }
+  function sclick(t, strong){ const c = ac(), o = track(c.createOscillator()), g = c.createGain(); o.type = "triangle"; o.frequency.value = strong ? 1760 : 1180; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(strong ? .5 : .32, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + .06); o.connect(g).connect(AU.master); o.start(t); o.stop(t + .08); }
+  function cueMidi(id, snd){ const b = (typeof SBASE !== "undefined" && SBASE[id] !== undefined) ? SBASE[id] : 64; let m = snd; while (m > b + 9) m -= 12; while (m < b - 14) m += 12; return m; }
+  function cueNote(id, t, m, len, vol){ if (AU.buf && AU.buf[id]) { playSample(id, t, m, len, vol); return; }
+    const c = ac(), o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol * .5, t + .02); g.gain.setValueAtTime(vol * .5, t + len - .05); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(AU.master); o.start(t); o.stop(t + len + .05); track(o); }
+
+  /* ---------- state ---------- */
+  let S = {inst:null, key:"Bb", top:3, bpm:80, rhy:"w", view:false};
+  try { Object.assign(S, JSON.parse(localStorage.getItem(SKEY) || "{}")); } catch(_){}
+  function avatarInst(){ try { const v = JSON.parse(localStorage.getItem("bandcade-player-v1") || "{}"), open = sessionStorage.getItem("bandcade-player-open"); const p = (v.profiles || []).find(q => q.name === open) || (v.profiles || []).find(q => q.own) || null; return p && p.look && INST[p.look.inst] ? p.look.inst : null; } catch(_){ return null; } }
+  function sv(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(_){} }
+  const R = {run:false, timers:[], raf:0, cards:[], cur:-1, phase:"", res:[], tricky:new Set(), only:null};
+  function micUse(){ try { return !!(P.mic && MIC.ok && MIC.cal); } catch(_){ return false; } }
+
+  function screen(){ let s = $("scrClimb"); if (s) return s;
+    s = document.createElement("section"); s.id = "scrClimb"; s.className = "panel sc"; s.hidden = true;
+    const ref = $("scrMic"); ref.parentNode.insertBefore(s, ref.nextSibling); return s; }
+  function open(){ if (!S.inst) S.inst = avatarInst() || "trumpet"; stopRun(); show("scrClimbHost"); screen().hidden = false; setup(); }
+  function opts(list, v){ return list.map(([k, n]) => `<option value="${H(k)}"${String(k) === String(v) ? " selected" : ""}>${H(n)}</option>`).join(""); }
+  function setup(){ const s = screen(), I = INST[S.inst], sc = scaleFor(S.inst, S.key, S.top), mic = micUse();
+    s.innerHTML = `<div class="schd"><h2 class="sch">SCALE CLIMB</h2><span class="sctag">YOUR INSTRUMENT</span></div>
+      <p class="scp">Climb your scale one note at a time. Before each new note you hear it on the beats (the last beat is your breath), then you play it.</p>
+      <div class="scgrid">
+        <label>Instrument<select id="scInst">${opts(ORDER.map(k => [k, INST[k].n]), S.inst)}</select></label>
+        <label>Key<select id="scKey">${opts(KEYS, S.key)}</select></label>
+        <label>Climb<select id="scTop">${opts(TOPS, S.top)}</select></label>
+        <label>Tempo<select id="scBpm">${opts([[60,"60 (slow)"],[80,"80"],[100,"100"],[120,"120"]], S.bpm)}</select></label>
+        <label>Each note<select id="scRhy">${opts([["w","Long tone"],["q","4 quarters"]], S.rhy)}</select></label>
+      </div>
+      <div class="scyours"><b>YOUR SCALE</b> <span id="scList">${sc.map(n => `${H(n.sol)} <b>${H(n.name)}</b>`).join(" &middot; ")}</span>
+        <small>Written for ${H(I.n)} in ${H(kName(wKey(S.inst, S.key)))} major. Sounds in ${H(KEYS.find(k => k[0] === S.key)[1].replace("Concert", "concert"))}.${I.tip ? " " + H(I.tip) : ""}</small></div>
+      <p class="scp scchk">${mic ? "Mic mode is on: the phone listens for WHEN you play each note (not which note). Nothing is recorded." : "Self-check: after the climb, mark the notes that felt tricky and loop them. (Mic mode, from the menu, can listen too.)"}</p>
+      <div class="row"><button class="btn" id="scGo" type="button">CLIMB!</button><button class="btn alt" id="scWv" type="button" aria-pressed="${!!S.view}">${S.view ? "NORMAL VIEW" : "WARM-UP VIEW"}</button><button class="btn alt" id="scHear" type="button">HEAR DO</button><button class="btn alt" id="scBack" type="button">BACK</button></div>`;
+    const ch = (id, f) => { $(id).onchange = e => { f(e.target.value); sv(); setup(); }; };
+    ch("scInst", v => S.inst = v); ch("scKey", v => S.key = v); ch("scTop", v => S.top = +v); ch("scBpm", v => S.bpm = +v); ch("scRhy", v => S.rhy = v);
+    $("scWv").onclick = () => { S.view = !S.view; sv(); setup(); };
+    $("scGo").onclick = () => { R.only = null; go(); };
+    $("scHear").onclick = async () => { try { await loadSamples(); } catch(_){} const c = ac(), I2 = INST[S.inst], n = sc[0]; cueNote(I2.cue, c.currentTime + .05, cueMidi(I2.cue, n.snd), 1.2, .8); };
+    $("scBack").onclick = () => { stopRun(); screen().hidden = true; menu(); }; }
+
+  function stopRun(){ R.run = false; R.timers.forEach(clearTimeout); R.timers = []; cancelAnimationFrame(R.raf); try { stopAll(); } catch(_){} if (R.mic){ try { micStop(); } catch(_){} R.mic = false; } }
+  function at(t, f){ const c = ac(), ms = Math.max(0, (t - c.currentTime) * 1000); R.timers.push(setTimeout(f, ms)); }
+
+  async function go(){ stopRun(); try { await loadSamples(); } catch(_){} const c = ac(); R.run = true;
+    const all = scaleFor(S.inst, S.key, S.top), I = INST[S.inst], idx = R.only ? R.only.slice() : all.map((_, i) => i);
+    R.cards = idx.map(i => all[i]); R.res = R.cards.map(() => null); R.tricky = new Set(); R.cur = -1;
+    const mic = micUse(); R.mic = false;
+    if (mic){ try { await micStart(); R.mic = true; MIC.env = []; MIC.rec = true; } catch(_){ R.mic = false; } }
+    playScreen(I);
+    const beat = 60 / S.bpm, bar = 4 * beat, t0 = c.currentTime + .35, n = R.cards.length, topDeg = all[all.length - 1].deg;
+    R.plan = [];
+    R.cards.forEach((nt, p) => { const tc = t0 + p * 2 * bar, tp = tc + bar, last = p === n - 1;
+      /* set-up cue bar: clicks + the NEW note on beats 1-3, beat 4 free */
+      for (let b = 0; b < 4; b++) sclick(tc + b * beat, b === 0);
+      const m = cueMidi(I.cue, nt.snd); for (let b = 0; b < 3; b++) cueNote(I.cue, tc + b * beat, m, Math.min(beat * .55, .55), b === 0 ? .9 : .75);
+      /* play bar: the player plays; soft chord under it (mic mode: no click, no chord, so the phone hears only you) */
+      if (!R.mic){ for (let b = 0; b < 4; b++) sclick(tp + b * beat, b === 0);
+        const mi = last && nt.deg === 3 && topDeg === 3 && !R.only;
+        if (mi){ pad(S.key, CH_III, tp, 2 * beat, .07); pad(S.key, CH[1], tp + 2 * beat, 2 * beat, .07); }
+        else pad(S.key, CH[nt.deg] || CH[1], tp, bar, .07); }
+      R.plan.push({tc, tp, end: tp + bar});
+      at(tc, () => { R.cur = p; R.phase = "cue"; paint(); });
+      at(tp, () => { R.phase = "play"; paint(); });
+      if (R.mic) at(tp + bar + .3, () => { R.res[p] = judgeMic(tp, bar, beat); paint(); });
+    });
+    const tEnd = t0 + n * 2 * bar; at(tEnd + (R.mic ? .5 : .1), () => finish());
+    const loop = () => { if (!R.run) return; beatDots(); R.raf = requestAnimationFrame(loop); }; loop(); }
+
+  function judgeMic(tp, bar, beat){ try { const lat = MIC.cal.lat || 0, ons = micDetect(MIC.env, MIC.cal.floor).map(o => ({t: o.t - lat, up: o.up === null ? null : o.up - lat}));
+      const inBar = ons.filter(o => o.t >= tp - .3 && o.t < tp + bar - .15);
+      if (!inBar.length) return "none";
+      if (S.rhy === "q") return inBar.length >= 3 ? "ok" : "some";
+      const first = inBar[0]; if (first.t > tp + beat) return "late";
+      const held = (first.up === null ? tp + bar : first.up) - first.t; return held >= bar * .6 ? "ok" : "short"; } catch(_){ return null; } }
+  const RES = {ok:"HEARD", some:"SOME NOTES", late:"LATE START", short:"HELD SHORT", none:"NOT HEARD"};
+
+  function playScreen(I){ const s = screen();
+    s.innerHTML = `<div class="schd"><h2 class="sch">SCALE CLIMB</h2><span class="sctag" id="scN"></span></div>
+      <div class="scstage${S.view ? " wv" : ""}" id="scStage"><div class="sccard" id="scCard"></div><div class="scnext" id="scNext"></div></div>
+      <div class="scbar"><i id="scBar"></i></div><div class="scdots" id="scDots">${"<i></i>".repeat(4)}</div>
+      <p class="scmsg" id="scMsg" aria-live="polite"></p>
+      <div class="row"><button class="btn alt" id="scWv2" type="button" aria-pressed="${!!S.view}">${S.view ? "NORMAL VIEW" : "WARM-UP VIEW"}</button><button class="btn stop" id="scStop" type="button">STOP</button></div>`;
+    $("scStop").onclick = () => { stopRun(); setup(); };
+    $("scWv2").onclick = () => { S.view = !S.view; sv(); $("scStage").classList.toggle("wv", S.view); $("scWv2").textContent = S.view ? "NORMAL VIEW" : "WARM-UP VIEW"; $("scWv2").setAttribute("aria-pressed", String(S.view)); R.lastK = null; paint(); };
+    paint(); }
+  function face(nt){ return S.view ? `<b class="scsol">${H(nt.sol)}</b><span class="scnm">${H(nt.name)}</span>` : `${staffSvg(S.inst, S.key, nt, S.rhy)}<div class="sclab"><b>${H(nt.sol)}</b> <span>${H(nt.name)}</span></div>`; }
+  function paint(){ const card = $("scCard"); if (!card) return; const n = R.cards.length, p = Math.max(0, R.cur), nt = R.cards[p], nx = R.cards[p + 1];
+    $("scN").textContent = R.cur < 0 ? "GET READY" : `NOTE ${p + 1} OF ${n}`; $("scBar").style.width = (R.cur < 0 ? 0 : Math.round((p + 1) / n * 100)) + "%";
+    $("scNext").innerHTML = nx ? `NEXT <b>${H(nx.sol)}</b>` : "LAST NOTE";
+    const key = p + "|" + (S.view ? 1 : 0); if (R.lastK !== key){ const up = R.lastK && S.view && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (up){ card.innerHTML = `<div class="scf scout">${card.innerHTML.replace(/^<div class="scf[^"]*">|<\/div>$/g, "")}</div><div class="scf scin">${face(nt)}</div>`; setTimeout(() => { if (R.lastK === key) card.innerHTML = `<div class="scf">${face(nt)}</div>`; }, 650); }
+      else card.innerHTML = `<div class="scf">${face(nt)}</div>`; R.lastK = key; }
+    const msg = $("scMsg");
+    msg.textContent = R.cur < 0 ? "Listen for the first note." : R.phase === "cue" ? `LISTEN: ${nt.sol.toUpperCase()} (${nt.name}). Breathe on beat 4.` : `PLAY ${nt.name}!`;
+    card.classList.toggle("play", R.phase === "play"); }
+  function beatDots(){ const D = $("scDots"); if (!D || !R.plan || R.cur < 0) return; const c = ac(), P0 = R.plan[R.cur], beat = 60 / S.bpm; if (!P0) return;
+    const ref = R.phase === "play" ? P0.tp : P0.tc, b = Math.floor((c.currentTime - ref) / beat);
+    [...D.children].forEach((d, i) => { d.className = i === b ? (R.phase === "play" ? "on play" : "on") : ""; }); }
+  function finish(){ const wasMic = R.mic; stopRun(); R.mic = wasMic; if (wasMic){ try { micStop(); } catch(_){} R.mic = false; }
+    const s = screen(), I = INST[S.inst];
+    s.innerHTML = `<div class="schd"><h2 class="sch">TOP OF THE LADDER!</h2><span class="sctag">${R.cards.length} NOTES</span></div>
+      <p class="scp">${wasMic ? "What the mic heard (it hears when you play, not which note). " : ""}Tap the notes that felt tricky, then loop them.</p>
+      <div class="screv">${R.cards.map((nt, i) => `<button type="button" class="scrv" data-i="${i}" aria-pressed="false"><b>${H(nt.sol)}</b><span>${H(nt.name)}</span>${R.res[i] ? `<small class="r-${R.res[i]}">${RES[R.res[i]]}</small>` : ""}<em>TRICKY</em></button>`).join("")}</div>
+      <div class="row"><button class="btn" id="scAgain" type="button">CLIMB AGAIN</button><button class="btn alt" id="scLoop" type="button" disabled>LOOP THE TRICKY ONES</button><button class="btn alt" id="scSet" type="button">CHANGE</button><button class="btn alt" id="scHome" type="button">MENU</button></div>`;
+    const all = scaleFor(S.inst, S.key, S.top), mapIdx = R.cards.map(nt => all.findIndex(a => a.deg === nt.deg));
+    s.querySelectorAll(".scrv").forEach(b => b.onclick = () => { const i = +b.dataset.i; if (R.tricky.has(i)) R.tricky.delete(i); else R.tricky.add(i); b.setAttribute("aria-pressed", String(R.tricky.has(i))); $("scLoop").disabled = !R.tricky.size; });
+    R.cards.forEach((nt, i) => { if (R.res[i] && R.res[i] !== "ok"){ R.tricky.add(i); const b = s.querySelector(`.scrv[data-i="${i}"]`); if (b) b.setAttribute("aria-pressed", "true"); } });
+    $("scLoop").disabled = !R.tricky.size;
+    $("scAgain").onclick = () => { R.only = null; go(); };
+    $("scLoop").onclick = () => { R.only = [...R.tricky].sort((a, b) => a - b).map(i => mapIdx[i]); go(); };
+    $("scSet").onclick = setup; $("scHome").onclick = () => { screen().hidden = true; menu(); };
+    try { jingle("point"); } catch(_){} }
+
+  /* menu tile (the roster picks it up: see the d48 roster selector) + screen switching */
+  const TILE = () => `<button class="tile sct" type="button" id="scTile"><b>${pixIcon("climb")}SCALE CLIMB</b><span>Climb your own scale, one note at a time: hear each new note, then play it. Pick your instrument; it shows YOUR written notes.</span><i>NEW · YOUR INSTRUMENT · NO SCORE</i></button>`;
+  const _menu = menu;
+  window.menu = menu = function(){ const s = $("scrClimb"); if (s) s.hidden = true; stopRun(); const r = _menu.apply(this, arguments);
+    try { const T = $("tiles"); if (T && !$("scTile")){ const sd = $("sdTile"); if (sd) sd.insertAdjacentHTML("afterend", TILE()); else T.insertAdjacentHTML("beforeend", TILE()); $("scTile").onclick = open; } } catch(e){ console.warn("climb tile", e); }
+    return r; };
+  const _show = show;
+  window.show = show = function(id){ if (id !== "scrClimbHost"){ const s = $("scrClimb"); if (s && !s.hidden){ s.hidden = true; stopRun(); } } return _show.apply(this, arguments); };
+  window.__SC = {INST, ORDER, KEYS, scaleFor, wKey, kName, open, S, R, staffSvg};
+})();
+
+</script>
+<script>
 /* ===== d48 ROSTER home screen (Tyler 3 Dec answer b6 'Next Practice build'; DEEPDIVE 5 mockup): the game tiles become a
    3-column arcade roster; tap a game to see it in the panel (what it is, your bests, your rank), START opens its level
    screen. A second tap on the chosen game starts it too. Everything else on the menu stays as it was. ===== */
@@ -4021,7 +4277,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   function select(t){ document.querySelectorAll("#tiles .rslot").forEach(x => x.classList.toggle("on", x === t)); pick = t.dataset.g || t.id; panelFor(t); }
   window.menu = menu = function(){ _menu.apply(this, arguments); try { rosterize(); } catch(e){ console.warn("roster", e); } };
   function rosterize(){ const T = document.getElementById("tiles"); if (!T) return; T.classList.add("roster");
-    const slots = [...T.querySelectorAll(":scope > [data-g], :scope > #sdTile, :scope > #toBuzz")];
+    const slots = [...T.querySelectorAll(":scope > [data-g], :scope > #sdTile, :scope > #scTile, :scope > #toBuzz")];
     slots.forEach(t => { t.classList.add("rslot"); const orig = t.onclick;
       t.onclick = e => { if (t.dataset.rgo === "1"){ delete t.dataset.rgo; return orig ? orig.call(t, e) : undefined; }
         if (t.classList.contains("on")){ return orig ? orig.call(t, e) : (t.tagName === "A" ? undefined : undefined); }
@@ -4033,5 +4289,6 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     const first = slots.find(t => (t.dataset.g || t.id) === pick) || slots.find(t => t.dataset.g === P.lastG) || slots.find(t => t.dataset.g === "speed") || slots[0];
     if (first) select(first); }
 })();
-</script></body>
+</script><!-- practice d51 scale climb -->
+</body>
 </html>
