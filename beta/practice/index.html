@@ -449,6 +449,13 @@ html.bcp-on,html.bcp-on body{overflow:hidden}
 #bcpL .bl-own-big span{display:grid;gap:2px}#bcpL .bl-own-big small{color:#B9B3C9;font-size:13px}
 .bcp-k{text-align:center}
 </style>
+<style>
+/* d47 (Tyler 3 Dec): no text selection while tapping in the speed games; tap sound button */
+#scrGame,#scrGame *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+#scrGame{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tapsnd{display:flex;justify-content:center;margin-top:8px}.tapsnd .btn{letter-spacing:.06em;word-spacing:.12em}
+</style>
 </head>
 <body>
 <script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
@@ -612,6 +619,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <div class="music" id="musicWrap"><div id="music"></div></div>
  <div class="controls" id="ctl"></div>
  <div class="pad" id="pad" hidden>TAP HERE (or any key)</div>
+ <div class="tapsnd" id="tapSndRow" hidden><button class="btn alt sm" id="tapSndBtn" type="button" aria-label="Tap sound">TAP SOUND: PIANO</button></div>
  <svg class="player" id="player"></svg>
 </section>
 
@@ -3727,6 +3735,33 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   setInterval(watch, 2000);
 })();
 
+</script>
+
+<script>
+/* d47: tap sound (Piano / Synth / Drum / Off) + taps anywhere on the speed-game screen + no text selection */
+(function(){
+  const MODES = ["piano", "synth", "drum", "off"], NAME = {piano: "PIANO", synth: "SYNTH", drum: "DRUM", off: "OFF"};
+  if (!MODES.includes(cfg.tapSnd)) cfg.tapSnd = "piano";
+  function play(){ if (cfg.tapSnd === "off") return; try { const c = ac(), t = c.currentTime, out = c.createGain(); out.gain.value = .9; out.connect(c.destination);
+    if (cfg.tapSnd === "piano"){ const f = 523.25; [[1, "triangle", .22], [2, "sine", .07], [3, "sine", .03]].forEach(([m, ty, v]) => { const o = c.createOscillator(), g = c.createGain(); o.type = ty; o.frequency.value = f * m;
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .55 / m); o.connect(g); g.connect(out); o.start(t); o.stop(t + .6); }); }
+    else if (cfg.tapSnd === "synth"){ const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); o.type = "sawtooth"; o.frequency.value = 659.25; lp.type = "lowpass"; lp.frequency.setValueAtTime(3200, t); lp.frequency.exponentialRampToValueAtTime(600, t + .18);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .22); o.connect(lp); lp.connect(g); g.connect(out); o.start(t); o.stop(t + .25); }
+    else { const n = c.createBufferSource(), b = c.createBuffer(1, Math.floor(c.sampleRate * .05), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+        const bp = c.createBiquadFilter(), g = c.createGain(); bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 3; g.gain.value = .7; n.buffer = b; n.connect(bp); bp.connect(g); g.connect(out); n.start(t); }
+  } catch(_){} }
+  const _tap = tapNow;
+  tapNow = function(){ const live = SPEEDLIKE.has(game) && G.armed && !G.mic && !($("lvSheet") && !$("lvSheet").hidden); if (live) play(); return _tap.apply(this, arguments); };
+  const btn = document.getElementById("tapSndBtn"), row = document.getElementById("tapSndRow"), pad = document.getElementById("pad");
+  const label = () => { btn.textContent = "TAP SOUND: " + NAME[cfg.tapSnd]; btn.setAttribute("aria-pressed", String(cfg.tapSnd !== "off")); };
+  btn.addEventListener("click", e => { e.stopPropagation(); cfg.tapSnd = MODES[(MODES.indexOf(cfg.tapSnd) + 1) % MODES.length]; save(); label(); const keep = G.armed; G.armed = true; play(); G.armed = keep; });
+  btn.addEventListener("pointerdown", e => e.stopPropagation()); label();
+  new MutationObserver(() => { row.hidden = pad.hidden; document.body.classList.toggle("speedon", !pad.hidden); }).observe(pad, {attributes: true, attributeFilter: ["hidden"]});
+  const sg = document.getElementById("scrGame");
+  sg.addEventListener("pointerdown", e => { if (pad.hidden || e.target.closest("button,a,select,input,#ctl,#pad,.tapsnd,dialog")) return; e.preventDefault(); tapNow(); }, {passive: false});
+  sg.addEventListener("pointerup", e => { if (!pad.hidden && !e.target.closest("button,a,select,input,#ctl,#pad,.tapsnd")) tapUp(); });
+  ["selectstart", "contextmenu", "dblclick"].forEach(ev => sg.addEventListener(ev, e => { if (!pad.hidden) e.preventDefault(); }));
+})();
 </script>
 </body>
 </html>
