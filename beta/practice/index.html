@@ -456,14 +456,49 @@ html.bcp-on,html.bcp-on body{overflow:hidden}
 body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tapsnd{display:flex;justify-content:center;margin-top:8px}.tapsnd .btn{letter-spacing:.06em;word-spacing:.12em}
 </style>
-</head>
+<style>/* d48 */
+.vislab summary.visbtn{list-style:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;margin:14px auto 0;max-width:360px;padding:10px 16px;border:2px solid var(--gold,#FFC42E);border-radius:12px;background:rgba(255,196,46,.08);box-shadow:0 4px 0 #0E1016;color:var(--gold,#FFC42E)}
+.vislab summary.visbtn::-webkit-details-marker{display:none}.vislab summary.visbtn span{font:400 18px "Lilita One",Lilita,sans-serif;letter-spacing:.045em}.vislab summary.visbtn small{font:500 13px Fredoka,Fred,sans-serif;color:#E9E3F5;letter-spacing:0}
+.vislab summary.visbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #0E1016}.vislab[open] summary.visbtn{background:rgba(255,196,46,.18)}
+.tapbt{flex-basis:100%;text-align:center;margin:4px 0 0;font-size:13px}#tapSndRow{flex-wrap:wrap;flex-direction:column;align-items:center}
+.endrank{font:500 15px Fredoka,Fred,sans-serif;margin:6px 0}.endrank b.up{color:#181A22;background:#FFC42E;padding:3px 8px;border-radius:6px;font:400 16px "Lilita One",Lilita,sans-serif;letter-spacing:.045em}
+.endsync{border:2px solid #F06E5A;border-radius:12px;padding:10px 12px;margin:10px auto;max-width:520px;background:rgba(240,110,90,.08)}.endsync p{margin:0 0 8px}.endsync .row{justify-content:center}
+#rankUp{position:fixed;left:50%;top:22%;transform:translate(-50%,0) scale(.8);z-index:9500;background:#FFC42E;color:#181A22;border:4px solid #181A22;border-radius:16px;padding:14px 26px;text-align:center;box-shadow:0 8px 0 #0E1016;opacity:0;cursor:pointer}
+#rankUp[hidden]{display:none}#rankUp small{display:block;font:400 10px PS2,"Press Start 2P",monospace;letter-spacing:.14em}#rankUp b{display:block;font:400 30px "Lilita One",Lilita,sans-serif;letter-spacing:.045em;margin-top:6px}
+#rankUp.go{animation:rkUp 3.2s ease forwards}@keyframes rkUp{0%{opacity:0;transform:translate(-50%,0) scale(.6)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#rankUp.go{animation:none;opacity:1;transform:translate(-50%,0)}}
+.rankcard{border:2px solid #FFC42E;border-radius:14px;padding:12px 14px;margin:0 0 14px;display:grid;gap:4px;background:rgba(255,196,46,.08)}.rankcard small{font:400 9px PS2,"Press Start 2P",monospace;letter-spacing:.14em;color:#FFC42E}
+.rankcard b{font:400 28px "Lilita One",Lilita,sans-serif;letter-spacing:.045em}.rankcard span{font:500 14px Fredoka,Fred,sans-serif}.rankbar{display:block;height:8px;border-radius:4px;background:#2B2F3B;overflow:hidden}.rankbar i{display:block;height:100%;background:#FFC42E}
+#bcpL .bl-chip.rank{background:#181A22;color:#FFC42E;border-color:#FFC42E}
+
+#tiles.roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;background:#0F1016;border:3px solid #000;border-radius:16px;box-shadow:inset 0 0 0 2px #2C303B}
+#tiles.roster > *{grid-column:1/-1}
+#tiles.roster > .rslot{grid-column:auto;aspect-ratio:1/1;min-height:96px;display:grid;place-items:center;align-content:center;gap:6px;padding:8px 4px;text-align:center;border:3px solid #3A3F4C;border-radius:12px;position:relative;transition:transform .08s}
+#tiles.roster > .rslot b{display:flex;flex-direction:column;align-items:center;gap:8px;font:400 9px/1.35 PS2,"Press Start 2P",monospace;letter-spacing:.1em;word-spacing:.2em;color:#C9CEDB}
+#tiles.roster > .rslot b svg{width:34px!important;height:34px!important}
+#tiles.roster > .rslot span,#tiles.roster > .rslot i{display:none}
+#tiles.roster > .rslot.on{border-color:#FFC42E;background:#33302A;transform:translateY(-2px)}#tiles.roster > .rslot.on b{color:#FFC42E}
+#tiles.roster > .rslot.on::after{content:"";position:absolute;inset:-7px;border:3px solid #FFC42E;border-radius:15px;animation:rblink 1s steps(2) infinite;pointer-events:none}
+@keyframes rblink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){#tiles.roster > .rslot.on::after{animation:none}}
+#tiles.roster > .rslot:focus-visible{outline:3px solid #7FB2FF;outline-offset:3px}
+.rpanel{background:var(--panel,#23262F);border:3px solid #FFC42E;border-radius:18px;padding:14px;display:grid;gap:10px;min-width:0}
+.rph{display:flex;gap:12px;align-items:center}.rph svg{width:52px!important;height:52px!important;flex:none}
+.rph h2{margin:0;font:400 clamp(24px,6vw,36px)/1 "Lilita One",Lilita,sans-serif;letter-spacing:.05em;word-spacing:.12em;color:#FFC42E}
+.rph p{margin:4px 0 0;font:400 9px PS2,"Press Start 2P",monospace;letter-spacing:.12em;color:#F06E5A}
+.rwhat{margin:0;font:500 16px Fredoka,Fred,sans-serif}.rtag{margin:0;font:400 8px/1.6 PS2,"Press Start 2P",monospace;letter-spacing:.1em;color:#A9AFBF}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rstats div{background:#2C303B;border-radius:10px;padding:8px;display:grid;gap:4px;min-width:0}
+.rstats small{font:400 7px PS2,"Press Start 2P",monospace;letter-spacing:.1em;color:#A9AFBF}.rstats b{font:400 24px/1 "Lilita One",Lilita,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.rrank{margin:0;font:500 15px Fredoka,Fred,sans-serif}.rrank b{color:#FFC42E}
+.rpanel .rgo{font:400 clamp(24px,6vw,32px)/1 "Lilita One",Lilita,sans-serif!important;letter-spacing:.06em!important;min-height:60px;width:100%}
+@media(min-width:900px){#tiles.roster{grid-template-columns:repeat(6,minmax(0,1fr))}#tiles.roster > .rpanel{grid-column:1/-1}}
+</style></head>
 <body>
 <script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live (d43) and Practice (d44) UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
    whatever code wrote it (static HTML, innerHTML, textContent). Where an icon can't go (option text, title, aria-label,
    placeholder, the tab title), the emoji is simply removed. Music signs (sharp/flat/natural, notes) are notation: kept. */
 (function(){
-  const PAL = {k:"#181A22", g:"#FFC42E", o:"#C98A12", c:"#F06E5A", w:"#FFF6E4", b:"#5EC8FF", n:"#7BD88F", r:"#E8414E", y:"#FFE066", s:"#9AA3B5"};
+  const PAL = {k:"#181A22", g:"#FFC42E", o:"#C98A12", c:"#F06E5A", w:"#FFF6E4", b:"#5EC8FF", n:"#7BD88F", r:"#E8414E", y:"#FFE066", s:"#9AA3B5", d:"#3E9A5C", e:"#B8BFCE"};   /* d48 shades */
   const G = {
     play:["x.......","xxx.....","xxxxx...","xxxxxxx.","xxxxxxx.","xxxxx...","xxx.....","x......."],
     back:[".......x",".....xxx","...xxxxx",".xxxxxxx",".xxxxxxx","...xxxxx",".....xxx",".......x"],
@@ -481,17 +516,17 @@ body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:non
     people:[".gg..cc.",".gg..cc.","........","gggg.ccc","gggg.ccc","gggg.ccc","........","........"],
     bell:[".......kk.......", "......kggk......", ".....kgggok.....", "....kgwgggok....", "....kgwgggok....", "...kgwggggook...", "...kgwggggook...", "...kggggggook...", "..kgwggggggook..", "..kggggggggook..", ".kggggggggggook.", "kkkkkkkkkkkkkkkk", "kooooooooooooook", ".kkkkkkkkkkkkkk.", "......kggk......", ".......kk......."],
     palette:[".wwwww..","wwcwwbw.","wwwwwwww","wnwwkkw.","wwwwk...",".wwgwww.","..wwww..","........"],
-    puzzle:[".....kkkk.......", "....knnnnk......", "....knwnnk......", ".....knnk.......", "kkkkkknnkkkkk...", "knwnnnnnnnnnk...", "knnnnnnnnnnnkkk.", "kkknnnnnnnnnnnnk", "..knnnnnnnnnnnnk", "..knnnnnnnnnnnnk", "kkknnnnnnnnnnnnk", "knnnnnnnnnnnkkk.", "knnnnnnnnnnnk...", "knnnnnnnnnnnk...", "kkkkkkkkkkkkk..."],
+    puzzle:["................", "......kkkk......", ".....knwnnk.....", ".....knnnnk.....", "..kkkkknnkkkkk..", "..knwnnnnnnnnk..", "..knnnnnnnnnnkkk", "..kkknnnnnnnnndk", "....knnnnnnnnndk", "..kkknnnnnnnnndk", "..knnnnnnnnnnkkk", "..knnnnnnnnnndk.", "..knnnnnnnnnndk.", "..kddddddddddk..", "..kkkkkkkkkkkk..", "................"],
     chat:[".wwwwww.","wwwwwwww","wkwwkwwk","wwwwwwww",".wwwwww.","..ww....",".w......","........"],
     pencil:[".............kkk", "............kccc", "...........kccck", "..........ksssk.", ".........kggok..", "........kwgok...", ".......kwgok....", "......kwgok.....", ".....kggok......", "....kggok.......", "...kggok........", "..kwwwk.........", "..kwkk..........", "..kk............", "................", "................"],
     mic:["..ssss..","..ssss..","..ssss..","..ssss..",".x.ss.x.","..xxxx..","...xx...","..xxxx.."],
     repeat:["..xxxxx.",".x....xx","x....xxx","x.......",".......x","xxx....x","xx....x.",".xxxxx.."],
     shuffle:["............xx..", "............xxx.", "xxxxx....xxxxxxx", "xxxxxx..xxxxxxxx", "....xxx.xx..xxx.", "....xxxxxx..xx..", ".....xxxx...x...", "......xxx...x...", "....xxxxxx..xx..", "....xxxxxx..xxx.", "xxxxxx..xxxxxxxx", "xxxxx....xxxxxxx", "............xxx.", "............xx.."],
-    trumpet:[".....k.k.k......", "....kwkwkwk.....", "....ksksksk....k", "....ksksksk...kw", "....ksksksk..kgw", "....kgggggk.kggw", "kkkkkgggggkkgggw", "kggggggggggggggw", "kkkgkoooookkooow", "..kgkkkkkkgkkoow", "..kggggggggk.kow", "...kkkkkkkk...kw", "...............k"],
+    trumpet:["................", "................", "....k.k.k.......", "...kwkwkwk......", "...kskskskk...kk", "...kskskskk..kgk", "..kkkkkkkkkkkggk", "kkkgwwwwwwwwwggk", "kwkggggggggggggk", "kkkgggggggggoogg", "..kkkkookkkkkoog", "...kggggggk..kog", "....kkkkkkk...kk", "................", "................", "................"],
     rest:[".xx.....", "..xx....", "..xxx...", "...xxx..", "...xxxx.", "..xxxx..", ".xxxx...", ".xxx....", "..xxx...", "...xxx..", "...xxxx.", "..xxx...", ".xxx....", ".xx.....", "..xxx...", "....xx.."],
     calendar:[".k....k.","cccccccc","wwwwwwww","wkwkwkww","wwwwwwww","wkwkwkww","wwwwwwww","........"],
     megaphone:["......cc","....cccc","wwcccccc","wwcccccc","....cccc","..s...cc","..s.....","........"],
-    gear:[".......xx.......", ".......xx.......", "..xxx..xx..xxx..", "..xxxxxxxxxxxx..", "..xxxxxxxxxxxx..", "...xxxxxxxxxx...", "...xxx....xxx...", "xxxxxx....xxxxxx", "xxxxxx....xxxxxx", "...xxx....xxx...", "...xxxxxxxxxx...", "..xxxxxxxxxxxx..", "..xxxxxxxxxxxx..", "..xxx..xx..xxx..", ".......xx.......", ".......xx......."],
+    gear:["......xxxx......", "......xxxx......", "..xx.xxxxxx.xx..", ".xxxxxxxxxxxxxx.", "..xxxxxxxxxxxx..", "..xxxxx..xxxxx..", "xxxxxx....xxxxxx", "xxxxx......xxxxx", "xxxxx......xxxxx", "xxxxxx....xxxxxx", "..xxxxx..xxxxx..", "..xxxxxxxxxxxx..", ".xxxxxxxxxxxxxx.", "..xx.xxxxxx.xx..", "......xxxx......", "......xxxx......"],
     check:[".............kkk", "............knnn", "...........knnnn", "..........knnnnn", ".........knnnnnk", ".kkk....knnnnnk.", "knnnk..knnnnnk..", "knnnnk.knnnnnk..", "knnnnnknnnnnk...", ".knnnnnnnnnk....", "..knnnnnnnk.....", "...knnnnnk......", "....knnnk......."],
     headphones:["..xxxx..",".x....x.","x......x","x......x","cc....cc","cc....cc","cc....cc","........"],
     flag:["x.......","xkwkwkw.","xwkwkwk.","xkwkwkw.","xwkwkwk.","x.......","x.......","x......."],
@@ -512,7 +547,7 @@ body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:non
     doty:["........",".yyyyyy.",".yyyyyy.",".yyyyyy.",".yyyyyy.",".yyyyyy.",".yyyyyy.","........"],
     /* run B (Practice d44): 15 more */
     globe:["..bbbb..",".bnnbbb.","bnnnbbnb","bbnnbnnb","bbbnbnnb","bbbbbnbb",".bbbbbb.","..bbbb.."],
-    eyes:["................", "..kkkk....kkkk..", ".kwwwwk..kwwwwk.", "kwwwwwwkkwwwwwwk", "kwwkkwwkkwwkkwwk", "kwwkwkwkkwwkwkwk", "kwwkkwwkkwwkkwwk", ".kwwwwk..kwwwwk.", "..kkkk....kkkk..", "................"],
+    eyes:["................", "................", "...kkkk...kkkk..", "..kwwwwk.kwwwwk.", ".kwwwwwwkwwwwwwk", ".kwwwkkkkwwwkkkk", ".kwwwkwkkwwwkwkk", ".kwwwkkkkwwwkkkk", ".kwwwwkkkwwwwkkk", "..kwwwwk.kwwwwk.", "...kkkk...kkkk..", "................", "................", "................", "................", "................"],
     disk:["kkkkkkkkkkkkkk..", "kbbbsssssssbbbk.", "kbbbskkssssbbbbk", "kbbbskkssssbbbbk", "kbbbsssssssbbbbk", "kbbbbbbbbbbbbbbk", "kbbbbbbbbbbbbbbk", "kbbwwwwwwwwwwbbk", "kbbwkkkkkkkkwbbk", "kbbwwwwwwwwwwbbk", "kbbwkkkkkkwwwbbk", "kbbwwwwwwwwwwbbk", "kkkkkkkkkkkkkkkk"],
     fire:["...c....","..cc..c.","..ccc.cc",".ccgcccc",".cggccc.","ccggggcc",".cgyygc.","..cccc.."],
     medal:["c......c",".c....c.","..c..c..","...gg...","..gggg..",".ggoogg.",".ggoogg.","..gggg.."],
@@ -522,7 +557,7 @@ body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:non
     ff:["........","x...x...","xx..xx..","xxx.xxx.","xxx.xxx.","xx..xx..","x...x...","........"],
     up:["...xx...","..xxxx..",".xxxxxx.","xxxxxxxx","..xxxx..","..xxxx..","..xxxx..","..xxxx.."],
     question:["..xxxx..",".xx..xx.",".....xx.","....xx..","...xx...","...xx...","........","...xx..."],
-    hand:["......kk........", "...kk.kwk.kk....", "..kwwkkwkkwwk...", "..kwwkkwkkwwk...", "..kwwkkwkkwwkkk.", "..kwwkkwkkwwkwwk", "..kwwkkwkkwwkwwk", "kkkwwwwwwwwwkwwk", "kwwkwwwwwwwwwwwk", "kwwwkwwwwwwwwwwk", ".kwwwwwwwwwwwwk.", "..kwwwwwwwwwwwk.", "...kwwwwwwwwwk..", "....kwwwwwwwk...", ".....kwwwwwwk...", ".....kkkkkkkk..."],
+    hand:[".......kk.......", "......kwwk......", "......kwwk......", "......kwwk......", "......kwwkkkk...", "......kwwkwwkkk.", "...kk.kwwkwwkwwk", "..kwwkkwwwwwkwwk", "..kwwwkwwwwwwwwk", "..kwwwwwwwwwwwwk", "...kwwwwwwwwwwwk", "...kwwwwwwwwwwk.", "....kwwwwwwwwwk.", ".....kwwwwwwwk..", ".....kssssssssk.", ".....kkkkkkkkkk."],
     chart:["x...............", "x.............c.", "x............cc.", "x...........c.c.", "x..........c....", "x.........c.nn..", "x........c..nn..", "x......cc...nn..", "x.....c.nn..nn..", "x....c..nn..nn..", "x.nn....nn..nn..", "x.nn....nn..nn..", "x.nn....nn..nn..", "xxxxxxxxxxxxxxxx"],
     lock:["..ssss..",".s....s.",".s....s.","gggggggg","gggkkggg","gggkkggg","gggggggg","oooooooo"],
     flask:["..ssss..","...ss...","...ss...","..s..s..",".s.nn.s.","s.nnnn.s","snnnnnns",".ssssss."]
@@ -619,12 +654,12 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <div class="music" id="musicWrap"><div id="music"></div></div>
  <div class="controls" id="ctl"></div>
  <div class="pad" id="pad" hidden>TAP HERE (or any key)</div>
- <div class="tapsnd" id="tapSndRow" hidden><button class="btn alt sm" id="tapSndBtn" type="button" aria-label="Tap sound">TAP SOUND: PIANO</button></div>
+ <div class="tapsnd" id="tapSndRow" hidden><button class="btn alt sm" id="tapSndBtn" type="button" aria-label="Tap sound">TAP SOUND: PIANO</button><p class="note tapbt">Bluetooth headphones add a delay. Use the phone speaker or wired headphones.</p></div>
  <svg class="player" id="player"></svg>
 </section>
 
 <section id="scrEnd" class="panel end" hidden>
- <div id="endT"></div><div id="endS"></div><p id="endX"></p><p id="endB"></p><p id="endPl" class="note" aria-live="polite" hidden></p>
+ <div id="endT"></div><div id="endS"></div><p id="endX"></p><p id="endB"></p><p id="endRank" class="endrank"></p><div id="endSync" class="endsync" hidden></div><p id="endPl" class="note" aria-live="polite" hidden></p>
  <div id="codeBox" class="row" style="justify-content:center"><span class="code" id="endCode"></span><button class="btn alt sm" id="copy">Copy</button></div>
  <p id="endCls" class="note"></p>
  <div class="row wrow" id="endWorld" hidden><button class="btn sm" id="wPost">🌍 Post to the World board</button><button class="btn alt sm" id="wView">🌍 World</button></div>
@@ -651,7 +686,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <div class="sdots" aria-hidden="true"><span>early</span><div id="syncDots"></div><span>late</span></div>
  <div class="syncend" id="syncEnd" hidden><button class="btn" id="syncPlay">LET'S PLAY</button><button class="btn alt" id="syncAgain">TRY AGAIN</button></div>
  <div class="row"><button class="btn" id="syncGo" hidden>Start</button><button class="btn alt" id="syncBack">Done</button></div>
- <details class="vislab" id="visBox"><summary>Beat lights out of time? Move the LIGHTS</summary>
+ <details class="vislab" id="visBox"><summary class="visbtn"><span>ADJUST THE LIGHTS</span><small>Lights flash before or after the click?</small></summary>
   <p class="note">Tap sync fixes your taps. If the lights (the glowing notes and count boxes) still flash before or after the click, move them here. Saved on this phone.</p>
   <div class="row visrow"><button type="button" class="btn alt sm" id="visM">Earlier</button><b id="visV">0 ms</b><button type="button" class="btn alt sm" id="visP">Later</button><button type="button" class="btn alt sm" id="visT">Test the lights</button></div></details>
 </section>
@@ -2325,6 +2360,8 @@ function endGame(extra){
   $("endT").textContent = r.newAll ? "NEW HIGH SCORE!" : r.newDay ? "BEST TODAY!" : "GAME OVER";
   $("endS").textContent = score; $("endX").textContent = extra || "";
   $("endB").textContent = `Today ${r.today} · This week ${r.week} · All-time ${r.all} (${SUBS[cfg.lv].id})`;
+  { const RK = rankNow(), up = G.rankUp; $("endRank").innerHTML = up ? `<b class="up">RANK UP: ${esc(up.toUpperCase())}</b> ${esc(rankNextLine(RK))}` : `Rank: <b>${esc(RK.name)}</b>. ${esc(rankNextLine(RK))}`; G.rankUp = null; }
+  endSyncShow();
   const code = S.code;
   $("endCode").textContent = code; $("codeBox").hidden = score <= 0;
   $("endCls").textContent = P.cls ? "Sending to your class board…" : "Add a class code (Change name / class) to join your class leaderboard.";
@@ -2636,9 +2673,20 @@ function feedbackLine(res, extra){ const c = k => res.filter(r => r.st === k).le
   else if (extra) tip = "Rests are silent: no taps there.";
   return bits.join(" · ") + (tip ? `. ${tip}` : ""); }
 /* consistent offset = the device's delay, not the player: offer a one-tap fix */
-function syncHint(res){ const d = res.filter(r => r.st === "good" || r.st === "ok").map(r => r.d).sort((a, b) => a - b); if (d.length < 5) return;
+function syncHint(res){ const d = res.filter(r => r.st === "good" || r.st === "ok").map(r => r.d).sort((a, b) => a - b); G.offs = (G.offs || []).concat((res || []).filter(r => r.st === "good" || r.st === "ok" || r.st === "short").map(r => r.d)); if (d.length < 5) return;
   const med = d[Math.floor(d.length / 2)], spread = d[Math.floor(d.length * .8)] - d[Math.floor(d.length * .2)]; G.syncFix = Math.abs(med) > .045 && spread < .09 ? Math.round(med * 1000) : 0; }
 function syncFixBtn(){ return G.syncFix ? `<button class="btn alt sm" id="sfix" title="Your taps were ${Math.abs(G.syncFix)} ms ${G.syncFix > 0 ? "late" : "early"} every time: that's usually the phone's delay">🎯 Fix my phone's delay (${G.syncFix > 0 ? "+" : ""}${G.syncFix} ms)</button>` : ""; }
+
+/* d48 (Tyler 3 Dec 7:57pm 'my sync was really out but the app didn't tell me, just thought I was late'): every end screen
+   checks the game's average tap offset; 40+ ms either way shows a sync block with a one-tap fix and TAP SYNC */
+function endSyncShow(){ const box = $("endSync"); if (!box) return; const o = (G.offs || []).slice().sort((a, b) => a - b); G.offs = []; box.hidden = true;
+  if (G.mic || o.length < 6) return; const med = o[Math.floor(o.length / 2)], mean = o.reduce((a, b) => a + b, 0) / o.length, ms = Math.round(med * 1000);
+  if (Math.abs(mean) < .04 || Math.abs(med) < .04) return; const late = ms > 0;
+  box.innerHTML = `<p><b>Your taps were about ${Math.abs(ms)} ms ${late ? "late" : "early"} on average.</b> If that felt on time, it's the phone${late ? " or Bluetooth headphones" : ""}, not you.</p>
+    <div class="row"><button class="btn sm" id="esFix">FIX IT: ${late ? "+" : "-"}${Math.abs(ms)} MS</button><button class="btn alt sm" id="esSync">TAP SYNC</button></div>`;
+  box.hidden = false;
+  $("esFix").onclick = () => { P.sync = Math.round((P.sync || 0) + ms); P.synced = true; psave(); $("esFix").textContent = `FIXED: TAP SYNC NOW ${P.sync} MS`; $("esFix").disabled = true; };
+  $("esSync").onclick = () => syncScreen(() => show("scrEnd")); }
 function wireSyncFix(){ const b = $("sfix"); if (b) b.onclick = () => { P.sync = Math.round((P.sync || 0) + G.syncFix); psave(); G.syncFix = 0; b.textContent = `✓ Fixed (tap sync now ${P.sync} ms)`; b.disabled = true; }; }
 /* ---------- auto-advance after a clean run (wrong = buttons, no auto) ---------- */
 function autoNext(fn, ms = 2200){ const b = $("nx"); clearTimeout(G.autoT); if (P.auto === false || !b){ focusNx(); return; } const t0 = Date.now(), lab = b.innerHTML;
@@ -2648,16 +2696,32 @@ function autoNext(fn, ms = 2200){ const b = $("nx"); clearTimeout(G.autoT); if (
 function cancelAuto(){ clearTimeout(G.autoT); G.autoId = (G.autoId || 0) + 1; }
 /* ---------- progress kept on this device: days practised, streak, levels cleared ---------- */
 function dayMark(){ P.days = P.days || {}; const d = dayKey(); P.days[d] = (P.days[d] || 0) + 1; const ks = Object.keys(P.days).sort(); if (ks.length > 400) delete P.days[ks[0]]; psave(); }
-function clearMark(i){ P.clear = P.clear || {}; if (!P.clear[i]){ P.clear[i] = dayKey(); psave(); } }
+function clearMark(i){ P.clear = P.clear || {}; if (!P.clear[i]){ P.clear[i] = dayKey(); psave(); rankCheck(); } }
+/* ---------- d48 RANK UP (Tyler 3 Dec: 'Build it as designed'; names = his note R). A level counts when any line of it
+   is cleared at Hard or Expert (tiers C/D). Maestro = all 20 levels cleared at Expert. Never goes down. ---------- */
+const RANKS = [[0, "Beginner"], [2, "Second Year"], [4, "All-State"], [6, "First Paid Gig"], [8, "Music College"],
+  [10, "Section Player"], [12, "Associate Principal"], [14, "Principal"], [17, "Pro"], [99, "Maestro"]];
+function rankCount(){ const C = P.clear || {}; let n = 0, ex = 0; for (let i = 0; i < LEVELS.length; i++){ if (C[subIdx(i, 3)]) ex++; if (C[subIdx(i, 2)] || C[subIdx(i, 3)]) n++; } return {n, ex}; }
+function rankNow(){ const {n, ex} = rankCount(); let r = 0; RANKS.forEach((R, k) => { if (k < RANKS.length - 1 && n >= R[0]) r = k; }); if (ex >= LEVELS.length) r = RANKS.length - 1;
+  r = Math.max(r, P.rankMax || 0); return {i: r, name: RANKS[r][1], n, ex, next: RANKS[r + 1] || null}; }
+function rankNextLine(R){ if (!R.next) return "Top rank. Every level cleared at Expert.";
+  if (R.i === RANKS.length - 2) return `Next: Maestro. Clear all ${LEVELS.length} levels at Expert (${R.ex}/${LEVELS.length}).`;
+  const need = R.next[0] - R.n; return `Next: ${R.next[1]}. Clear ${need} more ${need === 1 ? "level" : "levels"} at Hard or Expert.`; }
+function rankBanner(name){ let b = document.getElementById("rankUp"); if (!b){ b = document.createElement("div"); b.id = "rankUp"; b.setAttribute("role", "status"); document.body.appendChild(b); }
+  b.innerHTML = `<small>RANK UP</small><b>${esc(name.toUpperCase())}</b>`; b.hidden = false; b.classList.remove("go"); void b.offsetWidth; b.classList.add("go");
+  try { jingle("win"); } catch(_){} clearTimeout(rankBanner.t); rankBanner.t = setTimeout(() => { b.hidden = true; }, 3200); b.onclick = () => { b.hidden = true; }; }
+function rankCheck(){ const before = P.rankMax || 0, R = rankNow(); if (R.i > before){ P.rankMax = R.i; psave(); G.rankUp = R.name; rankBanner(R.name); } else if (P.rankMax === undefined){ P.rankMax = R.i; psave(); } }
+window.BCRANK = () => rankNow();
+
 function streakOf(){ const D = P.days || {}; let n = 0; const d = new Date(); if (!D[dayKey(d)]) d.setDate(d.getDate() - 1); while (D[dayKey(d)]){ n++; d.setDate(d.getDate() - 1); } return n; }
 function progStrip(){ const days = Object.keys(P.days || {}).length, st = streakOf(), cl = Object.keys(P.clear || {}).length;
   /* v3.45 (Tyler 1 Dec "what does level one of 80 cleared mean"): 80 = 20 levels × 4 tiers (1A Learn … 20D Expert). A tier is CLEARED by one clean line of it in Speed Run, Level Marathon or the Daily (80%+ of the notes in time, at most 2 extra taps) */
   return `<button class="prog" id="toProg" aria-label="My progress"><span><b>🔥 ${st}</b>${st === 1 ? "day" : "days"} in a row</span><span><b>📅 ${days}</b>${days === 1 ? "day" : "days"} practised</span><span><b>✓ ${cl}/80</b>levels cleared (1A to 20D)</span><i>MY PROGRESS ▸</i></button>`; }
-function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P.clear || {}, out = [];
+function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P.clear || {}, out = []; const RK = rankNow(); out.push(`<div class="rankcard"><small>RANK</small><b>${esc(RK.name.toUpperCase())}</b><span>${RK.n}/${LEVELS.length} levels cleared at Hard or Expert. ${esc(rankNextLine(RK))}</span><i class="rankbar"><i style="width:${Math.round(100 * (RK.i) / (RANKS.length - 1))}%"></i></i></div>`);
   const cal = []; const d = new Date(); d.setDate(d.getDate() - 27); for (let k = 0; k < 28; k++){ const key = dayKey(d); cal.push(`<i class="${D[key] ? "on" : ""}${key === dayKey() ? " today" : ""}" title="${key}${D[key] ? " · " + D[key] + " runs" : ""}">${d.getDate()}</i>`); d.setDate(d.getDate() + 1); }
   const lv = LEVELS.map((L, i) => `<tr><th title="${esc(L.n)}">${i + 1}</th>${[0,1,2,3].map(t => { const k = subIdx(i, t); return `<td class="${C[k] ? "on" : ""}" title="${SUBS[k].id} ${SUBS[k].stage}${C[k] ? " · cleared " + C[k] : ""}">${C[k] ? "✓" : "·"}</td>`; }).join("")}<td class="ln">${esc(L.n)}</td></tr>`).join("");
   const pbs = Object.entries(P.best || {}).filter(([k, v]) => v.allS > 0).map(([k, v]) => { const [g, l] = k.split("|"); return {g, l:+l, s:v.allS}; }).filter(r => GAMES[r.g]).sort((a, b) => b.s - a.s).slice(0, 6);
-  $("progBody").innerHTML = `<div class="pstats"><div><b>${streakOf()}</b><span>day streak 🔥</span></div><div><b>${Object.keys(D).length}</b><span>days practised</span></div><div><b>${Object.keys(C).length}<small>/80</small></b><span>levels cleared</span></div></div>
+  $("progBody").innerHTML = `${out.join("")}<div class="pstats"><div><b>${streakOf()}</b><span>day streak 🔥</span></div><div><b>${Object.keys(D).length}</b><span>days practised</span></div><div><b>${Object.keys(C).length}<small>/80</small></b><span>levels cleared</span></div></div>
     <p class="note">🔥 Streak = days in a row you played at least one line. ✓ A level (like 2A) is cleared when you play <b>one clean line</b> of it in Speed Run, Level Marathon or the Daily: 80%+ of the notes in time. There are 80: 20 levels × 4 tiers (Learn, Intermediate, Hard, Expert).</p>
     <h3>LAST 4 WEEKS</h3><div class="pcal">${cal.join("")}</div>
     <h3>LEVELS CLEARED <small>(✓ = one clean Speed Run, Marathon or Daily line, 80%+ in time)</small></h3><table class="plv"><tr><th></th><th>Learn</th><th>Inter.</th><th>Hard</th><th>Expert</th><th></th></tr>${lv}</table>
@@ -2922,15 +2986,15 @@ function contTile(){ const g = P.lastG; if (!g || !GAMES[g]) return ""; const v 
    Also on a first attempt under 50% when this phone has never synced. Once per session; "Don't ask again" is kept on this phone. ---------- */
 function syncAskCheck(res, hits, total){ if (G.mic || SESS.asked || P.noSyncAsk) return; SESS.tries++; if (SESS.tries > 2) return;
   const d = (res || []).filter(r => r.st === "good" || r.st === "ok" || r.st === "short").map(r => r.d); let why = null;
-  if (d.length >= 4){ const mean = d.reduce((a, b) => a + b, 0) / d.length, late = d.filter(x => x > .06).length / d.length, early = d.filter(x => x < -.06).length / d.length;
-    if (late >= .6 && mean > .06) why = {dir: "late", ms: Math.round(mean * 1000)}; else if (early >= .6 && mean < -.06) why = {dir: "early", ms: Math.round(-mean * 1000)}; }
-  if (!why && SESS.tries === 1 && total > 0 && hits / total < .5 && !P.sync && !P.synced) why = {dir: null};
+  if (d.length >= 4){ const mean = d.reduce((a, b) => a + b, 0) / d.length, late = d.filter(x => x > .035).length / d.length, early = d.filter(x => x < -.035).length / d.length;
+    if (late >= .5 && mean > .04) why = {dir: "late", ms: Math.round(mean * 1000)}; else if (early >= .5 && mean < -.04) why = {dir: "early", ms: Math.round(-mean * 1000)}; }
+  if (!why && SESS.tries === 1 && total > 0 && !P.sync && !P.synced) why = {dir: null, tough: hits / total < .5};
   if (why){ SESS.asked = true; SESS.why = why; setTimeout(() => syncAsk(why), 0); } }
 function syncAsk(why){ cancelAuto(); let d = $("syncAsk"); if (!d){ d = document.createElement("div"); d.id = "syncAsk"; d.className = "lvsheet"; document.body.appendChild(d); }
   const g = game, lv = cfg.lv, S = SUBS[lv];
   d.innerHTML = `<div class="lvbox sabox" role="dialog" aria-modal="true" aria-labelledby="saT">
     <b id="saT">HAVE YOU SYNCED?</b>
-    <p class="sabig">${why.dir ? `Your taps are all about <b>${why.ms} ms ${why.dir}</b>.` : `That one was tough, and this phone has never been synced.`}</p>
+    <p class="sabig">${why.dir ? `Your taps are all about <b>${why.ms} ms ${why.dir}</b>.` : (why.tough ? `That one was tough, and this phone has never been synced.` : `This phone has never been synced. It takes 10 seconds and makes the judging fair.`)}</p>
     <p class="note">Phones add a tiny delay${why.dir === "early" ? " (or your headphones do)" : ""}. Tap sync fixes it in 10 seconds, then you come straight back to ${esc(GAMES[g].n)} · LEVEL ${esc(S.id)}.</p>
     <button class="btn" id="saGo">SYNC NOW <span aria-hidden="true">▶</span></button>
     <div class="row lvbtns"><button class="btn alt sm" id="saNo">Not now</button><button class="btn alt sm" id="saNever">Don't ask again</button></div></div>`;
@@ -3128,6 +3192,12 @@ const BCSP = (() => {
   function tube(pts, p) { for (let i = 1; i < pts.length; i++) line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], (x, y) => R(x - 1, y - 1, 3, 3, DK));
     for (let i = 1; i < pts.length; i++) line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], (x, y) => P(x, y, p.b)); }
 
+  const VINST = {"clarinet":{"x":12,"y":20,"r":["........................","...........OO...........","..........OddO..........","..........OlldO.........","..........OllkO.........","..........ObddO.........","..........ObbdO.........","..........ObkO..........","..........Obb0O.........","..........Obb0O.........","..........ObbkO.........","..........ObldO.........","..........OdbdO.........","..........OkbkO.........","..........ObbdO.........","..........OdbdO.........","..........OdlkO.........","..........OdbdO.........","..........OdbdO.........","..........OkbkO.........","..........OdbdO.........","..........ObbddO........",".........OdbddkO........","..........Oddd0O........","...........OOOO.........","........................","........................"],"p":["#000002"]},"oboe":{"x":13,"y":20,"r":["......................","..........OO..........",".........ObdO.........",".........O0dO.........",".........ObkO.........",".........ObbO.........",".........ObdO.........",".........OdkO.........",".........OdbO.........",".........OdbO.........",".........OdkO.........",".........OdlO.........",".........OdbO.........",".........OdkO.........",".........OdbO.........",".........OdlO.........",".........OdkO.........",".........O1bdO........",".........OdldO........","..........ObkO........",".........OdldO........",".........OdlbO........","..........ObkO........","..........ObdO........",".........OdlbO........",".........OdddO........","..........OOO.........","......................"],"p":["#665C3F","#000000"]},"bassclarinet":{"x":17,"y":21,"r":["......OOO........",".....ObbdO.......","..OOOlkkkdO......",".O0ddkd0klO......","OdblkdOOlkO......",".OddOO.OlkO......","..OO...OddO......",".......OdkO......",".......OddO......",".......OddO......",".......OdkO......",".......OddO......",".......OddO......",".......OdkO......",".......OddO......",".......ObbdO.....",".......OdkO......",".......OddO......",".......OddO......",".......OdkO......",".......OddOO.....",".......OddddOOOO.",".......OdblbbbbkO",".......Oddbk1kldO",".......Oblbkk1dO.",".......Ok1dkkkO..",".......Olkkk1dO..",".......OdkkkdO...",".......OddddO....","........OOOO....."],"p":["#000000","#B2B8C3"]},"bassoon":{"x":8,"y":7,"r":["....................................","....................................","....................................","....................................","....................................","....................................","....................................","....................................","..............................OOO...",".............................O012O..",".............................O2314O.","............................O5332O..","..............OOOOO........O5335O...",".............O67488OOOOOO..O532O....","..............OOOOO844kk4OO5335O....","...................OOOOO8OO232O.....",".......................OkO5649O.....","......................OA85332O......",".....................O0k92k0O.......","....................O5042305O.......","....................O235062O........","...................O2022302O........","...................O035302O.........","..................O202232O..........",".................O2025309O..........",".................O0350k2O...........","................O232232O............","...............O2030005O............","...............O005300O.............","..............O2022k0O..............",".............O5005302O..............",".............O235232O...............","............O532532O................","............O235335O................","...........O232235O.................","..........O5333329O.................","..........O233332O..................","..........OA0333O...................","...........O2005O...................","............OOOO....................","....................................","...................................."],"p":["#6F5548","#AA9586","#4C3830","#7A3B26","#726F61","#3E1B11","#8E764D","#8E5B36","#787B82","#1A100E","#575963"]},"altosax":{"x":4,"y":19,"r":["......................","...........OOOOOOOO...","..........OddddddkkO..",".........OidOOOOOk0kO.",".........OddO....OOO..",".........OddO.........",".........O12O.........",".........ObdO.........",".........ObdO.........",".........ObdO.........","...OOOOO.ObdO.........","..OiiiidOOldO.........",".OiiddbdOObdO.........","..OObbbdOObdO.........","...OdbbdO1bdO.........","...O1bbdO1bdO.........","....ObbdObbdO.........","....ObbdObbdO.........","....ObbdObbdO.........","....ObbbbbbdO.........","....OdbbbbbiO.........",".....OibbdiO..........","......OOOOO...........","......................"],"p":["#55493C","#BDAC7C","#938363"]},"tenorsax":{"x":3,"y":19,"r":[".......................","............OOOOO......","...........OdddddOOOO..","..........OddOOOid00kO.","..........ObiO..OO0ikO.","..........ObiO....OOO..","..........ObiO.........",".........Ok12O.........","..........ObiO.........","..........ObiO.........","..........ObdO.........",".....OOO..OldO.........","..OOOiidOO1bdO.........",".OiiiiidiO1bdO.........",".OiidbbbiObbdO.........","..OOdbbbiObldO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbdObbdO.........","....ObbbbbbbdO.........",".....ObbbbbbiO.........",".....OidbbdiO..........","......OOOOOO...........","......................."],"p":["#5D5146","#D4BA79","#817356"]},"barisax":{"x":2,"y":17,"r":[".......................","...........OOO.........","..........OibdO........","..........ObdbO........","..........ObibiO..OOO..","..........ObibiOOOkkkO.","..........ObibiOdd00iO.","..........ObidbdiOOOO..","..........ObiOOOO......","..........ObiO.........","..........ObiO.........","..........ObiO.........","...OOOOOO.OliO.........","..OiiiidiO1biO.........",".OdiiidbiO1bdO.........",".OiibbbbOObldO.........","..OOdbbdOObbdO.........","....ObbbOObbdO.........","....ObbbiObldO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbiObldO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbdObbdO.........","....OdbbbbbbdO.........",".....ObbbbbdiO.........",".....OidbbdiO..........","......OOOOOO...........","......................."],"p":["#564A38","#C0A968"]},"trumpet":{"x":3,"y":16,"r":["........................","..O......OOOOO..........",".OiOO...OkkkkkO.........",".OddiOOOOk0kkkOOO.......",".OdbbddddbdbbdddiO......",".OdbbddddbdbbddddOOOOOO.",".OddiOOiibdbbdddddddk1kO",".OiOOOdddbdbbdiidiOOOkO.","..O..OdiibdbddddiO...O..",".....OiddbdbddOOO.......","......OOOiiiiO..........",".........OOOO..........."],"p":["#534E47","#A7ADB6"]},"horn":{"x":12,"y":21,"r":["........................","...........OO...........","..........OkkOO.........","...........OOiiO........","............OOidOOO.....","...........OiddddddOO...","..........OdiOOOOiddiO..",".........OdiiddddiiddO..","........OididOOi0diiddO.","........OdidO.Oiiid1bdO.","........OdiiO.Oiiii1bdiO","..O.....OddO..Oi0id1bdiO",".OiO....OdiiO..Oiid1bdO.",".OdiO...OiidOO..O0d2ddO.",".OdbiOOOOOdidiOOidiOdiO.","Oidbbdddii0diidddOOdiO..","OidbbbbbbbbdbddddddiO...","OidbddiiOiidddddiOOO....",".OddiOOO.OOOOOOOO.......",".OdiO...................",".OiO....................","..O.....................","........................"],"p":["#41330A","#AFA791","#706952"]},"trombone":{"x":-2,"y":20,"r":[".............................",".........O...................","........OiOO.................",".......OiddiOOO..............",".......OidbbdddOOOOOOOOOOOO..",".......OidbbbddddddddddddddO.","..OOOOOOiddiiOOOOOOOOOOdOOdO.",".OddddddddddddddddddddddddiO.",".Odi0diOiiOOOOOOOOOOOOdOOOkO.",".Oiddddddddddddddddddddddk1O.","..OOOOOOOOOOOOOOOOOOOOOOOOO..","............................."],"p":["#503E04","#AEB4BE"]},"euphonium":{"x":23,"y":21,"r":[".................",".......OOOOOOOO..","......OkkkkkkkkO.","......OdbdddddkO.","......Okbbbbb0O..","......OkbbbbkO...",".......ObbbdO....",".......ObbbkO....",".......ObbbO.....","..OOO..ObbbO.....",".OkdkOOddbdO.....",".OdkbdddbbbO.....",".ObddkkdbbdO.....",".ObbbddbbbbO.....",".ObbbddbbbdO.....",".ObbbddbbbdO.....",".ObbbddbdbbO.....",".ObbdkkdbbdO.....",".OdbbddbbbO......",".O0dbbbbbdO......","..O0dbbdkO.......","...OOOOOO........","................."],"p":["#4C4E52"]},"tuba":{"x":21,"y":17,"r":[".......................",".......OOOOOOOOOOOOOO..","......OiiiiiiiiiiiiiiO.","......OdddddddddddddO..",".......OdbbbbbbbbbiO...",".......OibbbbbbbbOO....","........OdbbbbbbO......","........OdbbbbbO.......","........OibbbbdO.......",".........ObbbbO........",".........ObbbbO........","...O.....ObbbbO........","..OiOOOOOOdbbdO........",".Oib0kkkk1bbb0O........",".Odb2k2kkk2bb0O........",".Obb0OkOkObbb0O........",".ObbbibdbdbbbO.........",".ObbbdbdbdbbbO.........",".ObbbdbdbdbbbO.........",".ObbbdbdbdbbbO.........",".ObbbdbdbdbbbO.........",".ObbbibibdbbbO.........",".OdbbididibbbO.........",".OdbbdddddbbbO.........",".OibbbddbbbbdO.........","..OibbbbbbbdO..........","...OidbbbdiO...........","....OOOOOOO............","......................."],"p":["#BFA771","#766E52","#B7B7B4"]},"timpani":{"x":9,"y":29,"r":[".............................","........OOOOOOOOOOOOO........","....OOOO0000011100000OOOO....","...O001222222222222222100OO..","..O122222222222222222222213O.",".O1222222222222222222222220O.",".O0222222222222222222222203O.",".O4051222222222222222210544O.","..O006650001111110005666007O.","..O66500056666666665000588O..","..O499686650550050566869A3O..","..O78969999699999699996AB7O..","...OO989999699999699998AOO...",".....OA99999999999999ABO.....","......OB99999999999AABO......",".......O0CAA9999AAAB0O.......","......O40OOOBBBBBBOO43O......","......O03O..OOOOOO..O0O......",".....O40O...O.......O43O.....",".....O03O..ODOOO.....O0O.....","....O40O..OE7EEEO....O43O....","....O33O..OEDEEEO.....O3O....",".....OO....OOOOO.......O.....","............................."],"p":["#ABB1B9","#C1C5CC","#E6E7E6","#6A6F75","#8F94A1","#C6AEA2","#BF917C","#56525A","#AF7B63","#D27C4A","#9D532E","#783A22","#7E5A4E","#3A3847","#201E25"]},"violin":{"x":23,"y":15,"r":[".....................",".....................",".....................","...............OOO...","..............O012O..",".........OOO.OO221O..","........O223O4410O...","....OO.O255647OOO....","...O31O256662O.......","..O2558595552O.......",".O1555995558O........",".O15225223OO.........","..O25552OO...........","..O15551O............","...O121O.............","....OOO..............","....................."],"p":["#0B0B0F","#452314","#874D26","#613C1F","#47464A","#C67036","#8C654E","#312F37","#A55D2E","#CD8A5D"]},"viola":{"x":23,"y":14,"r":[".......................",".......................",".......................",".................OOO...","................O012O..","..........OO...O0221O..",".........O12OOO3340O...","........O2555333OOO....","...OOOOO155666OO.......","..O12721556655O........",".O155558855552O........",".O15568855552O.........","..O722576OOOO..........","..O15555O..............","...O7552O..............","....O22O...............",".....OO................","......................."],"p":["#0D0D0F","#5A2D15","#774522","#444348","#311E16","#C36D35","#8A614B","#9E5729","#CD8C5A"]},"cello":{"x":17,"y":21,"r":["......O......",".....O0O.....",".....O10O....","....O212O....","....O212O....","....O232O....",".....O4O.....",".....O4O.....",".....O4O.....",".....O4O.....","...OO040OO...","..O0114110O..",".O011141115O.",".O111141115O.",".O011141115O.","..O1116111O..","..O1117118O..","...O117115O..","...O11710O...","..OO179705O..",".O011171115O.",".O111171110O.","O01111A11115O","O11111A11115O",".O1111A11105O",".O501101105O.","..OOO545OOO..",".....O4O.....",".....OAO.....","......O......"],"p":["#7D532C","#BA6B36","#19120D","#9C6849","#716E76","#4C250F","#A37C66","#CE8E63","#6F3718","#DCB386","#302C36"]},"bass":{"x":25,"y":1,"r":[".....................","..........OO.........",".........O01O........","........O0112O.......","........O203O........","........O202O........",".......O44054O.......",".......O45024O.......",".......O45024O.......","........O6k5O........","........O676O........","........O676O........","........O676O........","........O876O........","........O886O........","........O886O........","........O886O........",".......OO788OO.......","......O3098A02O......",".....O30098A002O.....","....O300098A0002O....","....O000098A0001O....","...O0000098A00002O...","...O0000098A00001O...","...O0000098A00003O...","...O0000009100012O...","...O100000B000032O...","....O00000B00012O....",".....O0000B00035O....",".....O0010B0112O.....",".....O0110B0012O.....",".....O0300B0032O.....","....OO030CCC0302O....","...O000300B003003O...","..O1000300B0030002O..","..O0000100B0010001O..",".O0000000A630000002O.",".O00000003430000003O.",".O00000001430000003O.",".O00000001430000012O.",".O30000000410000132O.","..O210000041000132O..","...O2231111113322O...","....OOOO22k22OOOO....","........OOkOO........",".........OkO.........","..........O..........","....................."],"p":["#C67A40","#AD6632","#6C2F14","#8E4920","#1D1A21","#492C1F","#47404B","#817E85","#5E5C6B","#AD7D60","#92684E","#D0956E","#DEBD8F"]}};
+  // d48: pixel versions of the VIDEO instrument art (Tyler: 'use more of our design'); roles recolour by tier
+  function vimg(p, V, dx = 0, dy = 0) { const kd = shade(p.d, .45);
+    for (let j = 0; j < V.r.length; j++) { const row = V.r[j]; for (let i = 0; i < row.length; i++) { const ch = row[i]; if (ch === '.') continue;
+      const col = ch === 'O' ? DK : ch === 'b' ? p.b : ch === 'd' ? p.d : ch === 'l' ? p.l : ch === 'i' ? kd : ch === 'k' ? p.k : V.p['0123456789ABCDEFGHJKMNPQRSTUVWXYZ'.indexOf(ch)];
+      P(V.x + i + dx, V.y + j + dy, col); } } }
   /* ---------- tier palettes ---------- */
   function tierPal(kind, tier) {
     const T = {
@@ -3331,6 +3401,64 @@ const BCSP = (() => {
       } }
   };
 
+  // d48 overrides (Tyler 3 Dec midday instrument sheet; 'our design' = the video art, card 8:13pm)
+  const VID = ['clarinet','oboe','bassclarinet','bassoon','altosax','tenorsax','barisax','trumpet','horn','trombone','euphonium','tuba','timpani'];
+  for (const k of VID) INST[k] = Object.assign({}, INST[k], { back: undefined, front(p) { vimg(p, VINST[k]); } });
+  const H = {   // hands: [player's right (viewer-left), player's left (viewer-right)]
+    clarinet: [[22, 37], [24, 29]], oboe: [[22, 37], [24, 29]], bassclarinet: [[24, 40], [25, 31]], bassoon: [[17, 38], [29, 28]],
+    altosax: [[15, 36], [18, 28]], tenorsax: [[14, 38], [17, 29]], barisax: [[14, 40], [16, 29]],
+    trumpet: [[17, 22], [11, 25]], horn: [[8, 37], [21, 28]], trombone: [[9, 32], [21, 26]],
+    euphonium: [[28, 34], [34, 29]], tuba: [[28, 35], [36, 30]], timpani: [[11, 30], [37, 30]] };
+  for (const k in H) INST[k].hands = H[k];
+  INST.euphonium.kind = 'silver'; INST.tuba.kind = 'silver';   // Tyler: 'Silver'
+  INST.euphonium.front = p => { vimg(p, VINST.euphonium); tube([[24, 22], [27, 23], [29, 26]], p); P(24, 22, '#888'); };
+  INST.tuba.front = p => { vimg(p, VINST.tuba); tube([[24, 22], [27, 23], [28, 25]], p); P(24, 22, '#888'); };
+  INST.oboe.front = p => { vimg(p, VINST.oboe); R(23, 20, 2, 3, '#C9A46A'); R(23, 21, 2, 1, CORAL); };   // double reed + coloured twine
+  INST.timpani.front = p => { vimg(p, VINST.timpani);   // mallets: felt heads on the drum head
+    line(11, 30, 17, 33, (x, y) => P(x, y, '#D9A066')); line(37, 30, 31, 33, (x, y) => P(x, y, '#D9A066')); R(17, 32, 3, 2, '#F5E6C8'); R(29, 32, 3, 2, '#F5E6C8'); };
+  // flute (OK) + piccolo (OK): only the hands move (Tyler: 'right hand over the top not under')
+  INST.flute.hands = [[8, 19], [17, 19]]; INST.piccolo.hands = [[13, 19], [18, 19]];
+  // snare (Tyler: 'dark gray/black stripes'): dark grey shell with black stripes, rims show the tier
+  INST.percussion.front = p => { R(13, 33, 23, 11, DK); R(14, 34, 21, 2, CREAM);
+    R(14, 36, 21, 6, '#4A4D58'); for (let x = 14; x < 35; x += 4) for (let j = 0; j < 6; j++) { const xx = x + (j >> 1); if (xx < 35) P(xx, 36 + j, '#16171C'); }
+    R(14, 36, 21, 1, '#6A6E7E'); const rim = p.k === CORAL ? GOLD : p.eng ? p.k : '#9AA0AE'; R(13, 36, 23, 1, rim); R(13, 42, 23, 1, rim);
+    if (p.gem) P(24, 39, CORAL); const st = p.gem ? GOLD : '#D9A066';
+    line(10, 26, 21, 34, (x, y) => R(x, y, 2, 1, DK)); line(10, 26, 21, 33, (x, y) => P(x, y, st));
+    line(38, 26, 27, 34, (x, y) => R(x - 1, y, 2, 1, DK)); line(38, 26, 27, 33, (x, y) => P(x, y, st)); };
+  // bells (Tyler: 'more detail on mallet keys e.g. naturals and sharps/flats'): naturals row + raised sharps/flats in 2s and 3s
+  INST.bells.front = p => { R(3, 31, 42, 13, DK); R(4, 32, 40, 11, '#3A3D48');
+    for (let i = 0; i < 10; i++) { const x = 5 + i * 4, h = 6 - Math.floor(i / 4); R(x, 36 + (6 - h), 3, h, p.b); P(x, 36 + (6 - h), p.l); P(x + 2, 41, p.d); }
+    for (const i of [0, 1, 3, 4, 5, 7, 8]) { const x = 7 + i * 4; R(x, 32, 3, 3, p.d); P(x, 32, p.l); }
+    line(13, 31, 18, 34, (x, y) => P(x, y, '#D9A066')); line(35, 31, 30, 34, (x, y) => P(x, y, '#D9A066')); R(17, 34, 3, 2, CORAL); R(29, 34, 3, 2, CORAL); };
+  // ---------- strings (Tyler: 'Add strings + piano + guitar'), video art ----------
+  const BOWC = '#B8823E';
+  INST.violin = { kind: 'drum', hands: [[13, 31], [40, 20]], front(p) { vimg(p, VINST.violin);
+    line(8, 33, 33, 22, (x, y) => P(x, y, BOWC)); line(8, 32, 33, 21, (x, y) => P(x, y, CREAM)); } };
+  INST.viola = { kind: 'drum', hands: [[12, 32], [41, 20]], front(p) { vimg(p, VINST.viola);
+    line(7, 34, 33, 22, (x, y) => P(x, y, BOWC)); line(7, 33, 33, 21, (x, y) => P(x, y, CREAM)); } };
+  INST.cello = { kind: 'drum', hands: [[12, 38], [25, 26]], front(p) { vimg(p, VINST.cello);
+    line(10, 38, 36, 38, (x, y) => P(x, y, BOWC)); line(10, 37, 36, 37, (x, y) => P(x, y, CREAM)); } };
+  INST.bass = { kind: 'drum', hands: [[24, 34], [33, 18]], front(p) { vimg(p, VINST.bass);
+    line(20, 35, 44, 35, (x, y) => P(x, y, BOWC)); line(20, 34, 44, 34, (x, y) => P(x, y, CREAM)); } };
+  // guitar: acoustic, body on the lap (viewer's left), neck up to the viewer's right
+  INST.guitar = { kind: 'drum', hands: [[18, 35], [39, 25]], front(p) {
+    const wood = '#C98A4A', wd = '#8A5A2A';
+    C.fillStyle = DK; C.beginPath(); C.ellipse(17, 37, 9, 8, -.3, 0, 7); C.fill(); C.beginPath(); C.ellipse(24, 33, 6.5, 6, -.3, 0, 7); C.fill();
+    C.fillStyle = wood; C.beginPath(); C.ellipse(17, 37, 8, 7, -.3, 0, 7); C.fill(); C.beginPath(); C.ellipse(24, 33, 5.5, 5, -.3, 0, 7); C.fill();
+    C.fillStyle = wd; C.beginPath(); C.ellipse(19, 37, 6, 5, -.3, 0, 7); C.globalAlpha = .35; C.fill(); C.globalAlpha = 1;
+    C.fillStyle = '#20140A'; C.beginPath(); C.ellipse(21, 35, 2.4, 2.2, 0, 0, 7); C.fill();       // sound hole
+    R(14, 39, 4, 2, '#3A2414');                                                                        // bridge
+    line(22, 34, 41, 23, (x, y) => R(x - 1, y - 1, 3, 3, DK)); line(22, 34, 41, 23, (x, y) => R(x, y, 2, 1, '#5A3A1E'));
+    for (let i = 0; i < 5; i++) { const x = 27 + i * 3; P(x, Math.round(34 - (x - 22) * 11 / 19) - 1, '#BFC4CF'); }   // frets
+    rbox(40, 19, 5, 6, '#3A2414', 1); P(41, 20, '#BFC4CF'); P(43, 20, '#BFC4CF'); P(41, 23, '#BFC4CF'); P(43, 23, '#BFC4CF');
+    line(15, 39, 41, 23, (x, y) => { if (x > 15 && x < 22) P(x, y - 1, '#E3E6EC'); }); } };
+  // piano: keyboard at the waist, white + black keys in 2s and 3s
+  INST.piano = { kind: 'drum', hands: [[16, 33], [31, 33]], front(p) {
+    R(2, 31, 44, 14, DK); R(3, 32, 42, 3, '#1F1B1E'); R(3, 35, 42, 8, CREAM);
+    for (let x = 3; x < 45; x += 3) R(x, 35, 1, 8, '#B5AE9F');
+    for (let i = 0; i < 14; i++) { const n = i % 7; if (n === 2 || n === 6) continue; R(5 + i * 3, 35, 2, 5, '#1F1B1E'); }
+    R(3, 43, 42, 1, '#3A3D48'); R(3, 32, 42, 1, '#3A3D48'); } };
+
   /* ---------- backgrounds ---------- */
   const BG = {
     bandroom(t) { R(0, 0, 48, 48, '#2A2D3A'); R(0, 37, 48, 11, '#4A3628'); for (let x = 0; x < 48; x += 6) R(x, 37, 1, 11, '#3E2D21');
@@ -3349,14 +3477,26 @@ const BCSP = (() => {
       for (let i = -6; i <= 6; i++) line(24 + i * 2, 18, 24 + i * 9, 47, (x, y) => P(x, y, '#8A3FD0')); }
   };
 
-  /* ---------- hair ---------- */
+  /* ---------- hair (d48, Tyler: 'Make the hair better more detail/softer/detail'): rounded cap, 4 tones, strands, soft fringe ---------- */
   function hair(style, col) {
-    const d = shade(col, .7);
-    if (style === 'short') { box(15, 7, 18, 8, col); R(16, 14, 3, 4, col); R(29, 14, 3, 4, col); R(15, 14, 1, 4, DK); R(32, 14, 1, 4, DK); R(19, 14, 6, 1, col); P(19, 15, col); R(17, 9, 10, 1, shade(col, 1.25)); R(20, 11, 1, 3, d); R(26, 10, 1, 3, d); P(28, 9, shade(col, 1.25)); }
-    if (style === 'spiky') { box(15, 8, 18, 7, col); for (const x of [16, 20, 24, 28]) { R(x, 5, 3, 3, DK); R(x + 1, 6, 1, 2, col); } R(16, 14, 2, 3, col); R(30, 14, 2, 3, col); R(20, 14, 4, 2, col); R(17, 10, 8, 1, shade(col, 1.25)); }
-    if (style === 'long') { box(14, 7, 20, 9, col); R(14, 15, 4, 14, DK); R(15, 15, 2, 13, col); R(30, 15, 4, 14, DK); R(31, 15, 2, 13, col); R(17, 9, 10, 1, shade(col, 1.25)); R(22, 14, 7, 1, d); }
-    if (style === 'puffs') { box(11, 4, 8, 8, col); box(29, 4, 8, 8, col); box(15, 8, 18, 6, col); R(12, 6, 3, 1, shade(col, 1.25)); R(30, 6, 3, 1, shade(col, 1.25)); }
-    if (style === 'curly') { for (const [x, y] of [[14, 9], [18, 6], [23, 5], [28, 6], [31, 9], [14, 13], [31, 13]]) box(x, y, 6, 6, col); R(17, 9, 14, 5, col); for (const [x, y] of [[16, 8], [21, 7], [26, 8], [30, 11]]) P(x, y, shade(col, 1.3)); }
+    const d = shade(col, .7), dd = shade(col, .55), l = shade(col, 1.28), ll = shade(col, 1.5);
+    const cap = (x, y, w, h, r) => { shp(x - 1, y - 1, w + 2, h + 2, r + 1, DK); shp(x, y, w, h, r, col); };
+    const sheen = (x0, y, w) => { R(x0, y, w, 1, l); R(x0 + 2, y, Math.max(1, w - 6), 1, ll); };
+    const strands = (xs, y0, y1) => { for (const x of xs) for (let y = y0; y <= y1; y++) P(x + ((y - y0) >> 1), y, d); };
+    // soft fringe: uneven locks over the forehead, each lock 2-3 px with a dark tip
+    const fringe = (x0, x1, y, locks) => { for (let i = 0; i < locks.length; i++) { const x = x0 + Math.round(i * (x1 - x0) / locks.length), h = locks[i];
+      R(x, y, 3, h, col); P(x, y + h - 1, d); P(x + 2, y + h - 2, d); R(x - 1, y + h, 1, 1, DK); } };
+    if (style === 'short') { cap(15, 7, 18, 8, 5); R(15, 12, 2, 6, col); R(31, 12, 2, 6, col); R(14, 12, 1, 6, DK); R(33, 12, 1, 6, DK);
+      fringe(17, 31, 13, [2, 3, 2, 3, 2]); sheen(18, 9, 11); strands([20, 24, 28], 10, 12); P(16, 16, d); P(31, 16, d); R(17, 8, 3, 1, dd); }
+    if (style === 'spiky') { cap(15, 8, 18, 7, 4); for (const [x, h] of [[15, 4], [19, 5], [23, 6], [27, 5], [30, 3]]) { R(x, 8 - h, 3, h + 1, DK); R(x + 1, 9 - h, 1, h, col); P(x + 1, 9 - h, l); }
+      fringe(17, 31, 13, [2, 3, 2, 2]); sheen(18, 10, 9); strands([21, 26], 10, 12); R(15, 13, 2, 4, col); R(31, 13, 2, 4, col); }
+    if (style === 'long') { cap(14, 7, 20, 9, 6); R(13, 14, 5, 15, DK); R(14, 14, 3, 14, col); R(30, 14, 5, 15, DK); R(31, 14, 3, 14, col);
+      for (let y = 15; y < 28; y += 3) { P(15, y, d); P(32, y + 1, d); P(14, y + 1, l); } R(14, 27, 3, 1, d); R(31, 27, 3, 1, d);
+      fringe(17, 31, 14, [2, 3, 3, 2]); sheen(17, 9, 13); strands([21, 26], 10, 12); }
+    if (style === 'puffs') { for (const x of [10, 29]) { shp(x, 3, 9, 9, 4, DK); shp(x + 1, 4, 7, 7, 3, col); R(x + 2, 5, 3, 1, l); P(x + 2, 6, ll); P(x + 5, 9, d); P(x + 3, 10, d); }
+      cap(15, 8, 18, 6, 4); R(17, 12, 14, 2, col); for (let x = 17; x < 31; x += 3) P(x, 13, d); sheen(18, 9, 9); }
+    if (style === 'curly') { for (const [x, y] of [[13, 9], [17, 6], [22, 5], [27, 6], [31, 9], [13, 13], [31, 13]]) { shp(x, y, 7, 7, 3, DK); shp(x + 1, y + 1, 5, 5, 2, col); P(x + 2, y + 2, l); P(x + 4, y + 4, d); }
+      R(17, 9, 14, 5, col); for (const [x, y] of [[18, 11], [22, 10], [26, 11], [29, 12]]) { P(x, y, d); P(x + 1, y - 1, l); } fringe(17, 31, 13, [2, 2, 2, 2, 2]); }
   }
 
   /* ---------- the whole character ---------- */
@@ -3395,7 +3535,7 @@ const BCSP = (() => {
     P(23, 20, sk2); P(24, 20, sk2);                                                 // button nose
     R(17, 20, 3, 2, '#F5A39A'); R(28, 20, 3, 2, '#F5A39A'); P(17, 20, '#F7B9B0'); P(28, 20, '#F7B9B0');   // rosy cheeks
     P(14, 17, sk2); P(33, 17, sk2);                                                 // inner ears
-    if (!['flute', 'trumpet', 'trombone', 'clarinet', 'horn', 'euphonium', 'tuba'].includes(L.inst)) { P(21, 21, DK); R(22, 22, 4, 1, DK); P(26, 21, DK); R(22, 23, 4, 1, '#C0485A'); }   // smile
+    if (!['flute', 'piccolo', 'oboe', 'bassoon', 'bassclarinet', 'altosax', 'tenorsax', 'barisax', 'trumpet', 'trombone', 'clarinet', 'horn', 'euphonium', 'tuba'].includes(L.inst)) { P(21, 21, DK); R(22, 22, 4, 1, DK); P(26, 21, DK); R(22, 23, 4, 1, '#C0485A'); }   // smile
     else { R(22, 22, 4, 1, shade(skin, .55)); P(21, 22, sk2); P(26, 22, sk2); }        // lips set on the mouthpiece
                                 // lips on the mouthpiece
     // hair + headwear
@@ -3464,7 +3604,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   const world = n => `${n.adj} ${n.inst} ${n.num}`;   /* World board format */
 
   /* ---------- unlock track (fixed order, earn-only) ---------- */
-  const INSTS = [["flute","Flute"],["clarinet","Clarinet"],["trumpet","Trumpet"],["trombone","Trombone"],["horn","Horn"],["euphonium","Euphonium"],["tuba","Tuba"],["percussion","Percussion"]];
+  const INSTS = [["flute","Flute"],["piccolo","Piccolo"],["oboe","Oboe"],["clarinet","Clarinet"],["bassclarinet","Bass Clarinet"],["bassoon","Bassoon"],["altosax","Alto Sax"],["tenorsax","Tenor Sax"],["barisax","Bari Sax"],["trumpet","Trumpet"],["horn","Horn"],["trombone","Trombone"],["euphonium","Euphonium"],["tuba","Tuba"],["percussion","Snare Drum"],["bells","Bells"],["timpani","Timpani"],["violin","Violin"],["viola","Viola"],["cello","Cello"],["bass","String Bass"],["piano","Piano"],["guitar","Guitar"]];
   const TIERS = ["Student","Step-up","Pro","Legendary"];
   const TIER_NOTE = {brass:["Plain lacquer","Brighter lacquer","Gold lacquer, engraved bell","Gold, gems, sparkles"], silver:["Plain silver","Polished silver","Gold keys + lip plate","All gold, gems, sparkles"],
     wood:["Black plastic","Wood body","Wood + gold keys","Midnight + gold, gems, sparkles"], drum:["White shell","Blue shell","Coral shell, gold rims","Gold shell, gems, sparkles"]};
@@ -3622,7 +3762,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     app.innerHTML = `<div class="bl-locker">
       <div class="bl-card bl-me"><canvas class="bl-av" id="blCv" width="48" height="48" aria-label="Your player"></canvas>
         <div class="bl-plate">${esc(pr.name)}</div><div class="bl-dim bl-small">World board: ${esc(pr.world || pr.name)}</div>
-        <div class="bl-chips"><span class="bl-chip gold">${esc(TIERS[look.tier || 0].toUpperCase())} &nbsp;${esc((INSTS.find(i => i[0] === look.inst) || INSTS[2])[1].toUpperCase())}</span>${ctx.preview ? '<span class="bl-chip prev">PREVIEW ONLY</span>' : ""}</div>
+        <div class="bl-chips"><span class="bl-chip rank">${esc(((window.BCRANK && BCRANK().name) || "Beginner").toUpperCase())}</span><span class="bl-chip gold">${esc(TIERS[look.tier || 0].toUpperCase())} &nbsp;${esc((INSTS.find(i => i[0] === look.inst) || INSTS[9])[1].toUpperCase())}</span>${ctx.preview ? '<span class="bl-chip prev">PREVIEW ONLY</span>' : ""}</div>
         <div class="bl-pts">${pr.pts} PTS &nbsp;·&nbsp; ${pr.sessions} SESSIONS</div>
         <div class="bl-bar" role="progressbar" aria-label="Progress to the next unlock" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
         <p class="bl-dim bl-small">${nx ? `Next: <b>${esc(nx[3])}</b> at ${nx[0]} pts, about ${left} more ${left === 1 ? "game" : "games"}.` : "Everything unlocked. Legend."}</p>
@@ -3763,5 +3903,40 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   ["selectstart", "contextmenu", "dblclick"].forEach(ev => sg.addEventListener(ev, e => { if (!pad.hidden) e.preventDefault(); }));
 })();
 </script>
-</body>
+<script>
+/* ===== d48 ROSTER home screen (Tyler 3 Dec answer b6 'Next Practice build'; DEEPDIVE 5 mockup): the game tiles become a
+   3-column arcade roster; tap a game to see it in the panel (what it is, your bests, your rank), START opens its level
+   screen. A second tap on the chosen game starts it too. Everything else on the menu stays as it was. ===== */
+(function(){
+  const _menu = menu;
+  let pick = null;
+  function panelFor(t){ const p = document.getElementById("rosterPanel"); if (!p || !t) return;
+    const b = t.querySelector("b"), sp = t.querySelector("span"), it = t.querySelector("i"), g = t.dataset.g;
+    const icon = b ? (b.querySelector("svg") ? b.querySelector("svg").outerHTML : "") : "", name = b ? b.textContent.trim() : "";
+    let stats = "";
+    if (g && GAMES[g]){ const bs = bestOf(g); stats = `<div class="rstats"><div><small>TODAY</small><b>${bs.today}</b></div><div><small>THIS WEEK</small><b>${bs.week}</b></div><div><small>BEST</small><b>${bs.all}</b></div></div>`; }
+    else if (it) stats = `<p class="rtag">${esc(it.textContent.trim())}</p>`;
+    const RK = window.BCRANK ? BCRANK() : null;
+    p.innerHTML = `<div class="rph">${icon}<div><h2>${esc(name)}</h2>${g && GAMES[g] ? `<p>LEVEL ${esc(SUBS[g === "daily" ? dailyLv() : lvDefault(g)].id)}</p>` : ""}</div></div>
+      <p class="rwhat">${sp ? esc(sp.textContent.trim()) : ""}</p>${stats}
+      ${RK ? `<p class="rrank">Rank: <b>${esc(RK.name)}</b></p>` : ""}
+      <button class="btn rgo" id="rosterGo" type="button">START</button>`;
+    document.getElementById("rosterGo").onclick = () => go(t); }
+  function go(t){ if (t.tagName === "A") { location.href = t.href; return; } t.dataset.rgo = "1"; t.click(); }
+  function select(t){ document.querySelectorAll("#tiles .rslot").forEach(x => x.classList.toggle("on", x === t)); pick = t.dataset.g || t.id; panelFor(t); }
+  window.menu = menu = function(){ _menu.apply(this, arguments); try { rosterize(); } catch(e){ console.warn("roster", e); } };
+  function rosterize(){ const T = document.getElementById("tiles"); if (!T) return; T.classList.add("roster");
+    const slots = [...T.querySelectorAll(":scope > [data-g], :scope > #sdTile, :scope > #toBuzz")];
+    slots.forEach(t => { t.classList.add("rslot"); const orig = t.onclick;
+      t.onclick = e => { if (t.dataset.rgo === "1"){ delete t.dataset.rgo; return orig ? orig.call(t, e) : undefined; }
+        if (t.classList.contains("on")){ return orig ? orig.call(t, e) : (t.tagName === "A" ? undefined : undefined); }
+        if (e) e.preventDefault(); select(t); };
+      if (t.tagName === "A") t.addEventListener("click", e => { if (!t.classList.contains("on") && !t.dataset.rgo) e.preventDefault(); });
+    });
+    let p = document.getElementById("rosterPanel"); if (!p){ p = document.createElement("div"); p.id = "rosterPanel"; p.className = "rpanel"; p.setAttribute("aria-live", "polite"); }
+    T.appendChild(p);
+    const first = slots.find(t => (t.dataset.g || t.id) === pick) || slots.find(t => t.dataset.g === P.lastG) || slots.find(t => t.dataset.g === "speed") || slots[0];
+    if (first) select(first); }
+})();
+</script></body>
 </html>
