@@ -414,11 +414,35 @@ function ac(){ if (!AC){ try { AC = new (window.AudioContext || window.webkitAud
   function tryResume(){ try { if (AC && AC.state !== "running" && AC.state !== "closed") { const _p = AC.resume(); _p && _p.catch && _p.catch(() => {}); } } catch(_){} }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tryResume(); });
   addEventListener("pageshow", tryResume); addEventListener("focus", tryResume);
-  let failT = 0;
-  function onTap(){ if (!AC) return; if (AC.state === "running") { failT = 0; return; }
+  /* d50 (Tyler 5 Dec, AirPods out): rebuild the sound ONLY when the game is paused or not running; mid-game resume only, and if the
+     sound is still stuck after 1.5 s (or its clock is frozen 0.6 s) pause the game with "SOUND RECONNECTED"; RESUME (a tap) rebuilds. */
+  let failT = 0, needRb = false;
+  const inGame = () => { try { return !!(typeof G !== "undefined" && G && G.running && !G.paused); } catch(_){ return false; } };
+  window.BC_IN_GAME = inGame;
+  function banner(){ let b = document.getElementById("sndBack");
+    if (!b){ b = document.createElement("div"); b.id = "sndBack"; b.setAttribute("role", "status"); b.setAttribute("aria-live", "polite");
+      b.style.cssText = "position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483000;max-width:calc(100vw - 32px);box-sizing:border-box;background:#181A22;color:#FFF6E4;border:3px solid #FFC42E;border-radius:16px;padding:12px 18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5);cursor:pointer";
+      b.innerHTML = '<b style="display:block;font:400 22px/1.1 Lilita,\'Lilita One\',sans-serif;letter-spacing:.08em;word-spacing:.14em;color:#FFC42E">SOUND RECONNECTED</b><span style="display:block;margin-top:4px;font:16px/1.3 Fred,Fredoka,sans-serif">Press RESUME to play again.</span>';
+      b.onclick = () => { b.hidden = true; }; document.body.appendChild(b); }
+    b.hidden = false; clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; }, 4500); }
+  function rebuild(){ try { AC.close(); } catch(_){} AC = null; ac(); window.BC_AU_REBUILDS = (window.BC_AU_REBUILDS || 0) + 1; }
+  function stopRound(why){ needRb = true; window.BC_AU_STOPS = (window.BC_AU_STOPS || 0) + 1; window.BC_AU_LAST = why;
+    try { if (typeof pauseToggle === "function") pauseToggle(true); } catch(_){} try { banner(); } catch(_){} }
+  window.BC_AU_STOP_ROUND = stopRound;
+  let nrT = 0, lastCT = -1, lastP = 0;
+  setInterval(() => { const c = AC; if (!c || document.visibilityState !== "visible" || !inGame()){ nrT = 0; lastCT = -1; return; }
+    const now = performance.now();
+    if (c.state !== "running"){ lastCT = -1; if (!nrT){ nrT = now; tryResume(); } else if (now - nrT > 1500){ nrT = 0; stopRound("not running"); } return; }
+    nrT = 0;
+    if (lastCT < 0 || c.currentTime !== lastCT){ lastCT = c.currentTime; lastP = now; return; }
+    if (now - lastP > 600){ lastCT = -1; tryResume(); stopRound("clock frozen"); } }, 150);
+  document.addEventListener("visibilitychange", () => { lastCT = -1; nrT = 0; });
+  function onTap(){ if (!AC) return; if (AC.state === "running" && !needRb) { failT = 0; return; }
+    if (inGame()) { failT = 0; tryResume(); return; }   /* mid-game: resume only, never rebuild */
+    if (needRb) { needRb = false; failT = 0; rebuild(); return; }
     const now = performance.now();
     if (!failT) { failT = now; tryResume(); return; }
-    if (now - failT > 600) { failT = 0; try { AC.close(); } catch(_){} AC = null; ac(); window.BC_AU_REBUILDS = (window.BC_AU_REBUILDS || 0) + 1; } }
+    if (now - failT > 600) { failT = 0; rebuild(); } }
   ["pointerdown", "touchend", "keydown"].forEach(ev => addEventListener(ev, onTap, {capture:true, passive:true}));
 })();
 const hz = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -838,7 +862,7 @@ const BGM = (() => {
     return ((((f * 7) % 12) + 12 + (inst.trans % 12) + 12) % 12); } catch(_){ return 10; } }
   /* MIDI of scale degree d (any integer) with the tonic placed at MIDI base + pc */
   function deg(base, d){ const o = Math.floor(d / 7), k = ((d % 7) + 7) % 7; return base + MAJ[k] + 12 * o; }
-  function init(c){ if (bus) return; bus = c.createGain(); bus.gain.value = .55; duck = c.createGain(); duck.gain.value = 1; bus.connect(duck); duck.connect(c.destination);
+  function init(c){ if (bus && bus.context === c) return; if (bus){ on = false; } bus = c.createGain(); bus.gain.value = .55; duck = c.createGain(); duck.gain.value = 1; bus.connect(duck); duck.connect(c.destination);
     noise = c.createBuffer(1, c.sampleRate * .5, c.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
   function osc(c, t, f, d, type, v){ const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .005); g.gain.exponentialRampToValueAtTime(.0005, t + d); o.connect(g); g.connect(bus); o.start(t); o.stop(t + d + .02); }
