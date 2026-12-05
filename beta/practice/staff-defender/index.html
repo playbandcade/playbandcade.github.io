@@ -124,7 +124,8 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
 #sv .glitch{animation:glbob 2.4s ease-in-out infinite;transform-box:fill-box}
 @keyframes glbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 #gIcon .glitch{animation:none}
-@media (prefers-reduced-motion:reduce){#sv .glitch{animation:none}}</style></head>
+@media (prefers-reduced-motion:reduce){#sv .glitch{animation:none}}</style><style>/* d49 run F */ .musstep{margin-top:2px}</style>
+</head>
 <body>
 <!-- SETUP -->
 <section id="setup" class="scr">
@@ -141,7 +142,8 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
     <div class="step"><p class="lab"><span class="sn">2</span>WHAT TO READ <em>each step adds one thing</em></p><div class="ladder" id="lvChips" role="group" aria-label="What to read"></div></div>
     <div class="step sm"><div><p class="lab"><span class="sn">3</span>SPEED</p><div class="chips" id="spdChips"></div></div><div><p class="lab"><span class="sn">4</span>MODE</p><div class="chips" id="modeChips"></div></div></div>
     <p class="mnote" id="modeNote"></p>
-    <details class="more" id="moreOpts"><summary>MORE OPTIONS <span>sharps + flats, sound, music, note colour</span></summary><div class="morein">
+    <div class="step sm musstep"><div><p class="lab"><span class="sn">5</span>MUSIC</p><div class="chips" id="musChips" role="group" aria-label="Music"></div></div></div>
+    <details class="more" id="moreOpts"><summary>MORE OPTIONS <span>sharps + flats, sound, note colour</span></summary><div class="morein">
     <div class="tog" id="togs"></div>
     <div><p class="lab">NOTE COLOUR</p><div class="look" id="lookChips"></div></div><button type="button" class="go alt mdone" id="moreDone">DONE</button></div></details>
     <button class="go" id="start">START</button>
@@ -392,7 +394,9 @@ function glitchSprite(parent, px, ghost){ const st = Math.max(1, Math.min(7, GST
 /* set Glitch's stage; redraws him in place (keeps his position). Returns true when he levels up. */
 function setGStage(n){ n = Math.max(1, Math.min(7, n | 0)); if (n === GSTAGE) return false; const up = n > GSTAGE; GSTAGE = n;
   try { if (typeof SC !== "undefined" && SC && SC.gl){ SC.gl.querySelectorAll(":scope > .glitch").forEach(x => x.remove()); const g = glitchSprite(SC.gl, 1.5, true); const bag = SC.gl.querySelector(".bag"); if (bag) SC.gl.appendChild(bag);
-    if (up){ SC.gl.classList.remove("up"); void SC.gl.getBoundingClientRect(); SC.gl.classList.add("up"); } } } catch(_){} return up; }
+    if (up){ SC.gl.classList.remove("up"); void SC.gl.getBoundingClientRect(); SC.gl.classList.add("up");
+      SC.gl.querySelectorAll(".glring").forEach(x => x.remove()); const rg = el("circle", {class: "glring", cx: 10, cy: 12, r: 12, fill: "none", stroke: "#B0FF5A", "stroke-width": 2.4}, SC.gl); SC.gl.insertBefore(rg, SC.gl.firstChild);
+      clearTimeout(SC.glT); SC.glT = setTimeout(() => { try { rg.remove(); SC.gl.classList.remove("up"); } catch(_){} }, 900); } } } catch(_){} return up; }
 function glitchSpriteOld(parent, px, ghost){ const g = el("g", {class: "glitch"}, parent);
   if (ghost){ for (const [dx, c] of [[-.5, "#FF3BD0"], [.5, "#3BE8FF"]]){ const gg = el("g", {opacity: .45, transform: `translate(${dx * px},0)`}, g); GMAP.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") el("rect", {x: x * px, y: y * px, width: px, height: px, fill: c}, gg); })); } }
   const body = el("g", {}, g); GMAP.forEach((row, y) => [...row].forEach((ch, x) => { if (GCOL[ch]) el("rect", {x: x * px, y: y * px, width: px + .05, height: px + .05, fill: GCOL[ch], "data-c": ch}, body); }));
@@ -479,10 +483,12 @@ function drawSetup(){
   const inst = E.instById(cfg.inst), [lo, hi] = E.rangeOf(cfg), tl = E.transLabel(inst.trans);
   const pl = E.pool(cfg, cfg.lv, 0);
   $("range").innerHTML = `Written range <b>${E.full(lo)}–${E.full(hi)}</b>${tl ? ` · ${inst.name.replace(/ \(.*/, "")} ${tl}: you read the <b>written</b> note` : ""} · step ${cfg.lv} uses <b>${new Set(pl.notes.map(E.ascii)).size} notes</b>${pl.key || (cfg.acc && E.LEVELS[cfg.lv - 1].keys) ? ` (starts in ${E.keyName(pl.key)})` : ""}.`;
-  const T = [["acc", cfg.acc ? "♯♭ ON" : "♯♭ OFF"], ["any", cfg.any ? "Any spelling ON" : "Any spelling OFF"], ["sound", cfg.sound ? "Sound ON" : "Sound OFF"], ["music", cfg.music ? "Music ON" : "Music OFF"]]; $("togs").innerHTML = "";
+  const T = [["acc", cfg.acc ? "♯♭ ON" : "♯♭ OFF"], ["any", cfg.any ? "Any spelling ON" : "Any spelling OFF"], ["sound", cfg.sound ? "Sound ON" : "Sound OFF"]];   /* d49: music moved to the MUSIC picker on the start screen */ $("togs").innerHTML = "";
   T.forEach(([k, t]) => { const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", String(!!cfg[k])); b.title = {acc: "Off = plain notes only (no key signatures or accidentals)", any: "On = F♯ and G♭ both count. Off = name the note as written", sound: "Arcade sounds + each note's real pitch", music: "Background music (gets faster as the notes speed up)"}[k]; b.onclick = () => { cfg[k] = !cfg[k]; save(); drawSetup(); SFX.tick(); }; $("togs").appendChild(b); });
   chips($("spdChips"), [["easy", "Easy"], ["normal", "Normal"], ["fast", "Fast"]], cfg.spd, v => { cfg.spd = v; save(); drawSetup(); });
   chips($("modeChips"), [["levels", "Climb"], ["inf", "Infinite"]], cfg.mode, v => { cfg.mode = v; save(); drawSetup(); });
+  if (!["battle", "chill"].includes(cfg.mstyle)) cfg.mstyle = "battle";
+  chips($("musChips"), [["battle", "Battle"], ["chill", "Chill"], ["off", "Off"]], cfg.music === false ? "off" : cfg.mstyle, v => { if (v === "off") cfg.music = false; else { cfg.music = true; cfg.mstyle = v; } save(); drawSetup(); try { const b = $("musBtn"); if (b && b.__paint) b.__paint(); } catch(_){} });
   $("modeNote").innerHTML = cfg.mode === "inf" ? `<b>Infinite:</b> stay on step ${cfg.lv} until Glitch takes all 3 lives. Score = notes named. Every 10 notes the music and Glitch level up.` : cfg.lv === 7 ? "<b>Climb:</b> straight to the boss. Beat Glitch to win." : `<b>Climb:</b> start at step ${cfg.lv}, clear each step to move up, beat Glitch at step 7.`;
   if (BOARD){ $("boardBar").hidden = false; $("boardBar").innerHTML = `<b>SMART BOARD &nbsp;ONE PLAYER AT A TIME</b>Best on an interactive whiteboard. One student comes up and plays until Glitch takes 3 lives, then the next. ${TURNS.list.length ? `${TURNS.list.length} turn${TURNS.list.length === 1 ? "" : "s"} so far, best ${Math.max(...TURNS.list.map(t => t.s))} notes. <button class="linkbtn" id="turnsClear">Clear turns</button>` : "Turns are kept until you close this tab."}`;
     if ($("turnsClear")) $("turnsClear").onclick = () => { TURNS.list = []; TURNS.n = 0; turnsSave(); drawSetup(); }; }
@@ -524,9 +530,10 @@ function buildScene(key){
   const firstTop = staves[staffList()[0]].y0 - 8 * S / 2, glY = firstTop - 1.7 * S - 21;
   let H = y + pad; if (glY < 3){ const d = 3 - glY; for (const s in staves) staves[s].y0 += d; H += d; }
   const r = $("stage").getBoundingClientRect(); const asp = r.width / Math.max(1, r.height);
-  const W = Math.max(190, H * asp);
-  svg.setAttribute("viewBox", `0 0 ${W.toFixed(1)} ${H.toFixed(1)}`); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-  SC = {svg, W, H, staves}; const ink = TH().ink; $("stage").classList.toggle("paper", cfg.theme === "paper");
+  const SHR = Math.min(innerWidth, innerHeight) < 500 ? .88 : 1;   /* d49 row 125: phones draw the staff 12% smaller */
+  const W0 = Math.max(190, H * asp), W = W0 / SHR, Hv = H / SHR;
+  svg.setAttribute("viewBox", `0 ${(-(Hv - H) / 2).toFixed(1)} ${W.toFixed(1)} ${Hv.toFixed(1)}`); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  SC = {svg, W, H, staves, W0, SHR}; const ink = TH().ink; $("stage").classList.toggle("paper", cfg.theme === "paper");
   const x0 = cfg.clef === "grand" ? 11 : 4;
   const lines = el("g", {class: "lines"}, svg);
   for (const s of staffList()) for (let q = 0; q <= 8; q += 2) el("rect", {class: "sl", "data-staff": s, "data-pos": q, x: x0, y: (staffY(s, q) - LINE_TH / 2).toFixed(2), width: (W - x0 - 4).toFixed(1), height: LINE_TH, fill: ink, opacity: .9}, lines);
@@ -611,7 +618,7 @@ function frame(now){ if (!G.running) return; const dt = Math.min(.05, (now - G.l
   if (!G.paused){
     if (G.keyHold > 0) G.keyHold -= dt;
     if (G.freeze > 0) G.freeze -= dt;
-    else { const v = SC.lane / G.T; const L = E.LEVELS[G.lv - 1];
+    else { const v = SC.lane / (G.T * (SC.SHR < 1 ? 1.12 : 1));   /* d49 row 125: on phones each note takes 12% longer to cross (Tyler: "only slightly") */ const L = E.LEVELS[G.lv - 1];
       for (const n of G.notes) if (!n.dead){ n.x -= v * dt; place(n); if (n.x - n.accW <= SC.xGate){ lose(n, "steal"); break; } }
       if (G.pendingKey){ if (!G.notes.some(n => !n.dead)) newKey(); }
       else { const live = G.notes.filter(n => !n.dead); const last = live[live.length - 1]; G.spawnWait -= dt;
@@ -803,9 +810,13 @@ window.CK = {E, cfg, G, staticRender(c, names, key = 0){ Object.assign(cfg, c); 
 .hud .sc.blaze{color:#FFF6E4;text-shadow:0 -3px 14px #F06E5A,0 0 6px #FFC42E,0 0 22px rgba(255,90,60,.8)}.hud .sc.blaze .fl svg{animation:flick .12s steps(2) infinite alternate}
 @keyframes flick{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-1px) scaleY(1.12)}}
 #gIcon image,.gl image{image-rendering:pixelated}
-.gl.up{animation:glup .9s steps(6)}@keyframes glup{0%,33%,66%{opacity:.25}16%,50%,83%,100%{opacity:1}}
+.gl.up{animation:none}
+#sv .gl.up>.glitch{transform-box:fill-box;transform-origin:45% 70%;animation:glgrow .8s cubic-bezier(.2,.9,.3,1)}
+@keyframes glgrow{0%{transform:scale(1)}22%{transform:scale(1.58)}30%{transform:scale(1.52) translate(-1.5px,0)}38%{transform:scale(1.52) translate(1.5px,0)}46%{transform:scale(1.5) translate(-1px,0)}54%{transform:scale(1.48) translate(1px,0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+#sv .gl .glring{transform-box:fill-box;transform-origin:center;animation:glring .7s ease-out forwards;pointer-events:none}
+@keyframes glring{0%{transform:scale(.4);opacity:.95}100%{transform:scale(2.4);opacity:0}}@keyframes glup{0%,33%,66%{opacity:.25}16%,50%,83%,100%{opacity:1}}
 @media (max-width:520px){.hud .lv{font-size:8px}.hud .sc.inf .fl svg{height:.8em}}
-@media (prefers-reduced-motion:reduce){.hud .sc.bump,.hud .sc.near,.hud .sc.boom,.hud .sc .fl svg,.gl.up{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.hud .sc.bump,.hud .sc.near,.hud .sc.boom,.hud .sc .fl svg,.gl.up,#sv .gl.up>.glitch,#sv .gl .glring{animation:none!important}}
 </style>
 <script>/* 2 Dec PM: BGM (Tyler: background music on by default, arcade/boss style, changes by level, more intense as the tempo rises, off switch) */
 const BGM = (() => {
@@ -837,18 +848,18 @@ const BGM = (() => {
     g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(fl); fl.connect(g); g.connect(bus); s.start(t, Math.random() * .3); s.stop(t + d + .02); }
   function play(c, t, st, sp){                          /* one 16th step; st = 0..63 (4 bars) */
     if (st % 16 === 0 || curPC === null){ const np = tonicPC(); if (curPC !== null && np !== curPC) hit(c, t, .6, .035, "highpass", 6000); curPC = np; }
-    const L = tier(), boss = L >= 7, prog = PROG[L - 1], pc = curPC;
+    const CH = cfg.mstyle === "chill", L = CH ? Math.min(3, tier()) : tier(), boss = !CH && L >= 7, prog = PROG[L - 1], pc = curPC;   /* d49 row 122: Chill keeps the first 3 layers */
     const bar = Math.floor(st / 16) % 4, s16 = st % 16, r = prog[bar];
     const bassBase = 36 + pc, hiBase = 60 + pc;          /* bass C2..B2, upper parts C4..B4 */
     const triad = [r, r + 2, r + 4];
     /* L1 bass: 8ths root/octave/fifth (diatonic fifth); L6+ pumping 16ths; L7 saw */
     /* d40 PEDAL: bars 1-3 the bass pumps the minor tonic (degree 5) under the changing chords (octave jumps from L3); bar 4 follows the root */
     const ped = bar < 3, pr = ped ? 5 : r, oct = L >= 3 && (s16 % 4 === 2) ? 7 : 0;
-    if (s16 % 2 === 0){ const bf = hzM(deg(bassBase, pr + oct)); osc(c, t, bf, sp * 1.7, "triangle", L >= 4 ? .19 : .21); if (L >= 2) osc(c, t, bf, sp * (L >= 4 ? .8 : 1.4), "sawtooth", boss ? .07 : .045); }
+    if (s16 % 2 === 0){ const bf = hzM(deg(bassBase, pr + oct)); osc(c, t, bf, sp * 1.7, "triangle", L >= 4 ? .19 : .21); if (L >= 2 && !CH) osc(c, t, bf, sp * (L >= 4 ? .8 : 1.4), "sawtooth", boss ? .07 : .045); }
     /* L1 kick (1 + 3); L4+ adds the push on the "and" of 2; L7 four-on-the-floor */
-    if (boss ? s16 % 4 === 0 : (s16 === 0 || s16 === 8 || (L >= 4 && s16 === 6))) kick(c, t, .5);
+    if (CH ? s16 === 0 : (boss ? s16 % 4 === 0 : (s16 === 0 || s16 === 8 || (L >= 4 && s16 === 6)))) kick(c, t, CH ? .32 : .5);
     /* L1 chord stab on beat 1 (square, soft) */
-    if (s16 === 0) triad.forEach(d => osc(c, t, hzM(deg(hiBase - 12, d)), sp * 5, "square", .014));
+    if (s16 === 0 && !CH) triad.forEach(d => osc(c, t, hzM(deg(hiBase - 12, d)), sp * 5, "square", .014));
     if (s16 === 0 || s16 === 8) triad.forEach(d => osc(c, t, hzM(deg(hiBase, d)), sp * 7.5, "triangle", .018));
     /* L2 snare backbeat; L6+ ghost notes; L7 roll into every 4th bar */
     if (L >= 2 && (s16 === 4 || s16 === 12)) hit(c, t, .13, .2, "bandpass", 1800);
@@ -888,7 +899,7 @@ const BGM = (() => {
 (() => {
   /* duck the music under each note's real pitch (ear training stays clear) */
   try { const r = SFX.right; SFX.right = function(...a){ BGM.duckFor(.45); return r.apply(this, a); }; } catch(_){}
-  const b = $("musBtn"), paint = () => { b.innerHTML = pixSVG(cfg.music ? PIX_MUSIC : PIX_MUSIC_OFF, PCOL); b.setAttribute("aria-pressed", String(!!cfg.music)); b.title = cfg.music ? "Music ON (M to turn off)" : "Music OFF (M to turn on)"; };
+  const b = $("musBtn"), paint = b.__paint = () => { b.innerHTML = pixSVG(cfg.music ? PIX_MUSIC : PIX_MUSIC_OFF, PCOL); b.setAttribute("aria-pressed", String(!!cfg.music)); b.title = cfg.music ? "Music ON (M to turn off)" : "Music OFF (M to turn on)"; };
   b.onclick = e => { e.stopPropagation(); cfg.music = !cfg.music; save(); paint(); b.blur(); };
   document.addEventListener("keydown", e => { if ((e.key === "m" || e.key === "M") && !$("game").hidden && !e.metaKey && !e.ctrlKey){ cfg.music = !cfg.music; save(); paint(); } });
   if (cfg.music === undefined){ cfg.music = true; }
@@ -896,4 +907,5 @@ const BGM = (() => {
 })();
 </script>
 </body>
+<!-- d49 run F 4 Dec: rows 122 123 125 -->
 </html>
