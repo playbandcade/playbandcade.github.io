@@ -1486,6 +1486,16 @@ const SUBS = (() => {
   const exp = LEVELS.map((L, i) => ({...abc[i*3 + 2], id:`${i+1}D`, stage:"Expert", tier:3, tierRests:true, restKeep:true}));   /* run B 3 Dec: Expert rests keep Hard's note density (core.js restKeep) */
   return abc.concat(exp);
 })();
+/* d53 (Tyler 5 Dec: "20B preview showed triplets + syncopated sixteenths but the level was easy quarters, halves, eighths"):
+   levels 10, 18, 19, 20 have no single new figure (focus null), so Learn/Intermediate came from the FIRST figures of their list.
+   Their A + B pools now hold the figures the level preview shows, and every tier must include them. The Daily keeps the old pools
+   (drh/dmust) so today's line stays the same for everyone. PREV_FIGS = the figures drawn in each level's preview (LFIG). */
+const PREV_FIGS = [["q","qr"],["e"],["h","w"],["dh"],["er"],["dq"],["s"],["q8","e3"],["sy"],["dq","s"],["ti"],["tb"],["de"],["ss"],["t3","tm"],["s68","dot68"],["ti68","hem"],["ti","de"],["sy","ss"],["tm","ss"]];
+const PV_SHOW = [["q","qr"],["q","qr"],["q","qr"],["e"],["e"],["e"],["h"],["h"],["h"],["dh"],["dh"],["dh"],["er"],["er"],["er"],["dq"],["dq"],["dq"],["s"],["s"],["s"],["q8"],["q8"],["q8"],["sy"],["sy"],["sy"],["dq","s"],["dq","s"],["dq","s"],["ti"],["ti"],["ti"],["tb"],["tb"],["tb"],["de"],["de"],["de"],["ss"],["ss"],["ss"],["tm"],["tm"],["tm"],["s68"],["s68"],["s68","dot68"],["ti68"],["ti68"],["ti68"],["ti","de"],["ti","de"],["de"],["sy","ss"],["sy","ss"],["ss"],["tm","ss"],["tm","ss"],["tm","ss"],["q","qr"],["e"],["h"],["dh"],["er"],["dq"],["s"],["q8"],["sy"],["dq","s"],["ti"],["tb"],["de"],["ss"],["tm"],["s68","dot68"],["ti68"],["de"],["ss"],["tm","ss"]];   /* per SUBS index: the preview figures that are in 85%+ of that tier's lines (measured with qa_preview.py) */
+SUBS.forEach(S => { const L = LEVELS[S.level]; if (L.focus) return; const pf = PREV_FIGS[S.level].filter(id => figFits(id, L.ts)), basic = L.ts === "6/8" ? "dq" : "q";
+  S.drh = S.rhythms; S.dmust = S.must;
+  S.rhythms = S.tier === 0 ? [...new Set([...pf, basic, ...S.rhythms.slice(0, 2)])] : [...new Set([...pf, ...S.rhythms])];
+  S.must = [...new Set([...(S.must || []), ...pf])]; });
 function subIdx(level, tier){ return tier < 3 ? level*3 + tier : 60 + level; }
 function levelOf(i){ return i >= 60 ? i - 60 : Math.floor(i / 3); }
 function tierIdx(i){ return i >= 60 ? 3 : i % 3; }
@@ -1997,7 +2007,7 @@ function dayKeyLocal(d = __dnow()){ return `${d.getFullYear()}-${String(d.getMon
 function hashStr(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
 /* v3.41: ONE Daily line for everyone (Tyler 7:11pm 30 Nov): the day picks the level. Weekdays cycle levels 1-10 Intermediate; weekends = that level's Hard ("weekend boss"). Live's 📅 Today's Daily shows the same line. */
 function dailyLv(day){ const d = day || dayKeyLocal(), ms = Date.parse(d + "T12:00:00Z"), n = Math.floor(ms / 864e5), dow = new Date(ms).getUTCDay(); return subIdx(((n % 10) + 10) % 10, dow === 0 || dow === 6 ? 2 : 1); }
-function dailyLine(lv, day){ const S = SUBS[lv] || SUBS[0]; return genLine({...base, ...S, bars: Math.min(S.bars, 2), marks:"none", scale:"major", focusW: undefined, dens:false}, mulberry(hashStr(`daily|${day || dayKeyLocal()}|${lv}`))); }
+function dailyLine(lv, day){ const S0 = SUBS[lv] || SUBS[0], S = S0.drh ? {...S0, rhythms: S0.drh, must: S0.dmust} : S0; return genLine({...base, ...S, bars: Math.min(S.bars, 2), marks:"none", scale:"major", focusW: undefined, dens:false}, mulberry(hashStr(`daily|${day || dayKeyLocal()}|${lv}`))); }
 
 /* ---------- audio ---------- */
 const AU = {ctx:null, buf:{}, srcs:[], cues:[], raf:0, master:null, loaded:false};
@@ -2020,15 +2030,44 @@ function sndPillCheck(){ const p = document.getElementById("sndPill"); if (!p ||
   function tryResume(){ try { if (AU.ctx && AU.ctx.state !== "running" && AU.ctx.state !== "closed" && !wuP()) { const _p = AU.ctx.resume(); _p && _p.catch && _p.catch(() => {}); } } catch(_){} }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tryResume(); });
   addEventListener("pageshow", tryResume); addEventListener("focus", tryResume);
-  let failT = 0;
+  let failT = 0, needRb = false;
   function rebuild(){ const old = AU.ctx; if (!old) return; const t0 = old.currentTime;
     try { AU.srcs.forEach(x => { try { x.stop(); } catch(_){} }); } catch(_){} AU.srcs.length = 0;
     try { old.close(); } catch(_){}
-    AU.ctx = null; auUnlock.done = false; const c = ac(); const d = c.currentTime - t0; AU.cues.forEach(q => { q.t += d; });
+    AU.ctx = null; auUnlock.done = false; try { if (typeof BUS !== "undefined") BUS.node = null; } catch(_){} const c = ac(); const d = c.currentTime - t0; AU.cues.forEach(q => { q.t += d; });
     try { const b = c.createBuffer(1, 1, 22050), x = c.createBufferSource(); x.buffer = b; x.connect(c.destination); x.start(0); auUnlock.done = true; } catch(_){}
     window.BC_AU_REBUILDS = (window.BC_AU_REBUILDS || 0) + 1; }
+  /* d53 (Tyler 5 Dec: AirPods out -> "the first click of the count-in, then nothing"): a rebuild stops every click already scheduled
+     ahead, so NEVER rebuild while a game plays: resume only. Stuck mid-game (not running 1.5 s, or the clock frozen 0.6 s after a Bluetooth
+     route change) -> stop the round cleanly + "SOUND RECONNECTED / Press START"; the next tap (idle) rebuilds at once. */
+  function inGame(){ try { if (typeof isBusy !== "undefined" && isBusy) return true; if (typeof KO !== "undefined" && KO && KO.run) return true;
+      if (typeof G !== "undefined" && G && G.armed) return true; if (AU.cues && AU.cues.length) return true;
+      if (typeof SY !== "undefined" && SY && SY.on) return true; if (window.__SC && __SC.R && __SC.R.run) return true; } catch(_){} return false; }
+  window.BC_IN_GAME = inGame;
+  function banner(){ let b = document.getElementById("sndBack");
+    if (!b){ b = document.createElement("div"); b.id = "sndBack"; b.setAttribute("role", "status"); b.setAttribute("aria-live", "polite");
+      b.style.cssText = "position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483000;max-width:calc(100vw - 32px);box-sizing:border-box;background:#181A22;color:#FFF6E4;border:3px solid #FFC42E;border-radius:16px;padding:12px 18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5);cursor:pointer";
+      b.innerHTML = '<b style="display:block;font:400 22px/1.1 Lilita,\'Lilita One\',sans-serif;letter-spacing:.08em;word-spacing:.14em;color:#FFC42E">SOUND RECONNECTED</b><span style="display:block;margin-top:4px;font:16px/1.3 Fred,Fredoka,sans-serif">Press START to play again.</span>';
+      b.onclick = () => { b.hidden = true; }; document.body.appendChild(b); }
+    b.hidden = false; clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; }, 4500); }
+  function stopRound(why){ needRb = true; window.BC_AU_STOPS = (window.BC_AU_STOPS || 0) + 1; window.BC_AU_LAST = why;
+    try { if (window.__SC && __SC.R && __SC.R.run){ const R = __SC.R; R.run = false; (R.timers || []).forEach(clearTimeout); R.timers = []; cancelAnimationFrame(R.raf); } } catch(_){}
+    try { stopAll(); } catch(_){}
+    try { if (typeof game !== "undefined" && typeof SPEEDLIKE !== "undefined" && SPEEDLIKE.has(game) && G && G.armed){ G.armed = false; if (typeof srDraw === "function") srDraw(); } } catch(_){}
+    try { banner(); } catch(_){} }
+  window.BC_AU_STOP_ROUND = stopRound;
+  let nrT = 0, lastCT = -1, lastP = 0;
+  setInterval(() => { const c = AU.ctx; if (!c || wuP() || document.visibilityState !== "visible" || !inGame()){ nrT = 0; lastCT = -1; return; }
+    const now = performance.now();
+    if (c.state !== "running"){ lastCT = -1; if (!nrT){ nrT = now; tryResume(); } else if (now - nrT > 1500){ nrT = 0; stopRound("not running"); } return; }
+    nrT = 0;
+    if (lastCT < 0 || c.currentTime !== lastCT){ lastCT = c.currentTime; lastP = now; return; }
+    if (now - lastP > 600){ lastCT = -1; tryResume(); stopRound("clock frozen"); } }, 150);
+  document.addEventListener("visibilitychange", () => { lastCT = -1; nrT = 0; });
   function onTap(){ const c = AU.ctx; if (!c || wuP()) return;
-    if (c.state === "running") { failT = 0; return; }
+    if (c.state === "running" && !needRb) { failT = 0; return; }
+    if (inGame()) { failT = 0; tryResume(); return; }   /* mid-game: resume only, never rebuild */
+    if (needRb) { needRb = false; failT = 0; rebuild(); return; }
     const now = performance.now();
     if (!failT) { failT = now; tryResume(); return; }
     if (now - failT > 600) { failT = 0; rebuild(); } }
@@ -3050,7 +3089,23 @@ var SESS = {tries: 0, asked: false, scrollT: 0, quitT: 0}, LVS = {st: null};
 function dS(k){ return (DIFF[k] || DIFF.normal).s; }
 function lvChipHTML(i, df){ const S = SUBS[i]; if (!S) return ""; return `<b>LEVEL ${esc(S.id)}</b><span class="cn"> · ${esc(LEVELS[S.level].n.toUpperCase())}</span><span class="cd"> · ${esc(dS(df).toUpperCase())}</span>`; }
 function lvDefault(g){ if (g === "daily") return dailyLv(); const L = P.lastLv || {}; return SUBS[L[g]] ? L[g] : SUBS[P.lv] ? P.lv : 0; }
-function lvFig(i, cls){ const S = SUBS[i]; if (!S || typeof figSVG !== "function") return ""; const k = S.level; return `<span class="${cls || "lvsfig"}">${figSVG(LFIG[k], `Level ${k + 1}, ${LEVELS[k].n}: ${LFIG_SAY[k]}`)}</span>`; }
+/* d53: the preview shows what THIS tier plays (PV_SHOW); the level list row (lpf) shows the whole level; the Daily draws today's real line */
+const FIGTOK = {q:[["q"]], qr:[["qr"]], e:[["8","8"]], er:[["8r","8"]], h:[["h"]], w:[["w"]], dh:[["dh"]], dq:[["dq"],["8"]], s:[["16","16","16","16"]], sy:[["8"],["q"],["8"]],
+  ti:[["q~"],["8","8"]], tb:[["h~"],{bar:1},["q"]], de:[["d8","16"]], ss:[["16","8","16"]], t3:[{tup:1, n:["t","t","t"]}], tm:[{tup:1, n:["tq","t"]}],
+  q8:[["q","8"]], e3:[["8","8","8"]], s68:[["16","16","8","8"]], dot68:[["d8","16","8"]], ti68:[["dq~"],["8","8","8"]], hem:[{bar:1},["q"],["q"],["q"]]};
+const FIGSAY = {q:"a quarter note", qr:"a quarter rest", e:"two eighth notes", er:"an eighth rest then an eighth note", h:"a half note", w:"a whole note", dh:"a dotted half note",
+  dq:"a dotted quarter + eighth", s:"four sixteenths", sy:"eighth-quarter-eighth syncopation", ti:"a tie across the beat", tb:"a tie over the bar line", de:"a dotted eighth + sixteenth",
+  ss:"sixteenth-eighth-sixteenth", t3:"an eighth-note triplet", tm:"a quarter + eighth triplet", q8:"quarter + eighth", e3:"three eighths", s68:"two sixteenths + two eighths",
+  dot68:"dotted eighth, sixteenth, eighth", ti68:"a dotted quarter tied to three eighths", hem:"a hemiola bar of three quarters"};
+const FIG_RANK = (() => { const r = {}; LEVELS.forEach((L, i) => L.rhythms.forEach(id => { if (r[id] === undefined) r[id] = i; })); return r; })();
+function lineFigs(line, k){ const has = new Set(); (line.bars || []).forEach(b => { (b.cells || []).forEach(c => has.add(c.id)); if (b.ev && b.ev[0] && b.ev[0].tc) has.add("tb"); });
+  const pf = PREV_FIGS[k].filter(id => has.has(id)); if (pf.length) return pf;
+  return [...has].filter(id => FIGTOK[id]).sort((a, b) => (FIG_RANK[b] || 0) - (FIG_RANK[a] || 0)).slice(0, 2); }
+function lvFig(i, cls, line){ const S = SUBS[i]; if (!S || typeof figSVG !== "function") return ""; const k = S.level, pf = PREV_FIGS[k];
+  let ids = cls === "lpf" ? pf : line ? lineFigs(line, k) : (PV_SHOW && PV_SHOW[i] && PV_SHOW[i].length ? PV_SHOW[i] : pf);
+  const full = ids.length === pf.length && pf.every(x => ids.includes(x)), ts0 = LFIG[k][0] && LFIG[k][0].ts ? [LFIG[k][0]] : [];
+  const spec = full ? LFIG[k] : [...ts0, ...ids.flatMap(id => FIGTOK[id] || [])], say = full ? LFIG_SAY[k] : ids.map(id => FIGSAY[id] || id).join(" and ");
+  return `<span class="${cls || "lvsfig"}" data-figs="${ids.join(" ")}">${figSVG(spec, `Level ${k + 1}, ${LEVELS[k].n}: ${say}`)}</span>`; }
 function gameDesc(g){ return String(GAMES[g].d).replace(/\s*[❤️]+/g, "").replace(/\s{2,}/g, " "); }
 /* scroll-taps never open anything (F5 doc): a tile tap within 250 ms of the page scrolling is ignored */
 function tapOk(){ return Date.now() - SESS.scrollT > 250; }
@@ -3061,7 +3116,7 @@ function lvScreen(g, pick){ stopAll(); cancelAuto(); if (!GAMES[g]){ menu(); ret
 function lvsDraw(){ const st = LVS.st; if (!st) return; const g = st.g, daily = g === "daily", S = SUBS[st.v], L = LEVELS[S.level];
   const q = SUB_ORDER.indexOf(st.v), pv = q > 0 ? SUB_ORDER[q - 1] : st.v, nx = nextSub(st.v), b = P.best[`${g}|${st.v}`] || {}, clr = P.clear && P.clear[st.v];
   $("lvsIco").innerHTML = pixIcon(g, "pix big"); $("lvsT").textContent = GAMES[g].n; $("lvsD").textContent = gameDesc(g);
-  $("lvsCard").innerHTML = `${lvFig(st.v)}<div class="lvsid"><small>${daily ? "TODAY'S LINE" : "LEVEL"}</small><b>${esc(S.id)}</b></div>
+  $("lvsCard").innerHTML = `${daily ? lvFig(st.v, null, (() => { try { return dailyLine(st.v, dayKey()); } catch(_){ return null; } })()) : lvFig(st.v)}<div class="lvsid"><small>${daily ? "TODAY'S LINE" : "LEVEL"}</small><b>${esc(S.id)}</b></div>
     <div class="lvsnm"><b>${esc(L.n)}</b><span>${esc(S.stage)} · ${esc(tierOf(S.level))}${clr ? " · CLEARED" : ""}</span><i>BEST ${b.allS || 0} · TODAY ${b.day === dayKey() ? b.dayS : 0}</i></div>`;
   $("lvsStep").hidden = daily; $("lvsAll").hidden = daily; $("lvsDfRow").hidden = daily;
   if (!daily){
