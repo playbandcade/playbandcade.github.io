@@ -340,7 +340,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 @media (orientation:landscape) and (max-height:520px){.lvs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;align-items:start;padding-bottom:12px}
  .lvshead{grid-column:1;grid-row:1}.lvscard{grid-column:1;grid-row:2/span 4}.lvscard .lvsfig svg{height:56px}
  .lvsfoot{grid-column:2;grid-row:1;position:static;box-shadow:none;padding:0}.lvsstep{grid-column:2;grid-row:2}#lvsNumOut{grid-column:2;grid-row:3}.lvsdfrow{grid-column:2;grid-row:4}#lvsAll{grid-column:1/-1;grid-row:6}}
-#quit.arm .qt{display:inline!important}#quit.arm .qx{display:none!important}#quit.arm{flex:none;width:auto!important}
+/* d52 row 121: the armed quit button keeps its size; the question is a bubble under it */
 .pxi{display:inline-block!important;vertical-align:-.12em;flex:0 0 auto;overflow:visible}</style>
 <style>
 /* ===== BANDCADE PLAYER (d45): menu card + locker overlay. Rule 75: caps letter-spaced. Locker = committed dark arcade look. ===== */
@@ -528,6 +528,39 @@ body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:non
 #scrClimb .scrv small.r-ok{color:#5ED38A}
 @media (prefers-reduced-motion:reduce){#scrClimb .scf.scout,#scrClimb .scf.scin{animation:none}}
 </style>
+<style>/* ===== d52 run F (Tyler 4 Dec 4:49pm phone feedback) ===== */
+@media (max-width:639px) and (orientation:portrait){
+ #scrGame.game{grid-template-rows:auto var(--banH,58px) minmax(var(--mmin,0px),1fr) auto auto}
+ #scrGame.mtight .pad{height:clamp(56px,9vh,84px)!important}
+ #scrGame .music{padding:4px 2px}
+ #scrGame .card{grid-template-columns:18px minmax(0,1fr);padding:0 3px}
+ #scrGame .card .L{font-size:16px}
+ #scrGame.mtight .banner #sub{-webkit-line-clamp:1}
+ #scrGame #tapSndRow{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:0;min-width:0}
+ #scrGame.mtight .hudbar .lvb.lvchip{white-space:nowrap!important;text-overflow:ellipsis;line-height:1.3}
+ #scrGame .tapsnd .btn{flex:none}
+ #scrGame .tapbt{flex:1 1 0;min-width:0;margin:0;font-size:11px;line-height:1.25;text-align:left}
+}
+.qsure{position:fixed;z-index:80;pointer-events:none;background:#F06E5A;color:#181A22;font:700 15px Fredoka,Fred,sans-serif;padding:7px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.qsure[hidden]{display:none}
+.end .endmain{justify-content:center;margin-top:10px}
+.endmorebtn{margin:10px auto 0;letter-spacing:.08em;word-spacing:.12em;font-size:13px}
+.endmore{width:100%;margin-top:8px}.endmore[hidden]{display:none}
+#endPl{font-size:14px}
+@media (max-width:639px){
+ #scrEnd.end{padding-top:10px;padding-bottom:10px}
+ #scrClimb .screv{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #scrClimb .scrv{padding:5px 2px;gap:0}
+ #scrClimb .scrv b{font-size:22px}
+ #scrClimb .row{gap:8px}
+ #scrEnd #endT{font-size:clamp(15px,4.6vw,20px)}
+ #scrEnd #endS{font-size:clamp(52px,16vw,72px);line-height:1}
+ #scrEnd #endX{margin:2px 0}
+ #scrEnd .endrank{font-size:14px;margin:4px 0}
+ #scrEnd #endPl{margin:4px auto}#scrEnd #endPl .bcp-av{width:32px;height:32px}
+ #scrEnd .endmain{gap:8px}#scrEnd .endmain .btn{padding-left:14px;padding-right:14px}
+}
+</style>
 </head>
 <body>
 <script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
@@ -696,12 +729,16 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
 </section>
 
 <section id="scrEnd" class="panel end" hidden>
- <div id="endT"></div><div id="endS"></div><p id="endX"></p><p id="endB"></p><p id="endRank" class="endrank"></p><div id="endSync" class="endsync" hidden></div><div id="endShare" class="row endshare" hidden></div><p id="endPl" class="note" aria-live="polite" hidden></p>
+ <div id="endT"></div><div id="endS"></div><p id="endX"></p><p id="endRank" class="endrank"></p><p id="endPl" class="note" aria-live="polite" hidden></p><div id="endShare" class="row endshare" hidden></div>
+ <div class="row endmain"><button class="btn" id="again">PLAY AGAIN</button><button class="btn alt" id="endLv">Level ▾</button><button class="btn alt" id="endMenu">MENU</button></div>
+ <button type="button" class="btn alt sm endmorebtn" id="endMoreBtn" aria-expanded="false" aria-controls="endMore">DETAILS</button>
+ <div id="endMore" class="endmore" hidden>
+ <p id="endB"></p><div id="endSync" class="endsync" hidden></div>
  <div id="codeBox" class="row" style="justify-content:center"><span class="code" id="endCode"></span><button class="btn alt sm" id="copy">Copy</button></div>
  <p id="endCls" class="note"></p>
  <div class="row wrow" id="endWorld" hidden><button class="btn sm" id="wPost">🌍 Post to the World board</button><button class="btn alt sm" id="wView">🌍 World</button></div>
  <div id="endCmp" class="cmp" aria-live="polite" hidden></div>
- <div class="row" style="justify-content:center"><button class="btn" id="again">PLAY AGAIN</button><button class="btn alt" id="endLv">Level ▾</button><button class="btn alt" id="endMenu">MENU</button></div>
+ </div>
 </section>
 
 <section id="scrBuzz" class="panel bz" hidden>
@@ -1757,13 +1794,13 @@ function cntL(pos){ const l = countLabel(cfg.ts, pos); if (cfg.countStyle !== "b
 /* chromatic degree labels (#4 / fi, b7 / te) for the print sight-reading lines */
 function srLabelU(deg, alt, style){ const pc = ((deg - 1) % 7 + 7) % 7 + 1; if (style === "solfege") return (alt > 0 ? {1:"di",2:"ri",4:"fi",5:"si",6:"li"} : {2:"ra",3:"me",5:"se",6:"le",7:"te"})[pc] || ""; return (alt > 0 ? "♯" : "♭") + pc; }
 function renderMusic(staves, o = {}){
-  const T = TS[cfg.ts], nb = staves[0].line.bars.length;
+  const T = TS[cfg.ts], nb = staves[0].line.bars.length; const PT = innerWidth < 640 && innerHeight > innerWidth;   /* d52 row 115: tight perc systems on portrait phones */
   const rows0 = (cfg.labels !== "none" ? 1 : 0) + (cfg.counts ? 1 : 0);
-  const stH0 = st => (st.view === "perc" ? 9.4 : 12.8) * SP + rows0 * 1.9 * SP + (hasDyn(st) ? 2.4 * SP : 0);
+  const stH0 = st => (st.view === "perc" ? (PT ? 7.4 : 9.4) : 12.8) * SP + rows0 * 1.9 * SP + (hasDyn(st) ? 2.4 * SP : 0);
   const busy0 = Math.max(...staves.map(st => Math.max(...st.line.bars.map(bar => bar.ev.length))));
   const sig0 = Math.max(0, ...staves.map(st => st.view === "perc" ? 0 : Math.abs(sigCount(writtenKey(st.key, st.view)))));
   /* shared spacing: every onset in any staff gets a slot, so parts line up and fast notes never collide */
-  const padL = 1.4*SP, padR = 1.9*SP, qW = 4.4*SP / (cfg.ts === "6/8" ? 1 : 1), minG = 2.7*SP;
+  const padL = 1.4*SP, padR = (PT ? 1.4 : 1.9)*SP, qW = (PT ? 4.0 : 4.4)*SP / (cfg.ts === "6/8" ? 1 : 1), minG = (PT ? 2.15 : 2.7)*SP;   /* d52: phones space fast notes a little closer so the line can be drawn bigger */
   const accBefore = new Set(scaleOf(cfg.scale).minor || cfg.scale === "harm" ? [7] : []);
   const BL = Array.from({length:nb}, (_, b) => {
     const ts = new Set([0]); let acc = new Set();
@@ -1802,7 +1839,7 @@ function renderMusic(staves, o = {}){
     const bxOf = b => x0 + hdr + natSum(b0, b) * f, bwOf = b => BL[b].nat * f;
     const sysTop = y;
     staves.forEach((st, si) => {
-      const perc = st.view === "perc", top = y + (perc ? 3.6 : 4.4) * SP, mid = top + 2*SP;
+      const perc = st.view === "perc", top = y + (perc ? (PT ? 2.8 : 3.6) : 4.4) * SP, mid = top + 2*SP;
       const V = VIEWS[st.view], clef = perc ? "perc" : V.clef, mk = perc ? null : writtenKey(st.key, st.view), k = perc ? null : tonicKey(st.key, st.view, cfg.scale);
       const pat = scaleOf(cfg.scale).pat, nSig = perc ? 0 : sigCount(mk);
       const oc = perc ? 0 : st.oc ?? viewOctave(st.view, st.key, Math.min(cfg.lo, 0), Math.max(cfg.hi, 1), cfg.scale);   /* st.oc: print pages pick the octave that fits the grade range */
@@ -1949,7 +1986,7 @@ function renderMusic(staves, o = {}){
     if (staves.length > 1) out += `<rect x="${x0 - 14}" y="${sysTop + 3.4*SP}" width="5" height="${y - sysTop - 6.6*SP}" class="brk"/>`;
     y += 0.8*SP;
   }
-  if (o.crop && nsys === 1 && staves.length === 1){ const perc = staves[0].view === "perc", tup = staves[0].line.bars.some(b => b.ev.some(e => e.tok === "t" || e.tok === "tq")), y0 = (tup ? (perc ? 0.2 : -0.6) : (perc ? 1.4 : 0.9)) * SP, y1 = y - (perc ? 1.2 : 0.4) * SP; return `<svg viewBox="0 ${y0} ${W} ${y1 - y0}" role="img" aria-label="music">${out}</svg>`; }
+  if (o.crop && (nsys === 1 || PT) && staves.length === 1){ const perc = staves[0].view === "perc", tup = staves[0].line.bars.some(b => b.ev.some(e => e.tok === "t" || e.tok === "tq")), y0 = (tup ? (perc ? (PT ? -0.6 : 0.2) : -0.6) : (perc ? (PT ? 0.6 : 1.4) : 0.9)) * SP, y1 = y - (perc ? (PT ? 0.2 : 1.2) : 0.4) * SP; return `<svg viewBox="0 ${y0} ${W} ${y1 - y0}" role="img" aria-label="music">${out}</svg>`; }
   return `<svg viewBox="0 -10 ${W} ${y + 10}" role="img" aria-label="music">${out}</svg>`;
 }
 
@@ -3086,8 +3123,13 @@ function syncEnd(ok){ const e = $("syncEnd"); if (!e) return; e.hidden = false; 
 /* ---------- quit warning: the first tap arms it ("Sure? Tap again"), a second tap within 3 s quits ---------- */
 function quitArmed(){ const b = $("quit"), busy = game && (G.score > 0 || G.round > 0 || G.armed); if (!busy) return true;
   if (Date.now() - SESS.quitT < 3000){ SESS.quitT = 0; return true; }
-  SESS.quitT = Date.now(); b.classList.add("arm"); b.querySelector(".qt").textContent = "Sure? Tap again"; clearTimeout(SESS.quitTm);
-  SESS.quitTm = setTimeout(() => { b.classList.remove("arm"); b.querySelector(".qt").textContent = "Quit"; SESS.quitT = 0; }, 3000); return false; }
+  SESS.quitT = Date.now(); b.classList.add("arm"); quitBubble(true); clearTimeout(SESS.quitTm);
+  SESS.quitTm = setTimeout(() => { b.classList.remove("arm"); quitBubble(false); SESS.quitT = 0; }, 3000); return false; }
+function quitBubble(on){ let q = document.getElementById("qsure"); const b = $("quit");
+  if (!on || !b || !b.getClientRects().length){ if (q) q.hidden = true; if (b) b.setAttribute("aria-label", "Quit"); return; }
+  if (!q){ q = document.createElement("div"); q.id = "qsure"; q.className = "qsure"; q.setAttribute("role", "status"); document.body.appendChild(q); }
+  const r = b.getBoundingClientRect(); q.textContent = "Sure? Tap again"; q.style.top = Math.round(r.bottom + 8) + "px"; q.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px"; q.hidden = false;
+  b.setAttribute("aria-label", "Sure? Tap again to quit"); }
 function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
   window.addEventListener("scroll", () => { SESS.scrollT = Date.now(); }, {passive: true, capture: true});
   $("lvsBack").onclick = menu; $("lvsPlay").onclick = lvsPlay;
@@ -4034,19 +4076,38 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 (function(){
   const MODES = ["piano", "synth", "drum", "off"], NAME = {piano: "PIANO", synth: "SYNTH", drum: "DRUM", off: "OFF"};
   if (!MODES.includes(cfg.tapSnd)) cfg.tapSnd = "piano";
-  function play(){ if (cfg.tapSnd === "off") return; try { const c = ac(), t = c.currentTime, out = c.createGain(); out.gain.value = .9; out.connect(c.destination);
-    if (cfg.tapSnd === "piano"){ const f = 523.25; [[1, "triangle", .22], [2, "sine", .07], [3, "sine", .03]].forEach(([m, ty, v]) => { const o = c.createOscillator(), g = c.createGain(); o.type = ty; o.frequency.value = f * m;
-        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .55 / m); o.connect(g); g.connect(out); o.start(t); o.stop(t + .6); }); }
-    else if (cfg.tapSnd === "synth"){ const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); o.type = "sawtooth"; o.frequency.value = 659.25; lp.type = "lowpass"; lp.frequency.setValueAtTime(3200, t); lp.frequency.exponentialRampToValueAtTime(600, t + .18);
-        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .22); o.connect(lp); lp.connect(g); g.connect(out); o.start(t); o.stop(t + .25); }
+  /* d52 row 134 (Tyler 4 Dec 6:08pm "they should sustain when you hold"): Piano + Synth start on press and HOLD while the finger /
+     key / mouse is down (piano keeps its natural decay), ~70 ms release on lift, 4 s cap, one voice per pointer; Drum one-shot; Off silent. */
+  const MAXS = 4, REL = .07, MINLEN = .1;
+  function voice(c, t0, oscs, gs){ let done = false; const v = {rel(){ if (done) return; done = true; clearTimeout(v.tm); const r = Math.max(c.currentTime, t0 + MINLEN);
+      gs.forEach(g => { try { g.gain.cancelScheduledValues(r); g.gain.setTargetAtTime(0, r, REL / 3); } catch(_){} }); oscs.forEach(o => { try { o.stop(r + REL + .15); } catch(_){} }); }};
+    v.live = () => !done; v.tm = setTimeout(() => v.rel(), MAXS * 1000); return v; }
+  function play(){ if (cfg.tapSnd === "off") return null; try { const c = ac(), t = c.currentTime, out = c.createGain(); out.gain.value = .9; out.connect(c.destination);
+    if (cfg.tapSnd === "piano"){ const f = 523.25, oscs = [], gs = []; [[1, "triangle", .22, 1.1], [2, "sine", .07, .45], [3, "sine", .03, .25]].forEach(([m, ty, v, tau]) => { const o = c.createOscillator(), g = c.createGain(); o.type = ty; o.frequency.value = f * m;
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .004); g.gain.setTargetAtTime(0, t + .004, tau); o.connect(g); g.connect(out); o.start(t); o.stop(t + MAXS + .3); oscs.push(o); gs.push(g); });
+      return voice(c, t, oscs, gs); }
+    else if (cfg.tapSnd === "synth"){ const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); o.type = "sawtooth"; o.frequency.value = 659.25; lp.type = "lowpass"; lp.frequency.setValueAtTime(3200, t); lp.frequency.exponentialRampToValueAtTime(900, t + .18);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .004); g.gain.setTargetAtTime(.07, t + .02, .12); o.connect(lp); lp.connect(g); g.connect(out); o.start(t); o.stop(t + MAXS + .3);
+      return voice(c, t, [o], [g]); }
     else { const n = c.createBufferSource(), b = c.createBuffer(1, Math.floor(c.sampleRate * .05), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
-        const bp = c.createBiquadFilter(), g = c.createGain(); bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 3; g.gain.value = .7; n.buffer = b; n.connect(bp); bp.connect(g); g.connect(out); n.start(t); }
-  } catch(_){} }
+        const bp = c.createBiquadFilter(), g = c.createGain(); bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 3; g.gain.value = .7; n.buffer = b; n.connect(bp); bp.connect(g); g.connect(out); n.start(t); return null; }
+  } catch(_){ return null; } }
+  const VO = new Map(); let pend = "t";
+  const relId = id => { const v = VO.get(id); if (v){ VO.delete(id); v.rel(); } }, relAll = () => [...VO.keys()].forEach(relId);
+  window.BC_TAPVOICES = () => [...VO.values()].filter(v => v.live()).length;
+  document.addEventListener("pointerdown", e => { pend = "p" + e.pointerId; }, true);
+  document.addEventListener("keydown", e => { if (!e.repeat) pend = "k" + (e.code || e.key); }, true);
+  ["pointerup", "pointercancel"].forEach(ev => document.addEventListener(ev, e => relId("p" + e.pointerId), true));
+  document.addEventListener("keyup", e => relId("k" + (e.code || e.key)), true);
+  window.addEventListener("blur", relAll); document.addEventListener("visibilitychange", () => { if (document.hidden) relAll(); });
+  const _judge = srJudge; srJudge = function(){ relAll(); return _judge.apply(this, arguments); };
   const _tap = tapNow;
-  tapNow = function(){ const live = SPEEDLIKE.has(game) && G.armed && !G.mic && !($("lvSheet") && !$("lvSheet").hidden); if (live) play(); return _tap.apply(this, arguments); };
+  tapNow = function(){ const live = SPEEDLIKE.has(game) && G.armed && !G.mic && !($("lvSheet") && !$("lvSheet").hidden);
+    if (live){ const id = pend; pend = "t"; relId(id); const v = play(); if (v){ VO.set(id, v); if (id === "t") setTimeout(() => relId(id), 500); } }
+    return _tap.apply(this, arguments); };
   const btn = document.getElementById("tapSndBtn"), row = document.getElementById("tapSndRow"), pad = document.getElementById("pad");
   const label = () => { btn.textContent = "TAP SOUND: " + NAME[cfg.tapSnd]; btn.setAttribute("aria-pressed", String(cfg.tapSnd !== "off")); };
-  btn.addEventListener("click", e => { e.stopPropagation(); cfg.tapSnd = MODES[(MODES.indexOf(cfg.tapSnd) + 1) % MODES.length]; save(); label(); const keep = G.armed; G.armed = true; play(); G.armed = keep; });
+  btn.addEventListener("click", e => { e.stopPropagation(); cfg.tapSnd = MODES[(MODES.indexOf(cfg.tapSnd) + 1) % MODES.length]; save(); label(); const keep = G.armed; G.armed = true; const pv = play(); if (pv) setTimeout(() => pv.rel(), 450); G.armed = keep; });
   btn.addEventListener("pointerdown", e => e.stopPropagation()); label();
   new MutationObserver(() => { row.hidden = pad.hidden; document.body.classList.toggle("speedon", !pad.hidden); }).observe(pad, {attributes: true, attributeFilter: ["hidden"]});
   const sg = document.getElementById("scrGame");
@@ -4309,6 +4370,53 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     const first = slots.find(t => (t.dataset.g || t.id) === pick) || slots.find(t => t.dataset.g === P.lastG) || slots.find(t => t.dataset.g === "speed") || slots[0];
     if (first) select(first); }
 })();
-</script><!-- practice d51 scale climb -->
+</script><!-- d52 run F 4 Dec: rows 115 116 121 134 --><!-- practice d51 scale climb -->
+<script>
+/* ===== d52 run F: (row 115) minimum notation size on phones + (row 116) end-screen DETAILS toggle ===== */
+(function(){
+  const MIN = 10;   /* px per staff space (note head height) on a portrait phone; never drawn smaller when the screen can give room */
+  const $$ = id => document.getElementById(id);
+  function spOf(s){ const vb = s.viewBox && s.viewBox.baseVal, r = s.getBoundingClientRect(); if (!vb || !vb.width || !r.width || !r.height) return null;
+    const kw = r.width / vb.width, kh = r.height / vb.height; return {sp: Math.min(kw, kh) * 20, hl: kh < kw - 1e-6, h: r.height}; }
+  function svgs(){ const m = $$("music"); return m ? [...m.querySelectorAll('svg[aria-label="music"]')].filter(s => s.getClientRects().length) : []; }
+  let busy = false;
+  function fit(){ const sg = $$("scrGame"); if (busy || !sg || sg.hidden) return; busy = true;
+    try {
+      sg.style.removeProperty("--mmin"); sg.classList.remove("mtight");
+      if (!(innerWidth < 640 && innerHeight > innerWidth)) return;
+      let low = svgs().map(spOf).filter(m => m && m.sp < MIN - .05); if (!low.length) return;
+      sg.classList.add("mtight");
+      const wrap = $$("musicWrap");
+      for (let it = 0; it < 4; it++){
+        low = svgs().map(spOf).filter(m => m && m.sp < MIN - .05 && m.hl); if (!low.length) break;
+        const extra = low.reduce((a, m) => a + m.h * (MIN / m.sp - 1), 0);
+        sg.style.setProperty("--mmin", Math.ceil(wrap.getBoundingClientRect().height + extra + 1) + "px");
+        /* rows with overflow:hidden (HUD, banner) can be squeezed by the grid without scrolling: count what any row lost */
+        let over = Math.max(0, sg.scrollHeight - sg.clientHeight);
+        [...sg.children].forEach(ch => { if (ch !== wrap && ch.getClientRects().length && getComputedStyle(ch).position !== "fixed" && getComputedStyle(ch).position !== "absolute") over += Math.max(0, ch.scrollHeight - ch.clientHeight - 1); });
+        if (over > 0){ sg.style.setProperty("--mmin", Math.max(0, Math.floor(wrap.getBoundingClientRect().height - over)) + "px"); break; }
+      }
+      const fin = svgs().map(spOf).filter(Boolean); window.BC_MINSP = fin.length ? Math.min(...fin.map(m => m.sp)) : null;
+    } finally { busy = false; } }
+  window.BC_FIT = fit;
+  let raf = 0; const soon = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+  const mo = new MutationObserver(soon);
+  const hook = () => { const m = $$("music"), c = $$("ctl"), sg = $$("scrGame"), p = $$("pad");
+    if (m) mo.observe(m, {childList: true}); if (c) mo.observe(c, {childList: true}); if (sg) mo.observe(sg, {attributes: true, attributeFilter: ["hidden"]}); if (p) mo.observe(p, {attributes: true, attributeFilter: ["hidden"]}); };
+  hook(); addEventListener("resize", soon); addEventListener("orientationchange", soon);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+
+  /* row 116: secondary end-screen info behind DETAILS (closed every time a game ends) */
+  const btn = $$("endMoreBtn"), box = $$("endMore");
+  const setOpen = on => { box.hidden = !on; btn.setAttribute("aria-expanded", String(on)); btn.textContent = on ? "HIDE DETAILS" : "DETAILS"; };
+  btn.onclick = () => setOpen(box.hidden);
+  const _end = endGame; endGame = function(){ setOpen(false); const r = _end.apply(this, arguments); return r; };
+  /* the tap-sync hint inside DETAILS gets a small marker on the button so it isn't missed */
+  const _es = endSyncShow; endSyncShow = function(){ const r = _es.apply(this, arguments); btn.classList.toggle("dot", !$$("endSync").hidden); return r; };
+  /* quit bubble goes away with the game screen */
+  const _show = show; show = function(id){ try { quitBubble(false); } catch(_){} return _show.apply(this, arguments); };
+})();
+</script>
+<style>.endmorebtn.dot::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#F06E5A;margin-left:8px;vertical-align:middle}</style>
 </body>
 </html>
