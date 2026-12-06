@@ -561,6 +561,219 @@ body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:non
  #scrEnd .endmain{gap:8px}#scrEnd .endmain .btn{padding-left:14px;padding-right:14px}
 }
 </style>
+<style id="d54css">
+/* ===== d54 run K 6 Dec (5 Dec 11:28pm notes + 6 Dec review picks): BACK top-left, iOS loupe fix, game select grid + bottom sheet,
+   one difficulty stepper, big level-up moment, centered end screens, class code only with a class, Copycat level row off on phones,
+   LOOK page with the player always in view (no scroll on phones) ===== */
+.bk54row{display:flex;align-items:center;gap:10px;margin:0 0 10px;min-height:44px}
+.bk54{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 11px;border:2px solid #FFC42E;border-radius:11px;color:#FFC42E;font:400 11px/1 PS2,"Press Start 2P",monospace;letter-spacing:.12em;background:rgba(255,196,46,.08);cursor:pointer;flex:none;box-shadow:none;width:auto}
+.bk54 svg{width:9px;height:14px;flex:none}
+.bk54:focus-visible{outline:3px solid #F06E5A;outline-offset:2px}
+#lvsBack{display:none!important}
+/* iOS loupe / selection: nothing in play can be selected or long-pressed */
+html.play54,html.play54 body,html.play54 body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+html.play54 #pad,html.play54 #musicWrap,html.play54 #scrGame .banner,html.play54 #count,html.play54 #player{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* ---------- game select: grid + bottom sheet ---------- */
+#tiles.gs54 #rosterPanel{display:none!important}
+#tiles.gs54 .rslot.on{outline:none}
+#tiles.gs54 [data-g="marathon"]{display:none!important}
+#tiles.gs54 .gsx54{display:none!important}
+#tiles.gs54.more54 .gsx54{display:flex!important}
+#tiles.gs54 > [data-g="daily"].rslot{grid-column:1/-1;aspect-ratio:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:76px;padding:8px 14px;text-align:left;border-color:#FFC42E!important;background:linear-gradient(90deg,rgba(255,196,46,.18),rgba(255,196,46,.04))!important}
+#tiles.gs54 > [data-g="daily"].rslot b{flex-direction:row;gap:14px;font:400 22px/1.1 "Lilita One",Lilita,sans-serif;letter-spacing:.06em;color:#FFC42E}
+#tiles.gs54 > [data-g="daily"].rslot b svg{width:40px!important;height:40px!important}
+#tiles.gs54 > [data-g="daily"].rslot i{display:block;margin-left:auto;font:400 8px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.1em;color:#B9B3C9;font-style:normal;text-align:right;max-width:40%}
+#tiles.gs54 .more54t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:400 11px/1.3 PS2,"Press Start 2P",monospace;letter-spacing:.12em;color:#FFC42E;background:transparent;border:2px dashed #FFC42E;border-radius:12px;min-height:52px;cursor:pointer;flex-direction:row}
+#tiles.gs54 .more54t small{margin-left:6px}
+#tiles.gs54 .more54t svg{width:22px;height:22px}
+#gs54{position:fixed;inset:0;z-index:8800;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,11,16,.66)}
+#gs54[hidden]{display:none}
+#gs54 .gsh{position:relative;width:100%;max-width:560px;max-height:calc(100% - 24px);overflow:hidden;background:#22252F;border:2px solid #FFC42E;border-bottom:0;border-radius:20px 20px 0 0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:10px;color:#FFF6E4;transform:translateY(0);transition:transform .22s ease}
+#gs54.in .gsh{animation:gsUp .22s ease}
+@keyframes gsUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#gs54.in .gsh{animation:none}#gs54 .gsh{transition:none}}
+#gs54 .gsgrab{width:48px;height:5px;border-radius:3px;background:#4A5064;margin:0 auto 2px;flex:none}
+#gs54 .gsx{position:absolute;top:8px;right:8px;width:44px;height:44px;min-height:44px;border-radius:10px;border:2px solid #3A3F4E;background:#2B2F3B;color:#FFF6E4;display:grid;place-items:center;padding:0;cursor:pointer}
+#gs54 .gsx svg{width:14px;height:14px}
+#gs54 .gshd{display:flex;align-items:center;gap:12px;padding-right:48px}
+#gs54 .gshd .pix,#gs54 .gshd svg{width:40px;height:40px;flex:none}
+#gs54 .gshd h2{margin:0;font:400 26px/1.05 "Lilita One",Lilita,sans-serif;letter-spacing:.06em;color:#FFC42E}
+#gs54 .gshd p{margin:2px 0 0;font-size:14px;color:#B9B3C9;line-height:1.3}
+#gs54 .gspv{position:relative;border-radius:14px;background:#14161D;border:2px solid #3A3F4E;min-height:96px;max-height:30vh;display:grid;place-items:center;overflow:hidden}
+#gs54 .gspv video{display:block;width:100%;max-height:30vh;object-fit:contain;background:#14161D}
+#gs54 .gspv .lvsfig svg{max-width:100%;max-height:22vh}
+#gs54 .gspv small{position:absolute;left:8px;top:6px;font:400 8px PS2,"Press Start 2P",monospace;letter-spacing:.12em;color:#B9B3C9}
+#gs54 .gsst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#gs54 .gsst div{background:#2B2F3B;border:1px solid #3A3F4E;border-radius:10px;padding:6px 4px;text-align:center;min-width:0}
+#gs54 .gsst small{display:block;font:400 7px/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.1em;color:#B9B3C9;white-space:nowrap}
+#gs54 .gsst b{display:block;font:400 18px/1.2 "Lilita One",Lilita,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gs54 .gsmar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#2B2F3B;border:1px solid #3A3F4E;border-radius:12px;padding:8px 10px;min-height:44px;cursor:pointer;color:#FFF6E4;text-align:left;width:100%;font:500 14px/1.3 Fredoka,system-ui,sans-serif}
+#gs54 .gsmar b{display:block;font:400 10px/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.12em}
+#gs54 .gsmar i{display:block;font-style:normal;color:#B9B3C9;font-size:13px}
+.sw54{position:relative;width:52px;height:30px;border-radius:15px;background:#14161D;border:2px solid #4A5064;flex:none}
+.sw54::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#B9B3C9;transition:left .15s}
+[aria-checked="true"]>.sw54{background:#FFC42E;border-color:#FFC42E}[aria-checked="true"]>.sw54::after{left:25px;background:#181A22}
+[aria-disabled="true"]>.sw54{opacity:.4}
+#gs54 .gsgo{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+#gs54 .gsgo.one{grid-template-columns:1fr}
+#gs54 .gsgo button{min-height:54px;font:400 22px "Lilita One",Lilita,sans-serif;letter-spacing:.06em;word-spacing:.12em}
+#gs54 .gsgo .alt{font-size:17px}
+#gs54 .gswb{background:none;border:0;color:#FFC42E;text-decoration:underline;font:500 13px Fredoka,system-ui,sans-serif;min-height:32px;padding:0;cursor:pointer;justify-self:center}
+@media (max-height:600px){#gs54 .gspv{min-height:70px;max-height:22vh}#gs54 .gspv video{max-height:22vh}#gs54 .gshd p{display:none}#gs54 .gsgo button{min-height:48px}}
+/* ---------- one difficulty stepper ---------- */
+#lvsDfRow.st54on .lvsdf{display:none!important}
+#lvsDfRow.st54on #lvsDfD{display:none!important}
+.st54{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin-top:6px}
+.st54 button.st54b{min-height:48px;height:48px;width:48px;padding:0;border-radius:12px;border:2px solid #FFC42E;background:rgba(255,196,46,.08);color:#FFC42E;display:grid;place-items:center;cursor:pointer}
+.st54 button.st54b:disabled{opacity:.3;cursor:default}
+.st54 button.st54b svg{width:12px;height:18px}
+.st54v{text-align:center;background:#2B2F3B;border:2px solid #3A3F4E;border-radius:12px;padding:6px 4px;min-height:48px;box-sizing:border-box}
+.st54v b{display:block;font:400 22px/1.1 "Lilita One",Lilita,sans-serif;letter-spacing:.07em;word-spacing:.12em;color:#FFC42E}
+.st54v small{display:block;font:400 8px/1.6 PS2,"Press Start 2P",monospace;letter-spacing:.12em;color:#B9B3C9}
+.st54v .st54dots{display:flex;justify-content:center;gap:5px;margin-top:3px}.st54v .st54dots i{width:8px;height:8px;border-radius:2px;background:#3A3F4E}.st54v .st54dots i.on{background:#FFC42E}
+.st54s{margin:8px 0 4px;font:500 16px/1.35 Fredoka,system-ui,sans-serif;color:#FFF6E4;text-align:center}
+.st54s.warn{color:#F06E5A}
+.st54t{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.st54t .ch{font:400 8px/1 PS2,"Press Start 2P",monospace;letter-spacing:.1em;word-spacing:.2em;padding:7px 8px;border-radius:8px;border:1px solid #3A3F4E;background:#2B2F3B;color:#B9B3C9;display:inline-flex;align-items:center;min-height:28px}
+.st54t .ch.on{color:#181A22;background:#7ED6A5;border-color:#7ED6A5}
+.st54t .ch.off{text-decoration:line-through;text-decoration-thickness:2px}
+.st54t button.ers{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;border-radius:10px;border:1px solid #3A3F4E;background:#2B2F3B;color:#FFF6E4;font:400 9px/1.2 PS2,"Press Start 2P",monospace;letter-spacing:.1em;cursor:pointer;width:auto}
+.st54t button.ers[aria-disabled="true"]{color:#8A8599;cursor:default}
+/* ---------- level up: the big moment ---------- */
+#lu54{position:fixed;inset:0;z-index:9600;display:grid;place-items:center;overflow:hidden;background:#181A22;color:#FFF6E4}
+#lu54[hidden]{display:none}
+#lu54 .rays{position:absolute;left:50%;top:42%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;background:repeating-conic-gradient(from 0deg,rgba(255,196,46,.30) 0deg 9deg,rgba(255,196,46,0) 9deg 22.5deg);animation:luSpin 14s linear infinite;pointer-events:none}
+#lu54 .glow{position:absolute;left:50%;top:42%;width:120vmin;height:120vmin;margin:-60vmin 0 0 -60vmin;background:radial-gradient(circle,rgba(255,196,46,.35),rgba(24,26,34,0) 60%);pointer-events:none}
+@keyframes luSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#lu54 .rays{animation:none}}
+#lu54 .lub{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:20px 16px;max-width:420px;width:calc(100% - 32px)}
+#lu54 .lutag{font:400 12px/1 PS2,"Press Start 2P",monospace;letter-spacing:.18em;color:#FFC42E;background:#181A22;padding:8px 12px;border:2px solid #FFC42E;border-radius:8px}
+#lu54 .luav{width:min(176px,30vh);height:min(176px,30vh);background:#2B2F3B;border:4px solid #FFC42E;border-radius:16px;box-shadow:0 0 0 4px #181A22,0 10px 0 #0E1016;display:grid;place-items:center;overflow:hidden;animation:luPop .5s cubic-bezier(.2,1.6,.4,1)}
+#lu54 .luav img{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+@keyframes luPop{from{transform:scale(.4)}to{transform:scale(1)}}
+#lu54 h2{margin:0;font:400 clamp(30px,9vw,44px)/1.05 "Lilita One",Lilita,sans-serif;letter-spacing:.07em;word-spacing:.12em;color:#FFF6E4;text-shadow:0 4px 0 #0E1016;background:#181A22;padding:4px 12px;border-radius:10px}
+#lu54 .lunx{margin:0;font-size:15px;line-height:1.35;background:rgba(24,26,34,.9);padding:6px 10px;border-radius:8px}
+#lu54 .lubt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+#lu54 .lubt button{min-height:52px;font:400 19px "Lilita One",Lilita,sans-serif;letter-spacing:.07em;word-spacing:.12em}
+#lu54 .lufree{margin:0;font-size:12px;color:#B9B3C9;background:rgba(24,26,34,.9);padding:4px 8px;border-radius:6px}
+/* ---------- end screen centered; class line only with a class ---------- */
+#scrEnd.end54{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#scrEnd.end54[hidden]{display:none!important}
+#scrEnd.end54>*{max-width:100%}
+#scrEnd.end54 .endmain{justify-content:center}
+#endCls54{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:4px}
+#endCls54[hidden]{display:none}
+/* ---------- Copycat: no level-chip row on phones (level stays on the setup screen) ---------- */
+@media (max-width:640px){#scrGame[data-g54="copy"] #hudLv{display:none!important}}
+/* ---------- LOOK / locker: player always in view, options in a compact panel, no page scroll on phones ---------- */
+#bcpL .bl-top{flex-direction:row-reverse;justify-content:space-between;flex-wrap:nowrap}
+#bcpL #blClose.bk54{min-height:44px}
+@media (max-width:760px){
+ #bcpL.lk54{overflow:hidden}
+ #bcpL.lk54 .bl-wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;padding-top:8px;padding-bottom:8px;max-width:none}
+ #bcpL.lk54 .bl-top{margin-bottom:8px;flex:none}
+ #bcpL.lk54 #blApp{flex:1;min-height:0;display:flex;flex-direction:column}
+ #bcpL.lk54 #blApp>.bl-locker{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;margin:0}
+ #bcpL.lk54 .bl-me{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av av" "pl pl" "ch ch" "pt pt" "bt bt";column-gap:10px;row-gap:4px;padding:10px;text-align:left}
+ #bcpL.lk54 .bl-me canvas.bl-av{grid-area:av;width:min(240px,30vh);height:min(240px,30vh);max-width:none;margin:0 auto}
+ #bcpL.lk54 .bl-me .bl-plate{grid-area:pl;margin:2px 0 0;font-size:19px;line-height:1.1;text-align:center}
+ #bcpL.lk54 .bl-me>.bl-dim{display:none}
+ #bcpL.lk54 .bl-me .bl-chips{grid-area:ch;margin:0;justify-content:center}
+ #bcpL.lk54 .bl-me .bl-pts{grid-area:pt;margin:0;text-align:center;font-size:9px;line-height:1.6}
+ #bcpL.lk54 .bl-me .bl-bar{display:none}
+ #bcpL.lk54 .bl-me .bl-row{grid-area:bt;margin:0!important;justify-content:center;flex-wrap:nowrap}
+ #bcpL.lk54 .bl-me .bl-row button{min-height:44px;padding:4px 14px;font-size:15px}
+ #bcpL.lk54 .bl-me .bl-row .bl-caps{font-size:17px}
+ #bcpL.lk54 #blApp>.bl-locker>.bl-card:not(.bl-me){flex:1;min-height:0;display:flex;flex-direction:column;padding:8px}
+ #bcpL.lk54 .bl-tabs{flex:none;flex-wrap:nowrap;overflow-x:auto;margin-bottom:6px;scrollbar-width:none;gap:4px}
+ #bcpL.lk54 .bl-tabs::-webkit-scrollbar{display:none}
+ #bcpL.lk54 .bl-tabs button{flex:none;font-size:9px;padding:6px 8px;min-height:40px}
+ #bcpL.lk54 #blPane{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:62px minmax(0,1fr);align-content:start;column-gap:8px;row-gap:6px}
+ #bcpL.lk54 #blPane>h3{grid-column:1;margin:0;align-self:center;font:400 8px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.1em;word-spacing:.2em;color:#FFC42E;text-transform:uppercase}
+ #bcpL.lk54 #blPane>p,#bcpL.lk54 #blPane>label,#bcpL.lk54 #blPane>div:not(.bl-row):not(.bl-grid):not(.bl-tiers){grid-column:1/-1;margin:0}
+ #bcpL.lk54 #blPane>p{font-size:12px;line-height:1.3}
+ #bcpL.lk54 #blPane>.bl-row,#bcpL.lk54 #blPane>.bl-grid,#bcpL.lk54 #blPane>.bl-tiers{grid-column:2;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px;scrollbar-width:thin;min-width:0}
+ #bcpL.lk54 #blPane>.bl-row>*,#bcpL.lk54 #blPane>.bl-grid>*,#bcpL.lk54 #blPane>.bl-tiers>*{flex:none}
+ #bcpL.lk54 #blPane .bl-it{width:66px;padding:4px 2px;font-size:11px;gap:2px}
+ #bcpL.lk54 #blPane .bl-it canvas{width:44px;height:44px}
+ #bcpL.lk54 #blPane .bl-tier{width:112px;padding:4px;font-size:11px}
+ #bcpL.lk54 #blPane .bl-tier canvas{width:44px;height:44px}
+ #bcpL.lk54 #blPane .bl-sw{width:40px;height:40px;min-height:40px}
+ #bcpL.lk54 #blPane .bl-row button:not(.bl-sw){min-height:40px;padding:4px 10px;font-size:14px}
+ /* the new-player look step (3 of 3) */
+ #bcpL.lk54 #blApp>.bl-ctr{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 10px}
+ #bcpL.lk54 #blApp>.bl-ctr>h1{margin:2px 0 4px;font-size:20px}
+ #bcpL.lk54 #blApp>.bl-ctr>.bl-locker{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;margin:0}
+ #bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:first-child{flex:none}
+ #bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:first-child canvas.bl-av{width:min(240px,28vh);height:min(240px,28vh);margin:0 auto}
+ #bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:62px minmax(0,1fr);align-content:start;column-gap:8px;row-gap:6px;text-align:left}
+ #bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child>h3{grid-column:1;margin:0;align-self:center;font:400 8px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.1em;color:#FFC42E;text-transform:uppercase}
+ #bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child>.bl-row,#bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child>.bl-grid{grid-column:2;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px;min-width:0;margin:0!important}
+ #bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child>.bl-row>*,#bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child>.bl-grid>*{flex:none}
+ #bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child>label,#bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child>p{grid-column:1/-1;margin:0}
+ #bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child>.bl-row:has(#blDone){grid-column:1/-1;justify-content:center}
+ #bcpL.lk54 #blApp>.bl-ctr .bl-it{width:66px;padding:4px 2px;font-size:11px;gap:2px}
+ #bcpL.lk54 #blApp>.bl-ctr .bl-it canvas{width:44px;height:44px}
+ #bcpL.lk54 #blApp>.bl-ctr .bl-sw{width:40px;height:40px;min-height:40px}
+ #bcpL.lk54 #blApp>.bl-ctr .bl-own-big{padding:6px 10px;min-height:44px}
+ #bcpL.lk54 #blApp>.bl-ctr p.bl-small{font-size:12px}
+}
+
+.bk54row{margin-bottom:6px}
+#lvsDfRow.st54on>.lab{display:none}
+.st54s{font-size:15px;margin:6px 0 4px}
+.st54t button.ers{min-height:40px}
+@media (max-height:760px){#scrLv .lvshead #lvsD{display:none}#scrLv .lvscard .lvsfig svg{max-height:64px}#scrLv .lvscard{padding-top:6px;padding-bottom:6px}}
+@media (max-height:620px){.st54s{font-size:13px}#scrLv #lvsNumOut:empty{display:none}}
+
+.lvshead .bk54row.inhd{margin:0;flex:none}
+@media (max-width:480px){.lvshead .pix.big{width:36px;height:36px}.lvshead h2{font-size:clamp(22px,6.4vw,32px)}}
+@media (max-height:760px){#scrLv .lvscard{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"id fig" "id nm";gap:6px 12px;padding:10px}
+ #scrLv .lvscard .lvsfig{min-height:0;justify-content:flex-start}#scrLv .lvscard .lvsfig svg{height:56px;max-height:56px}
+ #scrLv .lvsid b{font-size:36px}#scrLv .lvsnm b{font-size:19px}}
+@media (max-height:620px){#scrLv .lvscard .lvsfig{display:flex}#scrLv .lvscard .lvsfig svg{height:44px}#scrLv .lvsnm i{display:none}}
+#scrLv #lvsNumOut:empty{display:none}
+@media (max-width:640px){#scrLv.lvs{gap:8px}#scrLv #lvsAllBtn{min-height:40px;padding-top:4px;padding-bottom:4px}.st54{margin-top:0}.st54t{gap:4px}}
+@media (max-height:700px){.st54v{padding:3px 4px}.st54v b{font-size:19px}.st54 button.st54b{height:44px;min-height:44px}.st54s{margin:4px 0 2px;line-height:1.25}}
+@media (max-height:620px){.st54t .ch{display:none}#scrLv .lvsnum{font-size:0}#scrLv .lvsnum input{min-height:40px}#scrLv .lvsstep .btn{min-height:40px}.lvsplay{min-height:52px!important}}
+@media (max-height:620px){#scrLv .lvsid{padding:4px 10px;min-width:70px}#scrLv .lvsid b{font-size:30px}#scrLv .lvscard{padding:6px 10px}#scrLv .lvscard .lvsfig svg{height:36px}#scrLv .lvsnm b{font-size:17px}.st54t button.ers{min-height:36px;padding:2px 10px}#scrLv.lvs{gap:6px}}
+@media (max-width:760px){
+ #bcpL.lk54 #blPane>h3,#bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child>h3{font:700 11px/1.15 Fredoka,system-ui,sans-serif;letter-spacing:.06em;word-spacing:normal}
+ #bcpL.lk54 #blPane{grid-template-columns:56px minmax(0,1fr)}
+ #bcpL.lk54 .bl-tabs button{font-size:8px;padding:6px 7px}
+}
+@media (max-width:760px) and (max-height:799px){
+ #bcpL.lk54 .bl-me{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av pl" "av ch" "av pt" "av bt";align-items:center;padding:8px}
+ #bcpL.lk54 .bl-me canvas.bl-av{width:min(176px,26vh);height:min(176px,26vh);margin:0}
+ #bcpL.lk54 .bl-me .bl-plate,#bcpL.lk54 .bl-me .bl-pts{text-align:left}
+ #bcpL.lk54 .bl-me .bl-chips{justify-content:flex-start}
+ #bcpL.lk54 .bl-me .bl-row{justify-content:flex-start;flex-wrap:wrap;gap:6px}
+ #bcpL.lk54 .bl-me .bl-row button{padding:4px 10px;font-size:13px}
+ #bcpL.lk54 .bl-me .bl-chip{font-size:7px;padding:4px 5px}
+ #bcpL.lk54 #blPane>p{display:none}
+}
+@media (max-width:760px) and (max-height:600px){
+ #bcpL.lk54 .bl-me canvas.bl-av{width:min(150px,26vh);height:min(150px,26vh)}
+ #bcpL.lk54 #blPane .bl-sw{width:34px;height:34px;min-height:34px}
+ #bcpL.lk54 #blPane .bl-row button:not(.bl-sw){min-height:34px}
+ #bcpL.lk54 #blPane .bl-it canvas,#bcpL.lk54 #blPane .bl-tier canvas{width:34px;height:34px}
+ #bcpL.lk54 #blPane{row-gap:3px}
+ #bcpL.lk54 .bl-top{margin-bottom:4px}
+}
+#endCls54 #codeBox{flex-wrap:nowrap;gap:8px;align-items:center}
+@media (max-height:700px){#scrEnd.end54{gap:6px;padding-top:10px;padding-bottom:10px}#scrEnd.end54 #endS{font-size:clamp(44px,12vh,72px);line-height:1}#scrEnd.end54 #endX,#scrEnd.end54 #endRank{margin:2px 0}#endCls54 .code{font-size:14px;padding:6px 10px}#endCls54 #endCls{font-size:12px;margin:0;line-height:1.3}#scrEnd.end54 .endmorebtn{margin-top:0}}
+@media (max-width:640px){#scrLv .lvshead #lvsD{display:none}}
+.st54v b.lng{font-size:18px}
+#lvsPlay.lng54{font-size:20px;white-space:nowrap}
+@media (max-width:380px){#lvsPlay.lng54{font-size:17px}}
+@media (max-height:600px){#scrEnd.end54{gap:4px;padding-top:8px;padding-bottom:8px}#scrEnd.end54 #endT{margin:0}}
+@media (max-width:760px){
+ #bcpL.lk54 .bl-me .bl-plate{overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;min-width:0}
+ #bcpL.lk54 #blPane{grid-template-columns:66px minmax(0,1fr)}
+ #bcpL.lk54 #blPane>h3,#bcpL.lk54 #blApp>.bl-ctr>.bl-locker>div:last-child>h3{font-size:9px;overflow-wrap:normal;word-break:keep-all}
+}
+
+</style>
 </head>
 <body>
 <script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
@@ -632,6 +845,10 @@ body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:non
     lock:["..ssss..",".s....s.",".s....s.","gggggggg","gggkkggg","gggkkggg","gggggggg","oooooooo"],
     flask:["..ssss..","...ss...","...ss...","..s..s..",".s.nn.s.","s.nnnn.s","snnnnnns",".ssssss."]
   };
+/* icons round 4 (run K, row 149): run after the page defines G (icon grids), before icons are first drawn */
+if (typeof G !== "undefined") { G.puzzle = [".....kkkk.......", "....knnnnk......", "...knwnnndk.....", "...knnnnndk.....", "....knnndk......", ".kkkkknnkkkk....", ".kwnnnnnnnnk....", ".knnnnnnnnnkkk..", ".knnnnnnnnnknnk.", ".knnnnnnnnnnnndk", ".knnnnnnnnnnnndk", ".knnnnnnnnnkndk.", ".knnnnnnnnnkkk..", ".knnnnnnnnnk....", ".kdddddddddk....", ".kkkkkkkkkkk...."]; G.trumpet = ["................", "................", "...kkkkkkk......", "...kwkwkwk......", "..kkkkkkkkk.....", "..kwwwwwwwk..kk.", "...kgkgkgk..kgk.", "kk.kgkgkgkkkggkk", "kwkkkkkkkkkggwgk", "kwgwwwwwwwwwwwgk", "kwkggggggggggook", "kk.kgkgkgkkkggkk", "...kooooook.kgk.", "....kkkkkkk..kk.", "................", "................"]; }
+
+
   const MAP = {"\u{1F451}":"crown","\u{1F3B2}":"dice","\u{1F4F2}":"phone","\u{1F4F1}":"phone","\u{1F381}":"gift","\u{1F5A8}":"print","\u{1F5A5}":"screen","\u{1F50A}":"speaker","\u{1F507}":"mute",
     "\u{1F3BC}":"note","\u{1F3B5}":"note","\u{1F465}":"people","\u{1F514}":"bell","\u{1F3A8}":"palette","\u{1F9E9}":"puzzle","\u{1F4AC}":"chat","✍":"pencil","✏":"pencil","\u{1F3A4}":"mic",
     "\u{1F501}":"repeat","\u{1F500}":"shuffle","\u{1F3BA}":"trumpet","\u{1F92B}":"rest","\u{1F4C5}":"calendar","\u{1F4E3}":"megaphone","⚙":"gear","\u{1F6E0}":"gear","☑":"check","✅":"check",
@@ -782,7 +999,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
 <section id="scrMic" class="panel" hidden>
  <h2 class="big1" style="font-size:36px">🎺 MIC MODE <sup class="beta">BETA</sup></h2>
  <p>Speed Run listens to you <b>play the line on your instrument</b> instead of tapping. It hears when each note starts and how long you hold it.</p>
- <ul class="micl"><li>🔒 Your sound is analysed <b>on this phone only</b>. Nothing is recorded or uploaded.</li><li>🤫 Works best in a quiet room, phone 1–2 m away. Winds, brass and percussion.</li><li>🧪 It's a beta: if it mishears you, tell your director or bandcade@gmail.com. Mic scores stay on this phone.</li></ul>
+ <ul class="micl"><li>🔒 Your sound is analyzed <b>on this phone only</b>. Nothing is recorded or uploaded.</li><li>🤫 Works best in a quiet room, phone 1–2 m away. Winds, brass and percussion.</li><li>🧪 It's a beta: if it mishears you, tell your director or bandcade@gmail.com. Mic scores stay on this phone.</li></ul>
  <p id="micOut" class="note" aria-live="polite"></p>
  <div class="row"><button class="btn" id="micOn">Turn on + mic check</button><button class="btn alt" id="micBack">Back</button></div>
 </section>
@@ -2519,8 +2736,8 @@ function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.max
 function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i], lv: cfg.lv, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), restMode: G.diff === "rests" ? "lots" : "normal", ...keep}; G.bpm = SUBS[i].bpm + (G.diff === "expert" ? 10 : 0); }
 function srNew(){ cancelAuto(); if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
   else G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `${QN()} ${G.bpm}` : GAMES[game].n, G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`);
-  if (G.diff === "expert"){ say("MEMORISE IT", `Expert: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
-function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">MEMORISE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">Long notes: keep your finger DOWN for the whole note${G.mic ? " (hold the sound)" : ""}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
+  if (G.diff === "expert"){ say("MEMORIZE IT", `Expert: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
+function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">MEMORIZE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">Long notes: keep your finger DOWN for the whole note${G.mic ? " (hold the sound)" : ""}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
   const dT = G.kind === "daily" ? (() => { const [lo, hi] = dailyRange(); return `<div class="dtempo" role="group" aria-label="Daily tempo"><button class="btn alt sm" id="dtm" ${G.bpm <= lo ? "disabled" : ""} aria-label="slower">−</button><span>${QN()} <b>${G.bpm}</b><small>×${dailyTempoX(G.bpm).toFixed(2)} bonus</small></span><button class="btn alt sm" id="dtp" ${G.bpm >= hi ? "disabled" : ""} aria-label="faster">+</button></div><small class="dsame">Same line for everyone today · tempo is your only choice · <a href="#" id="dhow0">how scoring works</a></small>`; })() : "";
   controls(dT + (G.mic ? `<button class="btn alt" id="micCal">🎺 Mic check</button>` : "") + (G.diff === "normal" ? `<button class="btn alt" data-go id="hear">Hear it first${G.kind === "daily" ? "" : " (−10)"} ▶</button>` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${dS(G.diff)})</button>`));
   if (G.kind === "daily"){ const [lo, hi] = dailyRange(), setT = v => { G.bpm = Math.max(lo, Math.min(hi, v)); P.dailyBpm = {day: dayKey(), v: G.bpm}; psave(); srDraw(); };
@@ -2838,7 +3055,7 @@ function autoNext(fn, ms = 2200){ const b = $("nx"); clearTimeout(G.autoT); if (
   G.autoT = setTimeout(() => { if (G.autoId === id && document.body.contains(b) && !$("scrGame").hidden) fn(); }, ms); focusNx();
   b.addEventListener("click", () => clearTimeout(G.autoT), {once:true}); }
 function cancelAuto(){ clearTimeout(G.autoT); G.autoId = (G.autoId || 0) + 1; }
-/* ---------- progress kept on this device: days practised, streak, levels cleared ---------- */
+/* ---------- progress kept on this device: days practiced, streak, levels cleared ---------- */
 function dayMark(){ P.days = P.days || {}; const d = dayKey(); P.days[d] = (P.days[d] || 0) + 1; const ks = Object.keys(P.days).sort(); if (ks.length > 400) delete P.days[ks[0]]; psave(); }
 function clearMark(i){ P.clear = P.clear || {}; if (!P.clear[i]){ P.clear[i] = dayKey(); psave(); rankCheck(); } }
 /* ---------- d48 RANK UP (Tyler 3 Dec: 'Build it as designed'; names = his note R). A level counts when any line of it
@@ -2860,12 +3077,12 @@ window.BCRANK = () => rankNow();
 function streakOf(){ const D = P.days || {}; let n = 0; const d = new Date(); if (!D[dayKey(d)]) d.setDate(d.getDate() - 1); while (D[dayKey(d)]){ n++; d.setDate(d.getDate() - 1); } return n; }
 function progStrip(){ const days = Object.keys(P.days || {}).length, st = streakOf(), cl = Object.keys(P.clear || {}).length;
   /* v3.45 (Tyler 1 Dec "what does level one of 80 cleared mean"): 80 = 20 levels × 4 tiers (1A Learn … 20D Expert). A tier is CLEARED by one clean line of it in Speed Run, Level Marathon or the Daily (80%+ of the notes in time, at most 2 extra taps) */
-  return `<button class="prog" id="toProg" aria-label="My progress"><span><b>🔥 ${st}</b>${st === 1 ? "day" : "days"} in a row</span><span><b>📅 ${days}</b>${days === 1 ? "day" : "days"} practised</span><span><b>✓ ${cl}/80</b>levels cleared (1A to 20D)</span><i>MY PROGRESS ▸</i></button>`; }
+  return `<button class="prog" id="toProg" aria-label="My progress"><span><b>🔥 ${st}</b>${st === 1 ? "day" : "days"} in a row</span><span><b>📅 ${days}</b>${days === 1 ? "day" : "days"} practiced</span><span><b>✓ ${cl}/80</b>levels cleared (1A to 20D)</span><i>MY PROGRESS ▸</i></button>`; }
 function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P.clear || {}, out = []; const RK = rankNow(); out.push(`<div class="rankcard"><small>RANK</small><b>${esc(RK.name.toUpperCase())}</b><span>${RK.n}/${LEVELS.length} levels cleared at Hard or Expert. ${esc(rankNextLine(RK))}</span><i class="rankbar"><i style="width:${Math.round(100 * (RK.i) / (RANKS.length - 1))}%"></i></i></div>`);
   const cal = []; const d = new Date(); d.setDate(d.getDate() - 27); for (let k = 0; k < 28; k++){ const key = dayKey(d); cal.push(`<i class="${D[key] ? "on" : ""}${key === dayKey() ? " today" : ""}" title="${key}${D[key] ? " · " + D[key] + " runs" : ""}">${d.getDate()}</i>`); d.setDate(d.getDate() + 1); }
   const lv = LEVELS.map((L, i) => `<tr><th title="${esc(L.n)}">${i + 1}</th>${[0,1,2,3].map(t => { const k = subIdx(i, t); return `<td class="${C[k] ? "on" : ""}" title="${SUBS[k].id} ${SUBS[k].stage}${C[k] ? " · cleared " + C[k] : ""}">${C[k] ? "✓" : "·"}</td>`; }).join("")}<td class="ln">${esc(L.n)}</td></tr>`).join("");
   const pbs = Object.entries(P.best || {}).filter(([k, v]) => v.allS > 0).map(([k, v]) => { const [g, l] = k.split("|"); return {g, l:+l, s:v.allS}; }).filter(r => GAMES[r.g]).sort((a, b) => b.s - a.s).slice(0, 6);
-  $("progBody").innerHTML = `${out.join("")}<div class="pstats"><div><b>${streakOf()}</b><span>day streak 🔥</span></div><div><b>${Object.keys(D).length}</b><span>days practised</span></div><div><b>${Object.keys(C).length}<small>/80</small></b><span>levels cleared</span></div></div>
+  $("progBody").innerHTML = `${out.join("")}<div class="pstats"><div><b>${streakOf()}</b><span>day streak 🔥</span></div><div><b>${Object.keys(D).length}</b><span>days practiced</span></div><div><b>${Object.keys(C).length}<small>/80</small></b><span>levels cleared</span></div></div>
     <p class="note">🔥 Streak = days in a row you played at least one line. ✓ A level (like 2A) is cleared when you play <b>one clean line</b> of it in Speed Run, Level Marathon or the Daily: 80%+ of the notes in time. There are 80: 20 levels × 4 tiers (Learn, Intermediate, Hard, Expert).</p>
     <h3>LAST 4 WEEKS</h3><div class="pcal">${cal.join("")}</div>
     <h3>LEVELS CLEARED <small>(✓ = one clean Speed Run, Marathon or Daily line, 80%+ in time)</small></h3><table class="plv"><tr><th></th><th>Learn</th><th>Inter.</th><th>Hard</th><th>Expert</th><th></th></tr>${lv}</table>
@@ -3821,6 +4038,76 @@ const BCSP = (() => {
 
   return { draw, SKINS, HAIRS, TOPS, INST, BG, BADGE, shade };
 })();
+/* run K d54: style D instruments + room (fork B) */
+/* bcsp_d54_inst.js (run K, 6 Dec): ART STYLE D for the Practice avatar (decided 5 Dec 9:35pm, row 162).
+   Character = today's BCSP 48 px art drawn 2x on a 96 px canvas (crisp). Instruments + the band room = 96 px style-D
+   sprites (4-tone ramps, light from the top-left, 2 px outlines, flat arms/hands). Tier colours come from BCSP's own
+   tier palettes at runtime (slots M = body, K = keys/caps/rims). Inject once, right after the BCSP block. */
+(function () {
+  if (typeof BCSP === 'undefined' || BCSP.__d54) return; BCSP.__d54 = true;
+  const SPR = {"trumpet_f":{"p":["#5E6676","M0","#0B0C10","#FFFFFF","#D4DAE4","#9AA3B3","M3","M2","K0","M1","K3","K2","K1"],"d":"4080.2A92.2B3C90.2BCDE2C88.2BCDEF2C87.2BC2EF2C87.2BGC2F2C87.2B2GH4C85.I2B2GH2J2C85.2I2C2G2J2C83.4I2KLC2J2C83.2I2C3L2MCJ2C80.4I2KLC3MCJ2C80.2I2C3L2M3CJ2C80.2I2KLC3M2CB4C79.2I3L2M3C2GCHCH2C79.BC3M2CB2C3HC2H2C68.4B6.5C2GCHC2HJCHJ2C64.10BC3.2BCB2C3HCH2JC2J2C63.5B4G2B2C2B2CGCHC2HJCH2JC2J2C61.3B11G3CGHC2HCH2JC3JC2J2C60.2B8GH2GH2GHC3HCJCH2JCJ2BCJB2C59.2B7G10HCHJCJC3JC2JBCJB2C58.2B5G4H3J7H2C2JCJ2BCJ2BCJB2C57.2B4G5H7J5HC2JC2JB4CJ2B2C57.B4G4H10J5HCBCJ2BC2HJCB3C56.2B3G2H14J4HCB4CHJ3B3C57.2B2G3H7JB4J3B3HCBC3J4B3C57.2B3G2H5J11B3HJ3C5B2C59.2BG4H4J3B3J7B2HJ9C60.2BG3H5J2B2J9BH2J2C.5C61.2BG3H4J14B3J2C67.2CG3H3J15B3J2C67.2CG3H2J16B2J2C69.2CG2HJ16B3J2C69.2CG3H16B3J2C69.2CG4H14B3J2C71.2C4H13B3J2C73.2C5H9B4J2C75.2C6J5B5J2C77.2C14J2C79.3C10J3C81.5C4J5C84.10C89.4C1034."},"clarinet_f":{"p":["#0D0E13","#0B0C10","#363A47","#20222B","#FFFFFF","#D4DAE4","#9AA3B3","#5E6676","M0","M3","M2","M1","K2","K1","K3","K0"],"d":"3886.3AB91.4A2B89.2A4C2B88.2A3CD2B88.2A2C2D2B88.2B2EFG2B88.2BFGHG2B88.IBD3A2B87.2IJ4BK2B86.2I3J3K2B86.2IJ3K2L2B86.2B2K4L2B86.2B3M3N2B87.I7B88.2IMJ2K2B88.2IMOMK2B88.2IM2NL2B88.2IM2KL2B88.2IMOML2B88.2IM2ALB2M87.2IMNPLMP88.2IMKLN2B88.IBMOML2B88.2BM2AL2B88.2BN2LI2B88.BONO2MNB88.IM2NP2NB88.2INJ2K2B88.2INJ2K2B88.2INOML2B88.2I3NL2B88.2INK2L2B88.2INOML2B88.2IP2ALB2M87.2IPNPLMP88.2IPKLN2B88.2IPOML2B88.2IP2AL2B88.2IPK2L2B88.IBP3L2B88.2BP2LI2B88.2BP2LI2B88.I3M3NB87.2IJ4BK2B86.2I2J4K2B85.2I2J6K2B84.2IJ5K2L2B83.2I6K4L2B82.2I4K6L2B82.2I3K7L2B81.IB2K10L2B80.B8O4M2NB81.2M7N3P2N83.12B234."},"flute_f":{"p":["K0","#0B0C10","M0","K3","K2","#20222B","K1","M2","M3","#FFFFFF","M1"],"d":"3503.3AB91.4A2B6.C40.43CB3DEB5CBCB38.44CBE2FGB5CBH2B36.2C4IDJ2IJEIDJ2IJEIDJ2IJEIDJ2IJEIDJ2IJEIH3IBE3GB2I3HB2H2B34.2C2IH2IEAGHGAHEAGHGAHEAGHGAHEAGHGAHEAGHGA6H4B5HKBHK2B34.2B2H10E26G2KC14KBKC2B35.2B9KC29KC11K3CB2C2B36.59B38.54B.2B4836."},"piccolo_f":{"p":["K0","#0B0C10","M0","K3","K2","#20222B","K1","M2","M3","#FFFFFF","M1"],"d":"3503.3AB91.4A2B5.C63.21CB3DEB6CB61.22CBE2FGB3C2BH2B59.2C3IJEIJEIJEIJE3IH3IBE3GBI2HB3H2B57.2C2IHIGAHGAHGAHGA8H4B4HB2HK2B57.2B2H7E7G2KC12KB2KC2B58.2B9KC7KC10K2CBK2C2B59.36B61.34B4837."},"altosax_f":{"p":["M0","#0B0C10","M3","M2","K2","K1","K0","M1","#FFFFFF","#D4DAE4","K3","#FFF6E4","#363A47","#20222B","#9AA3B3","#5E6676","#0D0E13"],"d":"2913.5A90.5A2B88.2A4CD2B86.2ACEFC3D2B84.ABCFG3B2HD2B82.2AB2C5BH3B81.2AB2DH2B.3B2C2B80.2ABD2H3B.2B2C2B80.2AB3H3B.2B2CD2B79.2AB2HBD2B2.2BDCD2B77.2A2C2BDH2B3.2B2D2B77.2AC3D2H2B3.2BD4B76.2AC3D2H2B4.2BIJ4B74.2A2DKLEH2B4.2BIJMN3B73.2A2DELFH2B5.BOPN3Q2B72.2A3D3H2B6.OPB3Q2B72.2A3D2H2B8.6B73.2AC2D2H2B10.3B74.2ACDKEH2B86.2ACDE2LH2B86.2AC2DFGH2B86.2A4D2H2B86.2A4D2H2B86.2A3D3H2B86.2A2D2KEH2B86.2A2DELFH2B86.2A3D3H2B86.2A3D3H2B76.9A.2A3D3H2B75.4A4B4A4D3H2B74.2A9C2B3D2LFH2B73.2A7C5DB2DFG2H2B72.2A2CD7HAD2HB2D3H2B72.2B2D5H5AHB3D3H2B73.2B2DH7AHB4D3H2B74.A3B6H3B3DKE2H2B74.2A2D6B2HB2DE2L2H2B74.2A7D3HB3DFG2H2B74.2A7D3HB4D3H2B74.AB6D4HB4D3H2B74.2B6D4HBD3B3H2B74.2B6D4H2BCKLEBH2B75.2B5D3HBKEBELFD3B75.2B4D3HB3EFB3D3B75.2B4D3HBEF2GB2D2H2B75.2B4D4HBFGB2D3H2B75.2B3D5H3B2D4H2B75.2B3D5HB3D4H2B76.2B2D6HB2D5H2B76.2B2D6HB6HA2B77.2B5H2AB5HA2B78.2B4H2AB5H2A2B79.3BH2AB4H3A2B81.5B4H3A2B83.4BH4A3B85.10B89.5B933."},"trombone_f":{"p":["M0","#0B0C10","#5E6676","M2","M3","M1","#FFFFFF","#D4DAE4","#9AA3B3","K3","K2","K1","K0","#363A47","#20222B","#0D0E13"],"d":"3897.3A89.6A2B83.2C7A3D2B80.3C2B2A3ED3F2B79.ABCGB4DF4A2B79.AB2GHBD3FA5B79.AB2H2I10B80.2ABI2BA2ED2B84.2AE3BA2ED2B83.2AE10B83.2AB4J2K2L2B83.AB3K2L2M2L2B83.2A9BD2B82.2AEF3B2AE2D2B82.2AEF2B.2AEDF2B81.2A2EF2B.2A2DF2B81.2A2EF2B.ABD2F2B81.2A2EF2B.2BD2F2B81.2AD2F2B.2BD2F2B81.2AD2F2B2.2BDF2B81.2AD2F2B2.2B2D2B81.2AEF2B3.2BEDF2B79.2A2EF2B3.BAEDF2B79.2A2EF2B3M2A2DF2B79.2A5B3M7B79.AB7J5KL2B79.AB6K7L2B79.2AB4L7M3B79.2AD11BF2B78.2A2D2F7B2D2F2B77.2A2DF2B5.2BD2F2B77.2A2DF2B5.2BD2F2B77.2A2DF2B5.2BD2F2B77.2A2BF2B5.2BD4B77.AB2E3B5.3BED2B76.ABE2NO2B5.2BE2DF2B75.2B2DP2D2B2.2ABE2D2F2B76.2B5DB4AE2D2F2B77.2B6D2ADED2FA2B79.2B5F4DF3A2B80.2B8F2A3B82.3B2F5A3B84.10B88.7B1196."},"trombone_p":{"p":["M0","#0B0C10","M3","M2","M1"],"d":"2181.7A86.12AB81.5A7C2A3B78.3A13C3B76.2A7C4D2CD2CD2B74.2A6C13D2B72.2A4C17D2B70.2A4C10D5E4D2B68.2A4C5D12E4D2B66.2A4C4D15E4D2B65.2A2C5D17E3D2B64.2A3C4D18E3D2B64.2A2C5D19E3D2B63.2A2C4D12E3A5E3D2B62.2A2C4D10E7A4EADE2B62.2A2C3D10E8A3E2AD2E2B61.2AC4D8E11A2E2AD2E2B61.2AC3D8E12AE3AD2E2B61.2BC3D7E13AE3A3E2B61.2B2C2D6E14AE3A2E2B63.ABC2D6E18A2E2B62.2ABC2D6E18A2E2B63.2BC3D6E16A3E2B64.2B3D7E15A2E2B65.2B4D7E13A3E2B66.2B4D18A3E2B67.2B4D18A2E2B69.2B5D14A4E2B70.2B5E12A4E2B72.2B7E6A5E3B74.3B15E3B76.4B11E3B80.15B83.11B3858."},"percussion_f":{"p":["#8A5A2A","#0B0C10","#F0CC98","#D9A066","#C08A50","#B5AE9F","K3","K2","K1","#FFFFFF","#FFF6E4","#E3DCCB","#1A1B21","K0","#6A6E7E","#4A4D58","#16171C","#D4DAE4","#2E3038","#9AA3B3","#5E6676","#363A47"],"d":"4916.2A52.2A39.4AB48.3A2B37.2A2CA2B46.3A2D2B37.2B3C3B42.3ACDE2B39.2B3D4B38.4AC2E2B41.3BDCD3B36.3ACDE3B43.3B2E2D3B32.3A2C2E3B46.3B2ED3B30.3AC2E3B49.4B2ED3B26.3A2CE4B52.3B2ED4B3.16F3.4AC2E3B56.3B2ED2B22F2BCDE3B58.3F2B3DB2F2G3H2IH7GH2FBCDE2B2FB56.5F2GBE2D2B3I9JK3I2BCEAB2H2F3B53.3F3G3J2BE2D2B12K2B2CA2B3K3H3B51.2FG5J4KBEAE2B10K2BDEAB9KH2B49.2FH11K3BCDB8KBCD3B8K3LI2B48.BFH13KBDEB8KBDEB13LIFB49.MF3I11L2B10L2B11L3NFB50.2M3F2I2NH26LH3IN3F2B50.2MOPQ5F6I7N7I6N5FP2Q2B50.2M3PJ2Q2P26F3QJ2P2Q2B50.2M3PJ2Q3PJRQ3PQJR4PQJR3P2QJ3P2QJRPS2Q2B50.2M3PJ2Q3PJRQ4PJRQ3PQJR3P2QJ3P2QJR2S2Q2B50.2M3PR3Q2PRT2Q3PRTQ3PQRT3P2QR4PQRT3SQ2B50.2M3PT3Q2P2T2Q3PRTQ3PQ2T4PQTQ3PQ2T3SQ2B50.2M3PT3Q2P2T2Q3P2TQ4P2TQ3PQTQ3PQ2T3SQ2B50.2M3PT3Q3ST3Q2STU2Q3ST2Q3SQTQ3S2QT4S2B50.MB2P3S3Q3S3Q3S3Q3S3Q3S3Q4S3Q3S2B50.2BP4S3Q3S3Q3S3Q4S3Q3S3Q3S3Q2SM2B50.46B49.NB41H3I2B48.2BH4I39N2B49.46B51.18B2UBTU21B69.2URBTUBT2B85.2URU4BTR2B83.2URT2BRT2B2R2B81.2URT2BURT3B2R2B79.2URTU2BURT3BTUT2B78.2UTU2B2URT4BTU2B77.2URU2B.2URT2B.2BTU2B75.2URU2B2.2URT2B2.2B2U2B73.2URU2B3.2URU2B3.2B2U2B71.2U2V2B4.2URU2B4.2B2V2B71.U2VB5.2URU2B5.B2VB36."},"horn_f":{"p":["M0","#0B0C10","#5E6676","M3","#FFFFFF","#D4DAE4","#9AA3B3","M2","M1","K2","K1","K3"],"d":"4176.A94.2ABC91.2AD3B89.2ADBEF2B89.2ABFG2B89.2BD3B90.2B2H2B88.2A2B2HI2B2A83.5A6B2A2B79.4A10DH3B77.3A11D4H3B74.2A4D11I3H3B72.2A2DH3I8B4I3H2B70.2A2D3I13BI2HBH2B68.2A2D2I3B2DBD2B2EF6BJ3B67.2A2DHI3B3D2B3E2FGB3J2KBH2B66.2A2DI2BADH2I2B3F3GB2K3BD2H2B64.2A2D2I2BDHA3BHB3G2C6B2HI2B64.2ADHI2BAHA3BA2H6B2I3B2HI2B64.2A2HI2B2HI2B2AHB3E3F2BLJKBHI2B64.2A2HI2B2H2B.2AB4F2GB2JK2B2H2I2B63.2A2HI2B2H2B.2AHB3G3C4BA2H2I2B63.2B2HI2B2HI2B2A2H6B2I3BH2I2B64.2B2HI3B2H3BAH2B2E2F4B2JB2I2B59.5A5BI2BI2H4B4EFGB2J3KB2I2B54.11ABD2H4B2I2H2B3F3GBK4B3I2B53.6A7D4H4B3IBI2B2G2C2BABDH2I2B53.2A6D8H2IBH3B2IB3I4B3ABH2I2B53.2A3D10H4IB3H14BH2IA2B53.2AD10H5IB2I4H3A3B2A4HI2A2B53.2A10H6I3B3I12H2IA3B54.2A7H8I2B.3B13I2A3B55.2B6H7I3B3.4B9I2A3B57.2B3H7I2A3B6.15B59.2BH7IA3B10.11B62.2B6IA3B85.2B3I2A2B88.7B90.5B1411."},"horn_p":{"p":["M0","#0B0C10","M3","M2","M1","#1A1208"],"d":"5585.2A92.5AB88.4A2CA3B85.3A6C3B83.2A10C2B81.2A5C5D2C2B80.2A3C2D2E4DC2B79.2A3C2D4E4DC2B78.2A2C2D6E3DC2B77.2A3CD6EA4DC2B76.2A2C7E3A3DC2B76.2A2C6E3FA3DC2B75.2A2C5EA4FA4DC2B74.2A2C5EA5F4DE2B74.2ACD4EA6FA3DE2B74.2ACD4EA6FA2D2E2B74.2ACD4EA6FA2D2E2B74.2ACD4EA6FA2D2E2B74.2A2D3E2A6FA2D2E2B74.2A2D3E2A6FA2D2E2B74.AB2D3E2A6FAD3E2B74.2B2D3E2A6F2D3E2B74.2B2D2E4A5FD4E2B75.2B2DE4A4FAD3E2B76.2B2D6A3FA4E2B76.2B2D9AD4E2B77.2B2D8A4E2B78.2B3D6A5E2B79.2B3D4A5E2B81.2B10E2B83.2B8E2B85.3B4E3B87.8B90.4B460."},"euphonium_f":{"p":["M0","#0B0C10","M3","M2","M1","K0","K3","K2","K1"],"d":"3233.14A81.15A2B78.AB13CD3B76.AB5C5E2A5D2B74.AB4D2E9A3E2B75.A2B2D11A2E3B75.2AC3B9E5B76.2B2C2D9B2DE2B77.2BC12D2E2B77.2B12D2E2B63.A14.2B12D2E2B62.2AB13.2B11D3E2B61.2AC2B12.2B11D3E2B60.2A2CD2B12.2B9D3E2B61.2A2CD2B.3F.3F4.2B9D3E2B61.2A2C3B3F2B3FB3.2B9D3E2B61.2BDBGH2B2GHB2GH2B2.2B9D3E2B61.3B2HIB2H2IB2H2I2B.2A4DC4D3E2B62.3B2I3BI3BI3B2.2A4DC4D3E2B62.7BA3BABE2B2.2A4DC3D4E2B63.2BEA3BABABEA2B2.2A4DC3D3E2B63.A2B2A3BABAB2A3B.2ADB2DC3D3E2B62.2A2C2BD2CB2DC2B2DBA3BDBDC3D3E2B62.2A3C3D2C2D3C2DBA3D2EBC3D3E2B62.2A3C3D2C2D2C2DEB2D4EBC3D3E2B62.2AD2C3D2C2D2C2DEB3A3BDC3D3E2B62.2AD2CDED2CED2CD2E4B4DC3D3E2B62.2AD2E2A3EA3E2AE4B8D3E2B62.2ADCD3ECD2ECD2EB2G2HB7D3E2B62.2A3D3E2D2E2DEB2G2HIB7D3E2B62.2A3D3ED3E2DEB2H3IB7D3E2B62.2A3D3ED3E2DEBH2I2FB7D3E2B62.2A3D3ED3E2D2EBI2FB7D4E2B62.AB2D4ED3ED3EA3BA7D4E2B62.2B2D4ED3ED3EA2B2A4DE2D4E2B62.2B14EA2B2A4DE2D4E2B62.2B4E2A3E2A2EAB3AB4DE2D4E2B63.15B4AB4DED5E2B64.6B6DB2A3DB4DED4E2B70.2B6DB4DB4DED4E2B71.AB6EB3DB4DED4E2B70.2ADB6EB2DB4DED4E2B69.2A3DB6EBEB3D7E3B68.2A4DB6E2B2D8E3B68.2A3D2EBE4A2BD8EA3B68.2B2D4E2B2ABEB7E3A3B69.2B7E2B3E10BA2B69.2B17E5A2B71.3B11E7A3B73.4BE13A4B76.7B4A7B80.14B87.4B989."},"tuba_f":{"p":["M0","M3","#0B0C10","M1","M2","K0","K3","K2","K1"],"d":"2185.3A85.18A75.11A3B9AC70.5A18B2A3C67.3A7B11D4B2E3C65.2A5B13DA2D3A4E2C64.AC2BE8D15AE2D2C63.AC3E23A2D2C65.AC3E22AD3C65.4C3D18AD4C66.2CEB4C3D9A3D3C2D2C67.2C5E15C2E2D2C68.2C21E3D2C69.2C20E2D2C70.2C19E3D2C70.2C19E3D2C70.2C18E3D2C72.2C17E3D2C72.2C17E3D2C72.2C16E4D2C72.2C16E3D2C59.A14.2C15E3D2C58.2AC13.2C15E3D2C57.2AB2C12.2C14E4D2C56.2A2BE2C11.2C14E3D2C57.2AB2E2C11.2C7EB6E3D2C57.2ABE2C3.2F3.F3.2C7EB6E3D2C57.2CED3C.3FC.3FC2.2C6EB6E3D2C57.2CE2CG2CFGH2CFG3C.2C6EB6E3D2C58.2C2GHIC2H2IC2G2I4C6EB5E4D2C58.3C3I2C2I2CH2I2C.2C6EB5E3D2C60.6CA8C2.2A6EB5E3D2C60.3CA3CDACACACA2.2A6EB5E3D2C60.A2CA3C2ACACA3C3A3C3EB5E3D2C59.2A2BCE2B2C2EBC2ECA2C3EC2EB5E3D2C58.2A4B2E3B2E2B3EC2B2E2DC7E3D2C58.2ABE2B2E2B3E2B2EDC2E4DC7E3D2C58.2A2E2B2E2B3E2BE2DCD4AC8E3D2C58.2A2E2BDE2B3E2B3DC2A3C8E4D2C58.2A2E2DAE2D2AE2DA2D3C11E4D2C58.2A2E2B2DBE3D2B3DC2A11E3D2C59.2A2EBE2DBE3DBE3DC2A11E3D2C59.2A4E2D2E3D2E3DC2A11E3D2C59.2A4E2D2E3D2E3DC2A11E3D2C59.2A3E3D2E3DE4DC2A11E3D2C59.2A3E3D2E3DE4DC2A10E4D2C59.2A3E3D2E3DE4DC2A10E4D2C59.2A3E3D2E3DE4DC2A10E4D2C59.2A3E3D2E3DE4DC2A10E4D2C59.2CEDE3D2E3DE3DAC2A10E4D2C59.2C2DE3DE4DE3DAC2A10E4D2C59.2C6DE7D2AC2A10E4D2C60.2C4DA4DA3DAC2AC6ED3E4D2C61.15C3AC6ED3E4D2C62.5C6EC5EC6ED3E4D2C65.AC5E2DC4EC6ED3E4D2C64.3AC3E3DC4EC6ED3E4D2C63.2A2EC3E4DC3EC6ED3E4D2C62.2A4EC6DC3DC6ED3E4D2C61.2A5EC7DC2DC6ED3E4D2C60.2A6EDC6DC2DC3E11D3C59.2A4E4DC6DCDC2E12D3C59.2A3E5DC3D3ACDCE12DA3C59.2C2E7DCD3AC2DC11D3A3C59.2CE9D4C4D14CA2C60.2C28D3A2C62.2C25D4A2C64.2C21D6A2C66.3C15D8A3C68.5C5A2D10A5C71.7C9A7C76.17C83.9C123."},"tenorsax_f":{"p":["M0","#0B0C10","M3","M2","K2","K1","K0","M1","K3","#FFF6E4","#FFFFFF","#D4DAE4","#363A47","#20222B","#9AA3B3","#5E6676","#0D0E13"],"d":"2720.6A89.6A2B87.2A5CD2B86.ABCEF2C2D2B84.ABCFG2B2H2D2B82.AB2CD4B2H3B81.2ABCDH6B2C2B79.2ACBD2H3B.2B2C2B79.2ACBD2H3B.2B2CD2B78.2ACB3H3B2.2BCD2B78.2ACDBHBH2B2.2BDCD2B77.2AC2DB2H2B3.2B2D2B77.2AC3D2H2B3.2BD2H2B76.2ACDIJEH2B4.6B76.2ACDEJFH2B4.2BKL4B73.2A2C3D2H2B4.2BKLMN3B72.2AC3D3H2B5.BOPN3Q2B71.2A4D3H2B6.OPB3Q2B71.2A3D4H2B7.6B72.2A3D4H2B8.4B73.2A2DIJEH2B86.2A2DEJFH2B86.2A3D3H2B86.2AC3D2H2B85.2AC4D2H2B85.2A5D2H2B85.2A4D3H2B85.2A3DIE2H2B85.2A3DFG2H2B85.2A4D3H2B85.2A4D3H2B78.3A4.2A4D3H2B74.5A2B5A5D3H2B73.3A2B3C2BABA5D3H2B72.2A9C2D2B2DIJE2H2B71.2A6C8DBDEJF2H2B70.2A2CD8H2ADHB2D4H2B70.2B3D5H5A2HB2D4H2B71.2B3D8A2HB3D4H2B72.A2B9H2B4D4H2B72.2AD9BHB4D4H2B72.2A8D3HB2DIJE3H2B72.2A8D3HB2DEJF3H2B72.2B8D3HB3D4H2B73.2B7D4HB3D4H2B74.2B6D4HB3D4H2B74.2B6D4HB3D4H2B74.2B6D4H6B2H2B74.2B6D3H3BCIJEBH2B74.2A6D2HBI2EBEJFD3B74.2A6DHB3E2FB3DH2B74.2B6DHBE2F2GBD3H2B74.2B4D4HBF2GBD4H2B74.2B4D5H3BD5H2B75.2B3D6HBD6H2B75.AB2D7HB6H2B76.ABD8HB5HA2B76.2B7HAB5H2A2B76.3B5H2AB4H2A2B78.3B2H3AB4H2A2B80.7B3H3A2B82.3B2H6A2B84.11B87.8B453."},"eguitar_f":{"p":["#0D0E13","#0B0C10","#575C6E","#363A47","#20222B","#D4DAE4","#2A160C","#93603A","#6E4224","#FFFFFF","#4A2A16","#9AA3B3","#6E1E18","#FFB0A2","#F06E5A","#B8483A","#FFF6E4","#E3DCCB","#B5AE9F","#5E6676"],"d":"3831.2A93.3AB91.2ACD2B89.2AC2DE2B87.AFCFDE2B84.3GBA2CDE2B84.4GBCD3E2B82.3GHIB2D2EA2B81.4GHIB2D2EA2B80.4GJHIBD3EA2B80.3G3HKJK6B79.3G3HIKLK6B78.4GJHIKFK3B81.4G3HKJK4B81.3G3HKJL4B70.5M6.3GHJHIKFK3B63.13M2B3.4G2HIKFK3B63.11M3N2O2B4G3HKJL4B63.3M10N4O2B2GHJIKJK4B64.2M11N6OB2H2IKFG3B65.2M4N12O2BH2IKJL3B60.8M3N12O2B2HIKJG4B58.10M3N12OB2HI2K2G3B58.5M9N11OBJH2IK2F3B59.3M11N10O2B2HIKJG4B59.2M5N16O2B3IKJG2BP2B58.3M4N17OB4IKGLB3P2B57.3M2N20OB2IKFG2B4P2B56.2M3N12O6J3QBKFK2BO4P2B56.2M3N12O2J8QJ3B3O4P2B56.2M2N11O3J10QR4O4P2B56.2M2N11O2J5Q3CFDE2R3O5P2B55.2M2N12O7QDFEA2E2RO6P2B56.2MN12O7QJQ7R6P2B57.2MN12O5QRL7RSO5P2B57.2M14O3CDFE6R2SO4P3B58.2M14O2DFA2E4R3SO5P2B59.2M14OJO5R4S3O4P2B60.2M13OF13O5P2B60.2B8O3JFL13O6P2B60.2B8O2FLTL12O6P2B62.2B23O6P2B63.2B21O7P2B65.2BO5P12O7PM2B67.2B5PJF2P5O9PM2B69.2B4PLT14P2M2B71.2B7PJF8P2M3B73.3B5PLT5P3M4B75.5B9P5B79.15B84.9B636."},"oboe_f":{"p":["#6E4A2A","#0B0C10","#E2C49A","#C49A68","#9A6E44","#F06E5A","#B8483A","M0","K2","M2","M3","K3","M1","K1","#0D0E13","K0"],"d":"3887.2A93.3AB91.2A2C2B90.2ACD2B90.2BDE2B90.AB2E2B90.2A4B90.ABFG2B90.HBEA2B89.2HBEA3B88.2HI2BJ2B88.2HIK2J2B88.2HILIM2B88.2HI2NM2B88.2HIJ2M2B88.2HILIM2B88.2HI2OM2B88.2HIJ2M2B88.2HIJ2M2B88.2HI2OM2B88.2H3NM2B88.2HNJ2M2B88.HBNLIM2B88.2B3NM2B88.2BN2MH2B88.BLNL2INB88.HI2NP2NB88.2HNK2J2B88.2HNK2J2B88.2HN2OM2B88.2H3NM2B88.2HPJ2M2B88.2HPLIM2B88.2HP2NM2B88.2HPJ2M2B88.2HPLIM2B88.2HP2NM2B88.HBP3M2B88.2BP2MH2B88.HBP2MH2B87.2H3I3N2B86.2HK4BJ2B86.2HK5J2B86.2HK3J2M2B85.2H4J4M2B84.2H3J5M2B84.2BJ7M2B84.2B4M4H2B85.10B87.8B620."},"bassclarinet_f":{"p":["#0D0E13","#0B0C10","#5E6676","#363A47","#20222B","#D4DAE4","#FFFFFF","#9AA3B3","M0","M3","M2","K2","M1","K3","K1","K0"],"d":"3980.3A92.3ABC90.2A3D2B89.2BDE2A2B89.3B2A3B89.4B2F2B89.2BFGF2B90.2BGF2B90.2BF2H2B89.2BF2H2B89.IBF2H2B88.2IB3H3B87.2IJBHCBK2B86.2ILJ2B2K2B86.2ILJ3KM2B86.2IL2NLKM2B86.2I2LAO2M2B86.2IL3K2M2B86.2IL2K3M2B86.2IL2NL2MBL86.2I2LAOMLOB86.2IL2K2MO2B86.2IL2K3M2B86.2IO2NL2M2B86.2IOLAO2M2B86.2IO2K3M2B86.2IO2K3M2B86.2IO2K3M2B86.2IO2K3M2B86.2IO2NL2M2B86.2IOLAO2M2B86.2IP2K3M2B86.2IP2K3M2B2.6C78.2IP2NL2M2B9C2B75.2IPLAO2M4B6G4B74.2IP2K3MB6G6F2B73.2IP3B2MB2F5H3C2H2B73.IBPNALBM2B2FH4C3H2B74.2BPL2OF15B74.2BP5F2B2G5F2H2B75.2BG5F3B5F3H2B75.CB6F3B4F3H2B76.2B6F3B3F4H2B76.2B7F2B3F4H2B77.2B3FH3FB2F4H2B78.2B2F3H2FBF5H2B79.2B6HB5HC2B80.2B6H7B82.2B6H3C2B84.3B2H3C3B86.9B89.5B326."},"barisax_f":{"p":["M0","#0B0C10","M3","M2","K2","K1","K0","M1","#FFFFFF","#D4DAE4","#363A47","#20222B","#9AA3B3","#5E6676","#0D0E13","K3","#FFF6E4"],"d":"3009.5A90.5A2B88.2A4CD2B86.ABCEFC3D2B84.ABCFGHB2H2D2B82.AB3CH3B2H3B81.2ABCDH6B2C2B79.2ACBD2H6B2CD2B78.2ACBD2H3B.2B3C2B78.2ACB3H3B2.2BDCD2B77.A3B2HBH2B3.2BD4B75.AB2CD2B2H2B3.3BIJ4B72.2A3C2DB2H2B4.2BIJKL3B71.2A2C2BDHBH2B5.BMNL3O2B69.2A2DBCB2HBH2B6.MNB3O2B69.2B2DBDB2HBH2B7.6B71.2BDH2BAHBH2B8.4B72.2B3H2AB2H2B85.ABH2AB3H2B85.2A3BD3H2B85.2A2DPQE2H2B85.2A2DEQF2H2B84.2A4D4H2B84.2A4D4H2B84.2A4D3H2B85.2A4D3H2B85.2A4D3H2B85.2A2DP2Q2H2B85.2A3DFG2H2B85.2A4D3H2B84.2A5D3H2B76.7A.2A5D3H2B73.4A5B4A5D3H2B72.4A7C3B4DE3H2B71.2A9C4DB2DEQF2H2B70.2A5C6H4DBDFG3H2B70.2AC2D6H4AD2HB2D3H2B70.2B2D2H10AHB3D3H2B71.2B2DH8A2HB4D3H2B72.A2B9H2B4D4H2B72.2AD9BHB3DPE3H2B72.2A8D3HB2DE2Q3H2B72.2A8D3HB3DFG3H2B72.2A8D3HB4D4H2B72.AB7D4HB4D4H2B72.2B7D4HB4D4H2B72.2B7D4H6B3H2B73.2B6D4H2BC2PEB2H2B73.2B6D3HBPEBEQFD3B74.2B6D2HB3EFB3DH2B74.2B6DHB2EF2GB2D2H2B74.2B6D2HBF2GB2D3H2B74.2B4D5H3BD5H2B74.2B4D6HBD6H2B74.2B3D7HB7H2B75.AB2D7HB6H2B76.2BD7HAB5HA2B76.2B6H2AB5H2A2B77.2B4H2AB5H2A2B78.4BH2AB4H3A2B80.6B3H4A2B82.5B4A4B85.10B89.4B167."},"bg_bandroom":{"p":["#2A2D3A","#5A6078","#1E2029","#343849","#3A3E4F","#4A4F64","#6A6E7E","#F06E5A","#4F8FE8","#20222C","#363A4A","#272A36","#3E2D21","#5E4532","#4A3628","#56402F","#281D15","#30231A"],"d":"641AB34A61CB6C28AC60DB5DC28AC60DB5DC28AC27DB25DB6DB5DC8A6C14AC27DB25DB6DB5DC6A3C4E3C12AC3D24FB25FB6FB2F3DC5A2C8E2C11AC11DF15DB25DB4D3BDF3DC5AC4E2G4EC11AC11DF7DB7DB25DB3D3B2DF3DC4A2C4E2G4E2C10AC11DF7DB7DB25DB8DF3DC4AC5E2G5EC10AC3D16FB7FB25FB9F3DC4AC5E4G3EC10AC11DF7DB5D3B23D3B8DF3DC4AC6E3G3EC10AC6DF4DF7DB4D3B23D3B9DF3DC4AC12EC10AC5D2F4DF7DB42DF3DC4A2C10E2C10AC3D16FB43F3DC5AC10EC11AC4D4F3DF5D3B42DF3DC5A2C8E2C11AC4D4F3DF4D3B43DF3DC6A3C4E3C12AC4D4F3DF50DF3DC8A6C14AC3D60F3DC28AC5D2F4DF50DF3DC28AC11DF50DF3DC28AC11DF50DF3DC28AC3D60F3DC28AC66DC28AC66DC28AC66DC28AC66DC28AC66DC28A8C5H3C4I48C28A68C1179A12J66A12J6A12J66A12J6A12J66A12J6A12J66A12J6A12J66A12J7A10J68A10J8A10J68A10J12A2J76A2J16A2J76A2J16A2J76A2J16A2J76A2J16A2J76A2J8A8K2J76K2J8K8L2J76L2J16L2J76L2J16L2J76L2J16L2J76L2J16L2J76L2J16L2J76L2J16L2J76L2J16L2J76L2J16L2J76L2J16L2J76L2J16L2J76L2J16L2J76L2J16L2J76L2J8LM11NM11NM11NM11NM11NM11NM11NM11NM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM2O5P4OM2O5P4OM2O5P4OM2O5P4OM2O5P4OM2O5P4OM2O5P4OM2O5P4OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM11OM4O5P2OM4O5P2OM4O5P2OM4O5P2OM4O5P2OM4O5P2OM4O5P2OM4O5P2OM11OM11OM11OQ11RQ11RM11OM11OM11OM11OM11OM4O7RQ11RQ11RQ6R5OM11OM11OM11OM11OMO10RQ11RQ11RQ9R2OM11OM11OM11OM11OM11RQ11RQ11RQ10ROM11OM11OM11OM11OM2O9RQ11RQ11RQ8R3OM11OM11OM11OM11OM7O4RQ11RQ11RQ3R8OM11OM11O"},"bg_hall":{"p":["#6E221E","#20222B","#C99A3A","#7A2622","#8E2F2A","#C4574F","#9A3832","#1A1420","#A8403A","#FFE79A","#403232","#4A3222","#7A5638","#5A3E2A","#3A281B","#302016"],"d":"714A12B42A4C4D4C4D4C4D4C4D4C4D2C12B2D4C4D4C4D4C4D4C4D4C4D4E4DF2DG4D3AH4D4H4D4H4D2H12B2D4H4D4H4D4H4DAF2G4DIF2I4D4EF2DIF2DGF2D4A2H2D6H2D6H2D3H2B8J2BD6H2D6H2D6H2D2AF3G3DIF2IE2D5EF3IF2DGF2G4A23H2K8J2K23H4AF3GF2DIF2I8EF3IF2DGF2G4A23H12K23H4AF3GF2DIF2I8EF3IF2DGF2G4A23H12K23H4AF3GF2DIF2I8EF3IF2DGF2G4A23H12K23H4AF3GF2DIF2I8EF3IF2DGF2G4A22H14K22H4AF3GF2DIF2I8EF3IF2DGF2G4A22H14K22H4AF3GF2DIF2I8EF3IF2DGF2G4A22H14K22H4AF3GF2DIF2I8EF3IF2DGF2G4A22H14K22H4AF3GF2DIF2I8EF3IF2DGF2G4A21H16K21H4AF3GF2DIF2I8EF3IF2DGF2G4A21H16K21H4AF3GF2DIF2I8EF3IF2DGF2G4A21H16K21H4AF3GF2DIF2I8EF3IF2DGF2G4A20H18K20H4AF3GF2DIF2I8EF3IF2DGF2G4A20H18K20H4AF3GF2DIF2I8EF3IF2DGF2G4A20H18K20H4AF3GF2DIF2I8EF3IF2DGF2G4A20H18K20H4AF3GF2DIF2I8EF3IF2DGF2G4A19H20K19H4AF3GF2DIF2I8EF3IF2DGF2G4A19H20K19H4AF3GF2DIF2I8EF3IF2DGF2G4A19H20K19H4AF3GF2DIF2I8EF3IF2DGF2G4A19H20K19H4AF3GF2DIF2I8EF3IF2DGF2G4A18H22K18H4AF3GF2DIF2I8EF3IF2DGF2G4A18H22K18H4AF3GF2DIF2I8EF3IF2DGF2G4A18H22K18H4AF3GF2DIF2I8EF3IF2DGF2G4A17H24K17H4AF3GF2DIF2I8EF3IF2DGF2G4A17H24K17H4AF3GF2DIF2I8EF3IF2DGF2G4A17H24K17H4AF3GF2DIF2I8EF3IF2DGF2G4A17H24K17H4AF3GF2DIF2I8EF3IF2DGF2G4A16H26K16H4AF3GF2DIF2I8EF3IF2DGF2G4A16H26K16H4AF3GF2DIF2I8EF3IF2DGF2G4A16H26K16H4AF3GF2DIF2I8EF3IF2DGF2G4A16H26K16H4AF3GF2DIF2I8EF3IF2DGF2G4A15H28K15H4AF3GF2DIF2I8EF3IF2DGF2G4A15H28K15H4AF3GF2DIF2I8EF3IF2DGF2G4A15H28K15H4AF3GF2DIF2I8EF3IF2DGF2G4A15H28K15H4AF3GF2DIF2I8EF3IF2DGF2G4A14H30K14H4AF3GF2DIF2I8EF3IF2DGF2G4A14H30K14H4AF3GF2DIF2I8EF3IF2DGF2G4A14H30K14H4AF3GF2DIF2I8EF3IF2DGF2G4A13H32K13H4AF3GF2DIF2I8EF3IF2DGF2G4A13H32K13H4AF3GF2DIF2I8EF3IF2DGF2G4A13H32K13H4AF3GF2DIF2I8EF3IF2DGF2G4A13H32K13H4AF3GF2DIF2I8EF3IF2DGF2G4A12H34K12H4AF3GF2DIF2I8EF3IF2DGF2G4A12H34K12H4AF3GF2DIF2I8EF3IF2DGF2G4A12H34K12H4AF3GF2DIF2I8EF3IF2DGF2G4A12H34K12H4AF3GF2DIF2I8EF3IF2DGF2G4A11H36K11H4AF3GF2DIF2I8EF3IF2DGF2G4A11H36K11H4AF3GF2DIF2I8EF3IF2DGF2G4A11H36K11H4AF3GF2DIF2I8EF3IF2DGF2G4A11H36K11H4AF3GF2DIF2I8EF3IF2DGF2G4A10H38K10H4AF3GF2DIF2I8EF3IF2DGF2G4A10H38K10H4AF3GF2DIF2I8EF3IF2DGF2G4A10H38K10H4AF3GF2DIF2I8EF3IF2DGF2G4A9H40K9H4AF3GF2DIF2I8EF3IF2DGF2G4A9H40K9H4AF3GF2DIF2I8EF3IF2DGF2G4A9H40K9H4AF3GF2DIF2I8EF3IF2DGF2G4A9H40K9H4AF3GF2DIF2I8EF3IF2DGF2G4A8H42K8H4AF3GF2DIF2I8EF3IF2DGF2G4A8H42K8H4AF3GF2DIF2I8EF3IF2DGF2G4A8H42K8H4AF3GF2DIF2I8EF3IF2DGF2G4A8H42K8H4AF3GF2DIF2I8EF3IF2DGF2G4A7H44K7H4AF3GF2DIF2I8EF3IF2DGF2G4A7H44K7H4AF3GF2DIF2I8EF3IF2DGF2G4A7H44K7H4AF3GF2DIF2I8EF3IF2DGF2G4A6H46K6H4AF3GF2DIF2I8EF3IF2DGF2G4A6H46K6H4AF3GF2DIF2I8EF3IF2DGF2G4A6H46K6H4AF3GF2DIF2I8EF3IF2DGF2G4A6H46K6H4AF3GF2DIF2I8EF3IF2DGF2G4A5H48K5H4AF3GF2DIF2I8EF3IF2DGF2G4A5H48K5H4AF3GF2DIF2I4EL9ML9ML9ML9ML9ML9ML9ML9ML9ML5ML9NL9NL9NL9NL9NL9NL9NL9NL9NL5NL9NL9NL9NL9NL9NL9NL9NL9NL9NL5NL9NL9NL9NL9NL9NL9NL9NL9NL9NL5NL9NL9NL9NL9NL9NL9NL9NL9NL9NL5NL9NL9NL9NL9NL9NL9NL9NL9NL9NL5NL9NL9NL9NL9NL9NL9NL9NL9NL9NL5NL9NL9NL9NL9NL9NL9NL9NL9NL9NL5NL9NL9NL9NL9NL9NL9NL9NL9NL9NL5NL9NL9NL9NL9NL9NL9NL9NL9NL9NL5NL9NL9NL9NL5N4OP9OP9OL9NL9NL9NL5NL9NL9NL8NOP9OP9OP9OP6O3NL9NL9NL5NL9NL9NL5N4OP9OP9OP9OP9OL9NL9NL5NL9NL9NL4N5OP9OP9OP9OP9OP9NL9NL5NL9NL9NL6N3OP9OP9OP9OP8ONL9NL9NL5NL9NL9NL9NLN8OP9OP9OP3O6NL9NL9NL5N"},"bg_field":{"p":["#101A33","#FFF6E4","#20222B","#FFF2B0","#3A3E4F","#1E2742","#2A3456","#FFC42E","#F06E5A","#4F8FE8","#348550","#2F7A45","#E8F0E0","#215634","#1E4F2C"],"d":"542AB43AB271AB11A12C60A12C12A12C60A12C12AC2DCDC2DC2DC60AC2DCDC2DC2DC12ACD2CD2CD2CDC60ACD2CD2CD2CDC12A12C60A12C17A2E15AB54A2E22A2E70A2E22A2E67AB2A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E22A2E70A2E11A192F96G98FB3FH3FI4FJ3FH4FI3FJ3FH4FB3FJ4FH3FB3FJ4FI3FB4FJ3FI3FB4FH3FI4FB3FHF96G101FI3FB4FH3FI3FB4FH3FI4FJ3FH3FI4FJ3FH4FB3FJ3FH4FB3FJ4FI3FB3FJ4FI2F96G100FJ3FI4FB3FJ4FI3FB3FH4FI3FB4FH3FI3FJ4FH3FI4FJ3FH3FB4FJ3FH4FB3FJ99F96G3FB4FJ3FH3FB4FJ3FI4FB3FJ3FI4FB3FH4FI3FB3FH4FI3FJ4FH3FI3FJ4FH3FB100F96G2FH4FI3FJ4FH3FB3FJ4FH3FB4FJ3FI3FB4FJ3FI4FB3FH3FI4FB3FH4FI3FJ3FH4FI96F96G96F8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L96M8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L4KM3K2LM5LM5KMK4LM3L2KM5KM5LML4KM3K2LM5LM5KMK4LM3L2KM5KM5LML4KM3K2LM5LM5KMK4LM3L2KM5KM5LML4KM3K2LM5LM5KMK4LM3L2KM5KM5LML8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L8K8L4K4N8O8N4O4L8K8L8K8L8K8L8K5L3O8N8O8N8O3N5K8L8K8L8K8L8K2L6O8N8O8N8O6N2K8L8K8L8K8L8KL7O8N8O8N8O7NK8L8K8L8K8L8K3L5O8N8O8N8O5N3K8L8K8L8K8L8K8L8N8O8N8O8K8L8K8L"},"bg_glitch":{"p":["#21163F","#1C1236","#5B3F9A","#7BD88F","#FF4FD8","#8A3FD0","#140C28","#0C0718","#52257C"],"d":"96A96B96A96B96A96B96A96B96A96B96A96B6A14C12D58C6A20B12D64B23A12E61A96B6A84C6A96B52A16D28A52B16D28B6A44C16E24C6A96B96A96B6A66C10D8C6A72B10D14B76A10E10A96B6A84C6A96B96A96B96A17B4E75B17AF78A17BF78B17AF78A17BF63B4E11B15A2DF63AF14A14B3DF63BF14B14A4D63AF14A15B2D64BF14B79A2DF14A78B3DF14B78A4D14A79B2D15B96A96B96A29B4E63B29AF66A29BF66B29AF66A29BF39B4E23B27A2DF39AF26A26B3DF39BF26B26A4D39AF26A27B2D40BF26B67A2DF26A66B3DF26B66A4D26A67B2D27B96A96B96A96B96A96B96A96B96A96B96A96B96F22GF6GF5GF12GF5GF6GF5GF49GF6GF12GF6GF6GF5GF6GF6GF20G96F19GF6GF14GF6GF6GF6GF7GF6GF36GF6GF7GF6GF7GF6GF7GF6GF7GF34GF7GF6GF7GF7GF7GF14GF7GF32GF7GF7GF7GF7GF7GF7GF7GF7GF15G96F14GF7GF8GF7GF8GF8GF7GF8GF7GF26GF7GF8GF8GF8GF8GF8GF8GF7GF12G96F10GF9GF8GF9GF8GF8GF9GF8GF9GF18GF9GF9GF8GF9GF9GF8GF9GF9GF8G96F7GF9GF10GF9GF9GF9GF9G2F9GF9GF12GF9G2F9GF8GH2I9HI9H2I9GF9G2F9GF5G29F38I29F4GF10GF10GI10HI10HI10HI10HF10GF10GF6GF10GF10G2I10HI10HI10HI11HF10GF10GF4GF10GF11GFG9H2I10HI11HI8H2GF11GF10G2FGF10G2F10GF7G4HI11HI11HI3H8GF11GF10GF"}}, META = {"trumpet":{"kind":"brass","hands":[[14,28],[22,33]],"under":[1,0],"front":"trumpet_f","fingers":[[40,50,2,4],[36,52,2,4],[32,54,2,4]]},"clarinet":{"kind":"wood","hands":[[22,37],[25,29]],"front":"clarinet_f"},"flute":{"kind":"silver","hands":[[9,24],[18,24]],"under":[1,1],"front":"flute_f","fingers":[[14,39,2,5],[18,39,2,5],[22,39,2,5],[32,39,2,5],[36,39,2,5],[40,39,2,5]]},"piccolo":{"kind":"silver","hands":[[15,24],[20,24]],"under":[1,1],"front":"piccolo_f","fingers":[[27,39,2,5],[31,39,2,5],[37,39,2,5],[41,39,2,5]]},"altosax":{"kind":"brass","hands":[[13,34],[17,26]],"front":"altosax_f"},"trombone":{"kind":"brass","hands":[[24,33],[30,23]],"front":"trombone_f","post":"trombone_p"},"percussion":{"kind":"drum","hands":[[13,30],[35,30]],"front":"percussion_f","shellTier":true},"horn":{"kind":"brass","hands":[[11,38],[31,31]],"under":[1,0],"elbow":[[9,33],null],"front":"horn_f","post":"horn_p"},"euphonium":{"kind":"silver","hands":[[26,31],[37,31]],"under":[1,0],"front":"euphonium_f","fingers":[[49,47,2,4],[53,47,2,4],[58,47,2,4]]},"tuba":{"kind":"silver","hands":[[26,32],[39,32]],"under":[1,0],"over":[0,1],"front":"tuba_f","fingers":[[49,48,2,4],[54,48,2,4],[59,48,2,4]]},"tenorsax":{"kind":"brass","hands":[[13,36],[17,27]],"front":"tenorsax_f"},"eguitar":{"kind":"drum","hands":[[21,37],[39,25]],"over":[1,0],"elbow":[[10,33],null],"front":"eguitar_f","unlock":true},"oboe":{"kind":"wood","hands":[[22,36],[25,29]],"front":"oboe_f"},"bassclarinet":{"kind":"wood","hands":[[24,37],[25,30]],"front":"bassclarinet_f"},"barisax":{"kind":"brass","hands":[[13,37],[17,27]],"front":"barisax_f"}};
+  const DK = '#181A22', sh = BCSP.shade;
+  const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+,-/:;<=>?@[]^_{|}~';
+  const cache = {};
+  const hex = c => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  function slots(p) { return { M: [sh(p.d, .55), p.d, p.b, p.l], K: [sh(p.k, .55), sh(p.k, .8), p.k, sh(p.k, 1.35)] }; }
+  function sprite(name, p) {
+    const S = SPR[name]; if (!S) return null;
+    const key = name + '|' + (p ? [p.b, p.d, p.l, p.k].join() : '');
+    if (cache[key]) return cache[key];
+    const sl = p ? slots(p) : null;
+    const pal = S.p.map(c => c[0] === '#' ? hex(c) : hex(sl ? sl[c[0]][+c[1]] : '#FF00FF'));
+    const cv = document.createElement('canvas'); cv.width = 96; cv.height = 96;
+    const g = cv.getContext('2d'), im = g.createImageData(96, 96), a = im.data; let i = 0, n = '';
+    for (const ch of S.d) {
+      if (ch >= '0' && ch <= '9') { n += ch; continue; }
+      const k = n ? +n : 1; n = '';
+      if (ch === '.') { i += k; continue; }
+      const c = pal[CH.indexOf(ch)];
+      for (let j = 0; j < k; j++, i++) { a[i * 4] = c[0]; a[i * 4 + 1] = c[1]; a[i * 4 + 2] = c[2]; a[i * 4 + 3] = 255; }
+    }
+    g.putImageData(im, 0, 0); return (cache[key] = cv);
+  }
+  let CUR = null;
+  function blit(name, p) { const s = sprite(name, p); if (!s || !CUR) return; CUR.save(); CUR.setTransform(1, 0, 0, 1, 0, 0); CUR.drawImage(s, 0, 0); CUR.restore(); }
+  function fingers(list, skin) { if (!CUR) return; CUR.save(); CUR.setTransform(1, 0, 0, 1, 0, 0); const d = sh(skin, .72);
+    for (const [x, y, w, h] of list) { CUR.fillStyle = DK; CUR.fillRect(x - 1, y - 1, w + 2, h + 2); CUR.fillStyle = skin; CUR.fillRect(x, y, w, h); CUR.fillStyle = d; CUR.fillRect(x, y + h - 2, w, 1); }
+    CUR.restore(); }
+  // instruments: replace front/post/hands with the style-D versions (keys the page already uses stay the same)
+  for (const k in META) {
+    const m = META[k], old = BCSP.INST[k] || {};
+    BCSP.INST[k] = Object.assign({}, old, { kind: m.kind, hands: m.hands, under: m.under, over: m.over, elbow: m.elbow, back: undefined,
+      front(p) { blit(m.front, SKIN || p); },
+      post: (m.post || m.fingers) ? (p, skin) => { if (m.post) blit(m.post, SKIN || p); if (m.fingers) fingers(m.fingers, skin); } : undefined,
+      styleD: true });
+  }
+  BCSP.BG.bandroom = () => blit('bg_bandroom', null);
+  // new style-D stages (cosmetic unlocks, run K proposal; keys are NEW so no saved look changes): hall, field, glitch
+  BCSP.BG.hall = () => blit('bg_hall', null); BCSP.BG.field = () => blit('bg_field', null); BCSP.BG.glitch = () => blit('bg_glitch', null);
+  // instrument skins (cosmetic unlocks, run K proposal): L.instSkin overrides the tier colours of style-D instruments
+  const SK = BCSP.INST_SKINS = {
+    midnight: { b: '#3F5BD0', d: '#22307A', l: '#9DB2FF', k: '#FFC42E' },
+    coral:    { b: '#F06E5A', d: '#B8483A', l: '#FFB0A2', k: '#FFF6E4' },
+    chrome:   { b: '#D6DAE2', d: '#7E8494', l: '#FFFFFF', k: '#3A3D48' },
+    glitch:   { b: '#7A4FD0', d: '#3E2380', l: '#7BD88F', k: '#FF4FD8' } };
+  let SKIN = null;
+  BCSP.STYLE_D = Object.keys(META);
+  BCSP.UNLOCK_INST = { eguitar: { name: 'Electric guitar', pts: 1450 } };   // cosmetic, in-game points only (never money)
+  // 96 px canvas: same CSS size as today (every avatar canvas/img in Practice has a CSS width), twice the pixels
+  const orig = BCSP.draw;
+  BCSP.draw = function (ctx, L, t = 0) {
+    const cv = ctx.canvas;
+    if (cv.width === 48 && cv.height === 48) {
+      cv.width = 96; cv.height = 96;
+      if (cv.isConnected && !cv.style.width && Math.round(cv.getBoundingClientRect().width) === 96) cv.style.width = '48px';
+    }
+    if (cv.width !== 96) return orig(ctx, L, t);
+    CUR = ctx; SKIN = (L && L.instSkin && SK[L.instSkin]) || null; ctx.setTransform(2, 0, 0, 2, 0, 0); ctx.imageSmoothingEnabled = false;
+    try { orig(ctx, L, t); if (BCSP.EXTRA) BCSP.EXTRA(ctx, L, t); } finally { ctx.setTransform(1, 0, 0, 1, 0, 0); CUR = null; SKIN = null; }
+  };
+})();
+
+
 if (typeof module !== 'undefined') module.exports = BCSP;
 
 </script>
@@ -3853,11 +4140,11 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   const world = n => `${n.adj} ${n.inst} ${n.num}`;   /* World board format */
 
   /* ---------- unlock track (fixed order, earn-only) ---------- */
-  const INSTS = [["flute","Flute"],["piccolo","Piccolo"],["oboe","Oboe"],["clarinet","Clarinet"],["bassclarinet","Bass Clarinet"],["bassoon","Bassoon"],["altosax","Alto Sax"],["tenorsax","Tenor Sax"],["barisax","Bari Sax"],["trumpet","Trumpet"],["horn","Horn"],["trombone","Trombone"],["euphonium","Euphonium"],["tuba","Tuba"],["percussion","Snare Drum"],["bells","Bells"],["timpani","Timpani"],["violin","Violin"],["viola","Viola"],["cello","Cello"],["bass","String Bass"],["piano","Piano"],["guitar","Guitar"]];
+  const INSTS = [["flute","Flute"],["piccolo","Piccolo"],["oboe","Oboe"],["clarinet","Clarinet"],["bassclarinet","Bass Clarinet"],["bassoon","Bassoon"],["altosax","Alto Sax"],["tenorsax","Tenor Sax"],["barisax","Bari Sax"],["trumpet","Trumpet"],["horn","Horn"],["trombone","Trombone"],["euphonium","Euphonium"],["tuba","Tuba"],["percussion","Snare Drum"],["bells","Bells"],["timpani","Timpani"],["violin","Violin"],["viola","Viola"],["cello","Cello"],["bass","String Bass"],["piano","Piano"],["guitar","Guitar"],["eguitar","Electric Guitar"]];
   const TIERS = ["Student","Step-up","Pro","Legendary"];
   const TIER_NOTE = {brass:["Plain lacquer","Brighter lacquer","Gold lacquer, engraved bell","Gold, gems, sparkles"], silver:["Plain silver","Polished silver","Gold keys + lip plate","All gold, gems, sparkles"],
     wood:["Black plastic","Wood body","Wood + gold keys","Midnight + gold, gems, sparkles"], drum:["White shell","Blue shell","Coral shell, gold rims","Gold shell, gems, sparkles"]};
-  const TRACK = [[110,"head","headphones","Headphones"],[230,"tier",1,"Step-up instrument"],[350,"top","coral","Coral shirt"],[480,"face","shades","Shades"],[610,"bg","stage","Stage background"],
+  const TRACK = [[1450,"inst","eguitar","Electric guitar"],[110,"head","headphones","Headphones"],[230,"tier",1,"Step-up instrument"],[350,"top","coral","Coral shirt"],[480,"face","shades","Shades"],[610,"bg","stage","Stage background"],
     [740,"head","beanie","Beanie"],[870,"top","purple","Purple shirt"],[1000,"tier",2,"Pro instrument"],[1130,"head","bow","Bow"],[1260,"jacket",true,"Band jacket"],[1390,"bg","stadium","Stadium background"],
     [1520,"hair","blue","Arcade blue hair"],[1650,"back","cape","Cape"],[1780,"hair","coral","Coral hair"],[1910,"head","shako","Shako + plume"],[2040,"bg","arcade","Arcade background"],[2200,"tier",3,"Legendary instrument"]];
   const FREE = {top:["gold","blue","green"], hair:["brown","black","blonde","red"], bg:["bandroom","practice"]};
@@ -3867,7 +4154,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   const BADGES = [["first","First Note","Finish your first session",s => s.sessions >= 1],["hat","Hat Trick","3 sessions",s => s.sessions >= 3],
     ["rest","Rest Detective","Clear a Sneaky Rests game",s => s.clears.includes("rests")],["expert","Expert Ears","Clear an Expert game",s => s.clears.includes("expert")],
     ["daily","Daily Regular","Play 3 Bandcade Dailies",s => s.dailies >= 3],["ten","Ten Sessions","10 sessions",s => s.sessions >= 10]];
-  const unlocked = (pr, kind, val) => { if (kind === "skin" || kind === "style" || kind === "inst") return true; if (FREE[kind] && FREE[kind].includes(val)) return true;
+  const unlocked = (pr, kind, val) => { if (kind === "skin" || kind === "style" || (kind === "inst" && val !== "eguitar")) return true; if (FREE[kind] && FREE[kind].includes(val)) return true;
     if (kind === "tier" && val === 0) return true; if ((kind === "head" || kind === "face" || kind === "back") && !val) return true; if (kind === "jacket" && !val) return true;
     const t = TRACK.find(r => r[1] === kind && r[2] === val); return !!t && pr.pts >= t[0]; };
   const costOf = (kind, val) => (TRACK.find(r => r[1] === kind && r[2] === val) || [0])[0];
@@ -3964,7 +4251,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
         <div class="bl-row" style="margin-top:14px"><button class="bl-go bl-caps" id="blDone">LET'S GO</button></div>
         <p class="bl-dim bl-small">You start with a student instrument. Finish Practice games to upgrade it.</p></div></div></div>`;
       BCSP.draw($("blCv").getContext("2d"), ctx.look, 0);
-      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", ctx.look.inst === k); b.appendChild(cv({...ctx.look, inst: k, tier: 0})); b.append(n); b.onclick = () => { ctx.look.inst = k; render(); }; $("blIns").appendChild(b); });
+      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", ctx.look.inst === k); b.appendChild(cv({...ctx.look, inst: k, tier: 0})); let lk = false; try { lk = k === "eguitar" && !unlocked(typeof pr !== "undefined" ? pr : (typeof prog === "function" ? prog() : {}), "inst", "eguitar"); } catch(_){ lk = k === "eguitar"; } b.append(lk ? n + " · 1450 PTS" : n); if (lk){ b.disabled = true; b.style.opacity = ".55"; b.title = "Earn 1450 points to unlock (points only, never money)"; } b.onclick = () => { if (lk) return; ctx.look.inst = k; render(); }; $("blIns").appendChild(b); });
       swatches($("blSk"), BCSP.SKINS.map((c, i) => [i, c, "Skin tone " + (i + 1)]), ctx.look.skin, v => { ctx.look.skin = v; render(); });
       ["short","spiky","long","puffs","curly"].forEach(st => { const b = document.createElement("button"); b.textContent = st[0].toUpperCase() + st.slice(1); b.setAttribute("aria-pressed", ctx.look.hairStyle === st); if (ctx.look.hairStyle === st) b.className = "bl-go"; b.onclick = () => { ctx.look.hairStyle = st; render(); }; $("blHs").appendChild(b); });
       swatches($("blHc"), FREE.hair.map(h => [h, BCSP.HAIRS[h], h + " hair"]), ctx.look.hairCol, v => { ctx.look.hairCol = v; render(); });
@@ -4025,7 +4312,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     const pane = $("blPane"), set = (k, v) => { pr.look[k] = v; ctx.preview = null; save(); sync(); render(); };
     const tryLocked = (k, v, kind, val) => { ctx.preview = {[k]: v}; render(); toast(`${labelOf(kind, val)}: unlocks at ${costOf(kind, val)} pts. Earn it by playing.`); };
     if (tab === "look"){
-      pane.innerHTML = `<h3>Skin tone</h3><p class="bl-dim bl-small">Every skin tone is free, always.</p><div class="bl-row" id="blSk"></div><h3 class="bl-sec">Hair style</h3><div class="bl-row" id="blHs"></div><h3 class="bl-sec">Hair colour</h3><div class="bl-row" id="blHc"></div><h3 class="bl-sec">Shirt</h3><div class="bl-row" id="blTp"></div>`;
+      pane.innerHTML = `<h3>Skin tone</h3><p class="bl-dim bl-small">Every skin tone is free, always.</p><div class="bl-row" id="blSk"></div><h3 class="bl-sec">Hair style</h3><div class="bl-row" id="blHs"></div><h3 class="bl-sec">Hair color</h3><div class="bl-row" id="blHc"></div><h3 class="bl-sec">Shirt</h3><div class="bl-row" id="blTp"></div>`;
       swatches($("blSk"), BCSP.SKINS.map((c, i) => [i, c, "Skin tone " + (i + 1)]), pr.look.skin, v => set("skin", v));
       ["short","spiky","long","puffs","curly"].forEach(st => { const b = document.createElement("button"); b.textContent = st[0].toUpperCase() + st.slice(1); if (pr.look.hairStyle === st) b.className = "bl-go"; b.setAttribute("aria-pressed", pr.look.hairStyle === st); b.onclick = () => set("hairStyle", st); $("blHs").appendChild(b); });
       swatches($("blHc"), Object.entries(BCSP.HAIRS).map(([k, c]) => [k, c, k + " hair"]), pr.look.hairCol, (v, lk) => lk ? tryLocked("hairCol", v, "hair", v) : set("hairCol", v), v => unlocked(pr, "hair", v) ? "" : "locked");
@@ -4473,5 +4760,192 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 })();
 </script>
 <style>.endmorebtn.dot::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#F06E5A;margin-left:8px;vertical-align:middle}</style>
+<!-- practice d54 run K 6 Dec -->
+<script>
+/* ===== d54 run K 6 Dec: see the d54 style block. Every change wraps the existing functions; nothing is removed
+   (Level Marathon = the switch in Speed Run's sheet; the back-burner games sit under MORE). ===== */
+(function(){
+  const $$ = id => document.getElementById(id);
+  const ARW = '<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>';
+  const ARR = '<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>';
+  const XX = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>';
+  const E = s => (typeof esc === "function" ? esc(String(s)) : String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])));
+
+  /* ---------- (1) BACK top-left on every options / setup / menu screen (5 Dec 11:28pm note) ---------- */
+  const BACKS = {scrLv: () => menu(), scrProg: () => $$("progBack").click(), scrSync: () => $$("syncBack").click(), scrLb: () => $$("lbBack").click(),
+    scrBoard: () => { const b = $$("bBack"); b ? b.click() : menu(); }, scrMic: () => $$("micBack").click(), scrBuzz: () => { const j = $$("bzJoin"); if (j && !j.hidden) $$("bzBack").click(); else { const l = $$("bzLeave"); l ? l.click() : menu(); } }};
+  function backRow(fn, label){ const r = document.createElement("div"); r.className = "bk54row"; r.innerHTML = `<button type="button" class="bk54" aria-label="${E(label || "Back to the game select")}">${ARW}BACK</button>`; r.firstChild.onclick = fn; return r; }
+  function addBacks(){ Object.keys(BACKS).forEach(id => { const s = $$(id); if (!s || s.querySelector(".bk54row")) return; const r = backRow(() => BACKS[id]());
+    const hd = id === "scrLv" ? s.querySelector(".lvshead") : null; if (hd){ r.classList.add("inhd"); hd.insertBefore(r, hd.firstChild); } else s.insertBefore(r, s.firstChild); }); }
+  addBacks();
+  /* Scale Climb's setup screen is built on the fly: BACK on it too (not on the play screen, which has STOP) */
+  function climbBack(){ const s = $$("scrClimb"); if (!s || s.hidden || s.querySelector(".bk54row") || $$("scStop")) return; s.insertBefore(backRow(() => { s.hidden = true; menu(); }), s.firstChild); }
+  /* the player locker: its "Back to Practice" becomes the same BACK button */
+  function lockerBack(){ const b = $$("blClose"); if (b && !b.classList.contains("bk54")){ b.className = "bk54"; b.innerHTML = ARW + "BACK"; b.setAttribute("aria-label", "Back to Practice"); } }
+
+  /* ---------- (2) iOS loupe: no selection / callout / double-tap zoom anywhere in play ---------- */
+  const inter = t => t && t.closest && t.closest("button,a,input,select,textarea,label,[role=button]:not(#pad),[role=switch],[role=radio]");
+  function noLoupe(el, always){ if (!el || el._nl54) return; el._nl54 = 1;
+    el.addEventListener("touchstart", e => { if (inter(e.target)) return; if (!always && !(window.G && G.armed)) return; if (e.cancelable) e.preventDefault(); }, {passive: false});
+    el.addEventListener("touchend", e => { if (inter(e.target)) return; if (!always && !(window.G && G.armed)) return; if (e.cancelable) e.preventDefault(); }, {passive: false});
+    el.addEventListener("dblclick", e => e.preventDefault()); el.addEventListener("contextmenu", e => e.preventDefault()); }
+  noLoupe($$("pad"), true); ["musicWrap", "player", "count"].forEach(id => noLoupe($$(id), false));
+  document.querySelectorAll("#scrGame .banner").forEach(b => noLoupe(b, true));
+  document.addEventListener("selectionchange", () => { if (!document.documentElement.classList.contains("play54")) return; const s = getSelection(); if (s && s.rangeCount && !s.isCollapsed) s.removeAllRanges(); });
+
+  /* ---------- show(): play class, BACK rows, end-screen centring ---------- */
+  const _show = show;
+  window.show = show = function(id){ const r = _show.apply(this, arguments);
+    document.documentElement.classList.toggle("play54", id === "scrGame");
+    try { addBacks(); } catch(_){}
+    if (id !== "scrMenu") sheetClose(true);
+    if (id === "scrEnd") requestAnimationFrame(endFit);
+    return r; };
+
+  /* ---------- (3) GAME SELECT: grid + bottom sheet (6 Dec review gs = A + note) ---------- */
+  const MAIN = ["speed", "copy", "sdTile"], MORE = ["right", "count", "scTile", "toBuzz"];
+  let moreOpen = false, cur = null, mar = false;
+  try { mar = localStorage.getItem("bcMar54") === "1"; } catch(_){}
+  const key = t => t.dataset.g || t.id;
+  function lvOf(g){ try { return g === "daily" ? dailyLv() : lvDefault(g); } catch(_){ return null; } }
+  function statsOf(g, v){ const b = (P.best && P.best[`${g}|${v}`]) || {}; return {today: b.day === dayKey() ? b.dayS || 0 : 0, week: b.week === weekKey() ? b.weekS || 0 : 0, all: b.allS || 0}; }
+  const PV = {speed: "pv54_speed.webm", copy: "pv54_copy.webm", daily: "pv54_daily.webm", marathon: "pv54_speed.webm", sdTile: "staff-defender/preview.webm"};
+  function gsize(){ const T = $$("tiles"); if (!T || !T.classList.contains("roster")) return; T.classList.add("gs54");
+    const slots = [...T.querySelectorAll(":scope > .rslot")];
+    const order = ["daily", ...MAIN];
+    const byK = {}; slots.forEach(t => byK[key(t)] = t);
+    const first = T.firstElementChild;
+    order.forEach(k => { if (byK[k]) T.appendChild(byK[k]); });
+    let mt = $$("more54"); if (!mt){ mt = document.createElement("button"); mt.type = "button"; mt.id = "more54"; mt.className = "more54t"; }
+    T.appendChild(mt);
+    slots.forEach(t => { const k = key(t); if (order.includes(k)) return; t.classList.toggle("gsx54", k !== "marathon"); if (k !== "marathon") T.appendChild(t); });
+    const nMore = slots.filter(t => !order.includes(key(t)) && key(t) !== "marathon").length;
+    mt.innerHTML = moreOpen ? `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>LESS` : `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>MORE<small style="font-size:8px;color:#B9B3C9">${nMore} GAMES</small>`;
+    mt.setAttribute("aria-expanded", String(moreOpen)); T.classList.toggle("more54", moreOpen);
+    mt.onclick = () => { moreOpen = !moreOpen; gsize(); };
+    [...T.querySelectorAll(":scope > .rslot")].forEach(t => { if (t._gs54 === t.onclick) return; const rh = t.onclick;
+      t.onclick = e => { if (t.dataset.rgo === "1") return rh ? rh.call(t, e) : undefined; if (e) e.preventDefault(); if (typeof tapOk === "function" && !tapOk()) return; sheetOpen(t); };
+      t._gs54 = t.onclick; t.classList.remove("on"); });
+    const dt = byK.daily; if (dt){ const it = dt.querySelector("i"), v = lvOf("daily"); if (it && v != null && SUBS[v]) it.textContent = `TODAY · LEVEL ${SUBS[v].id}`; }
+    const cont = $$("contTile"); if (cont && cont.parentNode === T) T.insertBefore(cont, T.firstChild);
+    const asg = $$("doAssigned"); if (asg && asg.parentNode === T) T.insertBefore(asg, T.firstChild); }
+  function launch(t){ t.dataset.rgo = "1"; if (t.tagName === "A"){ location.href = t.href; return; } t.click(); }
+  function startNow(g){ sheetClose(); const gg = g === "speed" && mar && GAMES.marathon ? "marathon" : g; if (!GAMES[gg]) return; lvScreen(gg); lvsPlay(); }
+  function setupNow(g){ sheetClose(); const gg = g === "speed" && mar && GAMES.marathon ? "marathon" : g; lvScreen(gg); }
+  function sheet(){ let s = $$("gs54"); if (s) return s; s = document.createElement("div"); s.id = "gs54"; s.hidden = true; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true");
+    s.innerHTML = `<div class="gsh" id="gs54h"><div class="gsgrab" aria-hidden="true"></div><button type="button" class="gsx" id="gs54x" aria-label="Close">${XX}</button><div id="gs54b"></div></div>`;
+    document.body.appendChild(s);
+    s.addEventListener("click", e => { if (e.target === s) sheetClose(); });
+    $$("gs54x").onclick = () => sheetClose();
+    s.addEventListener("keydown", e => { if (e.key === "Escape") sheetClose(); });
+    /* swipe down to close (from anywhere on the sheet that is not a button) */
+    const h = $$("gs54h"); let y0 = null, dy = 0;
+    h.addEventListener("pointerdown", e => { if (inter(e.target) || e.target.closest("video")) return; y0 = e.clientY; dy = 0; try { h.setPointerCapture(e.pointerId); } catch(_){} });
+    h.addEventListener("pointermove", e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); h.style.transition = "none"; h.style.transform = `translateY(${dy}px)`; });
+    const up = () => { if (y0 == null) return; h.style.transition = ""; y0 = null; if (dy > 70) sheetClose(); else h.style.transform = ""; };
+    h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+    return s; }
+  function sheetOpen(t){ const s = sheet(), b = $$("gs54b"), k = key(t), g = t.dataset.g, isG = g && GAMES[g]; cur = t;
+    const bt = t.querySelector("b"), sp = t.querySelector("span"), it = t.querySelector("i");
+    const icon = bt && bt.querySelector("svg") ? bt.querySelector("svg").outerHTML : "", name = bt ? bt.textContent.trim() : k;
+    let body = `<div class="gshd">${icon}<div><h2>${E(name)}</h2><p>${E(sp ? sp.textContent.trim() : "")}</p></div></div>`;
+    const v = isG ? lvOf(g) : null, pvSrc = PV[k];
+    let pvFig = ""; try { if (isG && v != null) pvFig = g === "daily" ? lvFig(v, null, dailyLine(v, dayKey())) : lvFig(v); } catch(_){}
+    body += `<div class="gspv" id="gs54pv"><small>${pvSrc ? "HOW IT PLAYS" : "WHAT YOU PLAY"}</small>${pvSrc ? `<video muted loop playsinline autoplay preload="metadata" aria-label="${E(name)}: a few seconds of real play" src="${pvSrc}"></video>` : pvFig}</div>`;
+    if (isG){ const st = statsOf(g, v), S = SUBS[v];
+      body += `<div class="gsst"><div><small>LAST LEVEL</small><b>${E(S ? S.id : "-")}</b></div><div><small>TODAY</small><b>${st.today}</b></div><div><small>THIS WEEK</small><b>${st.week}</b></div><div><small>YOUR BEST</small><b>${st.all}</b></div></div>`;
+      if (g === "speed" && GAMES.marathon) body += `<button type="button" class="gsmar" id="gs54mar" role="switch" aria-checked="${mar}"><span><b>LEVEL MARATHON</b><i>Speed Run that climbs: clear a line, the next level comes in.</i></span><span class="sw54" aria-hidden="true"></span></button>`;
+      body += `<div class="gsgo"><button type="button" class="btn" id="gs54go">START</button><button type="button" class="btn alt" id="gs54set">SETUP</button></div>`;
+      body += `<button type="button" class="gswb" id="gs54w">World board</button>`; }
+    else { if (it) body += `<p class="note" style="margin:0;text-align:center">${E(it.textContent.trim())}</p>`; body += `<div class="gsgo one"><button type="button" class="btn" id="gs54go">START</button></div>`; }
+    b.innerHTML = body;
+    const vid = b.querySelector("video"); if (vid){ vid.addEventListener("error", () => { const pv = $$("gs54pv"); if (pv) pv.innerHTML = `<small>WHAT YOU PLAY</small>${pvFig}`; }); try { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch(_){} }
+    $$("gs54go").onclick = () => { if (isG) startNow(g); else { sheetClose(); launch(t); } };
+    if ($$("gs54set")) $$("gs54set").onclick = () => setupNow(g);
+    if ($$("gs54w")) $$("gs54w").onclick = () => { sheetClose(); const w = $$("toWorld"); if (w) w.click(); };
+    const m = $$("gs54mar"); if (m) m.onclick = () => { mar = !mar; try { localStorage.setItem("bcMar54", mar ? "1" : "0"); } catch(_){} m.setAttribute("aria-checked", String(mar)); };
+    s.hidden = false; s.classList.remove("in"); void s.offsetWidth; s.classList.add("in"); $$("gs54h").style.transform = "";
+    setTimeout(() => { try { $$("gs54go").focus({preventScroll: true}); } catch(_){} }, 50); }
+  function sheetClose(quiet){ const s = $$("gs54"); if (!s || s.hidden) return; s.hidden = true; const v = s.querySelector("video"); if (v) try { v.pause(); } catch(_){} if (!quiet && cur) try { cur.focus({preventScroll: true}); } catch(_){} }
+  window.__GS54 = {open: sheetOpen, close: sheetClose};
+
+  const _menu = menu;
+  window.menu = menu = function(){ const r = _menu.apply(this, arguments); try { gsize(); } catch(e){ console.warn("gs54", e); } try { addBacks(); } catch(_){} return r; };
+
+  /* ---------- (4) DIFFICULTY: one stepper through every difficulty (6 Dec review: B, nothing lost) ---------- */
+  const ORD = ["normal", "hard", "rests", "expert"];
+  const NAME = {normal: "NORMAL", hard: "HARD", rests: "HARD + EXTRA RESTS", expert: "EXPERT"};
+  function stepper(){ const st = LVS.st, row = $$("lvsDfRow"); if (!st || !row || st.g === "daily") return; row.classList.add("st54on");
+    let box = $$("st54"); if (!box){ box = document.createElement("div"); box.id = "st54"; row.appendChild(box); }
+    const i = ORD.indexOf(st.df), d = DIFF[st.df] || DIFF.normal, er = st.df === "rests", erOk = st.df === "hard" || st.df === "rests";
+    const counting = st.df === "normal", hear = st.df === "normal", mem = st.df === "expert";
+    box.innerHTML = `<div class="st54"><button type="button" class="st54b" id="st54m" aria-label="Easier" ${i <= 0 ? "disabled" : ""}>${ARW}</button>
+      <div class="st54v" aria-live="polite"><b class="${st.df === "rests" ? "lng" : ""}">${NAME[st.df] || E(dS(st.df)).toUpperCase()}</b><small>POINTS ×${d.x} · ${i + 1} OF ${ORD.length}</small><span class="st54dots" aria-hidden="true">${ORD.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</span></div>
+      <button type="button" class="st54b" id="st54p" aria-label="Harder" ${i >= ORD.length - 1 ? "disabled" : ""}>${ARR}</button></div>
+      <p class="st54s${mem ? " warn" : ""}">${E(d.d)}</p>
+      <div class="st54t"><span class="ch ${counting ? "on" : "off"}">COUNTING</span><span class="ch ${hear ? "on" : "off"}">HEAR IT FIRST</span>${mem ? `<span class="ch on" style="background:#F06E5A;border-color:#F06E5A">MEMORY MODE</span>` : ""}
+      <button type="button" class="ers" id="st54r" role="switch" aria-checked="${er}" aria-disabled="${!erOk}" title="${erOk ? "Fewer notes, more rests: count every rest" : "Extra rests go with Hard"}"><span>EXTRA RESTS</span><span class="sw54" aria-hidden="true"></span></button></div>`;
+    const set = df => { st.df = df; lvsDraw(); if (df === "expert") flashWarn("EXPERT = MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); };
+    $$("st54m").onclick = () => { if (i > 0) set(ORD[i - 1]); };
+    $$("st54p").onclick = () => { if (i < ORD.length - 1) set(ORD[i + 1]); };
+    $$("st54r").onclick = () => { if (!erOk) return; set(er ? "hard" : "rests"); };
+    const pb = $$("lvsPlay"); if (pb) pb.classList.toggle("lng54", pb.textContent.trim().length > 12); }
+  const _draw = lvsDraw;
+  window.lvsDraw = lvsDraw = function(){ const r = _draw.apply(this, arguments); try { stepper(); } catch(e){ console.warn("st54", e); } return r; };
+
+  /* ---------- (5) LEVEL UP = the big moment + CUSTOMIZE (rays to the screen edge, bordered avatar square) ---------- */
+  function avSrc(){ const im = document.querySelector("#bcpCard img.bcp-av"); return im ? im.src : ""; }
+  window.rankBanner = rankBanner = function(name){ let o = $$("lu54");
+    if (!o){ o = document.createElement("div"); o.id = "lu54"; o.hidden = true; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Rank up"); document.body.appendChild(o); }
+    let nx = ""; try { nx = rankNextLine(rankNow()); } catch(_){}
+    const src = avSrc();
+    o.innerHTML = `<div class="glow"></div><div class="rays"></div><div class="lub"><span class="lutag">RANK UP</span>
+      <div class="luav">${src ? `<img alt="Your player" src="${src}">` : ""}</div><h2>${E(String(name).toUpperCase())}</h2>
+      ${nx ? `<p class="lunx">${E(nx)}</p>` : ""}
+      <div class="lubt"><button type="button" class="btn" id="lu54c">CUSTOMIZE</button><button type="button" class="btn alt" id="lu54k">CONTINUE</button></div>
+      <p class="lufree">New looks use in-game points only. Nothing costs real money, ever. What you earn stays yours.</p></div>`;
+    o.hidden = false; try { jingle("win"); } catch(_){}
+    $$("lu54k").onclick = () => { o.hidden = true; };
+    $$("lu54c").onclick = () => { o.hidden = true; const b = $$("bcpOpen"); if (b) b.click(); };
+    o.onkeydown = e => { if (e.key === "Escape") o.hidden = true; };
+    setTimeout(() => { try { $$("lu54k").focus({preventScroll: true}); } catch(_){} }, 60); };
+
+  /* ---------- (6) END SCREENS: centered; class code + board only when the player has a class ---------- */
+  function endFit(){ const s = $$("scrEnd"); if (!s || s.hidden) return; s.classList.add("end54"); s.style.minHeight = "";
+    const top = s.getBoundingClientRect().top + scrollY, cs = getComputedStyle(s), mb = parseFloat(cs.marginBottom) || 0;
+    const room = innerHeight - top - mb - 12; if (room <= 200) return; s.style.minHeight = room + "px";
+    const over = document.documentElement.scrollHeight - innerHeight; if (over > 0){ const r2 = room - over - 1; if (r2 > s.scrollHeight - 2 && r2 > 200) s.style.minHeight = r2 + "px"; else s.style.minHeight = ""; } }
+  const _end = endGame;
+  window.endGame = endGame = function(){ const r = _end.apply(this, arguments);
+    try { const has = !!(P.cls && P.cls.length >= 4), more = $$("endMore"), main = document.querySelector("#scrEnd .endmain");
+      let c = $$("endCls54"); if (!c){ c = document.createElement("div"); c.id = "endCls54"; main.parentNode.insertBefore(c, main.nextSibling); }
+      const cb = $$("codeBox"), cl = $$("endCls");
+      if (has){ c.appendChild(cb); c.appendChild(cl); c.hidden = false; cl.hidden = false; }
+      else { if (cb.parentNode !== more) more.appendChild(cb); if (cl.parentNode !== more) more.appendChild(cl); cb.hidden = true; cl.hidden = true; c.hidden = true; }
+    } catch(e){ console.warn("end54", e); }
+    requestAnimationFrame(endFit); return r; };
+  addEventListener("resize", () => requestAnimationFrame(endFit));
+
+  /* ---------- (7) Copycat: tag the game screen so phones can drop the level-chip row ---------- */
+  const _start = startGame;
+  window.startGame = startGame = function(g){ const r = _start.apply(this, arguments); try { $$("scrGame").dataset.g54 = game || g; } catch(_){} return r; };
+
+  /* ---------- (8) LOOK page: compact layout flag + keep each option row's scroll place when the player redraws ---------- */
+  const pos = {};
+  function lookFlag(){ const L = $$("bcpL"), app = $$("blApp"); if (!L || !app) return; L.classList.toggle("lk54", !!app.querySelector(".bl-locker")); lockerBack();
+    app.querySelectorAll(".bl-row[id],.bl-grid[id],.bl-tiers[id]").forEach(r => { if (pos[r.id] != null) r.scrollLeft = pos[r.id];
+      else { const on = r.querySelector('[aria-pressed="true"],.on,.bl-go'); if (on) r.scrollLeft = Math.max(0, on.offsetLeft - r.offsetLeft - 40); } });
+    const t = app.querySelector(".bl-tabs"), on = t && t.querySelector('[aria-selected="true"]'); if (t && on && pos.__tabs != null) t.scrollLeft = pos.__tabs; }
+  document.addEventListener("scroll", e => { const r = e.target; if (!r || !r.closest || !r.closest("#blApp")) return; if (r.id) pos[r.id] = r.scrollLeft; if (r.classList && r.classList.contains("bl-tabs")) pos.__tabs = r.scrollLeft; }, true);
+  const mo = new MutationObserver(() => { lookFlag(); climbBack(); });
+  function watch(){ mo.observe(document.body, {childList: true, subtree: false}); const app = $$("blApp"); if (app && !app._lk54){ app._lk54 = 1; mo.observe(app, {childList: true, subtree: true}); }
+    const sc = $$("scrClimb"); if (sc && !sc._bk54){ sc._bk54 = 1; mo.observe(sc, {childList: true, attributes: true, attributeFilter: ["hidden"]}); } }
+  new MutationObserver(watch).observe(document.body, {childList: true}); watch(); lookFlag();
+
+  /* first paint: the menu may already be on screen */
+  try { if (!$$("scrMenu").hidden) gsize(); } catch(_){}
+})();
+
+</script>
 </body>
 </html>
