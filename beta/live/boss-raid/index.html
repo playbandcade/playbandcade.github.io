@@ -583,7 +583,7 @@ const ATTACKS = {trap:{n:"TEMPO TRAP", d:"8 BPM FASTER"}, black:{n:"BLACKOUT", d
 const HPMAX = 10;
 const B = {level:0, bpm:null, style:"arcade", sections:[], hp:HPMAX, hearts:3, shield:0, streak:0, round:0, turn:0, att:[], line:null, shown:null, running:false, judging:false, stats:{}};
 try { Object.assign(B, JSON.parse(localStorage.getItem("bc_bossraid") || "{}"), {hp:HPMAX, hearts:3, shield:0, streak:0, round:0, turn:0, running:false, judging:false, stats:{}}); } catch(e){}
-const saveB = () => { try { localStorage.setItem("bc_bossraid", JSON.stringify({level:B.level, bpm:B.bpm, style:B.style, sections:B.sections})); } catch(e){} };
+const saveB = () => { try { localStorage.setItem("bc_bossraid", JSON.stringify({level:B.level, bpm:B.bpm, style:B.style, sections:B.sections, secRaw:B.secRaw})); } catch(e){} };
 const L = () => LEVELS[B.level], tempo = () => (B.bpm || L().bpm) + (B.att.includes("trap") ? 8 : 0);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -594,11 +594,13 @@ function drawSetup(){
   $("#lvPics").innerHTML = LEVELS.map((l, i) => `<button class="lvp${i === B.level ? " on" : ""}" data-i="${i}" aria-pressed="${i === B.level}" aria-label="Level ${i + 1}: ${l.name}"><span class="num">${i + 1}</span><span class="pic">${BCN.svg([l.lines[0][0]], {ts:l.ts, sp:9, counts:false, color:"#181A22"})}</span></button>`).join("");
   $("#lvPics").querySelectorAll(".pic svg").forEach(s => { s.removeAttribute("width"); s.removeAttribute("height"); });
   $("#lvPics").querySelectorAll(".lvp").forEach(b => b.onclick = () => { B.level = +b.dataset.i; B.bpm = null; saveB(); drawSetup(); });
-  $("#sBpm").textContent = B.bpm || L().bpm; $("#secs").value = B.sections.join("\n"); }
+  $("#sBpm").textContent = B.bpm || L().bpm; const tx = $("#secs"); if (!tx.dataset.init){ tx.dataset.init = 1; tx.value = typeof B.secRaw === "string" ? B.secRaw : B.sections.join("\n"); } }   /* d50: written once, never overwritten by a setting change */
 $("#bpmDn").onclick = () => { B.bpm = Math.max(50, (B.bpm || L().bpm) - 4); saveB(); drawSetup(); };
 $("#bpmUp").onclick = () => { B.bpm = Math.min(180, (B.bpm || L().bpm) + 4); saveB(); drawSetup(); };
 $("#style").onchange = e => { B.style = e.target.value; saveB(); };
-$("#go").onclick = () => { B.sections = $("#secs").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 8); saveB(); BCA.unlock(); startRaid(); };
+const readSecs = () => { B.secRaw = $("#secs").value; B.sections = B.secRaw.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 8); };
+$("#secs").addEventListener("input", () => { readSecs(); saveB(); });   /* d50 */
+$("#go").onclick = () => { readSecs(); saveB(); BCA.unlock(); startRaid(); };
 
 /* ---------- the raid ---------- */
 function startRaid(){ Object.assign(B, {hp:HPMAX, hearts:3, shield:0, streak:0, round:0, turn:0, att:[], running:true, stats:{}});
