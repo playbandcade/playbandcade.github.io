@@ -304,6 +304,18 @@ body.shake .scr:not(.hide){animation:shake .32s linear}
 }
 </style>
 
+<style>/* d49 (row 152): TAP THE RHYTHM = the bar you are on BIG, the one before and the next one small */
+.rbars{display:none;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);gap:8px;align-items:center;background:var(--cream);color:var(--ink);border-radius:14px;padding:6px 8px;transition:background .12s}
+#prac.rhy .rbars{display:grid}#prac.rhy .tapline{display:none}
+.rbars .rb{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}.rbars .rb svg{width:100%;display:block}
+.rbars .rb.cur svg{height:clamp(84px,17vh,170px)}.rbars .rb.prev svg,.rbars .rb.next svg{height:clamp(30px,6vh,58px)}
+.rbars .rb.prev,.rbars .rb.next{opacity:.5}.rbars .rb small{font:9px PS2,monospace;letter-spacing:.1em;color:#8b8170}.rbars .rb.cur small{color:var(--ink)}
+.rbars .rb.empty{visibility:hidden}
+body.bo .rbars{background:#101218;color:#C9C1AE}
+#prac.rhy .pad{flex:0 1 auto;height:clamp(96px,19vh,190px);min-height:0}@media (max-height:700px){#prac.rhy .pad{height:76px}#prac.rhy .pad b{font-size:30px}#prac:has(#pIdle:not(.hide)) .pad{display:none}}
+#pGo.pbig{font-size:clamp(22px,4.4vh,36px)!important;padding:10px 24px!important;width:auto!important;max-width:92vw;white-space:nowrap;box-shadow:0 5px 0 #8a5a00!important}
+@media (max-height:700px){#start h1{font-size:46px!important}.mode{padding:7px 14px!important}.mode p{display:none}.mode b{font-size:22px!important}#start .steps{gap:6px}#start .tag{margin:2px 0}}
+</style>
 <!-- ================= START ================= -->
 <section id="start" class="scr">
   <a class="back" href="../">&lsaquo; BANDCADE LIVE</a>
@@ -378,6 +390,7 @@ body.shake .scr:not(.hide){animation:shake .32s linear}
     <button class="btn" id="pStop" style="font-size:9px;padding:8px">MENU</button>
   </div>
   <div class="tapline"><div class="lbl"><span id="pTapLbl">TAP THE BEAT</span><br><span id="pBpm">96</span> BPM</div><div class="nt" id="pNt"></div></div>
+  <div class="rbars" id="pRb" aria-live="off"><div class="rb prev"><small>BEFORE</small><div class="rs"></div></div><div class="rb cur"><small>NOW</small><div class="rs"></div></div><div class="rb next"><small>NEXT</small><div class="rs"></div></div></div>
   <div class="pdots" id="pDots"></div>
   <div class="pban" id="pBan"><div class="big lil" id="pBig">TAP THE BEAT</div><div class="sub" id="pSub">KEEP TAPPING IN THE SILENCE</div></div>
   <div class="res" id="pRes"></div>
@@ -1155,10 +1168,18 @@ function tapAt(audioT){                       /* exact audio time of a tap (used
   clearTimeout(PR.padT); PR.padT = setTimeout(() => pad.classList.remove("hit", "good", "ok", "off"), 90);
 }
 /* ---------- practice visuals ---------- */
-function pTapline(){ $("#pTapLbl").textContent = PR.rhythm ? "TAP THE RHYTHM" : "TAP THE BEAT"; $("#pNt").innerHTML = BCN.svg(PR.rhythm ? (PR.line || rhyLine()) : [TAPLINE[PR.ts]], {ts:PR.ts, sp:12, counts:true, color:document.body.classList.contains("bo") ? "#8F8878" : "#181A22", restCountColor:"#8b8170"}); fitSvg($("#pNt"));
+function pTapline(){ $("#prac").classList.toggle("rhy", !!PR.rhythm); if (PR.rhythm) pRbars(PR.curBar || 1); $("#pTapLbl").textContent = PR.rhythm ? "TAP THE RHYTHM" : "TAP THE BEAT"; $("#pNt").innerHTML = BCN.svg(PR.rhythm ? (PR.line || rhyLine()) : [TAPLINE[PR.ts]], {ts:PR.ts, sp:12, counts:true, color:document.body.classList.contains("bo") ? "#8F8878" : "#181A22", restCountColor:"#8b8170"}); fitSvg($("#pNt"));
   const M = meter(PR.ts); $("#pDots").innerHTML = Array.from({length:M.beats}, () => "<i></i>").join(""); }
 function pBan(big, sub, color){ $("#pBig").textContent = big; $("#pBig").style.color = color || ""; $("#pSub").textContent = sub || ""; }
-function pBeat(j, K, b){ document.querySelectorAll("#pDots i").forEach((d, k) => d.classList.toggle("on", k === j));
+/* d49: bar strip for TAP THE RHYTHM (bar 0 = count-in shows bar 1 as NOW) */
+function pRbars(b){ if (!PR.rhythm) return; const ln = PR.line || rhyLine(), n = ln.length, cur = Math.max(1, b), col = document.body.classList.contains("bo") ? "#8F8878" : "#181A22";
+  PR.curBar = cur; const sv = (bar, sp, bw) => { const h = document.createElement("div"); h.innerHTML = BCN.svg([bar], {ts:PR.ts, sp, beatW:bw || (PR.ts === "6/8" ? 7 : 5.2), counts:true, showTS:false, color:col, restCountColor:"#8b8170"}); fitSvg(h); return h.innerHTML; };
+  const slots = $("#pRb").querySelectorAll(".rb");
+  slots[1].querySelector(".rs").innerHTML = sv(rhyBar(cur), 22, 5.2); slots[1].querySelector("small").textContent = `NOW · ${baseBpm()} BPM`;
+  const many = n > 1; slots[0].classList.toggle("empty", !many || cur <= 1); slots[2].classList.toggle("empty", !many);
+  slots[0].querySelector(".rs").innerHTML = many && cur > 1 ? sv(rhyBar(cur - 1), 12) : "";
+  slots[2].querySelector(".rs").innerHTML = many ? sv(rhyBar(cur + 1), 12) : ""; }
+function pBeat(j, K, b){ if (j === 0 && PR.rhythm) pRbars(b); document.querySelectorAll("#pDots i").forEach((d, k) => d.classList.toggle("on", k === j));
   const nm = k => String(PR.ts === "6/8" ? k * 3 + 1 : k + 1);      /* 6/8 counted in six: the beats are 1 and 4 */
   if (K.k === "count") pBan(nm(j), "COUNT-IN - START TAPPING ON THE NEXT 1", "#FFC42E");
   if (K.warn) pBan(K.trap ? "TEMPO TRAP!" : `DROP-OUT NEXT BAR`, (K.trap ? "SAME TEMPO - " : "") + Array.from({length:meter(PR.ts).beats}, (_, k) => k <= j ? nm(k) : "-").join("  "), K.trap ? "#F06E5A" : "#FFC42E"); }
