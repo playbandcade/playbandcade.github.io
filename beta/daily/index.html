@@ -212,13 +212,13 @@ function weekInfo(){const h=(S&&S.hist)||{},wk=new Set(Object.keys(h).map(monOf)
 function cardFile(){return new Promise((ok,bad)=>{try{const r=S.res||[],n=r.filter(x=>x).length,w=weekInfo(),c=document.createElement("canvas");c.width=c.height=1080;const g=c.getContext("2d");g.imageSmoothingEnabled=false;
  g.fillStyle="#181A22";g.fillRect(0,0,1080,1080);g.fillStyle="rgba(255,255,255,.03)";for(let y=0;y<1080;y+=6)g.fillRect(0,y,1080,2);
  const T=(t,x,y,px,col,f)=>{g.font=px+"px "+(f||"Pixel");g.fillStyle=col;g.textAlign="center";g.fillText(t,x,y)};
- T("BANDCADE",540,150,64,"#FFC42E");T("DAILY #"+day,540,240,52,"#FFF6E4");
+ T("BANDCADE",540,150,64,"#FFC42E");T("DAILY "+DL,540,240,52,"#FFF6E4");
  const box=(x,y,s,fill,edge)=>{g.fillStyle=edge;g.fillRect(x,y,s,s);g.fillStyle=fill;g.fillRect(x+12,y+12,s-24,s-24);g.fillStyle="rgba(255,255,255,.35)";g.fillRect(x+12,y+12,s-24,12)};
  r.forEach((v,i)=>box(150+i*270,330,240,v?"#54CA70":"#F06E5A",v?"#2E7A45":"#9A3A2E"));
  T(n+"/3",540,690,96,"#FFF6E4");
  const H=(S.hist||{}),mon=new Date(monOf(todayKey())+"T12:00:00");for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(d.getDate()+i);const v=H[dk(d)];g.fillStyle=v!=null?(v===3?"#FFC42E":"#54CA70"):"#2A2D3A";g.fillRect(232+i*90,760,66,66);T("MTWTFSS"[i],265+i*90,870,26,"#8C92AA")}
  T(w.streak>0?"WEEK STREAK "+w.streak:"",540,950,40,"#FFC42E");T("WHO PLAYED IT RIGHT?  tinyurl.com/bandcadedaily",540,1030,24,"#8C92AA","Fredoka");
- c.toBlob(b=>b?ok(new File([b],"bandcade-daily-"+day+".png",{type:"image/png"})):bad(new Error("no blob")),"image/png")}catch(e){bad(e)}})}
+ c.toBlob(b=>b?ok(new File([b],"bandcade-daily-"+key+".png",{type:"image/png"})):bad(new Error("no blob")),"image/png")}catch(e){bad(e)}})}
 /* anonymous counter (same RPC + rules as the site; see patch header) */
 const USE=(()=>{const SBU="https://nhcawhfoemijwkzepdpc.supabase.co/rest/v1/rpc/bandcade_usage",KEY="sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz",VER="dweb-b1",PATH="beta";let off=false;
  try{if(location.hash==="#nocount"){localStorage.setItem("bandcade-nocount","1");history.replaceState(null,"",location.pathname+location.search)}
@@ -389,12 +389,20 @@ function sticking(ev){const fr=x=>x-Math.floor(x+1e-6),near=(a,b)=>Math.abs(a-b)
 
 /* ---------- confetti ---------- */
 function confetti(ok){if(!ok||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const st=$("stage"),c=document.createElement("canvas");c.width=st.clientWidth*2;c.height=st.clientHeight*2;c.style.cssText="position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none";st.appendChild(c);const x=c.getContext("2d"),cols=["#FFC42E","#F06E5A","#54CA70","#6D9BF0","#FFF6E4"],P=[];for(let i=0;i<90;i++)P.push({x:c.width*(.2+.6*Math.random()),y:-10-Math.random()*c.height*.3,vx:(Math.random()-.5)*6,vy:2+Math.random()*5,r:Math.random()*6,s:5+Math.random()*7,c:cols[i%5]});let f=0;(function go(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.r+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<110)requestAnimationFrame(go);else c.remove()})()}
+/* d44: label = the 9pm video's number for this date (D7-3, 6 Dec) */
+function vidLabel(k){const p=k.split("-").map(Number),U=(y,m,d)=>Date.UTC(y,m-1,d),t=U(p[0],p[1],p[2]),DAY=864e5;
+ const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],dt=MON[p[1]-1]+" "+p[2];
+ if(t<U(2026,11,28)||t===U(2026,11,29))return dt;
+ if(t===U(2026,11,28))return "#5";
+ if(t<=U(2026,12,6))return "#"+(6+Math.round((t-U(2026,11,30))/DAY));
+ const w=new Date(t).getUTCDay();if(w===2||w===4)return "PLAY-ALONG";
+ let n=13;for(let x=U(2026,12,7);x<t;x+=DAY){const v=new Date(x).getUTCDay();if(v!==2&&v!==4)n++}return "#"+n}
 /* ---------- game ---------- */
-let S=load(),day=dayNum(),key=todayKey(),practice=false,seedStr=key,ri=0,round=null,res=[],playing=false,heard=false,anim=null,partGeo=null;
+let S=load(),day=dayNum(),key=todayKey(),DL=vidLabel(key),practice=false,seedStr=key,ri=0,round=null,res=[],playing=false,heard=false,anim=null,partGeo=null;
 function hud(){
  const inGame=!$("game").classList.contains("hide")&&round;
  if(inGame){$("hudL").textContent="ROUND "+(ri+1)+"/3";$("hud").innerHTML='<span class="'+(round.lv===3?"hot":"")+'">'+round.bpm+' BPM</span>';return}
- $("hudL").innerHTML=PROJ?'CLASS<br>MODE':practice?'PRACTICE':'DAILY<br><b>#'+day+'</b>';
+ $("hudL").innerHTML=PROJ?'CLASS<br>MODE':practice?'PRACTICE':'DAILY<br><b>'+DL+'</b>';
  $("hud").innerHTML=PROJ||practice?'':'WEEK STREAK<br><b>'+weekInfo().streak+'</b>'}
 function buildPlayers(){
  const P=$("players");P.innerHTML="";
@@ -408,7 +416,7 @@ function setDots(){const D=$("dots");D.innerHTML="";for(let i=0;i<3;i++){const d
 function startRound(){
  round=makeRound(seedStr,ri);heard=false;
  const tp=$("tagpill");tp.textContent=practice?"PRACTICE":round.lv===3?"HARD MODE":round.name;tp.className="tagpill "+(round.lv===1?"easy":round.lv===2?"med":"");
- $("gtitle").textContent=practice?"practice round.":"bandcade daily #"+day+".";$("plabel").textContent="";$("plabel").className="plabel";
+ $("gtitle").textContent=practice?"practice round.":"bandcade daily "+DL.toLowerCase()+".";$("plabel").textContent="";$("plabel").className="plabel";
  partGeo=drawBar($("part"),round.part);
  buildPlayers();setDots();hud();
  $("reveal").style.display="none";$("ctrl").style.display="";
@@ -491,14 +499,14 @@ function finish(){
 function showEnd(r){if(PROJ)r=res;
  const n=r.filter(x=>x).length;
  $("endTitle").textContent=["Back to the practice room!","Getting there!","So close!","PERFECT PITCH... er, RHYTHM!"][n];
- $("endSub").textContent=practice?"Practice round · "+n+"/3":"Bandcade Daily #"+day+" · "+n+"/3";
+ $("endSub").textContent=practice?"Practice round · "+n+"/3":"Bandcade Daily "+DL+" · "+n+"/3";
  $("endGrid").innerHTML=r.map(x=>'<i class="sq '+(x?"ok":"no")+'"></i>').join("");
  {const W=$("week");W.innerHTML="";if(!practice&&!PROJ){const d0=new Date();const dow=(d0.getDay()+6)%7;for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d0.getDate()-dow+i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const h=(S.hist||{})[k];const c=document.createElement("div");c.innerHTML="MTWTFSS"[i]+'<i class="'+(h===3?"f":h!=null?"p":"")+(k===key?" t":"")+'">'+(h!=null?h:"")+'</i>';W.appendChild(c)}}}
  {const w=weekInfo();$("stats").innerHTML=practice?"":'<div>'+w.streak+'<small>week streak</small></div><div>'+w.days+'/7<small>days this week</small></div><div>'+(S.played||0)+'<small>played</small></div><div>'+(S.perfect||0)+'<small>perfect</small></div>';
  $("wkNote").textContent=practice||PROJ?"":(w.days===1&&w.streak>1?"Week "+w.streak+" in a row. ":"")+"Play any day next week to keep your week streak going.";}
- $("shareBtn").classList.toggle("hide",practice||PROJ);$("qrBox").classList.toggle("hide",!PROJ);if(PROJ){$("endSub").textContent="Class score · Bandcade Daily #"+day+" · "+n+"/3";$("stats").innerHTML=""}hud();cd();
+ $("shareBtn").classList.toggle("hide",practice||PROJ);$("qrBox").classList.toggle("hide",!PROJ);if(PROJ){$("endSub").textContent="Class score · Bandcade Daily "+DL+" · "+n+"/3";$("stats").innerHTML=""}hud();cd();
 }
-function shareText(){const r=S.res||[];const n=r.filter(x=>x).length,w=weekInfo();return "Bandcade Daily #"+day+"  "+n+"/3\n"+r.map(x=>x?"\u25A0":"\u25A1").join(" ")+(w.streak>1?"\nWeek streak "+w.streak:"")+"\nWho played it right?\n"+SHARE_URL}
+function shareText(){const r=S.res||[];const n=r.filter(x=>x).length,w=weekInfo();return "Bandcade Daily "+DL+"  "+n+"/3\n"+r.map(x=>x?"\u25A0":"\u25A1").join(" ")+(w.streak>1?"\nWeek streak "+w.streak:"")+"\nWho played it right?\n"+SHARE_URL}
 function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1800)}
 async function share(){const t=shareText();let f=null;try{f=await cardFile()}catch(e){}
  try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});USE("share_card");return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -528,7 +536,7 @@ async function hearTempo(){await initAudio();playing=true;$("playBtn").disabled=
 $("nextBtn").onclick=()=>{ri++;if(ri<3)startRound();else finish()};
 $("shareBtn").onclick=share;USE("page_open");
 if(S.done===key){$("startBtn").classList.add("hide");$("seeBtn").classList.remove("hide")}
-(function(){const P=$("heroPlayers");CAST.forEach((c,i)=>{const d=document.createElement("div");d.className="pl";d.style.left=((XS[i]-140)/800*100-8.75)+"%";const h=SPRH[c.k];d.innerHTML='<img style="top:'+(((334-(h-20))/386*100-2.2))+'%;width:214.29%;height:auto;left:50%;transform:translateX(-50%)" src="'+SPR[c.k+(i===2?"_lit":"_idle")]+'" alt=""><span class="tag">'+L[i]+'</span>';P.appendChild(d)});$("introTag").textContent="DAILY #"+day})();
+(function(){const P=$("heroPlayers");CAST.forEach((c,i)=>{const d=document.createElement("div");d.className="pl";d.style.left=((XS[i]-140)/800*100-8.75)+"%";const h=SPRH[c.k];d.innerHTML='<img style="top:'+(((334-(h-20))/386*100-2.2))+'%;width:214.29%;height:auto;left:50%;transform:translateX(-50%)" src="'+SPR[c.k+(i===2?"_lit":"_idle")]+'" alt=""><span class="tag">'+L[i]+'</span>';P.appendChild(d)});$("introTag").textContent="DAILY "+DL})();
 setProj();hud();
 // test hook
 window.__bd={makeRound,onsets,V,ROUNDS};
