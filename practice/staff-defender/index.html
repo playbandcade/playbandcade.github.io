@@ -199,6 +199,17 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
 .hud .sc.inf .fl i:nth-child(2){left:.95em;bottom:.22em}.hud .sc.inf .fl i:nth-child(2) svg{height:.62em}
 .hud .sc.inf .fl i:nth-child(3){left:1.8em;bottom:.04em}.hud .sc.inf .fl i:nth-child(3) svg{height:.55em}
 </style>
+<style>/* d53 run M (M18): phones get air between the 3 groups (staff / what to play / mode + music), scaled to the free height, never a scroll */
+@media (max-width:700px){
+  #setup .form{gap:clamp(5px,calc((100vh - 560px) * .035 + 5px),11px)!important}
+  #setup .form>.gsp,#setup .form>#moreBtn{margin-top:clamp(0px,calc((100vh - 560px) * .11),34px)}
+  #setup .title{margin:clamp(0px,calc((100vh - 560px) * .08),18px) 0 clamp(0px,calc((100vh - 560px) * .07),20px)}
+  #setup .title p.goal{line-height:1.35}
+  #setup .lvdesc{margin-top:2px}
+  #setup .chips button,#setup select{min-height:clamp(40px,calc((100vh - 560px) * .04 + 40px),48px)}
+  #setup .go{margin-top:auto!important}
+}
+</style>
 </head>
 <body>
 <!-- SETUP -->
@@ -212,11 +223,11 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
     <div class="clefrow"><select id="clefSel" aria-label="Clef"></select><select id="inst" aria-label="Instrument"></select></div>
     <div class="rng"><label><span>LOWEST</span><select id="lo" aria-label="Lowest note"></select></label><div class="rstaff" id="rStaff" role="img"></div><label><span>HIGHEST</span><select id="hi" aria-label="Highest note"></select></label></div>
     <p class="range" hidden><span id="range"></span></p>
-    <p class="lab">WHAT TO PLAY</p>
+    <p class="lab gsp">WHAT TO PLAY</p>
     <div class="chips trk" id="trkChips"></div>
     <div class="lvrow" id="lvChips" role="group" aria-label="Level"></div>
     <p class="lvdesc" id="lvDesc"></p>
-    <div class="two"><div><p class="lab">MODE</p><div class="chips" id="modeChips"></div></div><div><p class="lab">MUSIC</p><div class="chips" id="musChips" role="group" aria-label="Music"></div></div></div>
+    <div class="two gsp"><div><p class="lab">MODE</p><div class="chips" id="modeChips"></div></div><div><p class="lab">MUSIC</p><div class="chips" id="musChips" role="group" aria-label="Music"></div></div></div>
     <p class="mnote" id="modeNote" hidden></p>
     <button type="button" class="moreb" id="moreBtn">MORE OPTIONS</button>
     <button class="go" id="start">START</button>
@@ -989,7 +1000,8 @@ const BGM = (() => {
   const pv = () => performance.now() < pvUntil && $("game").hidden;   /* d52: music preview on the start screen */
   const hzM = m => 440 * Math.pow(2, (m - 69) / 12);
   function want(){ try { if (pv()) return !!(cfg.sound && cfg.music && !document.hidden); return !!(cfg.sound && cfg.music && G && (G.running || G.trans) && !G.paused && !document.hidden && !$("game").hidden); } catch(_){ return false; } }
-  function bpm(){ if (pv()) return cfg.mstyle === "chill" ? 120 : 140; const T = (G && G.T) || 8, lv = (() => { try { return stageOf(G.lv); } catch(_){ return 1; } })(); return Math.max(112, Math.min(184, Math.round(116 + (8 - T) * 14 + (lv >= 7 ? 12 : 0)))); }
+  function bpm(){ if (cfg.mstyle === "chill") return 70;   /* d53 M4: Chill is always slow */
+    if (pv()) return 140; const T = (G && G.T) || 8, lv = (() => { try { return stageOf(G.lv); } catch(_){ return 1; } })(); return Math.max(112, Math.min(184, Math.round(116 + (8 - T) * 14 + (lv >= 7 ? 12 : 0)))); }
   function lvl(){ try { return Math.max(1, Math.min(7, stageOf((G && G.lv) || 1))); } catch(_){ return 1; } }
   function tier(){ if (pv()) return cfg.mstyle === "chill" ? 3 : 5; try { if (G && G.inf) return Math.min(7, lvl() + Math.floor((G.right || 0) / 10)); } catch(_){} return lvl(); }                       /* one new layer per level */
   /* concert tonic pitch class of the key on screen */
@@ -1005,8 +1017,35 @@ const BGM = (() => {
     g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g); g.connect(bus); o.start(t); o.stop(t + .18); }
   function hit(c, t, d, v, type, f){ const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = noise; fl.type = type; fl.frequency.value = f;
     g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(fl); fl.connect(g); g.connect(bus); s.start(t, Math.random() * .3); s.stop(t + d + .02); }
+  /* ===== d53 M4 CHILL ENGINE (original): 70 BPM, soft piano + pad + echo, no drums ===== */
+  let cb = null;
+  function cbus(c){ if (cb && cb.context === c) return cb; const g = c.createGain(); g.gain.value = 1.7; const d = c.createDelay(1.5), fb = c.createGain(), lp = c.createBiquadFilter(), wet = c.createGain();
+    d.delayTime.value = .64; fb.gain.value = .28; lp.type = "lowpass"; lp.frequency.value = 1600; wet.gain.value = .22;
+    g.connect(bus); g.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(wet); wet.connect(bus); cb = g; return g; }
+  function pno(c, t, m, v, dur){ const f = hzM(m), g = c.createGain(), lp = c.createBiquadFilter(), o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
+    o1.type = "triangle"; o2.type = "sine"; o1.frequency.setValueAtTime(f, t); o2.frequency.setValueAtTime(f * 2.002, t); g2.gain.value = .22;
+    lp.type = "lowpass"; lp.frequency.setValueAtTime(Math.min(5000, f * 5), t); lp.frequency.exponentialRampToValueAtTime(Math.max(260, f * 1.3), t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(v * .3, t + .35); g.gain.exponentialRampToValueAtTime(.0003, t + dur);
+    o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(cbus(c)); o1.start(t); o2.start(t); o1.stop(t + dur + .05); o2.stop(t + dur + .05); }
+  function pad(c, t, ms, dur, v){ const lp = c.createBiquadFilter(), g = c.createGain(); lp.type = "lowpass"; lp.frequency.value = 900;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + dur * .35); g.gain.setValueAtTime(v, t + dur * .7); g.gain.linearRampToValueAtTime(0, t + dur);
+    lp.connect(g); g.connect(cbus(c));
+    ms.forEach(m => [-4, 4].forEach(dt => { const o = c.createOscillator(); o.type = "triangle"; o.frequency.setValueAtTime(hzM(m), t); o.detune.value = dt; o.connect(lp); o.start(t); o.stop(t + dur + .05); })); }
+  const CPROG = [[0, 0, 2, 4, 6], [2, 2, 4, 6, 8], [5, 5, 7, 9, 11], [3, 3, 5, 7, 9], [0, 0, 2, 4, 6], [5, 5, 7, 9, 11], [1, 1, 3, 5, 7], [4, 4, 7, 8, 11]];   /* [root, chord degrees...] (last = V sus4 add9) */
+  const CFIG = [[0, 1, 2, 3], [0, 2, 3, 2], [0, 1, 3, 2], [0, 3, 2, 1]];     /* broken-chord orders for the 4 piano notes of a bar */
+  function chill(c, t, st, sp){            /* st = 16th step 0..63; 8 bars = 2 passes of the 64-step grid */
+    if (st === 0) chill.pass = (chill.pass || 0) + 1;
+    const pass = chill.pass || 1, bar = Math.floor(st / 16) % 4 + ((pass % 2) ? 0 : 4), s16 = st % 16, P = CPROG[bar], pc = curPC === null ? tonicPC() : curPC;
+    const lo = 36 + pc, mid = 48 + pc, hi = 60 + pc, ch = P.slice(1);
+    if (s16 === 0){ pno(c, t, deg(lo + 12, P[0]), .085, sp * 30); pad(c, t, [deg(mid, ch[1]), deg(mid, ch[2]), deg(mid, ch[3])], sp * 17, .016); }
+    const fig = CFIG[(bar + pass) % 4], at = {2: 0, 6: 1, 8: 2, 12: 3};      /* sparse: 4 soft notes a bar on the off-beats and beat 3 */
+    if (s16 in at) pno(c, t, deg(hi, ch[fig[at[s16]]] + (at[s16] === 2 ? 0 : 0)), .05 - at[s16] * .004, sp * 14);
+    if (bar % 2 === 1 && s16 === 10){ const top = deg(hi + 12, ch[(bar + pass) % 3 + 1]); pno(c, t, top, .042, sp * 18); }   /* a 2-note answer every other bar */
+    if (bar % 2 === 1 && s16 === 14){ const top = deg(hi + 12, ch[((bar + pass) % 3 + 2) % 4]); pno(c, t, top, .036, sp * 20); }
+  }
   function play(c, t, st, sp){                          /* one 16th step; st = 0..63 (4 bars) */
-    if (st % 16 === 0 || curPC === null){ const np = tonicPC(); if (curPC !== null && np !== curPC) hit(c, t, .6, .035, "highpass", 6000); curPC = np; }
+    if (st % 16 === 0 || curPC === null){ const np = tonicPC(); if (curPC !== null && np !== curPC && cfg.mstyle !== "chill") hit(c, t, .6, .035, "highpass", 6000); curPC = np; }
+    if (cfg.mstyle === "chill") return chill(c, t, st, sp);
     const CH = cfg.mstyle === "chill", L = CH ? Math.min(3, tier()) : tier(), boss = !CH && L >= 7, prog = PROG[L - 1], pc = curPC;   /* d49 row 122: Chill keeps the first 3 layers */
     const bar = Math.floor(st / 16) % 4, s16 = st % 16, r = prog[bar];
     const bassBase = 36 + pc, hiBase = 60 + pc;          /* bass C2..B2, upper parts C4..B4 */
@@ -1035,7 +1074,7 @@ const BGM = (() => {
   }
   function tick(){ const w = want(); if (!w){ on = false; return; } const c = ac(); if (!c) return; init(c);
     const k = (SC && typeof SC.key === "number") ? SC.key : 0;
-    if (!on){ on = true; lastKey = k; next = c.currentTime + .08; step = 0; cur = bpm(); curPC = null; }
+    if (!on || tick.sty !== cfg.mstyle){ if (!on) next = c.currentTime + .08; on = true; lastKey = k; step = 0; cur = bpm(); curPC = null; chill.pass = 0; tick.sty = cfg.mstyle; }
     lastKey = k;
     while (next < c.currentTime + .14){
       if (step % 16 === 0){ const tg = bpm(); cur = tg >= cur ? tg : Math.max(tg, cur - 2); }   /* d41: never drops more than 2 BPM a bar */
