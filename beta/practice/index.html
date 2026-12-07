@@ -2732,7 +2732,7 @@ function endGame(extra){
     .catch(() => { $("endCls").textContent = `Couldn't reach the class board. Give your teacher your nickname (${P.nick}) and this code for CLASS ${P.cls}.`; });
   const nx = nextSub(cfg.lv), eb = $("endLv"); if (eb){ const up = (G.goodMax || 0) >= 5 && nx !== cfg.lv && game !== "daily" && game !== "marathon"; eb.hidden = game === "daily"; eb.textContent = up ? `⬆ Try ${SUBS[nx].id} ${SUBS[nx].stage}` : `Level ${SUBS[cfg.lv].id} ▾`; eb.classList.toggle("alt", !up); eb.onclick = () => up ? (setLevel(nx), startGame(game)) : lvSheet("end"); }
   jingle(r.newAll || r.newDay ? "win" : "ding"); show("scrEnd"); cmpShow(game, S.lv, score); worldEnd(S);
-   try { if (window.BCP) BCP.award({game, diff: G.diff || "normal", score, acc: W.last ? W.last.acc : null, daily: game === "daily"}); } catch(_){}
+   try { if (window.BCP) BCP.award({game, diff: G.diff || "normal", score, acc: (() => { try { const n = G.round || 0, a = game === "daily" ? (G.bestBits ? G.bestBits.acc : null) : SPEEDLIKE.has(game) ? (G.accN ? G.accT / G.accN : null) : n ? (G.right || 0) / n : null; return a == null || !isFinite(a) ? null : Math.max(0, Math.min(1, a)); } catch(_){ return null; } })(), daily: game === "daily", lv: game === "marathon" && SUBS[G.lvCur] ? G.lvCur : cfg.lv, secs: window.__B59 ? __B59.secs() : 0}); } catch(_){}
 }
 
 /* ---------- SPEED RUN: tap the rhythm ---------- */
@@ -4215,10 +4215,30 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   const TIERS = ["Student","Step-up","Pro","Legendary"];
   const TIER_NOTE = {brass:["Plain lacquer","Brighter lacquer","Gold lacquer, engraved bell","Gold, gems, sparkles"], silver:["Plain silver","Polished silver","Gold keys + lip plate","All gold, gems, sparkles"],
     wood:["Black plastic","Wood body","Wood + gold keys","Midnight + gold, gems, sparkles"], drum:["White shell","Blue shell","Coral shell, gold rims","Gold shell, gems, sparkles"]};
-  const TRACK = [[1450,"inst","eguitar","Electric guitar"],[110,"head","headphones","Headphones"],[230,"tier",1,"Step-up instrument"],[350,"top","coral","Coral shirt"],[480,"face","shades","Shades"],[610,"bg","stage","Stage background"],
+  const OLD_TRACK = [[1450,"inst","eguitar","Electric guitar"],[110,"head","headphones","Headphones"],[230,"tier",1,"Step-up instrument"],[350,"top","coral","Coral shirt"],[480,"face","shades","Shades"],[610,"bg","stage","Stage background"],
     [740,"head","beanie","Beanie"],[870,"top","purple","Purple shirt"],[1000,"tier",2,"Pro instrument"],[1130,"head","bow","Bow"],[1260,"jacket",true,"Band jacket"],[1390,"bg","stadium","Stadium background"],
     [1520,"hair","blue","Arcade blue hair"],[1650,"back","cape","Cape"],[1780,"hair","coral","Coral hair"],[1910,"head","shako","Shako + plume"],[2040,"bg","arcade","Arcade background"],[2200,"tier",3,"Legendary instrument"],
-    [290,"design","note","Note shirt"],[545,"design","bolt","Lightning shirt"],[805,"design","check","Checker shirt"],[1065,"design","chevron","Chevron shirt"],[1600,"design","glitch","Glitch shirt"]].sort((a, b) => a[0] - b[0]);   /* d56: in points order, so NEXT is really the next unlock */
+    [290,"design","note","Note shirt"],[545,"design","bolt","Lightning shirt"],[805,"design","check","Checker shirt"],[1065,"design","chevron","Chevron shirt"],[1600,"design","glitch","Glitch shirt"]].sort((a, b) => a[0] - b[0]);
+  /* d59b (deep dive 8, Tyler 7 Dec): one currency BEATS, never spent, never lost, never bought. Re-spaced path.
+     Glitch shirt + Legendary instrument sit at the end until world bosses exist (deep dive 8 puts them on bosses). */
+  const TRACK = [[50,"head","headphones","Headphones"],[150,"top","coral","Coral shirt"],[300,"design","note","Note shirt"],[500,"tier",1,"Step-up instrument"],
+    [750,"face","shades","Shades"],[1000,"bg","stage","Stage background"],[1300,"head","beanie","Beanie"],[1650,"design","bolt","Lightning shirt"],[2000,"top","purple","Purple shirt"],
+    [2400,"tier",2,"Pro instrument"],[2850,"head","bow","Bow"],[3350,"design","check","Checker shirt"],[3900,"bg","stadium","Stadium background"],[4500,"jacket",true,"Band jacket"],
+    [5200,"hair","blue","Arcade blue hair"],[6000,"inst","eguitar","Electric guitar"],[6900,"design","chevron","Chevron shirt"],[7900,"back","cape","Cape"],[9000,"hair","coral","Coral hair"],
+    [10200,"head","shako","Shako + plume"],[11500,"bg","arcade","Arcade background"],[12800,"design","glitch","Glitch shirt"],[14000,"tier",3,"Legendary instrument"]];
+  /* move an old player over once: keep every item they had, starting BEATS = old points x 5 */
+  function BV(pr){ if (!pr) return 0; if (typeof pr.beats !== "number"){ const old = pr.pts || 0; pr.beats = old * 5; pr.owned = OLD_TRACK.filter(r => old >= r[0]).map(r => r[1] + "|" + r[2]); pr.stars = pr.stars || {}; pr.pb = pr.pb || {}; pr.pbd = pr.pbd || {}; try { save(); } catch(_){} } return pr.beats; }
+  const fmtB = n => Math.round(n).toLocaleString("en-US");
+  /* guest play (before a player exists) is kept on this phone and handed to the first player made */
+  const GKEY = "bandcade-guest-v1";
+  function guest(){ let g = null; try { g = JSON.parse(localStorage.getItem(GKEY) || "null"); } catch(_){} if (!g || typeof g !== "object") g = {}; g.beats = g.beats || 0; g.stars = g.stars || {}; g.pb = g.pb || {}; g.pbd = g.pbd || {}; return g; }
+  function gsave(g){ try { localStorage.setItem(GKEY, JSON.stringify(g)); } catch(_){} }
+  function absorbGuest(pr){ const g = guest(); if (!g.beats && !Object.keys(g.stars).length) return; BV(pr); pr.beats += g.beats; pr.pts = (pr.pts || 0) + Math.round(g.beats / 5);
+    Object.keys(g.stars).forEach(k => pr.stars[k] = (pr.stars[k] || 0) | g.stars[k]); Object.assign(pr.pb, g.pb); if (g.dday) pr.dday = g.dday; if (g.ms) pr.ms = Object.assign({}, g.ms, pr.ms || {});
+    try { localStorage.removeItem(GKEY); } catch(_){} }
+  const starsOf = (o, L) => ((o && o.stars) || {})[L] || 0;
+  const starN = o => Object.values((o && o.stars) || {}).reduce((n, b) => n + (b & 1 ? 1 : 0) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0), 0);
+  const crownN = o => Object.values((o && o.stars) || {}).filter(b => b & 8).length;   /* d56: in points order, so NEXT is really the next unlock */
   const FREE = {design:["stripes","star"], top:["gold","blue","green"], hair:["brown","black","blonde","red"], bg:["bandroom","practice"]};
   const DAILY_CAP = 4;
   const PTS = {normal:40, hard:50, rests:55, expert:60};
@@ -4228,11 +4248,11 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     ["daily","Daily Regular","Play 3 Bandcade Dailies",s => s.dailies >= 3],["ten","Ten Sessions","10 sessions",s => s.sessions >= 10]];
   const unlocked = (pr, kind, val) => { if (kind === "skin" || kind === "style" || (kind === "inst" && val !== "eguitar")) return true; if (FREE[kind] && FREE[kind].includes(val)) return true;
     if (kind === "tier" && val === 0) return true; if ((kind === "head" || kind === "face" || kind === "back" || kind === "design") && !val) return true; if (kind === "jacket" && !val) return true;
-    const t = TRACK.find(r => r[1] === kind && r[2] === val); return !!t && pr.pts >= t[0]; };
+    if ((pr.owned || []).includes(kind + "|" + val)) return true; const t = TRACK.find(r => r[1] === kind && r[2] === val); return !!t && BV(pr) >= t[0]; };
   const costOf = (kind, val) => (TRACK.find(r => r[1] === kind && r[2] === val) || [0])[0];
   const labelOf = (kind, val) => { const t = TRACK.find(r => r[1] === kind && r[2] === val); return t ? t[3] : "This"; };
-  const nextUnlock = pr => TRACK.find(r => r[0] > pr.pts);
-  const prevStep = pr => { let p = 0; for (const r of TRACK) if (r[0] <= pr.pts) p = r[0]; return p; };
+  const nextUnlock = pr => TRACK.find(r => r[0] > BV(pr) && !(pr.owned || []).includes(r[1] + "|" + r[2]));
+  const prevStep = pr => { let p = 0; for (const r of TRACK) if (r[0] <= BV(pr)) p = r[0]; return p; };
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
   /* ---------- storage: this device only, every access guarded ---------- */
@@ -4287,7 +4307,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       <div class="bl-players" id="blPls"></div><p class="bl-dim bl-small" style="margin-top:12px"><button class="bl-link" id="blAbout">How players work (privacy)</button></p></div>`;
     const box = $("blPls");
     S.profiles.forEach((p, i) => { const b = document.createElement("button"); b.className = "bl-pl"; b.appendChild(cv(p.look, "bl-av"));
-      b.insertAdjacentHTML("beforeend", `<span class="bl-nm">${esc(p.name)}</span><span class="bl-tag">${p.pts} PTS</span>${p.own ? `<span class="bl-mine">MY PHONE</span>` : ""}`);
+      b.insertAdjacentHTML("beforeend", `<span class="bl-nm">${esc(p.name)}</span><span class="bl-tag">${fmtB(BV(p))} BEATS</span>${p.own ? `<span class="bl-mine">MY PHONE</span>` : ""}`);
       b.onclick = () => { if (p.own){ setOpen(p.name); sync(); go("locker", {tab: "look"}); toast(`Welcome back, ${p.name}!`); } else go("pin", {idx: i}); }; box.appendChild(b); });
     const nb = document.createElement("button"); nb.className = "bl-pl bl-new"; nb.innerHTML = `<span class="bl-caps">+ NEW PLAYER</span><span class="bl-dim bl-small">first time here</span>`;
     nb.onclick = () => go("new", {step: 1, names: [], pick: null, look: {skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, head: "", face: "", back: "", jacket: false, bg: "bandroom"}});
@@ -4323,13 +4343,13 @@ if (typeof module !== 'undefined') module.exports = BCSP;
         <div class="bl-row" style="margin-top:14px"><button class="bl-go bl-caps" id="blDone">LET'S GO</button></div>
         <p class="bl-dim bl-small">You start with a student instrument. Finish Practice games to upgrade it.</p></div></div></div>`;
       BCSP.draw($("blCv").getContext("2d"), ctx.look, 0);
-      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", ctx.look.inst === k); b.appendChild(cv({...ctx.look, inst: k, tier: 0})); let lk = false; try { lk = k === "eguitar" && !unlocked(typeof pr !== "undefined" ? pr : (typeof prog === "function" ? prog() : {}), "inst", "eguitar"); } catch(_){ lk = k === "eguitar"; } b.append(lk ? n + " · 1450 PTS" : n); if (lk){ b.disabled = true; b.style.opacity = ".55"; b.title = "Earn 1450 points to unlock (points only, never money)"; } b.onclick = () => { if (lk) return; ctx.look.inst = k; render(); }; $("blIns").appendChild(b); });
+      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", ctx.look.inst === k); b.appendChild(cv({...ctx.look, inst: k, tier: 0})); let lk = false; try { lk = k === "eguitar" && !unlocked(typeof pr !== "undefined" ? pr : (typeof prog === "function" ? prog() : {}), "inst", "eguitar"); } catch(_){ lk = k === "eguitar"; } b.append(lk ? n + " · 6,000 BEATS" : n); if (lk){ b.disabled = true; b.style.opacity = ".55"; b.title = "Earn 6,000 BEATS to unlock (playing only, never money)"; } b.onclick = () => { if (lk) return; ctx.look.inst = k; render(); }; $("blIns").appendChild(b); });
       swatches($("blSk"), BCSP.SKINS.map((c, i) => [i, c, "Skin tone " + (i + 1)]), ctx.look.skin, v => { ctx.look.skin = v; render(); });
       ["short","spiky","long","puffs","curly"].forEach(st => { const b = document.createElement("button"); b.textContent = st[0].toUpperCase() + st.slice(1); b.setAttribute("aria-pressed", ctx.look.hairStyle === st); if (ctx.look.hairStyle === st) b.className = "bl-go"; b.onclick = () => { ctx.look.hairStyle = st; render(); }; $("blHs").appendChild(b); });
       swatches($("blHc"), FREE.hair.map(h => [h, BCSP.HAIRS[h], h + " hair"]), ctx.look.hairCol, v => { ctx.look.hairCol = v; render(); });
       $("blOwn").checked = !!ctx.own; $("blOwn").onchange = e => ctx.own = e.target.checked;
       $("blDone").onclick = () => { const name = cls(nm);
-        S.profiles.push({name, world: world(nm), salt: ctx.salt, hash: ctx.hash, iter: 100000, own: !!ctx.own, look: ctx.look, pts: 0, sessions: 0, dailies: 0, clears: [], day: today(), today: 0, made: Date.now()});
+        S.profiles.push({name, world: world(nm), salt: ctx.salt, hash: ctx.hash, iter: 100000, own: !!ctx.own, look: ctx.look, pts: 0, beats: 0, owned: [], stars: {}, pb: {}, pbd: {}, sessions: 0, dailies: 0, clears: [], day: today(), today: 0, made: Date.now()}); absorbGuest(S.profiles[S.profiles.length - 1]);
         save(); setOpen(name); sync(); go("locker", {tab: "look"}); toast(canSave ? `Welcome, ${name}!` : "This browser isn't saving (private mode?). Your player lasts until you close it."); };
     }
   }
@@ -4366,15 +4386,15 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     const pr = me(); if (!pr) return go("who");
     if (pr.day !== today()){ pr.day = today(); pr.today = 0; save(); }
     const look = {...pr.look, ...(ctx.preview || {})}, nx = nextUnlock(pr), pv = prevStep(pr);
-    const pct = nx ? Math.round((pr.pts - pv) / (nx[0] - pv) * 100) : 100, left = nx ? Math.max(1, Math.ceil((nx[0] - pr.pts) / 50)) : 0, tab = ctx.tab || "look";
+    const pct = nx ? Math.round((BV(pr) - pv) / (nx[0] - pv) * 100) : 100, left = nx ? Math.max(1, Math.ceil((nx[0] - BV(pr)) / 10)) : 0, tab = ctx.tab || "look";
     app.innerHTML = `<div class="bl-locker">
       <div class="bl-card bl-me"><canvas class="bl-av" id="blCv" width="48" height="48" aria-label="Your player"></canvas>
         <div class="bl-plate">${esc(pr.name)}</div><div class="bl-dim bl-small">World board: ${esc(pr.world || pr.name)}</div>
         <div class="bl-chips"><span class="bl-chip rank">${esc(((window.BCRANK && BCRANK().name) || "Beginner").toUpperCase())}</span><span class="bl-chip gold">${esc(TIERS[look.tier || 0].toUpperCase())} &nbsp;${esc((INSTS.find(i => i[0] === look.inst) || INSTS[9])[1].toUpperCase())}</span>${ctx.preview ? '<span class="bl-chip prev">PREVIEW ONLY</span>' : ""}</div>
-        <div class="bl-pts">${pr.pts} PTS &nbsp;·&nbsp; ${pr.sessions} SESSIONS</div>
+        <div class="bl-pts">${fmtB(BV(pr))} BEATS &nbsp;·&nbsp; ${starN(pr)} &#9733; &nbsp;·&nbsp; ${crownN(pr)} CROWNS</div>
         <div class="bl-bar" role="progressbar" aria-label="Progress to the next unlock" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
-        <p class="bl-dim bl-small">${nx ? `Next: <b>${esc(nx[3])}</b> at ${nx[0]} pts, about ${left} more ${left === 1 ? "game" : "games"}.` : "Everything unlocked. Legend."}</p>
-        <p class="bl-dim bl-small">Points today: ${Math.min(pr.today, DAILY_CAP)} of ${DAILY_CAP} games${pr.today >= DAILY_CAP ? " (come back tomorrow for more)" : ""}.</p>
+        <p class="bl-dim bl-small">${nx ? `Next: <b>${esc(nx[3])}</b> at ${fmtB(nx[0])} BEATS, about ${left} more ${left === 1 ? "minute" : "minutes"} of good playing.` : "Everything unlocked. Legend."}</p>
+        <p class="bl-dim bl-small">Every Practice game earns BEATS: 10 a minute of real playing, more when you play well, bonuses for a new best, a new star and the Daily.</p>
         <div class="bl-row" style="margin-top:8px"><button class="bl-go bl-caps" id="blPlay">PLAY</button><button class="bl-ghost" id="blOut">Switch player</button></div>
       </div>
       <div class="bl-card"><div class="bl-tabs" role="tablist">${[["look","LOOK"],["inst","INSTRUMENT"],["gear","GEAR"],["stage","STAGE"],["badges","BADGES"],["path","UNLOCKS"],["me","ME"]].map(([k, n]) => `<button role="tab" aria-selected="${tab === k}" data-t="${k}">${n}</button>`).join("")}</div><div id="blPane"></div></div></div>`;
@@ -4382,7 +4402,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     app.querySelectorAll(".bl-tabs button").forEach(b => b.onclick = () => { ctx.tab = b.dataset.t; ctx.preview = null; render(); });
     $("blOut").onclick = () => { setOpen(null); sync(); go("who"); }; $("blPlay").onclick = close;
     const pane = $("blPane"), set = (k, v) => { pr.look[k] = v; ctx.preview = null; save(); sync(); render(); };
-    const tryLocked = (k, v, kind, val) => { ctx.preview = {[k]: v}; render(); toast(`${labelOf(kind, val)}: unlocks at ${costOf(kind, val)} pts. Earn it by playing.`); };
+    const tryLocked = (k, v, kind, val) => { ctx.preview = {[k]: v}; render(); toast(`${labelOf(kind, val)}: unlocks at ${fmtB(costOf(kind, val))} BEATS. Earn it by playing.`); };
     if (tab === "look"){
       pane.innerHTML = `<h3>Skin tone</h3><p class="bl-dim bl-small">Every skin tone is free, always.</p><div class="bl-row" id="blSk"></div><h3 class="bl-sec">Hair style</h3><div class="bl-row" id="blHs"></div><h3 class="bl-sec">Hair color</h3><div class="bl-row" id="blHc"></div><h3 class="bl-sec">Shirt</h3><div class="bl-row" id="blTp"></div><h3 class="bl-sec">Shirt design</h3><div class="bl-grid bl-ds" id="blDs"></div>`;
       swatches($("blSk"), BCSP.SKINS.map((c, i) => [i, c, "Skin tone " + (i + 1)]), pr.look.skin, v => set("skin", v));
@@ -4391,32 +4411,32 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       swatches($("blTp"), Object.entries(BCSP.TOPS).map(([k, c]) => [k, c, k + " shirt"]), pr.look.top, (v, lk) => lk ? tryLocked("top", v, "top", v) : set("top", v), v => unlocked(pr, "top", v) ? "" : "locked");
       [["", "Plain"], ["stripes", "Stripes"], ["star", "Star"], ["note", "Note"], ["bolt", "Lightning"], ["check", "Checker"], ["chevron", "Chevron"], ["glitch", "Glitch"]].forEach(([v, n]) => { const ok = unlocked(pr, "design", v), b = document.createElement("button");
         b.className = "bl-it bl-dsi" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", (pr.look.design || "") === v); const c = document.createElement("canvas"); c.width = 24; c.height = 20; try { BCSP.shirt(c.getContext("2d"), pr.look.top, v); } catch(_){}
-        b.appendChild(c); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${costOf("design", v)} PTS</span>`); b.onclick = () => ok ? set("design", v) : tryLocked("design", v, "design", v); $("blDs").appendChild(b); }); }   /* d56 B3 */
+        b.appendChild(c); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${fmtB(costOf("design", v))} BEATS</span>`); b.onclick = () => ok ? set("design", v) : tryLocked("design", v, "design", v); $("blDs").appendChild(b); }); }   /* d56 B3 */
     if (tab === "inst"){ const kind = instKind(pr.look.inst);
       pane.innerHTML = `<h3>Your instrument</h3><p class="bl-dim bl-small">Switch any time. Upgrades count for every instrument.</p><div class="bl-grid" id="blIns"></div><h3 class="bl-sec">Upgrades</h3><div class="bl-tiers" id="blTr"></div><h3 class="bl-sec">Trumpet style</h3><div class="bl-grid" id="blSty"></div>`;
       if (BCSP.instStyle) [["side", "Side view"], ["3d", "3D"]].forEach(([s, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", BCSP.instStyle() === s);
         b.appendChild(cv({...pr.look, inst: "trumpet", instStyle: s, bg: "practice", head: "", face: "", back: ""})); b.append(n); b.onclick = () => { BCSP.setInstStyle(s); render(); try { sync(); } catch(_){} }; $("blSty").appendChild(b); });   /* run R p_shirts */
-      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", pr.look.inst === k); const okI = unlocked(pr, "inst", k); if (!okI) b.className += " locked"; b.appendChild(cv({...pr.look, inst: k, bg: "practice", head: "", face: "", back: ""})); b.append(n); if (!okI) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${costOf("inst", k)} PTS</span>`); b.onclick = () => okI ? set("inst", k) : tryLocked("inst", k, "inst", k); $("blIns").appendChild(b); });
+      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", pr.look.inst === k); const okI = unlocked(pr, "inst", k); if (!okI) b.className += " locked"; b.appendChild(cv({...pr.look, inst: k, bg: "practice", head: "", face: "", back: ""})); b.append(n); if (!okI) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${fmtB(costOf("inst", k))} BEATS</span>`); b.onclick = () => okI ? set("inst", k) : tryLocked("inst", k, "inst", k); $("blIns").appendChild(b); });
       TIERS.forEach((tn, t) => { const ok = unlocked(pr, "tier", t); const d = document.createElement("button"); d.className = "bl-tier" + (pr.look.tier === t ? " on" : ""); d.appendChild(cv({...pr.look, tier: t}));
-        d.insertAdjacentHTML("beforeend", `<span class="t">${tn.toUpperCase()}</span><span class="s">${esc(TIER_NOTE[kind][t])}</span><span class="s ${ok ? "ok" : "no"}">${ok ? (pr.look.tier === t ? "Using" : "Unlocked") : costOf("tier", t) + " pts"}</span>`);
+        d.insertAdjacentHTML("beforeend", `<span class="t">${tn.toUpperCase()}</span><span class="s">${esc(TIER_NOTE[kind][t])}</span><span class="s ${ok ? "ok" : "no"}">${ok ? (pr.look.tier === t ? "Using" : "Unlocked") : fmtB(costOf("tier", t)) + " BEATS"}</span>`);
         d.onclick = () => ok ? set("tier", t) : tryLocked("tier", t, "tier", t); $("blTr").appendChild(d); }); }
     if (tab === "gear"){
       pane.innerHTML = `<h3>Head</h3><div class="bl-grid" id="blHd"></div><h3 class="bl-sec">Face</h3><div class="bl-grid" id="blFc"></div><h3 class="bl-sec">Back</h3><div class="bl-grid" id="blBk"></div><h3 class="bl-sec">Uniform</h3><div class="bl-grid" id="blJk"></div>`;
       const tile = (box, k, kind, v, name) => { const ok = unlocked(pr, kind, v); const b = document.createElement("button"); b.className = "bl-it" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", pr.look[k] === v);
-        b.appendChild(cv({...pr.look, [k]: v})); b.append(name); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${costOf(kind, v)} PTS</span>`); b.onclick = () => ok ? set(k, v) : tryLocked(k, v, kind, v); box.appendChild(b); };
+        b.appendChild(cv({...pr.look, [k]: v})); b.append(name); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${fmtB(costOf(kind, v))} BEATS</span>`); b.onclick = () => ok ? set(k, v) : tryLocked(k, v, kind, v); box.appendChild(b); };
       [["","None"],["headphones","Headphones"],["beanie","Beanie"],["bow","Bow"],["shako","Shako + plume"]].forEach(([v, n]) => tile($("blHd"), "head", "head", v, n));
       [["","None"],["shades","Shades"]].forEach(([v, n]) => tile($("blFc"), "face", "face", v, n));
       [["","None"],["cape","Cape"]].forEach(([v, n]) => tile($("blBk"), "back", "back", v, n));
       [[false,"Shirt"],[true,"Band jacket"]].forEach(([v, n]) => tile($("blJk"), "jacket", "jacket", v, n)); }
     if (tab === "stage"){ pane.innerHTML = `<h3>Background</h3><div class="bl-grid" id="blBg"></div>`;
       [["bandroom","Band room"],["practice","Practice room"],["stage","Stage"],["stadium","Stadium"],["arcade","Arcade"]].forEach(([v, n]) => { const ok = unlocked(pr, "bg", v); const b = document.createElement("button"); b.className = "bl-it" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", pr.look.bg === v);
-        b.appendChild(cv({...pr.look, bg: v})); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${costOf("bg", v)} PTS</span>`); b.onclick = () => ok ? set("bg", v) : tryLocked("bg", v, "bg", v); $("blBg").appendChild(b); }); }
-    if (tab === "badges"){ pane.innerHTML = `<h3>Badges</h3><p class="bl-dim bl-small">Badges come from what you play, not from points.</p><div class="bl-badges" id="blBd"></div>`;
+        b.appendChild(cv({...pr.look, bg: v})); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${fmtB(costOf("bg", v))} BEATS</span>`); b.onclick = () => ok ? set("bg", v) : tryLocked("bg", v, "bg", v); $("blBg").appendChild(b); }); }
+    if (tab === "badges"){ pane.innerHTML = `<h3>Badges</h3><p class="bl-dim bl-small">Badges come from what you play, not from BEATS.</p><div class="bl-badges" id="blBd"></div>`;
       BADGES.forEach(([k, n, how, test]) => { const has = test(pr); const d = document.createElement("div"); d.className = "bl-bd" + (has ? "" : " no"); const c = document.createElement("canvas"); c.width = 12; c.height = 12; try { BCSP.BADGE[k](c.getContext("2d")); } catch(_){} d.appendChild(c);
         d.insertAdjacentHTML("beforeend", `<div><b>${esc(n)}</b><span class="bl-dim bl-small">${esc(how)}${has ? "" : " (not yet)"}</span></div>`); $("blBd").appendChild(d); }); }
-    if (tab === "path"){ pane.innerHTML = `<h3>Unlock path</h3><p class="bl-dim bl-small">The same path for everyone, in this order. A finished game earns 40 to 60 points (Normal 40, Hard 50, Extra: Hard Rests 55, Expert 60; half if under 60% right), so something new arrives every 2 to 3 games. Only your first ${DAILY_CAP} games a day earn points. No random prizes, nothing to buy, ever.</p><div class="bl-track" id="blTk"></div>`;
-      const nxx = nextUnlock(pr); TRACK.forEach(r => { const got = pr.pts >= r[0]; const d = document.createElement("div"); d.className = "bl-step" + (got ? " got" : (r === nxx ? " next" : ""));
-        d.innerHTML = `<span class="p">${r[0]}</span><span>${esc(r[3])}</span><span class="bl-dim bl-small">${got ? "Unlocked" : (r === nxx ? "Next" : "")}</span>`; $("blTk").appendChild(d); }); }
+    if (tab === "path"){ pane.innerHTML = `<h3>Unlock path</h3><p class="bl-dim bl-small">The same path for everyone, in this order. Every Practice game earns BEATS: 10 for each minute of real playing (x1.5 at 80% right or better, half under 50%), +25 for a new best, +50 for each new star, +100 for a crown, +50 for your first Daily round of the day. Levels you already have 3 stars on earn half. No daily limit. No random prizes, nothing to buy, ever.</p><div class="bl-track" id="blTk"></div>`;
+      const nxx = nextUnlock(pr); TRACK.forEach(r => { const got = BV(pr) >= r[0] || (pr.owned || []).includes(r[1] + "|" + r[2]); const d = document.createElement("div"); d.className = "bl-step" + (got ? " got" : (r === nxx ? " next" : ""));
+        d.innerHTML = `<span class="p">${fmtB(r[0])}</span><span>${esc(r[3])}</span><span class="bl-dim bl-small">${got ? "Unlocked" : (r === nxx ? "Next" : "")}</span>`; $("blTk").appendChild(d); }); }
     if (tab === "me"){
       pane.innerHTML = `<h3>This player</h3><p class="bl-dim bl-small">Saved on this device only. A new phone or a cleared browser starts a new player. A PIN can't be reset.</p>
         <label class="bl-own"><input type="checkbox" id="blOwn2" ${pr.own ? "checked" : ""}> This is my own phone (skip the PIN when I come back)</label>
@@ -4431,9 +4451,9 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     app.innerHTML = `<div class="bl-card"><div class="bl-tag">HOW PLAYERS WORK</div><h1>Your player stays on this device</h1>
       <ul><li>Your player name is made for you (nobody types a real name). It's your name on the class board and the World board.</li>
       <li>Your PIN is never saved. Only a scrambled check of it (a salted hash) is kept, so it can be checked when you come back.</li>
-      <li>Your look, points and badges are saved in this browser only. Nothing about your player is sent anywhere.</li>
+      <li>Your look, BEATS, stars and badges are saved in this browser only. Nothing about your player is sent anywhere.</li>
       <li>A new phone, another browser or clearing this one starts a new player. A PIN can't be reset.</li>
-      <li>Points only come from finishing Practice games, the first ${DAILY_CAP} each day. No money, no random prizes, nothing to buy.</li></ul>
+      <li>BEATS only come from playing Practice games. No money, no random prizes, nothing to buy.</li></ul>
       <p class="bl-dim bl-small">Class-board and World-board scores work the same as before: see the Privacy page.</p>
       <div class="bl-row" style="margin-top:12px"><button class="bl-go bl-caps" id="blBk">BACK</button></div></div>`;
     $("blBk").onclick = () => go(ctx.back === "locker" && me() ? "locker" : "who"); }
@@ -4445,30 +4465,52 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     } catch(_){}
     card(); setupNote(); }
   function card(){ const box = $("bcpCard"); if (!box) return; const pr = me();
-    if (pr){ if (pr.day !== today()){ pr.day = today(); pr.today = 0; save(); } const nx = nextUnlock(pr), pv = prevStep(pr), pct = nx ? Math.round((pr.pts - pv) / (nx[0] - pv) * 100) : 100;
-      box.innerHTML = `<button class="bcp-in" id="bcpOpen" aria-label="Open your player locker"><img class="bcp-av" alt="" src="${avURL(pr.look)}"><span class="bcp-t"><b>${esc(pr.name)}</b><span class="bcp-bar"><i style="width:${pct}%"></i></span><small>${pr.pts} pts${nx ? ` · next: ${esc(nx[3])}` : " · all unlocked"}</small></span><span class="bcp-k">LOCKER</span></button>`;
+    if (pr){ if (pr.day !== today()){ pr.day = today(); pr.today = 0; save(); } const nx = nextUnlock(pr), pv = prevStep(pr), pct = nx ? Math.round((BV(pr) - pv) / (nx[0] - pv) * 100) : 100;
+      box.innerHTML = `<button class="bcp-in" id="bcpOpen" aria-label="Open your player locker"><img class="bcp-av" alt="" src="${avURL(pr.look)}"><span class="bcp-t"><b>${esc(pr.name)}</b><span class="bcp-bar"><i style="width:${pct}%"></i></span><small>${fmtB(BV(pr))} BEATS · ${starN(pr)} &#9733;${nx ? ` · next: ${esc(nx[3])}` : " · all unlocked"}</small></span><span class="bcp-k">LOCKER</span></button>`;
     } else if (S.profiles.length){
       box.innerHTML = `<button class="bcp-in" id="bcpOpen"><span class="bcp-avs">${S.profiles.slice(0, 3).map(p => `<img class="bcp-av" alt="" src="${avURL(p.look)}">`).join("")}</span><span class="bcp-t"><b>Who's playing?</b><small>${S.profiles.some(p => p.own) ? "Tap your player (your own phone: no PIN)" : "Tap your player and type your PIN"}</small></span><span class="bcp-k">PLAYERS</span></button>`;
     } else {
-      box.innerHTML = `<button class="bcp-in" id="bcpOpen"><img class="bcp-av" alt="" src="${avURL({skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, bg: "bandroom"})}"><span class="bcp-t"><b>Make your player</b><small>Keep your name with a PIN and earn new gear as you play</small></span><span class="bcp-k">NEW</span></button>`; }
+      box.innerHTML = `<button class="bcp-in" id="bcpOpen"><img class="bcp-av" alt="" src="${avURL({skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, bg: "bandroom"})}"><span class="bcp-t"><b>Make your player</b><small>${guest().beats ? `${fmtB(guest().beats)} BEATS waiting: make your player to keep them` : "Keep your name with a PIN and earn new gear as you play"}</small></span><span class="bcp-k">NEW</span></button>`; }
     $("bcpOpen").onclick = () => openL(); }
   function setupNote(){ const pr = me(), pick = $("nickPick"); if (!pick) return; let n = $("bcpSetNote");
     if (!n){ n = document.createElement("p"); n.id = "bcpSetNote"; n.className = "note bcp-note"; pick.parentNode.insertBefore(n, pick); }
     n.hidden = !pr; if (pr) n.innerHTML = `You're playing as your player <b>${esc(pr.name)}</b>. To change the name, tap <b>Switch player</b> in your player's locker.`;
     [pick, $("nickRoll"), $("nickOwn"), $("nickLab")].forEach(e => { if (e) e.hidden = !!pr; }); if (pr && $("nick")) $("nick").value = pr.name; }
 
-  /* one finished Practice game -> points (first 4 a day), unlocks, badges; returns the end-screen line */
-  function award(o){ const pr = me(); const out = $("endPl"); if (out) out.hidden = true; if (!pr || !o || !(o.score > 0)) return "";
-    if (pr.day !== today()){ pr.day = today(); pr.today = 0; }
-    const d = PTS[o.diff] ? o.diff : "normal", cleared = o.acc == null ? true : o.acc >= .6;
-    let pts = o.daily ? 50 : PTS[d]; if (!cleared) pts = Math.round(pts / 2);
-    const capped = pr.today >= DAILY_CAP, before = pr.pts, bb = BADGES.filter(b => b[3](pr)).length;
-    pr.sessions++; if (o.daily) pr.dailies++; if (cleared && !o.daily && !pr.clears.includes(d)) pr.clears.push(d);
-    if (!capped){ pr.pts += pts; pr.today++; }
-    const got = TRACK.filter(r => r[0] > before && r[0] <= pr.pts).map(r => r[3]), nb = BADGES.filter(b => b[3](pr)).length - bb; save();
-    const line = capped ? `${pr.name}: game saved. Points are done for today (${DAILY_CAP} games a day), back tomorrow.`
-      : `${pr.name}: +${pts} pts${cleared ? "" : " (half: under 60% right)"}.` + (got.length ? ` UNLOCKED: ${got.join(", ")}!` : (nextUnlock(pr) ? ` Next: ${nextUnlock(pr)[3]} at ${nextUnlock(pr)[0]}.` : "")) + (nb ? " New badge!" : "");
-    if (out){ out.innerHTML = `<img class="bcp-av sm" alt="" src="${avURL(pr.look)}"><span>${esc(line)}</span>`; out.hidden = false; out.classList.toggle("bcp-new", got.length > 0); }
+  /* d59b: one finished Practice game -> BEATS (time x accuracy + improvement, no daily limit) + STARS; returns the end-screen line.
+     o = {game, diff, score, acc (0-1 or null), daily, lv (SUBS index played), secs (active playing seconds)} */
+  const STAR_NAME = {1: "HEAR IT", 2: "PLAY IT", 4: "OWN IT", 8: "CROWN"};
+  function award(o){ const out = $("endPl"); if (out) out.hidden = true; if (!o) return "";
+    const pr = me(), T = pr || guest(); if (pr) BV(pr); T.stars = T.stars || {}; T.pb = T.pb || {}; T.pbd = T.pbd || {};
+    const secs = Math.max(0, Math.min(3600, +o.secs || 0)); if (secs < 5 && !(o.score > 0)) return "";
+    const Sb = (typeof SUBS !== "undefined" && SUBS[o.lv]) || null, L = Sb ? Sb.level : -1, step = Sb ? Sb.tier : 0, acc = o.acc == null ? null : +o.acc, td = today();
+    const st0 = L >= 0 ? (T.stars[L] || 0) : 0, mult = acc == null ? 1 : acc < .5 ? .5 : acc < .8 ? 1 : 1.5;
+    let play = 10 * secs / 60 * mult; if (!o.daily && (st0 & 7) === 7) play *= .5; play = Math.round(play);
+    let earned = play; const bits = [];
+    if (o.daily && T.dday !== td){ T.dday = td; earned += 50; bits.push("+50 Daily"); }
+    const k = o.game + "|" + o.lv; if (o.score > 0 && o.score > (T.pb[k] || 0)){ T.pb[k] = o.score; if (T.pbd[k] !== td){ T.pbd[k] = td; earned += 25; bits.push("+25 new best"); } }
+    let got = 0; const sp = o.game === "speed" || o.game === "marathon";
+    if (!o.daily && L >= 0 && acc != null){
+      if (o.game === "copy" && acc >= .75) got |= 1;
+      if (sp && step >= 1 && acc >= .8) got |= 2;
+      if (sp && step >= 2 && o.diff && o.diff !== "normal" && acc >= .8) got |= 4;
+      if (sp && acc >= .8 && (step === 3 || o.diff === "rests")) got |= 8; }
+    const nw = got & ~st0, names = [];
+    [1, 2, 4].forEach(b => { if (nw & b){ earned += 50; names.push(STAR_NAME[b]); } }); if (nw & 8){ earned += 100; names.push(STAR_NAME[8]); }
+    if (L >= 0) T.stars[L] = st0 | got;
+    if (o.daily) try { const n = window.BCDSTREAK ? BCDSTREAK.now() : 0; T.ms = T.ms || {}; [[3, 50], [7, 100], [14, 150], [30, 300]].forEach(([d, b]) => { if (n >= d && !T.ms[d]){ T.ms[d] = 1; earned += b; bits.push(`+${b} for a ${d}-day streak`); } }); } catch(_){}
+    let line, gotU = [], nb = 0;
+    if (pr){ const before = pr.beats, bb = BADGES.filter(b => b[3](pr)).length; if (pr.day !== td){ pr.day = td; pr.today = 0; }
+      const d = PTS[o.diff] ? o.diff : "normal", cleared = acc == null ? true : acc >= .6;
+      pr.sessions++; if (o.daily) pr.dailies++; if (cleared && !o.daily && !pr.clears.includes(d)) pr.clears.push(d);
+      pr.beats += earned; pr.pts = (pr.pts || 0) + Math.round(earned / 5); pr.today++;   /* pts kept so the live page still reads this save */
+      gotU = TRACK.filter(r => r[0] > before && r[0] <= pr.beats && !(pr.owned || []).includes(r[1] + "|" + r[2])).map(r => r[3]); nb = BADGES.filter(b => b[3](pr)).length - bb; save();
+      const nx = nextUnlock(pr);
+      line = `${pr.name}: +${earned} BEATS` + (bits.length ? ` (${bits.join(", ")})` : "") + "." + (gotU.length ? ` UNLOCKED: ${gotU.join(", ")}!` : (nx ? ` Next: ${nx[3]} at ${fmtB(nx[0])}.` : "")) + (nb ? " New badge!" : "");
+    } else { T.beats += earned; gsave(T); line = `+${earned} BEATS` + (bits.length ? ` (${bits.join(", ")})` : "") + `. ${fmtB(T.beats)} waiting: make your player to keep them.`; }
+    if (out){ const sv = L >= 0 ? (T.stars[L] || 0) : 0, stars = [1, 2, 4].map(b => `<i class="${sv & b ? "on" : ""}">&#9733;</i>`).join("") + (sv & 8 ? '<i class="on cr">&#9819;</i>' : "");
+      out.innerHTML = `<img class="bcp-av sm" alt="" src="${avURL(pr ? pr.look : {skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, bg: "bandroom"})}"><span class="b59end"><span class="b59row"><b class="b59b">+${earned} BEATS</b>${L >= 0 && !o.daily ? `<span class="b59s" aria-label="Level ${L + 1} stars">LEVEL ${L + 1} ${stars}</span>` : ""}</span>${names.length ? `<b class="b59new">NEW: ${names.join(" + ")}</b>` : ""}<span>${esc(line)}</span></span>`;
+      out.hidden = false; out.classList.toggle("bcp-new", gotU.length > 0 || names.length > 0); }
     card(); return line; }
 
   /* avatar next to MY row on the class board + World board (only lists inside these boxes; never touches scripts) */
@@ -4482,7 +4524,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   if (!REDUCED) setInterval(() => { TICK++; const pr = me(); if (L && !L.hidden && view === "locker" && pr){ const look = {...pr.look, ...(ctx.preview || {})}; if ((look.tier || 0) === 3 && $("blCv")) BCSP.draw($("blCv").getContext("2d"), look, TICK); } }, 220);
 
   load();
-  window.BCP = {open: openL, close, award, sync, name: () => (me() || {}).name || "", world: () => (me() || {}).world || "", active: () => !!me(), _hashPin: hashPin, _store: KEY};
+  window.BCP = {open: openL, close, award, stars: L => starsOf(me() || guest(), L), beats: () => { const p = me(); return p ? BV(p) : guest().beats; }, sync, name: () => (me() || {}).name || "", world: () => (me() || {}).world || "", active: () => !!me(), _hashPin: hashPin, _store: KEY};
   const boot = () => { sync(); watch(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   setInterval(watch, 2000);
@@ -5297,5 +5339,114 @@ function go(){ mo.observe(document.body,{childList:true,subtree:true}); run(); }
 if(document.readyState==='loading') addEventListener('DOMContentLoaded',go); else go();
 addEventListener('resize',()=>{ document.querySelectorAll('.music svg').forEach(s=>{ s.dataset.cf=''; }); if(!q){ q=true; requestAnimationFrame(run); } });
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ document.querySelectorAll('.music svg').forEach(s=>{ s.dataset.cf=''; }); run(); });
-})();</script></body>
+})();</script><style id="d59bcss">/* d59b level picker on the game sheet */
+.b59lv{display:grid;gap:8px;margin:8px 0}
+.b59lvh{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.b59ar{height:44px;border-radius:10px;border:2px solid #3A3F4E;background:#22252F;color:#FFF6E4;font-size:16px;cursor:pointer}
+.b59ar:disabled{opacity:.35}
+.b59cur{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;background:#14161D;border:2px solid #FFC42E;border-radius:12px;padding:6px 10px;min-height:52px}
+.b59cur small{grid-column:1;grid-row:1;font:400 8px "Press Start 2P",PS2,monospace;letter-spacing:.08em;color:#B9B3C9}
+.b59cur b{grid-column:1;grid-row:2;font:400 20px "Lilita One",Lilita,sans-serif;color:#FFC42E;letter-spacing:.045em}
+.b59nm{grid-column:2;grid-row:1/3;font:500 14px/1.2 Fredoka,Fred,sans-serif;color:#FFF6E4;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.b59st{grid-column:3;grid-row:1/3;white-space:nowrap}
+.b59st i,.b59s i{font-style:normal;color:#4a4f60;font-size:16px}
+.b59st i.on,.b59s i.on{color:#FFC42E}.b59st i.cr,.b59s i.cr{color:#F06E5A}
+.b59steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.b59steps button{border:2px solid #3A3F4E;border-radius:10px;background:#22252F;color:#FFF6E4;padding:5px 2px;display:grid;gap:1px;cursor:pointer;min-height:44px}
+.b59steps button b{font:400 15px "Lilita One",Lilita,sans-serif;letter-spacing:.045em}
+.b59steps button small{font:500 11px Fredoka,Fred,sans-serif;color:#B9B3C9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b59steps button[aria-checked="true"]{border-color:#FFC42E;background:#FFC42E;color:#181A22}
+.b59steps button[aria-checked="true"] small{color:#181A22}
+.b59strip{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 4px;max-width:100%}
+.b59strip::-webkit-scrollbar{display:none}
+.b59strip button{flex:none;width:44px;min-height:44px;border:2px solid #3A3F4E;border-radius:10px;background:#22252F;color:#FFF6E4;display:grid;place-items:center;gap:2px;padding:4px 0;cursor:pointer}
+.b59strip button b{font:400 15px "Lilita One",Lilita,sans-serif}
+.b59strip button span{display:flex;gap:2px}
+.b59strip button span i{width:6px;height:6px;background:#4a4f60;display:block}
+.b59strip button span i.on{background:#FFC42E}
+.b59strip button[aria-checked="true"]{border-color:#FFC42E;box-shadow:0 0 0 2px rgba(255,196,46,.3)}
+.b59best{margin:0;text-align:center;font:400 8px "Press Start 2P",PS2,monospace;letter-spacing:.08em;color:#B9B3C9}
+.b59mic{width:100%;display:grid;gap:3px;text-align:left;border:2px solid #F06E5A;border-radius:12px;background:#2a1a20;color:#FFF6E4;padding:10px 12px;cursor:pointer;margin:0 0 8px}
+.b59mic b{font:400 17px "Lilita One",Lilita,sans-serif;letter-spacing:.045em;color:#F06E5A}
+.b59mic small{font:500 12.5px/1.3 Fredoka,Fred,sans-serif;color:#E8E2D4}
+.b59mic.on{border-color:#7BD88F;background:#17261b}.b59mic.on b{color:#7BD88F}
+/* end screen: SCORE (above) / +BEATS / STARS */
+.b59end{display:grid;gap:3px;min-width:0}
+.b59row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.b59b{font:400 18px "Lilita One",Lilita,sans-serif;letter-spacing:.045em;color:#FFC42E}
+.b59s{font:400 9px "Press Start 2P",PS2,monospace;letter-spacing:.06em;color:#FFF6E4;white-space:nowrap}
+.b59new{font:400 14px "Lilita One",Lilita,sans-serif;letter-spacing:.045em;color:#7BD88F}
+/* 320 px fixes (fix run notes, 7 Dec): game title cut ("WHO PLAYED IT R..."), Daily tile wrapping "START A STREAK" on 3 lines */
+@media (max-width:360px){
+  #scrGame .banner #msg{white-space:normal;overflow:visible;text-overflow:clip;font-size:12px;line-height:1.35}
+  #tiles .tile[data-g="daily"] .dstk .dsn{white-space:nowrap;overflow-wrap:normal;font-size:7px;letter-spacing:.05em}
+}
+/* locker: long item names (Headphones, Arcade background) spilled out of the 66 px tiles */
+#bcpL .bl-it{overflow:hidden;overflow-wrap:break-word;font-size:10px;letter-spacing:-.03em;padding-left:1px;padding-right:1px}
+#bcpL .bl-it .bl-lkt{font-size:9px;white-space:nowrap}
+.b59mic .sh{display:none}
+@media (max-width:360px),(max-height:700px){
+  .b59mic .lg{display:none}.b59mic .sh{display:inline}
+  .b59mic{padding:7px 10px;margin-bottom:6px}.b59mic b{font-size:15px}
+  .b59lv{gap:6px;margin:6px 0}
+  .b59best{display:none}
+}
+@media (max-width:360px){ .b59st{display:none} .b59cur{grid-template-columns:auto minmax(0,1fr)} }
+</style>
+<script id="d59b">/* ===== d59b (run T, 7 Dec evening): level picker on every game sheet (no SETUP needed), stars per level,
+   active-play timer for BEATS, big PLAY ON YOUR INSTRUMENT button on Speed Run. Device only; nothing sent. No emoji (rule 74). ===== */
+(function(){
+  if (typeof SUBS === "undefined" || typeof LEVELS === "undefined") return;
+  const $ = id => document.getElementById(id);
+  const E = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  /* ---------- active playing time: every tap / key / answer adds the time since the last one, up to 10 s (idle stops the clock) ---------- */
+  const IDLE = 10000; let gObj = null, t0 = 0, last = 0, act = 0;
+  function fresh(){ gObj = (typeof G === "object") ? G : null; t0 = last = performance.now(); act = 0; }
+  function bump(){ if (typeof game === "undefined" || !game || typeof G !== "object") return; if (G !== gObj) fresh(); const n = performance.now(); act += Math.min(n - last, IDLE); last = n; }
+  ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, bump, true));
+  if (typeof startGame === "function"){ const _sg = startGame; startGame = function(){ const r = _sg.apply(this, arguments); fresh(); return r; }; window.startGame = startGame; }
+  window.__B59 = {secs(){ if (typeof G !== "object" || G !== gObj) return 0; const n = performance.now();
+    if (G.mic) return Math.min(3600, (n - t0) / 1000);   /* Mic mode: no taps, the instrument plays: count the game time */
+    return Math.min(3600, (act + Math.min(n - last, IDLE)) / 1000); }};
+
+  /* ---------- level picker on the game sheet ---------- */
+  let lastG = null;
+  document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-g]"); if (t) lastG = t.dataset.g; }, true);
+  const LETTERS = ["A", "B", "C", "D"];
+  const starHTML = L => { const b = (window.BCP && BCP.stars) ? BCP.stars(L) : 0; return [1, 2, 4].map(x => `<i class="${b & x ? "on" : ""}">&#9733;</i>`).join("") + (b & 8 ? '<i class="on cr">&#9819;</i>' : ""); };
+  function statsOf(g, v){ const b = (P.best && P.best[`${g}|${v}`]) || {}; return {today: b.day === dayKey() ? b.dayS || 0 : 0, all: b.allS || 0}; }
+  function pick(g, v){ P.lastLv = Object.assign({}, P.lastLv || {}, {[g]: v}); if (g === "speed") P.lastLv.marathon = v; try { psave(); } catch(_){} }
+  function draw(box, g, v){ const S = SUBS[v], L = S.level, step = S.tier, st = statsOf(g, v);
+    box.innerHTML = `<div class="b59lvh"><button type="button" class="b59ar" data-mv="-1" aria-label="easier level" ${v === SUB_ORDER[0] ? "disabled" : ""}><svg viewBox="0 0 8 10" width="10" height="12" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 0v10L1 5z" fill="currentColor"/></svg></button>
+      <div class="b59cur"><small>LEVEL</small><b>${E(S.id)}</b><span class="b59nm">${E(LEVELS[L].n)}</span><span class="b59st" aria-label="stars on level ${L + 1}">${starHTML(L)}</span></div>
+      <button type="button" class="b59ar" data-mv="1" aria-label="harder level" ${v === SUB_ORDER[SUB_ORDER.length - 1] ? "disabled" : ""}><svg viewBox="0 0 8 10" width="10" height="12" aria-hidden="true" shape-rendering="crispEdges"><path d="M1 0v10l6-5z" fill="currentColor"/></svg></button></div>
+      <div class="b59steps" role="radiogroup" aria-label="Step">${LETTERS.map((x, j) => { const k = subIdx(L, j); return `<button type="button" role="radio" aria-checked="${j === step}" data-v="${k}"><b>${x}</b><small>${E(SUBS[k].stage)}</small></button>`; }).join("")}</div>
+      <div class="b59strip" role="radiogroup" aria-label="Level 1 to 20">${LEVELS.map((_, i) => { const k = subIdx(i, Math.min(step, 3)), b = (window.BCP && BCP.stars) ? BCP.stars(i) : 0, n = (b & 1 ? 1 : 0) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0);
+        return `<button type="button" role="radio" aria-checked="${i === L}" data-v="${k}" aria-label="Level ${i + 1}: ${E(LEVELS[i].n)}, ${n} of 3 stars"><b>${i + 1}</b><span>${[0, 1, 2].map(q => `<i class="${q < n ? "on" : ""}"></i>`).join("")}</span></button>`; }).join("")}</div>
+      <p class="b59best">BEST ${st.all} &nbsp;·&nbsp; TODAY ${st.today}</p>`;
+    const cur = box.querySelector('.b59strip [aria-checked="true"]'); if (cur) try { const sc = box.querySelector(".b59strip"); sc.scrollLeft = cur.offsetLeft - sc.clientWidth / 2 + cur.clientWidth / 2; } catch(_){}
+    const set = nv => { pick(g, nv); draw(box, g, nv); const pv = $("gs54pv"); if (pv){ try { pv.innerHTML = `<small>WHAT YOU PLAY</small>${lvFig(nv)}`; } catch(_){} } };
+    box.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { const p = SUB_ORDER.indexOf(v), q = Math.max(0, Math.min(SUB_ORDER.length - 1, p + +b.dataset.mv)); set(SUB_ORDER[q]); });
+    box.querySelectorAll("[data-v]").forEach(b => b.onclick = () => set(+b.dataset.v)); }
+
+  function micBtn(box){ const on = !!P.mic;
+    box.innerHTML = `<button type="button" class="b59mic${on ? " on" : ""}" id="b59mic"><b>${on ? "MIC MODE IS ON" : "PLAY ON YOUR INSTRUMENT"}</b><small>${on ? "Speed Run listens to your rhythm (not your notes). Tap to go back to tapping." : '<span class="lg">Mic mode (beta): the phone listens to your rhythm, not your notes. Wear headphones: the phone speaker can sound like notes. Nothing is recorded.</span><span class="sh">Listens to your rhythm, not your notes. Wear headphones.</span>'}</small></button>`;
+    $("b59mic").onclick = () => { if (P.mic){ P.mic = false; try { micStop(); } catch(_){} try { psave(); } catch(_){} micBtn(box); }
+      else { try { window.__GS54 && __GS54.close(true); } catch(_){} try { micIntro(); } catch(_){} } }; }
+
+  function enhance(){ const b = $("gs54b"); if (!b || b.querySelector(".b59lv")) return; const go = $("gs54go"), setb = $("gs54set"); if (!go || !setb) return;
+    const g = lastG; if (!g || g === "daily" || !GAMES[g]) return;
+    const v = (() => { try { const x = lvDefault(g); return SUBS[x] ? x : 0; } catch(_){ return 0; } })();
+    const st = b.querySelector(".gsst"); if (st) st.hidden = true;
+    const box = document.createElement("div"); box.className = "b59lv"; const pv = $("gs54pv");
+    (pv && pv.nextSibling) ? b.insertBefore(box, pv.nextSibling) : b.insertBefore(box, b.querySelector(".gsgo"));
+    draw(box, g, v);
+    if (g === "speed"){ const m = document.createElement("div"); m.className = "b59micw"; b.insertBefore(m, b.querySelector(".gsgo")); micBtn(m); }
+    setb.textContent = "EXTRAS"; setb.setAttribute("aria-label", "Extras: difficulty, Extra: Hard Rests, all 80 levels"); }
+  function watch(){ const b = $("gs54b"); if (!b){ setTimeout(watch, 500); return; } new MutationObserver(enhance).observe(b, {childList: true}); enhance(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
+})();
+</script>
+</body>
 </html>
