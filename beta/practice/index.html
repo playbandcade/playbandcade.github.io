@@ -1804,7 +1804,7 @@ function metClick(t, level){ /* level: 2 = bar, 1 = beat, 0 = subdivision */
 /* clicks for one bar (count-in or play-along) */
 function metroBar(t0, barS, countIn){
   const T = TS[cfg.ts], compound = cfg.ts === "6/8";
-  const six = compound && cfg.c68 !== "two", beats = compound ? (six ? 6 : 2) : T.n, beatS = barS / beats;
+  const six = compound && (countIn || cfg.c68 !== "two"), beats = compound ? (six ? 6 : 2) : T.n, beatS = barS / beats;   /* d55 M5: count-ins always all 6 (accent 1 + 4) */
   const sub = countIn ? "beat" : (cfg.subdiv || "beat");
   const per = six ? (sub === "16" ? 2 : 1) : compound ? (sub === "beat" ? 1 : sub === "16" ? 6 : 3) : sub === "8" ? 2 : sub === "trip" ? 3 : sub === "16" ? 4 : 1;
   for (let k = 0; k < beats; k++) for (let j = 0; j < (countIn ? 1 : per); j++) metClick(t0 + k*beatS + j*beatS/per, j ? 0 : (k === 0 ? 2 : six ? (k === 3 ? 1 : 0) : 1));
@@ -2163,7 +2163,7 @@ function renderMusic(staves, o = {}){
         });
         if (cfg.counts && cfg.countStyle === "full"){ const on = new Set(ev.map(e => +e.start.toFixed(3)));
           for (let g = 0; g < T.len - 1e-6; g += gridStep()){ const gk = +g.toFixed(3); if (on.has(gk)) continue; const covered = ev.find(e => e.start < g - 1e-6 && e.start + e.dur > g + 1e-6);
-            out += `<text x="${X(g) + hw/2}" y="${cfg.labels !== "none" && !perc ? rowY2 : rowY1}" class="cnt grid">${covered && covered.rest ? "(" + cntL(g) + ")" : cntL(g)}</text>`; } }
+            out += `<text x="${X(g) + hw/2}" y="${cfg.labels !== "none" && !perc ? rowY2 : rowY1}" class="cnt grid">${(covered && covered.rest) || cfg.ts === "6/8" ? "(" + cntL(g) + ")" : cntL(g)}</text>`; } }
         groups.filter(g => g.idx.length > 1).forEach(g => {
           const xs = g.idx.map(i => X(ev[i].start) + (g.up ? hw - sw : 0));
           const a = xs[0], z = xs[xs.length - 1] + sw, th = .5*SP, by = g.up ? g.by : g.by - th;
