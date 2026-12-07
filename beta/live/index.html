@@ -1953,8 +1953,12 @@ const BACKING = {
   disco:       {n:"Music: Disco", kind:"music"},
   mission:     {n:"Music: Mission control", kind:"music"},
   tavern:      {n:"Music: Tavern jig", kind:"music"},
-  woodland:    {n:"Music: Woodland folk", kind:"music"}
+  woodland:    {n:"Music: Woodland folk", kind:"music"},
+  synthwave:   {n:"Music: Synthwave (major keys)", kind:"music", major:true},   /* d54 run Q: run K style, kept */
+  samba:       {n:"Music: Samba (major keys)", kind:"music", major:true}        /* d54 run Q: run K style, kept */
 };
+/* d54 ACCURACY: a major-only style never plays behind a minor line (natural or harmonic minor): it falls back to Disco, which follows the line's own minor chords */
+function styleFor(style){ try { return style && BACKING[style] && BACKING[style].major && scaleOf(cfg.scale).minor ? "disco" : style; } catch(e){ return style; } }
 /* one bar of backing. sub = seconds per eighth (simple) or per eighth (6/8); chords: [{start,len,chord}] for this bar */
 /* d48 DISCO CHORD VARIETY (1 Dec: "vary the chord progression randomly to keep it interesting if it's just rhythm exercises"):
    on a one-note line (every rhythm level), Disco picks a fresh random order of the chords that hold that note, each time the line plays.
@@ -1970,7 +1974,7 @@ function discoVary(chords, lines, rnd = Math.random){ try {
   } catch(e){ return chords; } }
 function backingBar(style, t0, barS, chords, key, b, nbars){ BKG.on = true; try { backingBar0(style, t0, barS, chords, key, b, nbars); } finally { BKG.on = false; } }
 function backingBar0(style, t0, barS, chords, key, b, nbars){
-  if (style === "band_arcade") style = "disco";
+  if (style === "band_arcade") style = "disco"; style = styleFor(style);
   const T = TS[cfg.ts], compound = cfg.ts === "6/8", qs = barS / T.len;            /* seconds per quarter */
   const beats = compound ? 2 : T.n, beatS = barS / beats, e8 = compound ? beatS / 3 : beatS / 2;
   const segAt = pos => chords.find(c => pos >= c.start - 1e-9 && pos < c.start + c.len - 1e-9) || chords[0];
@@ -2030,6 +2034,27 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
         v_kick(t, down ? .75 : .55); v_hat(t + e8, true, BKG.calm ? .05 : .08); v_tone(t, root + (compound ? 0 : (k % 2 ? 12 : 0)), beatS * .45, "square", .06, 1400);
         if (!BKG.calm) v_tone(t + e8, root + 12, e8 * .8, "square", .035, 1400); if (back) v_clap(t, .18);
         if (down || startsHere(pos)) voic.forEach(m => v_tone(t, m + 12, Math.min(hold * .9, beatS * 1.5), "sawtooth", .012, 2600)); break;
+      /* ---- run K styles kept by the director (run K review: Samba KEEP, Synth KEEP; Second line = maybe, not added). d54: MAJOR LINES ONLY (styleFor). Accompaniment only, chord tones only,
+         a clear downbeat, something on every beat, nothing busier than the line when BKG.calm, every pitched note stops before the chord changes. ---- */
+      case "synthwave": { /* 80s synthwave: four-on-the-floor kick, big gated snare on 2 + 4, driving eighth-note saw bass on the root, wide detuned pad held per chord, a quiet chord-tone arpeggio */
+        v_kick(t, down ? .75 : .6, 120, 45, .25);
+        if (back || (compound && k === 1)){ v_noise(t, .2, .2, "bandpass", 1700); v_noise(t, .08, .1, "highpass", 4500); }
+        for (let j = 0; j < sub; j++){ const cj = chordAt(sj(j)), left = untilS(sj(j)) * .95;
+          v_tone(t + j * e8, rootMidi(cj, key), Math.min(e8 * .8, left), "sawtooth", j ? .05 : .065, 700);
+          if (!BKG.tune) v_tone(t + j * e8, chordMidis(cj, key, 79)[(k * sub + j) % 3], Math.min(e8 * .6, left), "square", .013, 4500); }
+        if (!BKG.calm) v_hat(t + e8, false, .045);
+        if (down || startsHere(pos)) voic.forEach(m => { v_tone(t, m + 12, hold * .97, "sawtooth", .011, 1500); v_tone(t, m + 12.08, hold * .97, "sawtooth", .008, 1300); });
+        break; }
+      case "samba": { /* Latin / samba: low surdo answers on beat 2 (+ 4), soft surdo on 1 (+ 3), shaker on every sixteenth (eighths when calm), woodblock "agogo" on the &s,
+                         short cavaquinho chord chops on the e and a, bass root on 1 / fifth on 2 */
+        const s16 = compound ? e8 : beatS / 4, nS = compound ? 3 : (BKG.calm ? 2 : 4);
+        v_bdrum(t, 62, back ? .62 : .3); if (down) v_kick(t, .45, 110, 50, .2);
+        for (let j = 0; j < nS; j++) v_noise(t + j * (compound ? e8 : beatS / nS), .04, j ? .035 : .055, "highpass", 6500);
+        if (!compound) v_wood(t + beatS / 2, back ? .07 : .05);
+        if (!BKG.calm && !compound) [1, 3].forEach(j => { const pj = pos + j * s16 / qs, cj = chordAt(pj); chordMidis(cj, key, 67).forEach(m => v_pluck(t + j * s16, m, Math.min(s16 * .9, untilS(pj) * .9), .035, 2600)); });
+        else if (down || startsHere(pos)) voic.forEach(m => v_pluck(t, m + 12, Math.min(beatS * .5, hold * .9), .04, 2600));
+        v_tone(t, root + (k % 2 ? f5 - 12 : 0), Math.min(beatS * .55, hold * .95), "triangle", down ? .26 : .2, 800);
+        break; }
       /* v3.46 STORY MUSIC (1 Dec: bring back the sounds from last week's video music). Accompaniment only: chord tones, no tune of its own.
          sj(j) = quarter position of sub-step j in this beat; every pitched note stops before the chord changes. */
       case "mission": { /* alien / Mission Control: low glowing drone (root + fifth, slow vibrato), glassy chord arp, Morse blips on the beat, light kick on 1 */
@@ -2064,7 +2089,8 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
 }
 /* count-in / GET READY bar lead-in: a soft drum pickup on the last beat so the band "feels" the downbeat coming */
 function leadIn(style, t0, barS, first){ BKG.on = true; try { leadIn0(style, t0, barS, first); } finally { BKG.on = false; } }
-function leadIn0(style, t0, barS, first){ if (!style || style === "none" || !BACKING[style]) return; if (style === "band_arcade") style = "disco";
+function leadIn0(style, t0, barS, first){ if (!style || style === "none" || !BACKING[style]) return; if (style === "band_arcade") style = "disco"; style = styleFor(style);
+  if (style === "synthwave" || style === "samba"){ const T0 = TS[cfg.ts], bt = cfg.ts === "6/8" ? 2 : T0.n, bS = barS / bt, lb0 = t0 + (bt - 1) * bS; v_hat(lb0, false, .08); v_hat(lb0 + bS / 2, false, .1); return; }
   const T = TS[cfg.ts], compound = cfg.ts === "6/8", beats = compound ? 2 : T.n, beatS = barS / beats, lb = t0 + (beats - 1) * beatS;
   if (style === "lofi" || style === "chip_pop" || style === "retro_quest" || style === "mission"){ v_hat(lb, false, .08); v_hat(lb + beatS / 2, false, .1); return; }
   if (style === "tavern"){ const n = compound ? 3 : 2; for (let j = 0; j < n; j++) v_bodhran(lb + j * beatS / n, .14 + j * .06); return; }
@@ -3630,13 +3656,12 @@ function printPack(){
      <label class="ck"><input type="checkbox" id="poCnt" ${o.counts ? "checked" : ""}> Counting on the student copy</label>
      <label class="ck"><input type="checkbox" id="poKey" ${o.key ? "checked" : ""}> Answer key with counting</label>
      <label class="ck nm"><input type="checkbox" id="poKLet" ${o.klet ? "checked" : ""}> Letter names in the answer key</label>
-     <label class="ck wide"><input type="checkbox" id="poKit" ${o.kit ? "checked" : ""}> Footer: free teacher pack link + QR (for other directors who see the sheet)</label>
     </div>
-    <p class="hint">Every sheet has a QR code to Bandcade Practice at this level, for practicing at home. 📧 Free teacher pack + new levels by email: <a href="${KIT_URL}" target="_blank" rel="noopener">bandcade.kit.com</a></p>
+    <p class="hint">Every sheet has a QR code to Bandcade Practice at this level, for practicing at home, and a second QR for other directors who see it: "More games free for directors: scan" (<a href="${KIT_URL}" target="_blank" rel="noopener">bandcade.kit.com</a>).</p>
     <div class="row"><button class="btn" id="poGo">Open printable sheet ▶</button><button class="btn alt" id="poClose">Cancel</button></div>`;
   const tog = () => box.querySelectorAll(".nm").forEach(x => x.style.display = $("poMode").value === "notes" ? "" : "none"); $("poMode").onchange = tog; tog();
   $("setup").hidden = false; $("poClose").onclick = () => { $("setup").hidden = true; };
-  $("poGo").onclick = () => { const q = {n:+$("poN").value, src:$("poSrc").value, grade:$("poGrade").value.trim(), band:$("poBand").value.trim(), notes:$("poNotes").value.trim(), parts:$("poParts").value, labels:$("poLab").value, counts:$("poCnt").checked, key:$("poKey").checked, kit:$("poKit").checked,
+  $("poGo").onclick = () => { const q = {n:+$("poN").value, src:$("poSrc").value, grade:$("poGrade").value.trim(), band:$("poBand").value.trim(), notes:$("poNotes").value.trim(), parts:$("poParts").value, labels:$("poLab").value, counts:$("poCnt").checked, key:$("poKey").checked, kit:true,
       mode:$("poMode").value, sg:+$("poSG").value, mel:$("poMel").value, skey:$("poSKey").value, klet:$("poKLet").checked};
     cfg.printOpts = q; save(); $("setup").hidden = true; makePrint(q); };
 }
@@ -3685,7 +3710,7 @@ async function makePrint(o){
   const block = (v, counts, labels) => { const svgs = lines.map((L, i) => svgOf(L, i, v, counts, labels)), budget = Math.max(19, (o.notes ? 170 : 178) / lines.length);
     return svgs.map((sv, i) => { const m = sv.match(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/), h = m ? 182 * (+m[2]) / (+m[1]) : 0, pct = h > budget ? Math.max(55, Math.floor(100 * budget / h)) : 100;
       return `<div class="ln"><b>${i + 1}</b><div class="sv" style="width:${pct}%">${sv}</div></div>`; }).join(""); };
-  const foot = `<div class="foot"><div class="pq">${qrSvg(pUrl, 2)}</div><div class="ft"><b>Practice this level on your phone: playbandcade.github.io/practice</b><br>Count it, clap it, then play it · made with Bandcade Live (free) · playbandcade.github.io/live${o.kit !== false ? `<br>Band directors: free teacher pack + new levels by email · bandcade.kit.com/8ae303e27d` : ""}</div>${o.kit !== false ? `<div class="kq">${qrSvg(KIT_URL, 2)}<small>teacher pack</small></div>` : ""}</div>`;
+  const foot = `<div class="foot"><div class="pq">${qrSvg(pUrl, 2)}</div><div class="ft"><b>Practice this level on your phone: playbandcade.github.io/practice</b><br>Count it, clap it, then play it · made with Bandcade Live (free) · playbandcade.github.io/live<br>Band directors: more games free (teacher pack + new levels by email) · bandcade.kit.com/8ae303e27d</div><div class="kq"><small>More games free for directors: scan</small>${qrSvg(KIT_URL, 2)}</div></div>`;   /* d54 run Q: on every sheet, no opt-out */
   let html0 = pages.map(([v, who]) => `<div class="page">${head(v, who, false)}${block(v, o.counts, notesMode ? o.labels : "none")}${foot}</div>`).join("");
   if (o.key){ const [v, who] = pages[0]; html0 += `<div class="page">${head(v, who + " · with counting" + (notesMode && o.klet && v !== "perc" ? " + letter names" : ""), true)}${block(v, true, notesMode ? (o.klet && v !== "perc" ? "letters" : o.labels) : "none")}${foot}</div>`; }
   const css = `@font-face{font-family:Brav;src:url(data:font/woff2;base64,${BRAV64}) format('woff2')}@page{size:auto;margin:11mm 12mm}:root{--gold:#C99A1E;--ink:#1B1D26}html,body{background:#fff}body{font:13px Arial,Helvetica,sans-serif;color:var(--ink);margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:19px;margin:0;font-weight:700}h2{font-size:12.5px;margin:2px 0 0;color:#444;font-weight:600}
@@ -3694,7 +3719,7 @@ async function makePrint(o){
 .ln{display:grid;grid-template-columns:8mm 1fr;align-items:start;break-inside:avoid;page-break-inside:avoid;margin:0}.ln b{font-size:12px;margin-top:6.5mm;width:5.6mm;height:5.6mm;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-weight:700}
 svg{width:100%;height:auto}svg text{fill:#111}svg rect{fill:#111}svg path{fill:#111}svg path.tupb{fill:none;stroke:#111}.mg,.nh{font-family:Brav;font-size:80px}.slab,.mnum{font:20px Arial}.cnt{font:30px Arial;text-anchor:middle;fill:#333}.cnt.grid{fill:#888}.cnt.rc{fill:#555}.deg{font:bold 30px Arial;text-anchor:middle;fill:#111}
 .page{break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}
-.foot{display:flex;align-items:center;gap:3mm;border-top:1px solid var(--gold);padding-top:2mm;margin-top:3mm;font-size:10px;color:#555;break-inside:avoid;page-break-inside:avoid}.foot .ft{flex:1;line-height:1.45}.foot b{color:#222;font-size:11px}.pq svg,.kq svg{width:18mm;height:18mm;display:block}.pq svg rect,.kq svg rect{fill:#fff}.pq svg path,.kq svg path{fill:#000}.kq{display:grid;justify-items:center;font-size:8px;color:#777}`;
+.foot{display:flex;align-items:center;gap:3mm;border-top:1px solid var(--gold);padding-top:2mm;margin-top:3mm;font-size:10px;color:#555;break-inside:avoid;page-break-inside:avoid}.foot .ft{flex:1;line-height:1.45}.foot b{color:#222;font-size:11px}.pq svg,.kq svg{width:18mm;height:18mm;display:block}.pq svg rect,.kq svg rect{fill:#fff}.pq svg path,.kq svg path{fill:#000}.kq{display:grid;justify-items:center;gap:1mm;width:28mm;text-align:center;font-size:10px;line-height:1.2;color:#222;font-weight:700}`;
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bandcade ${notesMode ? "sight-reading" : "rhythm reading"} · ${esc(lvName)}</title><style>${css}</style></head><body>${html0}<script>setTimeout(()=>print(),500)<\/script></body></html>`;
   const fname = `bandcade-${notesMode ? "sight-reading" : "rhythm-reading"}-${(cfg.custom ? "custom" : SUBS[cfg.lv].id)}-${new Date().toISOString().slice(0, 10)}.html`;
   printPack.lastHtml = html; printPack.lastLines = lines; printPack.lastInfo = {key, W, g, pages, pUrl};
