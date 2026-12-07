@@ -552,6 +552,10 @@ header.hud nav button *{pointer-events:none}
  body.playing:not(.rmphone) #musicWrap{max-height:calc(100dvh - 250px);overflow-y:auto}
 }
 @media (max-width:700px) and (orientation:portrait){body:not(.rmphone) .banner>.qbbar,body:not(.rmphone) #sub,body:not(.rmphone) .foot{display:none!important}}
+/* d53b: the Sound / Notes captions never squeeze under their caret (it read "Sount", "countng"); the level picker keeps its full arrow.
+   Room comes from Look + Print moving into MENU under 1500 px (both are More tiles) */
+@media(min-width:701px){header.hud .hright .hpop summary.ibtn>span{flex-shrink:0;overflow:visible;white-space:nowrap}header.hud .hright .lvlpick{flex-shrink:0}}
+@media(min-width:701px) and (max-width:1500px){body:not(.simplemenu):not(.menu-lesson) header.hud .hright #disp,body:not(.simplemenu):not(.menu-lesson) header.hud .hright #prBtn{display:none!important}}
 @media(min-width:701px) and (max-width:1180px){body:not(.simplemenu):not(.menu-lesson) header.hud .hright #gear,body:not(.simplemenu):not(.menu-lesson) header.hud .hright #fs{display:none!important}}
 </style>
 <style>/* run A 2 Dec (F6): no text selection / callout / double-tap zoom on tap targets */
