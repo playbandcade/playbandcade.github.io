@@ -774,7 +774,7 @@ html.play54 #pad,html.play54 #musicWrap,html.play54 #scrGame .banner,html.play54
 }
 
 </style>
-</head>
+<style id="d58b-fix">@media (max-width:700px){body.playing #scrGame .controls>#hear[disabled]{display:none}}@media (max-width:700px) and (max-height:760px){#scrGame .dtempo span{display:flex;align-items:baseline;gap:6px;line-height:1}#scrGame .dtempo span small{font-size:11px}#scrGame .dtempo .btn{min-height:40px}#scrGame .dsame{display:none}}</style></head>
 <body>
 <script>/* ===== RULE 74 (2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live (d43) and Practice (d44) UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
@@ -2591,7 +2591,7 @@ try { Object.assign(P, JSON.parse(localStorage.getItem("bandcade-practice-me") |
 function psave(){ try { localStorage.setItem("bandcade-practice-me", JSON.stringify(P)); } catch(_){} }
 cfg.view = "perc"; cfg.labels = "none"; cfg.counts = true; cfg.countStyle = "full"; cfg.faces = "off"; cfg.guide = "trumpet"; cfg.click = true; cfg.countIn = 1; cfg.snare = false; cfg.backing = "none"; cfg.hilite = true; cfg.marks = "none";
 const GAMES = {
-  speed: {n:"SPEED RUN", c:"SR", d:"Tap the rhythm. Every clean run speeds it up. 2 lives."},
+  speed: {n:"SPEED RUN", c:"SR", d:"Tap the rhythm. Every clean line is faster. 2 lives."},
   copy:  {n:"COPYCAT", c:"CC", d:"Hear it once. Which line was it? A, B or C. 8 rounds."},
   right: {n:"WHO PLAYED IT RIGHT?", c:"WR", d:"Two players, one line. One of them messes it up. Who got it right? 8 rounds."},
   count: {n:"COUNT IT", c:"CT", d:"One note lights up. Which count is it? 10 rounds. Faster = more points."},
@@ -2746,8 +2746,12 @@ function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.max
   G.mic = kind === "speed" && !!P.mic && MIC.ok;
   G.hud = () => kind === "daily" ? `DAILY ${SUBS[cfg.lv].id} · ${QN()} ${G.bpm} · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm}`; srNew(); }
 function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i], lv: cfg.lv, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[i].bars, 2), restMode: G.diff === "rests" ? "lots" : "normal", ...keep}; G.bpm = SUBS[i].bpm + (G.diff === "expert" ? 10 : 0); }
-function srNew(){ cancelAuto(); if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
-  else G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? `${QN()} ${G.bpm}` : GAMES[game].n, G.round ? "Faster! Same idea: tap every note, not the rests." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`);
+/* d58b (7 Dec fix run): SPEED RUN ramp. Steepest first: x1.12 for clean lines 1-3, x1.08 for 4-6, x1.05 after; at least +6 bpm; cap 240.
+   Each line is played SR_SAME times (new line, then the same line faster), so the speed-up is easy to hear. */
+const SR_SAME = 2;
+function srNextBpm(b, r){ const f = r <= 3 ? 1.12 : r <= 6 ? 1.08 : 1.05; return Math.min(240, Math.max(b + 6, Math.round(b * f))); }
+function srNew(){ cancelAuto(); const same = G.kind === "speed" && G.keepLine && G.line; G.keepLine = false; if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
+  else if (!same) G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? (G.kind === "speed" && G.prevBpm ? `FASTER! ${QN()} ${G.prevBpm} → ${G.bpm}` : `${QN()} ${G.bpm}`) : GAMES[game].n, G.round ? (G.kind === "speed" ? (same ? "Same line, faster. Tap every note, not the rests." : "New line, faster. Tap every note, not the rests.") : "Faster! Same idea: tap every note, not the rests.") : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`);
   if (G.diff === "expert"){ say("MEMORIZE IT", `Expert: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
 function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">MEMORIZE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">Long notes: keep your finger DOWN for the whole note${G.mic ? " (hold the sound)" : ""}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
   const dT = G.kind === "daily" ? (() => { const [lo, hi] = dailyRange(); return `<div class="dtempo" role="group" aria-label="Daily tempo"><button class="btn alt sm" id="dtm" ${G.bpm <= lo ? "disabled" : ""} aria-label="slower">−</button><span>${QN()} <b>${G.bpm}</b><small>×${dailyTempoX(G.bpm).toFixed(2)} bonus</small></span><button class="btn alt sm" id="dtp" ${G.bpm >= hi ? "disabled" : ""} aria-label="faster">+</button></div><small class="dsame">Same line for everyone today · tempo is your only choice · <a href="#" id="dhow0">how scoring works</a></small>`; })() : "";
@@ -2802,11 +2806,11 @@ function srJudge(){
     if (top) G.bpm = Math.min(240, G.bpm + 8); else { G.lvCur = nxt; srLevel(nxt); } hud(); controls(`<button class="btn" id="nx">Next: ${SUBS[G.lvCur].id} ▶</button>`); $("nx").onclick = srNew; autoNext(srNew); return; }
   if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point");
     say(`CLEAN! +${gain}`, fbTxt);
-    G.bpm = Math.min(240, G.bpm + (G.round > 4 ? 12 : 8)); hud(); controls(`<button class="btn" id="nx">Next: ${QN()} ${G.bpm} ▶</button>`); $("nx").onclick = srNew; autoNext(srNew); lvUpCheck(); }
+    G.prevBpm = G.bpm; G.topBpm = G.bpm; G.bpm = srNextBpm(G.bpm, G.round); G.keepLine = SR_SAME > 1 && G.round % SR_SAME !== 0; hud(); controls(`<button class="btn" id="nx">Faster: ${QN()} ${G.bpm} ▶</button>`); $("nx").onclick = srNew; autoNext(srNew); lvUpCheck(); }
   else { G.lives--; jingle("buzz"); hud(); livesHit();
     say(G.lives ? `OOPS! −1 ♥ · ${G.lives} ${G.lives === 1 ? "LIFE" : "LIVES"} LEFT` : "OUT OF LIVES", `${hits} of ${exp.length} notes in time. ${fbTxt}`);
     if (G.lives) { controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; }
-    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ${QN()} ${G.bpm - (G.round ? 8 : 0)} · ${G.round} clean lines`); } }
+    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ${QN()} ${G.round && G.topBpm ? G.topBpm : G.bpm} · ${G.round} clean lines`); } }
 }
 
 /* ---------- COPYCAT: which line? ---------- */
@@ -5280,5 +5284,18 @@ window.playSample = playSample = function(id, t, midi, len, vol){ if (vol === un
 window.__snd58 = {TRIM, GTRIM, gs, n:0};
 })();
 </script>
-</body>
+<script id="d58b-cntfit">(function(){
+function fit(svg){ const t=[...svg.querySelectorAll('text.cnt')]; if(t.length<2) return; t.forEach(e=>{ e.style.fontSize=''; });
+  const rows={}; t.forEach(e=>{ const k=Math.round(+e.getAttribute('y')||0); (rows[k]=rows[k]||[]).push(e); });
+  Object.values(rows).forEach(r=>{ r.sort((a,b)=>(+a.getAttribute('x'))-(+b.getAttribute('x')));
+    for(let pass=0;pass<6;pass++){ let hit=false; const bb=r.map(e=>{ try{ return e.getBBox(); }catch(_){ return null; } });
+      for(let i=0;i+1<r.length;i++){ const a=bb[i], b=bb[i+1]; if(!a||!b||!a.width||!b.width) continue; if(a.x+a.width+3>b.x){ hit=true; [r[i],r[i+1]].forEach(e=>{ const f=parseFloat(getComputedStyle(e).fontSize)||22, base=+(e.dataset.f0||(e.dataset.f0=f)); const nf=Math.max(base*.62,f*.92); e.style.fontSize=nf+'px'; }); } }
+      if(!hit) break; } }); }
+let q=false; function run(){ q=false; document.querySelectorAll('.music svg').forEach(svg=>{ if(svg.dataset.cf==='1') return; svg.dataset.cf='1'; fit(svg); }); }
+const mo=new MutationObserver(ms=>{ for(const m of ms){ if(m.target.nodeName==='SCRIPT') continue; if(m.addedNodes.length){ if(!q){ q=true; requestAnimationFrame(run); } return; } } });
+function go(){ mo.observe(document.body,{childList:true,subtree:true}); run(); }
+if(document.readyState==='loading') addEventListener('DOMContentLoaded',go); else go();
+addEventListener('resize',()=>{ document.querySelectorAll('.music svg').forEach(s=>{ s.dataset.cf=''; }); if(!q){ q=true; requestAnimationFrame(run); } });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ document.querySelectorAll('.music svg').forEach(s=>{ s.dataset.cf=''; }); run(); });
+})();</script></body>
 </html>
