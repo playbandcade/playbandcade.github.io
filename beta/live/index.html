@@ -527,6 +527,22 @@ body:not([data-theme=light]) .opt:not([aria-pressed=true]),body:not([data-theme=
 @media(max-height:760px){.mtiles{grid-auto-rows:52px!important;gap:6px}.mtile b{font-size:18px}.mtile i{font-size:24px}#moreBody h3{margin:6px 0 4px}}
 @media(max-height:620px){.mtile span{display:none!important}.mtiles{grid-auto-rows:44px!important}}
 header.hud nav button *{pointer-events:none}
+/* d55 run R l_m1 ("when you hover over a game can it light up"): game tabs + menu tiles light up gold on hover and keyboard focus; outline/glow only (no size change), 120 ms, still under reduced motion */
+header.hud nav button{transition:box-shadow .12s ease,background-color .12s ease,color .12s ease;outline:0}
+header.hud nav button:hover,header.hud nav button:focus-visible{box-shadow:0 0 0 3px #FFC42E,0 0 14px 2px rgba(255,196,46,.55);color:var(--ink)}
+header.hud nav button[aria-pressed=true]:hover,header.hud nav button[aria-pressed=true]:focus-visible{box-shadow:0 0 0 3px #FFF6E4,0 0 16px 3px rgba(255,196,46,.75);color:#181A22}
+body[data-theme=light] header.hud nav button:hover,body[data-theme=light] header.hud nav button:focus-visible{box-shadow:0 0 0 3px #C99300,0 0 12px 2px rgba(201,147,0,.45)}
+body[data-theme=light] header.hud nav button[aria-pressed=true]:hover,body[data-theme=light] header.hud nav button[aria-pressed=true]:focus-visible{box-shadow:0 0 0 3px #181A22,0 0 12px 2px rgba(201,147,0,.5)}
+#moreBody .mtile{transition:box-shadow .12s ease,border-color .12s ease;outline:0}
+#moreBody .mtile:hover,#moreBody .mtile:focus-visible{border-color:#FFC42E;box-shadow:0 0 0 2px #FFC42E,0 0 14px 2px rgba(255,196,46,.5)}
+body[data-theme=light] #moreBody .mtile:hover,body[data-theme=light] #moreBody .mtile:focus-visible{border-color:#C99300;box-shadow:0 0 0 2px #C99300,0 0 12px 2px rgba(201,147,0,.4)}
+@media(prefers-reduced-motion:reduce){header.hud nav button,#moreBody .mtile{transition:none}}
+/* d55 run R l_menu: GAMES group at the top of MENU: 3 per row, one line each, the game playing now in gold */
+#moreBody .mtiles.mgames{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:52px!important}
+#moreBody .mgame{grid-template-columns:28px 1fr;grid-template-rows:1fr;align-items:center;column-gap:8px;padding:4px 10px}#moreBody .mgame i{grid-row:1;font-size:20px!important}#moreBody .mgame i svg{width:22px;height:auto}
+#moreBody .mgame b{font-size:15px!important;line-height:1.05;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:normal}
+#moreBody .mgame.on{background:#FFC42E;color:#181A22}
+@media(max-height:820px){#moreBody .mtiles.mgames{grid-auto-rows:40px!important;gap:6px}}@media(max-height:760px){#moreBody .mtiles.mgames{grid-auto-rows:38px!important}}
 /* d53 A1 ("I don't see the menu at all as an option now"): a gold MENU button at the end of the toolbar at EVERY width, in every layout;
    Help + Feedback move into it (they are tiles in the More sheet) so the row still fits */
 @media(min-width:701px){header.hud .hright #moreBtn{display:flex!important;align-items:center;gap:6px;background:var(--gold);color:#181A22;padding:6px 12px;flex-shrink:0}
@@ -1828,6 +1844,18 @@ const K4 = {"10":{"0":{"ez":0.25,"add":["e"]},"1":{"ez":0.4,"add":["e"]}},"11":{
 const SUBS = SUBS_D52.map((S, k) => { const L = k >= 60 ? k - 60 : Math.floor(k / 3), t = k >= 60 ? 3 : k % 3, pic = (t === 0 && PIC_A[L] || PIC[L]).filter(id => figFits(id, S.ts));
   const tw = (K4[L] || {})[t] || {}, rh = [...new Set([...S.rhythms, ...pic, ...(tw.add || []).filter(id => figFits(id, S.ts))])].filter(id => !(tw.drop || []).includes(id) || pic.includes(id));
   return {...S, rhythms: rh, pic, picW: tw.fw || (S.focusW || 1.6), ez: tw.ez || 1}; });
+/* run R (7 Dec, the director on Level 15: "Doing groups of 3s is very different to quarter-eighth and eighth-quarter"): triplet groups (t3) and the
+   quarter-eighth / eighth-quarter triplet figures (tm) are never in the same step. 15A Learn + 15B Intermediate = eighth-note triplet groups only
+   (15A thinner: about one triplet group per bar, the rest plain quarters/eighths); 15C Hard + 15D Expert = the quarter-eighth triplet figures (no t3 groups).
+   The Daily keeps SUBS_D52 (unchanged). */
+const STEP_R = {
+  "15A": {rhythms:["t3","q","e"], focus:"t3", pic:["t3"], picW:0.8, ez:2},
+  "15B": {rhythms:["t3","q","qr","h","e"], focus:"t3", pic:["t3"], picW:3, ez:0.6},
+  "15C": {focus:"tm", pic:["tm"]},
+  "15D": {focus:"tm", pic:["tm"]}
+};
+SUBS.forEach(S => { const o = STEP_R[S.id]; if (!o) return; Object.assign(S, o);
+  if (S.tier >= 2) S.rhythms = S.rhythms.filter(id => id !== "t3"); });
 function subIdx(level, tier){ return tier < 3 ? level*3 + tier : 60 + level; }
 function levelOf(i){ return i >= 60 ? i - 60 : Math.floor(i / 3); }
 function tierIdx(i){ return i >= 60 ? 3 : i % 3; }
@@ -3870,10 +3898,16 @@ const MORE_TILES = [["THIS LESSON", [["wuBtn","▶","Warm-up autopilot","Runs 5,
   ["SET UP", [["disp","🎨","Look","Theme, colors, music size"],["gear","⚙","Level builder","Make your own level"]]],
   ["SHARE + HELP", [["prBtn","🖨","Print / PDF","Sheets + answer key"],["helpBtn","?","How to run it","Keys and quick start"],["emailBtn","🎁","Free teacher pack","Printable sheets"],["fbBtn","💬","Feedback","Tell us what to fix"],["fs","⛶","Full screen","Best on a projector (F)"]]],
   ["OLDER GAMES", [["oldBattle","⚔","Team Battle","Boss Raid replaced it"],["kothTab","🏆","King of the Hill","Boss Raid replaced it"]]]];
+/* d55 run R (7 Dec, "should they open from menu anyway?"): every game in the toolbar is also the first group of the MENU sheet (one tap, same as its tab), the current game marked */
+function navGames(){ return [...document.querySelectorAll("header.hud nav button")].filter(b => !b.hidden && getComputedStyle(b).display !== "none"); }
+function gamesHTML(){ const gs = navGames(); if (!gs.length) return "";
+  return `<h3>GAMES</h3><div class="mtiles mgames">${gs.map((b, i) => { const lg = b.querySelector(".nlong"), ic = b.querySelector("i"), n = ((lg ? lg.textContent : [...b.childNodes].filter(x => !(x.nodeType === 1 && x.tagName === "I")).map(x => x.textContent).join("")) || "").trim();
+    const on = b.getAttribute("aria-pressed") === "true"; return `<button type="button" class="mtile mgame${on ? " on" : ""}" data-mg="${i}"${on ? ' aria-current="true"' : ""}><i>${ic ? ic.innerHTML : ""}</i><b>${esc(n)}</b></button>`; }).join("")}</div>`; }
+function gamesBind(d){ const gs = navGames(); $("moreBody").querySelectorAll("[data-mg]").forEach(t => t.onclick = () => { d.close(); const b = gs[+t.dataset.mg]; if (b) b.click(); }); }
 function openMore(){ const d = $("moreDlg"); if (!d) return;
-  $("moreBody").innerHTML = MORE_TILES.map(([h, ts]) => `<h3>${h}</h3><div class="mtiles">${ts.map(([id, ic, n, sub]) => `<button type="button" class="mtile" data-mt="${id}"><i>${ic}</i><b>${n}</b><span>${sub}</span></button>`).join("")}</div>`).join("");
+  $("moreBody").innerHTML = gamesHTML() + MORE_TILES.map(([h, ts]) => `<h3>${h}</h3><div class="mtiles">${ts.map(([id, ic, n, sub]) => `<button type="button" class="mtile" data-mt="${id}"><i>${ic}</i><b>${n}</b><span>${sub}</span></button>`).join("")}</div>`).join("");
   $("moreBody").querySelectorAll("[data-mt]").forEach(b => b.onclick = () => { d.close(); const t = $(b.dataset.mt); if (t) t.click(); });
-  d.showModal(); }
+  gamesBind(d); d.showModal(); }
 (function(){ try { const q = new URLSearchParams(location.search).get("menu"); if (MENUS.includes(q)){ cfg.menu = q; save(); applyDisplay(); } } catch(_){}
   const mb = $("moreBtn"); if (mb) mb.onclick = openMore; const mc = $("moreClose"); if (mc) mc.onclick = () => $("moreDlg").close(); applyDisplay(); })();
 
@@ -4202,9 +4236,9 @@ const MENU_GROUPS = {
   tools: ["🛠 TOOLS", [["gear","🧩","Level builder","Make your own level"],["prBtn","🖨","Print / PDF","Sheets + answer key"],["fs","⛶","Full screen","Best on a projector (F)"],["helpBtn","?","How to run it","Keys and quick start"],["fbBtn","💬","Feedback","Tell the maker what to fix"],["emailBtn","🎁","Free teacher pack","Printable rhythm sheets + quick-start"]]],
   older: ["OLDER GAMES", [["oldBattle","⚔","Team Battle","Boss Raid replaced it"],["kothTab","🏆","King of the Hill","Boss Raid replaced it"]]]};
 function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const ph = gs.includes("phone"); gs = gs.filter(g => g !== "phone"); const G = gs.map(g => MENU_GROUPS[g]);
-  $("moreBody").innerHTML = (ph ? phoneMenuHTML() : "") + G.map(([h, ts]) => `<h3>${h}</h3><div class="mtiles">${ts.map(([id, ic, n, sub]) => `<button type="button" class="mtile" data-mt="${id}"><i>${ic}</i><b>${n}</b><span>${sub}</span></button>`).join("")}</div>`).join("");
+  $("moreBody").innerHTML = (ph ? phoneMenuHTML() : gamesHTML()) + G.map(([h, ts]) => `<h3>${h}</h3><div class="mtiles">${ts.map(([id, ic, n, sub]) => `<button type="button" class="mtile" data-mt="${id}"><i>${ic}</i><b>${n}</b><span>${sub}</span></button>`).join("")}</div>`).join("");
   $("moreBody").querySelectorAll("[data-mt]").forEach(b => b.onclick = () => { d.close(); const t = $(b.dataset.mt); if (!t) return; if (t.tagName === "DETAILS"){ document.querySelectorAll("details.hpop").forEach(x => x.open = false); setTimeout(() => { t.open = true; t.classList.add("float"); }, 30); } else t.click(); });
-  if (ph) phoneMenuBind(d);
+  if (ph) phoneMenuBind(d); else gamesBind(d);
   d.showModal(); }
 (function(){ const hr = document.querySelector(".hright"); if (!hr) return;
   const mk = (id, ic, n, gs) => { const b = document.createElement("button"); b.className = "ibtn grp"; b.id = id; b.type = "button"; b.innerHTML = `${ic}<span>${n}</span> ▾`; b.onclick = () => openGroup(gs); return b; };
@@ -4793,7 +4827,9 @@ function grooveBar(t0, barIdx, ts, qS, style = "arcade", root = 46, dest){
     const six = ts === "6/8", e8 = qS / 2, n8 = Math.round(lenS / e8), b4 = barIdx % 4, bq = six ? 3 * e8 : qS, nb = six ? 2 : T.n;
     /* d53 (6 Dec: "Boss raid should sound more sinister"): both minor grooves moved down an octave, filters closed, high chip calls gone */
     if (style === "dark"){   /* DARK DRIVE: i - bII - bVI - V (phrygian half step) over a pounding low eighth-note bass; snare on the backbeat; a low half-step "warning" call (i -> flat 2) */
-      const DK = [[0, [0, 3, 7]], [1, [1, 5, 8]], [8, [8, 12, 15]], [7, [7, 11, 14]]], [dr, dc] = DK[b4];
+      /* run R (7 Dec, the director: "the last two 'melodic lines' should be swapped", 4/4 + 6/8): bars 3 and 4 trade places, each with its own chord, bass line
+         and top call: i - bII - V - bVI. The leading-tone call (7 -> 8) now comes in bar 3 over V, the half-step call in bar 4 over bVI; the drum fill stays in bar 4 */
+      const DK = [[0, [0, 3, 7]], [1, [1, 5, 8]], [8, [8, 12, 15]], [7, [7, 11, 14]]], bi = [0, 1, 3, 2][b4], [dr, dc] = DK[bi];
       for (let u = 0; u < n8; u++){ const acc = six ? u % 3 === 0 : u % 2 === 0, oct = u === n8 - 1 ? 12 : 0;
         tone(t0 + u * e8, mf(root + dr + oct), e8 * .78, "triangle", acc ? .34 : .24, 520, dest); tone(t0 + u * e8, mf(root + dr - 12), e8 * .7, "sawtooth", acc ? .07 : .045, 260, dest);
         hat(t0 + u * e8, false, acc ? .035 : .018, dest); }
@@ -4801,7 +4837,7 @@ function grooveBar(t0, barIdx, ts, qS, style = "arcade", root = 46, dest){
         if (six){ if (k === 0){ kick(tb, .75, 110, 36, .32, dest); kick(tb + 2 * e8, .5, 110, 36, .24, dest); } else { kick(tb, .6, 110, 36, .28, dest); snare(tb, .26, dest); } }
         else { if (k % 2 === 0){ kick(tb, .75, 110, 36, .32, dest); if (k === 0) kick(tb + 1.5 * qS, .55, 110, 36, .24, dest); } else snare(tb, .26, dest); } }
       dc.forEach(x => tone(t0, mf(root + 12 + x), Math.min(lenS * .6, 1.1), "sawtooth", .03, 620, dest));
-      const top = root + 12 + (b4 === 3 ? 11 : 0), top2 = root + 12 + (b4 === 3 ? 12 : 1);
+      const top = root + 12 + (bi === 3 ? 11 : 0), top2 = root + 12 + (bi === 3 ? 12 : 1);
       tone(t0, mf(top), bq * .9, "sawtooth", .05, 900, dest); tone(t0 + (six ? bq : 2 * qS), mf(top2), bq * .9, "sawtooth", .05, 900, dest);
       if (b4 === 3){ const fl = six ? [3, 4, 5] : [6, 7]; fl.forEach((u, i) => kick(t0 + u * e8, .4 + i * .1, 170 - i * 30, 70, .18, dest)); }
       return; }
@@ -4810,7 +4846,12 @@ function grooveBar(t0, barIdx, ts, qS, style = "arcade", root = 46, dest){
     for (let u = 0; u < n8; u++) tone(t0 + u * e8, mf(root), e8 * .7, "triangle", (u % (six ? 3 : 2) === 0 ? .32 : .22) * grow, 480, dest);
     [0, 3, up].forEach(x => { tone(t0, mf(root + 12 + x), lenS * .95, "sawtooth", .03 * grow, 700, dest); tone(t0, mf(root + 12 + x) * 1.005, lenS * .95, "sawtooth", .02 * grow, 600, dest); });
     tone(t0, mf(root + 12 + up), lenS * .9, "square", .018 * grow, 800, dest);
-    for (let k = 0; k < nb; k++){ const tb = t0 + k * bq; kick(tb, .66 * grow, 100, 34, .34, dest); kick(tb + e8 * .5, .44 * grow, 100, 34, .26, dest); if (six ? k === 1 : k % 2 === 1) snare(tb, .16 * grow, dest); }
+    /* run R (7 Dec, the director: "In 6/8 though the two quick drums in succession sound like a glitch"): the heartbeat's second kick came a 16th after
+       every beat, off the 6/8 eighth grid. 6/8 now = DUM on the beat + a soft "da" on the third eighth leading into the next beat (eighths apart, the jig lilt);
+       in bar 4 the tom roll already covers that eighth. 4/4 keeps its 16th heartbeat (simple meter). */
+    for (let k = 0; k < nb; k++){ const tb = t0 + k * bq; kick(tb, .66 * grow, 100, 34, .34, dest);
+      if (!six) kick(tb + e8 * .5, .44 * grow, 100, 34, .26, dest); else if (!(b4 === 3 && k === nb - 1)) kick(tb + 2 * e8, .4 * grow, 100, 34, .24, dest);
+      if (six ? k === 1 : k % 2 === 1) snare(tb, .16 * grow, dest); }
     for (let u = 0; u < n8; u++) hat(t0 + u * e8, false, .014, dest);
     if (b4 === 3){ const n16 = n8 * 2; for (let u = n16 / 2; u < n16; u++) kick(t0 + u * e8 / 2, .12 + .3 * (u - n16 / 2) / (n16 / 2), 150, 90, .09, dest); }
     if (b4 === 0) noise(t0, 1.2, .04, "lowpass", 400, dest);
