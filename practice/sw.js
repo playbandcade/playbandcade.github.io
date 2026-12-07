@@ -1,12 +1,16 @@
-/* Bandcade service worker (v3.43). One per app folder (/live/, /practice/, /beta/live/, /beta/practice/): scope = that folder.
+/* Bandcade service worker (v3.46, Practice d58 run R: own cache per folder; only ever clears its own folder's entries, never another app's). One per app folder (/live/, /practice/, /beta/live/, /beta/practice/): scope = that folder.
    The page is ONE file, so caching it makes the app open offline. Network first for the page (updates arrive as soon as you're
    online), cache first for the small icons/manifest. Supabase (leaderboards, buzzers, usage counts) and anything on another
    site is never touched: it stays online-only. */
-const VER = "bc-3.43";
+const SCOPE = new URL(self.registration.scope).pathname, VER = "bc-3.47" + SCOPE;
 const CORE = ["./", "manifest.webmanifest", "icons/APP-192.png", "icons/APP-512.png"];
 const APP = self.registration.scope.includes("/practice/") ? "practice" : "live";
 self.addEventListener("install", e => { e.waitUntil(caches.open(VER).then(c => c.addAll(CORE.map(u => u.replace("APP", APP)))).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil((async () => {
+  const ks = await caches.keys();
+  await Promise.all(ks.filter(k => k.startsWith("bc-") && k !== VER && k.endsWith(SCOPE)).map(k => caches.delete(k)));   /* older caches of THIS folder */
+  for (const k of ks.filter(k => k === "bc-3.43")){ const c = await caches.open(k); for (const r of await c.keys()) if (r.url.startsWith(self.registration.scope)) await c.delete(r); }   /* the old shared cache: only this folder's entries */
+  await self.clients.claim(); })()); });
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin || !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
