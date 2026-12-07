@@ -3987,6 +3987,23 @@ const BCSP = (() => {
     if (DESIGN[design]) DESIGN[design](c, c2); else { box(17, 29, 5, 4, c2); R(18, 30, 3, 1, shade(c, 1.15)); } R(15, 36, 18, 2, '#2A2230'); P(23, 36, GOLD); P(24, 36, GOLD); ctx.restore(); }
 
   /* ---------- the whole character ---------- */
+  /* run R (p_shirts, 7 Dec: "you can't see them with some instruments"): (1) DPL = where each design sits on the chest for each instrument
+     (measured: the offset that shows the most of it, clipped to the chest); (2) SDECO = the design carried on the sleeves too
+     (stripes / checks / glitch pixels along the arm, a star / note / bolt patch on the upper arm, a chevron cuff), so it reads even when
+     the instrument covers the chest. Plain shirts and the band jacket are unchanged. */
+  const DPL = {"clarinet":{"star":[5,1],"note":[5,0],"bolt":[4,2],"check":[2,0],"chevron":[4,1],"glitch":[4,0]},"trumpet":{"stripes":[0,1],"bolt":[0,1],"chevron":[0,2],"glitch":[0,2]},"trombone":{"stripes":[0,1],"star":[6,1],"note":[6,2],"bolt":[6,2],"check":[1,0],"chevron":[7,0],"glitch":[7,2]},"horn":{"star":[-5,-1],"note":[-1,0],"bolt":[0,1],"check":[0,-2],"glitch":[0,-1]},"euphonium":{"stripes":[0,1],"star":[-5,1],"note":[-4,1],"bolt":[-7,2],"check":[-3,0],"chevron":[-4,1],"glitch":[-6,2]},"tuba":{"star":[-2,2],"note":[-1,1],"bolt":[-3,2],"check":[-1,0],"chevron":[-3,2],"glitch":[-2,2]},"piccolo":{"stripes":[0,1]},"oboe":{"stripes":[0,1],"star":[5,1],"note":[5,0],"bolt":[4,2],"chevron":[4,1],"glitch":[4,0]},"bassclarinet":{"stripes":[0,1],"star":[6,2],"note":[7,0],"bolt":[6,2],"chevron":[4,2],"glitch":[7,2]},"bassoon":{"star":[-3,-2],"note":[7,1],"bolt":[-4,0],"chevron":[-3,-3],"glitch":[0,-1]},"altosax":{"stripes":[0,1],"bolt":[0,1],"chevron":[1,1],"glitch":[0,2]},"tenorsax":{"stripes":[0,1],"star":[0,1],"bolt":[-3,1],"chevron":[0,1],"glitch":[0,2]},"barisax":{"stripes":[0,1],"star":[0,1],"bolt":[-3,1],"chevron":[0,1],"glitch":[0,2]},"timpani":{"check":[1,0],"glitch":[0,-1]},"percussion":{"stripes":[0,-1],"check":[-1,-1],"chevron":[0,1]},"violin":{"stripes":[0,1],"star":[-1,1],"note":[0,1],"bolt":[-1,2],"chevron":[-6,2],"glitch":[-2,2]},"viola":{"stripes":[0,1],"star":[-1,2],"note":[-1,1],"bolt":[-1,2],"chevron":[-4,2],"glitch":[-2,2]},"cello":{"stripes":[0,1],"star":[6,2],"note":[6,1],"bolt":[6,2],"chevron":[2,2],"glitch":[6,2]},"bass":{"star":[0,-2],"note":[2,-2],"bolt":[-1,0],"check":[0,-2],"chevron":[3,0],"glitch":[1,-1]},"guitar":{"star":[7,2],"note":[7,1],"bolt":[6,2],"chevron":[-1,-2],"glitch":[3,-1]},"piano":{"check":[1,0]},"eguitar":{"stripes":[0,1],"star":[7,2],"note":[7,1],"bolt":[6,2],"chevron":[4,2],"glitch":[7,2]}};
+  const perp = (a, b) => { const dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]); return [-dy, dx]; };
+  function armPath(pts) { const o = []; for (let q = 1; q < pts.length; q++) line(pts[q - 1][0], pts[q - 1][1], pts[q][0], pts[q][1], (x, y) => { const l = o[o.length - 1]; if (!l || l[0] !== x || l[1] !== y) o.push([x, y]); }); return o; }
+  const across = (p, n, c, w = 1) => { for (let j = -w; j <= w; j++) P(p[0] + n[0] * j, p[1] + n[1] * j, c); };
+  const SDECO = {
+    stripes(ap, c, c2) { const k = inkOn(c); for (let i = 2; i < ap.length - 2; i += 2) across(ap[i], perp(ap[i - 1], ap[i + 1]), k); },
+    check(ap, c, c2) { for (let i = 1; i < ap.length - 2; i++) { const n = perp(ap[i - 1], ap[i + 1]), s = (i >> 1) % 2 ? 1 : -1; P(ap[i][0] + n[0] * s, ap[i][1] + n[1] * s, c2); P(ap[i][0], ap[i][1], (i >> 1) % 2 ? c : c2); } },
+    glitch(ap, c, c2) { const G = ['#8E4FD0', '#5ACB7E', '#FF6FB5']; for (let i = 1; i < ap.length - 2; i++) { const n = perp(ap[i - 1], ap[i + 1]), s = i % 2 ? 1 : -1; P(ap[i][0] + n[0] * s, ap[i][1] + n[1] * s, G[i % 3]); } },
+    chevron(ap, c, c2) { const k = accOn(c), e = ap.length - 4; if (e < 2) return; across(ap[e], perp(ap[e - 1], ap[e + 1]), k); across(ap[e - 1], perp(ap[e - 2], ap[e]), k); across(ap[2], perp(ap[1], ap[3]), k); across(ap[3], perp(ap[2], ap[4]), k); },
+    star(ap, c, c2) { const k = accOn(c), p = ap[Math.min(3, ap.length - 3)]; if (!p) return; P(p[0], p[1], k); P(p[0] - 1, p[1], k); P(p[0] + 1, p[1], k); P(p[0], p[1] - 1, k); P(p[0], p[1] + 1, k); },
+    note(ap, c, c2) { const k = inkOn(c), p = ap[Math.min(3, ap.length - 3)]; if (!p) return; P(p[0], p[1] - 1, k); P(p[0], p[1], k); P(p[0] - 1, p[1] + 1, k); P(p[0], p[1] + 1, k); P(p[0] + 1, p[1] - 1, k); },
+    bolt(ap, c, c2) { const k = accOn(c), p = ap[Math.min(3, ap.length - 3)]; if (!p) return; P(p[0] + 1, p[1] - 1, k); P(p[0], p[1] - 1, k); P(p[0], p[1], k); P(p[0] - 1, p[1] + 1, k); P(p[0], p[1] + 1, k); }
+  };
   function draw(ctx, L, t = 0) {
     C = ctx; ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, 48, 48);
     (BG[L.bg] || BG.bandroom)(t);
@@ -4008,7 +4025,7 @@ const BCSP = (() => {
     rbox(15, 25, 18, 14, top, 4); R(30, 28, 1, 9, top2); R(29, 37, 2, 1, top2);
     if (L.jacket) { R(20, 25, 8, 2, GOLD); for (const y of [28, 31, 34]) { P(22, y, GOLD); P(25, y, GOLD); } R(15, 25, 4, 2, GOLD); R(29, 25, 4, 2, GOLD); R(16, 36, 16, 1, GOLD); }
     else { R(20, 25, 8, 1, DK); R(21, 26, 6, 1, sk2); P(20, 26, DK); P(27, 26, DK); P(21, 27, DK); P(26, 27, DK);   // collar
-      if (L.design && DESIGN[L.design]) DESIGN[L.design](top, top2); else { box(17, 29, 5, 4, top2); R(18, 30, 3, 1, shade(top, 1.15)); } R(15, 36, 18, 2, '#2A2230'); P(23, 36, GOLD); P(24, 36, GOLD); }   // pocket (or a d56 shirt design) + belt
+      if (L.design && DESIGN[L.design]) { const o = (DPL[L.inst] || {})[L.design] || [0, 0]; C.save(); C.beginPath(); C.rect(16, 28, 16, 8); C.clip(); C.translate(o[0], o[1]); DESIGN[L.design](top, top2); C.restore(); } else { box(17, 29, 5, 4, top2); R(18, 30, 3, 1, shade(top, 1.15)); } R(15, 36, 18, 2, '#2A2230'); P(23, 36, GOLD); P(24, 36, GOLD); }   // pocket (or a d56 shirt design) + belt
     // neck + head
     R(21, 24, 6, 2, sk2);
     rbox(13, 15, 4, 5, skin, 2); rbox(31, 15, 4, 5, skin, 2);                     // ears
@@ -4042,7 +4059,8 @@ const BCSP = (() => {
     const ov = inst.over || [0, 0], un = inst.under || [0, 0], el = inst.elbow || [];
     const A = (i, sx, sy, h) => { const pts = el[i] ? [[sx, sy], el[i], h] : [[sx, sy], h];
       for (let q = 1; q < pts.length; q++) line(pts[q - 1][0], pts[q - 1][1], pts[q][0], pts[q][1], (x, y) => R(x - 2, y - 2, 5, 5, DK));
-      for (let q = 1; q < pts.length; q++) line(pts[q - 1][0], pts[q - 1][1], pts[q][0], pts[q][1], (x, y) => R(x - 1, y - 1, 3, 3, sleeve)); };
+      for (let q = 1; q < pts.length; q++) line(pts[q - 1][0], pts[q - 1][1], pts[q][0], pts[q][1], (x, y) => R(x - 1, y - 1, 3, 3, sleeve));
+      if (!L.jacket && L.design && SDECO[L.design]) { const ap = armPath(pts); if (ap.length > 5) SDECO[L.design](ap, top, top2); } };
     if (!ov[0]) A(0, 16, 28, hr); if (!ov[1]) A(1, 31, 28, hl);
     if (L.jacket) { P(hr[0], hr[1] + 2, GOLD); P(hl[0], hl[1] + 2, GOLD); }
     if (un[0]) hand(hr[0], hr[1], skin); if (un[1]) hand(hl[0], hl[1], skin);
@@ -4065,7 +4083,7 @@ const BCSP = (() => {
     daily(c) { C = c; R(0, 0, 12, 12, '#2B2F3B'); box(2, 2, 8, 8, CREAM); R(2, 2, 8, 3, CORAL); P(4, 7, DK); P(6, 7, DK); P(8, 7, DK); }
   };
 
-  return { draw, SKINS, HAIRS, TOPS, INST, BG, BADGE, shade, DESIGN, shirt };
+  return { draw, SKINS, HAIRS, TOPS, INST, BG, BADGE, shade, DESIGN, shirt, DPL };
 })();
 /* run K d54: style D instruments + room (fork B) */
 /* bcsp_d54_inst.js (run K, 6 Dec; run Q 7 Dec: trumpet/euphonium/tuba/flute/piccolo fixed, 9 more instruments + 4 backgrounds in style D): ART STYLE D for the Practice avatar (decided 5 Dec 9:35pm, row 162).
@@ -4098,7 +4116,8 @@ const BCSP = (() => {
     g.putImageData(im, 0, 0); return (cache[key] = cv);
   }
   let CUR = null;
-  function blit(name, p) { const s = sprite(name, p); if (!s || !CUR) return; CUR.save(); CUR.setTransform(1, 0, 0, 1, 0, 0); CUR.drawImage(s, 0, 0); CUR.restore(); }
+  let OY = 0;   // run R: vertical offset (48 px grid) for the instrument being drawn
+  function blit(name, p) { const s = sprite(name, p); if (!s || !CUR) return; CUR.save(); CUR.setTransform(1, 0, 0, 1, 0, 0); CUR.drawImage(s, 0, OY * 2); CUR.restore(); }
   function fingers(list, skin) { if (!CUR) return; CUR.save(); CUR.setTransform(1, 0, 0, 1, 0, 0); const d = sh(skin, .72), l = sh(skin, 1.18);
     for (const [x, y, w, h, st] of list) {
       if (st === 'c') {   // run Q: a curled fingertip lying over the tube/cap: rounded top, outline on the sides + top only
@@ -4106,12 +4125,15 @@ const BCSP = (() => {
         CUR.fillStyle = skin; CUR.fillRect(x, y, w, h); CUR.fillStyle = l; CUR.fillRect(x, y, 1, 1); CUR.fillStyle = d; CUR.fillRect(x + w - 1, y + 1, 1, h - 1);
       } else { CUR.fillStyle = DK; CUR.fillRect(x - 1, y - 1, w + 2, h + 2); CUR.fillStyle = skin; CUR.fillRect(x, y, w, h); CUR.fillStyle = d; CUR.fillRect(x, y + h - 2, w, 1); } }
     CUR.restore(); }
+  // run R (p_shirts): table instruments sit lower so the shirt design shows above them (hands move with them)
+  const DYI = {"timpani": 5, "piano": 5, "percussion": 4, "bells": 3};
+  for (const k in DYI) if (META[k]) { META[k].dy = DYI[k]; META[k].hands = META[k].hands.map(([x, y]) => [x, y + DYI[k]]); }
   // instruments: replace front/post/hands with the style-D versions (keys the page already uses stay the same)
   for (const k in META) {
     const m = META[k], old = BCSP.INST[k] || {};
     BCSP.INST[k] = Object.assign({}, old, { kind: m.kind, hands: m.hands, under: m.under, over: m.over, elbow: m.elbow, back: undefined,
-      front(p) { blit(m.front, SKIN || p); },
-      post: (m.post || m.fingers) ? (p, skin) => { if (m.post) blit(m.post, SKIN || p); if (m.fingers) fingers(m.fingers, skin); if (m.thumb) fingers(m.thumb, skin); } : undefined,
+      front(p) { OY = m.dy || 0; blit(m.front, SKIN || p); OY = 0; },
+      post: (m.post || m.fingers) ? (p, skin) => { if (m.post) { OY = m.dy || 0; blit(m.post, SKIN || p); OY = 0; } if (m.fingers) fingers(m.fingers, skin); if (m.thumb) fingers(m.thumb, skin); } : undefined,
       styleD: true });
   }
   BCSP.BG.bandroom = () => blit('bg_bandroom', null);
@@ -4128,6 +4150,16 @@ const BCSP = (() => {
   let SKIN = null;
   BCSP.STYLE_D = Object.keys(META);
   BCSP.UNLOCK_INST = { eguitar: { name: 'Electric guitar', pts: 1450 } };   // cosmetic, in-game points only (never money)
+  // run R (p_shirts, 7 Dec: "ones we made more 3d like trumpet should go back to 2d/side on"): SIDE VIEW trumpet (style D, held level,
+  // bell to the viewer's left, 3 valves upright, fingertips on the valve buttons) is the default; the three-quarter one stays behind
+  // the Locker switch "Trumpet style: Side view / 3D" (this device only: localStorage bc_inst_style = "side" | "3d").
+  SPR.trumpet2d_f = {"p":["#0B0C10","M0","M1","M2","M3","K0","K1","K2","K3","#5E6676","#9AA3B3","#D4DAE4","#FFFFFF"],"d":"2798.16A66.3A10.18A65.4A9.2A4IA4IA4I2A65.AE3A8.2A4HA4HA4H2A65.A2E3A7.3AML3AML3AML3A65.A3E3A7.2ALK3ALK3ALK2A66.AECE4A6.2ALK3ALK3ALK2A66.AEC3E3A4.3ALK3ALK3ALK3A65.AECD2E4A3.2AE2DCAE2DCAE2DC2A65.AEC3D2E7AE2DCAE2DCAE2DC2A65.AEC3DEDE6AE2DCAE2DCAE2DC2A13.5A47.AEC6D10EA4EA4E2A4.4A4.7A46.AEC4DC7DE2DCAE2DCAE2DC16AMLK2A46.AE2CDCD3C5DE2DCAE2DCAE2DC7AED7AMLK2A46.AE5C3B5CE2DCAE2DCAE2DC8EDE6M2LK2A46.AE3C2B8AE2DCAE2DCAE2DC7DE2D8LK2A46.AD3C2B8AE2DCAE2DCAE2DC7DE2D6KL2K2A46.ADC2B4A4.2AE2DCAE2DCAE2D8CE2D6JL2K2A46.ADC2B3A5.2AE2DCAE2DCAE2DC7AE3DCB3AL2K2A46.ADC4A6.2AE2DCAE2DCAE2DC9A2DCB3AL2K2A46.ADB3A7.2AE2DCAE2DCAE2DC9A2DCB8A46.AD3A8.2AE2DCAE2DCAE2DC9A2DCB7A47.AD2A9.2AE2DCAE2DCAE2DC11DCB2A52.4A9.2AE2DCAE2DCAE2DC11DCB2A52.3A10.2A4EA4EA4E9C2DCB2A65.2AE2DCAE2DCAE2D10CADC3A65.2AE2DCAE2DCAE2DC14A66.2AE2DCAE2DCAE2DC13A67.2A4GA4GA4G2A78.2A4FA4FA4F2A78.18A79.16A"};
+  const T3D = BCSP.INST.trumpet, F2D = [[16, 28, 2, 4, 'c'], [21, 28, 2, 4, 'c'], [26, 28, 2, 4, 'c']];
+  const T2D = Object.assign({}, T3D, { hands: [[8, 15], [12, 25]], under: [0, 0], over: undefined, elbow: undefined,
+    front(p) { blit('trumpet2d_f', SKIN || p); }, post: (p, skin) => fingers(F2D, skin), side: true });
+  BCSP.instStyle = () => { try { return localStorage.getItem('bc_inst_style') === '3d' ? '3d' : 'side'; } catch (_) { return 'side'; } };
+  BCSP.setInstStyle = s => { try { localStorage.setItem('bc_inst_style', s === '3d' ? '3d' : 'side'); } catch (_) {} };
+  BCSP.INST_STYLE = { side: T2D, '3d': T3D };
   // 96 px canvas: same CSS size as today (every avatar canvas/img in Practice has a CSS width), twice the pixels
   const orig = BCSP.draw;
   BCSP.draw = function (ctx, L, t = 0) {
@@ -4137,7 +4169,7 @@ const BCSP = (() => {
       if (cv.isConnected && !cv.style.width && Math.round(cv.getBoundingClientRect().width) === 96) cv.style.width = '48px';
     }
     if (cv.width !== 96) return orig(ctx, L, t);
-    CUR = ctx; SKIN = (L && L.instSkin && SK[L.instSkin]) || null; ctx.setTransform(2, 0, 0, 2, 0, 0); ctx.imageSmoothingEnabled = false;
+    BCSP.INST.trumpet = ((L && L.instStyle) || BCSP.instStyle()) === '3d' ? T3D : T2D; CUR = ctx; SKIN = (L && L.instSkin && SK[L.instSkin]) || null; ctx.setTransform(2, 0, 0, 2, 0, 0); ctx.imageSmoothingEnabled = false;
     try { orig(ctx, L, t); if (BCSP.EXTRA) BCSP.EXTRA(ctx, L, t); } finally { ctx.setTransform(1, 0, 0, 1, 0, 0); CUR = null; SKIN = null; }
   };
 })();
@@ -4221,7 +4253,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   let TICK = 0;
   function cv(look, cls){ const c = document.createElement("canvas"); c.width = 48; c.height = 48; if (cls) c.className = cls; try { BCSP.draw(c.getContext("2d"), look, TICK); } catch(_){} return c; }
   const urlCache = {};
-  function avURL(look){ const k = JSON.stringify(look); if (urlCache[k]) return urlCache[k]; try { return urlCache[k] = cv(look).toDataURL(); } catch(_){ return ""; } }
+  function avURL(look){ const k = JSON.stringify(look) + "|" + (BCSP.instStyle ? BCSP.instStyle() : ""); if (urlCache[k]) return urlCache[k]; try { return urlCache[k] = cv(look).toDataURL(); } catch(_){ return ""; } }
   const instKind = i => (BCSP.INST[i] || BCSP.INST.trumpet).kind;
 
   /* ---------- the Locker overlay ---------- */
@@ -4357,7 +4389,9 @@ if (typeof module !== 'undefined') module.exports = BCSP;
         b.className = "bl-it bl-dsi" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", (pr.look.design || "") === v); const c = document.createElement("canvas"); c.width = 24; c.height = 20; try { BCSP.shirt(c.getContext("2d"), pr.look.top, v); } catch(_){}
         b.appendChild(c); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${costOf("design", v)} PTS</span>`); b.onclick = () => ok ? set("design", v) : tryLocked("design", v, "design", v); $("blDs").appendChild(b); }); }   /* d56 B3 */
     if (tab === "inst"){ const kind = instKind(pr.look.inst);
-      pane.innerHTML = `<h3>Your instrument</h3><p class="bl-dim bl-small">Switch any time. Upgrades count for every instrument.</p><div class="bl-grid" id="blIns"></div><h3 class="bl-sec">Upgrades</h3><div class="bl-tiers" id="blTr"></div>`;
+      pane.innerHTML = `<h3>Your instrument</h3><p class="bl-dim bl-small">Switch any time. Upgrades count for every instrument.</p><div class="bl-grid" id="blIns"></div><h3 class="bl-sec">Upgrades</h3><div class="bl-tiers" id="blTr"></div><h3 class="bl-sec">Trumpet style</h3><div class="bl-grid" id="blSty"></div>`;
+      if (BCSP.instStyle) [["side", "Side view"], ["3d", "3D"]].forEach(([s, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", BCSP.instStyle() === s);
+        b.appendChild(cv({...pr.look, inst: "trumpet", instStyle: s, bg: "practice", head: "", face: "", back: ""})); b.append(n); b.onclick = () => { BCSP.setInstStyle(s); render(); try { sync(); } catch(_){} }; $("blSty").appendChild(b); });   /* run R p_shirts */
       INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", pr.look.inst === k); const okI = unlocked(pr, "inst", k); if (!okI) b.className += " locked"; b.appendChild(cv({...pr.look, inst: k, bg: "practice", head: "", face: "", back: ""})); b.append(n); if (!okI) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${costOf("inst", k)} PTS</span>`); b.onclick = () => okI ? set("inst", k) : tryLocked("inst", k, "inst", k); $("blIns").appendChild(b); });
       TIERS.forEach((tn, t) => { const ok = unlocked(pr, "tier", t); const d = document.createElement("button"); d.className = "bl-tier" + (pr.look.tier === t ? " on" : ""); d.appendChild(cv({...pr.look, tier: t}));
         d.insertAdjacentHTML("beforeend", `<span class="t">${tn.toUpperCase()}</span><span class="s">${esc(TIER_NOTE[kind][t])}</span><span class="s ${ok ? "ok" : "no"}">${ok ? (pr.look.tier === t ? "Using" : "Unlocked") : costOf("tier", t) + " pts"}</span>`);
@@ -5093,11 +5127,11 @@ addEventListener("resize", arSoon);
 /* ---------- B4: Copycat guide. (1) TRUMPET gets louder on short notes (its slow attack made fast levels sound soft, the director 6 Dec:
    "too soft with earphones"); (2) a GUIDE SOUND choice with a clear attack that still holds every note its full value:
    PIANO / SYNTH LEAD / MALLET. Used by Copycat and Who Played It Right. Measured with ffmpeg ebur128, not listened to by ear. ---------- */
-const GSND = [["trumpet", "TRUMPET"], ["gpiano", "PIANO"], ["gsynth", "SYNTH"], ["gmallet", "MALLET"]];
+const GSND = [["gpiano", "PIANO"], ["gsynth", "SYNTH"], ["gmallet", "MALLET"]];   /* d58 run R: TRUMPET hidden until a better sample exists (code kept) */
 const GLEVEL = {gpiano: .6, gsynth: .52, gmallet: .5};   /* run P: matched to about -23 LUFS (ffmpeg ebur128), measured, not listened to by ear */
 const TPT_LIFT = 4.5;   /* the trumpet guide peaked near -24 dBFS (about 15 dB under the count-in clicks): +13 dB in Copycat + Who Played It Right */
 ["gpiano", "gsynth", "gmallet"].forEach(k => { if (typeof SBASE !== "undefined") SBASE[k] = 70; });
-const ccSnd = () => { const v = (typeof P !== "undefined" && P.ccSnd) || "trumpet"; return GSND.some(g => g[0] === v) ? v : "trumpet"; };
+const ccSnd = () => { const v = (typeof P !== "undefined" && P.ccSnd) || "gpiano"; return GSND.some(g => g[0] === v) ? v : "gpiano"; };   /* d58: PIANO is the default */
 const ccOn = () => typeof game !== "undefined" && (game === "copy" || game === "right");
 function gVoice(kind, t, midi, len, vol){ const c = ac(), f = 440 * Math.pow(2, (midi - 69) / 12), end = t + Math.max(.08, len * .92), out = c.createGain();
   out.gain.setValueAtTime(vol * (GLEVEL[kind] || 1), t); out.connect(AU.master);
@@ -5220,6 +5254,30 @@ if (typeof _lvd === "function") window.lvsDraw = lvsDraw = function(){ const r =
         body.insertBefore(d, body.firstChild); } } catch(_){} return r; }; }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
   setTimeout(watch, 1500);
+})();
+</script>
+<script id="snd58">/* ===== Practice d58 (run R, 7 Dec): ONE LOUDNESS FOR EVERY SOUND + PIANO BY DEFAULT.
+   The director 7 Dec: clarinet "way too soft" in Who Played It Right (measured: 15.6 LU under player 1's trumpet); "for now these should just be piano/synth".
+   (1) Every melodic sample is trimmed so the same 2-bar test line lands at the PIANO guide's level (-24.4 LUFS integrated, EBU R128), true peak under -1 dBFS.
+   (2) Trumpet + clarinet samples (the clarinet sample also cued alto/tenor/bari sax) are hidden: any game that asks for them plays the GUIDE SOUND
+       (PIANO by default; SYNTH or MALLET if picked on the Copycat / Who Played It Right screen). The instrument pictures and names do not change.
+   (3) Who Played It Right: player 1 = the guide sound, player 2 = the other clean sound (PIANO <-> SYNTH), both at the same loudness.
+   Measured, not listened to by ear. ===== */
+(function(){ "use strict";
+const TRIM = {flute:8.6, clarinet:7.67, trumpet:5.89, horn:4.57, trombone:7.67, tuba:3.89, glock:16.0};   /* x gain on the sample (run R measure) */
+const GTRIM = {gpiano:1, gsynth:.912, gmallet:.966};
+const HIDE = new Set(["trumpet", "clarinet"]), OK = ["gpiano", "gsynth", "gmallet"];
+try { if (typeof P !== "undefined" && P && !P.gs58){ if (P.ccSnd && !OK.includes(P.ccSnd)) P.ccSnd = "gpiano"; P.gs58 = 1; try { psave(); } catch(_){} } } catch(_){}
+const gs = () => { const v = typeof P !== "undefined" && P && P.ccSnd; return OK.includes(v) ? v : "gpiano"; };
+const alt = s => s === "gpiano" ? "gsynth" : "gpiano";
+const gv = window.__gs56 && window.__gs56.gVoice, _ps = window.playSample;
+if (typeof _ps !== "function") return;
+window.playSample = playSample = function(id, t, midi, len, vol){ if (vol === undefined) vol = .7;
+  if (HIDE.has(id) && midi && gv){ let s = gs(); if (id === "clarinet" && typeof game !== "undefined" && game === "right") s = alt(s);
+    window.__snd58.n++; return gv(s, t, midi, len, vol * (GTRIM[s] || 1)); }
+  if (TRIM[id]) vol *= TRIM[id];
+  window.__snd58.n++; return _ps.call(this, id, t, midi, len, vol); };
+window.__snd58 = {TRIM, GTRIM, gs, n:0};
 })();
 </script>
 </body>
