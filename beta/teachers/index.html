@@ -4,58 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bandcade Live for Band Directors</title>
-<meta name="description" content="Put a rhythm on the projector and your whole band plays it. Free, no logins. Get the free Band Room Pack: printable rhythm sheets with answer keys.">
+<meta name="description" content="Put a rhythm on the projector and your whole band plays it. Boss Raid: the whole band vs Glitch. Free, no logins. Get the free Band Room Pack of printable rhythm sheets.">
+<meta name="theme-color" content="#181A22">
 <meta property="og:title" content="Bandcade Live: free rhythm games for your band room">
-<meta property="og:description" content="One click: a new rhythm, a count-in and backing music. Your whole band plays it. Free Band Room Pack of printable rhythm sheets.">
+<meta property="og:description" content="One click: a new rhythm, a count-in and backing music. Your whole band plays it, then takes on Glitch in Boss Raid. Free Band Room Pack of printable rhythm sheets.">
 <meta property="og:image" content="https://playbandcade.github.io/teachers/live-play.jpg">
 <style>/* fonts are served from this site (privacy, 2 Dec 2026): no Google Fonts request. SIL Open Font License. */
 @font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
 @font-face{font-family:"Lilita One";src:url(fonts/lilita-one.woff2) format('woff2');font-display:swap}
 @font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p.woff2) format('woff2');font-display:swap}</style>
 <style>
-:root{--ink:#1B1D26;--muted:#5A5E70;--bg:#F1E9DA;--card:#FFFDF8;--line:#DDD2BC;--gold:#FFC42E;--gold-d:#A86A00;--dark:#181A22}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#FFF6E4;--muted:#B9BCCB;--bg:#181A22;--card:#22242E;--line:#34374A;--gold-d:#FFC42E}}
-:root[data-theme="dark"]{--ink:#FFF6E4;--muted:#B9BCCB;--bg:#181A22;--card:#22242E;--line:#34374A;--gold-d:#FFC42E}
+/* run Q (7 Dec, row 170): dark like Bandcade Live, Kit pack link at the top, Boss Raid clip recorded from the app, no emoji (rule 74) */
+:root{--ink:#FFF6E4;--muted:#B9BCCB;--bg:#181A22;--bg2:#12141A;--card:#22242E;--line:#34374A;--gold:#FFC42E;--coral:#F06E5A;--cream:#FFF6E4;color-scheme:dark}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Fredoka,system-ui,sans-serif}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
-.logo{font:16px "Press Start 2P",monospace;letter-spacing:.02em;text-decoration:none}.logo i{font-style:normal;color:var(--gold-d)}.logo small{font:600 13px Fredoka,sans-serif;color:var(--muted);margin-left:8px;letter-spacing:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:14px;font:400 20px "Lilita One",sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 4px 0 #8A6A12;transition:transform .12s}
+.pix{width:1em;height:1em;flex:0 0 auto;fill:currentColor;shape-rendering:crispEdges}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.packbar{background:var(--gold);color:#181A22;text-align:center;font:600 16px/1.3 Fredoka,sans-serif;padding:9px 16px}
+.packbar a{font-weight:700;text-underline-offset:3px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.logo{font:16px "Press Start 2P",monospace;letter-spacing:.08em;text-decoration:none;color:var(--cream)}.logo i{font-style:normal;color:var(--gold)}.logo small{font:600 13px Fredoka,sans-serif;color:var(--muted);margin-left:10px;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 22px;border-radius:14px;font:400 20px "Lilita One",sans-serif;letter-spacing:.045em;text-decoration:none;border:0;cursor:pointer;box-shadow:0 4px 0 #8A6A12;transition:transform .12s}
 .btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8A6A12}
 .btn.gold{background:var(--gold);color:#181A22}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
 .btn.sm{min-height:42px;font-size:17px;padding:6px 16px}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding:28px 0 40px}
-h1{font:400 clamp(34px,5vw,56px)/1.05 "Lilita One",sans-serif;margin:0 0 14px}
-h1 em{font-style:normal;color:var(--gold-d)}
-.lead{font-size:20px;color:var(--muted);margin:0 0 22px;max-width:34em}
+.btn .pix{width:18px;height:18px}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;padding:22px 0 36px}
+.kick{font:11px "Press Start 2P",monospace;letter-spacing:.12em;color:var(--gold);margin:0 0 14px;line-height:1.6}
+h1{font:400 clamp(34px,4.6vw,54px)/1.05 "Lilita One",sans-serif;letter-spacing:.01em;margin:0 0 14px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:19px;color:var(--muted);margin:0 0 20px;max-width:34em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .trust{font-size:15px;color:var(--muted);margin-top:14px}
-.shot{border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.18);width:100%;height:auto;display:block;background:#EFE7D6}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 48px}
+.clip{margin:0}.vbox{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 18px 50px rgba(0,0,0,.5);background:#000;aspect-ratio:16/9}
+.vbox video{display:block;width:100%;height:100%;object-fit:cover}
+.clip figcaption{margin-top:10px;text-align:center;font:9px/1.6 "Press Start 2P",monospace;letter-spacing:.12em;color:var(--muted)}
+.snd{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--gold);background:rgba(24,26,34,.9);color:var(--cream);font:600 15px Fredoka,sans-serif;padding:6px 12px;border-radius:10px;cursor:pointer}
+.snd .pix{width:16px;height:16px;color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 44px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#181A22;font:400 18px "Lilita One",sans-serif;margin-right:8px}
-.step h3{display:flex;align-items:center;margin:0 0 6px;font:400 22px "Lilita One",sans-serif}
+.step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#181A22;font:400 18px "Lilita One",sans-serif;margin-right:10px;flex:0 0 auto}
+.step h3{display:flex;align-items:center;margin:0 0 6px;font:400 22px "Lilita One",sans-serif;letter-spacing:.02em}
 .step p{margin:0;color:var(--muted);font-size:16px}
-h2{font:400 clamp(28px,3.6vw,38px)/1.1 "Lilita One",sans-serif;margin:0 0 10px}
+h2{font:400 clamp(28px,3.4vw,38px)/1.1 "Lilita One",sans-serif;letter-spacing:.02em;margin:0 0 10px}
 .sec{padding:40px 0;border-top:1px solid var(--line)}
+.boss{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.boss ol{margin:12px 0 0;padding-left:22px;color:var(--muted)}.boss li{margin:6px 0}.boss li b{color:var(--ink)}
+.boss img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
 .pack{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:28px}
-.pack ul{padding-left:0;list-style:none;margin:14px 0 20px}.pack li{padding:6px 0 6px 34px;position:relative}.pack li::before{content:"✓";position:absolute;left:4px;top:5px;width:22px;height:22px;border-radius:6px;background:var(--gold);color:#181A22;display:grid;place-items:center;font:700 14px Fredoka,sans-serif}
+.pack ul{padding-left:0;list-style:none;margin:14px 0 20px}.pack li{padding:6px 0 6px 34px;position:relative}
+.pack li .pix{position:absolute;left:4px;top:9px;width:20px;height:20px;color:var(--gold)}
 .sheets{position:relative;aspect-ratio:1/1}
-.sheets img{position:absolute;width:62%;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.18);background:#fff}
+.sheets img{position:absolute;width:62%;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.4);background:#fff}
 .sheets img:nth-child(1){left:0;top:20px;transform:rotate(-4deg)}.sheets img:nth-child(2){right:0;top:0;transform:rotate(3deg)}
 .small{font-size:14px;color:var(--muted)}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .game{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.game img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
-.game div{padding:14px 16px}.game h3{margin:0 0 4px;font:400 21px "Lilita One",sans-serif}.game p{margin:0;font-size:16px;color:var(--muted)}
+.game img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line);aspect-ratio:16/9;object-fit:cover}
+.game div{padding:12px 14px}.game h3{margin:0 0 4px;font:400 21px "Lilita One",sans-serif;letter-spacing:.02em}.game p{margin:0;font-size:15px;color:var(--muted)}
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px}
-.feat b{display:block;font:400 19px "Lilita One",sans-serif;margin-bottom:2px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;color:var(--muted)}
+.feat b{display:flex;align-items:center;gap:8px;font:400 19px "Lilita One",sans-serif;letter-spacing:.02em;margin-bottom:2px;color:var(--ink)}
+.feat b .pix{color:var(--gold);width:18px;height:18px}
 .split{display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:center}
-.phone{width:220px;height:auto;border-radius:26px;border:6px solid #181A22;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.phone{width:220px;height:auto;border-radius:26px;border:6px solid #000;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
 .faq summary{cursor:pointer;font:600 18px Fredoka,sans-serif}
 .faq p{margin:8px 0 2px;color:var(--muted)}
@@ -63,16 +77,19 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 .final{text-align:center;padding:48px 0}
 .final .ctas{justify-content:center}
 .btn .sh{display:none}
-@media(max-width:860px){.hero,.pack,.split{grid-template-columns:1fr}.steps,.games,.feats{grid-template-columns:1fr}.phone{margin:0 auto}.logo small{display:none}}
-/* PHONES (beta 2 Dec): tighter spacing, full-width buttons, games as a swipe row, header keeps a small pack button */
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:1000px){.games{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.hero,.pack,.split,.boss{grid-template-columns:1fr}.steps,.feats{grid-template-columns:1fr}.phone{margin:0 auto}.logo small{display:none}.hero{gap:22px}}
 @media(max-width:600px){
  body{font-size:17px}
+ .packbar{font-size:14px;padding:7px 12px}
  header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
- .logo{font-size:14px}
+ .logo{font-size:13px}
  header.top .btn{min-height:38px;font-size:15px;padding:4px 12px;box-shadow:0 3px 0 #8A6A12}.btn .lg{display:none}.btn .sh{display:inline}
- .hero{gap:20px;padding:18px 0 28px}
+ .hero{padding:16px 0 26px}
+ .kick{font-size:9px;margin-bottom:10px}
  h1{font-size:clamp(30px,8.6vw,40px)}
- .lead{font-size:17px;margin-bottom:18px}
+ .lead{font-size:17px;margin-bottom:16px}
  .ctas{flex-direction:column;align-items:stretch}.ctas .btn{width:100%}
  .trust{font-size:14px}
  .steps{gap:10px;margin-bottom:28px}.step{padding:12px 14px;border-radius:14px}.step h3{font-size:20px}.step p{font-size:15px}
@@ -81,7 +98,6 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
  .games{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
  .games::-webkit-scrollbar{display:none}
  .game{flex:0 0 84%;scroll-snap-align:center}
- .game div{padding:10px 12px}.game p{font-size:15px}
  .feats{gap:8px;margin-top:16px}.feat{padding:10px 12px;font-size:15px}.feat b{font-size:17px}
  .split{gap:18px}.phone{width:180px;border-width:5px;border-radius:22px}
  .faq summary{font-size:17px}
@@ -90,33 +106,62 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 }
 .swipe{display:none}@media(max-width:600px){.swipe{display:block;margin:6px 0 0;font-size:14px;color:var(--muted)}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-height:480px) and (max-width:1000px){.packbar,.kick{display:none}h1{font-size:28px;margin-bottom:8px}.lead{font-size:16px;margin-bottom:12px}.hero{padding-top:10px}header.top{padding:6px 0}.ctas{flex-direction:row}.ctas .btn{width:auto;min-height:44px;font-size:17px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-play" viewBox="0 0 8 8"><rect x="1" y="0" width="2" height="8"/><rect x="3" y="1" width="2" height="6"/><rect x="5" y="2" width="1" height="4"/><rect x="6" y="3" width="1" height="2"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 8 8"><rect x="0" y="2" width="8" height="2"/><rect x="1" y="4" width="6" height="4"/><rect x="3" y="2" width="2" height="6" fill="#FFC42E"/><rect x="1" y="0" width="2" height="2"/><rect x="5" y="0" width="2" height="2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 8 8"><rect x="6" y="1" width="2" height="2"/><rect x="5" y="2" width="2" height="2"/><rect x="4" y="3" width="2" height="2"/><rect x="3" y="4" width="2" height="2"/><rect x="2" y="5" width="2" height="2"/><rect x="1" y="4" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 8 8"><rect x="2" y="0" width="4" height="1"/><rect x="2" y="7" width="4" height="1"/><rect x="1" y="1" width="1" height="6"/><rect x="6" y="1" width="1" height="6"/><rect x="3" y="5" width="2" height="1"/></symbol>
+ <symbol id="i-print" viewBox="0 0 8 8"><rect x="2" y="0" width="4" height="2"/><rect x="0" y="2" width="8" height="4"/><rect x="2" y="5" width="4" height="3" fill="#FFF6E4"/><rect x="6" y="3" width="1" height="1" fill="#181A22"/></symbol>
+ <symbol id="i-note" viewBox="0 0 8 8"><rect x="4" y="0" width="1" height="6"/><rect x="5" y="0" width="2" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="2" y="5" width="3" height="2"/><rect x="1" y="6" width="2" height="1"/></symbol>
+ <symbol id="i-snd" viewBox="0 0 8 8"><rect x="0" y="3" width="2" height="2"/><rect x="2" y="2" width="1" height="4"/><rect x="3" y="1" width="1" height="6"/><rect x="5" y="2" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="3" width="1" height="2"/></symbol>
+</svg>
+<div class="packbar">Free for band directors: <a href="https://bandcade.kit.com/8ae303e27d" data-pack>get the Band Room Pack of printable rhythm sheets</a></div>
 <div class="wrap">
 <header class="top">
   <a class="logo" href="#top">BAND<i>CADE</i> <small>for band directors</small></a>
-  <a class="btn gold sm" href="#pack"><span class="lg">Free Band Room Pack</span><span class="sh">🎁 Free pack</span></a>
+  <a class="btn gold sm" href="https://bandcade.kit.com/8ae303e27d" data-pack><span class="lg">Free Band Room Pack</span><span class="sh">Free pack</span></a>
 </header>
 
 <main id="top">
 <section class="hero">
   <div>
+    <p class="kick">FREE RHYTHM GAMES FOR THE PROJECTOR</p>
     <h1>Put a rhythm on the projector. <em>Your whole band plays it.</em></h1>
-    <p class="lead">Bandcade Live gives you a new rhythm at your level, a count-in and backing music in one click. Counting under the notes, every section's concert note, games for the end of rehearsal. Free, in any browser.</p>
+    <p class="lead">Bandcade Live gives you a new rhythm at your level, a count-in and backing music in one click. Counting under the notes, every section's concert note, and Boss Raid for the end of rehearsal. Free, in any browser.</p>
     <div class="ctas">
-      <a class="btn gold" href="https://bandcade.kit.com/8ae303e27d" data-pack>🎁 Get the free Band Room Pack</a>
-      <a class="btn ghost" href="../live/">Open Bandcade Live ▶</a>
+      <a class="btn gold" href="https://bandcade.kit.com/8ae303e27d" data-pack>Get the free Band Room Pack</a>
+      <a class="btn ghost" href="../live/">Open Bandcade Live <svg class="pix" aria-hidden="true"><use href="#i-play"/></svg></a>
     </div>
     <p class="trust">Made by a working band director. No logins, no student accounts, no ads.</p>
   </div>
-  <img class="shot" src="live-play.jpg" width="1280" height="720" alt="Bandcade Live on a projector: a two-bar eighth-note rhythm with counting, the concert note for every section, and big New rhythm, Listen and Band GO buttons">
+  <figure class="clip">
+    <div class="vbox"><video id="bossClip" src="boss-raid.mp4" poster="boss-raid-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Boss Raid in Bandcade Live, recorded from the app: Glitch's health bar, the next sections up, a count-in, then the band's two-bar rhythm with counting"></video>
+    <button type="button" class="snd" id="sndBtn" aria-pressed="false"><svg class="pix" aria-hidden="true"><use href="#i-snd"/></svg><span>Sound on</span></button></div>
+    <figcaption>BOSS RAID IN BANDCADE LIVE · RECORDED IN THE APP</figcaption>
+  </figure>
 </section>
 
 <section class="steps" aria-label="How it works">
   <div class="step"><h3><b>1</b>Pick a level</h3><p>20 levels from quarter notes to syncopation, ties and 6/8. Four steps each: Learn, Intermediate, Hard, Expert.</p></div>
   <div class="step"><h3><b>2</b>Listen once</h3><p>The band hears it with a count-in and a steady beat. Tempo is always at the top.</p></div>
-  <div class="step"><h3><b>3</b>Band: GO</h3><p>Everyone plays it on the note shown for their section. 🎲 New rhythm for the next one.</p></div>
+  <div class="step"><h3><b>3</b>Band: GO</h3><p>Everyone plays it on the note shown for their section. New rhythm for the next one.</p></div>
+</section>
+
+<section class="sec boss">
+  <div>
+    <h2>Boss Raid: the whole band vs Glitch</h2>
+    <p class="lead">The end-of-rehearsal game. Glitch has a health bar. Each section plays the rhythm on the screen, and you judge it.</p>
+    <ol>
+      <li><b>Pick a rhythm level</b> and type your sections (or leave it empty for the whole band).</li>
+      <li><b>Press PLAY ROUND.</b> The next sections come up, a count-in, then they play it with the backing music.</li>
+      <li><b>Judge it:</b> together, clean, shaky or miss. Good playing knocks Glitch's health down. Miss and the band loses a heart.</li>
+    </ol>
+  </div>
+  <img src="boss-raid-poster.jpg" width="1280" height="720" loading="lazy" alt="Boss Raid screen: Glitch's health bar, Flutes and Clarinets playing a two-bar eighth-note rhythm with counting under it">
 </section>
 
 <section class="sec" id="pack">
@@ -125,12 +170,12 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
       <h2>The free Band Room Pack</h2>
       <p>Printable rhythm sheets made with Bandcade's own print feature, ready for tomorrow's warm-up.</p>
       <ul>
-        <li>7 sight-reading sheets, 8 lines each: quarter notes, eighths, half + whole notes, off-beats, dotted quarters, syncopation</li>
-        <li>A <b>Count the Rests</b> sheet: only 3 or 4 notes in two bars, so students have to count</li>
-        <li>An answer key with counting for every sheet</li>
-        <li>A one-page quick-start for Bandcade Live on your projector</li>
+        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>7 sight-reading sheets, 8 lines each: quarter notes, eighths, half + whole notes, off-beats, dotted quarters, syncopation</li>
+        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>A <b>Count the Rests</b> sheet: only 3 or 4 notes in two bars, so students have to count</li>
+        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>An answer key with counting for every sheet</li>
+        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>A one-page quick-start for Bandcade Live on your projector</li>
       </ul>
-      <a class="btn gold" href="https://bandcade.kit.com/8ae303e27d" data-pack>🎁 Send me the pack</a>
+      <a class="btn gold" href="https://bandcade.kit.com/8ae303e27d" data-pack>Send me the pack</a>
       <p class="small">For teachers and other adults (18+) only. The sign-up page is run by Kit, a separate email service with its own privacy policy: you enter your email there and the pack comes to your inbox. Unsubscribe any time. <a href="../privacy/">Privacy</a></p>
     </div>
     <div class="sheets" aria-hidden="true"><img src="sheet-1.jpg" alt=""><img src="sheet-2.jpg" alt=""></div>
@@ -142,21 +187,22 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   <p class="lead">Use them for five minutes at the end of rehearsal, or let Warm-up autopilot run 5, 10 or 15 minutes for you.</p>
   <div class="games">
     <div class="game"><img src="live-play.jpg" width="1280" height="720" loading="lazy" alt="Play It screen"><div><h3>Play It</h3><p>Everyone together, split parts, or a team battle with scores.</p></div></div>
+    <div class="game"><img src="boss-raid-poster.jpg" width="1280" height="720" loading="lazy" alt="Boss Raid screen"><div><h3>Boss Raid</h3><p>Section by section, the band takes Glitch's health down. You judge every round.</p></div></div>
     <div class="game"><img src="live-which-line.jpg" width="1280" height="720" loading="lazy" alt="Which Line Is Playing screen with lines A, B and C"><div><h3>Which Line?</h3><p>Three lines on screen, one plays. Hands up for A, B or C. Then everyone plays it.</p></div></div>
-    <div class="game"><img src="live-scale-climb.jpg" width="1280" height="720" loading="lazy" alt="Scale Climb screen"><div><h3>Scale Climb</h3><p>The same rhythm on do, re, mi… with music between notes to get ready.</p></div></div>
+    <div class="game"><img src="live-scale-climb.jpg" width="1280" height="720" loading="lazy" alt="Scale Climb screen"><div><h3>Scale Climb</h3><p>The same rhythm on do, re, mi, with music between notes to get ready.</p></div></div>
   </div>
-  <p class="swipe" aria-hidden="true">Swipe for more games →</p>
+  <p class="swipe" aria-hidden="true">Swipe for more games</p>
   <div class="feats">
-    <div class="feat"><b>📲 Phone remote</b>Walk the room and press GO from your phone.</div>
-    <div class="feat"><b>🖨 Print / PDF</b>Sight-reading sheets with an answer key, for any level.</div>
-    <div class="feat"><b>🎵 Tune + chords</b>Tuning notes and the scale's chords for every section.</div>
+    <div class="feat"><b><svg class="pix" aria-hidden="true"><use href="#i-phone"/></svg>Phone remote</b>Walk the room and press GO from your phone.</div>
+    <div class="feat"><b><svg class="pix" aria-hidden="true"><use href="#i-print"/></svg>Print / PDF</b>Sight-reading sheets with an answer key, for any level.</div>
+    <div class="feat"><b><svg class="pix" aria-hidden="true"><use href="#i-note"/></svg>Today's Daily</b>One new line a day, the same on the projector, on every phone and in the 9pm video.</div>
   </div>
 </section>
 
 <section class="sec split">
   <div>
     <h2>Practice at home: Bandcade Practice</h2>
-    <p class="lead">Students open playbandcade.github.io/practice on a phone, pick a made-up nickname, type your class code, and play Speed Run, Copycat, Count It and the Daily Challenge. Their best scores show on your class leaderboard.</p>
+    <p class="lead">Students open playbandcade.github.io/practice on a phone and play Speed Run, Copycat, Staff Defender and the Daily Challenge. To join your class leaderboard they pick a made-up nickname and type your class code.</p>
     <p class="small">Nicknames only: no student accounts, emails or real names. Practice progress stays on the student's device.</p>
   </div>
   <img class="phone" src="practice-phone.jpg" width="390" height="844" loading="lazy" alt="Bandcade Practice on a phone: the game menu">
@@ -166,15 +212,15 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   <h2>Questions</h2>
   <details><summary>Is it really free?</summary><p>Yes. Bandcade Live and Bandcade Practice are free to use in your band room.</p></details>
   <details><summary>What do I need?</summary><p>A computer with a browser and speakers, and a projector or big screen. Open playbandcade.github.io/live and press Light or Dark mode to start.</p></details>
-  <details><summary>Do students need accounts?</summary><p>No. Bandcade Live runs on your screen. For Bandcade Practice, students pick a made-up nickname (never a real name) and optionally type your class code.</p></details>
+  <details><summary>Do students need accounts?</summary><p>No. Bandcade Live runs on your screen. For Bandcade Practice, students only pick a made-up nickname (never a real name) if they want their scores on your class leaderboard.</p></details>
   <details><summary>Where does the music come from?</summary><p>All backing music, sounds and rhythms are original to Bandcade. No copyrighted songs.</p></details>
 </section>
 
 <section class="final">
   <h2>Try it in your next rehearsal</h2>
   <div class="ctas">
-    <a class="btn gold" href="https://bandcade.kit.com/8ae303e27d" data-pack>🎁 Get the free Band Room Pack</a>
-    <a class="btn ghost" href="../live/">Open Bandcade Live ▶</a>
+    <a class="btn gold" href="https://bandcade.kit.com/8ae303e27d" data-pack>Get the free Band Room Pack</a>
+    <a class="btn ghost" href="../live/">Open Bandcade Live <svg class="pix" aria-hidden="true"><use href="#i-play"/></svg></a>
   </div>
 </section>
 </main>
@@ -183,5 +229,12 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   Bandcade · free music games for band rooms · <a href="https://www.youtube.com/@Bandcade">youtube.com/@Bandcade</a> · Questions or ideas: <a href="mailto:bandcade@gmail.com">bandcade@gmail.com</a> · <a href="../privacy/">Privacy</a>
 </footer>
 </div>
+<script>
+(function(){ var v = document.getElementById("bossClip"), b = document.getElementById("sndBtn"); if (!v || !b) return;
+  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); } } catch(_){}
+  b.addEventListener("click", function(){ var on = v.muted; v.muted = !on; if (on){ v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    b.setAttribute("aria-pressed", on ? "true" : "false"); b.querySelector("span").textContent = on ? "Sound off" : "Sound on"; });
+})();
+</script>
 </body>
 </html>
