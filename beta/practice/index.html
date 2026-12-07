@@ -185,7 +185,7 @@ table.plv{border-collapse:collapse;width:100%;font-size:13px}table.plv td,table.
 .micl{padding-left:18px;display:grid;gap:6px}sup.beta,#micTog sup{font:9px PS2,monospace;color:#E69F00;letter-spacing:.08em;word-spacing:.12em}
 .pwarn{cursor:pointer}
 
-/* ===== v3.43 (Tyler 30 Nov night): PHONE GAME LAYOUT. One screen, nothing scrolls, nothing moves at the count-in, music first. ===== */
+/* ===== v3.43 (30 Nov night): PHONE GAME LAYOUT. One screen, nothing scrolls, nothing moves at the count-in, music first. ===== */
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 button,.btn,.pad,.card,a,input,select{touch-action:manipulation}
 body.ingame{overflow:hidden;overscroll-behavior:none}
@@ -222,7 +222,7 @@ body.ingame .wrap>header{display:none}
 #scrGame .card{grid-template-columns:30px minmax(0,1fr);min-height:0;padding:0 6px;overflow:hidden}
 #scrGame .card .L{font-size:22px}
 #scrGame .card svg{max-height:100%!important;width:100%;height:100%}
-/* lives: plain gold pips, no red hearts (Tyler) */
+/* lives: plain gold pips, no red hearts () */
 .lives{background:transparent!important;border:2px solid var(--gold,#FFC42E)!important;padding:1px 7px!important}
 .lives small{color:var(--gold,#FFC42E)!important;font-size:8px!important}
 .lives b{color:var(--gold,#FFC42E)!important;font-size:15px!important;text-shadow:none!important}
@@ -242,7 +242,7 @@ body.ingame .wrap>header{display:none}
 @media (orientation:landscape) and (max-height:520px){ #scrGame.judged .controls,#scrGame .pad[hidden]~.controls{grid-column:1/3} }
 @media (orientation:landscape) and (max-height:520px){ #scrGame .controls{flex-wrap:nowrap} #scrGame .controls>.btn{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #scrGame .dsame{display:none} #scrGame .dtempo{width:auto} }
 @media (max-height:700px) and (orientation:portrait){ #scrGame.game{--banH:52px} #scrGame .pad{height:clamp(64px,14vh,120px)!important} }
-/* ===== v3.45 (Tyler 1 Dec): 8-bit icons, round tracker, player colours, level sheet, compare panel ===== */
+/* ===== v3.45 (1 Dec): 8-bit icons, round tracker, player colours, level sheet, compare panel ===== */
 svg.pix{width:32px;height:32px;flex:none;fill:currentColor;image-rendering:pixelated}svg.pix .a{fill:var(--hot)}
 .tile b{display:flex;align-items:center;gap:10px}.tile b svg.pix{color:var(--ink)}
 .hico{display:inline-flex;flex:none;color:var(--ink)}.hico svg.pix{width:24px;height:24px}
@@ -285,7 +285,7 @@ body[data-theme=light] .wrwho .p1{color:#00785A}body[data-theme=light] .wrwho .p
 .wlist{max-height:min(46dvh,420px);overflow:auto;text-align:left}.wol{margin:0;padding:0;list-style:none}.wol em{font:11px PS2,monospace;font-style:normal;color:var(--muted);display:inline-block;min-width:30px;letter-spacing:.08em;word-spacing:.12em}.wol li{display:flex;justify-content:space-between;gap:8px;padding:5px 6px;border-bottom:1px solid var(--panel2)}
 .wol li b{font:13px PS2,monospace;letter-spacing:.08em;word-spacing:.12em}.wol li.me{background:var(--panel2);border-radius:8px;color:var(--gold)}
 .pstats b small{font-size:18px;opacity:.7}
-/* v3.49 (run 12, Tyler 30 Nov + 1 Dec "cramped"): on phones the GAMES come first, settings below them (reviewer P18) */
+/* v3.49 (run 12, the director 30 Nov + 1 Dec "cramped"): on phones the GAMES come first, settings below them (reviewer P18) */
 @media (max-width:700px){#scrMenu>.tiles{order:-1}#scrMenu>.panel{order:0}#scrMenu>.note{order:1}}
 /*r75b*/.btn,.btn.alt,.btn.sm{letter-spacing:.045em;word-spacing:.14em}h1,h2,.ttl,.title{letter-spacing:.04em;word-spacing:.12em}.btn.alt{color:#FFF6E4}</style>
 <style>/* run A 2 Dec (F6): no text selection / callout / double-tap zoom on tap targets */
@@ -450,7 +450,7 @@ html.bcp-on,html.bcp-on body{overflow:hidden}
 .bcp-k{text-align:center}
 </style>
 <style>
-/* d47 (Tyler 3 Dec): no text selection while tapping in the speed games; tap sound button */
+/* d47 (3 Dec): no text selection while tapping in the speed games; tap sound button */
 #scrGame,#scrGame *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 #scrGame{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -528,7 +528,7 @@ body.speedon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:non
 #scrClimb .scrv small.r-ok{color:#5ED38A}
 @media (prefers-reduced-motion:reduce){#scrClimb .scf.scout,#scrClimb .scf.scin{animation:none}}
 </style>
-<style>/* ===== d52 run F (Tyler 4 Dec 4:49pm phone feedback) ===== */
+<style>/* ===== d52 run F (4 Dec 4:49pm phone feedback) ===== */
 @media (max-width:639px) and (orientation:portrait){
  #scrGame.game{grid-template-rows:auto var(--banH,58px) minmax(var(--mmin,0px),1fr) auto auto}
  #scrGame.mtight .pad{height:clamp(56px,9vh,84px)!important}
@@ -776,7 +776,7 @@ html.play54 #pad,html.play54 #musicWrap,html.play54 #scrGame .banner,html.play54
 </style>
 </head>
 <body>
-<script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
+<script>/* ===== RULE 74 (2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live (d43) and Practice (d44) UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
    whatever code wrote it (static HTML, innerHTML, textContent). Where an icon can't go (option text, title, aria-label,
    placeholder, the tab title), the emoji is simply removed. Music signs (sharp/flat/natural, notes) are notation: kept. */
@@ -904,16 +904,16 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
 
 <section id="scrSetup" class="panel" hidden>
  <h1 class="big1">PLAYER 1, PICK YOUR NAME</h1>
- <p>Tap a <b>game nickname</b> (or 🎲 for new ones). We make them up for you so nobody's real name goes on a board. Your teacher may give you a class code for the class board.</p>
+ <p>Tap a <b>game nickname</b> (or tap <b>New names</b>). We make them up for you so nobody's real name goes on a board. Your teacher may give you a class code for the class board.</p>
  <p class="lab" id="nickLab">Nickname</p><div class="nickpick" id="nickPick" role="radiogroup" aria-labelledby="nickLab"></div>
- <button class="btn alt nickroll" id="nickRoll" type="button">🎲 New names</button><input type="hidden" id="nick">
- <details class="nickown" id="nickOwn"><summary>✏️ Type my own instead</summary>
+ <button class="btn alt nickroll" id="nickRoll" type="button">New names</button><input type="hidden" id="nick">
+ <details class="nickown" id="nickOwn"><summary>Type my own instead</summary>
   <label>My nickname (one word)<input type="text" id="nickTyped" maxlength="14" autocomplete="off" placeholder="e.g. TurboTuba"></label>
   <label class="nicktick"><input type="checkbox" id="nickReal"> It's NOT my real name</label></details>
  <p id="nickErr" class="nickerr" role="alert" hidden></p>
  <label>Class code (optional)<input type="text" id="cls" maxlength="8" autocomplete="off" placeholder="e.g. BAND7"></label>
  <div class="row"><button class="btn" id="setGo">PRESS START</button><span id="setOut" class="note"></span></div>
- <p class="note">💾 Your streak, progress and bests are saved on <b>this phone</b> (this browser). Come back on the same phone to keep them. No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard. We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
+ <p class="note">Your streak, progress and bests are saved on <b>this phone</b> (this browser). Come back on the same phone to keep them. No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard. We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
 </section>
 
 <section id="scrMenu" hidden style="display:grid;gap:12px">
@@ -1123,7 +1123,7 @@ function cellIds(cfg){ const V = vocab(cfg.ts); return cfg.rhythms.filter(id => 
 /* where a cell may start inside the bar (good beginner notation: no half note across the middle of 4/4) */
 function canStart(ts, len, pos, barLen, any){
   if (pos + len > barLen + 1e-9) return false;
-  if (any && ts === "4/4" && len === 2) return pos === 1;   /* v3.43 (Tyler 30 Nov): a tie inside a 4/4 bar only where engraving needs one: across beat 3 (else it is 8 q 8 / dq 8) */
+  if (any && ts === "4/4" && len === 2) return pos === 1;   /* v3.43 (30 Nov): a tie inside a 4/4 bar only where engraving needs one: across beat 3 (else it is 8 q 8 / dq 8) */
   if (any) return ts === "6/8" ? Math.abs(pos / 1.5 - Math.round(pos / 1.5)) < 1e-9 : Math.abs(pos - Math.round(pos)) < 1e-9;
   if (ts === "6/8") return len === 3 ? pos === 0 : true;
   if (len === 1) return true;
@@ -1132,7 +1132,7 @@ function canStart(ts, len, pos, barLen, any){
   if (len === 2) return ts === "4/4" ? (pos === 0 || pos === 2) : pos === 0 || (ts === "3/4" && pos === 1);
   return false;
 }
-/* v3.43 NOTATION NORMS (Tyler 30 Nov night): (b,c) a tie inside the bar only where engraving needs one (never 8 8~8 8 or q~8 8 when
+/* v3.43 NOTATION NORMS (30 Nov night): (b,c) a tie inside the bar only where engraving needs one (never 8 8~8 8 or q~8 8 when
    8 q 8 / dq 8 says the same without hiding beat 3 of 4/4); (a) rests that follow each other are spelled as few rests as possible on the
    beat grid (4/4: half rests on beats 1/3), and a bar of nothing but rest is ONE whole rest (every metre). Works on a bar's cells. */
 const TIE_FIX = {"q~ 8 8":"dq 8", "8 8~ 8 8":"8 q 8", "8 8~ q":"8 dq", "q~ 8 8r":"dq 8r"};
@@ -1173,7 +1173,7 @@ function longFig(ts, id){ return ts === "6/8" ? id === "dh" : id === "h" || id =
 /* one bar of cells; endCell forces the bar to finish on a held note */
 function genBar(cfg, r, isFirst, isLast, LB){
   const T = TS[cfg.ts], V = vocab(cfg.ts), ids = cellIds(cfg);
-  /* run B 3 Dec (Tyler: 19C/20C full of half/whole notes): LB = the line's long-note budget on Hard/Expert (cfg.capLong): at most ONE long note
+  /* run B 3 Dec (19C/20C full of half/whole notes): LB = the line's long-note budget on Hard/Expert (cfg.capLong): at most ONE long note
      (h, dh, w in simple time; dh in 6/8) per line, the held final note included. Signature figures (cfg.sig = the level's own) weigh more. */
   const isLong = id => LB && longFig(cfg.ts, id), sigW = id => cfg.sig && cfg.sig.includes(id) ? 1.8 : 1;
   for (let tries = 0; tries < 200; tries++){
@@ -1257,7 +1257,7 @@ function genLine(cfg, r, opts = {}){
     return best;
   }
 }
-/* "Lots of rests" (Tyler 30 Nov): any level, about 3-4 notes per two bars. Whole on-beat cells become rests of the same length;
+/* "Lots of rests" (30 Nov): any level, about 3-4 notes per two bars. Whole on-beat cells become rests of the same length;
    never the last note, tied cells, off-beat-starting cells, or the last cell of each figure the level promises (focus / must). */
 function restify(cellBars, cfg, r){
   const six = cfg.ts === "6/8", nAtt = c => tokens(c.t, 0).filter(e => !e.rest && !e.tc).length;
@@ -1276,7 +1276,7 @@ function restify(cellBars, cfg, r){
     if (total - nAtt(c) < Math.min(3, target)) continue;   /* never fewer than 3 notes in the line */
     total -= nAtt(c); cellBars[b][i] = restOf(c); }
 }
-/* run B 3 Dec (Tyler: "19D felt easier than Hard"): EXPERT rests that KEEP Hard's note density (never fewer notes, more rests to count).
+/* run B 3 Dec ("19D felt easier than Hard"): EXPERT rests that KEEP Hard's note density (never fewer notes, more rests to count).
    1. every long note but a held last note -> the same note SHORT + rests (h -> q qr, dh -> q qr qr, w -> q qr hr; 6/8 dh -> dq dqr);
    2. levels that know off-beats (er): some quarters enter OFF the beat (q -> 8r 8), 4/4 "dq 8" -> "q 8r 8"; 6/8 "q 8" -> "8r 8 8", dq -> q 8r;
    2b. with off-beats, a quarter rest can become "8r 8" (the rest stays, one note more);
@@ -1334,7 +1334,7 @@ function addMarks(cfg, line, r){
     line.dyn.push({bar:0, d:a});
     if (line.bars.length >= 4){ const b = D.filter(x => x !== a); line.dyn.push({bar:2, d:b[Math.floor(r()*b.length)]}); }
   }
-  /* v3.41 (Tyler 30 Nov): never a new dynamic on a note tied FROM the previous note (no hairpins exist yet): move it to the nearest bar that starts with a fresh note or rest */
+  /* v3.41 (30 Nov): never a new dynamic on a note tied FROM the previous note (no hairpins exist yet): move it to the nearest bar that starts with a fresh note or rest */
   fixTiedDyn(line);
   if (m === "art" || m === "both"){
     const ns = attacks(line); let any = false;
@@ -1518,11 +1518,11 @@ function genSnare(cfg, r){
 
 /* count labels for rule 68 counting row */
 function countLabel(ts, pos){
-  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "&" : String((k / 2) % 6 + 1); } /* 6/8 counted in six: 1 & 2 & 3 & 4 & 5 & 6 & (Tyler 30 Nov 6:48am) */
+  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "&" : String((k / 2) % 6 + 1); } /* 6/8 counted in six: 1 & 2 & 3 & 4 & 5 & 6 & (30 Nov 6:48am) */
   const b = Math.floor(pos + 1e-6), f = +(pos - b).toFixed(3);
   return f === 0 ? String(b + 1) : f === .5 ? "&" : f === .25 ? "e" : f === .75 ? "a" : f === .333 ? "trip" : f === .667 ? "let" : "";
 }
-const SOLF_MIN = ["do","re","me","fa","sol","le","te"]; /* do-based minor (Tyler 30 Nov) */
+const SOLF_MIN = ["do","re","me","fa","sol","le","te"]; /* do-based minor (30 Nov) */
 function degLabel(n, style, scale){
   const i = ((n - 1) % 7 + 7) % 7;
   if (style === "solfege") return scaleOf(scale).minor ? (scale === "harm" && i === 6 ? "ti" : SOLF_MIN[i]) : SOLF[i];
@@ -1662,7 +1662,7 @@ const LEVELS=[
 /* tiers shown in the level menu */
 const TIERS = [[0,"ROOKIE"],[5,"PRO"],[10,"EXPERT"],[15,"MASTER"],[19,"FINAL BOSS"]];
 function tierOf(i){ let t = TIERS[0][1]; TIERS.forEach(([k, n]) => { if (i >= k) t = n; }); return t; }
-/* v3.40 (30 Nov, Tyler's class feedback): FOUR tiers per level, replacing A Learn / B Mix / C Boss.
+/* v3.40 (30 Nov, the director's class feedback): FOUR tiers per level, replacing A Learn / B Mix / C Boss.
    A Learn        = the new figure + one old one, slower, 2 bars, small range (unchanged)
    B Intermediate = the new figure MIXED with earlier/basic figures (half notes, rests, ...) so it sounds different from Learn
    C Hard         = everything so far (this level + earlier figures in the same metre), 4 bars, faster, markings from level 5
@@ -1682,7 +1682,7 @@ function intermRhythms(L, i){
   const six = L.ts === "6/8", basic = six ? ["dq","q8","dqr"] : ["q","qr","h"];
   const own = L.focus ? [...new Set([L.focus, ...L.rhythms])] : L.rhythms.slice();
   /* bring in the simple "contrast" figures + the two most recent earlier figures, so it never sounds like Learn */
-  /* v3.41 (Tyler 30 Nov: "B shouldn't be quite as difficult, e.g. 9A→9B felt big"): fewer of this level's other figures (2 not 4) and ONE earlier figure (not 2); focusW raised below */
+  /* v3.41 (30 Nov: "B shouldn't be quite as difficult, e.g. 9A→9B felt big"): fewer of this level's other figures (2 not 4) and ONE earlier figure (not 2); focusW raised below */
   const extra = [...basic, ...earlierFigs(i).slice(-1)].filter(id => figFits(id, L.ts));
   const r = [...new Set([...own.slice(0, L.focus ? 2 : 3), ...extra])].filter(id => figFits(id, L.ts));
   if (r.length < 5){ const e = six ? "e3" : "e"; if (!r.includes(e) && figFits(e, L.ts)) r.push(e); }   /* enough variety for Which Line cards */
@@ -1703,7 +1703,7 @@ const SUBS = (() => {
   const exp = LEVELS.map((L, i) => ({...abc[i*3 + 2], id:`${i+1}D`, stage:"Expert", tier:3, tierRests:true, restKeep:true}));   /* run B 3 Dec: Expert rests keep Hard's note density (core.js restKeep) */
   return abc.concat(exp);
 })();
-/* d53 (Tyler 5 Dec: "20B preview showed triplets + syncopated sixteenths but the level was easy quarters, halves, eighths"):
+/* d53 (5 Dec: "20B preview showed triplets + syncopated sixteenths but the level was easy quarters, halves, eighths"):
    levels 10, 18, 19, 20 have no single new figure (focus null), so Learn/Intermediate came from the FIRST figures of their list.
    Their A + B pools now hold the figures the level preview shows, and every tier must include them. The Daily keeps the old pools
    (drh/dmust) so today's line stays the same for everyone. PREV_FIGS = the figures drawn in each level's preview (LFIG). */
@@ -1746,7 +1746,7 @@ function noiseBuf(){ if (NB) return NB; const c = ac(), n = c.sampleRate, b = c.
 function v_noise(t, d, v, type = "highpass", f = 6000){ if (mixOff("drums")) return; if (BKG.on) v *= BKG.vol; const c = ac(), s = track(c.createBufferSource()); s.buffer = noiseBuf(); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; const g = c.createGain();
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(fl).connect(g).connect(bus()); s.start(t, Math.random() * .5); s.stop(t + d + .02); }
 const v_hat = (t, open, v = .16) => v_noise(t, open ? .18 : .045, v, "highpass", 7000);
-/* snare (v3.50, Tyler 1 Dec: "snares ON, not off"; no pitched body that clashes with the chords): stick crack + wire sizzle + a NOISE thump (no oscillator, no steady pitch) */
+/* snare (v3.50, the director 1 Dec: "snares ON, not off"; no pitched body that clashes with the chords): stick crack + wire sizzle + a NOISE thump (no oscillator, no steady pitch) */
 const v_snare = (t, v = .35) => { v_noise(t, .012, v * .9, "bandpass", 4000); v_noise(t, .17, v * .85, "highpass", 2200); v_noise(t, .06, v * .9, "lowpass", 380); };
 const v_clap = (t, v = .3) => { [0, .011, .022].forEach(o => v_noise(t + o, .05, v, "bandpass", 1500)); v_noise(t + .03, .14, v * .6, "bandpass", 1300); };
 function v_samp(id, t, m, d, v){ if (mixOff("chord")) return; if (BKG.on) v *= BKG.vol; const c = ac(), b = AU.buf[id]; if (!b) return; const s = track(c.createBufferSource()); s.buffer = b;
@@ -1852,7 +1852,7 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
         else if (T.n === 3){ if (down) v_kick(t, .72); else v_snare(t, .15); }
         else if (k % 2 === 0) v_kick(t, down ? .75 : .5); else v_snare(t, .22);
         if (down || startsHere(pos)){ v_pad(t, voic, hold); v_tuba(t, root, Math.min(hold * .95, 2.3), .4); } break;
-      /* v3.40 PLAY-ALONG PASS (Tyler 30 Nov: "need a lot of work", hard to play along with). Every style now:
+      /* v3.40 PLAY-ALONG PASS (30 Nov: "need a lot of work", hard to play along with). Every style now:
          (1) a clear DOWNBEAT (kick or bass drum on beat 1, loudest hit of the bar), (2) something on EVERY beat (steady pulse),
          (3) no subdivision busier than the line (BKG.calm = the line has no notes shorter than a beat → hats/arps on the beat only),
          (4) no syncopated kicks or bar-end fills inside the music (the only pickup is leadIn, before the band comes in). */
@@ -1888,7 +1888,7 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
       case "disco": v_kick(t, down ? .75 : .55); v_hat(t + e8, true, BKG.calm ? .05 : .08); v_tone(t, root + (compound ? 0 : (k % 2 ? 12 : 0)), beatS * .45, "square", .06, 1400);
         if (!BKG.calm) v_tone(t + e8, root + 12, e8 * .8, "square", .035, 1400); if (back) v_clap(t, .18);
         if (down || startsHere(pos)) voic.forEach(m => v_tone(t, m + 12, Math.min(hold * .9, beatS * 1.5), "sawtooth", .012, 2600)); break;
-      /* v3.46 STORY MUSIC (Tyler 1 Dec: bring back the sounds from last week's video music). Accompaniment only: chord tones, no tune of its own.
+      /* v3.46 STORY MUSIC (1 Dec: bring back the sounds from last week's video music). Accompaniment only: chord tones, no tune of its own.
          sj(j) = quarter position of sub-step j in this beat; every pitched note stops before the chord changes. */
       case "mission": { /* alien / Mission Control: low glowing drone (root + fifth, slow vibrato), glassy chord arp, Morse blips on the beat, light kick on 1 */
         if (down || startsHere(pos)){ v_glow(t, root + 12, hold * .97, .1); v_glow(t, root + 12 + f5, hold * .97, .06); }
@@ -1962,7 +1962,7 @@ if (cfg.c68v !== 2){ cfg.c68 = "six"; cfg.c68v = 2; }
 if (cfg.faces === "all") cfg.faces = "rests";
 /* v3.40: levels have 4 tiers (Learn / Intermediate / Hard / Expert). Same lv numbers, but the B + C settings changed, so a saved level re-reads its settings every load */
 if (!cfg.custom && SUBS[cfg.lv]){ const S = SUBS[cfg.lv]; Object.assign(cfg, {id:S.id, stage:S.stage, tier:S.tier, level:S.level, rhythms:S.rhythms.slice(), tierRests:S.tierRests, focusW:S.focusW, bars:S.bars, must:S.must, focus:S.focus}); }
-if (!cfg.bc40){ if (!cfg.backing || cfg.backing === "none") cfg.backing = "beatchord"; cfg.bc40 = true; }   /* v3.40: Beat + chord is the new default backing (Tyler 30 Nov); switch it off in Sound */
+if (!cfg.bc40){ if (!cfg.backing || cfg.backing === "none") cfg.backing = "beatchord"; cfg.bc40 = true; }   /* v3.40: Beat + chord is the new default backing (30 Nov); switch it off in Sound */
 function save(){ try { localStorage.setItem("bandcade-practice-v1", JSON.stringify(cfg)); } catch(_){} }
 
 const SPLITS = {
@@ -1997,7 +1997,7 @@ let bandScore = 0, teams = [{name:"Team 1", score:0},{name:"Team 2", score:0}], 
 let state = {};      /* per-mode game state */
 let howNow = null;
 
-const REST_NAME = "🤫 Count the rests", REST_SUB = "Fewer notes, more rests: the band has to count, not copy (3–4 notes in two bars)";   /* v3.45 (Tyler 1 Dec): was "Lots of rests"; cfg.restMode stays "lots" */
+const REST_NAME = "🤫 Count the rests", REST_SUB = "Fewer notes, more rests: the band has to count, not copy (3–4 notes in two bars)";   /* v3.45 (1 Dec): was "Lots of rests"; cfg.restMode stays "lots" */
 /* ---------- notation (SVG, Bravura) ---------- */
 const SP = 20, GL = {gClef:"", fClef:"", perc:"", black:"", half:"", whole:"", flat:"", sharp:"",
   rw:"", rh:"", rq:"", r8:"", r16:"", f8u:"\uE240", f8d:"\uE241", f16u:"\uE242", f16d:"\uE243", dot:"\uE1E7", nat:"\uE261",
@@ -2038,7 +2038,7 @@ function renderMusic(staves, o = {}){
     return {arr, cum, nat: padL + cum[cum.length - 1] + padR, acc0: acc.has(0) ? 1.3*SP : 0};
   });
   BL.forEach(x => x.nat += x.acc0);
-  /* Tyler: every bar the same width (also across the Which Line cards via o.natMin) */
+  /* the director: every bar the same width (also across the Which Line cards via o.natMin) */
   if (o.equal !== false){ const m = Math.max(o.natMin || 0, ...BL.map(x => x.nat)); BL.forEach(x => { const inner = x.cum[x.cum.length - 1], tgt = inner + (m - x.nat); if (inner > 0) x.cum = x.cum.map(c => c * tgt / inner); x.nat = m; }); renderMusic.lastNat = m; }
   const natSum = (b0, b1) => BL.slice(b0, b1).reduce((a, x) => a + x.nat, 0);
   /* pick bars-per-line so the music is as big as possible on this screen */
@@ -2049,7 +2049,7 @@ function renderMusic(staves, o = {}){
     let best = -1; const cand = [];
     opts.forEach(pp => { let mx = 0; for (let b = 0; b < nb; b += pp) mx = Math.max(mx, natSum(b, Math.min(nb, b + pp)) * (Math.min(nb, b + pp) - b < pp ? pp / (Math.min(nb, b + pp) - b) : 1)); const W0 = 70 + 3.4*SP + sig0*1.05*SP + 3.0*SP + mx, H0 = Math.ceil(nb / pp) * (staves.reduce((a, st) => a + stH0(st), 0) + .8*SP);
       const sc = Math.min(cw / W0, ch / H0); cand.push([pp, sc]); if (sc > best + 1e-6){ best = sc; per = pp; } });
-    /* Tyler's rule: as many bars per line as fit while a staff space stays readable from the back (>= 14 px); never 1 bar a line unless 2 would be too small */
+    /* the director's rule: as many bars per line as fit while a staff space stays readable from the back (>= 14 px); never 1 bar a line unless 2 would be too small */
     const ok = cand.filter(([pp, sc]) => sc * SP >= 14).sort((a, b) => b[0] - a[0]); if (ok.length) per = ok[0][0];
   }
   const nsys = Math.ceil(nb / per);
@@ -2222,15 +2222,27 @@ const QN = () => cfg.ts === "6/8" ? "♩." : "♩";
 /* Daily Challenge line: identical on the projector (Live) and on every phone (Practice) for a level + date */
 function dayKeyLocal(d = __dnow()){ return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
 function hashStr(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
-/* v3.41: ONE Daily line for everyone (Tyler 7:11pm 30 Nov): the day picks the level. Weekdays cycle levels 1-10 Intermediate; weekends = that level's Hard ("weekend boss"). Live's 📅 Today's Daily shows the same line. */
+/* v3.41: ONE Daily line for everyone (7:11pm 30 Nov): the day picks the level. Weekdays cycle levels 1-10 Intermediate; weekends = that level's Hard ("weekend boss"). Live's 📅 Today's Daily shows the same line. */
 function dailyLv(day){ const d = day || dayKeyLocal(), ms = Date.parse(d + "T12:00:00Z"), n = Math.floor(ms / 864e5), dow = new Date(ms).getUTCDay(); return subIdx(((n % 10) + 10) % 10, dow === 0 || dow === 6 ? 2 : 1); }
-function dailyLine(lv, day){ const S0 = SUBS[lv] || SUBS[0], S = S0.drh ? {...S0, rhythms: S0.drh, must: S0.dmust} : S0; return genLine({...base, ...S, bars: Math.min(S.bars, 2), marks:"none", scale:"major", focusW: undefined, dens:false}, mulberry(hashStr(`daily|${day || dayKeyLocal()}|${lv}`))); }
+/* RULE 82 (run P, 7 Dec): every Daily line has some challenge (attacks + rests to count, something shorter than the beat, never all held notes).
+   Frozen (lines never change): every date up to 2026-12-07 + the play-along video dates 8, 10, 15, 17 Dec. */
+const DCH_FROZEN = ["2026-12-08", "2026-12-10", "2026-12-15", "2026-12-17"];
+function dailyChal(L, ts){ const T = {"4/4":[4, 1], "3/4":[3, 1], "2/4":[2, 1], "6/8":[2, 1.5]}[ts] || [4, 1]; let att = 0, rst = 0, sub = 0, held = 0;
+  L.bars.forEach(b => { const ev = b.ev.filter(e => !e.tc), n = ev.filter(e => !e.rest); if (n.length === 1 && ev.length === 1) held++;
+    ev.forEach(e => { if (e.rest) rst++; else att++; if (e.dur < T[1] - 1e-6) sub++; }); });
+  const need = T[0] + 2, ok = att + rst >= need && att >= T[0] && sub > 0 && held < L.bars.length;
+  return {att, rst, need, sub, held, ok, score: att + rst + Math.min(sub, 4) - 3 * held}; }
+function dailyRule(day, lv, gen){ const L0 = gen(""); if (day <= "2026-12-07" || DCH_FROZEN.includes(day)) return L0;
+  const ts = (SUBS[lv] || SUBS[0]).ts || "4/4"; let best = L0, bs = dailyChal(L0, ts); if (bs.ok) return L0;
+  for (let k = 1; k <= 40; k++){ const L = gen("|r" + k), c = dailyChal(L, ts); if (c.ok) return L; if (c.score > bs.score){ best = L; bs = c; } }
+  return best; }
+function dailyLine(lv, day){ const dd = day || dayKeyLocal(), S0 = SUBS[lv] || SUBS[0], S = S0.drh ? {...S0, rhythms: S0.drh, must: S0.dmust} : S0; return dailyRule(dd, lv, salt => genLine({...base, ...S, bars: Math.min(S.bars, 2), marks:"none", scale:"major", focusW: undefined, dens:false}, mulberry(hashStr(`daily|${dd}|${lv}` + salt)))); }
 
 /* ---------- audio ---------- */
 const AU = {ctx:null, buf:{}, srcs:[], cues:[], raf:0, master:null, loaded:false};
 const SBASE = {flute:70, trumpet:70, horn:70, clarinet:58, trombone:58, tuba:46, glock:91};
 function ac(){ if (!AU.ctx){ AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); AU.master = AU.ctx.createGain(); AU.master.gain.value = .9; AU.master.connect(AU.ctx.destination); } if (AU.ctx.state !== "running" && AU.ctx.state !== "closed" && !(typeof WU !== "undefined" && WU.paused)) { try { const _p = AU.ctx.resume(); _p && _p.catch && _p.catch(() => {}); } catch(_){} } return AU.ctx; }
-/* v3.41 phone sound (Tyler 30 Nov: no audio on his phone): iPhone plays web audio even with the silent switch on when the session is "playback";
+/* v3.41 phone sound (30 Nov: no audio on his phone): iPhone plays web audio even with the silent switch on when the session is "playback";
    every tap/key resumes the context and plays a silent buffer (mobile unlock); if sound is still blocked after a tap, a big pill says so. */
 try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(_){}
 function auUnlock(){ try { const c = ac(); if (!auUnlock.done){ const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); auUnlock.done = true; }
@@ -2241,7 +2253,7 @@ function sndPillCheck(){ const p = document.getElementById("sndPill"); if (!p ||
   p.onclick = e => { e.stopPropagation(); try { AU.ctx && AU.ctx.resume().then(() => { sndPillCheck(); try { jingle("point"); } catch(_){} }); } catch(_){} };
   const go = () => document.body && !document.body.classList.contains("rmphone") && document.body.appendChild(p); if (document.body) go(); else addEventListener("DOMContentLoaded", go);
   ["pointerdown", "touchend", "keydown"].forEach(ev => addEventListener(ev, auUnlock, {capture:true, passive:true})); })();
-/* d51a sound recovery (Tyler 4 Dec: sound lost after leaving the app; iPhone 'interrupted' state) */
+/* d51a sound recovery (4 Dec: sound lost after leaving the app; iPhone 'interrupted' state) */
 (function(){
   const wuP = () => typeof WU !== "undefined" && WU.paused;
   function tryResume(){ try { if (AU.ctx && AU.ctx.state !== "running" && AU.ctx.state !== "closed" && !wuP()) { const _p = AU.ctx.resume(); _p && _p.catch && _p.catch(() => {}); } } catch(_){} }
@@ -2254,7 +2266,7 @@ function sndPillCheck(){ const p = document.getElementById("sndPill"); if (!p ||
     AU.ctx = null; auUnlock.done = false; try { if (typeof BUS !== "undefined") BUS.node = null; } catch(_){} const c = ac(); const d = c.currentTime - t0; AU.cues.forEach(q => { q.t += d; });
     try { const b = c.createBuffer(1, 1, 22050), x = c.createBufferSource(); x.buffer = b; x.connect(c.destination); x.start(0); auUnlock.done = true; } catch(_){}
     window.BC_AU_REBUILDS = (window.BC_AU_REBUILDS || 0) + 1; }
-  /* d53 (Tyler 5 Dec: AirPods out -> "the first click of the count-in, then nothing"): a rebuild stops every click already scheduled
+  /* d53 (5 Dec: AirPods out -> "the first click of the count-in, then nothing"): a rebuild stops every click already scheduled
      ahead, so NEVER rebuild while a game plays: resume only. Stuck mid-game (not running 1.5 s, or the clock frozen 0.6 s after a Bluetooth
      route change) -> stop the round cleanly + "SOUND RECONNECTED / Press START"; the next tap (idle) rebuilds at once. */
   function inGame(){ try { if (typeof isBusy !== "undefined" && isBusy) return true; if (typeof KO !== "undefined" && KO && KO.run) return true;
@@ -2321,7 +2333,7 @@ function clickAt(t, strong){ const c = ac(), o = c.createOscillator(), g = c.cre
 const mf = m => 440 * Math.pow(2, (m - 69) / 12);
 function concertTonic(){ const k = parseKey(cfg.key); return 12*5 + LSEMI[k.l] + k.a - (LSEMI[k.l] + k.a > 4 ? 12 : 0); } /* tonic near middle C..E */
 
-/* v3.45 end fanfares (Tyler 1 Dec: "a few different fanfares... I like the current one"): Classic stays the default; 4 ORIGINAL extras, all built on the
+/* v3.45 end fanfares (1 Dec: "a few different fanfares... I like the current one"): Classic stays the default; 4 ORIGINAL extras, all built on the
    app's concert tonic (T0) from plain chord tones, so they sit in the key of the music. Director picks one (or Rotate) in Sound > GAME SOUNDS. */
 const FAN_STYLES = [["classic","Classic"],["brass","Brass call"],["chip","Chiptune level clear"],["drum","Drumline"],["march","Victory march"]];
 function brassTone(t, f, d, v = .1){ const c = ac(), o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, t);
@@ -2356,10 +2368,10 @@ const FANS = {
 };
 
 /* arcade cues */
-const JINGLE_GAIN = .75;   /* F7 (Tyler 1 Dec): fanfares/jingles 25% quieter (-2.5 dB) */
+const JINGLE_GAIN = .75;   /* F7 (1 Dec): fanfares/jingles 25% quieter (-2.5 dB) */
 function jingle(kind, tonic, style){ if (cfg.sfx === false) return; const c = ac(), keep = AU.master, bus = c.createGain(); bus.gain.value = JINGLE_GAIN; bus.connect(keep);
   AU.master = bus; try { return jingle0(kind, tonic, style); } finally { AU.master = keep; } }
-function jingle0(kind, tonic, style){ if (cfg.sfx === false) return;   /* "Game sounds" off (Tyler 30 Nov): no arcade jingles, dings, buzzes or fanfares */
+function jingle0(kind, tonic, style){ if (cfg.sfx === false) return;   /* "Game sounds" off (30 Nov): no arcade jingles, dings, buzzes or fanfares */
   const c = ac(), t = c.currentTime + .06, T0 = tonic ?? (concertTonic() + 12), q = .1;
   if ((kind === "win" || kind === "finale") && style && FANS[style]) return FANS[style](t, T0);
   const I = [0,4,7], IV = [5,9,12], V = [7,11,14];
@@ -2587,7 +2599,7 @@ const GAMES = {
   daily: {n:"DAILY CHALLENGE", c:"DC", d:"Everyone in the world gets the same line today. Try as many times as you like, then submit your best."}
 };
 const SPEEDLIKE = new Set(["speed","marathon","daily"]);
-/* v3.45 (Tyler 1 Dec "should each game have an 8-bit symbol"): original 16×16 pixel icons. # = ink (currentColor), o = accent (var(--hot): gold in dark, orange in light) */
+/* v3.45 (1 Dec "should each game have an 8-bit symbol"): original 16×16 pixel icons. # = ink (currentColor), o = accent (var(--hot): gold in dark, orange in light) */
 const PIX = {
   sd:      ["..############..",".#............#.",".#............#.",".#....oooo....#.",".#...o....o...#.",".#..o......o..#.",".#..o......o..#.",".#...o....o...#.",".#....oooo....#.",".#............#.","..#..........#..","...#........#...","....#......#....",".....#....#.....","......#..#......",".......##......."],
   speed:   ["......####......",".......##.......","....########....","...#........#..#","..#....o.....###",".#.....o......#.",".#.....o......#.","#......o.......#","#......oooo....#","#..............#",".#............#.",".#............#.","..#..........#..","...#........#...","....########....","................"],
@@ -2598,11 +2610,11 @@ const PIX = {
   daily:   ["..#........#....","..#........#....","################","#..............#","################","#..............#","#......o.......#","#......o.......#","#..ooooooooo...#","#....ooooo.....#","#.....ooo......#","#....oo.oo.....#","#...o.....o....#","#..............#","################","................"],
   buzz:    ["....########....","...#........#...","...#.######.#...","...#.#....#.#...","...#.#.oo.#.#...","...#.#.oo.#.#...","...#.#....#.#...","...#.######.#...","...#........#...","...#..oooo..#...","...#.oooooo.#...","...#.oooooo.#...","...#..oooo..#...","...#........#...","....########....","................"]
 };
-const SD_TILE = `<a class="tile sdt" href="staff-defender/" id="sdTile"><b>${pixIcon("sd")}STAFF DEFENDER</b><span>Name each note before Glitch steals it! Treble, bass, alto, tenor + piano. 7 levels.</span><i>NEW · NOTE READING · OPENS ITS OWN PAGE</i></a>`;   /* v3.50 run A2 (Tyler 1 Dec "add Staff Defender to the beta tonight") */
+const SD_TILE = `<a class="tile sdt" href="staff-defender/" id="sdTile"><b>${pixIcon("sd")}STAFF DEFENDER</b><span>Name each note before Glitch steals it! Treble, bass, alto, tenor + piano. 7 levels.</span><i>NEW · NOTE READING · OPENS ITS OWN PAGE</i></a>`;   /* v3.50 run A2 (1 Dec "add Staff Defender to the beta tonight") */
 function pixIcon(g, cls = "pix"){ const m = PIX[g]; if (!m) return ""; let r = "";
   m.forEach((row, y) => { let x = 0; while (x < 16){ const c = row[x]; if (c === "." ){ x++; continue; } let w = 1; while (x + w < 16 && row[x + w] === c) w++; r += `<rect x="${x}" y="${y}" width="${w}" height="${c === "-" ? .5 : 1}"${c === "o" ? ' class="a"' : ""}/>`; x += w; } });
   return `<svg class="${cls}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${r}</svg>`; }
-/* v3.45 (Tyler 1 Dec "there are 10 rounds... make that more obvious... have a tracker"): the REAL round count of each game (Copycat + Who Played It Right = ROUNDS = 8, Count It = 10; Speed Run / Marathon / Daily have no fixed rounds, so their tracker counts lines / tries) */
+/* v3.45 (1 Dec "there are 10 rounds... make that more obvious... have a tracker"): the REAL round count of each game (Copycat + Who Played It Right = ROUNDS = 8, Count It = 10; Speed Run / Marathon / Daily have no fixed rounds, so their tracker counts lines / tries) */
 function roundTotal(g){ return g === "copy" || g === "right" ? ROUNDS : g === "count" ? 10 : 0; }
 function roundIntro(g){ const T = roundTotal(g); return T ? `${T} ROUNDS` : g === "speed" ? "ENDLESS · 2 LIVES" : g === "marathon" ? "ENDLESS · 3 LIVES" : "SAME LINE FOR EVERYONE"; }
 function roundSmall(g){ return g === "speed" ? "Every clean line gets faster. Miss twice and it's over." : g === "marathon" ? "Every clean line climbs a level. 3 misses and it's over." : g === "daily" ? "Try as many times as you like, then submit your best." : g === "count" ? "One glowing note per round: which count is it?" : "Watch the tracker at the top: ROUND 1/" + roundTotal(g) + "."; }
@@ -2613,9 +2625,9 @@ function introFlash(g){ let w = $("pintro"); if (!w){ w = document.createElement
   clearTimeout(introFlash.t); introFlash.t = setTimeout(() => w.hidden = true, 2600); }
 function introHide(){ const w = $("pintro"); if (w) w.hidden = true; }
 document.addEventListener("pointerdown", introHide, true); document.addEventListener("keydown", introHide, true);
-/* run B 3 Dec (Tyler's pick 2 Dec): Normal / Hard / Sneaky Rests / Expert. Sneaky Rests = the old "Count the rests" switch (3-4 notes in two bars) + Hard's rules */
+/* run B 3 Dec (pick 2 Dec): Normal / Hard / Sneaky Rests / Expert. Sneaky Rests = the old "Count the rests" switch (3-4 notes in two bars) + Hard's rules */
 const DIFF = {normal:{n:"Normal", s:"Normal", x:1, d:"Counting shown. Hear it first if you like."}, hard:{n:"Hard ×1.5", s:"Hard", x:1.5, d:"No counting, no replays."},
-  rests:{n:"Sneaky Rests ×1.75", s:"Sneaky Rests", x:1.75, d:"Fewer notes, more rests (3-4 notes in two bars): count every rest. No counting, no replays."},
+  rests:{n:"Extra: Hard Rests ×1.75", s:"Extra: Hard Rests", x:1.75, d:"Fewer notes, more rests (3-4 notes in two bars): count every rest. No counting, no replays."},
   expert:{n:"Expert ×2", s:"Expert", x:2, d:"MEMORY MODE: the music DISAPPEARS after the count-in, so you play it from memory. No counting, faster."}};
 if (P.rests){ if (!P.diff || P.diff === "normal") P.diff = "rests"; delete P.rests; }   /* the old switch becomes the difficulty */
 const diff = () => DIFF[P.diff] ? P.diff : "normal";
@@ -2627,7 +2639,7 @@ const BAD_STEMS = ["fuck","fuk","fck","shit","bitch","cunt","pussy","penis","vag
 const BAD_WORDS = ["ass","arse","cum","sex","tit","hoe","piss","poop","crap","damn","hell","butt","nude","naked","pee","fart","kkk","milf","wtf","stfu","omfg","kill","killer","murder","drugs","weed","kys","die","dead","gay"].map(w => normName(w));
 function normName(s){ return s.toLowerCase().replace(/[@4]/g,"a").replace(/3/g,"e").replace(/[1!|]/g,"i").replace(/0/g,"o").replace(/[5$]/g,"s").replace(/7/g,"t").replace(/(.)\1+/g,"$1"); }
 function cleanNick(raw){
-  /* privacy (Tyler 2 Dec): ONE word only, so a first + last name can't go on a class board (COPPA: a full name is personal information) */
+  /* privacy (2 Dec): ONE word only, so a first + last name can't go on a class board (COPPA: a full name is personal information) */
   const t = String(raw || "").trim(); if (/\s/.test(t)) return {ok:false, why:"No spaces: nicknames are ONE word, and never your real name. Try something like TurboTuba."};
   const s = t.replace(/[^A-Za-z0-9]/g, "").slice(0, 14);
   if (s.length < 2) return {ok:false, why:"Use 2–14 letters or numbers (one word)."};
@@ -2676,7 +2688,7 @@ function menu(){
   if ($("contTile")) $("contTile").onclick = () => { if (tapOk()) lvScreen(P.lastG); };
   /* v3.41: progress strip + options (auto next, mic beta, how to play) */
   if ($("progRow")) $("progRow").remove(); if ($("optRow")) $("optRow").remove();
-  $("tiles").insertAdjacentHTML("beforebegin", `<div id="progRow">${progStrip()}<p class="note psaved">💾 Saved on <b>this phone</b> (this browser), not online. Come back on the same phone to keep your streak. Keep the same nickname so your class scores stay together.</p></div>`); $("toProg").onclick = progScreen;
+  $("tiles").insertAdjacentHTML("beforebegin", `<div id="progRow">${progStrip()}<p class="note psaved">Saved on <b>this phone</b> (this browser), not online. Come back on the same phone to keep your streak. Keep the same nickname so your class scores stay together.</p></div>`); $("toProg").onclick = progScreen;
   $("menuTop").insertAdjacentHTML("beforeend", `<div class="row diff" id="optRow"><span>Options</span><button type="button" id="autoTog" aria-pressed="${P.auto !== false}">${P.auto !== false ? "Auto next: ON" : "Auto next: off"}</button><button type="button" id="micTog" aria-pressed="${!!P.mic}">${P.mic ? "🎺 Mic mode: ON" : "🎺 Mic mode"} <sup>BETA</sup></button><button type="button" id="howTog">How to play</button><small>${P.mic ? "Speed Run listens to your instrument. Your sound stays on this phone: nothing is recorded or uploaded." : "Auto next moves on after a clean run. Mic mode (beta): play Speed Run on your instrument."}</small></div>`);
   $("autoTog").onclick = () => { P.auto = P.auto === false; psave(); menu(); };
   $("micTog").onclick = () => { if (P.mic){ P.mic = false; micStop(); psave(); menu(); } else micIntro(); };
@@ -2727,7 +2739,7 @@ function endGame(extra){
 function onsetsOf(line){ const T = TS[cfg.ts], out = []; let last = null; line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { const key = `m0-${b}-${i}`;
   if (e.tc){ if (last){ last.ties.push(key); last.dur += e.dur; } return; } if (e.rest){ last = null; return; } last = {pos: b * T.len + e.start, key, ties:[], dur: e.dur}; out.push(last); }));
   out.forEach(o => o.hold = holdNeed(o.dur)); return out; }
-/* v3.41 HOLD LONG NOTES (Tyler 30 Nov): half notes / dotted halves / tied notes worth 2+ beats must be held ≥ 75 % of their length, whole notes (4+) ≥ 80 %. Short notes are plain taps. */
+/* v3.41 HOLD LONG NOTES (30 Nov): half notes / dotted halves / tied notes worth 2+ beats must be held ≥ 75 % of their length, whole notes (4+) ≥ 80 %. Short notes are plain taps. */
 function holdNeed(dur){ return dur >= 4 - 1e-6 ? .8 : dur >= 2 - 1e-6 ? .75 : 0; }
 function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.maxLives = G.lives; G.bpm = cfg.bpm; G.lvCur = cfg.lv; G.tries = 0; G.best = 0;
   if (kind === "daily"){ const [lo, hi] = dailyRange(); G.bpm = P.dailyBpm && P.dailyBpm.day === dayKey() ? Math.max(lo, Math.min(hi, P.dailyBpm.v)) : dailyBase(); }
@@ -2758,7 +2770,7 @@ function srJudge(){
   const exp = onsetsOf(G.line), used = new Set(); let pts = 0, hits = 0, perfect = 0, credit = 0; const res = [];
   const beatS = G.qs * TS[cfg.ts].beat, tight = Math.min(.07, Math.max(.04, .09 * beatS)), win = Math.min(.17, Math.max(.11, .22 * beatS));   /* Daily accuracy windows (ms scaled by the beat) */
   exp.forEach((o, n) => { const t = G.t0 + o.pos * G.qs; let bi = -1, bd = 9; G.taps.forEach((x, i) => { const d = Math.abs(x - t); if (!used.has(i) && d < bd){ bd = d; bi = i; } });
-    const el = [o.key].concat(o.ties).flatMap(k => [...document.querySelectorAll(`[data-k="${k}"]`)]);   /* a tied note lights up with its first note (Tyler 30 Nov) */
+    const el = [o.key].concat(o.ties).flatMap(k => [...document.querySelectorAll(`[data-k="${k}"]`)]);   /* a tied note lights up with its first note (30 Nov) */
     const r = {key:o.key, ties:o.ties, st:"miss", d:0};
     if (bi >= 0 && bd <= .15){ used.add(bi); r.d = G.taps[bi] - t;
       if (o.hold){ const up = G.ups[bi], nextT = G.taps.filter(x => x > G.taps[bi] + .03).sort((a, b) => a - b)[0], end = up != null ? up : Math.min(nextT ?? tEnd, tEnd), held = end - G.taps[bi], need = o.hold * o.dur * G.qs;
@@ -2800,7 +2812,7 @@ function srJudge(){
 /* ---------- COPYCAT: which line? ---------- */
 const ROUNDS = 8;
 function ccCfgP(){ const extra = cfg.ts === "6/8" ? ["dq","q8","e3"] : ["q","e","qr"]; return {...cfg, rhythms: cfg.rhythms.length >= 3 ? cfg.rhythms : [...new Set(cfg.rhythms.concat(extra))], ccKind:"rhythm"}; }
-function cardSvgP(L, i, natMin){ const sv = [cfg.counts, cfg.faces]; cfg.counts = false; try { return renderMusic([{line:L, view:"perc", key:cfg.key, tag:"c" + i}], {per: (innerHeight > innerWidth * 1.4 && innerWidth < 640 && L.bars.length > 1) ? 1 : L.bars.length, natMin, crop:true});   /* v3.43: tall phones stack the bars so the music is bigger (letters shrank) */   /* phones too: one row per card (Tyler 29 Nov) */ } finally { [cfg.counts, cfg.faces] = sv; } }
+function cardSvgP(L, i, natMin){ const sv = [cfg.counts, cfg.faces]; cfg.counts = false; try { return renderMusic([{line:L, view:"perc", key:cfg.key, tag:"c" + i}], {per: (innerHeight > innerWidth * 1.4 && innerWidth < 640 && L.bars.length > 1) ? 1 : L.bars.length, natMin, crop:true});   /* v3.43: tall phones stack the bars so the music is bigger (letters shrank) */   /* phones too: one row per card (29 Nov) */ } finally { [cfg.counts, cfg.faces] = sv; } }
 function ccStart(){ G.hud = () => `STREAK ${G.streak}`; ccNew(); }
 function ccNew(){ cancelAuto(); G.set = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG); G.done = false; G.plays = 0; $("pad").hidden = true; ccDraw(); say("WHICH LINE?", `Round ${G.round + 1} of ${ROUNDS}. Press Play. It plays once. Replay costs 25 points.`); }
 function ccDraw(pick){ hud(); const S = G.set;
@@ -2820,7 +2832,7 @@ function wrStart(){ G.hud = () => `STREAK ${G.streak}`; wrNew(); }
 function wrNew(){ cancelAuto(); const S = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms:["q","qr","e","er","h"]}, RNG);
   const wrong = S.cards.find((_, i) => i !== S.answer); G.ok = RNG() < .5 ? 0 : 1; G.parts = G.ok === 0 ? [S.cards[S.answer], wrong] : [wrong, S.cards[S.answer]]; G.line = S.cards[S.answer]; G.done = false; G.heard = false; $("pad").hidden = true;
   wrDraw(); say("WHO PLAYED IT RIGHT?", `Round ${G.round + 1} of ${ROUNDS}. Player 1 plays, then Player 2 straight after. One makes a mistake.`); }
-/* v3.45 (Tyler 1 Dec): one colour per player (Okabe-Ito bluish green / reddish purple, never colour alone: the name is always written) + the name above bar 1 */
+/* v3.45 (1 Dec): one colour per player (Okabe-Ito bluish green / reddish purple, never colour alone: the name is always written) + the name above bar 1 */
 const WRCOL = ["#009E73", "#CC79A7"];
 function wrWho(i, ready){ const t = $("wrWho"); $("music").classList.toggle("p1", i === 0); $("music").classList.toggle("p2", i === 1);
   document.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("playing", +b.dataset.p === i)); if (!t) return;
@@ -2831,7 +2843,7 @@ function wrDraw(pick){ hud(); $("music").innerHTML = `<div id="wrWho" class="wrw
   if (G.done){ controls(pb(0) + pb(1) + `<button class="btn fixw" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right || 0} of ${ROUNDS} right`) : wrNew(); if (pick === G.ok && G.round < ROUNDS) autoNext(wrNew, 1600); else focusNx(); if (G.round < ROUNDS) lvUpCheck(); return; }
   controls(pb(0) + pb(1) + `<button class="btn fixw ${G.heard ? "alt" : ""}" data-go id="pl" ${G.heard && G.diff !== "normal" ? "disabled" : ""}>${G.heard ? (G.diff !== "normal" ? "No replays" : "Again (−25)") : "Play ▶"}</button>`); $("pl").onclick = wrPlay;
   document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => wrPick(+b.dataset.p)); }
-/* v3.45 (Tyler 1 Dec "go straight into the count-in for player 2 after player 1 finishes"): ONE performance, two passes: Player 1, then a 1-bar PLAYER 2 count-in on the same beat, then Player 2. No tap, no pause. */
+/* v3.45 (1 Dec "go straight into the count-in for player 2 after player 1 finishes"): ONE performance, two passes: Player 1, then a 1-bar PLAYER 2 count-in on the same beat, then Player 2. No tap, no pause. */
 function wrPlay(){ if (G.heard) G.score = Math.max(0, G.score - 25); hud();
   const mk = i => ({line:G.parts[i], tag:"x", inst: i ? "clarinet" : "trumpet", sound: p => p === i});
   G.wrGapT = 1e9; wrWho(0, true); say("PLAYER 1", "Player 2 comes straight after.");
@@ -2870,21 +2882,21 @@ function boardAdd(){
 
 /* ---------- wiring ---------- */
 $("setGo").onclick = () => {
-  /* typed nickname (Tyler 1 Dec: allowed, but only with the "It's NOT my real name" tick) */
+  /* typed nickname (1 Dec: allowed, but only with the "It's NOT my real name" tick) */
   if ($("nickOwn").open && $("nickTyped").value.trim()){ const ty = cleanNick($("nickTyped").value); if (!ty.ok){ nickErr("⚠ " + ty.why); $("nickTyped").focus(); return; }
     if (!$("nickReal").checked){ nickErr("⚠ Tick “It's NOT my real name”, or tap a made-up name above."); return; } $("nick").value = ty.nick; }
   if (window.BCP && BCP.active()) $("nick").value = BCP.name();
    const nk = cleanNick($("nick").value), cls = cleanCls($("cls").value);
-  if (!$("nick").value){ nickErr("⚠ Tap a nickname first (or 🎲 for new ones)."); return; } if (!nk.ok){ nickErr("⚠ " + nk.why); return; } nickErr(""); P.nick = nk.nick; P.cls = cls; psave(); ac(); jingle("start"); const q = new URLSearchParams(location.search); if (q.get("buzz")) buzzScreen(q.get("buzz")); else if (!P.onb && !q.get("g")) onboard(); else menu(); };
+  if (!$("nick").value){ nickErr("Tap a nickname first (or New names)."); return; } if (!nk.ok){ nickErr("⚠ " + nk.why); return; } nickErr(""); P.nick = nk.nick; P.cls = cls; psave(); ac(); jingle("start"); const q = new URLSearchParams(location.search); if (q.get("buzz")) buzzScreen(q.get("buzz")); else if (!P.onb && !q.get("g")) onboard(); else menu(); };
 
 function nickErr(m){ const e = $("nickErr"); e.textContent = m; e.hidden = !m; if (m) e.scrollIntoView({block:"nearest"}); }
 $("cls").addEventListener("keydown", e => { if (e.key === "Enter") $("setGo").click(); });
 $("chg").onclick = () => { $("nick").value = P.nick; $("cls").value = P.cls; nickPickDraw(P.nick); show("scrSetup"); }
-/* ===== CLASS-BOARD NAME PICKER (run A 2 Dec, Tyler's card: generated names, never typed). Adjective + instrument + 2 digits, ONE word, ≤14 chars,
+/* ===== CLASS-BOARD NAME PICKER (run A 2 Dec, the director's card: generated names, never typed). Adjective + instrument + 2 digits, ONE word, ≤14 chars,
    from the World board word lists (already school-checked). A nickname already saved on this phone stays an option (kids already on a board keep it).
    Server rule unchanged (one word, no spaces); cleanNick() still checks every pick. ===== */
-const NICK_THINGS = ["Podium","Baton","Guiro","Cowbell","Woodblock","Cymbal","Gong","Bongo","Conga","Claves","Maracas","Shaker","Mallet","Drumstick","Metronome","Tuner","Reed","Mute","Valve","Slide","Chimes","Kettle"];   /* band-room objects + percussion (Tyler 1 Dec) */
-const NICK_BADNUM = [13, 67, 69, 88];   /* never meme/inappropriate numbers (Tyler 1 Dec); 2 digits only, so 420/666/911/1488 can't occur */
+const NICK_THINGS = ["Podium","Baton","Guiro","Cowbell","Woodblock","Cymbal","Gong","Bongo","Conga","Claves","Maracas","Shaker","Mallet","Drumstick","Metronome","Tuner","Reed","Mute","Valve","Slide","Chimes","Kettle"];   /* band-room objects + percussion (1 Dec) */
+const NICK_BADNUM = [13, 67, 69, 88];   /* never meme/inappropriate numbers (1 Dec); 2 digits only, so 420/666/911/1488 can't occur */
 let NICK_PAIRS = null;   /* built on first use: WORLD_ADJ/WORLD_INST are defined further down the file */
 const nickPairs = () => NICK_PAIRS || (NICK_PAIRS = WORLD_ADJ.flatMap(a => WORLD_INST.concat(NICK_THINGS).map(i => a + i)).filter(w => w.length <= 12));
 function nickNumOk(k){ return k >= 10 && k <= 99 && !NICK_BADNUM.includes(k); }
@@ -2916,7 +2928,7 @@ document.addEventListener("keydown", e => { if (["INPUT","SELECT","TEXTAREA"].in
 if (SUBS[P.lv]) setLevel(P.lv); else setLevel(0);
 /* privacy (2 Dec): a nickname saved before the one-word rule must be changed before any score is sent */
 if (P.nick && !cleanNick(P.nick).ok){ $("nick").value = P.nick; P.nick = ""; psave(); show("scrSetup"); nickErr("⚠ New rule: nicknames are ONE word (no spaces), and never your real name. Please pick a new one."); }
-else if (P.nick) menu(); else show("scrSetup");
+else if (P.nick || !new URLSearchParams(location.search).get("buzz")) menu(); else show("scrSetup");   /* d56 D7-5: play first, name later */
 window.addEventListener("resize", () => { if (SPEEDLIKE.has(game) && !G.armed && G.line) $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}); });
 
 /* ---------- COUNT IT: which count is the lit-up note? ---------- */
@@ -2946,7 +2958,7 @@ function ctPick(o){ if (G.done) return; G.done = true; G.round++; const secs = (
   /* show the full counting after answering */ const s2 = cfg.counts; cfg.counts = true; $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow() || G.line.bars.length}); cfg.counts = s2;
   document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot"));
   goodRound(G.ctOk); if (G.ctOk && G.round < 10) autoNext(ctNew, 1800); else focusNx(); if (G.round < 10) lvUpCheck(); }
-/* v3.41 COUNT IT speed points (Tyler 30 Nov): full +100 within 2 s, sliding to 0 at 8 s (so a right answer is 100–200 + streak) */
+/* v3.41 COUNT IT speed points (30 Nov): full +100 within 2 s, sliding to 0 at 8 s (so a right answer is 100–200 + streak) */
 function ctSpeed(secs){ return Math.round(100 * Math.max(0, Math.min(1, (8 - secs) / 6))); }
 
 /* live class leaderboard (online) */
@@ -3004,7 +3016,7 @@ $("bzJoinBtn").onclick = bzJoin; $("bzCode").onkeydown = e => { if (e.key === "E
 $("bzBack").onclick = () => { bzLeave(); menu(); }; $("bzLeave").onclick = () => { bzLeave(); menu(); }; $("bzSwitch").onclick = () => bzTeamsDraw();
 try { const qb = new URLSearchParams(location.search).get("buzz"); if (qb && P.nick) buzzScreen(qb); else if (qb) P.buzz = qb.toUpperCase(); } catch(_){}
 
-/* ===================== v3.41 PRACTICE UPGRADE (Tyler's 5 notes + run 1b list) ===================== */
+/* ===================== v3.41 PRACTICE UPGRADE (5 notes + run 1b list) ===================== */
 const focusNx = () => { if (!TOUCH){ const n = $("nx"); if (n) n.focus(); } };
 /* ---------- feedback ON the music: every note says ✓ / early / late / hold! / ✗ (shapes + words, so colour is never the only signal) ---------- */
 function markFeedback(res){ const svg = $("music").querySelector("svg"); if (!svg) return; const M = svg.getScreenCTM(); if (!M) return; const inv = M.inverse();
@@ -3027,7 +3039,7 @@ function syncHint(res){ const d = res.filter(r => r.st === "good" || r.st === "o
   const med = d[Math.floor(d.length / 2)], spread = d[Math.floor(d.length * .8)] - d[Math.floor(d.length * .2)]; G.syncFix = Math.abs(med) > .045 && spread < .09 ? Math.round(med * 1000) : 0; }
 function syncFixBtn(){ return G.syncFix ? `<button class="btn alt sm" id="sfix" title="Your taps were ${Math.abs(G.syncFix)} ms ${G.syncFix > 0 ? "late" : "early"} every time: that's usually the phone's delay">🎯 Fix my phone's delay (${G.syncFix > 0 ? "+" : ""}${G.syncFix} ms)</button>` : ""; }
 
-/* d48 (Tyler 3 Dec 7:57pm 'my sync was really out but the app didn't tell me, just thought I was late'): every end screen
+/* d48 (3 Dec 7:57pm 'my sync was really out but the app didn't tell me, just thought I was late'): every end screen
    checks the game's average tap offset; 40+ ms either way shows a sync block with a one-tap fix and TAP SYNC */
 function endSyncShow(){ const box = $("endSync"); if (!box) return; const o = (G.offs || []).slice().sort((a, b) => a - b); G.offs = []; box.hidden = true;
   if (G.mic || o.length < 6) return; const med = o[Math.floor(o.length / 2)], mean = o.reduce((a, b) => a + b, 0) / o.length, ms = Math.round(med * 1000);
@@ -3058,7 +3070,7 @@ function cancelAuto(){ clearTimeout(G.autoT); G.autoId = (G.autoId || 0) + 1; }
 /* ---------- progress kept on this device: days practiced, streak, levels cleared ---------- */
 function dayMark(){ P.days = P.days || {}; const d = dayKey(); P.days[d] = (P.days[d] || 0) + 1; const ks = Object.keys(P.days).sort(); if (ks.length > 400) delete P.days[ks[0]]; psave(); }
 function clearMark(i){ P.clear = P.clear || {}; if (!P.clear[i]){ P.clear[i] = dayKey(); psave(); rankCheck(); } }
-/* ---------- d48 RANK UP (Tyler 3 Dec: 'Build it as designed'; names = his note R). A level counts when any line of it
+/* ---------- d48 RANK UP (3 Dec: 'Build it as designed'; names = his note R). A level counts when any line of it
    is cleared at Hard or Expert (tiers C/D). Maestro = all 20 levels cleared at Expert. Never goes down. ---------- */
 const RANKS = [[0, "Beginner"], [2, "Second Year"], [4, "All-State"], [6, "First Paid Gig"], [8, "Music College"],
   [10, "Section Player"], [12, "Associate Principal"], [14, "Principal"], [17, "Pro"], [99, "Maestro"]];
@@ -3076,7 +3088,7 @@ window.BCRANK = () => rankNow();
 
 function streakOf(){ const D = P.days || {}; let n = 0; const d = new Date(); if (!D[dayKey(d)]) d.setDate(d.getDate() - 1); while (D[dayKey(d)]){ n++; d.setDate(d.getDate() - 1); } return n; }
 function progStrip(){ const days = Object.keys(P.days || {}).length, st = streakOf(), cl = Object.keys(P.clear || {}).length;
-  /* v3.45 (Tyler 1 Dec "what does level one of 80 cleared mean"): 80 = 20 levels × 4 tiers (1A Learn … 20D Expert). A tier is CLEARED by one clean line of it in Speed Run, Level Marathon or the Daily (80%+ of the notes in time, at most 2 extra taps) */
+  /* v3.45 (1 Dec "what does level one of 80 cleared mean"): 80 = 20 levels × 4 tiers (1A Learn … 20D Expert). A tier is CLEARED by one clean line of it in Speed Run, Level Marathon or the Daily (80%+ of the notes in time, at most 2 extra taps) */
   return `<button class="prog" id="toProg" aria-label="My progress"><span><b>🔥 ${st}</b>${st === 1 ? "day" : "days"} in a row</span><span><b>📅 ${days}</b>${days === 1 ? "day" : "days"} practiced</span><span><b>✓ ${cl}/80</b>levels cleared (1A to 20D)</span><i>MY PROGRESS ▸</i></button>`; }
 function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P.clear || {}, out = []; const RK = rankNow(); out.push(`<div class="rankcard"><small>RANK</small><b>${esc(RK.name.toUpperCase())}</b><span>${RK.n}/${LEVELS.length} levels cleared at Hard or Expert. ${esc(rankNextLine(RK))}</span><i class="rankbar"><i style="width:${Math.round(100 * (RK.i) / (RANKS.length - 1))}%"></i></i></div>`);
   const cal = []; const d = new Date(); d.setDate(d.getDate() - 27); for (let k = 0; k < 28; k++){ const key = dayKey(d); cal.push(`<i class="${D[key] ? "on" : ""}${key === dayKey() ? " today" : ""}" title="${key}${D[key] ? " · " + D[key] + " runs" : ""}">${d.getDate()}</i>`); d.setDate(d.getDate() + 1); }
@@ -3087,7 +3099,7 @@ function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P
     <h3>LAST 4 WEEKS</h3><div class="pcal">${cal.join("")}</div>
     <h3>LEVELS CLEARED <small>(✓ = one clean Speed Run, Marathon or Daily line, 80%+ in time)</small></h3><table class="plv"><tr><th></th><th>Learn</th><th>Inter.</th><th>Hard</th><th>Expert</th><th></th></tr>${lv}</table>
     <h3>PERSONAL BESTS</h3>${pbs.length ? `<ol class="ppb">${pbs.map(r => `<li><span>${GAMES[r.g].n} · ${esc(SUBS[r.l] ? SUBS[r.l].id : "")}</span><b>${r.s}</b></li>`).join("")}</ol>` : `<p class="note">Play a game: your bests show up here.</p>`}
-    <p class="note">💾 Saved on <b>this phone</b> (this browser) only, not online, so come back on the same phone to keep your streak. It doesn't depend on your nickname, but keep the same nickname so your class leaderboard scores stay together. Clearing the browser's data resets it.</p>`; }
+    <p class="note">Saved on <b>this phone</b> (this browser) only, not online, so come back on the same phone to keep your streak. It doesn't depend on your nickname, but keep the same nickname so your class leaderboard scores stay together. Clearing the browser's data resets it.</p>`; }
 /* ---------- DAILY: one line for everyone, tempo-fair score, first-try bonus (claude/DAILY_SCORING_30NOV.md) ---------- */
 function dailyState(){ const d = dayKey(); if (!P.daily || P.daily.day !== d) P.daily = {day: d, tries: 0}; return P.daily; }
 function dailyBase(){ return SUBS[dailyLv()].bpm; }
@@ -3167,7 +3179,7 @@ function micCollect(){ MIC.rec = false; if (!MIC.cal) return; const lat = MIC.ca
   G.taps = ons.map(o => o.t - lat); G.ups = ons.map(o => o.up === null ? null : o.up - lat); }
 $("progBack").onclick = menu;
 
-/* ===================== v3.45 (Tyler 1 Dec): LEVEL-UP + in-game level change, HOW YOU COMPARE ===================== */
+/* ===================== v3.45 (1 Dec): LEVEL-UP + in-game level change, HOW YOU COMPARE ===================== */
 /* 5 good rounds in a row → suggest the next tier (2A → 2B). Good = Speed Run: clean + 90%+ notes in time, no extra taps, no short holds; Copycat / Who Played It Right / Count It: a right answer.
    Marathon climbs by itself and the Daily is one fixed line, so they never suggest. */
 const LVUP_N = 5;
@@ -3236,7 +3248,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("lvSheet
 /* v3.46: privacy links are relative (../privacy/ → /privacy/ or /beta/privacy/); opened from a file, they go to the live site */
 (function(){ try { if (!/^https?:/.test(location.protocol)) document.querySelectorAll("a[data-privacy]").forEach(a => a.href = SITE + "/privacy/"); } catch(_){} })();
 
-/* ===================== 🌍 WORLD BOARD (run 9, Tyler 1 Dec): opt-in, GENERATED names only ("Rapid Tuba 417"), never typed; no class code / nickname / device id is sent.
+/* ===================== 🌍 WORLD BOARD (run 9, the director 1 Dec): opt-in, GENERATED names only ("Rapid Tuba 417"), never typed; no class code / nickname / device id is sent.
    The word lists MUST stay identical to supabase_world.sql (bandcade_world_nick_ok); qa/world346.py checks it. Server: rpc bandcade_world (insert, validated) + bandcade_world_board (read).
    Offline → the buttons are hidden. If the server isn't set up yet (or any error) → "World board coming soon". Mic-mode scores stay on the phone while mic mode is in beta. ===================== */
 const WORLD_ADJ = ["Rapid","Cosmic","Sunny","Brave","Mighty","Jolly","Lucky","Swift","Bright","Gold","Silver","Super","Happy","Clever","Zippy","Groovy","Sparkly","Shiny","Speedy","Stellar","Epic","Rocket","Thunder","Pixel","Disco","Electric","Galactic","Mega","Hyper","Steady","Cheerful","Dazzling","Fearless","Glowing","Jazzy","Lively","Merry","Nimble","Noble","Peppy","Plucky","Radiant","Snappy","Breezy","Starry","Rainbow","Crystal","Comet","Arcade","Retro","Laser","Bold"];
@@ -3263,7 +3275,7 @@ const worldNote = `<p class="note wnote">World board shows only this made-up nam
 function worldPick(after){ const d = worldSheet(), what = W.last ? `${GAMES[W.last.game].n} · ${SUBS[+W.last.lv] ? SUBS[+W.last.lv].id : ""} · <b>${W.last.score}</b>` : "";
   d.innerHTML = `<div class="lvbox wbox" role="dialog" aria-modal="true" aria-labelledby="wT"><b id="wT">🌍 YOUR WORLD NAME</b>
     <p class="wname" id="wName" aria-live="polite">${esc(worldName())}</p>
-    <button class="btn alt" id="wRoll">🎲 Another name</button>${what ? `<p class="wwhat">${what}</p>` : ""}${worldNote}
+    <button class="btn alt" id="wRoll">Another name</button>${what ? `<p class="wwhat">${what}</p>` : ""}${worldNote}
     <div class="row lvbtns"><button class="btn" id="wOk">${after ? "Post it ▶" : "Use this name"}</button><button class="btn alt" id="wCancel">Cancel</button></div></div>`;
   if (window.BCP && BCP.active() && $("wRoll")) $("wRoll").hidden = true; $("wRoll").onclick = () => { P.wname = worldNewName(); psave(); $("wName").textContent = P.wname; };
   $("wCancel").onclick = worldClose; $("wOk").onclick = () => { P.wok = 1; psave(); if (after) after(); else worldClose(); }; }
@@ -3281,7 +3293,7 @@ async function worldBoard(g, lv, msg, failed){ const d = worldSheet(); g = GAMES
     <select id="wPer" aria-label="when" ${g === "daily" ? "disabled" : ""}>${g === "daily" ? `<option>Today's line</option>` : [["day","Today"],["week","This week"],["all","All-time"]].map(([v, t]) => `<option value="${v}" ${v === per ? "selected" : ""}>${t}</option>`).join("")}</select></div>
     <small class="wlv">Level <b>${esc(SUBS[lv].id)}</b> ${esc(SUBS[lv].stage)}${g === "daily" ? " · same line for everyone today" : ""}</small>
     ${msg ? `<p class="wmsg">${msg}</p>` : ""}<div class="wlist" id="wList"><p>Loading…</p></div>
-    <p class="note wnote">Made-up names only. ${me && P.wok ? `You: <b>${esc(me)}</b> · <a href="#" id="wChg">🎲 change</a> · ` : ""}<a href="../privacy/" target="_blank" rel="noopener">Privacy</a></p>
+    <p class="note wnote">Made-up names only. ${me && P.wok ? `You: <b>${esc(me)}</b> · <a href="#" id="wChg">change</a> · ` : ""}<a href="../privacy/" target="_blank" rel="noopener">Privacy</a></p>
     <div class="row lvbtns"><button class="btn alt" id="wClose">Close</button></div></div>`;
   $("wClose").onclick = worldClose; if ($("wChg")) $("wChg").onclick = e => { e.preventDefault(); worldPick(); };
   $("wGame").onchange = e => worldBoard(e.target.value, cfg.lv); if (g !== "daily") $("wPer").onchange = e => { W.per = e.target.value; worldBoard(g, lv); };
@@ -3298,7 +3310,7 @@ $("toWorld").onclick = () => worldBoard("daily", cfg.lv);
 document.addEventListener("keydown", e => { if (e.key === "Escape") worldClose(); });
 
 /* ===================== run B 3 Dec (beta d44): LAYOUT C + LEVEL CHIP + "HAVE YOU SYNCED?" + LIGHTS OFFSET + QUIT WARNING =====================
-   Tyler's cards 2 Dec: Practice layout F5 = C (a game tile opens THAT game's level screen with the level already picked; only the big PLAY starts it;
+   the director's cards 2 Dec: Practice layout F5 = C (a game tile opens THAT game's level screen with the level already picked; only the big PLAY starts it;
    a CONTINUE card on top), difficulty "Sneaky Rests" (Normal / Hard / Sneaky Rests / Expert), in-game chip "LEVEL 5D · NAME · DIFFICULTY" that opens
    the level picker, a "Have you synced?" prompt triggered by TIMING (not by a low score), after Tap sync a big LET'S PLAY + TRY AGAIN, a separate
    lights (visual) offset, and a quit warning. Only function declarations + var here: menu() runs before this part of the file is evaluated. */
@@ -3358,7 +3370,7 @@ function lvsPlay(){ const st = LVS.st; if (!st) return;
 /* CONTINUE card: last game + level on this phone (hidden on a first visit) */
 function contTile(){ const g = P.lastG; if (!g || !GAMES[g]) return ""; const v = g === "daily" ? dailyLv() : lvDefault(g), S = SUBS[v];
   return `<button class="tile cont" id="contTile" data-cg="${g}"><b>${pixIcon(g)}CONTINUE</b><span>${esc(GAMES[g].n)} · LEVEL ${esc(S.id)} · ${esc(S.n)}${g === "daily" ? "" : " · " + esc(dS(diff()))}</span><i>OPENS THE LEVEL SCREEN</i></button>`; }
-/* ---------- "HAVE YOU SYNCED?" (Tyler 2 Dec ~10pm): in the first 1-2 tap attempts of a session, 60%+ of the hits early (or late) by more than 60 ms
+/* ---------- "HAVE YOU SYNCED?" (2 Dec ~10pm): in the first 1-2 tap attempts of a session, 60%+ of the hits early (or late) by more than 60 ms
    on average = the phone's delay, not the player -> one prompt with SYNC NOW (straight to Tap sync, then back to the same game + level).
    Also on a first attempt under 50% when this phone has never synced. Once per session; "Don't ask again" is kept on this phone. ---------- */
 function syncAskCheck(res, hits, total){ if (G.mic || SESS.asked || P.noSyncAsk) return; SESS.tries++; if (SESS.tries > 2) return;
@@ -3381,7 +3393,7 @@ function syncAsk(why){ cancelAuto(); let d = $("syncAsk"); if (!d){ d = document
   $("saNo").onclick = () => { d.hidden = true; G.ready = true; focusNx(); };
   $("saNever").onclick = () => { P.noSyncAsk = 1; psave(); d.hidden = true; G.ready = true; focusNx(); };
   setTimeout(() => { if (!TOUCH) $("saGo").focus(); }, 30); }
-/* ---------- LIGHTS (visual) OFFSET (Tyler 2 Dec: "beat lights out of time after audio sync"): Tap sync moves your TAPS; this moves the LIGHTS
+/* ---------- LIGHTS (visual) OFFSET (2 Dec: "beat lights out of time after audio sync"): Tap sync moves your TAPS; this moves the LIGHTS
    (highlighted notes, count boxes, the sync pad blink) later or earlier, separately. Stored on this phone as P.vis (ms). ---------- */
 function visApply(){ window.VIS_OFF = Math.max(-120, Math.min(250, +P.vis || 0)) / 1000; }
 function visDraw(){ const v = Math.round((+P.vis || 0)); $("visV").textContent = `${v > 0 ? "+" : ""}${v} ms`; $("visM").disabled = v <= -120; $("visP").disabled = v >= 250; }
@@ -3414,7 +3426,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
   $("syncAgain").onclick = () => { $("syncEnd").hidden = true; $("syncBack").hidden = false; syncRun(); };
   visApply(); }
 </script>
-<script>/* v3.42 ANONYMOUS USAGE COUNTS (Tyler 30 Nov: "see how much the site is used").
+<script>/* v3.42 ANONYMOUS USAGE COUNTS (30 Nov: "see how much the site is used").
    Sends ONLY: event name, game id, level number, device class (phone/tablet/desktop/projector), page (live/practice), path (beta/live), app version.
    Never: nickname, class code, free text, user agent, ids, cookies. The server keeps daily COUNTERS, not visits.
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
@@ -3530,7 +3542,7 @@ const BCSP = (() => {
     R(x + 1, y, w - 2, 1, ol); R(x + 1, y + h - 1, w - 2, 1, ol); R(x, y + 1, 1, h - 2, ol); R(x + w - 1, y + 1, 1, h - 2, ol);
     R(x + 1, y + 1, w - 2, h - 2, fill);
   }
-  // d46 (Tyler: cuter, less square): rounded pixel shape with a 1 px outline; r = corner radius in pixels
+  // d46 (cuter, less square): rounded pixel shape with a 1 px outline; r = corner radius in pixels
   const ins = (r, j) => Math.round(r - Math.sqrt(Math.max(0, r * r - (r - j - .5) * (r - j - .5))));
   function shp(x, y, w, h, r, col) { for (let j = 0; j < h; j++) { const i = j < r ? ins(r, j) : j >= h - r ? ins(r, h - 1 - j) : 0; R(x + i, y + j, w - 2 * i, 1, col); } }
   function rbox(x, y, w, h, fill, r = 3, ol = DK) { shp(x, y, w, h, r, ol); shp(x + 1, y + 1, w - 2, h - 2, Math.max(1, r - 1), fill); }
@@ -3575,7 +3587,7 @@ const BCSP = (() => {
     for (let i = 1; i < pts.length; i++) line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], (x, y) => P(x, y, p.b)); }
 
   const VINST = {"clarinet":{"x":12,"y":20,"r":["........................","...........OO...........","..........OddO..........","..........OlldO.........","..........OllkO.........","..........ObddO.........","..........ObbdO.........","..........ObkO..........","..........Obb0O.........","..........Obb0O.........","..........ObbkO.........","..........ObldO.........","..........OdbdO.........","..........OkbkO.........","..........ObbdO.........","..........OdbdO.........","..........OdlkO.........","..........OdbdO.........","..........OdbdO.........","..........OkbkO.........","..........OdbdO.........","..........ObbddO........",".........OdbddkO........","..........Oddd0O........","...........OOOO.........","........................","........................"],"p":["#000002"]},"oboe":{"x":13,"y":20,"r":["......................","..........OO..........",".........ObdO.........",".........O0dO.........",".........ObkO.........",".........ObbO.........",".........ObdO.........",".........OdkO.........",".........OdbO.........",".........OdbO.........",".........OdkO.........",".........OdlO.........",".........OdbO.........",".........OdkO.........",".........OdbO.........",".........OdlO.........",".........OdkO.........",".........O1bdO........",".........OdldO........","..........ObkO........",".........OdldO........",".........OdlbO........","..........ObkO........","..........ObdO........",".........OdlbO........",".........OdddO........","..........OOO.........","......................"],"p":["#665C3F","#000000"]},"bassclarinet":{"x":17,"y":21,"r":["......OOO........",".....ObbdO.......","..OOOlkkkdO......",".O0ddkd0klO......","OdblkdOOlkO......",".OddOO.OlkO......","..OO...OddO......",".......OdkO......",".......OddO......",".......OddO......",".......OdkO......",".......OddO......",".......OddO......",".......OdkO......",".......OddO......",".......ObbdO.....",".......OdkO......",".......OddO......",".......OddO......",".......OdkO......",".......OddOO.....",".......OddddOOOO.",".......OdblbbbbkO",".......Oddbk1kldO",".......Oblbkk1dO.",".......Ok1dkkkO..",".......Olkkk1dO..",".......OdkkkdO...",".......OddddO....","........OOOO....."],"p":["#000000","#B2B8C3"]},"bassoon":{"x":8,"y":7,"r":["....................................","....................................","....................................","....................................","....................................","....................................","....................................","....................................","..............................OOO...",".............................O012O..",".............................O2314O.","............................O5332O..","..............OOOOO........O5335O...",".............O67488OOOOOO..O532O....","..............OOOOO844kk4OO5335O....","...................OOOOO8OO232O.....",".......................OkO5649O.....","......................OA85332O......",".....................O0k92k0O.......","....................O5042305O.......","....................O235062O........","...................O2022302O........","...................O035302O.........","..................O202232O..........",".................O2025309O..........",".................O0350k2O...........","................O232232O............","...............O2030005O............","...............O005300O.............","..............O2022k0O..............",".............O5005302O..............",".............O235232O...............","............O532532O................","............O235335O................","...........O232235O.................","..........O5333329O.................","..........O233332O..................","..........OA0333O...................","...........O2005O...................","............OOOO....................","....................................","...................................."],"p":["#6F5548","#AA9586","#4C3830","#7A3B26","#726F61","#3E1B11","#8E764D","#8E5B36","#787B82","#1A100E","#575963"]},"altosax":{"x":4,"y":19,"r":["......................","...........OOOOOOOO...","..........OddddddkkO..",".........OidOOOOOk0kO.",".........OddO....OOO..",".........OddO.........",".........O12O.........",".........ObdO.........",".........ObdO.........",".........ObdO.........","...OOOOO.ObdO.........","..OiiiidOOldO.........",".OiiddbdOObdO.........","..OObbbdOObdO.........","...OdbbdO1bdO.........","...O1bbdO1bdO.........","....ObbdObbdO.........","....ObbdObbdO.........","....ObbdObbdO.........","....ObbbbbbdO.........","....OdbbbbbiO.........",".....OibbdiO..........","......OOOOO...........","......................"],"p":["#55493C","#BDAC7C","#938363"]},"tenorsax":{"x":3,"y":19,"r":[".......................","............OOOOO......","...........OdddddOOOO..","..........OddOOOid00kO.","..........ObiO..OO0ikO.","..........ObiO....OOO..","..........ObiO.........",".........Ok12O.........","..........ObiO.........","..........ObiO.........","..........ObdO.........",".....OOO..OldO.........","..OOOiidOO1bdO.........",".OiiiiidiO1bdO.........",".OiidbbbiObbdO.........","..OOdbbbiObldO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbdObbdO.........","....ObbbbbbbdO.........",".....ObbbbbbiO.........",".....OidbbdiO..........","......OOOOOO...........","......................."],"p":["#5D5146","#D4BA79","#817356"]},"barisax":{"x":2,"y":17,"r":[".......................","...........OOO.........","..........OibdO........","..........ObdbO........","..........ObibiO..OOO..","..........ObibiOOOkkkO.","..........ObibiOdd00iO.","..........ObidbdiOOOO..","..........ObiOOOO......","..........ObiO.........","..........ObiO.........","..........ObiO.........","...OOOOOO.OliO.........","..OiiiidiO1biO.........",".OdiiidbiO1bdO.........",".OiibbbbOObldO.........","..OOdbbdOObbdO.........","....ObbbOObbdO.........","....ObbbiObldO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbiObldO.........","....ObbbiObbdO.........","....ObbbiObbdO.........","....ObbbdObbdO.........","....OdbbbbbbdO.........",".....ObbbbbdiO.........",".....OidbbdiO..........","......OOOOOO...........","......................."],"p":["#564A38","#C0A968"]},"trumpet":{"x":3,"y":16,"r":["........................","..O......OOOOO..........",".OiOO...OkkkkkO.........",".OddiOOOOk0kkkOOO.......",".OdbbddddbdbbdddiO......",".OdbbddddbdbbddddOOOOOO.",".OddiOOiibdbbdddddddk1kO",".OiOOOdddbdbbdiidiOOOkO.","..O..OdiibdbddddiO...O..",".....OiddbdbddOOO.......","......OOOiiiiO..........",".........OOOO..........."],"p":["#534E47","#A7ADB6"]},"horn":{"x":12,"y":21,"r":["........................","...........OO...........","..........OkkOO.........","...........OOiiO........","............OOidOOO.....","...........OiddddddOO...","..........OdiOOOOiddiO..",".........OdiiddddiiddO..","........OididOOi0diiddO.","........OdidO.Oiiid1bdO.","........OdiiO.Oiiii1bdiO","..O.....OddO..Oi0id1bdiO",".OiO....OdiiO..Oiid1bdO.",".OdiO...OiidOO..O0d2ddO.",".OdbiOOOOOdidiOOidiOdiO.","Oidbbdddii0diidddOOdiO..","OidbbbbbbbbdbddddddiO...","OidbddiiOiidddddiOOO....",".OddiOOO.OOOOOOOO.......",".OdiO...................",".OiO....................","..O.....................","........................"],"p":["#41330A","#AFA791","#706952"]},"trombone":{"x":-2,"y":20,"r":[".............................",".........O...................","........OiOO.................",".......OiddiOOO..............",".......OidbbdddOOOOOOOOOOOO..",".......OidbbbddddddddddddddO.","..OOOOOOiddiiOOOOOOOOOOdOOdO.",".OddddddddddddddddddddddddiO.",".Odi0diOiiOOOOOOOOOOOOdOOOkO.",".Oiddddddddddddddddddddddk1O.","..OOOOOOOOOOOOOOOOOOOOOOOOO..","............................."],"p":["#503E04","#AEB4BE"]},"euphonium":{"x":23,"y":21,"r":[".................",".......OOOOOOOO..","......OkkkkkkkkO.","......OdbdddddkO.","......Okbbbbb0O..","......OkbbbbkO...",".......ObbbdO....",".......ObbbkO....",".......ObbbO.....","..OOO..ObbbO.....",".OkdkOOddbdO.....",".OdkbdddbbbO.....",".ObddkkdbbdO.....",".ObbbddbbbbO.....",".ObbbddbbbdO.....",".ObbbddbbbdO.....",".ObbbddbdbbO.....",".ObbdkkdbbdO.....",".OdbbddbbbO......",".O0dbbbbbdO......","..O0dbbdkO.......","...OOOOOO........","................."],"p":["#4C4E52"]},"tuba":{"x":21,"y":17,"r":[".......................",".......OOOOOOOOOOOOOO..","......OiiiiiiiiiiiiiiO.","......OdddddddddddddO..",".......OdbbbbbbbbbiO...",".......OibbbbbbbbOO....","........OdbbbbbbO......","........OdbbbbbO.......","........OibbbbdO.......",".........ObbbbO........",".........ObbbbO........","...O.....ObbbbO........","..OiOOOOOOdbbdO........",".Oib0kkkk1bbb0O........",".Odb2k2kkk2bb0O........",".Obb0OkOkObbb0O........",".ObbbibdbdbbbO.........",".ObbbdbdbdbbbO.........",".ObbbdbdbdbbbO.........",".ObbbdbdbdbbbO.........",".ObbbdbdbdbbbO.........",".ObbbibibdbbbO.........",".OdbbididibbbO.........",".OdbbdddddbbbO.........",".OibbbddbbbbdO.........","..OibbbbbbbdO..........","...OidbbbdiO...........","....OOOOOOO............","......................."],"p":["#BFA771","#766E52","#B7B7B4"]},"timpani":{"x":9,"y":29,"r":[".............................","........OOOOOOOOOOOOO........","....OOOO0000011100000OOOO....","...O001222222222222222100OO..","..O122222222222222222222213O.",".O1222222222222222222222220O.",".O0222222222222222222222203O.",".O4051222222222222222210544O.","..O006650001111110005666007O.","..O66500056666666665000588O..","..O499686650550050566869A3O..","..O78969999699999699996AB7O..","...OO989999699999699998AOO...",".....OA99999999999999ABO.....","......OB99999999999AABO......",".......O0CAA9999AAAB0O.......","......O40OOOBBBBBBOO43O......","......O03O..OOOOOO..O0O......",".....O40O...O.......O43O.....",".....O03O..ODOOO.....O0O.....","....O40O..OE7EEEO....O43O....","....O33O..OEDEEEO.....O3O....",".....OO....OOOOO.......O.....","............................."],"p":["#ABB1B9","#C1C5CC","#E6E7E6","#6A6F75","#8F94A1","#C6AEA2","#BF917C","#56525A","#AF7B63","#D27C4A","#9D532E","#783A22","#7E5A4E","#3A3847","#201E25"]},"violin":{"x":23,"y":15,"r":[".....................",".....................",".....................","...............OOO...","..............O012O..",".........OOO.OO221O..","........O223O4410O...","....OO.O255647OOO....","...O31O256662O.......","..O2558595552O.......",".O1555995558O........",".O15225223OO.........","..O25552OO...........","..O15551O............","...O121O.............","....OOO..............","....................."],"p":["#0B0B0F","#452314","#874D26","#613C1F","#47464A","#C67036","#8C654E","#312F37","#A55D2E","#CD8A5D"]},"viola":{"x":23,"y":14,"r":[".......................",".......................",".......................",".................OOO...","................O012O..","..........OO...O0221O..",".........O12OOO3340O...","........O2555333OOO....","...OOOOO155666OO.......","..O12721556655O........",".O155558855552O........",".O15568855552O.........","..O722576OOOO..........","..O15555O..............","...O7552O..............","....O22O...............",".....OO................","......................."],"p":["#0D0D0F","#5A2D15","#774522","#444348","#311E16","#C36D35","#8A614B","#9E5729","#CD8C5A"]},"cello":{"x":17,"y":21,"r":["......O......",".....O0O.....",".....O10O....","....O212O....","....O212O....","....O232O....",".....O4O.....",".....O4O.....",".....O4O.....",".....O4O.....","...OO040OO...","..O0114110O..",".O011141115O.",".O111141115O.",".O011141115O.","..O1116111O..","..O1117118O..","...O117115O..","...O11710O...","..OO179705O..",".O011171115O.",".O111171110O.","O01111A11115O","O11111A11115O",".O1111A11105O",".O501101105O.","..OOO545OOO..",".....O4O.....",".....OAO.....","......O......"],"p":["#7D532C","#BA6B36","#19120D","#9C6849","#716E76","#4C250F","#A37C66","#CE8E63","#6F3718","#DCB386","#302C36"]},"bass":{"x":25,"y":1,"r":[".....................","..........OO.........",".........O01O........","........O0112O.......","........O203O........","........O202O........",".......O44054O.......",".......O45024O.......",".......O45024O.......","........O6k5O........","........O676O........","........O676O........","........O676O........","........O876O........","........O886O........","........O886O........","........O886O........",".......OO788OO.......","......O3098A02O......",".....O30098A002O.....","....O300098A0002O....","....O000098A0001O....","...O0000098A00002O...","...O0000098A00001O...","...O0000098A00003O...","...O0000009100012O...","...O100000B000032O...","....O00000B00012O....",".....O0000B00035O....",".....O0010B0112O.....",".....O0110B0012O.....",".....O0300B0032O.....","....OO030CCC0302O....","...O000300B003003O...","..O1000300B0030002O..","..O0000100B0010001O..",".O0000000A630000002O.",".O00000003430000003O.",".O00000001430000003O.",".O00000001430000012O.",".O30000000410000132O.","..O210000041000132O..","...O2231111113322O...","....OOOO22k22OOOO....","........OOkOO........",".........OkO.........","..........O..........","....................."],"p":["#C67A40","#AD6632","#6C2F14","#8E4920","#1D1A21","#492C1F","#47404B","#817E85","#5E5C6B","#AD7D60","#92684E","#D0956E","#DEBD8F"]}};
-  // d48: pixel versions of the VIDEO instrument art (Tyler: 'use more of our design'); roles recolour by tier
+  // d48: pixel versions of the VIDEO instrument art ('use more of our design'); roles recolour by tier
   function vimg(p, V, dx = 0, dy = 0) { const kd = shade(p.d, .45);
     for (let j = 0; j < V.r.length; j++) { const row = V.r[j]; for (let i = 0; i < row.length; i++) { const ch = row[i]; if (ch === '.') continue;
       const col = ch === 'O' ? DK : ch === 'b' ? p.b : ch === 'd' ? p.d : ch === 'l' ? p.l : ch === 'i' ? kd : ch === 'k' ? p.k : V.p['0123456789ABCDEFGHJKMNPQRSTUVWXYZ'.indexOf(ch)];
@@ -3624,7 +3636,7 @@ const BCSP = (() => {
         if (p.gem) P(24, 21, CORAL);
       } },
     clarinet: { kind: 'wood', hands: [[22, 33], [26, 28]],
-      front(p) { // d46: shorter + slimmer (Tyler: clarinet too big)
+      front(p) { // d46: shorter + slimmer (clarinet too big)
         R(23, 21, 3, 3, DK); P(24, 22, '#111');                          // mouthpiece + ligature
         R(22, 24, 5, 12, DK); R(23, 25, 3, 10, p.b); R(23, 25, 1, 10, p.l); R(25, 25, 1, 10, p.d);
         R(22, 27, 5, 1, p.k); R(22, 31, 5, 1, p.k);                       // barrel + tenon rings
@@ -3783,7 +3795,7 @@ const BCSP = (() => {
       } }
   };
 
-  // d48 overrides (Tyler 3 Dec midday instrument sheet; 'our design' = the video art, card 8:13pm)
+  // d48 overrides (3 Dec midday instrument sheet; 'our design' = the video art, card 8:13pm)
   const VID = ['clarinet','oboe','bassclarinet','bassoon','altosax','tenorsax','barisax','trumpet','horn','trombone','euphonium','tuba','timpani'];
   for (const k of VID) INST[k] = Object.assign({}, INST[k], { back: undefined, front(p) { vimg(p, VINST[k]); } });
   const H = {   // hands: [player's right (viewer-left), player's left (viewer-right)]
@@ -3792,27 +3804,27 @@ const BCSP = (() => {
     trumpet: [[17, 22], [11, 25]], horn: [[8, 37], [21, 28]], trombone: [[9, 32], [21, 26]],
     euphonium: [[28, 34], [34, 29]], tuba: [[28, 35], [36, 30]], timpani: [[11, 30], [37, 30]] };
   for (const k in H) INST[k].hands = H[k];
-  INST.euphonium.kind = 'silver'; INST.tuba.kind = 'silver';   // Tyler: 'Silver'
+  INST.euphonium.kind = 'silver'; INST.tuba.kind = 'silver';   // the director: 'Silver'
   INST.euphonium.front = p => { vimg(p, VINST.euphonium); tube([[24, 22], [27, 23], [29, 26]], p); P(24, 22, '#888'); };
   INST.tuba.front = p => { vimg(p, VINST.tuba); tube([[24, 22], [27, 23], [28, 25]], p); P(24, 22, '#888'); };
   INST.oboe.front = p => { vimg(p, VINST.oboe); R(23, 20, 2, 3, '#C9A46A'); R(23, 21, 2, 1, CORAL); };   // double reed + coloured twine
   INST.timpani.front = p => { vimg(p, VINST.timpani);   // mallets: felt heads on the drum head
     line(11, 30, 17, 33, (x, y) => P(x, y, '#D9A066')); line(37, 30, 31, 33, (x, y) => P(x, y, '#D9A066')); R(17, 32, 3, 2, '#F5E6C8'); R(29, 32, 3, 2, '#F5E6C8'); };
-  // flute (OK) + piccolo (OK): only the hands move (Tyler: 'right hand over the top not under')
+  // flute (OK) + piccolo (OK): only the hands move ('right hand over the top not under')
   INST.flute.hands = [[8, 19], [17, 19]]; INST.piccolo.hands = [[13, 19], [18, 19]];
-  // snare (Tyler: 'dark gray/black stripes'): dark grey shell with black stripes, rims show the tier
+  // snare ('dark gray/black stripes'): dark grey shell with black stripes, rims show the tier
   INST.percussion.front = p => { R(13, 33, 23, 11, DK); R(14, 34, 21, 2, CREAM);
     R(14, 36, 21, 6, '#4A4D58'); for (let x = 14; x < 35; x += 4) for (let j = 0; j < 6; j++) { const xx = x + (j >> 1); if (xx < 35) P(xx, 36 + j, '#16171C'); }
     R(14, 36, 21, 1, '#6A6E7E'); const rim = p.k === CORAL ? GOLD : p.eng ? p.k : '#9AA0AE'; R(13, 36, 23, 1, rim); R(13, 42, 23, 1, rim);
     if (p.gem) P(24, 39, CORAL); const st = p.gem ? GOLD : '#D9A066';
     line(10, 26, 21, 34, (x, y) => R(x, y, 2, 1, DK)); line(10, 26, 21, 33, (x, y) => P(x, y, st));
     line(38, 26, 27, 34, (x, y) => R(x - 1, y, 2, 1, DK)); line(38, 26, 27, 33, (x, y) => P(x, y, st)); };
-  // bells (Tyler: 'more detail on mallet keys e.g. naturals and sharps/flats'): naturals row + raised sharps/flats in 2s and 3s
+  // bells ('more detail on mallet keys e.g. naturals and sharps/flats'): naturals row + raised sharps/flats in 2s and 3s
   INST.bells.front = p => { R(3, 31, 42, 13, DK); R(4, 32, 40, 11, '#3A3D48');
     for (let i = 0; i < 10; i++) { const x = 5 + i * 4, h = 6 - Math.floor(i / 4); R(x, 36 + (6 - h), 3, h, p.b); P(x, 36 + (6 - h), p.l); P(x + 2, 41, p.d); }
     for (const i of [0, 1, 3, 4, 5, 7, 8]) { const x = 7 + i * 4; R(x, 32, 3, 3, p.d); P(x, 32, p.l); }
     line(13, 31, 18, 34, (x, y) => P(x, y, '#D9A066')); line(35, 31, 30, 34, (x, y) => P(x, y, '#D9A066')); R(17, 34, 3, 2, CORAL); R(29, 34, 3, 2, CORAL); };
-  // ---------- strings (Tyler: 'Add strings + piano + guitar'), video art ----------
+  // ---------- strings ('Add strings + piano + guitar'), video art ----------
   const BOWC = '#B8823E';
   INST.violin = { kind: 'drum', hands: [[13, 31], [40, 20]], front(p) { vimg(p, VINST.violin);
     line(8, 33, 33, 22, (x, y) => P(x, y, BOWC)); line(8, 32, 33, 21, (x, y) => P(x, y, CREAM)); } };
@@ -3841,7 +3853,7 @@ const BCSP = (() => {
     for (let i = 0; i < 14; i++) { const n = i % 7; if (n === 2 || n === 6) continue; R(5 + i * 3, 35, 2, 5, '#1F1B1E'); }
     R(3, 43, 42, 1, '#3A3D48'); R(3, 32, 42, 1, '#3A3D48'); } };
 
-  // ---------- d50 (Tyler review/4dec instrument notes, round 2) ----------
+  // ---------- d50 (review/4dec instrument notes, round 2) ----------
   // saxes: 'Bell closer to instrument as in no gap inbetween. With perspective should cover part of the instrument'
   VINST.altosax = {"altosax":{"x":4,"y":19,"r":["......................","...........OOOOOOOO...","..........OddddddkkO..",".........OidOOOOOk0kO.",".........OddO....OOO..",".........OddO.........",".........O12O.........",".........ObdO.........",".........ObdO.........","...OOOOOOObdO.........","..OlllllllOdO.........",".OlliiiiiilOO.........",".OilllllllbdO.........","..OObbbddbbdO.........","...Odbbdd1bdO.........","...O1bbdd1bdO.........","....ObbddbbdO.........","....ObbddbbdO.........","....ObbddbbdO.........","....ObbbbbbdO.........","....OdbbbbbiO.........",".....OibbdiO..........","......OOOOO...........","......................"],"p":["#55493C","#BDAC7C","#938363"]},"tenorsax":{"x":3,"y":19,"r":[".......................","............OOOOO......","...........OdddddOOOO..","..........OddOOOid00kO.","..........ObiO..OO0ikO.","..........ObiO....OOO..","..........ObiO.........",".........Ok12O.........","..........ObiO.........","..........ObiO.........","....OOOOO.ObdO.........","..OOlllllOOldO.........",".OlliiiiillOdO.........",".OliiiiiiilOdO.........",".OilllllllbbdO.........","..OOdbbbidbldO.........","....ObbbidbbdO.........","....ObbbidbbdO.........","....ObbbidbbdO.........","....ObbbidbbdO.........","....ObbbidbbdO.........","....ObbbddbbdO.........","....ObbbbbbbdO.........",".....ObbbbbbiO.........",".....OidbbdiO..........","......OOOOOO...........","......................."],"p":["#5D5146","#D4BA79","#817356"]}}.altosax; VINST.tenorsax = {"altosax":{"x":4,"y":19,"r":["......................","...........OOOOOOOO...","..........OddddddkkO..",".........OidOOOOOk0kO.",".........OddO....OOO..",".........OddO.........",".........O12O.........",".........ObdO.........",".........ObdO.........","...OOOOOOObdO.........","..OlllllllOdO.........",".OlliiiiiilOO.........",".OilllllllbdO.........","..OObbbddbbdO.........","...Odbbdd1bdO.........","...O1bbdd1bdO.........","....ObbddbbdO.........","....ObbddbbdO.........","....ObbddbbdO.........","....ObbbbbbdO.........","....OdbbbbbiO.........",".....OibbdiO..........","......OOOOO...........","......................"],"p":["#55493C","#BDAC7C","#938363"]},"tenorsax":{"x":3,"y":19,"r":[".......................","............OOOOO......","...........OdddddOOOO..","..........OddOOOid00kO.","..........ObiO..OO0ikO.","..........ObiO....OOO..","..........ObiO.........",".........Ok12O.........","..........ObiO.........","..........ObiO.........","....OOOOO.ObdO.........","..OOlllllOOldO.........",".OlliiiiillOdO.........",".OliiiiiiilOdO.........",".OilllllllbbdO.........","..OOdbbbidbldO.........","....ObbbidbbdO.........","....ObbbidbbdO.........","....ObbbidbbdO.........","....ObbbidbbdO.........","....ObbbidbbdO.........","....ObbbddbbdO.........","....ObbbbbbbdO.........",".....ObbbbbbiO.........",".....OidbbdiO..........","......OOOOOO...........","......................."],"p":["#5D5146","#D4BA79","#817356"]}}.tenorsax;
   // flute + piccolo: 'left hand should still go under' (right hand stays over the top, d48)
@@ -3935,7 +3947,7 @@ const BCSP = (() => {
       for (let i = -6; i <= 6; i++) line(24 + i * 2, 18, 24 + i * 9, 47, (x, y) => P(x, y, '#8A3FD0')); }
   };
 
-  /* ---------- hair (d48, Tyler: 'Make the hair better more detail/softer/detail'): rounded cap, 4 tones, strands, soft fringe ---------- */
+  /* ---------- hair (d48, the director: 'Make the hair better more detail/softer/detail'): rounded cap, 4 tones, strands, soft fringe ---------- */
   function hair(style, col) {
     const d = shade(col, .7), dd = shade(col, .55), l = shade(col, 1.28), ll = shade(col, 1.5);
     const cap = (x, y, w, h, r) => { shp(x - 1, y - 1, w + 2, h + 2, r + 1, DK); shp(x, y, w, h, r, col); };
@@ -3956,6 +3968,23 @@ const BCSP = (() => {
     if (style === 'curly') { for (const [x, y] of [[13, 9], [17, 6], [22, 5], [27, 6], [31, 9], [13, 13], [31, 13]]) { shp(x, y, 7, 7, 3, DK); shp(x + 1, y + 1, 5, 5, 2, col); P(x + 2, y + 2, l); P(x + 4, y + 4, d); }
       R(17, 9, 14, 5, col); for (const [x, y] of [[18, 11], [22, 10], [26, 11], [29, 12]]) { P(x, y, d); P(x + 1, y - 1, l); } fringe(17, 31, 13, [2, 2, 2, 2, 2]); }
   }
+
+  /* ---------- d56 shirt designs (run P, the director 6 Dec: "should have more shirt designs"): drawn on the chest (x16-31, y28-35), under arms + instrument ---------- */
+  const lum = h => { const n = parseInt(h.slice(1), 16); return (.299 * (n >> 16) + .587 * ((n >> 8) & 255) + .114 * (n & 255)) / 255; };
+  const inkOn = c => lum(c) > .6 ? '#2B3350' : CREAM, accOn = c => c === GOLD ? CORAL : GOLD;
+  const DESIGN = {
+    stripes(c, c2) { const k = inkOn(c); for (const y of [28, 30, 32, 34]) R(16, y, 16, 1, k); },
+    star(c, c2) { const k = accOn(c); ['...x...', '...x...', 'xxxxxxx', '.xxxxx.', '..xxx..', '.xx.xx.', '.x...x.'].forEach((r, y) => [...r].forEach((ch, x) => { if (ch === 'x') P(20 + x, 28 + y, k); })); },
+    note(c, c2) { const k = inkOn(c); R(23, 28, 1, 6, k); P(24, 29, k); P(25, 30, k); P(25, 31, k); R(20, 33, 3, 2, k); P(23, 34, k); },
+    bolt(c, c2) { const k = accOn(c); R(24, 28, 3, 1, k); R(23, 29, 3, 1, k); R(22, 30, 3, 1, k); R(22, 31, 5, 1, k); R(24, 32, 2, 1, k); R(23, 33, 2, 1, k); R(22, 34, 2, 1, k); P(22, 35, k); },
+    check(c, c2) { for (let y = 28; y < 36; y += 2) for (let x = 16; x < 32; x += 2) if (((x + y) / 2) % 2) R(x, y, 2, 2, c2); },
+    chevron(c, c2) { const k = accOn(c); for (let i = 0; i < 8; i++) { R(16 + i, 28 + Math.floor(i / 2), 1, 2, k); R(31 - i, 28 + Math.floor(i / 2), 1, 2, k); } },
+    glitch(c, c2) { R(16, 29, 16, 1, '#8E4FD0'); R(18, 32, 7, 1, '#5ACB7E'); R(21, 33, 8, 1, '#FF6FB5'); [[17, 28], [27, 28], [20, 31], [29, 31], [16, 34], [25, 35], [30, 34]].forEach(([x, y], i) => P(x, y, i % 2 ? '#FF6FB5' : '#5ACB7E')); }
+  };
+  /* a shirt-only icon (24 x 20) for the locker's design tiles: the arms + instrument would hide the chest on a full avatar */
+  function shirt(ctx, top, design) { C = ctx; ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, 24, 20); ctx.save(); ctx.translate(-12, -22);
+    const c = TOPS[top] || GOLD, c2 = shade(c, .75); rbox(15, 25, 18, 14, c, 4); R(30, 28, 1, 9, c2); R(20, 25, 8, 1, DK); R(21, 26, 6, 1, '#E0A877'); P(20, 26, DK); P(27, 26, DK); P(21, 27, DK); P(26, 27, DK);
+    if (DESIGN[design]) DESIGN[design](c, c2); else { box(17, 29, 5, 4, c2); R(18, 30, 3, 1, shade(c, 1.15)); } R(15, 36, 18, 2, '#2A2230'); P(23, 36, GOLD); P(24, 36, GOLD); ctx.restore(); }
 
   /* ---------- the whole character ---------- */
   function draw(ctx, L, t = 0) {
@@ -3979,7 +4008,7 @@ const BCSP = (() => {
     rbox(15, 25, 18, 14, top, 4); R(30, 28, 1, 9, top2); R(29, 37, 2, 1, top2);
     if (L.jacket) { R(20, 25, 8, 2, GOLD); for (const y of [28, 31, 34]) { P(22, y, GOLD); P(25, y, GOLD); } R(15, 25, 4, 2, GOLD); R(29, 25, 4, 2, GOLD); R(16, 36, 16, 1, GOLD); }
     else { R(20, 25, 8, 1, DK); R(21, 26, 6, 1, sk2); P(20, 26, DK); P(27, 26, DK); P(21, 27, DK); P(26, 27, DK);   // collar
-      box(17, 29, 5, 4, top2); R(18, 30, 3, 1, shade(top, 1.15)); R(15, 36, 18, 2, '#2A2230'); P(23, 36, GOLD); P(24, 36, GOLD); }   // pocket + belt
+      if (L.design && DESIGN[L.design]) DESIGN[L.design](top, top2); else { box(17, 29, 5, 4, top2); R(18, 30, 3, 1, shade(top, 1.15)); } R(15, 36, 18, 2, '#2A2230'); P(23, 36, GOLD); P(24, 36, GOLD); }   // pocket (or a d56 shirt design) + belt
     // neck + head
     R(21, 24, 6, 2, sk2);
     rbox(13, 15, 4, 5, skin, 2); rbox(31, 15, 4, 5, skin, 2);                     // ears
@@ -4036,7 +4065,7 @@ const BCSP = (() => {
     daily(c) { C = c; R(0, 0, 12, 12, '#2B2F3B'); box(2, 2, 8, 8, CREAM); R(2, 2, 8, 3, CORAL); P(4, 7, DK); P(6, 7, DK); P(8, 7, DK); }
   };
 
-  return { draw, SKINS, HAIRS, TOPS, INST, BG, BADGE, shade };
+  return { draw, SKINS, HAIRS, TOPS, INST, BG, BADGE, shade, DESIGN, shirt };
 })();
 /* run K d54: style D instruments + room (fork B) */
 /* bcsp_d54_inst.js (run K, 6 Dec): ART STYLE D for the Practice avatar (decided 5 Dec 9:35pm, row 162).
@@ -4112,7 +4141,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 
 </script>
 <script>
-/* ===== BANDCADE PLAYER (Practice d45, 3 Dec; Tyler's review answers c1-c6 + note B1) =====
+/* ===== BANDCADE PLAYER (Practice d45, 3 Dec; the director's review answers c1-c6 + note B1) =====
    Device-only player profile (option A): a generated name, a 4-digit PIN kept ONLY as a salted PBKDF2-SHA256 hash,
    an original 48x48 8-bit player (SP from sprite.js), earn-only points from finished Practice games.
    - c1: everything stays in this browser (localStorage "bandcade-player-v1"); nothing is sent anywhere by this module.
@@ -4146,16 +4175,17 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     wood:["Black plastic","Wood body","Wood + gold keys","Midnight + gold, gems, sparkles"], drum:["White shell","Blue shell","Coral shell, gold rims","Gold shell, gems, sparkles"]};
   const TRACK = [[1450,"inst","eguitar","Electric guitar"],[110,"head","headphones","Headphones"],[230,"tier",1,"Step-up instrument"],[350,"top","coral","Coral shirt"],[480,"face","shades","Shades"],[610,"bg","stage","Stage background"],
     [740,"head","beanie","Beanie"],[870,"top","purple","Purple shirt"],[1000,"tier",2,"Pro instrument"],[1130,"head","bow","Bow"],[1260,"jacket",true,"Band jacket"],[1390,"bg","stadium","Stadium background"],
-    [1520,"hair","blue","Arcade blue hair"],[1650,"back","cape","Cape"],[1780,"hair","coral","Coral hair"],[1910,"head","shako","Shako + plume"],[2040,"bg","arcade","Arcade background"],[2200,"tier",3,"Legendary instrument"]];
-  const FREE = {top:["gold","blue","green"], hair:["brown","black","blonde","red"], bg:["bandroom","practice"]};
+    [1520,"hair","blue","Arcade blue hair"],[1650,"back","cape","Cape"],[1780,"hair","coral","Coral hair"],[1910,"head","shako","Shako + plume"],[2040,"bg","arcade","Arcade background"],[2200,"tier",3,"Legendary instrument"],
+    [290,"design","note","Note shirt"],[545,"design","bolt","Lightning shirt"],[805,"design","check","Checker shirt"],[1065,"design","chevron","Chevron shirt"],[1600,"design","glitch","Glitch shirt"]].sort((a, b) => a[0] - b[0]);   /* d56: in points order, so NEXT is really the next unlock */
+  const FREE = {design:["stripes","star"], top:["gold","blue","green"], hair:["brown","black","blonde","red"], bg:["bandroom","practice"]};
   const DAILY_CAP = 4;
   const PTS = {normal:40, hard:50, rests:55, expert:60};
-  const DNAME = {normal:"Normal", hard:"Hard", rests:"Sneaky Rests", expert:"Expert"};
+  const DNAME = {normal:"Normal", hard:"Hard", rests:"Extra: Hard Rests", expert:"Expert"};
   const BADGES = [["first","First Note","Finish your first session",s => s.sessions >= 1],["hat","Hat Trick","3 sessions",s => s.sessions >= 3],
-    ["rest","Rest Detective","Clear a Sneaky Rests game",s => s.clears.includes("rests")],["expert","Expert Ears","Clear an Expert game",s => s.clears.includes("expert")],
+    ["rest","Rest Detective","Clear an Extra: Hard Rests game",s => s.clears.includes("rests")],["expert","Expert Ears","Clear an Expert game",s => s.clears.includes("expert")],
     ["daily","Daily Regular","Play 3 Bandcade Dailies",s => s.dailies >= 3],["ten","Ten Sessions","10 sessions",s => s.sessions >= 10]];
   const unlocked = (pr, kind, val) => { if (kind === "skin" || kind === "style" || (kind === "inst" && val !== "eguitar")) return true; if (FREE[kind] && FREE[kind].includes(val)) return true;
-    if (kind === "tier" && val === 0) return true; if ((kind === "head" || kind === "face" || kind === "back") && !val) return true; if (kind === "jacket" && !val) return true;
+    if (kind === "tier" && val === 0) return true; if ((kind === "head" || kind === "face" || kind === "back" || kind === "design") && !val) return true; if (kind === "jacket" && !val) return true;
     const t = TRACK.find(r => r[1] === kind && r[2] === val); return !!t && pr.pts >= t[0]; };
   const costOf = (kind, val) => (TRACK.find(r => r[1] === kind && r[2] === val) || [0])[0];
   const labelOf = (kind, val) => { const t = TRACK.find(r => r[1] === kind && r[2] === val); return t ? t[3] : "This"; };
@@ -4312,11 +4342,14 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     const pane = $("blPane"), set = (k, v) => { pr.look[k] = v; ctx.preview = null; save(); sync(); render(); };
     const tryLocked = (k, v, kind, val) => { ctx.preview = {[k]: v}; render(); toast(`${labelOf(kind, val)}: unlocks at ${costOf(kind, val)} pts. Earn it by playing.`); };
     if (tab === "look"){
-      pane.innerHTML = `<h3>Skin tone</h3><p class="bl-dim bl-small">Every skin tone is free, always.</p><div class="bl-row" id="blSk"></div><h3 class="bl-sec">Hair style</h3><div class="bl-row" id="blHs"></div><h3 class="bl-sec">Hair color</h3><div class="bl-row" id="blHc"></div><h3 class="bl-sec">Shirt</h3><div class="bl-row" id="blTp"></div>`;
+      pane.innerHTML = `<h3>Skin tone</h3><p class="bl-dim bl-small">Every skin tone is free, always.</p><div class="bl-row" id="blSk"></div><h3 class="bl-sec">Hair style</h3><div class="bl-row" id="blHs"></div><h3 class="bl-sec">Hair color</h3><div class="bl-row" id="blHc"></div><h3 class="bl-sec">Shirt</h3><div class="bl-row" id="blTp"></div><h3 class="bl-sec">Shirt design</h3><div class="bl-grid bl-ds" id="blDs"></div>`;
       swatches($("blSk"), BCSP.SKINS.map((c, i) => [i, c, "Skin tone " + (i + 1)]), pr.look.skin, v => set("skin", v));
       ["short","spiky","long","puffs","curly"].forEach(st => { const b = document.createElement("button"); b.textContent = st[0].toUpperCase() + st.slice(1); if (pr.look.hairStyle === st) b.className = "bl-go"; b.setAttribute("aria-pressed", pr.look.hairStyle === st); b.onclick = () => set("hairStyle", st); $("blHs").appendChild(b); });
       swatches($("blHc"), Object.entries(BCSP.HAIRS).map(([k, c]) => [k, c, k + " hair"]), pr.look.hairCol, (v, lk) => lk ? tryLocked("hairCol", v, "hair", v) : set("hairCol", v), v => unlocked(pr, "hair", v) ? "" : "locked");
-      swatches($("blTp"), Object.entries(BCSP.TOPS).map(([k, c]) => [k, c, k + " shirt"]), pr.look.top, (v, lk) => lk ? tryLocked("top", v, "top", v) : set("top", v), v => unlocked(pr, "top", v) ? "" : "locked"); }
+      swatches($("blTp"), Object.entries(BCSP.TOPS).map(([k, c]) => [k, c, k + " shirt"]), pr.look.top, (v, lk) => lk ? tryLocked("top", v, "top", v) : set("top", v), v => unlocked(pr, "top", v) ? "" : "locked");
+      [["", "Plain"], ["stripes", "Stripes"], ["star", "Star"], ["note", "Note"], ["bolt", "Lightning"], ["check", "Checker"], ["chevron", "Chevron"], ["glitch", "Glitch"]].forEach(([v, n]) => { const ok = unlocked(pr, "design", v), b = document.createElement("button");
+        b.className = "bl-it bl-dsi" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", (pr.look.design || "") === v); const c = document.createElement("canvas"); c.width = 24; c.height = 20; try { BCSP.shirt(c.getContext("2d"), pr.look.top, v); } catch(_){}
+        b.appendChild(c); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${costOf("design", v)} PTS</span>`); b.onclick = () => ok ? set("design", v) : tryLocked("design", v, "design", v); $("blDs").appendChild(b); }); }   /* d56 B3 */
     if (tab === "inst"){ const kind = instKind(pr.look.inst);
       pane.innerHTML = `<h3>Your instrument</h3><p class="bl-dim bl-small">Switch any time. Upgrades count for every instrument.</p><div class="bl-grid" id="blIns"></div><h3 class="bl-sec">Upgrades</h3><div class="bl-tiers" id="blTr"></div>`;
       INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", pr.look.inst === k); b.appendChild(cv({...pr.look, inst: k, bg: "practice", head: "", face: "", back: ""})); b.append(n); b.onclick = () => set("inst", k); $("blIns").appendChild(b); });
@@ -4337,7 +4370,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     if (tab === "badges"){ pane.innerHTML = `<h3>Badges</h3><p class="bl-dim bl-small">Badges come from what you play, not from points.</p><div class="bl-badges" id="blBd"></div>`;
       BADGES.forEach(([k, n, how, test]) => { const has = test(pr); const d = document.createElement("div"); d.className = "bl-bd" + (has ? "" : " no"); const c = document.createElement("canvas"); c.width = 12; c.height = 12; try { BCSP.BADGE[k](c.getContext("2d")); } catch(_){} d.appendChild(c);
         d.insertAdjacentHTML("beforeend", `<div><b>${esc(n)}</b><span class="bl-dim bl-small">${esc(how)}${has ? "" : " (not yet)"}</span></div>`); $("blBd").appendChild(d); }); }
-    if (tab === "path"){ pane.innerHTML = `<h3>Unlock path</h3><p class="bl-dim bl-small">The same path for everyone, in this order. A finished game earns 40 to 60 points (Normal 40, Hard 50, Sneaky Rests 55, Expert 60; half if under 60% right), so something new arrives every 2 to 3 games. Only your first ${DAILY_CAP} games a day earn points. No random prizes, nothing to buy, ever.</p><div class="bl-track" id="blTk"></div>`;
+    if (tab === "path"){ pane.innerHTML = `<h3>Unlock path</h3><p class="bl-dim bl-small">The same path for everyone, in this order. A finished game earns 40 to 60 points (Normal 40, Hard 50, Extra: Hard Rests 55, Expert 60; half if under 60% right), so something new arrives every 2 to 3 games. Only your first ${DAILY_CAP} games a day earn points. No random prizes, nothing to buy, ever.</p><div class="bl-track" id="blTk"></div>`;
       const nxx = nextUnlock(pr); TRACK.forEach(r => { const got = pr.pts >= r[0]; const d = document.createElement("div"); d.className = "bl-step" + (got ? " got" : (r === nxx ? " next" : ""));
         d.innerHTML = `<span class="p">${r[0]}</span><span>${esc(r[3])}</span><span class="bl-dim bl-small">${got ? "Unlocked" : (r === nxx ? "Next" : "")}</span>`; $("blTk").appendChild(d); }); }
     if (tab === "me"){
@@ -4418,7 +4451,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 (function(){
   const MODES = ["piano", "synth", "drum", "off"], NAME = {piano: "PIANO", synth: "SYNTH", drum: "DRUM", off: "OFF"};
   if (!MODES.includes(cfg.tapSnd)) cfg.tapSnd = "piano";
-  /* d52 row 134 (Tyler 4 Dec 6:08pm "they should sustain when you hold"): Piano + Synth start on press and HOLD while the finger /
+  /* d52 row 134 (4 Dec 6:08pm "they should sustain when you hold"): Piano + Synth start on press and HOLD while the finger /
      key / mouse is down (piano keeps its natural decay), ~70 ms release on lift, 4 s cap, one voice per pointer; Drum one-shot; Off silent. */
   const MAXS = 4, REL = .07, MINLEN = .1;
   function voice(c, t0, oscs, gs){ let done = false; const v = {rel(){ if (done) return; done = true; clearTimeout(v.tm); const r = Math.max(c.currentTime, t0 + MINLEN);
@@ -4678,7 +4711,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 
 </script>
 <script>
-/* ===== d48 ROSTER home screen (Tyler 3 Dec answer b6 'Next Practice build'; DEEPDIVE 5 mockup): the game tiles become a
+/* ===== d48 ROSTER home screen (3 Dec answer b6 'Next Practice build'; DEEPDIVE 5 mockup): the game tiles become a
    3-column arcade roster; tap a game to see it in the panel (what it is, your bests, your rank), START opens its level
    screen. A second tap on the chosen game starts it too. Everything else on the menu stays as it was. ===== */
 (function(){
@@ -4874,7 +4907,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 
   /* ---------- (4) DIFFICULTY: one stepper through every difficulty (6 Dec review: B, nothing lost) ---------- */
   const ORD = ["normal", "hard", "rests", "expert"];
-  const NAME = {normal: "NORMAL", hard: "HARD", rests: "HARD + EXTRA RESTS", expert: "EXPERT"};
+  const NAME = {normal: "NORMAL", hard: "HARD", rests: "EXTRA: HARD RESTS", expert: "EXPERT"};
   function stepper(){ const st = LVS.st, row = $$("lvsDfRow"); if (!st || !row || st.g === "daily") return; row.classList.add("st54on");
     let box = $$("st54"); if (!box){ box = document.createElement("div"); box.id = "st54"; row.appendChild(box); }
     const i = ORD.indexOf(st.df), d = DIFF[st.df] || DIFF.normal, er = st.df === "rests", erOk = st.df === "hard" || st.df === "rests";
@@ -4882,9 +4915,9 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     box.innerHTML = `<div class="st54"><button type="button" class="st54b" id="st54m" aria-label="Easier" ${i <= 0 ? "disabled" : ""}>${ARW}</button>
       <div class="st54v" aria-live="polite"><b class="${st.df === "rests" ? "lng" : ""}">${NAME[st.df] || E(dS(st.df)).toUpperCase()}</b><small>POINTS ×${d.x} · ${i + 1} OF ${ORD.length}</small><span class="st54dots" aria-hidden="true">${ORD.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</span></div>
       <button type="button" class="st54b" id="st54p" aria-label="Harder" ${i >= ORD.length - 1 ? "disabled" : ""}>${ARR}</button></div>
-      <p class="st54s${mem ? " warn" : ""}">${E(d.d)}</p>
+      ${(() => { const dd = String(d.d).replace(/^\s*Counting shown\. Hear it first if you like\.?/i, "").replace(/\s*No counting, no replays\.?/i, "").replace(/\s*No counting, faster\./i, " Faster.").trim(); return dd ? `<p class="st54s${mem ? " warn" : ""}">${E(dd)}</p>` : ""; })()}
       <div class="st54t"><span class="ch ${counting ? "on" : "off"}">COUNTING</span><span class="ch ${hear ? "on" : "off"}">HEAR IT FIRST</span>${mem ? `<span class="ch on" style="background:#F06E5A;border-color:#F06E5A">MEMORY MODE</span>` : ""}
-      <button type="button" class="ers" id="st54r" role="switch" aria-checked="${er}" aria-disabled="${!erOk}" title="${erOk ? "Fewer notes, more rests: count every rest" : "Extra rests go with Hard"}"><span>EXTRA RESTS</span><span class="sw54" aria-hidden="true"></span></button></div>`;
+      <button type="button" class="ers" id="st54r" role="switch" aria-checked="${er}" aria-disabled="${!erOk}" title="${erOk ? "Fewer notes, more rests: count every rest" : "Extra: Hard Rests goes with Hard"}"><span>EXTRA: HARD RESTS</span><span class="sw54" aria-hidden="true"></span></button></div>`;
     const set = df => { st.df = df; lvsDraw(); if (df === "expert") flashWarn("EXPERT = MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); };
     $$("st54m").onclick = () => { if (i > 0) set(ORD[i - 1]); };
     $$("st54p").onclick = () => { if (i < ORD.length - 1) set(ORD[i + 1]); };
@@ -4943,7 +4976,155 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   new MutationObserver(watch).observe(document.body, {childList: true}); watch(); lookFlag();
 
   /* first paint: the menu may already be on screen */
-  try { if (!$$("scrMenu").hidden) gsize(); } catch(_){}
+  try { if (!$$("scrMenu").hidden) menu(); } catch(_){}   /* d56 B1: the wrapped menu (roster + game select), not the old list */
+})();
+
+</script>
+<style id="d56css">
+/* ===== Practice d56 (run P, 7 Dec): one home screen, difficulty chips, locker rows + shirt designs, Copycat guide sound, play first, end screen centered ===== */
+/* B2: the strike line sits in the middle of the chip text (the pixel font's own line-through sat low) */
+.st54t .ch.off{text-decoration:none!important;position:relative}
+.st54t .ch.off::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:2px;margin-top:-1px;background:currentColor;border-radius:1px;pointer-events:none}
+/* end screen: centered on the screen, not just across it */
+#scrEnd.end56{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+#scrEnd.end56[hidden]{display:none!important}
+#scrEnd.end56 .endmain{justify-content:center}
+#pf56{display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px auto 2px;padding:10px 14px;max-width:340px;border:2px solid #FFC42E;border-radius:14px;background:rgba(255,196,46,.10)}
+#pf56[hidden]{display:none}
+#pf56 p{margin:0;font:500 15px/1.35 Fredoka,system-ui,sans-serif;color:#FFF6E4}
+#pf56 .btn{min-height:44px}
+/* B3: locker rows never widen the card; every row scrolls sideways with arrows at its ends */
+#bcpL.lk54 #blApp>.bl-locker>.bl-card,#bcpL.lk54 .bl-tabs,#bcpL.lk54 #blPane{min-width:0;max-width:100%}
+#bcpL .ar56{position:relative;min-width:0;max-width:100%}
+#bcpL.lk54 .ar56>.bl-row,#bcpL.lk54 .ar56>.bl-grid,#bcpL.lk54 .ar56>.bl-tiers{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px;min-width:0;margin:0!important;scroll-behavior:smooth;scrollbar-width:none}
+#bcpL.lk54 .ar56>.bl-tabs{margin-bottom:6px}
+#bcpL .ar56>*::-webkit-scrollbar{display:none}
+#bcpL.lk54 .ar56>.bl-row>*,#bcpL.lk54 .ar56>.bl-grid>*,#bcpL.lk54 .ar56>.bl-tiers>*{flex:none}
+#bcpL .ar56 .arb{position:absolute;top:0;bottom:0;z-index:2;width:30px;min-height:0;padding:0;border:0;border-radius:0;display:grid;place-items:center;color:#FFC42E;cursor:pointer;box-shadow:none}
+#bcpL .ar56 .arb.l{left:0;background:linear-gradient(90deg,#22252F 55%,rgba(34,37,47,0))}
+#bcpL .ar56 .arb.r{right:0;background:linear-gradient(270deg,#22252F 55%,rgba(34,37,47,0))}
+#bcpL .ar56 .arb[hidden]{display:none}
+#bcpL .ar56 .arb svg{width:9px;height:14px}
+#bcpL.lk54 #blPane .bl-dsi{width:74px}
+#bcpL .bl-dsi canvas{width:48px!important;height:40px!important;image-rendering:pixelated;image-rendering:crisp-edges}
+/* B4: Copycat guide sound picker (level screen) */
+#gs56{display:flex;flex-direction:column;align-items:center;gap:5px;margin:8px 0 0}
+#gs56 .gl{font:400 8px/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.12em;word-spacing:.2em;color:#FFC42E}
+#gs56 .seg{display:flex;flex-wrap:nowrap;justify-content:center;gap:5px;width:100%;max-width:420px}
+#gs56 .seg button{flex:1 1 0;min-width:0;min-height:44px;padding:4px 4px;font-size:7px!important;border-radius:10px;border:2px solid #3A3F4E;background:#2B2F3B;color:#FFF6E4;font:400 8px/1.2 PS2,"Press Start 2P",monospace;letter-spacing:.08em;width:auto;box-shadow:none;cursor:pointer}
+#gs56 .seg button[aria-pressed="true"]{background:#FFC42E;border-color:#FFC42E;color:#181A22}
+/* D7-5: ONE Add to Home Screen hint, on the game select only, after the first game */
+#scrSetup .pwabar{display:none!important}
+body:not(.pwa56) #scrMenu .pwabar{display:none!important}
+
+</style>
+<script id="d56js">
+/* ===== Practice d56 (run P, 7 Dec 2026) ===== */
+(function(){ "use strict";
+const $$ = id => document.getElementById(id);
+const ARW = '<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M7 1L2 7l5 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
+const ARR = '<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M2 1l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
+
+/* ---------- B1: ONE home screen. Whatever path shows the menu (first load, saved player, tap sync, BACK, old saved settings),
+   the game select (grid + bottom sheet) is what lands. If the old list ever draws, the wrapped menu() runs once more. ---------- */
+let heal = 0;
+function isGrid(){ const T = $$("tiles"), m = $$("more54"); return !!(T && T.classList.contains("gs54") && m && m.parentNode === T); }
+function selfHeal(){ const sm = $$("scrMenu"); if (!sm || sm.hidden || isGrid()) return; const now = Date.now(); if (now - heal < 400) return; heal = now; try { menu(); } catch(e){ console.warn("d56 heal", e); } }
+const _show = window.show;
+window.show = show = function(id){ const r = _show.apply(this, arguments); if (id === "scrMenu") setTimeout(selfHeal, 0); if (id === "scrEnd") requestAnimationFrame(endFit56); return r; };
+try { new MutationObserver(() => setTimeout(selfHeal, 0)).observe($$("scrMenu"), {attributes: true, attributeFilter: ["hidden"]}); } catch(_){}
+setTimeout(selfHeal, 0);
+window.__d56 = {isGrid};
+
+/* ---------- end screen: centered in the room under the header (the director 6 Dec: "Better but should be centered") ---------- */
+function endFit56(){ const s = $$("scrEnd"); if (!s || s.hidden) return; s.classList.add("end56"); s.style.minHeight = "";
+  const top = s.getBoundingClientRect().top + scrollY, mb = parseFloat(getComputedStyle(s).marginBottom) || 0;
+  const h0 = s.scrollHeight; let room = innerHeight - top - mb - 12; if (room <= h0 + 2) return; s.style.minHeight = room + "px";
+  const over = document.documentElement.scrollHeight - innerHeight; if (over > 0){ room -= over; s.style.minHeight = room > h0 ? room + "px" : ""; } }
+addEventListener("resize", () => requestAnimationFrame(endFit56));
+
+/* ---------- D7-5 PLAY FIRST: no name screen before the first game; the end screen asks for a nickname to put the score on a board ---------- */
+const _end = window.endGame;
+window.endGame = endGame = function(){ const r = _end.apply(this, arguments);
+  try { let c = $$("pf56"); const s = $$("scrEnd");
+    if (!c){ c = document.createElement("div"); c.id = "pf56"; c.innerHTML = `<p>Your score is saved on this device. Pick a nickname to put your scores on a class or World board.</p><button type="button" class="btn" id="pf56b">PICK A NICKNAME</button>`;
+      const main = s.querySelector(".endmain"); if (main) main.parentNode.insertBefore(c, main.nextSibling); else s.appendChild(c);
+      $$("pf56b").onclick = () => { try { $$("chg").click(); } catch(_){ show("scrSetup"); } }; }
+    c.hidden = !!P.nick; } catch(e){ console.warn("pf56", e); }
+  try { if (!P.pf56n) { P.pf56n = 1; psave(); } } catch(_){}
+  requestAnimationFrame(endFit56); return r; };
+/* naming after playing: straight back to the game select (no how-to screen in between); the how-to stays under HOW TO PLAY */
+(function(){ const g = $$("setGo"); if (!g || !g.onclick) return; const o = g.onclick;
+  g.onclick = function(e){ try { if (!P.nick && !P.onb && !new URLSearchParams(location.search).get("buzz")) P.onb = 1; } catch(_){} return o.call(this, e); }; })();
+
+/* ---------- D7-5: ONE Add to Home Screen hint: on the game select, after the first finished game, at most 3 visits, then gone ---------- */
+function pwaGate(){ try { const sm = $$("scrMenu"); if (!sm || sm.hidden) return; if (!P.pf56n) { document.body.classList.remove("pwa56"); return; }
+  let n = 0; try { n = +localStorage.getItem("bc-pwa56") || 0; } catch(_){}
+  if (n >= 3){ document.body.classList.remove("pwa56"); try { localStorage.setItem("bandcade-pwa-tip", "no"); } catch(_){} return; }
+  document.body.classList.add("pwa56"); if (!sm._pw56){ sm._pw56 = 1; try { localStorage.setItem("bc-pwa56", String(n + 1)); } catch(_){} } } catch(_){} }
+const _menu = window.menu;
+window.menu = menu = function(){ const r = _menu.apply(this, arguments); const sm = $$("scrMenu"); if (sm) sm._pw56 = 0; pwaGate(); return r; };
+
+/* ---------- B3: locker rows on phones: every option reachable (swipe, or the arrows at each end) ---------- */
+function arrowize(){ const L = $$("bcpL"); if (!L || L.hidden || !L.classList.contains("lk54")) return;
+  L.querySelectorAll(".bl-tabs, #blPane > .bl-row, #blPane > .bl-grid, #blPane > .bl-tiers, #blApp .bl-locker > div:last-child > .bl-row, #blApp .bl-locker > div:last-child > .bl-grid").forEach(row => {
+    if (row.parentNode.classList.contains("ar56") || row.querySelector("#blDone")) return;
+    if (row.scrollWidth <= row.clientWidth + 2) return;
+    const w = document.createElement("div"); w.className = "ar56"; const gc = getComputedStyle(row).gridColumn; if (gc && gc !== "auto") w.style.gridColumn = gc;
+    row.parentNode.insertBefore(w, row); w.appendChild(row);
+    const l = document.createElement("button"), r = document.createElement("button"); l.type = r.type = "button"; l.className = "arb l"; r.className = "arb r"; l.innerHTML = ARW; r.innerHTML = ARR;
+    l.setAttribute("aria-label", "More options to the left"); r.setAttribute("aria-label", "More options to the right"); w.appendChild(l); w.appendChild(r);
+    const upd = () => { l.hidden = row.scrollLeft <= 2; r.hidden = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2; };
+    l.onclick = () => row.scrollBy({left: -Math.max(80, row.clientWidth * .7)}); r.onclick = () => row.scrollBy({left: Math.max(80, row.clientWidth * .7)});
+    row.addEventListener("scroll", upd, {passive: true}); upd();
+    const on = row.querySelector('[aria-pressed="true"], .on, .bl-go'); if (on && on.scrollIntoView) { const x = on.offsetLeft - row.clientWidth / 2 + on.offsetWidth / 2; row.scrollLeft = Math.max(0, x); upd(); } }); }
+let arT = 0;
+function arSoon(){ cancelAnimationFrame(arT); arT = requestAnimationFrame(() => { try { arrowize(); } catch(e){ console.warn("ar56", e); } }); }
+(function watchL(){ const L = $$("bcpL"); if (!L){ setTimeout(watchL, 300); return; } new MutationObserver(arSoon).observe(L, {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"]}); arSoon(); })();
+document.addEventListener("click", () => setTimeout(arSoon, 60), true);
+addEventListener("resize", arSoon);
+
+/* ---------- B4: Copycat guide. (1) TRUMPET gets louder on short notes (its slow attack made fast levels sound soft, the director 6 Dec:
+   "too soft with earphones"); (2) a GUIDE SOUND choice with a clear attack that still holds every note its full value:
+   PIANO / SYNTH LEAD / MALLET. Used by Copycat and Who Played It Right. Measured with ffmpeg ebur128, not listened to by ear. ---------- */
+const GSND = [["trumpet", "TRUMPET"], ["gpiano", "PIANO"], ["gsynth", "SYNTH"], ["gmallet", "MALLET"]];
+const GLEVEL = {gpiano: .6, gsynth: .52, gmallet: .5};   /* run P: matched to about -23 LUFS (ffmpeg ebur128), measured, not listened to by ear */
+const TPT_LIFT = 4.5;   /* the trumpet guide peaked near -24 dBFS (about 15 dB under the count-in clicks): +13 dB in Copycat + Who Played It Right */
+["gpiano", "gsynth", "gmallet"].forEach(k => { if (typeof SBASE !== "undefined") SBASE[k] = 70; });
+const ccSnd = () => { const v = (typeof P !== "undefined" && P.ccSnd) || "trumpet"; return GSND.some(g => g[0] === v) ? v : "trumpet"; };
+const ccOn = () => typeof game !== "undefined" && (game === "copy" || game === "right");
+function gVoice(kind, t, midi, len, vol){ const c = ac(), f = 440 * Math.pow(2, (midi - 69) / 12), end = t + Math.max(.08, len * .92), out = c.createGain();
+  out.gain.setValueAtTime(vol * (GLEVEL[kind] || 1), t); out.connect(AU.master);
+  const env = (g, a, peak, sus, tau) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.setTargetAtTime(sus, t + a, tau); g.gain.setTargetAtTime(.0001, end - .02, .018); };
+  const osc = (type, fr, g) => { const o = track(c.createOscillator()); o.type = type; o.frequency.setValueAtTime(fr, t); o.connect(g); o.start(t); o.stop(end + .12); return o; };
+  if (kind === "gpiano"){ [[1, "triangle", .55, .2, .35], [2, "sine", .22, .05, .18], [3, "sine", .1, .02, .1], [4, "sine", .05, .01, .06]].forEach(([m, ty, pk, su, tau]) => { const g = c.createGain(); g.connect(out); env(g, .004, pk, su, tau); osc(ty, f * m, g); });
+    const h = c.createGain(); h.connect(out); h.gain.setValueAtTime(.12, t); h.gain.exponentialRampToValueAtTime(.0001, t + .03); osc("square", f * 6, h); }
+  else if (kind === "gsynth"){ const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 2; lp.frequency.setValueAtTime(5200, t); lp.frequency.setTargetAtTime(1900, t + .01, .06); lp.connect(out);
+    const g = c.createGain(); g.connect(lp); env(g, .005, .34, .26, .08); osc("sawtooth", f, g); osc("square", f * 1.004, g); }
+  else { /* mallet: vibraphone-like bar, bright strike, the note rings to its full value */
+    const g1 = c.createGain(); g1.connect(out); env(g1, .002, .6, .22, .3); osc("sine", f, g1);
+    const g2 = c.createGain(); g2.connect(out); env(g2, .002, .3, .0001, .05); osc("sine", f * 4, g2);
+    const g3 = c.createGain(); g3.connect(out); env(g3, .001, .08, .0001, .015); osc("sine", f * 10, g3); } }
+const _ps = window.playSample;
+window.playSample = playSample = function(id, t, midi, len, vol){
+  if (id === "trumpet" && ccOn()){ const s = ccSnd();
+    if (s !== "trumpet" && midi) return gVoice(s, t, midi, len, vol === undefined ? .7 : vol);
+    vol = (vol === undefined ? .7 : vol) * TPT_LIFT;
+    /* short-note lift: the sample swells slowly, so a fast sixteenth peaked about 10 dB under a held note (run P measure).
+       (0.45 s / note length)^0.75, max x3.2: every note from 0.12 s to 0.7 s now peaks within about 4 dB */
+    if (len && len < .45) vol *= Math.min(3.2, Math.pow(.45 / Math.max(.05, len), .75)); }
+  return _ps.call(this, id, t, midi, len, vol); };
+window.__gs56 = {set: v => { P.ccSnd = v; psave(); }, gVoice};
+/* the picker: on the Copycat / Who Played It Right level screen, under the difficulty */
+function preview(){ try { BCA_unlock(); } catch(_){} try { const c = ac(), t = c.currentTime + .08, was = game; game = "copy"; [[0, .25], [4, .25], [7, .5]].forEach(([m, d], i) => playSample("trumpet", t + i * .3, 70 + m, d, .7)); game = was; } catch(_){} }
+function BCA_unlock(){ try { const c = ac(); if (c.state === "suspended") c.resume(); } catch(_){} }
+function picker(){ try { const st = typeof LVS !== "undefined" && LVS.st, row = $$("lvsDfRow"); let box = $$("gs56");
+  if (!st || !row || (st.g !== "copy" && st.g !== "right")){ if (box) box.remove(); return; }
+  if (!box){ box = document.createElement("div"); box.id = "gs56"; } if (box.parentNode !== row.parentNode || box.previousSibling !== row) row.parentNode.insertBefore(box, row.nextSibling);
+  const cur = ccSnd(); box.innerHTML = `<span class="gl">GUIDE SOUND</span><div class="seg" role="group" aria-label="Guide sound">${GSND.map(([k, n]) => `<button type="button" data-gs="${k}" aria-pressed="${k === cur}">${n}</button>`).join("")}</div>`;
+  box.querySelectorAll("[data-gs]").forEach(b => b.onclick = () => { P.ccSnd = b.dataset.gs; try { psave(); } catch(_){} picker(); preview(); }); } catch(e){ console.warn("gs56", e); } }
+const _lvd = window.lvsDraw;
+if (typeof _lvd === "function") window.lvsDraw = lvsDraw = function(){ const r = _lvd.apply(this, arguments); picker(); return r; };
 })();
 
 </script>
