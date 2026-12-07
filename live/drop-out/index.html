@@ -316,6 +316,40 @@ body.bo .rbars{background:#101218;color:#C9C1AE}
 #pGo.pbig{font-size:clamp(22px,4.4vh,36px)!important;padding:10px 24px!important;width:auto!important;max-width:92vw;white-space:nowrap;box-shadow:0 5px 0 #8a5a00!important}
 @media (max-height:700px){#start h1{font-size:46px!important}.mode{padding:7px 14px!important}.mode p{display:none}.mode b{font-size:22px!important}#start .steps{gap:6px}#start .tag{margin:2px 0}}
 </style>
+<style>/* ===== d50 run M (6 Dec beta note M17, phone: "the menu is squished and goes off the page ... the distinction between tap the beat and rhythm needs to be more clear ... I can't select the go button"):
+   one screen at every size: steps take the free space, the rhythm pictures are ONE horizontal row, START + MORE OPTIONS sit in a footer that is always on screen. ===== */
+#start{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;overflow:hidden!important;padding:max(8px,env(safe-area-inset-top)) 14px 0!important;gap:0!important;height:100%;box-sizing:border-box}
+#start>.back{padding:8px 4px!important;min-height:36px!important;margin:0}
+#start h1{font-size:clamp(40px,7.2vh,104px)!important;margin:0 0 .4vh}
+#start .tag{font-size:clamp(14px,2.1vh,24px)!important;margin:0 0 1.2vh!important}
+#start .steps{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:clamp(8px,1.8vh,22px)!important;width:min(1040px,100%);overflow:visible}
+#start .stp{gap:6px!important}
+.modes{display:grid!important;gap:10px!important;width:100%;grid-template-columns:1fr}
+.mode{width:100%!important;box-sizing:border-box;padding:9px 16px 10px!important}
+.mode p{display:block!important;font-size:clamp(13px,1.8vh,19px)!important;line-height:1.25;margin:2px 0 0}
+.mode b{font-size:clamp(22px,3.6vh,44px)!important;line-height:1.05}
+.mode .ps{font-size:10px!important;letter-spacing:.12em;margin-bottom:2px!important}
+.mode.sel::after{top:50%!important;transform:translateY(-50%)}
+@media (min-width:760px){.dofoot{margin-top:clamp(10px,3vh,40px)}.modes{grid-template-columns:repeat(3,minmax(0,1fr))}.mode{padding:14px 18px!important}}
+/* rhythm pictures: one horizontal row (swipe sideways), never a tall grid */
+.lvpics{display:flex!important;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px!important;width:100%;padding:4px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.lvp{flex:0 0 auto;width:clamp(132px,30vw,168px);scroll-snap-align:start;min-height:58px!important}
+.lvp .pic svg{height:40px!important}
+@media (min-width:1100px){.lvpics{flex-wrap:wrap;justify-content:center;overflow:visible}.lvp{width:150px}}
+/* footer: always on screen */
+.dofoot{flex:0 0 auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 0 max(6px,env(safe-area-inset-bottom));margin-top:auto;background:linear-gradient(to bottom,rgba(24,26,34,0),var(--bg,#181A22) 22%)}
+.dofoot .bigstart{font-size:clamp(26px,5vh,52px)!important;padding:clamp(8px,1.6vh,16px) 40px!important}
+.dofoot .bigstart:disabled{font-size:clamp(18px,3vh,26px)!important}
+.dofoot .more{width:100%}
+.dofoot .more summary{padding:8px!important;min-height:36px!important}
+/* MORE OPTIONS opens as a sheet over the screen (no page growth) */
+.dofoot .more[open] .sets{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:78vh;overflow:auto;margin:0;padding:18px 16px max(16px,env(safe-area-inset-bottom));background:#232634;border-radius:0;box-shadow:0 -10px 30px rgba(0,0,0,.5);padding-top:6px!important}
+.dofoot .more[open] summary{position:fixed;left:0;right:0;bottom:calc(min(78vh,var(--setsH,320px)) - 2px);z-index:61;color:var(--gold,#FFC42E);background:#232634;border-top:3px solid var(--gold,#FFC42E);border-radius:18px 18px 0 0;padding-top:10px!important}
+.dofoot .more[open] summary::after{content:"\00a0\00B7\00a0CLOSE"}
+@media (max-height:700px){.mode{display:grid!important;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;padding-right:44px!important}.mode b{grid-column:1;grid-row:1}.mode .ps{grid-column:2;grid-row:1;justify-self:start;margin:0!important}.mode p{grid-column:1/3;grid-row:2}.mode .ps .dev{display:none}.mode .ps{white-space:nowrap}}
+@media (max-height:620px){#start .tag{display:none}#start h1{font-size:34px!important;margin:0 0 6px}#start>.back{min-height:30px!important;padding:4px!important}.mode{padding:5px 44px 6px 14px!important}.mode b{font-size:20px!important}.mode p{font-size:12.5px!important}.modes{gap:7px!important}#start .stp .n{font-size:10px}#start .steps{gap:7px!important}.lvp{min-height:50px!important}.lvp .pic svg{height:34px!important}.dofoot{padding-top:6px}.dofoot .bigstart{padding:6px 40px!important;font-size:30px!important}.dofoot .more summary{min-height:28px!important;padding:5px!important}}
+@media (max-width:560px){.lvpics{grid-template-columns:none!important}}
+</style>
 <!-- ================= START ================= -->
 <section id="start" class="scr">
   <a class="back" href="../">&lsaquo; BANDCADE LIVE</a>
@@ -324,16 +358,16 @@ body.bo .rbars{background:#101218;color:#C9C1AE}
   <div class="steps">
     <div class="stp"><span class="n">1 &middot; MODE</span>
       <div class="modes" role="radiogroup" aria-label="Mode">
-        <button class="mode" id="goLive" role="radio" aria-checked="false"><span class="ps">PROJECTOR</span><b>Whole band</b><p>Play the line. You judge each landing.</p></button>
-        <button class="mode" id="goPrac" role="radio" aria-checked="false"><span class="ps">PHONE</span><b>Tap the beat</b><p>Tap through the silence.</p></button>
-        <button class="mode" id="goRhy" role="radio" aria-checked="false"><span class="ps">PHONE</span><b>Tap the rhythm</b><p>Tap every note, even in the silence.</p></button>
+        <button class="mode" id="goLive" role="radio" aria-checked="false"><span class="ps"><span class="dev">PROJECTOR &middot; </span>BAND PLAYS</span><b>Whole band</b><p>Play the line. You judge each landing.</p></button>
+        <button class="mode" id="goPrac" role="radio" aria-checked="false"><span class="ps"><span class="dev">PHONE &middot; </span>STEADY BEAT</span><b>Tap the beat</b><p>Tap through the silence.</p></button>
+        <button class="mode" id="goRhy" role="radio" aria-checked="false"><span class="ps"><span class="dev">PHONE &middot; </span>EVERY NOTE</span><b>Tap the rhythm</b><p>Tap every note of the line.</p></button>
       </div></div>
     <div class="stp" id="stLevel"><span class="n">2 &middot; RHYTHM</span><div class="lvpics" id="lvPics" role="radiogroup" aria-label="Rhythm level"></div><select class="btn hide" id="sLevel" aria-hidden="true" tabindex="-1"></select></div>
     <div class="stp" id="stBeat" hidden><span class="n">2 &middot; RHYTHM</span><div class="beatchip">TAP THE STEADY BEAT</div></div>
     <div class="stp"><span class="n">3 &middot; GROOVE + TEMPO</span><div class="gt">
       <select class="btn" id="sStyle" aria-label="Groove"><option value="arcade">ARCADE</option><option value="funk">FUNK</option><option value="march">MARCH</option></select>
       <span class="tempo"><button class="btn" data-bpm="-4" aria-label="Slower">-</button><span class="v" id="sBpm">96</span><button class="btn" data-bpm="4" aria-label="Faster">+</button></span></div></div>
-    <button class="btn gold bigstart" id="startGo" disabled>PICK A MODE</button>
+    <div class="dofoot"><button class="btn gold bigstart" id="startGo" disabled>PICK A MODE</button>
     <details class="more"><summary>MORE OPTIONS</summary><div class="sets">
       <label>COUNTS UNDER NOTES<button class="btn" id="sCounts"></button></label>
       <label>IN THE DARK<button class="btn" id="sCounter"></button></label>
@@ -341,7 +375,7 @@ body.bo .rbars{background:#101218;color:#C9C1AE}
       <label>GUIDE CLAP<button class="btn" id="sGuide"></button></label>
       <label>PHONE LATENCY<button class="btn" id="sCal">CALIBRATE</button></label>
       <label>LIGHTS DELAY<span class="tempo"><button class="btn" data-vis="-10" aria-label="Lights earlier">-</button><span class="v" id="sVis">0 MS</span><button class="btn" data-vis="10" aria-label="Lights later">+</button></span></label>
-    </div></details>
+    </div></details></div>
   </div>
 </section>
 
@@ -534,7 +568,12 @@ function svg(bars, opt = {}){
       });
     });
     /* counts */
-    if (opt.counts){
+    if (opt.counts && ts === "6/8" && !ev.some(e => e.whole)){   /* d50 M6 (6 Dec beta note): 1 (2) (3) 4 (5) 6, greyed in brackets where no note starts */
+      const grey = opt.restCountColor || "rgba(127,127,127,.85)", txtAt = (pos, lab, g) => `<text x="${x0 + pos * qW + 0.59}" y="4.3" font-family="Fred, Fredoka, sans-serif" font-size="1.9" font-weight="600" text-anchor="middle" fill="${g ? grey : (opt.countColor || ink)}">${g ? "(" + lab + ")" : lab}</text>`;
+      const att = ev.filter(e => !e.rest && !e.tc).map(e => e.start);
+      for (let k = 0; k < 6; k++){ const p = k * 0.5; s += txtAt(p, String(k + 1), !att.some(a => Math.abs(a - p) < EPS)); }
+      ev.forEach(e => { if (e.tc) return; const f = (e.start / 0.5) % 1; if (Math.abs(f) > EPS && Math.abs(f - 1) > EPS) s += txtAt(e.start, "&", !!e.rest); });
+    } else if (opt.counts){
       ev.forEach((e, i) => {
         if (e.tc) return;
         const lab = e.whole ? "" : countLabel(e.start, ts); if (!lab) return;
@@ -803,7 +842,7 @@ function liveBar(b, t, clock){
   const lb = ((b - LV.lineStart) % n + n) % n;
   if (K.k === "count"){
     SND.groove(t, b, ts, qS, "quiet");
-    for (let i = 0; i < M.lights; i++){ const tt = t + i * M.lightQ * qS; SND.count(tt, i === 0); clock.at(tt, () => { vCount(i); }); }
+    for (let i = 0; i < M.lights; i++){ const tt = t + i * M.lightQ * qS; SND.count(tt, i === 0 || (ts === "6/8" && i % 3 === 0)); clock.at(tt, () => { vCount(i); }); }   /* d50 M5: accents on 1 and 4 */
     clock.at(t, () => vlog({t, b, type:"count"}));
     return;
   }
@@ -989,7 +1028,8 @@ function prBar(b, t, clock){
   const K = prKind(b);
   if (K.k === "drop"){ clock.at(t, () => { PR.log.push({t, b, type:"drop"}); pDrop(K); }); return; }
   if (K.trap) SND.half(t, ts, qS); else SND.groove(t, b, ts, qS, K.k === "count" ? "quiet" : S.style);
-  if (K.k === "count") for (let i = 0; i < M.lights; i++) SND.count(t + i * M.lightQ * qS, i === 0);
+  if (K.k === "count") for (let i = 0; i < M.lights; i++){ const tt = t + i * M.lightQ * qS; SND.count(tt, i === 0 || (ts === "6/8" && i % 3 === 0));   /* d50 M5: 6 clicks, accents 1 + 4 */
+    if (ts === "6/8" && i % 3) clock.at(tt, () => pBan(String(i + 1), "COUNT-IN - START TAPPING ON THE NEXT 1", "#FFC42E")); }
   if (K.ret) SND.slam(t);
   if (PR.rhythm && K.k !== "count") rhyOnsets(b).forEach(p => BCA.wood(t + p * qS, 2, .22));   /* d48: hear the rhythm */
   clock.at(t, () => { PR.log.push({t, b, type:K.ret ? "return" : K.k}); pGroove(K, b); });
@@ -1398,4 +1438,11 @@ window.DO = {rhyTargets, rhyOnsets, LV, PR, S, LEVELS, STAGES, STG, WIN, FX, tap
   pics(); if (S.mode) mode(S.mode);
 })();
 </script>
-
+<script>/* d50 run M: MORE OPTIONS sheet height + tap outside to close; keep the chosen rhythm picture in view */
+(function(){ const d = document.querySelector("#start .more"); if (!d) return;
+  d.addEventListener("toggle", () => { if (d.open){ const s = d.querySelector(".sets"); requestAnimationFrame(() => d.style.setProperty("--setsH", s.offsetHeight + "px")); } });
+  document.addEventListener("pointerdown", e => { if (d.open && !d.contains(e.target)) d.open = false; }, true);
+  const inView = () => { const on = document.querySelector("#lvPics .lvp.on"); if (on) on.scrollIntoView({block:"nearest", inline:"center"}); };
+  setTimeout(inView, 300); new MutationObserver(() => setTimeout(inView, 0)).observe(document.querySelector("#lvPics"), {childList:true});
+})();
+</script>
