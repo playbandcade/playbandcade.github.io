@@ -343,7 +343,7 @@ body[data-mode=copycat] .notes{gap:5px}body[data-mode=copycat] .notes .fam{grid-
 .cards.four .card .L{min-width:58px}.cards.four .card{padding-left:8px;padding-right:8px}
 .btn:disabled{opacity:.55}
 
-/* ===== v3.40 (Tyler's class feedback, 30 Nov) ===== */
+/* ===== v3.40 (class feedback, 30 Nov) ===== */
 /* 1. New rhythm up front */
 .btn.newr{background:#1B1D26;color:#FFC42E;border:3px solid #FFC42E;font-size:22px;display:inline-grid;grid-auto-flow:row;justify-items:center;line-height:1.05;box-shadow:0 4px 0 #8A6A12}
 .btn.newr small{font:600 12px Fredoka,Arial,sans-serif;opacity:.9}
@@ -365,13 +365,13 @@ body[data-zoom=max].menupeek .zoomx{top:auto;bottom:12px;right:12px;z-index:16;b
 .count .beats b.go{height:clamp(60px,11.5vh,124px);font-size:clamp(12px,1.3vw,18px);padding:0 16px}
 .count.bars{background:#4C6FFF}.count.bars small{color:#fff}.count.bars .beats i{background:rgba(255,255,255,.18);color:rgba(255,255,255,.6)}.count.bars .beats i.past{background:rgba(0,0,0,.18);color:rgba(255,255,255,.55)}.count.bars .beats i.now{background:#fff;color:#2F55E8;box-shadow:0 0 0 5px #181A22}
 @media(max-width:700px){.count .beats i{width:44px;height:48px;font-size:32px}}
-/* v3.41 count-in never crowded (Tyler 30 Nov): one row always, boxes shrink to fit (container units), label on top when narrow, full row on small screens */
+/* v3.41 count-in never crowded (30 Nov): one row always, boxes shrink to fit (container units), label on top when narrow, full row on small screens */
 .count .beats{flex-wrap:nowrap!important;container-type:inline-size;min-width:0;width:100%}
 .count .beats i{flex:1 1 0;min-width:0!important;max-width:132px;width:auto!important;font-size:clamp(20px,min(7.5vh,calc(62cqi / var(--n,4))),92px)!important}
 .count .beats b.go{flex:0 0 auto;white-space:nowrap}
 @media(max-width:1100px){.ctlrow .count{width:100%!important;order:-1;flex-direction:column;gap:6px}.count small{max-width:none!important}.count .beats i{height:clamp(46px,9vh,96px)!important}.count .beats b.go{height:clamp(46px,9vh,96px)!important}}
 @media(max-width:520px){.count{padding:8px 10px!important}.count .beats{gap:6px!important}.count .beats b.go{padding:0 8px;font-size:11px!important}.count .beats i.now{transform:scale(1.06)}}
-/* v3.41 Music only: always centred, both ways (Tyler 30 Nov) */
+/* v3.41 Music only: always centred, both ways (30 Nov) */
 body[data-zoom=max] main{min-height:100vh;min-height:100dvh;padding-top:0;padding-bottom:0}
 body[data-zoom=max] .stage{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 body[data-zoom=max] .stage>.banner{flex:0 0 auto}
@@ -393,7 +393,7 @@ body[data-theme=dark] .btn.newr{background:#2C2E3A}
 .rpsec .rplv{grid-template-columns:1fr 1fr;margin-top:8px}
 #sndPill{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 22px;border-radius:18px;border:3px solid #fff;background:#E8453C;color:#fff;font:600 20px Fredoka,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4);cursor:pointer;max-width:92vw}#sndPill[hidden]{display:none}#sndPill small{font-size:13px;font-weight:400;opacity:.95}
 
-/* v3.43: no double-tap zoom on buttons (Tyler: + twice zoomed the page) */
+/* v3.43: no double-tap zoom on buttons (+ twice zoomed the page) */
 html{touch-action:manipulation} button,.btn,a,input,select,label{touch-action:manipulation}
 /* ===== v3.44 DESIGN PASS (run 3, 1 Dec): one type scale, clear primary action, readable menus ===== */
 :root{--r-btn:14px}
@@ -515,7 +515,19 @@ body[data-theme=light] .kphase.echo>b{color:#1C7FB0}body[data-theme=light] .kpha
 .kcard svg,.kprev svg{overflow:hidden}
 nav .nshort{display:none}@media(max-width:1500px){body.menu-lesson nav .nlong{display:none}body.menu-lesson nav .nshort{display:inline}}@media(max-width:700px){nav button{flex:1 1 30%}nav .nlong{display:none}nav .nshort{display:inline}}
 .rb.outb{display:block;width:100%;min-height:96px;margin:0 0 10px;background:#F06E5A;color:#181A22;font:400 34px Lilita,sans-serif}.rpkoth .rgrid .rb{min-height:50px;font-size:15px}
-/*r75b*/.btn,.btn.alt,.btn.sm{letter-spacing:.045em;word-spacing:.14em}h1,h2,.ttl,.title{letter-spacing:.04em;word-spacing:.12em}.btn.alt{color:#FFF6E4}</style>
+/*r75b*/.btn,.btn.alt,.btn.sm{letter-spacing:.045em;word-spacing:.14em}h1,h2,.ttl,.title{letter-spacing:.04em;word-spacing:.12em}.btn.alt{color:#FFF6E4}/* d52 M1 (count-in pushed STOP half off the screen at laptop sizes): while the count-in shows, it shares ONE row with the stop button */
+.ctlrow:has(#count:not([hidden])){flex-wrap:nowrap}.ctlrow:has(#count:not([hidden])) .count{flex:1 1 auto;min-width:0;width:auto!important;max-width:1180px}
+.ctlrow:has(#count:not([hidden])) .controls{flex:0 0 auto;flex-wrap:nowrap}.ctlrow:has(#count:not([hidden])) .controls > :not(#stop){display:none!important}
+@media(max-height:780px){.count{min-height:56px!important;padding:6px 18px!important}.count .beats i{height:clamp(40px,7vh,56px)!important}.count .beats b.go{height:40px!important}}
+/* d52 J3 (the 1 Dec menu notes): unselected buttons readable in dark mode; the menu never cuts its last line; calmer tiles */
+body:not([data-theme=light]) nav button:not([aria-pressed=true]){color:#CDD2DF}
+body:not([data-theme=light]) .opt:not([aria-pressed=true]),body:not([data-theme=light]) .seg button:not([aria-pressed=true]){border-color:#4A5064!important;color:var(--ink)}
+#moreDlg{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+#moreBody h3{margin:10px 0 6px}.mtiles{grid-auto-rows:60px!important}.mtile span{-webkit-line-clamp:1!important;white-space:nowrap;text-overflow:ellipsis;display:block!important}
+@media(max-height:760px){.mtiles{grid-auto-rows:52px!important;gap:6px}.mtile b{font-size:18px}.mtile i{font-size:24px}#moreBody h3{margin:6px 0 4px}}
+@media(max-height:620px){.mtile span{display:none!important}.mtiles{grid-auto-rows:44px!important}}
+header.hud nav button *{pointer-events:none}
+</style>
 <style>/* run A 2 Dec (F6): no text selection / callout / double-tap zoom on tap targets */
 button,[role=button],#pad,.pad,#music,#musicWrap,.stage,canvas,svg,.tiles,.hud{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 input,textarea,select{-webkit-user-select:text;user-select:text}
@@ -538,7 +550,7 @@ html.light .moonic,body.light .moonic{color:#181A22}
 </style>
 
 <style>
-/* ===== d45 (Tyler 3 Dec feedback) ===== */
+/* ===== d45 (3 Dec feedback) ===== */
 /* Scale Climb warm-up view: one note card that slides up */
 .cvstage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .cvcard{position:relative;overflow:hidden;height:clamp(96px,17vh,180px);border-radius:16px;background:var(--gold);color:#181A22}
@@ -586,7 +598,7 @@ header nav .kni svg path{fill:currentColor!important}
 @media(min-width:1600px){.start .box{zoom:1.25}}@media(max-width:700px){#start .fsx{display:none}#start .fsopt{font-size:14px}#start .sinline{display:inline-flex;margin:6px auto 0}#start .box{gap:7px}#start .row .btn{font-size:15px}#start .sline{font-size:14px}}
 </style>
 <style>
-/* d46 note cards (Tyler 3 Dec): note on the left, players on the right in rows; concert players on the gold card; a bit bigger; notes slide */
+/* d46 note cards (3 Dec): note on the left, players on the right in rows; concert players on the gold card; a bit bigger; notes slide */
 #notes.nc2{align-items:stretch!important;gap:8px!important}
 #notes.nc2 .big,#notes.nc2 .fam{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start;gap:12px!important;text-align:left;padding:6px 14px!important;min-height:84px;grid-auto-flow:unset}
 #notes.nc2 .fam{flex:0 1 auto!important;max-width:none!important;min-width:0!important}
@@ -736,7 +748,7 @@ body.m1fit .notes .fam{grid-auto-flow:column;align-items:center;gap:6px;padding:
 body[data-theme=light] .m1chip{background:#E7E9F0;color:#181A22}body[data-theme=light] .m1chip b{color:#3a3f4d}
 /* M5: 6/8 count-in lights: 1 and 4 are the big beats */
 .count .beats i.acc{outline:3px solid #FFC42E;outline-offset:-3px;font-weight:700}
-/* M2: BACK TO LIVE in Live's own button style (Tyler: "harsh edge on the right side"): the bar runs the full width, the button = Live's gold tab */
+/* M2: BACK TO LIVE in Live's own button style ("harsh edge on the right side"): the bar runs the full width, the button = Live's gold tab */
 #gamePanel .gpbar{width:100%;box-sizing:border-box;align-self:stretch;background:var(--bg,#181A22);border-bottom:2px solid #2C303B}
 #gamePanel .gpback{border:0;border-radius:12px;padding:10px 16px;box-shadow:0 3px 0 #c99300;background:#FFC42E;color:#181A22;outline:0;transition:transform .08s,box-shadow .08s}
 #gamePanel .gpback:hover{background:#FFD45C}#gamePanel .gpback:active{transform:translateY(2px);box-shadow:0 1px 0 #c99300}
@@ -747,7 +759,7 @@ body[data-theme=light] .m1chip{background:#E7E9F0;color:#181A22}body[data-theme=
 #start .sline{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px}
 #start .sline .sltxt{flex:1 0 100%;text-align:center}
 #start .fsrow{justify-content:center}
-/* M15: every menu tile the same size (Tyler: "make all the menu buttons the same size") */
+/* M15: every menu tile the same size ("make all the menu buttons the same size") */
 #moreBody .mtiles{grid-template-columns:1fr 1fr;grid-auto-rows:78px}
 #moreBody .mtile{height:100%;box-sizing:border-box;align-content:center;overflow:hidden}
 #moreBody .mtile span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -757,7 +769,7 @@ body[data-theme=light] .m1chip{background:#E7E9F0;color:#181A22}body[data-theme=
 </style>
 </head>
 <body>
-<script>/* v3.41 remote join first: hide the start screen before anything else runs (Tyler 30 Nov: QR landed on the home screen) */
+<script>/* v3.41 remote join first: hide the start screen before anything else runs (30 Nov: QR landed on the home screen) */
 (function(){ try { var s = location.search + "&" + location.hash.replace(/^#/, ""), m = s.match(/[?&#](?:remote|r)(?:=([A-Za-z0-9]*))?(?:&|$)/);
   if (m){ window.RM_JOIN = (m[1] || "").toUpperCase(); document.documentElement.className += " rmjoin"; } } catch(e){} })();
 window.ERRS = []; window.addEventListener("error", function(e){ try { ERRS.push(String(e.message || e) + " @" + (e.lineno || "") + ":" + (e.colno || "")); if (window.reportErr) reportErr(); } catch(_){} });
@@ -778,11 +790,11 @@ window.addEventListener("unhandledrejection", function(e){ try { ERRS.push("prom
 (function(){ var de = document.documentElement, done = false, show = function(){ if (!done){ done = true; de.classList.add("startok"); } };
   try { if (document.fonts && document.fonts.load){ Promise.all(["16px Fred", "16px Lilita", "16px PS2", "700 16px Fredoka"].map(function(f){ return document.fonts.load(f).catch(function(){}); })).then(show, show); } else show(); } catch(e){ show(); }
   setTimeout(show, 900); })();</script>
-<script>/* d46: a start click before the app has loaded is kept (Tyler 3 Dec: the button did nothing for a second) */
+<script>/* d46: a start click before the app has loaded is kept (3 Dec: the button did nothing for a second) */
 (function(){ document.addEventListener("click", function(e){ var b = e.target && e.target.closest && e.target.closest("#startBtn,#startLight"); if (!b || window.__liveReady) return;
   window.__startWant = b.getAttribute("data-th") || "dark"; b.classList.add("waiting"); b.setAttribute("aria-busy", "true"); e.preventDefault(); }, true); })();</script>
 <style>html:not(.startok) #start .box{visibility:hidden}#start .btn.waiting{opacity:.75;animation:stw .6s ease-in-out infinite alternate}@keyframes stw{to{opacity:1}}@media(prefers-reduced-motion:reduce){#start .btn.waiting{animation:none}}</style>
-<script>/* ===== RULE 74 (Tyler 2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
+<script>/* ===== RULE 74 (2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
    whatever code wrote it (static HTML, innerHTML, textContent). Where an icon can't go (option text, title, aria-label,
    placeholder, the tab title), the emoji is simply removed. Music signs (sharp/flat/natural, notes) are notation: kept. */
@@ -1041,7 +1053,7 @@ function cellIds(cfg){ const V = vocab(cfg.ts); return cfg.rhythms.filter(id => 
 /* where a cell may start inside the bar (good beginner notation: no half note across the middle of 4/4) */
 function canStart(ts, len, pos, barLen, any){
   if (pos + len > barLen + 1e-9) return false;
-  if (any && ts === "4/4" && len === 2) return pos === 1;   /* v3.43 (Tyler 30 Nov): a tie inside a 4/4 bar only where engraving needs one: across beat 3 (else it is 8 q 8 / dq 8) */
+  if (any && ts === "4/4" && len === 2) return pos === 1;   /* v3.43 (30 Nov): a tie inside a 4/4 bar only where engraving needs one: across beat 3 (else it is 8 q 8 / dq 8) */
   if (any) return ts === "6/8" ? Math.abs(pos / 1.5 - Math.round(pos / 1.5)) < 1e-9 : Math.abs(pos - Math.round(pos)) < 1e-9;
   if (ts === "6/8") return len === 3 ? pos === 0 : true;
   if (len === 1) return true;
@@ -1050,7 +1062,7 @@ function canStart(ts, len, pos, barLen, any){
   if (len === 2) return ts === "4/4" ? (pos === 0 || pos === 2) : pos === 0 || (ts === "3/4" && pos === 1);
   return false;
 }
-/* v3.43 NOTATION NORMS (Tyler 30 Nov night): (b,c) a tie inside the bar only where engraving needs one (never 8 8~8 8 or q~8 8 when
+/* v3.43 NOTATION NORMS (30 Nov night): (b,c) a tie inside the bar only where engraving needs one (never 8 8~8 8 or q~8 8 when
    8 q 8 / dq 8 says the same without hiding beat 3 of 4/4); (a) rests that follow each other are spelled as few rests as possible on the
    beat grid (4/4: half rests on beats 1/3), and a bar of nothing but rest is ONE whole rest (every metre). Works on a bar's cells. */
 const TIE_FIX = {"q~ 8 8":"dq 8", "8 8~ 8 8":"8 q 8", "8 8~ q":"8 dq", "q~ 8 8r":"dq 8r"};
@@ -1165,7 +1177,7 @@ function genLine(cfg, r, opts = {}){
     return best;
   }
 }
-/* "Lots of rests" (Tyler 30 Nov): any level, about 3-4 notes per two bars. Whole on-beat cells become rests of the same length;
+/* "Lots of rests" (30 Nov): any level, about 3-4 notes per two bars. Whole on-beat cells become rests of the same length;
    never the last note, tied cells, off-beat-starting cells, or the last cell of each figure the level promises (focus / must). */
 function restify(cellBars, cfg, r){
   const six = cfg.ts === "6/8", nAtt = c => tokens(c.t, 0).filter(e => !e.rest && !e.tc).length;
@@ -1196,7 +1208,7 @@ function addMarks(cfg, line, r){
     line.dyn.push({bar:0, d:a});
     if (line.bars.length >= 4){ const b = D.filter(x => x !== a); line.dyn.push({bar:2, d:b[Math.floor(r()*b.length)]}); }
   }
-  /* v3.41 (Tyler 30 Nov): never a new dynamic on a note tied FROM the previous note (no hairpins exist yet): move it to the nearest bar that starts with a fresh note or rest */
+  /* v3.41 (30 Nov): never a new dynamic on a note tied FROM the previous note (no hairpins exist yet): move it to the nearest bar that starts with a fresh note or rest */
   fixTiedDyn(line);
   if (m === "art" || m === "both"){
     const ns = attacks(line); let any = false;
@@ -1385,11 +1397,11 @@ function genSnare(cfg, r){
 
 /* count labels for rule 68 counting row */
 function countLabel(ts, pos){
-  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "&" : String((k / 2) % 6 + 1); } /* 6/8 counted in six: 1 & 2 & 3 & 4 & 5 & 6 & (Tyler 30 Nov 6:48am) */
+  if (ts === "6/8"){ const k = Math.round(pos / .25); if (Math.abs(pos / .25 - k) > 1e-6) return ""; return k % 2 ? "&" : String((k / 2) % 6 + 1); } /* 6/8 counted in six: 1 & 2 & 3 & 4 & 5 & 6 & (30 Nov 6:48am) */
   const b = Math.floor(pos + 1e-6), f = +(pos - b).toFixed(3);
   return f === 0 ? String(b + 1) : f === .5 ? "&" : f === .25 ? "e" : f === .75 ? "a" : f === .333 ? "trip" : f === .667 ? "let" : "";
 }
-const SOLF_MIN = ["do","re","me","fa","sol","le","te"]; /* do-based minor (Tyler 30 Nov) */
+const SOLF_MIN = ["do","re","me","fa","sol","le","te"]; /* do-based minor (30 Nov) */
 function degLabel(n, style, scale){
   const i = ((n - 1) % 7 + 7) % 7;
   if (style === "solfege") return scaleOf(scale).minor ? (scale === "harm" && i === 6 ? "ti" : SOLF_MIN[i]) : SOLF[i];
@@ -1425,24 +1437,26 @@ function harmonizeLines(lines, cfg){
   const all = new Set(lines.flatMap(L => lineNotes(L).map(e => pcOf(e.deg))));
   if (all.size === 1){ /* one repeated note (Note Ladder): cycle the chords that contain it, home chord first and last */
     const pc = [...all][0], has = ["I","V","IV","vi","ii","iii"].filter(n => names.includes(n) && TRIADS[n].includes(pc));
-    const seq = [has[0], has[1] || has[0], has[2] || has[1] || has[0], has[0]], per = Math.max(1, Math.round(T.len / seg)), total = nb * per; let n = 0;
-    /* d43 (Tyler 2 Dec: never jump back to chord I in the last bar): close on I only through V or IV (... IV | I);
+    const sg1 = cfg.ts === "6/8" ? T.len / 2 : seg;   /* d52 K3: 6/8 one-note lines change chord at the dotted quarter (I vi | IV I), never I | I */
+    const seq = [has[0], has[1] || has[0], has[2] || has[1] || has[0], has[0]], per = Math.max(1, Math.round(T.len / sg1)), total = nb * per; let n = 0;
+    /* d43 (2 Dec: never jump back to chord I in the last bar): close on I only through V or IV (... IV | I);
        if the note has no V/IV chord (mi), the last bar keeps the chord it already has */
     const appr = has[0] === "I" ? ["V","IV"].find(c => has.includes(c)) : null, plan = [];
-    for (let k = 0; k < total; k++) plan.push(seq[Math.floor(k / per) % seq.length]);
+    const s68 = [has[0], has.includes("vi") && has[0] !== "vi" ? "vi" : (has[1] || has[0]), has[2] || has[1] || has[0], has[0]];
+    for (let k = 0; k < total; k++) plan.push(cfg.ts === "6/8" ? s68[k % s68.length] : seq[Math.floor(k / per) % seq.length]);   /* d52 K3: 6/8 = a new chord every dotted quarter (I vi | IV I) */
     if (total >= 3 && has[0] === "I"){ if (appr){ plan[total - 2] = appr; plan[total - 1] = "I"; } else plan[total - 1] = plan[total - 2]; }
     else plan[total - 1] = has[0];
-    /* d45 (Tyler 3 Dec: "if Scale Climb ends on mi, a progression that leads to 1 for the last note"): when this one-note line is the
+    /* d45 (3 Dec: "if Scale Climb ends on mi, a progression that leads to 1 for the last note"): when this one-note line is the
        TOP of the Scale Climb ladder (cfg.climbTop, or the page's ladder() in Scale Climb) and the note is mi, the last chord is I
        (mi = its 3rd, the last 2 beats in 4/4 or the last bar) and the one before is iii (mi sol ti: ti -> do). Every chord still holds mi. */
     try { if (pc === 3 && total >= 2 && has.includes("I") && has.includes("iii") && !cfg.noClimbHome){
       let top = cfg.climbTop; if (top === undefined && typeof mode !== "undefined" && mode === "movedo" && typeof ladder === "function"){ const Ld = ladder(); top = Ld[Ld.length - 1]; }
       const ns = lineNotes(lines[0]); if (top !== undefined && ns.length && ns[0].deg === top){ if (total >= 3) plan[total - 2] = "iii"; plan[total - 1] = "I"; } } } catch(_){}
-    for (let b = 0; b < nb; b++) for (let s0 = 0; s0 < T.len - 1e-9; s0 += seg){ push(b, s0, seg, plan[n]); n++; }
+    for (let b = 0; b < nb; b++) for (let s0 = 0; s0 < T.len - 1e-9; s0 += sg1){ push(b, s0, sg1, plan[n]); n++; }
     return out;
   }
   const fits = (name, req) => [...req].every(pc => TRIADS[name].includes(pc));
-  /* d43 (Tyler 2 Dec: "a progression must not jump back to chord I in the last bar"): the closing I is only favoured when the
+  /* d43 (2 Dec: "a progression must not jump back to chord I in the last bar"): the closing I is only favoured when the
      line really ends on do; otherwise the last chord follows the melody, and a sudden I after anything but V or IV is avoided */
   const endDo = lines.every(L => { const ns = lineNotes(L); return ns.length && pcOf(ns[ns.length - 1].deg) === 1; });
   let prev = null;
@@ -1518,7 +1532,7 @@ function kothSet(cfg, n, seed){ const r = mulberry(seed | 0), six = cfg.ts === "
   if (!best) return null;
   return shuf(best.pick.slice()).map(x => { const cells = x.cells.map(c => ({...c})), ev = cellsToEvents(cells); ev.forEach(e => { if (!e.rest) e.deg = 1; }); return {dyn:[], bars:[{cells, ev}]}; }); }
 
-/* ===== Sight-reading melodies by band grade (print pack "With notes", v3.45, Tyler 1 Dec) =====
+/* ===== Sight-reading melodies by band grade (print pack "With notes", v3.45, the director 1 Dec) =====
    The rhythm comes from the level (genLine); this file only chooses the pitches, as scale degrees (core convention:
    1 = do, 0 = ti below, -2 = sol below, 8 = do above) plus e.alt (+1 raised / -1 lowered) for chromatic notes.
    Every family page reads the SAME melody (band unison) in its own transposition (core writtenKey) and in the octave
@@ -1725,7 +1739,7 @@ const LEVELS=[
 /* tiers shown in the level menu */
 const TIERS = [[0,"ROOKIE"],[5,"PRO"],[10,"EXPERT"],[15,"MASTER"],[19,"FINAL BOSS"]];
 function tierOf(i){ let t = TIERS[0][1]; TIERS.forEach(([k, n]) => { if (i >= k) t = n; }); return t; }
-/* v3.40 (30 Nov, Tyler's class feedback): FOUR tiers per level, replacing A Learn / B Mix / C Boss.
+/* v3.40 (30 Nov, the director's class feedback): FOUR tiers per level, replacing A Learn / B Mix / C Boss.
    A Learn        = the new figure + one old one, slower, 2 bars, small range (unchanged)
    B Intermediate = the new figure MIXED with earlier/basic figures (half notes, rests, ...) so it sounds different from Learn
    C Hard         = everything so far (this level + earlier figures in the same metre), 4 bars, faster, markings from level 5
@@ -1745,7 +1759,7 @@ function intermRhythms(L, i){
   const six = L.ts === "6/8", basic = six ? ["dq","q8","dqr"] : ["q","qr","h"];
   const own = L.focus ? [...new Set([L.focus, ...L.rhythms])] : L.rhythms.slice();
   /* bring in the simple "contrast" figures + the two most recent earlier figures, so it never sounds like Learn */
-  /* v3.41 (Tyler 30 Nov: "B shouldn't be quite as difficult, e.g. 9A→9B felt big"): fewer of this level's other figures (2 not 4) and ONE earlier figure (not 2); focusW raised below */
+  /* v3.41 (30 Nov: "B shouldn't be quite as difficult, e.g. 9A→9B felt big"): fewer of this level's other figures (2 not 4) and ONE earlier figure (not 2); focusW raised below */
   const extra = [...basic, ...earlierFigs(i).slice(-1)].filter(id => figFits(id, L.ts));
   const r = [...new Set([...own.slice(0, L.focus ? 2 : 3), ...extra])].filter(id => figFits(id, L.ts));
   if (r.length < 5){ const e = six ? "e3" : "e"; if (!r.includes(e) && figFits(e, L.ts)) r.push(e); }   /* enough variety for Which Line cards */
@@ -1799,7 +1813,7 @@ function noiseBuf(){ if (NB) return NB; const c = ac(), n = c.sampleRate, b = c.
 function v_noise(t, d, v, type = "highpass", f = 6000){ if (mixOff("drums")) return; if (BKG.on) v *= BKG.vol; const c = ac(), s = track(c.createBufferSource()); s.buffer = noiseBuf(); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; const g = c.createGain();
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(fl).connect(g).connect(bus()); s.start(t, Math.random() * .5); s.stop(t + d + .02); }
 const v_hat = (t, open, v = .16) => v_noise(t, open ? .18 : .045, v, "highpass", 7000);
-/* snare (v3.50, Tyler 1 Dec: "snares ON, not off"; no pitched body that clashes with the chords): stick crack + wire sizzle + a NOISE thump (no oscillator, no steady pitch) */
+/* snare (v3.50, the director 1 Dec: "snares ON, not off"; no pitched body that clashes with the chords): stick crack + wire sizzle + a NOISE thump (no oscillator, no steady pitch) */
 const v_snare = (t, v = .35) => { v_noise(t, .012, v * .9, "bandpass", 4000); v_noise(t, .17, v * .85, "highpass", 2200); v_noise(t, .06, v * .9, "lowpass", 380); };
 const v_clap = (t, v = .3) => { [0, .011, .022].forEach(o => v_noise(t + o, .05, v, "bandpass", 1500)); v_noise(t + .03, .14, v * .6, "bandpass", 1300); };
 function v_samp(id, t, m, d, v){ if (mixOff("chord")) return; if (BKG.on) v *= BKG.vol; const c = ac(), b = AU.buf[id]; if (!b) return; const s = track(c.createBufferSource()); s.buffer = b;
@@ -1807,7 +1821,7 @@ function v_samp(id, t, m, d, v){ if (mixOff("chord")) return; if (BKG.on) v *= B
   const g = c.createGain(); g.gain.setValueAtTime(v, t); const end = t + Math.max(.08, d); g.gain.setValueAtTime(v, end - .03); g.gain.exponentialRampToValueAtTime(.0001, end + .05);
   s.connect(g).connect(bus()); s.start(t); s.stop(end + .07); }
 const v_tuba = (t, m, d, v = .55) => v_samp("tuba", t, m, d, v);
-/* d48 8-BIT BRASS (Tyler 1 Dec ratings: "arcade sounds way more real... can we do 8bit brass?", "I don't like the fake brass sounds"):
+/* d48 8-BIT BRASS (1 Dec ratings: "arcade sounds way more real... can we do 8bit brass?", "I don't like the fake brass sounds"):
    a pulse-wave chip voice with a brassy "blat" (filter opens fast, settles) and a tiny pitch scoop. Replaces the sampled brass stabs in the music styles. */
 function v_chipbrass(t, m, d, v){ if (mixOff("chord")) return; if (BKG.on) v *= BKG.vol; const c = ac(), f = mf(m); d = Math.max(.07, d);
   [[1, "square", 1], [1.004, "square", .55]].forEach(([det, type, a]) => { const o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(); o.type = type;
@@ -1882,7 +1896,7 @@ const BACKING = {
   march:    {n:"Beat: March (snare)", kind:"beat"},
   hiphop:   {n:"Beat: Hip-hop", kind:"beat"},
   chipbeat: {n:"Beat: 8-bit arcade", kind:"beat"},
-  band_arcade: {n:"Music: Band Arcade", kind:"music", hidden:true},   /* d48: DROPPED (Tyler 1 Dec: "too simple... fake brass"); old saves play Disco */
+  band_arcade: {n:"Music: Band Arcade", kind:"music", hidden:true},   /* d48: DROPPED (1 Dec: "too simple... fake brass"); old saves play Disco */
   chip_pop:    {n:"Music: Chip Pop", kind:"music"},
   retro_quest: {n:"Music: Retro Quest", kind:"music"},
   drumline:    {n:"Music: Drumline", kind:"music"},
@@ -1894,7 +1908,7 @@ const BACKING = {
   woodland:    {n:"Music: Woodland folk", kind:"music"}
 };
 /* one bar of backing. sub = seconds per eighth (simple) or per eighth (6/8); chords: [{start,len,chord}] for this bar */
-/* d48 DISCO CHORD VARIETY (Tyler 1 Dec: "vary the chord progression randomly to keep it interesting if it's just rhythm exercises"):
+/* d48 DISCO CHORD VARIETY (1 Dec: "vary the chord progression randomly to keep it interesting if it's just rhythm exercises"):
    on a one-note line (every rhythm level), Disco picks a fresh random order of the chords that hold that note, each time the line plays.
    Kept rules: first chord = the home chord; never the same chord twice in a row; the d43 ending (... V or IV | I) when the home chord is I. */
 function discoVary(chords, lines, rnd = Math.random){ try {
@@ -1927,7 +1941,7 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
         else if (T.n === 3){ if (down) v_kick(t, .72); else v_snare(t, .15); }
         else if (k % 2 === 0) v_kick(t, down ? .75 : .5); else v_snare(t, .22);
         if (down || startsHere(pos)){ v_pad(t, voic, hold); v_tuba(t, root, Math.min(hold * .95, 2.3), .4); } break;
-      /* v3.40 PLAY-ALONG PASS (Tyler 30 Nov: "need a lot of work", hard to play along with). Every style now:
+      /* v3.40 PLAY-ALONG PASS (30 Nov: "need a lot of work", hard to play along with). Every style now:
          (1) a clear DOWNBEAT (kick or bass drum on beat 1, loudest hit of the bar), (2) something on EVERY beat (steady pulse),
          (3) no subdivision busier than the line (BKG.calm = the line has no notes shorter than a beat → hats/arps on the beat only),
          (4) no syncopated kicks or bar-end fills inside the music (the only pickup is leadIn, before the band comes in). */
@@ -1960,7 +1974,7 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
       case "lofi": if (down || (!compound && k === 2) || (compound && k === 1)) voic.forEach(m => v_rhodes(t, m, Math.min(beatS * 1.9, hold), .045));
         v_kick(t, down ? .5 : .32, 110, 50, .2); if (back || (compound && k === 1)) v_noise(t, .1, .06, "bandpass", 1800);
         v_tone(t, root, beatS * .9, "sine", .25, 700); break;
-      case "disco": if (compound){ /* d48 DISCO IN 6/8 (Tyler: "We should make compound too"): kick on both dotted-quarter beats, open hat on the 3rd eighth,
+      case "disco": if (compound){ /* d48 DISCO IN 6/8 ("We should make compound too"): kick on both dotted-quarter beats, open hat on the 3rd eighth,
           clap on beat 2, octave bass on the three eighths (root - octave - root), chord stab on beat 1 */
           v_kick(t, down ? .75 : .6); if (!down) v_clap(t, .17); v_hat(t + 2 * e8, true, BKG.calm ? .05 : .075); if (!BKG.calm) v_hat(t + e8, false, .045);
           [0, 12, 0].forEach((o, j) => { if (j && BKG.calm) return; v_tone(t + j * e8, root + o, Math.min(e8 * .85, untilS(sj(j)) * .95), "square", j ? .04 : .06, 1400); });
@@ -1968,7 +1982,7 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
         v_kick(t, down ? .75 : .55); v_hat(t + e8, true, BKG.calm ? .05 : .08); v_tone(t, root + (compound ? 0 : (k % 2 ? 12 : 0)), beatS * .45, "square", .06, 1400);
         if (!BKG.calm) v_tone(t + e8, root + 12, e8 * .8, "square", .035, 1400); if (back) v_clap(t, .18);
         if (down || startsHere(pos)) voic.forEach(m => v_tone(t, m + 12, Math.min(hold * .9, beatS * 1.5), "sawtooth", .012, 2600)); break;
-      /* v3.46 STORY MUSIC (Tyler 1 Dec: bring back the sounds from last week's video music). Accompaniment only: chord tones, no tune of its own.
+      /* v3.46 STORY MUSIC (1 Dec: bring back the sounds from last week's video music). Accompaniment only: chord tones, no tune of its own.
          sj(j) = quarter position of sub-step j in this beat; every pitched note stops before the chord changes. */
       case "mission": { /* alien / Mission Control: low glowing drone (root + fifth, slow vibrato), glassy chord arp, Morse blips on the beat, light kick on 1 */
         if (down || startsHere(pos)){ v_glow(t, root + 12, hold * .97, .1); v_glow(t, root + 12 + f5, hold * .97, .06); }
@@ -1976,7 +1990,7 @@ function backingBar0(style, t0, barS, chords, key, b, nbars){
         const blip = chordMidis(ch, key, 86)[0], dah = down || (compound && k === 1);                          /* Morse: DAH on the strong beats, dit on the rest */
         v_tone(t, blip, Math.min(dah ? beatS * .4 : .07, hold * .95), "sine", dah ? .05 : .04);
         if (!BKG.calm && back) v_tone(t + e8, blip, Math.min(.06, untilS(sj(1)) * .9), "sine", .025);
-        if (!BKG.tune) for (let j = 0; j < sub; j++){ const cj = chordAt(sj(j)), ar = chordMidis(cj, key, 74); v_tone(t + j * e8, ar[(k * sub + j) % 3], Math.min(e8 * .9, untilS(sj(j)) * .95), "triangle", j ? .018 : .026, 3200); }   /* d48: no arpeggio under a tune (Tyler: "it's clashing") */
+        if (!BKG.tune) for (let j = 0; j < sub; j++){ const cj = chordAt(sj(j)), ar = chordMidis(cj, key, 74); v_tone(t + j * e8, ar[(k * sub + j) % 3], Math.min(e8 * .9, untilS(sj(j)) * .95), "triangle", j ? .018 : .026, 3200); }   /* d48: no arpeggio under a tune ("it's clashing") */
         break; }
       case "tavern": { /* adventure / tavern: bodhran on every beat (the dotted quarters in 6/8), plucked fiddle oom-pa-pa, a low drone fifth */
         v_bodhran(t, down ? .72 : (T.n === 4 && k === 2) ? .5 : .4);
@@ -2137,7 +2151,7 @@ const DEFAULTS = {lv:0, ...base, ...SUBS[0], view:"Bb", view2:"none", labels:"nu
   guide:"band", guideTurns:false, click:true, palette:"cream", faces:"rests", snare:false, ccKind:"mix", rounds:5,
   path:"shift", scale:"major", marks:"none", metSound:"wood", subdiv:"beat", backing:"beatchord", musicVol:80, splits:["family","highlow","rows","sides","bday","names","chairs","three"], hows:["play","clap","buzz","count","solo"], autoHow:true, answer:"hands"};
 DEFAULTS.view = "perc"; DEFAULTS.labels = "numbers"; DEFAULTS.noteMode = "ladder";
-Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PNO","GTR","BASS","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true, climbMusic:"disco"});   /* d48: Arcade dropped (Tyler 1 Dec) */
+Object.assign(DEFAULTS, {playStyle:"together", hilite:true, countStyle:"full", newNoteCue:true, insts:["FL","OB","BSN","CL","BCL","A SAX","T SAX","B SAX","TPT","HN","TBN","EUPH","TUBA","MLT","PNO","GTR","BASS","PERC"], rounds:0, autoHow:false, guideGo:false, climbGap:1, climbNew:false, splitPick:"random", repeats:1, speedUp:0, memory:false, volClick:80, volGuide:80, cleared:[], theme:"dark", per:"auto", rail:true, showNotes:true, drummer:false, helpSeen:false, fsStart:true, climbMusic:"disco"});   /* d48: Arcade dropped (1 Dec) */
 DEFAULTS.faces = "off";
 let cfg = {...DEFAULTS};
 try { const s = JSON.parse(localStorage.getItem("bandcade-live-v4") || "null"); if (s && typeof s === "object") cfg = {...DEFAULTS, ...s}; } catch(_){}
@@ -2146,7 +2160,7 @@ if (cfg.c68v !== 2){ cfg.c68 = "six"; cfg.c68v = 2; }
 if (cfg.faces === "all") cfg.faces = "rests";
 /* v3.40: levels have 4 tiers (Learn / Intermediate / Hard / Expert). Same lv numbers, but the B + C settings changed, so a saved level re-reads its settings every load */
 if (!cfg.custom && SUBS[cfg.lv]){ const S = SUBS[cfg.lv]; Object.assign(cfg, {id:S.id, stage:S.stage, tier:S.tier, level:S.level, rhythms:S.rhythms.slice(), tierRests:S.tierRests, focusW:S.focusW, bars:S.bars, must:S.must, focus:S.focus}); }
-if (!cfg.bc40){ if (!cfg.backing || cfg.backing === "none") cfg.backing = "beatchord"; cfg.bc40 = true; }   /* v3.40: Beat + chord is the new default backing (Tyler 30 Nov); switch it off in Sound */
+if (!cfg.bc40){ if (!cfg.backing || cfg.backing === "none") cfg.backing = "beatchord"; cfg.bc40 = true; }   /* v3.40: Beat + chord is the new default backing (30 Nov); switch it off in Sound */
 function save(){ try { localStorage.setItem("bandcade-live-v4", JSON.stringify(cfg)); } catch(_){} }
 
 const SPLITS = {
@@ -2181,7 +2195,7 @@ let bandScore = 0, teams = [{name:"Team 1", score:0},{name:"Team 2", score:0}], 
 let state = {};      /* per-mode game state */
 let howNow = null;
 
-const REST_NAME = "More rests", REST_SUB = "Fewer notes, more rests: the band has to count, not copy (3–4 notes in two bars)";   /* v3.45 (Tyler 1 Dec): was "Lots of rests"; cfg.restMode stays "lots" */
+const REST_NAME = "More rests", REST_SUB = "Fewer notes, more rests: the band has to count, not copy (3–4 notes in two bars)";   /* v3.45 (1 Dec): was "Lots of rests"; cfg.restMode stays "lots" */
 /* ---------- notation (SVG, Bravura) ---------- */
 const SP = 20, GL = {gClef:"", fClef:"", perc:"", black:"", half:"", whole:"", flat:"", sharp:"",
   rw:"", rh:"", rq:"", r8:"", r16:"", f8u:"\uE240", f8d:"\uE241", f16u:"\uE242", f16d:"\uE243", dot:"\uE1E7", nat:"\uE261",
@@ -2222,7 +2236,7 @@ function renderMusic(staves, o = {}){
     return {arr, cum, nat: padL + cum[cum.length - 1] + padR, acc0: acc.has(0) ? 1.3*SP : 0};
   });
   BL.forEach(x => x.nat += x.acc0);
-  /* Tyler: every bar the same width (also across the Which Line cards via o.natMin) */
+  /* the director: every bar the same width (also across the Which Line cards via o.natMin) */
   if (o.equal !== false){ const m = Math.max(o.natMin || 0, ...BL.map(x => x.nat)); BL.forEach(x => { const inner = x.cum[x.cum.length - 1], tgt = inner + (m - x.nat); if (inner > 0) x.cum = x.cum.map(c => c * tgt / inner); x.nat = m; }); renderMusic.lastNat = m; }
   const natSum = (b0, b1) => BL.slice(b0, b1).reduce((a, x) => a + x.nat, 0);
   /* pick bars-per-line so the music is as big as possible on this screen */
@@ -2233,7 +2247,7 @@ function renderMusic(staves, o = {}){
     let best = -1; const cand = [];
     opts.forEach(pp => { let mx = 0; for (let b = 0; b < nb; b += pp) mx = Math.max(mx, natSum(b, Math.min(nb, b + pp)) * (Math.min(nb, b + pp) - b < pp ? pp / (Math.min(nb, b + pp) - b) : 1)); const W0 = 70 + 3.4*SP + sig0*1.05*SP + 3.0*SP + mx, H0 = Math.ceil(nb / pp) * (staves.reduce((a, st) => a + stH0(st), 0) + .8*SP);
       const sc = Math.min(cw / W0, ch / H0); cand.push([pp, sc]); if (sc > best + 1e-6){ best = sc; per = pp; } });
-    /* Tyler's rule: as many bars per line as fit while a staff space stays readable from the back (>= 14 px); never 1 bar a line unless 2 would be too small */
+    /* the director's rule: as many bars per line as fit while a staff space stays readable from the back (>= 14 px); never 1 bar a line unless 2 would be too small */
     const ok = cand.filter(([pp, sc]) => sc * SP >= 14).sort((a, b) => b[0] - a[0]); if (ok.length) per = ok[0][0];
   }
   const nsys = Math.ceil(nb / per);
@@ -2406,7 +2420,7 @@ const QN = () => cfg.ts === "6/8" ? "♩." : "♩";
 /* Daily Challenge line: identical on the projector (Live) and on every phone (Practice) for a level + date */
 function dayKeyLocal(d = new Date()){ return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
 function hashStr(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
-/* v3.41: ONE Daily line for everyone (Tyler 7:11pm 30 Nov): the day picks the level. Weekdays cycle levels 1-10 Intermediate; weekends = that level's Hard ("weekend boss"). Live's 📅 Today's Daily shows the same line. */
+/* v3.41: ONE Daily line for everyone (7:11pm 30 Nov): the day picks the level. Weekdays cycle levels 1-10 Intermediate; weekends = that level's Hard ("weekend boss"). Live's 📅 Today's Daily shows the same line. */
 function dailyLv(day){ const d = day || dayKeyLocal(), ms = Date.parse(d + "T12:00:00Z"), n = Math.floor(ms / 864e5), dow = new Date(ms).getUTCDay(); return subIdx(((n % 10) + 10) % 10, dow === 0 || dow === 6 ? 2 : 1); }
 function dailyLine(lv, day){ const S = SUBS[lv] || SUBS[0]; return genLine({...base, ...S, bars: Math.min(S.bars, 2), marks:"none", scale:"major", focusW: undefined}, mulberry(hashStr(`daily|${day || dayKeyLocal()}|${lv}`))); }
 
@@ -2423,7 +2437,7 @@ function auLimiter(c, src){ try {
     AU.meter = c.createAnalyser(); AU.meter.fftSize = 2048; sh.connect(AU.meter); AU.lim = {sh}; }
   catch(e){ src.connect(c.destination); } }
 function ac(){ if (!AU.ctx){ AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); AU.master = AU.ctx.createGain(); AU.master.gain.value = .9; auLimiter(AU.ctx, AU.master); } if (AU.ctx.state === "suspended" && !(typeof WU !== "undefined" && WU.paused)) AU.ctx.resume(); return AU.ctx; }
-/* v3.41 phone sound (Tyler 30 Nov: no audio on his phone): iPhone plays web audio even with the silent switch on when the session is "playback";
+/* v3.41 phone sound (30 Nov: no audio on his phone): iPhone plays web audio even with the silent switch on when the session is "playback";
    every tap/key resumes the context and plays a silent buffer (mobile unlock); if sound is still blocked after a tap, a big pill says so. */
 try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(_){}
 function auUnlock(){ try { const c = ac(); if (!auUnlock.done){ const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); auUnlock.done = true; }
@@ -2465,10 +2479,10 @@ function clickAt(t, strong){ const c = ac(), o = c.createOscillator(), g = c.cre
 const mf = m => 440 * Math.pow(2, (m - 69) / 12);
 function concertTonic(){ const k = parseKey(cfg.key); return 12*5 + LSEMI[k.l] + k.a - (LSEMI[k.l] + k.a > 4 ? 12 : 0); } /* tonic near middle C..E */
 
-/* v3.45 end fanfares (Tyler 1 Dec: "a few different fanfares... I like the current one"): Classic stays the default; 4 ORIGINAL extras, all built on the
+/* v3.45 end fanfares (1 Dec: "a few different fanfares... I like the current one"): Classic stays the default; 4 ORIGINAL extras, all built on the
    app's concert tonic (T0) from plain chord tones, so they sit in the key of the music. Director picks one (or Rotate) in Sound > GAME SOUNDS. */
 const FAN_STYLES = [["classic","Classic"],["brass","Brass call"],["chip","Chiptune level clear"],["drum","Drumline"],["march","Victory march"]];
-/* d51 (run M, M16, Tyler 6 Dec: "Drumline more bass drum and tenor drum, cool quads, sounds like a real marching band or drumline feature"):
+/* d51 (run M, M16, the director 6 Dec: "Drumline more bass drum and tenor drum, cool quads, sounds like a real marching band or drumline feature"):
    a one-bar original cadence at 150 (16ths): SNARE line (real snare sample, accents + a diddle), FIVE TUNED BASS DRUMS (the bass drum sample
    re-pitched + a sine body: unisons on the big beats, a split run down the line and back up), QUADS (four tuned tenors + a spock:
    sweeps and crossovers), then a unison hit + cymbal crash. Drums only (no brass), so it reads as a drumline feature. */
@@ -2511,7 +2525,7 @@ const FANS = {
     [0,4,7,12].forEach(m => tone(h2, mf(T0 + m), 1.35, "square", .06)); tone(h2, mf(T0 - 12), 1.35, "triangle", .27); kick(h2, .55); noise(h2, .6, .15, 5000);
     [24,28,31,36].forEach((m, i) => tone(h2 + .1 + i*.05, mf(T0 + m), .06, "square", .035)); },
   drum: (t, T0) => DRUMLINE(t, T0),   /* d51 (run M, M16): rebuilt, see DRUMLINE */
-  /* march (d51, Tyler 6 Dec: "a little too fast and long"): slower (beat .34 s, was .24) and shorter (4 beats + the held chord, was 6 + 2.4):
+  /* march (d51, the director 6 Dec: "a little too fast and long"): slower (beat .34 s, was .24) and shorter (4 beats + the held chord, was 6 + 2.4):
      oom-pah bass, snare on every beat with a pickup, dotted melody over I | I V | I. Same original melody shape, ends on the tonic MAJOR chord. */
   march: (t, T0) => { const bt = .34, mel = [[4,0,.75],[7,.75,.25],[12,1,.75],[11,1.75,.25],[14,2,1],[12,3,1.6]],
       bass = [[0,0],[7,1],[-5,2],[0,3]];
@@ -2523,8 +2537,8 @@ const FANS = {
 };
 
 
-/* d50 (row 105/150, Tyler's f1 "Sound Lab fanfares into Live = yes"): Brass Fanfare, Big-Band Shout and Boss Defeated from the Sound Lab,
-   played on the 8-bit brass (Tyler 1 Dec: "can we do 8bit brass?"). Same notes as the Sound Lab; every one ends on the tonic MAJOR chord. */
+/* d50 (row 105/150, the director's f1 "Sound Lab fanfares into Live = yes"): Brass Fanfare, Big-Band Shout and Boss Defeated from the Sound Lab,
+   played on the 8-bit brass (1 Dec: "can we do 8bit brass?"). Same notes as the Sound Lab; every one ends on the tonic MAJOR chord. */
 (function(){
   const pc = m => ((m % 12) + 12) % 12, tonicIn = (k, lo) => lo + pc(k - lo);
   const Q = {M:[0, 4, 7], m:[0, 3, 7], "7":[0, 4, 7, 10], m7:[0, 3, 7, 10]}, tonesOf = c => Q[c.q].map(x => pc(c.r + x));
@@ -2579,10 +2593,10 @@ const FANS = {
 })();
 
 /* arcade cues */
-const JINGLE_GAIN = .75;   /* F7 (Tyler 1 Dec): fanfares/jingles 25% quieter (-2.5 dB) */
+const JINGLE_GAIN = .75;   /* F7 (1 Dec): fanfares/jingles 25% quieter (-2.5 dB) */
 function jingle(kind, tonic, style){ if (cfg.sfx === false) return; const c = ac(), keep = AU.master, bus = c.createGain(); bus.gain.value = JINGLE_GAIN; bus.connect(keep);
   AU.master = bus; try { return jingle0(kind, tonic, style); } finally { AU.master = keep; } }
-function jingle0(kind, tonic, style){ if (cfg.sfx === false) return;   /* "Game sounds" off (Tyler 30 Nov): no arcade jingles, dings, buzzes or fanfares */
+function jingle0(kind, tonic, style){ if (cfg.sfx === false) return;   /* "Game sounds" off (30 Nov): no arcade jingles, dings, buzzes or fanfares */
   const c = ac(), t = c.currentTime + .06, T0 = tonic ?? (concertTonic() + 12), q = .1;
   if ((kind === "win" || kind === "finale") && style && FANS[style]) return FANS[style](t, T0);
   const I = [0,4,7], IV = [5,9,12], V = [7,11,14];
@@ -2685,7 +2699,7 @@ const REMIND = ["Big beautiful sound!", "Breathe together before you play.", "Ey
 /* director reminders: shown in the GET READY gaps, when a new line comes up, and (rest position) when the band stops. Toggle each, add your own. */
 const DEF_REM = ["Play with your best sound", "Sit up tall, feet flat", "Big breath in together", "Eyes on the music", "Count the rests!", "Listen across the band", "Instruments up: ready position", "Lock in with the click", "Match the person next to you", "Same sound, just faster", "Breathe before you play", "Play it like you mean it!"];
 function remList(){ const off = cfg.remOff || [], l = DEF_REM.filter((_, i) => !off.includes(i)).concat(cfg.remCustom || []); return l.length ? l : ["Best sound!"]; }
-function remCue(){ if (cfg.remChange === false) return; splash("📣 " + pick(remList()), "", 2600); }
+function remCue(){ if (cfg.remChange === false) return; splash(pick(remList()), "", 2600);   /* d52 M1: no megaphone icon (it drew as a stray block on the left of the red reminder) */ }
 /* phone remote state (filled in further down); busy()/setMsg()/draw() ping it */
 /* test mode: what to fix when the band goes again (each reason has its own tips) */
 const FIX = {
@@ -2800,7 +2814,7 @@ function fitMusic(){ const w = $("musicWrap"); if (!w) return 500; const top = w
   const avail = Math.max(window.innerHeight < 480 ? 96 : window.innerHeight < 820 || window.innerWidth < 700 ? 140 : 220, window.innerHeight - top - ctl - 8);   /* d49 rule 76: short screens let the music box shrink instead of scrolling */ document.documentElement.style.setProperty("--mh", avail + "px"); return avail; }
 const ROUNDS_TXT = () => cfg.rounds ? `/${cfg.rounds}` : "";
 const SPLIT_WHO = {family:["FL · OB · CL · SAX · BSN","TPT · HN · TBN · EUPH · TUBA · PERC · PNO · GTR · BASS"], highlow:["FL · OB · CL · A SAX · TPT · MLT · PNO · GTR","B CL · BSN · T SAX · B SAX · HN · TBN · EUPH · TUBA · BASS · PERC"], three:["FL · OB · CL · SAX · BSN","TPT · HN · TBN · EUPH · TUBA","PERC · PNO · GTR · BASS"]};
-/* Split parts (Tyler 30 Nov): a level-up from one line, for rhythmic independence (not a competition).
+/* Split parts (30 Nov): a level-up from one line, for rhythmic independence (not a competition).
    "perc" (default when the band has percussion): winds + brass on Part A, percussion on its OWN snare part. "ab": two teams on Rhythm A + Rhythm B. */
 function splitKind(){ return cfg.splitKind === "ab" || cfg.splitKind === "perc" ? cfg.splitKind : ((cfg.insts || []).includes("PERC") ? "perc" : "ab"); }
 function teamWho(i){ const w = SPLIT_WHO[state.splitId || splitId]; return w && w[i] ? w[i] : ""; }
@@ -2827,7 +2841,7 @@ function musicPanel(){
   const sel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
   const deg = n => `${degLabel(n, "solfege", cfg.scale)} (${n})`;
   return `<h3>Notes + counting</h3>
-   <h4>RESTS</h4><label class="mm"><input type="checkbox" id="mRests" ${cfg.restMode === "lots" ? "checked" : ""}> <b>${esc(REST_NAME)}</b> · ${esc(REST_SUB)}. Any level.</label>
+   <h4>RESTS</h4><p class="mm"><b>${esc(REST_NAME)}</b> · ${esc(REST_SUB)}. Use the MORE RESTS switch next to the level picker.</p>
    <h4>NOTES THE BAND PLAYS</h4>${sel("mNm", [["ladder","Climb: a new note each round"],["fixed","Always do"],["random","A random note each line"],["pick","I choose the note (menu on the screen)"],["clap","No notes: clap / count"]], cfg.noteMode)}
    <div class="prow" id="mNoteOpts1" ${cfg.noteMode === "clap" ? "hidden" : ""}>From ${sel("mLo", [1,2,3].map(n => [n, deg(n)]), cfg.lo)} to ${sel("mHi", [3,4,5,6,8].map(n => [n, deg(n)]), cfg.hi)}</div>
    <div class="prow">${sel("mKey", ["Bb","Eb","F","Ab","C"].map(k => [k, "Concert " + keyLabel(k)]), cfg.key)}${sel("mSc", Object.keys(SCALES).map(k => [k, SCALES[k].label]), cfg.scale)}</div>
@@ -2866,7 +2880,7 @@ function bindPanels(){
     if (id === "snare" || id === "claves"){ [0,1,2].forEach(i => playSample(id, c.currentTime + .1 + i * .4, 0, .3, .8)); return; }
     const oc = pickOctave(k, [1, 5], SBASE[id] ?? 60, null, pat); [1,3,5].forEach((d, i) => playSample(id, c.currentTime + .1 + i * .45, degPitch(k, d, oc, pat).midi, .4, .7)); }); };
   $("pvBack").onclick = () => { stopAll(); ac(); loadSamples().then(backingPreview); };
-  ch("mNm", t => { cfg.noteMode = t.value; /* v3.50 (Tyler 1 Dec): clap = no note choices on show */ ["mNoteOpts1", "mNoteOpts2"].forEach(id => { const e = $(id); if (e) e.hidden = t.value === "clap"; }); }); ch("mLo", t => { cfg.lo = +t.value; cfg.hi = Math.max(cfg.hi, cfg.lo + 2); cfg.custom = true; }); ch("mHi", t => { cfg.hi = Math.max(+t.value, cfg.lo + 2); cfg.custom = true; });
+  ch("mNm", t => { cfg.noteMode = t.value; /* v3.50 (1 Dec): clap = no note choices on show */ ["mNoteOpts1", "mNoteOpts2"].forEach(id => { const e = $(id); if (e) e.hidden = t.value === "clap"; }); }); ch("mLo", t => { cfg.lo = +t.value; cfg.hi = Math.max(cfg.hi, cfg.lo + 2); cfg.custom = true; }); ch("mHi", t => { cfg.hi = Math.max(+t.value, cfg.lo + 2); cfg.custom = true; });
   ch("mKey", t => cfg.key = t.value); ch("mSc", t => cfg.scale = t.value); ch("mHold", t => cfg.holdNew = t.checked);
   ch("mCnt", t => { cfg.counts = t.value !== "off"; if (t.value !== "off") cfg.countStyle = t.value; }); ch("mLab", t => cfg.labels = t.value);
   ch("mPer", t => cfg.per = t.value === "auto" ? "auto" : +t.value); ch("mRounds", t => cfg.rounds = +t.value); ch("mGap", t => cfg.climbGap = +t.value); ch("mNew", t => cfg.climbNew = t.checked); ch("mCm", t => cfg.climbMusic = t.value);
@@ -2892,7 +2906,7 @@ function tuneChords(){ return scaleOf(cfg.scale).minor ? CHORDS_MIN : CHORDS_MAJ
 function tunePat(name){ return scaleOf(cfg.scale).minor && CHORDS_RAISED[name] ? SCALES.harm.pat : scaleOf(cfg.scale).pat; }
 function tuneScale(name){ return scaleOf(cfg.scale).minor && CHORDS_RAISED[name] ? "harm" : cfg.scale; }
 let CHORDS = CHORDS_MAJ;
-/* "Your band" (cfg.insts) filters every family table: tune, chords, warm-up (Tyler 30 Nov) */
+/* "Your band" (cfg.insts) filters every family table: tune, chords, warm-up (30 Nov) */
 function famsHave(){ const have = new Set(cfg.insts || []); const rows = FAMS.map(([v, who]) => [v, who.split(" · ").filter(c => have.has(c) || (c === "BAR TC" && have.has("EUPH"))).join(" · ")]).filter(r => r[1]); return rows.length ? rows : FAMS; }
 const FAMS = [["C","FL · OB · MLT · PNO · GTR"],["Bb","CL · BCL · TPT · T SAX · BAR TC"],["Eb","A SAX · B SAX"],["F","HN"],["bass","TBN · EUPH · BSN · TUBA · BASS"]];
 function nl(s){ const m = String(s).match(/^([A-G])(.*)$/); return m ? `<span class="nl">${m[1]}<i>${m[2]}</i></span>` : s; }
@@ -2932,7 +2946,7 @@ function tuneDraw(){
 }
 function concertName(deg, key){ return noteName("C", deg, key || cfg.key); }
 /* everyone holds one note: the note sounds through the 1-bar count-in (so they hear it), then the count keeps going while the band holds it for 8 beats; drums get a pattern */
-/* guided hold (30 Nov, Tyler): LISTEN (the note sounds on its own) → count-in (click; the note keeps sounding) → HOLD n beats with the click, counting DOWN → "INSTRUMENTS DOWN".
+/* guided hold (30 Nov, the director): LISTEN (the note sounds on its own) → count-in (click; the note keeps sounding) → HOLD n beats with the click, counting DOWN → "INSTRUMENTS DOWN".
    o: {midis, name, beats, listen (bars of listening first), vol, ciLabel, splash:[big, small], onEnd}. Used by 🎵 Hold-the-note and the warm-up tuning note + chords. */
 function holdFlow(o){ stopAll(); busy(true); const c = ac(), q = 60 / cfg.bpm, T = TS[cfg.ts], barS = T.len * (cfg.ts === "6/8" ? 60 / (cfg.bpm * 1.5) : q), el = $("count");
   const beats = o.beats || 8, lb = o.listen || 0, t0 = c.currentTime + .3, tc = t0 + lb * barS, st = tc + barS, dur = beats * q, nm = o.name;
@@ -3025,7 +3039,7 @@ function bindCtl(){
   on("holdNote", () => playNoteTogether(roundDeg()));
   /* together */
   const snT = s => state.snare ? [{line:state.snare, tag:"sn", inst:"snare", sound:s}] : [];
-  on("tdaily", () => { const dl = dailyLv(); /* fix 1 Dec (Tyler): use the Daily level's OWN settings (time signature etc.), else a 4/4 line was drawn under the 2/4 picked before */ cfg = {...cfg, ...SUBS[dl], lv:dl, custom:false}; save(); fillLevels(); state.line = dailyLine(dl); state.awaiting = false; if (cfg.snare) state.snare = snareFor(state.line); draw(); setMsg(`TODAY'S DAILY · ${SUBS[dl].id} ${SUBS[dl].stage}`, "Same line your students get in Practice > Daily Challenge today. Play it here, then beat it at home!"); });
+  on("tdaily", () => { const dl = dailyLv(); /* fix 1 Dec (): use the Daily level's OWN settings (time signature etc.), else a 4/4 line was drawn under the 2/4 picked before */ cfg = {...cfg, ...SUBS[dl], lv:dl, custom:false}; save(); fillLevels(); state.line = dailyLine(dl); state.awaiting = false; if (cfg.snare) state.snare = snareFor(state.line); draw(); setMsg(`TODAY'S DAILY · ${SUBS[dl].id} ${SUBS[dl].stage}`, "Same line your students get in Practice > Daily Challenge today. Play it here, then beat it at home!"); });
   on("tlisten", () => { setMsg("LISTEN", "Count along, then everyone plays."); perform(mainParts(state.line, null, true).concat(snT(true)), {onEnd: draw}); });
   on("tgo", () => { setMsg("EVERYONE: GO!", howNow ? howNow.sub : pick(remList())); perform(mainParts(state.line, null, cfg.guideTurns).concat(snT(cfg.guideTurns)), goOpts({onEnd: () => { state.awaiting = true; draw(); setMsg(cfg.judge === "test" ? "GOT IT, OR AGAIN?" : "HOW DID THE BAND DO?", cfg.judge === "test" ? "Got it moves on. Again: pick what to fix and the screen gives the band a tip." : "Judge it: rhythm, notes, together."); }})); });
   const nextTogether = () => { state.round++; state.awaiting = false; state.tries = 0; state.tip = ""; remCue(); state.rdeg = newRdeg(); state.line = genLine(cfg, RNG); if (cfg.snare) state.snare = snareFor(state.line); if (cfg.autoHow) spinHow(true); draw(); if (cfg.holdNew && isRhythm() && noteOn() && cfg.noteMode === "ladder") setTimeout(() => playNoteTogether(roundDeg()), 500); };
@@ -3122,7 +3136,7 @@ function climbAll(opt = {}){
     onEnd: () => { if (opt.auto){ state.step = 0; draw(); jingle("point"); return opt.onDone && opt.onDone(); } logClass("climb", {n}); const k = concertTonicKey(cfg.key, cfg.scale); endJingle("finale", 12*5 + LSEMI[k.l] + k.a); $("win").hidden = false; $("winName").textContent = "TOP OF THE LADDER!"; $("winSub").textContent = `${n} notes · ${cfg.custom ? "Custom" : subName(cfg.lv)}`; $("winReview").hidden = false; state.step = 0; draw(); }});
 }
 
-/* ===== d43 Scale Climb (Tyler 1 + 2 Dec) =====
+/* ===== d43 Scale Climb (1 + 2 Dec) =====
    SET-UP CUE: no held note. In the get-ready bar the guide plays the NEW note on the beats (in time, over the music),
    leaving the last beat free to breathe, then the band plays the line on it.
    WARM-UP VIEW: the warm-up Short's look on the projector: a scale ladder that fills in note by note (concert name +
@@ -3136,7 +3150,7 @@ function cviewUpd(){ let v = $("cview"); const on = mode === "movedo" && !!cfg.c
   document.body.classList.toggle("climbview", on);
   if (!on){ if (v) v.hidden = true; return; }
   if (!v){ v = document.createElement("div"); v.id = "cview"; v.className = "cview"; const mw = $("musicWrap"); mw.parentNode.insertBefore(v, mw); }
-  /* d45 (Tyler 3 Dec): no climbing boxes (they mean nothing to players on other notes). One big note card: solfege (the same
+  /* d45 (3 Dec): no climbing boxes (they mean nothing to players on other notes). One big note card: solfege (the same
      for every instrument) + the concert name; when the note changes the card slides UP to the next note. */
   const L = ladder(), cur = (state.step || 0) % L.length, n = L.length, d = L[cur], nxt = L[cur + 1];
   const face = dd => `<b>${esc(degLabel(dd, "solfege", cfg.scale))}</b><span>concert ${accH(concertName(dd))}</span>`;
@@ -3197,7 +3211,7 @@ function renderTeams(){
   const top = Math.max(0, ...teams.map(t => t.score)), st = $("strip");
   st.hidden = !(mode === "battle" || (mode === "duet" && splitKind() === "ab") || (mode === "copycat" && (cfg.answer === "buzz" || BZ.room)));
   if (st.hidden) return;
-  if (mode === "duet"){ /* Split parts is not a competition: team names only, no scores (Tyler 30 Nov) */
+  if (mode === "duet"){ /* Split parts is not a competition: team names only, no scores (30 Nov) */
     st.innerHTML = teams.slice(0, 2).map((t, i) => `<span class="chip" style="background:${TEAMC[i % 4]}">${"AB"[state.swap ? 1 - i : i]}: ${esc(t.name)}</span>`).join("") + `<button class="ibtn sm" id="stripSpin" title="Spin a new split">🎲 Spin</button><button class="ibtn sm" id="stripSet" title="Choose how to split">⚙ Teams</button><span class="split">${esc(splitName)}</span>`; return; }
   st.innerHTML = teams.map((t, i) => `<span class="chip${top > 0 && t.score === top ? " lead" : ""}${mode === "battle" && state.turn % teams.length === i ? " turn" : ""}" style="background:${TEAMC[i % 4]}">${mode === "copycat" ? `[${i + 1}] ` : ""}${esc(t.name)} <b>${t.score}</b><button data-sm="${i}" aria-label="take a point from ${esc(t.name)}">−</button><button data-sp="${i}" aria-label="add a point to ${esc(t.name)}">+</button></span>`).join("") +
     (BZ.room ? `<button class="ibtn sm bzc" id="stripBz" title="Phones join with this code at playbandcade.github.io/practice">📱 CODE ${esc(BZ.code)} · ${bzCount().n}</button>` : "") + `<button class="ibtn sm" id="stripSpin" title="Spin a new split">🎲 Spin</button><button class="ibtn sm" id="stripSet" title="Choose how to split, rounds">⚙ Teams</button><button class="ibtn sm" id="stripReset" title="Scores to 0">Reset</button><span class="split">${esc(splitName)}</span>`;
@@ -3524,7 +3538,7 @@ async function runWarmup(len, blocks){
 
 /* ---------- printable sight-reading pack ---------- */
 /* PRINT / PDF (v3.22): options dialog -> printable sheet (browser Print -> Save as PDF). Grade band + teacher notes on the sheet, one page per family with the written range used, answer key with counting
-   v3.45 (Tyler 1 Dec): two modes. "Rhythm only" (default) = one-line percussion staff everyone can read (clap / count / play on one note).
+   v3.45 (1 Dec): two modes. "Rhythm only" (default) = one-line percussion staff everyone can read (clap / count / play on one note).
    "With notes" = sight-reading melodies by band grade ½-5 (sight.js) over the level's rhythm, one page per family in its own transposition,
    written notes kept inside each family's grade range. Ink-light Bandcade print style (outline logo, thin gold rules that print light grey,
    no filled blocks) + a QR to Bandcade Practice at this level. */
@@ -3766,12 +3780,11 @@ fillLevels(); applyDisplay();
 let rzT = 0; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (!isBusy && !RM.phone) draw(); }, 200); });
 newGame();
 
-/* v3.22 SIMPLE MENU (preview for Tyler): games + Sound + Notes + level stay up top; everything else lives behind ☰ More */
-const MORE_TILES = [["THIS LESSON", [["wuBtn","▶","Warm-up autopilot","Runs 5, 10 or 15 minutes for you"],["clsBtn","👥","Classes","Codes, progress, leaderboard"]]],
-  ["LOOK", [["disp","🎨","Look","Theme, colors, music size, your band"]]],   /* d50 row 156: Look has its own place */
-  ["SET UP", [["gear","⚙","Level builder","Rhythms, time signature, bars, range"],["oldBattle","⚔","Team Battle (older game)","Teams take turns; Boss Raid replaced it on the menu"],["kothTab","🏆","King of the Hill (older game)","Call + echo seats; Boss Raid replaced it on the menu"]]],
-  ["SHARE", [["prBtn","🖨","Print / PDF","Sight-reading sheets with notes + answer key"],["fbBtn","💬","Feedback","Tell the maker what to fix"]]],
-  ["HELP", [["emailBtn","🎁","Free teacher pack","Printable rhythm sheets + quick-start"],["helpBtn","?","How to run it","Keys and quick start"],["fs","⛶","Full screen","Best on a projector (F)"]]]];
+/* v3.22 SIMPLE MENU (preview for the director): games + Sound + Notes + level stay up top; everything else lives behind ☰ More */
+const MORE_TILES = [["THIS LESSON", [["wuBtn","▶","Warm-up autopilot","Runs 5, 10 or 15 minutes for you"],["clsBtn","👥","Classes","Codes, progress, leaderboard"]]],   /* d52 J3: calmer menu, 4 groups, one-line descriptions, older games last */
+  ["SET UP", [["disp","🎨","Look","Theme, colors, music size"],["gear","⚙","Level builder","Make your own level"]]],
+  ["SHARE + HELP", [["prBtn","🖨","Print / PDF","Sheets + answer key"],["helpBtn","?","How to run it","Keys and quick start"],["emailBtn","🎁","Free teacher pack","Printable sheets"],["fbBtn","💬","Feedback","Tell us what to fix"],["fs","⛶","Full screen","Best on a projector (F)"]]],
+  ["OLDER GAMES", [["oldBattle","⚔","Team Battle","Boss Raid replaced it"],["kothTab","🏆","King of the Hill","Boss Raid replaced it"]]]];
 function openMore(){ const d = $("moreDlg"); if (!d) return;
   $("moreBody").innerHTML = MORE_TILES.map(([h, ts]) => `<h3>${h}</h3><div class="mtiles">${ts.map(([id, ic, n, sub]) => `<button type="button" class="mtile" data-mt="${id}"><i>${ic}</i><b>${n}</b><span>${sub}</span></button>`).join("")}</div>`).join("");
   $("moreBody").querySelectorAll("[data-mt]").forEach(b => b.onclick = () => { d.close(); const t = $(b.dataset.mt); if (t) t.click(); });
@@ -3823,7 +3836,7 @@ function bzPanel(){
 }
 (function(){ const b = $("bzBtn"); if (b) b.onclick = bzPanel; bzChip(); })();
 
-/* v3.40 (Tyler 30 Nov): Music only STAYS ON. ☰ Menu brings the menus up over the music; after a choice they slide away again by themselves.
+/* v3.40 (30 Nov): Music only STAYS ON. ☰ Menu brings the menus up over the music; after a choice they slide away again by themselves.
    Turn Music only off in 🎨 Look (or the "Normal view" button in the peek bar). */
 const PEEK = {armed:false, t:0};
 function peek(on){ document.body.classList.toggle("menupeek", !!on); PEEK.armed = false; clearTimeout(PEEK.t); const z = $("zoomX"); if (z) z.innerHTML = on ? "✕ Back to music only" : "☰ Menu"; const nv = $("zoomN"); if (nv) nv.hidden = !on; }
@@ -3880,13 +3893,13 @@ function rmBtns(){ const out = [], keys = new Set(); if (window.BRL && BRL.open 
   ctl.querySelectorAll("button").forEach(b => { if (b.hidden || b.closest("[hidden]") || !b.offsetParent && b.id !== "stop") return;
     const k = b.id ? "#" + b.id : b.dataset.tj != null ? `[data-tj="${b.dataset.tj}"]` : b.dataset.j != null ? `[data-j="${b.dataset.j}"]` : b.dataset.tg ? `[data-tg="${b.dataset.tg}"]` : b.dataset.tr ? `[data-tr="${b.dataset.tr}"]` : null;
     if (!k) return; keys.add(k); out.push({k, t: b.textContent.replace(/\s+/g, " ").trim().slice(0, 40), d: b.disabled, p: b.classList.contains("good") || (b.classList.contains("btn") && !b.classList.contains("alt") && !b.classList.contains("stop")), g: !!b.closest(".judge"), fix: !!b.dataset.tr}); });
-  /* end screen (fanfare) + warm-up bar buttons go to the phone too (Tyler 30 Nov) */
+  /* end screen (fanfare) + warm-up bar buttons go to the phone too (30 Nov) */
   [["win", "w"], ["wubar", "wu"]].forEach(([box, f]) => { const el = $(box); if (!el || el.hidden) return; el.querySelectorAll("button[id]").forEach(b => { if (b.hidden) return; const k = "#" + b.id; keys.add(k); out.push({k, t: b.textContent.replace(/\s+/g, " ").trim().slice(0, 40), d: b.disabled, p: !b.classList.contains("alt") && !b.classList.contains("stop"), [f]: true}); }); });
   if (typeof kRmBtns === "function") kRmBtns(out, keys);   /* 👑 King of the Hill: OUT etc. */
   RM.keys = keys; return out; }
 function rmEl(k){ if (window.BRL && BRL.open){ const el = BRL.q(k); if (el) return el; } for (const id of ["ctl", "win", "wubar", "koth"]){ const box = $(id); if (!box || (id !== "ctl" && box.hidden)) continue; const el = box.querySelector(k); if (el) return el; } return null; }
 function newRhythm(){ const g = $("tnew") || $("newline") || $("ccnext") || $("duetnew") || $("mdnew"); if (g && !g.disabled) g.click(); }
-/* v3.40 (Tyler 30 Nov: "ALL" of them): the phone also sets level + tier, tempo, backing music, Music only, Count the rests, counting and the note */
+/* v3.40 (30 Nov: "ALL" of them): the phone also sets level + tier, tempo, backing music, Music only, Count the rests, counting and the note */
 const RM_NOTE = [["ladder","Climb: new note each round"],["fixed","Always do"],["random","Random note each line"],["clap","No notes: clap / count"]];
 function rmCfg(){ return {bpm: cfg.bpm, backing: cfg.backing || "none", styles: Object.keys(BACKING).filter(k => !BACKING[k].hidden).map(k => [k, k === "none" ? "Off (just the click)" : BACKING[k].n]), zoom: cfg.zoom || "fit", rests: cfg.restMode === "lots", counts: !!cfg.counts, note: cfg.noteMode, notes: RM_NOTE,
   lv: cfg.custom ? -1 : cfg.lv, level: cfg.custom ? -1 : levelOf(cfg.lv), tier: cfg.custom ? -1 : tierIdx(cfg.lv), levels: LEVELS.map((L, i) => `${i + 1}. ${L.n}`), tiers: TIER_NAMES, click: cfg.click !== false, mix: cfg.mix || {}, fan: cfg.fanStyle || "classic", fans: FAN_STYLES.concat([["rotate","🔀 Rotate"]])}; }
@@ -3920,7 +3933,7 @@ function rmOnMsg(ev, p){
   else if (ev === "lv"){ const sel = $("lvlSel"); if (!sel || isBusy) return; const cur = cfg.custom ? -1 : SUB_ORDER.indexOf(cfg.lv), j = Math.max(0, Math.min(SUB_ORDER.length - 1, cur + (p.d > 0 ? 1 : -1))); if (j !== cur){ sel.value = String(SUB_ORDER[j]); sel.dispatchEvent(new Event("change")); } }
   else if (ev === "new"){ if (!isBusy) newRhythm(); }
   else if (ev === "set") rmSet(p);
-  else if (ev === "remind"){ const l = remList(), t = typeof p.i === "number" && l[p.i] ? l[p.i] : pick(l); splash("📣 " + t, "", 3500); }
+  else if (ev === "remind"){ const l = remList(), t = typeof p.i === "number" && l[p.i] ? l[p.i] : pick(l); splash(t, "", 3500); }
   else if (ev === "rest"){ splash("REST POSITION", "Instruments down. Eyes up here.", 3000); }
   else if (ev === "ready"){ splash("READY POSITION", "Instruments up. Breathe in together.", 3000); }
   rmPing(); }
@@ -4003,7 +4016,7 @@ function rmPhone(code0){
 
 
 /* level picker: a panel that always opens DOWN from the level box (the native list opened upward / tiny when a late level like 20C was picked) */
-/* v3.45 (Tyler 1 Dec: "have images of the note lengths rather than text"): each level row in the picker shows the NEW figure(s) that level teaches, engraved with Bravura on a one-line (rhythm) staff.
+/* v3.45 (1 Dec: "have images of the note lengths rather than text"): each level row in the picker shows the NEW figure(s) that level teaches, engraved with Bravura on a one-line (rhythm) staff.
    Figure spec: [ {ts:"3/4"} | {bar:1} | [tokens of ONE beat group] | {tup:1, n:[tokens]} ]; tokens q h w dh dq 8 16 d8 t (triplet 8th) tq (triplet quarter), +"r" = rest, +"~" = tied to the next note.
    Notes in one beat group that are 8ths/16ths are beamed (secondary beam + stubs like the main renderer); a lone 8th gets a flag; stems up; dots sit in the space above the line; ties curve below. */
 const LFIG = [
@@ -4050,8 +4063,8 @@ function lvlPick(){
   pop = document.createElement("div"); pop.id = "lvlPop"; pop.className = "lvlpop";
   const cur = cfg.custom ? -1 : cfg.lv;
   const tr = n => { const t = TIERS.findIndex(x => x[1] === n), a = TIERS[t][0] + 1, z = t + 1 < TIERS.length ? TIERS[t + 1][0] : LEVELS.length; return a === z ? `LEVEL ${a}` : `LEVELS ${a}-${z}`; };
-  pop.innerHTML = `<p class="lphint">Work down the list: each level adds the new rhythm shown. Every level has 4 steps: <b>A</b> Learn → <b>B</b> Intermediate → <b>C</b> Hard → <b>D</b> Expert. ${esc(REST_NAME)}: the switch next to the level picker (or at the bottom here).</p>` + LEVELS.map((L, i) => `${!i || tierOf(i) !== tierOf(i - 1) ? `<h4>${tierOf(i)} <i>· ${tr(tierOf(i))}</i></h4>` : ""}<div class="lprow"><div class="lpname">${figSVG(LFIG[i], `Level ${i + 1}, ${L.n}: ${LFIG_SAY[i]}`)}<span><b>${i + 1}.</b> ${esc(L.n)}</span></div>${[0,1,2,3].map(j => { const k = subIdx(i, j), S = SUBS[k]; return `<button type="button" data-lv="${k}" class="${k === cur ? "on" : ""}" title="${esc(S.id + " " + S.stage)}">${S.id}${cleared(k) ? " ✓" : ""}<small>${esc(S.stage)}</small></button>`; }).join("")}</div>`).join("") + `<div class="lprow lpown"><div class="lpname"><span>Your own level</span></div><button type="button" data-lv="custom" class="${cur < 0 ? "on" : ""}">⚙ Builder</button></div>`
-    + `<h4>MODE <i>· ANY LEVEL</i></h4><label class="lprest"><input type="checkbox" id="lpRests" ${cfg.restMode === "lots" ? "checked" : ""}><span><b>${esc(REST_NAME)}</b><em>${esc(REST_SUB)}</em></span></label>`;
+  pop.innerHTML = `<p class="lphint">Work down the list: each level adds the new rhythm shown. Every level has 4 steps: <b>A</b> Learn → <b>B</b> Intermediate → <b>C</b> Hard → <b>D</b> Expert. ${esc(REST_NAME)}: the switch next to the level picker.</p>` + LEVELS.map((L, i) => `${!i || tierOf(i) !== tierOf(i - 1) ? `<h4>${tierOf(i)} <i>· ${tr(tierOf(i))}</i></h4>` : ""}<div class="lprow"><div class="lpname">${figSVG(LFIG[i], `Level ${i + 1}, ${L.n}: ${LFIG_SAY[i]}`)}<span><b>${i + 1}.</b> ${esc(L.n)}</span></div>${[0,1,2,3].map(j => { const k = subIdx(i, j), S = SUBS[k]; return `<button type="button" data-lv="${k}" class="${k === cur ? "on" : ""}" title="${esc(S.id + " " + S.stage)}">${S.id}${cleared(k) ? " ✓" : ""}<small>${esc(S.stage)}</small></button>`; }).join("")}</div>`).join("") + `<div class="lprow lpown"><div class="lpname"><span>Your own level</span></div><button type="button" data-lv="custom" class="${cur < 0 ? "on" : ""}">⚙ Builder</button></div>`
+    ;   /* d52 J2: one MORE RESTS switch only (beside the level picker) */
   document.body.appendChild(pop);
   const r = sel.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(780, vw - 16);
   pop.style.width = w + "px"; pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + "px"; pop.style.top = (r.bottom + 6) + "px"; pop.style.maxHeight = (window.innerHeight - r.bottom - 16) + "px";
@@ -4059,7 +4072,7 @@ function lvlPick(){
   if (vw >= 900){ for (const n of [1, 2, 3]){ const w2 = Math.min(vw - 16, n === 1 ? 780 : 640 * n); pop.style.width = w2 + "px"; pop.style.columnCount = n > 1 ? n : ""; pop.classList.toggle("lpcols", n > 1); pop.style.left = Math.max(8, Math.min(r.left, vw - w2 - 8)) + "px"; if (pop.scrollHeight <= pop.clientHeight + 1 && pop.scrollWidth <= pop.clientWidth + 1) break; } }
   const on = pop.querySelector(".on"); if (on && pop.scrollHeight > pop.clientHeight + 1) on.scrollIntoView({block:"center"});
   pop.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { pop.remove(); sel.value = b.dataset.lv; sel.dispatchEvent(new Event("change")); });
-  $("lpRests").onchange = e => { setRests(e.target.checked); };
+  { const lr = $("lpRests"); if (lr) lr.onchange = e => { setRests(e.target.checked); }; }
   setTimeout(() => document.addEventListener("pointerdown", function off(e){ if (!pop.contains(e.target) && e.target !== sel){ pop.remove(); } document.removeEventListener("pointerdown", off, true); }, true), 0);
 }
 (function(){ const sel = $("lvlSel"); if (!sel || RM.phone) return; sel.addEventListener("mousedown", e => { if (e.button === 0){ e.preventDefault(); lvlPick(); } }); })();
@@ -4096,13 +4109,13 @@ function hdrSync(){ const i = $("hBpm"); if (i && document.activeElement !== i) 
 })();
 function closeSetup(){ const box = $("setupBox"), cands = [...box.querySelectorAll("button")].filter(b => /^(✓ )?(Done|Close|Cancel|Save|Save \+ close)\b/i.test(b.textContent.trim()));
   const b = cands.pop(); if (b) b.click(); if (!$("setup").hidden) $("setup").hidden = true; }
-/* MENU LAYOUTS (?menu=classic | simple | lesson | groups). Tyler picks one by card; the rest stay as Look options. */
+/* MENU LAYOUTS (?menu=classic | simple | lesson | groups). the director picks one by card; the rest stay as Look options. */
 const MENU_GROUPS = {
   music: ["🎵 MUSIC + SOUND", [["sndPop","🔊","Sound","Backing music, click, volumes"],["musPop","🎼","Notes + counting","Which note, counting, rests, rounds"]]],
   look: ["🎨 LOOK", [["disp","🎨","Look","Theme, colors, music size, your band"]]],   /* d50 row 156: Look has its own place */
   class: ["👥 CLASS + PHONES", [["wuBtn","▶","Warm-up autopilot","Runs 5, 10 or 15 minutes for you"],["clsBtn","👥","Classes","Codes, progress, leaderboard"],["rmBtn","📲","Phone remote","Run this screen from your phone"],["bzBtn","🔔","Buzzers","Students buzz in on their phones"]]],
   tools: ["🛠 TOOLS", [["gear","🧩","Level builder","Make your own level"],["prBtn","🖨","Print / PDF","Sheets + answer key"],["fs","⛶","Full screen","Best on a projector (F)"],["helpBtn","?","How to run it","Keys and quick start"],["fbBtn","💬","Feedback","Tell the maker what to fix"],["emailBtn","🎁","Free teacher pack","Printable rhythm sheets + quick-start"]]],
-  older: ["OLDER GAMES", [["oldBattle","⚔","Team Battle","Teams take turns (Boss Raid replaced it on the menu)"],["kothTab","🏆","King of the Hill","Call + echo seats (Boss Raid replaced it on the menu)"]]]};
+  older: ["OLDER GAMES", [["oldBattle","⚔","Team Battle","Boss Raid replaced it"],["kothTab","🏆","King of the Hill","Boss Raid replaced it"]]]};
 function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const ph = gs.includes("phone"); gs = gs.filter(g => g !== "phone"); const G = gs.map(g => MENU_GROUPS[g]);
   $("moreBody").innerHTML = (ph ? phoneMenuHTML() : "") + G.map(([h, ts]) => `<h3>${h}</h3><div class="mtiles">${ts.map(([id, ic, n, sub]) => `<button type="button" class="mtile" data-mt="${id}"><i>${ic}</i><b>${n}</b><span>${sub}</span></button>`).join("")}</div>`).join("");
   $("moreBody").querySelectorAll("[data-mt]").forEach(b => b.onclick = () => { d.close(); const t = $(b.dataset.mt); if (!t) return; if (t.tagName === "DETAILS"){ document.querySelectorAll("details.hpop").forEach(x => x.open = false); setTimeout(() => { t.open = true; t.classList.add("float"); }, 30); } else t.click(); });
@@ -4116,7 +4129,7 @@ function openGroup(gs){ const d = $("moreDlg"); if (!d) return; const ph = gs.in
 })();
 
 
-/* ===== d43 PHONES (Tyler cards 2 Dec) =====
+/* ===== d43 PHONES (cards 2 Dec) =====
    Landscape phone: ONE thin header row: logo + game tabs + MENU (level, tempo and the rest live in MENU).
    Portrait phone: logo + MENU at the top and one big PLAY at the bottom; game tabs, level and tempo live in MENU.
    Projector / laptop: unchanged. */
@@ -4141,7 +4154,7 @@ function phoneMenuBind(d){ const box = $("phLT"), lp = document.querySelector(".
 /* v3.44: teacher pack links follow the page (beta → /beta/teachers/) */
 (function(){ try { if (/^\/beta\//.test(location.pathname)) document.querySelectorAll('[data-use="teacher_pack"]').forEach(a => a.href = "/beta/teachers/"); } catch(_){} })();
 
-/* ===== 👑 KING OF THE HILL (run 9, 1 Dec; Tyler's circle game, band-room version) =====
+/* ===== 👑 KING OF THE HILL (run 9, 1 Dec; the director's circle game, band-room version) =====
    Seats (sections / rows / teams) on a ladder, #1 = KING. Every SEAT owns a one-bar card (all similar, all different by ear, from the CURRENT LEVEL).
    One clock, the groove never stops: CALL bar (a team plays someone else's card, shown with no label) → ECHO bar (the owner plays it back) →
    that team CALLS the next in the very next bar. OUT (Enter / tap a seat / phone): that team drops to the last seat, everyone below moves up
@@ -4275,7 +4288,7 @@ function kOutSeat(s, src){ if (!KO.run || KO.paused || !(s >= 0 && s < KO.N)) re
   kReplanNext();
   setMsg("KING OF THE HILL", `OUT: ${KO.names[team]} · KING: ${KO.names[KO.kingTeam]}`); }
 
-/* ===== d43 (overnight run A, 3 Dec): KotH level + difficulty INSIDE the game (Tyler, asked twice) =====
+/* ===== d43 (overnight run A, 3 Dec): KotH level + difficulty INSIDE the game (asked twice) =====
    The director taps the LEVEL chip (or presses L) mid-game: pick level 1-20 + Learn / Intermediate / Hard / Expert.
    Every seat gets a new card, the seat ladder, KING, reign and best reign stay exactly as they were, the tempo stays
    the director's (rule 73), and the very next bar is a RE-DEAL bar so every team can find its new card. */
@@ -4332,7 +4345,7 @@ function kRmBtns(out, keys){ if (!KO.open) return; const add = (k, t, o = {}) =>
 /* v3.46: privacy links are relative (../privacy/ → /privacy/ or /beta/privacy/); opened from a file, they go to the live site */
 (function(){ try { if (!/^https?:/.test(location.protocol)) document.querySelectorAll("a[data-privacy]").forEach(a => a.href = SITE + "/privacy/"); } catch(_){} })();
 </script>
-<script>/* v3.42 ANONYMOUS USAGE COUNTS (Tyler 30 Nov: "see how much the site is used").
+<script>/* v3.42 ANONYMOUS USAGE COUNTS (30 Nov: "see how much the site is used").
    Sends ONLY: event name, game id, level number, device class (phone/tablet/desktop/projector), page (live/practice), path (beta/live), app version.
    Never: nickname, class code, free text, user agent, ids, cookies. The server keeps daily COUNTERS, not visits.
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
@@ -4426,10 +4439,10 @@ const USE = (() => {
 </script>
 
 <script>
-/* ===== d45: STAFF DEFENDER on Bandcade Live (Tyler 3 Dec): a smart-board game, one student at a time ===== */
+/* ===== d45: STAFF DEFENDER on Bandcade Live (3 Dec): a smart-board game, one student at a time ===== */
 (function(){
   const nav = document.querySelector("header.hud nav"); if (!nav) return;
-  const ICON = '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM1 1h1v1h-1zM14 1h1v1h-1zM1 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1z"/></svg>';   /* d46: staff + whole note (Tyler: old one unclear, blocky) */
+  const ICON = '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM1 1h1v1h-1zM14 1h1v1h-1zM1 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1z"/></svg>';   /* d46: staff + whole note (old one unclear, blocky) */
   const b = document.createElement("button"); b.type = "button"; b.id = "sdTab"; b.dataset.m = "sdboard"; b.title = "Staff Defender: name the notes (best on an interactive whiteboard)"; b.setAttribute("aria-label", "Staff Defender, smart board game");
   b.innerHTML = `<i class="sdi">${ICON}</i><span class="nlong">STAFF DEFENDER</span><span class="nshort">STAFF DEFENDER</span>`; nav.appendChild(b);
   const d = document.createElement("dialog"); d.id = "sdDlg"; d.setAttribute("aria-labelledby", "sdT");
@@ -4451,7 +4464,7 @@ const USE = (() => {
   /* King of the Hill: the phone remote presses these (hidden) buttons; same path as the in-game level picker */
   const step = d => { try { const p = SUB_ORDER.indexOf(cfg.lv), n = SUB_ORDER[p + d]; if (p >= 0 && n !== undefined) { kSetLevel(n); try { rmPing(); } catch(_){} } } catch(e){ console.warn(e); } };
   document.addEventListener("click", e => { const t = e.target && e.target.id; if (t === "kLvDn") step(-1); else if (t === "kLvUp") step(1); });   /* the KotH panel is built when it opens */
-  /* DROP-OUT tab (Tyler 1 Dec notes built into the Drop-Out page) */
+  /* DROP-OUT tab (1 Dec notes built into the Drop-Out page) */
   const nav = document.querySelector("header.hud nav"); if (!nav || document.getElementById("doTab")) return;
   const g = ["..xxxxxxxxxxxx..", "................", "x.x.x.....x.x.x.", "x.x.x.....x.x.x.", "x.x.x.....x.x.x.", "x.x.x.....x.x.x.", "x.x.x.....x.x.x.", "................", "..xxxxxxxxxxxx.."];
   const d = g.map((r, y) => [...r].map((c, x) => c === "x" ? `M${x} ${y}h1v1h-1z` : "").join("")).join("");
@@ -4465,7 +4478,7 @@ const USE = (() => {
 (function(){ document.querySelectorAll("#sndPop,#musPop").forEach(d => d.addEventListener("toggle", () => { if (!d.open) return; const b = d.querySelector(".popbox"); if (!b) return; b.style.left = ""; b.style.right = "";
   requestAnimationFrame(() => { const r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth; let s = 0; if (r.left < 8) s = 8 - r.left; else if (r.right > vw - 8) s = (vw - 8) - r.right;
     if (s){ const dr = d.getBoundingClientRect(); b.style.right = "auto"; b.style.left = Math.round(r.left + s - dr.left) + "px"; } }); })); })();
-</script><script>/* ===== d49 BOSS RAID INSIDE LIVE (Tyler 4 Dec 5:56pm: "can it be in game or needs to be separate page? You lose full page."; OPEN LOOPS rows 126-129) =====
+</script><script>/* ===== d49 BOSS RAID INSIDE LIVE (4 Dec 5:56pm: "can it be in game or needs to be separate page? You lose full page."; OPEN LOOPS rows 126-129) =====
    The Boss Raid page code (kit + Glitch B art + rules) runs inside Live in a sealed panel. /live/boss-raid/ stays online unchanged as the rollback.
    Source pieces: br_kit.js (page d49 kit, ctx -> Live's AudioContext), br_glb.js, br_live_game.js, br_live_shell.js; assemble.py joins them. */
 (function(){ "use strict";
@@ -4496,7 +4509,7 @@ function check(str, ts = "4/4"){ const ev = parse(str, ts); return Math.abs(tota
 /* attack signature (what you HEAR): onset times of notes that are not tie continuations */
 function sig(str, ts = "4/4"){ return parse(str, ts).filter(e => !e.rest && !e.tc).map(e => +e.start.toFixed(3)).join(","); }
 
-/* counting: 4/4 "1 e & a"; 6/8 counted in six: eighths 1-6, 16ths "&" (Tyler 30 Nov) */
+/* counting: 4/4 "1 e & a"; 6/8 counted in six: eighths 1-6, 16ths "&" (30 Nov) */
 function countLabel(pos, ts = "4/4"){
   if (ts === "6/8"){ const e = pos / 0.5, n = Math.floor(e + EPS), f = e - n; return Math.abs(f) < EPS ? String(n + 1) : "&"; }
   const b = Math.floor(pos + EPS), f = pos - b;
@@ -4599,7 +4612,7 @@ function svg(bars, opt = {}){
       });
     });
     /* counts */
-    if (opt.counts && ts === "6/8"){   /* run M (Tyler 6 Dec): 6/8 shows all six eighths, 1 (2) (3) 4 (5) 6: a number where a note starts, greyed (n) where none does; 16ths = & */
+    if (opt.counts && ts === "6/8"){   /* run M (6 Dec): 6/8 shows all six eighths, 1 (2) (3) 4 (5) 6: a number where a note starts, greyed (n) where none does; 16ths = & */
       const rc = opt.restCountColor || 'rgba(127,127,127,.85)', att = ev.filter(e => !e.rest && !e.tc);
       for (let k = 0; k < 6; k++){ const p = k * 0.5, hit = att.some(e => Math.abs(e.start - p) < EPS), x = x0 + p * qW + 0.59;
         s += `<text x="${x}" y="4.3" font-family="Fred, Fredoka, sans-serif" font-size="1.9" font-weight="600" text-anchor="middle" fill="${hit ? (opt.countColor || ink) : rc}">${hit ? k + 1 : "(" + (k + 1) + ")"}</text>`; }
@@ -4671,7 +4684,7 @@ const PROG68 = [[0, [0, 4, 7]], [7, [7, 11, 14]], [5, [5, 9, 12]], [7, [7, 11, 1
 function grooveBar(t0, barIdx, ts, qS, style = "arcade", root = 46, dest){
   const T = TS[ts], prog = ts === "6/8" ? PROG68 : PROG, [r, ch] = prog[barIdx % prog.length];
   const lenS = T.len * qS;
-  if (style === "disco" && ts !== "6/8"){   /* d50 br2 (Tyler 5 Dec: swap Arcade for Disco): four on the floor, octave bass, open hat + chord stab on every &, clap 2 + 4 */
+  if (style === "disco" && ts !== "6/8"){   /* d50 br2 (5 Dec: swap Arcade for Disco): four on the floor, octave bass, open hat + chord stab on every &, clap 2 + 4 */
     for (let b = 0; b < T.n; b++){ const tb = t0 + b * qS, iv = (b % 2 === 0) ? 0 : 7;
       kick(tb, .6, 140, 44, .2, dest); if (b % 2 === 1) clap(tb, .26, dest); hat(tb, false, .07, dest); hat(tb + qS / 2, true, .09, dest);
       bass(tb, root + r, qS * .42, .3, dest); bass(tb + qS / 2, root + r + 12, qS * .38, .24, dest);
@@ -4689,7 +4702,7 @@ function grooveBar(t0, barIdx, ts, qS, style = "arcade", root = 46, dest){
     for (let u = 0; u < n8; u++) hat(t0 + u * e, false, (u % 2 ? .035 : .055) * grow, dest);
     if (b8 === 0) noise(t0, 1.2, .08, "highpass", 5000, dest);
     return; }
-  if (style === "dark" || style === "rise"){   /* run M (Tyler 6 Dec: "more boss like ... the 6/8 one is way too chill/fun"): original minor grooves, each with a real 6/8 version */
+  if (style === "dark" || style === "rise"){   /* run M (6 Dec: "more boss like ... the 6/8 one is way too chill/fun"): original minor grooves, each with a real 6/8 version */
     const six = ts === "6/8", e8 = qS / 2, n8 = Math.round(lenS / e8), b4 = barIdx % 4, bq = six ? 3 * e8 : qS, nb = six ? 2 : T.n;
     if (style === "dark"){   /* DARK DRIVE: i - bVI - iv - V over a pounding eighth-note bass; snare on the backbeat; a fifth -> flat-six warning call on top */
       const DK = [[0, [0, 3, 7]], [8, [8, 12, 15]], [5, [5, 8, 12]], [7, [7, 11, 14]]], [dr, dc] = DK[b4];
@@ -4758,9 +4771,9 @@ G.BCA = {kill, ctx, unlock, tone, noise, kick, hat, snare, clap, wood, cowbell, 
 const GLB = {"4": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACTElEQVR42u1ZTUsCQRh+FKGrH6Ag6KlLeAg8iISn6hCE1SFEf0AIXbws/oo91CXw0NmQLiWCh+okIXvrIF08ubBgYPYPtoPNNu6uu6OO1ta8IDOr67zP87wfu8wAf8X0SkvXKy3da7j9bjcUH4704sPRryUWIBPf5aHPi5nDDXQwHOUapY/3N9/CBEgtsEYlGI7q47zMVdlQU3IkQdLaz9Xrmcz3el0p9BMRsBTxsra5cQ0AGN2+LrxG5HTLWIO1BgKr6Aysznk0AT88bn+PgNdeKQJeVZ48BywEvPZK4dkI3Ozf+0QXEgQEAUFAEBAEBAFB4L8TWPvLHO/9o8C6gR80so73qYqG0aoILKpeMBzV3YATS2TigAT0ZOjctlWWUY8Gv7uZM75/6ncc10pJSSYSfp6qJzJxpKSk8R878NW0jGraugnWLnTRLnS/o8AjhWgAtAO3SBD1UlLS8hu9nt2cWxs1gx+PhsaHEAGAerM8NdLq0fOnfsdIm/re3ZQv85qqoi0XgWA4OqXeeDScTLZzlntL+RrqzTJK+Rqz01Ak5njNpY2y5iEBT0YW9czpQl/Poz5zFwpFYpMovHQQisSmHBLl7SKgKtpMIeiUISRo8D15wG93+qCRRenx2LWAWdWzK9p2oQuStqzgHYuYBkPUchrt1OvJA6iKZiFmThlV0b4612Au8MCMAw5SxHT46ztXKD2f2465ixP05IEBggZgbgizbF7gric0tONZeWxWHbA/G2B5GC4C3vWIadXqYR3HrKtUT5gwYcvbJ6OBQPVRgO3oAAAAAElFTkSuQmCC", "6": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAC5UlEQVR42u1ZMWsbMRR+Om4t1A04iwcvARdCSjMYkhQPGeJCoGtLx+LJi5eWlNKhQykx7ZLFk8kUSuaCoQ7F0EAc8OAhGGrIksFLDmIX+gPUwdH1nazTSbIutss9MMed5afv+957ku4Z4H+zneMC3Tku0EXB6LCHtNKgtNKg8y4wrTRo83zPv3f5AScvTomR47Utq+TJxZkUB8NJ+NCISLDIkINdEgY+Nbi0qvQosxJJQhgBE+VTg0sYPXxtlUDq1xega1uUXJwRmYAOHxZRCpGDXRKmfsCqR3bvFYqYzHMEwtIIp7pra8LPf+4DAMCnwXtjH+8yH30fGDxfmzhLXFmYdFalN/d+j69TReKfD1wDsl84VuMeUw2E1ebC1kDkMhq17t91DchS2oUYbJRZ0VfccCMUEtBR3vQooHsMCasBBxbcEgIJgYRAQiAhkBBICMzS3FlObqMV484StI1WjHtX6rHxGHS2lA4O+h4zAVP1cOMrX8uFjvuxfgRedwhQH/tXeSd241aPgZcBx5ZefwBQuhWpHk2C2FIPAMDrDuGq7gXeyhj47dXNwNhWr63kK+q92FUFb6IeI43B7xcOhWJ0yv2J59lSOjIKThT4fC0Hb09f+ZOwiaQkbo2BwWrnaznI13IBP51y339uZSPD4LdXN2G/cAijm2v/gydnvXrcsxfVSKvX9ok0n/8MNgE4n1OtQnzRtXptGN1cj7989GTCQXGjCs3zPShuVNU7EEvL0nuvOwQAmL4GVIyB1yHBp4pJ6ghXIaZ+tpQO5HKn3PejkFpalk7I1OPrgTc+ZZhPHfWVCahap9z3c/+q7oX6YUUr+63qPzSOKjCVKwaAI4KjwqcM+94EvHAjC4tC89lXKH57Kbw+/vDUV5wBwDv3xK4tMLwB6nT1pASicplXllePP4LwRHCkGGkd8KFHCbwD21BPdJbim8C6wCPPQnGoxx/BTUFrH+biUs+GGbfAZwk6sXmyv2PECBFU4KOxAAAAAElFTkSuQmCC", "7": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAC40lEQVR42u1ZPYgTQRh9u6SVcxMwB7kmhd2xl+4CJwmBdFdqoZBGwcbCNIuIxREsLCTNWlyhcDYBLbS0OzgiJ8Qut+0W2+TAK3LhuFYYG2cyO5nZ7J+XrOzXTDbJzHvv+5mZfAH+Z2sc7ZLG0S5ZZ44FFXH+mXS/EQDQ7H0tEwKoDc8OpO8Tc29lUdGcHz4nRvYoMfeIMXFX5vHZ1l2fCC0O+dnWg5UJMCZffCL02MV6eLraZz4ClPz3Jz+1rEWgEIa4aB9+NwAAL349jwT+dvNd4nmhakAVkbWtAX6/p3t+JmuA7vuqA2tta4CpCXnSrroG0HoF0gLR7H0tVhGLB0s4z7mpzIt0lYh7vIe9esSex2WKnvUbcy4gF5ALyAXkAtZHADk1SdDz0/dv8gj8k6vE8ihcY4bNDNbAs1sZL+LD64ylEOdx2TWY3utvVEDYLpzY8DL7Vd/n0/EVbPTQPe6lghcogF8kTBduGXkAKNU2AAA2esAgGV6ggDieNCYuzH4VjuUBABuDhBgDlxFPEjlp20QGLNp0fIXzwSUDdSwPs+nFXFSpDLNfxfDsAM2d12ykcwH45ofFE/tCuop8q1YPXLBU20ClU5SD79xjYkTyokXFMyauL+V0kXyrVkerVofd/sRSgTfH8qTv8+RpBGirhoqQkY+KJ4ooqNKme/wIJ+MRHMtjn/GvZWSMUnmeRn8FUM+L6UNrIS6esohPxiP2evh4BMMqz1sh0wuW2yoRzY91ZV47lodKp5gaHgDoxsRdWJQvRNUz9aRIMGhU4UTBEwtZu128Qyqd4kJIw+wK4tYIAMOHX9H8fN83br9s43xwiUqnyMa4eKKApSexWFhmv7qwDfK2PW5LR9X3o+IttNdpEcu8IhYR3YupJ2l7MCgNKWm+lZgET/onHy9imfGE6GJBf/xR4jxwUjzpSbxsUdGT4mJR+59J8QKvEmE9mfjXWwp4Wlqd5CQibhIvt9wE+wO58kCWK2ZHoAAAAABJRU5ErkJggg==", "c7": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA8klEQVR42u1ZQQ7DIAzDiF/t/3/ZL7zLuGxsBQIsnhKphwpa7AYHcHG7MylHvmjn83Ib5Qvw1j1UCKSOzPwq0EMATsHX8dGrAW/g33BkFbHOViH3UbxWl14hZ9H6z09ViKpTiANl1LWIIQSeyiI2byXS4JTjrufk14EgEASCQBAIAq4I8PTm8G8ONLJZCA0EgQMa4GHPiDu80d3guTIDJw/2XK0BKotYCXzTG1ULVgKMdSAIpGkrJzLg1V6XAF8JwPgyDPbFSgszG8xddHqcLdBY5b+Wlw40GLmYAESrcZwHOu/4d2Aeryz4krut+ViJXccDgYgpogTIHwwAAAAASUVORK5CYII="};
 const BCN = BRK.BCN, BCA = BRK.BCA;
 BRK.liveCtx = () => ac(); BRK.liveOut = () => AU.master;
-/* ---- Boss Raid game (same rules as the Boss Raid page d49 that Tyler played; layout + results rewritten for Live d49) ----
+/* ---- Boss Raid game (same rules as the Boss Raid page d49 that the director played; layout + results rewritten for Live d49) ----
    Glitch 10 HP, band 3 hearts. Each round: 1 count-in bar (now with BIG beat lights), then the 2-bar line over the groove.
-   The director judges, best on the LEFT (Tyler 4 Dec): TOGETHER (clean + in time) = -2 HP, CLEAN = -1 HP, SHAKY = 0, MISS = band loses a heart (a SHIELD cancels it).
+   The director judges, best on the LEFT (4 Dec): TOGETHER (clean + in time) = -2 HP, CLEAN = -1 HP, SHAKY = 0, MISS = band loses a heart (a SHIELD cancels it).
    3 hits in a row = +1 SHIELD (max 2). Every 3rd round Glitch ATTACKS (warned first): TEMPO TRAP +8 bpm, BLACKOUT bar 2 silent + card dark,
    CURVEBALL bar 2 swaps, SILENT COUNT no counting under the notes. At 5 HP or less: two attacks at once. Sections are ranked by HIT RATE. */
 const LEVELS_BR = [
@@ -4774,8 +4787,8 @@ const LEVELS_BR = [
   {name:"Jig 6/8", ts:"6/8", bpm:60, lines:[["dq dq","q 8 dq"],["8 8 8 q 8","dq dqr"],["q 8 q 8","8 8 8 dq"]]},
 ];
 const ATTACKS = {trap:{n:"TEMPO TRAP", d:"8 BPM FASTER"}, black:{n:"BLACKOUT", d:"BAR 2 GOES SILENT"}, curve:{n:"CURVEBALL", d:"BAR 2 CHANGES"}, silent:{n:"SILENT COUNT", d:"NO COUNTING"}};
-/* best -> worst, left -> right (Tyler 4 Dec: "put the best on the left and green"); keys 1-4 follow the order, letters stay */
-/* run M (Tyler 6 Dec: "team needs to get a different number of points for together or clean"): every call scores section POINTS, shown on the button */
+/* best -> worst, left -> right (4 Dec: "put the best on the left and green"); keys 1-4 follow the order, letters stay */
+/* run M (6 Dec: "team needs to get a different number of points for together or clean"): every call scores section POINTS, shown on the button */
 const JUDGE = [{k:"together", n:"TOGETHER", s:"+3 PTS · -2 HP", key:"1 / T"}, {k:"clean", n:"CLEAN", s:"+2 PTS · -1 HP", key:"2 / C"},
   {k:"shaky", n:"SHAKY", s:"+1 PT · NO HIT", key:"3 / S"}, {k:"miss", n:"MISS", s:"0 PTS · -1 HEART", key:"4 / M"}];
 const PTS = {together:3, clean:2, shaky:1, miss:0};
@@ -4784,8 +4797,10 @@ const B = {level:0, bpm:null, style:"disco", sections:[], secRaw:null, hp:HPMAX,
 try { Object.assign(B, JSON.parse(localStorage.getItem("bc_bossraid") || "{}"), {hp:HPMAX, hearts:3, shield:0, streak:0, round:0, turn:0, running:false, judging:false, stats:{}}); } catch(e){}
 if (!LEVELS_BR[B.level]) B.level = 0;
 if (B.style50) B.style = B.style50;   /* d50: own field, so the older Boss Raid page (same browser storage) never sees a groove it does not have */
-if (!["disco", "funk", "march", "boss", "dark", "rise"].includes(B.style)) B.style = "disco";   /* d50 br2: Arcade -> Disco (old saved "arcade" moves to Disco) */
-const saveB = () => { try { localStorage.setItem("bc_bossraid", JSON.stringify({level:B.level, bpm:B.bpm, style:["funk", "march"].includes(B.style) ? B.style : "arcade", style50:B.style, sections:B.sections, secRaw:B.secRaw, combo:B.combo || "auto"})); } catch(e){} };
+if (!["disco", "funk", "march", "boss", "dark", "rise"].includes(B.style)) B.style = "disco";
+if (!["disco", "funk", "march", "boss", "dark", "rise"].includes(B.style68)) B.style68 = "dark";   /* d52 J6/M-D2: 6/8 levels default to DARK DRIVE; a pick made on a 6/8 level is kept for 6/8 only */
+const GS = () => LV().ts === "6/8" ? B.style68 : B.style;   /* d50 br2: Arcade -> Disco (old saved "arcade" moves to Disco) */
+const saveB = () => { try { localStorage.setItem("bc_bossraid", JSON.stringify({level:B.level, bpm:B.bpm, style:["funk", "march"].includes(B.style) ? B.style : "arcade", style50:B.style, style68:B.style68, sections:B.sections, secRaw:B.secRaw, combo:B.combo || "auto"})); } catch(e){} };
 const LV = () => LEVELS_BR[B.level], tempo = () => (B.bpm || LV().bpm) + (B.att.includes("trap") ? 8 : 0);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const escB = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -4808,7 +4823,7 @@ function drawSetup(){
   $("#lvPics").querySelectorAll(".lvp").forEach(b => b.onclick = () => { B.level = +b.dataset.i; B.bpm = null; saveB(); drawSetup(); });
   $("#lvName").textContent = `${B.level + 1} · ${LV().name.toUpperCase()}`;
   $("#sBpm").textContent = B.bpm || LV().bpm;
-  $("#style").value = B.style; $("#vis").textContent = visMs() + " MS"; try { drawCombo(); } catch(_){} if (PV) pvStart(); }
+  $("#style").value = GS(); $("#vis").textContent = visMs() + " MS"; try { drawCombo(); } catch(_){} if (PV) pvStart(); }
 function showSetup(){ stopRaid(); $("#raid").hidden = true; $("#setup").hidden = false; $("#end").hidden = true; $("#secs").value = typeof B.secRaw === "string" ? B.secRaw : B.sections.join("\n"); drawSetup(); drawCombo(); ping(); }   /* d50: the director's own text comes back exactly (row 177) */
 
 /* ---------- the raid ---------- */
@@ -4818,7 +4833,7 @@ function startRaid(){ BCA.unlock(); clearLater(); Object.assign(B, {hp:HPMAX, he
   $("#setup").hidden = true; $("#raid").hidden = false; $("#endc").hidden = true; $("#card").hidden = false; $("#end").hidden = false; $("#glImg").src = stageImg(); hud();
   banner("GLITCH WANTS A FIGHT", "PRESS PLAY ROUND WHEN READY"); showJudge(false); $("#play").hidden = false; newLine(); drawTable(); ping(); }
 function newLine(){ B.line = pick(LV().lines).slice(); B.shown = B.line.slice(); drawCard(); }
-/* run M M8 (Tyler 6 Dec: "6 teams and you're waiting"): 5+ sections can play in pairs/threes; AUTO = pairs from 6 sections */
+/* run M M8 (6 Dec: "6 teams and you're waiting"): 5+ sections can play in pairs/threes; AUTO = pairs from 6 sections */
 function grpSize(){ const n = B.sections.length, c = B.combo || "auto"; if (n < 5) return 1; if (c === "auto") return n >= 6 ? 2 : 1; return Math.max(1, Math.min(3, +c || 1)); }
 function groups(){ const n = B.sections.length, k = grpSize(), out = []; for (let i = 0; i < n; i += k) out.push(B.sections.slice(i, i + k)); return out; }
 function group(){ if (!B.sections.length) return []; if (B.everyone) return B.sections.slice(); const g = groups(); return g[B.turn % g.length]; }
@@ -4873,14 +4888,14 @@ function playRound(){ if (!B.running || $("#play").hidden) return; $("#play").hi
   ping(); }
 function schedRound(){
   const l = LV(), T = BCN.TS[l.ts], qS = (l.ts === "6/8" ? 40 : 60) / tempo(), barS = T.len * qS, c = BCA.ctx(), t0 = c.currentTime + .35;
-  /* M5 (Tyler 6 Dec): 6/8 counts in all six eighths, accents on 1 and 4 (louder, higher block); other metres = one click per beat, accent on 1 */
+  /* M5 (6 Dec): 6/8 counts in all six eighths, accents on 1 and 4 (louder, higher block); other metres = one click per beat, accent on 1 */
   const six = l.ts === "6/8", nb = six ? 6 : T.n, beatS = six ? qS / 2 : qS, acc = six ? [0, 3] : [0];
   for (let i = 0; i < nb; i++) BCA.wood(t0 + i * beatS, acc.includes(i) ? 2 : 1, i === 0 ? .45 : acc.includes(i) ? .4 : .28);
   countIn(t0, nb, beatS, acc); B.rev.click1 = t0;
   let curveBar = null;
   if (B.att.includes("curve")){ let other; for (let k = 0; k < 20; k++){ other = pick(pick(l.lines)); if (other !== B.line[1]) break; } curveBar = other; }
   B.line.forEach((bar, j) => { const tb = t0 + (j + 1) * barS, dark = j === 1 && B.att.includes("black");
-    if (!dark) BCA.grooveBar(tb, j, l.ts, qS, B.style);
+    if (!dark) BCA.grooveBar(tb, j, l.ts, qS, GS());
     later(tb, () => { if (!B.running) return; if (j === 1 && curveBar){ B.shown = [B.line[0], curveBar]; drawCard(); $("#card").classList.add("flash"); setTimeout(() => $("#card").classList.remove("flash"), 500); }
       drawCard(dark); banner(dark ? "IN THE DARK: KEEP GOING" : (B.everyone ? "EVERYONE PLAYS" : `${who().toUpperCase()}: PLAY IT`), `BAR ${j + 1} OF ${B.line.length}`); }); });
   const tEnd = t0 + (B.line.length + 1) * barS; BCA.kick(tEnd, .6);
@@ -4913,7 +4928,7 @@ function finish(won){ B.running = false; clearLater(); $("#play").hidden = true;
   $("#eBig").textContent = won ? "GLITCH DEFEATED!" : "GLITCH WINS... THIS TIME"; $("#eBig").classList.toggle("lost", !won);
   $("#eSub").textContent = `${B.round} ROUND${B.round === 1 ? "" : "S"}${mvp ? " · " + mvp : ""}`; $("#eTab").innerHTML = endTable();
   banner("", ""); $("#warn").hidden = true; $("#glImg").src = GLB[7]; if (won) shatter(); ping(); }
-/* run M M11 (Tyler 6 Dec: "Glitch is blue? ... he explodes into just the glitchy/8 bit texture"): the old cyan silhouette (GLB.c7) is gone.
+/* run M M11 (6 Dec: "Glitch is blue? ... he explodes into just the glitchy/8 bit texture"): the old cyan silhouette (GLB.c7) is gone.
    Defeat = his own pixels jitter on scanlines, then burst apart in his colours (green, purple, pink, red) and fade. */
 function shatter(){ const img = $("#glImg"), r = img.getBoundingClientRect(); if (!r.width) return;
   let reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(_){}
@@ -5084,14 +5099,14 @@ const BRL = window.BRL = {open:false, log:[], B, groups:() => groups(), who:() =
 /* binding */
 $("#bpmDn").onclick = () => { B.bpm = Math.max(50, (B.bpm || LV().bpm) - 4); saveB(); drawSetup(); };
 $("#bpmUp").onclick = () => { B.bpm = Math.min(180, (B.bpm || LV().bpm) + 4); saveB(); drawSetup(); };
-$("#style").onchange = e => { B.style = e.target.value; saveB(); pvStart(); };   /* M3: hear the groove as soon as it is picked */
-/* run M M3 (Tyler 6 Dec: "play a sample of the music when you click it, or a test button"): 4 bars of the groove at the level's metre + tempo; START, BACK and END stop it */
+$("#style").onchange = e => { if (LV().ts === "6/8") B.style68 = e.target.value; else B.style = e.target.value; saveB(); pvStart(); };   /* M3: hear the groove as soon as it is picked */
+/* run M M3 (6 Dec: "play a sample of the music when you click it, or a test button"): 4 bars of the groove at the level's metre + tempo; START, BACK and END stop it */
 let PV = null;
 function setPv(){ const b = $("#pv"); if (!b) return; b.innerHTML = PV ? I_STOP : I_PLAY; b.classList.toggle("on", !!PV); b.setAttribute("aria-label", PV ? "Stop the groove sample" : "Play a sample of the groove"); }
 function pvStop(quiet){ if (PV){ const p = PV; PV = null; p.stop(); try { cancelAnimationFrame(p.raf); } catch(_){} if (!quiet) try { BCA.kill(); } catch(_){} } setPv(); }
 function pvStart(){ pvStop(); BCA.unlock(); const l = LV(); const ck = BCA.Clock({bpm:B.bpm || l.bpm, ts:l.ts, onBar:(b, t, self) => {
     if (b >= 4){ self.stop(); setTimeout(() => { if (PV === ck){ PV = null; try { cancelAnimationFrame(ck.raf); } catch(_){} setPv(); } }, Math.max(0, (t - BCA.ctx().currentTime) * 1000) + 150); return; }
-    BCA.grooveBar(t, b, l.ts, self.qS(), B.style); }});
+    BCA.grooveBar(t, b, l.ts, self.qS(), GS()); }});
   PV = ck; BRL.pv = ck; ck.start(.12); setPv(); }
 $("#pv").onclick = () => { if (PV) pvStop(); else pvStart(); };
 const COMBO = ["auto", "1", "2", "3"], CNAME = {1:"ONE AT A TIME", 2:"PAIRS", 3:"THREES"};
@@ -5100,7 +5115,7 @@ function drawCombo(){ const n = B.sections.length, row = $("#comboRow"); row.hid
 $("#combo").onclick = () => { B.combo = COMBO[(COMBO.indexOf(B.combo || "auto") + 1) % COMBO.length]; saveB(); drawCombo(); };
 const setVis = d => { try { cfg.kVis = Math.max(-200, Math.min(400, visMs() + d)); save(); } catch(_){} $("#vis").textContent = visMs() + " MS"; };
 $("#visDn").onclick = () => setVis(-10); $("#visUp").onclick = () => setVis(10);
-/* d50 (row 177, Tyler: "Boss raid when I changed tempo it removed the sections I wrote"): every keystroke goes into state + storage; no setting change ever rewrites the box */
+/* d50 (row 177, the director: "Boss raid when I changed tempo it removed the sections I wrote"): every keystroke goes into state + storage; no setting change ever rewrites the box */
 const readSecs = () => { const raw = $("#secs").value; B.secRaw = raw; B.sections = raw.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 8); };
 $("#secs").addEventListener("input", () => { readSecs(); saveB(); drawCombo(); });
 $("#go").onclick = () => { pvStop(); readSecs(); saveB(); if (document.activeElement) try { document.activeElement.blur(); } catch(_){} startRaid(); };
@@ -5149,7 +5164,7 @@ window.brRmBtns = (out, keys) => { if (!BRL.open) return; const add = (k, t, o =
 })();
 </script><script>/* ===== Live d50 (run J, 6 Dec): games open INSIDE Live (fullscreen stays on), Count the Rests switch, older games in Tools ===== */
 (function(){ "use strict";
-/* ---- 1. GAME PANEL (Tyler 5 Dec 11:31pm: "when I click some of the games up the top on my laptop it exits fullscreen") ----
+/* ---- 1. GAME PANEL (5 Dec 11:31pm: "when I click some of the games up the top on my laptop it exits fullscreen") ----
    Drop-Out and Staff Defender live on their own pages. Leaving Live for another page ends full screen (the browser rule),
    so they now open in a full-size same-origin frame ON TOP of Live, with a clear BACK TO LIVE. The URL never changes. */
 const P = document.createElement("div"); P.id = "gamePanel"; P.className = "overlay gpanel"; P.hidden = true;
@@ -5189,7 +5204,7 @@ const doT = document.getElementById("doTab"); if (doT) doT.onclick = e => { e.pr
 const sdGo = document.getElementById("sdGo"); if (sdGo) sdGo.onclick = e => { e.preventDefault(); openGame("../practice/staff-defender/?board=1&from=live", "STAFF DEFENDER"); };
 try { const g = new URLSearchParams(location.search).get("game"); if (g === "dropout") setTimeout(() => { const st = document.getElementById("start"); if (st && st.hidden) openGame("drop-out/", "DROP-OUT"); }, 60); } catch(_){}
 
-/* ---- 2. COUNT THE RESTS = ONE SWITCH BY THE LEVEL PICKER (Tyler's 6 Dec pick A, row 133). Same setting as before (cfg.restMode). ---- */
+/* ---- 2. COUNT THE RESTS = ONE SWITCH BY THE LEVEL PICKER (6 Dec pick A, row 133). Same setting as before (cfg.restMode). ---- */
 const sw = document.getElementById("crSw");
 function crSync(){ if (!sw) return; const on = cfg.restMode === "lots"; sw.setAttribute("aria-checked", String(on)); sw.classList.toggle("on", on); }
 window.crSync = crSync;
@@ -5203,9 +5218,9 @@ ob.onclick = () => { const p = document.querySelector('header.hud nav [data-m="p
 try { const g = new URLSearchParams(location.search).get("game"); if (g === "koth") setTimeout(() => { const t = document.getElementById("kothTab"), st = document.getElementById("start"); if (t && st && st.hidden) t.click(); }, 60); } catch(_){}
 })();
 </script>
-<script id="m51js">/* ===== Live d51 (run M, 6 Dec): Tyler's 11:09am beta notes. M1 music never too small, M5 6/8 count-in accents, (more in the patch notes) ===== */
+<script id="m51js">/* ===== Live d51 (run M, 6 Dec): the director's 11:09am beta notes. M1 music never too small, M5 6/8 count-in accents, (more in the patch notes) ===== */
 (function(){ "use strict";
-/* ---- M1 (Tyler 6 Dec: "rhythms are getting small when I choose harder levels ... offer music only"): RULE 80.
+/* ---- M1 (6 Dec: "rhythms are getting small when I choose harder levels ... offer music only"): RULE 80.
    Minimum staff space = 14 px on a 1080p screen, scaled with the screen height (1.3% of it), never under 10 px.
    Step 1: when the line would be under it, Live hides the extras around the music for that line (same as Look > Music size > Bigger)
    so the music box gets taller (the music keeps its shape: never stretched). Step 2: still under it -> a MUSIC ONLY offer on the music box. ---- */
@@ -5238,7 +5253,7 @@ if (typeof draw0 === "function"){
 }
 addEventListener("resize", () => { clearTimeout(M1.t); M1.t = setTimeout(() => { try { if (!isBusy) draw(); } catch(_){} }, 250); });
 
-/* ---- M5 (Tyler 6 Dec: "In 6/8 the count in should always give all 6 beats with an emphasis on 1 and 4"): the count-in lights show it too ---- */
+/* ---- M5 (6 Dec: "In 6/8 the count in should always give all 6 beats with an emphasis on 1 and 4"): the count-in lights show it too ---- */
 const cs0 = window.countShow;
 if (typeof cs0 === "function"){ window.countShow = countShow = function(el, label, k, n){ const r = cs0.apply(this, arguments);
   try { if (n === 6 && cfg.ts === "6/8") el.querySelectorAll(".beats i").forEach((x, i) => x.classList.toggle("acc", i === 0 || i === 3)); } catch(_){} return r; }; }
