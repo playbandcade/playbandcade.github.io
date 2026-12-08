@@ -264,6 +264,26 @@ html,body{height:100%;height:100dvh}
 <div class="overlay" id="ov" hidden><div class="box" id="ovBox"></div></div>
 <div id="linkBox" hidden><b class="lab">ASSIGN THIS SETUP · students open the link and press START</b><input id="linkTxt" readonly><div class="row"><button class="sbtn alt" id="linkClose">Close</button><button class="sbtn" id="linkCopy">Copy link</button></div></div>
 
+<script>/* W3 (8 Dec): anonymous counter, same RPC + privacy rules as Live/Practice (no names, ids or text; daily counters only).
+   Off with Do Not Track / GPC / test robots / off the real site / a "don't count" device. */
+const USE2 = (() => { const SB = {url:"https://nhcawhfoemijwkzepdpc.supabase.co", key:"sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz"};
+  const page = "sd", ver = "sd54b", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
+  let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
+    || location.hostname !== "playbandcade.github.io" || localStorage.getItem("bandcade-nocount") === "1"; } catch(_){ off = true; }
+  const q = []; let t = 0, sess = false;
+  function dev(){ const w = Math.min(screen.width || innerWidth, screen.height || innerHeight), touch = matchMedia("(pointer: coarse)").matches;
+    return w < 600 ? "phone" : touch && w < 1100 ? "tablet" : innerWidth >= 1800 ? "projector" : "desktop"; }
+  function payload(list){ return {page, path, dev: dev(), ver, ev: list.slice(0, 40)}; }
+  function flush(){ clearTimeout(t); t = 0; if (!q.length) return; const body = JSON.stringify({p: payload(q.splice(0, 40))});
+    try { fetch(SB.url + "/rest/v1/rpc/bandcade_usage", {method:"POST", keepalive:true, headers:{apikey: SB.key, "Content-Type":"application/json"}, body}).catch(() => {}); } catch(_){}
+    if (q.length) t = setTimeout(flush, 30000); }
+  function add(e, l){ try { if (off) return; l = Number.isInteger(l) && l >= -1 && l <= 199 ? l : -1; q.push({e, g: e === "page_open" || e === "session_start" ? "" : page, l}); if (q.length >= 40) flush(); else if (!t) t = setTimeout(flush, 30000); } catch(_){} }
+  if (!off){ add("page_open", -1);
+    const first = () => { if (sess) return; sess = true; add("session_start", -1); };
+    addEventListener("pointerdown", first, {capture:true, once:true}); addEventListener("keydown", first, {capture:true, once:true});
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); }); addEventListener("pagehide", flush); }
+  return {add, flush, payload, get off(){ return off; }};
+})();</script>
 <script>/* d39: our own pixel icons (no emojis) */
 function pixSVG(map, col, cls){ const w = map[0].length, h = map.length; let r = "";
   map.forEach((row, y) => [...row].forEach((ch, x) => { if (col[ch]) r += `<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${col[ch]}"/>`; }));
@@ -725,7 +745,7 @@ function drawNote(n){ const g = el("g", {class: "nt", "data-name": E.ascii(n.p),
 /* ---------- GAME STATE ---------- */
 const G = {};
 function newGame(){ Object.assign(G, {track: cfg.track, ot: false, otT: 0, inf: cfg.mode === "inf", won: false, lv: cfg.lv, score: 0, lives: 3, streak: 0, bestStreak: 0, right: 0, wrong: 0, stolen: 0, lvRight: 0, seg: 0, segCount: 0, notes: [], misses: {}, times: [], mod: null, freeze: 0, running: false, paused: false, pendingKey: false, keyHold: 0, stealing: 0, last: null, spawnWait: .3, reached: cfg.lv});
-  startLevel(G.lv, true); }
+  startLevel(G.lv, true); try { USE2.add("game_start", G.lv | 0); } catch(_){} }
 function startLevel(n, first){ G.lv = n; const L = E.lvObj(G.track, n), len = E.TRACKS[G.track].length; GSTAGE = G.inf ? Math.min(7, stageOf(n) + Math.floor((G.right || 0) / 10)) : stageOf(n);
   G.lvRight = 0; G.seg = 0; G.segCount = 0; G.T = G.ot ? G.otT : L.T; G.pool = E.pool(cfg, n, 0, G.track);
   G.notes.forEach(x => x.el && x.el.remove()); G.notes = []; G.mod = null; G.keyHold = 0; clearTimeout(G.kbT); $("kb").hidden = true;
@@ -885,7 +905,7 @@ function enterOT(){ G.running = false; G.trans = true; G.ot = true; G.otT = Math
   overlay(`<small>LADDER CLEAR!</small><h2>+${bonus}</h2><p>${G.lives === 3 ? "Lives full" : "+1 life"} · next: <b>OVERTIME</b><br>${fmtT(G.otT)} seconds per note, faster every 10 notes</p>`);
   G.lcT = setTimeout(() => { G.reached = Math.max(G.reached, G.lv); startLevel(G.lv); }, 2100); }
 function bossBeaten(){ G.running = false; G.trans = false; G.won = true; G.score += 5000; SFX.win(); hud(); setTimeout(gameOver, 300); }
-function gameOver(){ if (!$("results").hidden) return; G.running = false; G.trans = false; clearTimeout(G.lcT); clearTimeout(G.overT); $("ov").hidden = true; G.paused = false; if (!G.won) SFX.over();
+function gameOver(){ if (!$("results").hidden) return; try { USE2.add("game_finish", G.lv | 0); } catch(_){} G.running = false; G.trans = false; clearTimeout(G.lcT); clearTimeout(G.overT); $("ov").hidden = true; G.paused = false; if (!G.won) SFX.over();
   const best = store.get("best51", {}); const k = bestKey(); const isBest = G.score > (best[k] || 0); if (isBest){ best[k] = G.score; store.set("best51", best); }
   const tot = G.right + G.wrong + G.stolen; const acc = tot ? Math.round(G.right / tot * 100) : 0; const avg = G.times.length ? (G.times.reduce((a, b) => a + b, 0) / G.times.length).toFixed(1) : "–";
   $("rT").textContent = G.ot ? `OVERTIME · ${fmtT(G.T)} S PER NOTE` : G.inf ? `INFINITE · ${G.track === "keys" ? "KEYS" : "LEVEL"} ${G.lv}` : G.won ? (G.track === "speed" ? "LADDER CLEAR!" : "GLITCH DEFEATED!") : G.right >= 10 ? "GLITCH GOT YOU... THIS TIME" : "GAME OVER"; $("rS").textContent = G.score.toLocaleString() + (G.inf ? (G.score === 1 ? " NOTE" : " NOTES") : "");
