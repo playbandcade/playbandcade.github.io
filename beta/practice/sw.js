@@ -2,7 +2,7 @@
    The page is ONE file, so caching it makes the app open offline. Network first for the page (updates arrive as soon as you're
    online), cache first for the small icons/manifest. Supabase (leaderboards, buzzers, usage counts) and anything on another
    site is never touched: it stays online-only. */
-const SCOPE = new URL(self.registration.scope).pathname, VER = "bc-3.53" + SCOPE;
+const SCOPE = new URL(self.registration.scope).pathname, VER = "bc-3.54" + SCOPE;
 const CORE = ["./", "manifest.webmanifest", "icons/APP-192.png", "icons/APP-512.png"];
 const APP = self.registration.scope.includes("/practice/") ? "practice" : "live";
 self.addEventListener("install", e => { e.waitUntil(caches.open(VER).then(c => c.addAll(CORE.map(u => u.replace("APP", APP)))).then(() => self.skipWaiting())); });
@@ -19,10 +19,12 @@ self.addEventListener("fetch", e => {
       try {
         const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
         const res = await fetch(req, {signal: ctl.signal, cache: "no-cache"}); clearTimeout(t);
-        if (res.ok){ const c = await caches.open(VER); c.put("./", res.clone()); }
+        const top = url.pathname === SCOPE || url.pathname === SCOPE + "index.html";   /* d62: sub-pages (staff-defender/, key-trap/) keep their own cache entry */
+        if (res.ok){ const c = await caches.open(VER); c.put(top ? "./" : req, res.clone()); }
         return res;
       } catch (err) {
-        const hit = await caches.match("./", {ignoreSearch: true}) || await caches.match(req, {ignoreSearch: true});
+        const top = url.pathname === SCOPE || url.pathname === SCOPE + "index.html";
+        const hit = (top ? await caches.match("./", {ignoreSearch: true}) : await caches.match(req, {ignoreSearch: true})) || await caches.match("./", {ignoreSearch: true});
         return hit || new Response("<h1>Offline</h1><p>Open Bandcade once while online, then it works offline.</p>", {headers: {"Content-Type": "text/html"}});
       }
     })());
