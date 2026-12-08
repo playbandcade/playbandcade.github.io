@@ -276,13 +276,13 @@ function cardFile(){return new Promise((ok,bad)=>{try{const r=S.res||[],n=r.filt
  T(w.streak>0?"WEEK STREAK "+w.streak:"",540,950,40,"#FFC42E");T("WHO PLAYED IT RIGHT?  tinyurl.com/playbandcade",540,1030,24,"#8C92AA","Fredoka");
  c.toBlob(b=>b?ok(new File([b],"bandcade-daily-"+key+".png",{type:"image/png"})):bad(new Error("no blob")),"image/png")}catch(e){bad(e)}})}
 /* anonymous counter (same RPC + rules as the site; see patch header) */
-const USE=(()=>{const SBU="https://nhcawhfoemijwkzepdpc.supabase.co/rest/v1/rpc/bandcade_usage",KEY="sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz",VER="dweb-b1",PATH="beta";let off=false;
+const USE=(()=>{const SBU="https://nhcawhfoemijwkzepdpc.supabase.co/rest/v1/rpc/bandcade_usage",KEY="sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz",VER="dweb-b2",PATH=/\/beta\//.test(location.pathname)?"beta":"live";let off=false;
  try{if(location.hash==="#nocount"){localStorage.setItem("bandcade-nocount","1");history.replaceState(null,"",location.pathname+location.search)}
   off=navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true||navigator.webdriver===true||localStorage.getItem("bandcade-nocount")==="1"}catch(e){}
  const dev=()=>{const w=Math.min(screen.width||innerWidth,screen.height||innerHeight);return location.hash==="#projector"?"projector":w<600?"phone":matchMedia("(pointer: coarse)").matches&&w<1100?"tablet":"desktop"};
  const MAP={page_open:["page_open","daily",-1],start:["daily_play","daily",100],share_card:["daily_play","daily",120]};
  return (k,l)=>{if(off)return;const m=k==="finish"?["game_finish","daily",110+(l|0)]:MAP[k];if(!m)return;
-  try{fetch(SBU,{method:"POST",keepalive:true,headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({p:{page:"practice",path:PATH,dev:dev(),ver:VER,ev:[{e:m[0],g:m[1],l:m[2]}]}})}).catch(()=>{})}catch(e){}}})();
+  try{fetch(SBU,{method:"POST",keepalive:true,headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({p:{page:"daily",path:PATH,dev:dev(),ver:VER,ev:[{e:m[0],g:m[1],l:m[2]}]}})}).catch(()=>{})}catch(e){}}})();
 /* ---------- storage (light, per viewer) ---------- */
 function load(){try{return JSON.parse(localStorage.getItem("bandcadeDaily")||"{}")}catch(e){return {}}}
 function save(s){try{localStorage.setItem("bandcadeDaily",JSON.stringify(s))}catch(e){}}
