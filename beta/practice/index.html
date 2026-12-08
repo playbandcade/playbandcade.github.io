@@ -151,7 +151,7 @@ a.tile{text-decoration:none}a.tile.sdt{border:2px dashed var(--gold)}
 .music .ev.miss .nh,.music .ev.miss .stem,.music .ev.short .nh,.music .ev.short .stem{fill:#D55E00!important}.music .beam.miss{fill:#D55E00!important}
 .music .ev.short .nh{stroke:#D55E00;stroke-width:3;stroke-dasharray:3 3}
 .music text.fbk{font-family:Fredoka,Arial,sans-serif;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--bg,#181A22);stroke-width:4px}
-.music text.fbk.good{fill:#56B4E9}.music text.fbk.ok{fill:#E69F00}.music text.fbk.miss,.music text.fbk.short{fill:#FF7A45}
+.music text.fbk.good{fill:#56B4E9}.music text.fbk.ok{fill:#FFC42E}.music text.fbk.miss{fill:#FF3B3B}.music text.fbk.short{fill:#FFC42E}
 .holdtip{margin:6px auto 0;text-align:center;font:600 14px Fredoka,Arial,sans-serif;color:var(--gold,#FFC42E)}
 .pad.held{background:rgba(255,196,46,.28)!important;border-style:solid!important}
 .btn.good{background:#56B4E9!important;color:#10131a!important}.btn.stop{background:#D55E00!important;color:#fff!important}.card.ok{background:#1d4f6b!important;border-color:#56B4E9!important}.card.bad{border-color:#D55E00!important}
@@ -775,7 +775,7 @@ html.play54 #pad,html.play54 #musicWrap,html.play54 #scrGame .banner,html.play54
 
 </style>
 <style id="d58b-fix">@media (max-width:700px){body.playing #scrGame .controls>#hear[disabled]{display:none}}@media (max-width:700px) and (max-height:760px){#scrGame .dtempo span{display:flex;align-items:baseline;gap:6px;line-height:1}#scrGame .dtempo span small{font-size:11px}#scrGame .dtempo .btn{min-height:40px}#scrGame .dsame{display:none}}</style><script id="d59dcas">window.B59PC = function(o){ if (!o) return false; if (o.gp && o.gp.copy) return true; var pb = o.pb || {}; for (var k in pb) if (k.indexOf("copy|") === 0) return true; return false; };
-window.B59CAS = function(b, o){ b = (+b || 0) | 0; if (o === undefined && window.__B59ME){ try { o = window.__B59ME(); } catch(_){} } if (b & 8) b |= 6; if (b & 4) b |= 2; if ((b & 2) && window.B59PC(o)) b |= 1; return b; };</script>
+window.B59CAS = function(b, o){ b = (+b || 0) | 0; if (o === undefined && window.__B59ME){ try { o = window.__B59ME(); } catch(_){} } if (b & 8) b |= 7; if (b & 4) b |= 3; if (b & 2) b |= 1; return b; };   /* d59f STARS (Tyler 8 Dec card): 1 = clear, 2 = clear on Hard, 3 = clear on Expert, crown = Expert at 85%+; all from the same game */</script>
 <script id="d59cicons">/* ===== d59c (run U, 7 Dec night): pixel icons for BEATS, stars, the EXPERT crown, mic, chevron, trophy. Loaded in <head> so every module can use them. No emoji (rule 74). ===== */
 (function(){
   var PAL = {g:"#FFC42E", d:"#C98F00", c:"#FFF6E4", o:"#4A4F60", O:"#363A48", w:"#FFFFFF"};
@@ -801,7 +801,7 @@ window.B59CAS = function(b, o){ b = (+b || 0) | 0; if (o === undefined && window
   };
 })();
 </script>
-</head>
+<style id="d59fcss">#pwarn.bxIntro{background:#20222C!important;border:3px solid #FFC42E!important;color:#FFF6E4!important}#pwarn.bxIntro b{color:#FFC42E!important}.pbg{border:2px solid #3a3d4a;border-radius:12px;margin:8px 0;background:#20222c}.pbg summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;padding:10px 12px;cursor:pointer;list-style:none}.pbg summary::-webkit-details-marker{display:none}.pbg .pbn{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:18px;color:#FFF6E4}.pbg .pbl{grid-row:2;font-size:13px;color:#b9bccb}.pbg summary b{grid-row:1/3;grid-column:2;align-self:center;font-family:"Press Start 2P",monospace;font-size:16px;color:#FFC42E}.pbg[open]{border-color:#FFC42E}.pbg table{margin:0 8px 10px;width:calc(100% - 16px)}/* d59f: game preview score boxes never clip (Tyler 8 Dec "crammed together or almost overlapping") */@media (max-width:420px){#gs54b .gsst{gap:4px!important}#gs54b .gsst>div{min-width:0;padding-left:2px!important;padding-right:2px!important}#gs54b .gsst small{white-space:normal!important;letter-spacing:.02em!important;line-height:1.2;overflow-wrap:anywhere;display:block;text-align:center}#gs54b .gsst b{display:block;text-align:center}}#lifeFx{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);z-index:9999;pointer-events:none;opacity:0;text-align:center;background:rgba(24,26,34,.92);border:3px solid #FF3B3B;border-radius:16px;padding:14px 22px;display:flex;flex-direction:column;gap:6px;align-items:center;min-width:200px}#lifeFx b{font-family:"Press Start 2P",monospace;font-size:18px;color:#FF3B3B;letter-spacing:.08em}#lifeFx span{font-size:34px;line-height:1;letter-spacing:6px}#lifeFx i{font-style:normal}#lifeFx i.on{color:#F06E5A}#lifeFx i.off{color:#5a5d6b}#lifeFx small{font-family:Fredoka,Arial,sans-serif;font-weight:700;color:#FFF6E4;font-size:14px;letter-spacing:.1em}#lifeFx.go{animation:lifeFx 1.3s ease-out both}@keyframes lifeFx{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}22%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}@media (prefers-reduced-motion:reduce){#lifeFx.go{animation:lifeFxR 1.3s linear both}@keyframes lifeFxR{0%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}}</style></head>
 <body>
 <script>/* ===== RULE 74 (2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live (d43) and Practice (d44) UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
@@ -2729,7 +2729,11 @@ function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G
     lb.hidden = false; lb.classList.toggle("fixed", fixed); lb.setAttribute("aria-disabled", String(fixed)); if (lb.innerHTML !== h) lb.innerHTML = h;
     lb.setAttribute("aria-label", `Level ${SUBS[lvN].id}, ${LEVELS[SUBS[lvN].level].n}, ${dS(G.diff)}${fixed ? "" : ": change level or difficulty"}`); }
   const lv = $("hudLives"); if (lv){ const on = SPEEDLIKE.has(game) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}">●</b>`).join("")}`; } }
-function livesHit(){ const lv = $("hudLives"); if (!lv) return; lv.classList.remove("hit"); void lv.offsetWidth; lv.classList.add("hit"); }
+function livesHit(){ const lv = $("hudLives"); if (!lv) return; lv.classList.remove("hit"); void lv.offsetWidth; lv.classList.add("hit");  /* d59f (run X, Tyler 8 Dec "a bit out of sight in the corner"): big centred LIFE LOST flash with the hearts left, where the eye is; taps pass through */
+  try { let o = $("lifeFx"); if (!o){ o = document.createElement("div"); o.id = "lifeFx"; o.setAttribute("aria-live", "assertive"); document.body.appendChild(o); }
+    const H = "♥︎", n = Math.max(0, G.lives | 0), mx = Math.max(n, G.maxLives | 0);
+    o.innerHTML = `<b>${n ? "−1 LIFE" : "OUT OF LIVES"}</b><span>${Array.from({length: mx}, (_, i) => `<i class="${i < n ? "on" : "off"}">${H}</i>`).join("")}</span><small>${n ? `${n} ${n === 1 ? "LIFE" : "LIVES"} LEFT` : ""}</small>`;
+    o.classList.remove("go"); void o.offsetWidth; o.classList.add("go"); } catch(_){} }
 /* a big warning banner (Expert memory mode) */
 function flashWarn(big, small, ms = 3200){ let w = $("pwarn"); if (!w){ w = document.createElement("div"); w.id = "pwarn"; w.className = "pwarn"; document.body.appendChild(w); }
   w.innerHTML = `<b>${esc(big)}</b><span>${esc(small)}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = ""; clearTimeout(flashWarn.t); flashWarn.t = setTimeout(() => w.hidden = true, ms); w.onclick = () => w.hidden = true; }
@@ -2759,7 +2763,7 @@ function endGame(extra){
     .catch(() => { $("endCls").textContent = `Couldn't reach the class board. Give your teacher your nickname (${P.nick}) and this code for CLASS ${P.cls}.`; });
   const nx = nextSub(cfg.lv), eb = $("endLv"); if (eb){ const up = (G.goodMax || 0) >= 5 && nx !== cfg.lv && game !== "daily" && game !== "marathon"; eb.hidden = game === "daily"; eb.textContent = up ? `⬆ Try ${SUBS[nx].id} ${SUBS[nx].stage}` : `Level ${SUBS[cfg.lv].id} ▾`; eb.classList.toggle("alt", !up); eb.onclick = () => up ? (setLevel(nx), startGame(game)) : lvSheet("end"); }
   jingle(r.newAll || r.newDay ? "win" : "ding"); show("scrEnd"); cmpShow(game, S.lv, score); worldEnd(S);
-   try { if (window.BCP) BCP.award({game, diff: G.diff || "normal", score, acc: (() => { try { const n = G.round || 0, a = game === "daily" ? (G.bestBits ? G.bestBits.acc : null) : SPEEDLIKE.has(game) ? (G.accN ? G.accT / G.accN : null) : n ? (G.right || 0) / n : null; return a == null || !isFinite(a) ? null : Math.max(0, Math.min(1, a)); } catch(_){ return null; } })(), daily: game === "daily", lv: game === "marathon" && SUBS[G.lvCur] ? G.lvCur : cfg.lv, secs: window.__B59 ? __B59.secs() : 0, bonus: window.__B59C ? __B59C.bonus() : []}); } catch(_){}
+   try { if (window.BCP) BCP.award({game, diff: G.diff || "normal", score, acc: (() => { try { const n = G.round || 0, a = game === "daily" ? (G.bestBits ? G.bestBits.acc : null) : SPEEDLIKE.has(game) ? (G.accN ? G.accT / G.accN : null) : n ? (G.right || 0) / n : null; return a == null || !isFinite(a) ? null : Math.max(0, Math.min(1, a)); } catch(_){ return null; } })(), daily: game === "daily", lv: game === "marathon" && SUBS[G.lvCur] ? G.lvCur : cfg.lv, secs: window.__B59 ? __B59.secs() : 0, bonus: window.__B59C ? __B59C.bonus() : [], fin: game !== "daily" && (SPEEDLIKE.has(game) ? (G.goodMax || 0) >= 5 : true)}); } catch(_){}
 }
 
 /* ---------- SPEED RUN: tap the rhythm ---------- */
@@ -2997,7 +3001,10 @@ async function lbDraw(){
   const hasCls = P.cls && P.cls.length >= 4, per = $("lbPer").value, scope = $("lbScope").value, view = hasCls ? $("lbView").value : "mine";
   $("lbView").hidden = !hasCls; $("lbPer").parentElement.hidden = view === "mine"; $("lbScope").parentElement.hidden = view === "mine";
   if (view === "mine"){ $("lbTitle").textContent = "MY BESTS"; const rows = Object.entries(P.best || {}).map(([k, v]) => { const [g, lv] = k.split("|"); return {g, lv:+lv, ...v}; }).filter(r => GAMES[r.g] && r.allS > 0).sort((a, b) => a.lv - b.lv || b.allS - a.allS);
-    $("lbList").innerHTML = rows.length ? `<div class="board wide"><h3>PERSONAL BESTS (THIS DEVICE)</h3><table class="pb"><tr><th>Lvl</th><th>Game</th><th>Day</th><th>Wk</th><th>Best</th></tr>${rows.map(r => `<tr><td title="${esc(SUBS[r.lv] ? SUBS[r.lv].n : "")}"><b>${esc(SUBS[r.lv] ? SUBS[r.lv].id : "?")}</b></td><td>${GAMES[r.g].n}</td><td>${r.day === dayKey() ? r.dayS : 0}</td><td>${r.week === weekKey() ? r.weekS : 0}</td><td><b>${r.allS}</b></td></tr>`).join("")}</table></div>` : `<p>No scores yet. Play a game and your bests show up here.</p>`; return; }
+    /* d59f (run X, Tyler 8 Dec card "One board per game"): one row per game = your best overall; tap a game for its level-by-level list */
+    const GR = {}; rows.forEach(r => (GR[r.g] = GR[r.g] || []).push(r)); const today = dayKey(), wk = weekKey();
+    const games = Object.keys(GR).map(g => { const L = GR[g].slice().sort((a, b) => b.allS - a.allS); return {g, L, top: L[0], day: Math.max(0, ...L.map(r => r.day === today ? r.dayS || 0 : 0))}; }).sort((a, b) => b.top.allS - a.top.allS);
+    $("lbList").innerHTML = rows.length ? `<div class="board wide"><h3>MY BESTS (THIS DEVICE): ONE PER GAME</h3><p class="note">Tap a game to see every level.</p>${games.map(o => `<details class="pbg"><summary><span class="pbn">${GAMES[o.g].n}</span><span class="pbl">best at ${esc(SUBS[o.top.lv] ? SUBS[o.top.lv].id : "?")}${o.day ? ` · today ${o.day}` : ""}</span><b>${o.top.allS}</b></summary><table class="pb"><tr><th>Lvl</th><th>Day</th><th>Wk</th><th>Best</th></tr>${o.L.slice().sort((a, b) => a.lv - b.lv).map(r => `<tr><td title="${esc(SUBS[r.lv] ? SUBS[r.lv].n : "")}"><b>${esc(SUBS[r.lv] ? SUBS[r.lv].id : "?")}</b></td><td>${r.day === today ? r.dayS : 0}</td><td>${r.week === wk ? r.weekS : 0}</td><td><b>${r.allS}</b></td></tr>`).join("")}</table></details>`).join("")}</div>` : `<p>No scores yet. Play a game and your bests show up here.</p>`; return; }
   $("lbTitle").textContent = `CLASS ${P.cls} LEADERBOARD`; $("lbList").innerHTML = "<p>Loading…</p>";
   try { const B = await sbBoard(P.cls, per, {lv: scope === "level" ? cfg.lv : null}), when = per === "day" ? "today" : per === "week" ? "this week" : "yet";
     $("lbList").innerHTML = Object.keys(GAMES).map(g => { const top = B[g] || []; return `<div class="board"><h3>${GAMES[g].n}</h3>${top.length ? `<ol>${top.map(r => `<li class="${r.nick.toUpperCase() === P.nick.toUpperCase() ? "me" : ""}"><span>${esc(r.nick)}</span><b>${r.score}</b><small>${esc(SUBS[r.lv] ? SUBS[r.lv].id : "")}</small><i></i></li>`).join("")}</ol>` : `<p>No scores ${when}${scope === "level" ? " at " + SUBS[cfg.lv].id : ""}. Be first!</p>`}</div>`; }).join("");
@@ -3054,11 +3061,11 @@ function markFeedback(res){ const svg = $("music").querySelector("svg"); if (!sv
   const vb = (svg.getAttribute("viewBox") || "0 0 1 1").split(/[ ,]+/).map(Number), ppu = svg.getBoundingClientRect().width / (vb[2] || 1), fs = Math.round(15 / (ppu || 1));
   svg.querySelectorAll(".fbk").forEach(x => x.remove()); const ns = "http://www.w3.org/2000/svg";
   res.forEach(r => { const g = svg.querySelector(`[data-k="${r.key}"]`); if (!g) return; const nh = g.querySelector(".nh") || g, bb = nh.getBoundingClientRect(), x = new DOMPoint((bb.left + bb.right) / 2, 0).matrixTransform(inv).x, ny = +(nh.getAttribute("y") || 0);
-    const ms = Math.round(Math.abs(r.d) * 1000), lab = r.st === "miss" ? "✗" : r.st === "short" ? "HOLD!" : r.st === "good" ? "✓" : r.d < 0 ? "◀early" : "late▶";
+    const ms = Math.round(Math.abs(r.d) * 1000), lab = r.st === "miss" ? "✗" : r.st === "short" ? "▬" : r.st === "good" ? "✓" : r.d < 0 ? "◀" : "▶";   /* d59f (run X, Tyler 8 Dec): one compact symbol per note: yellow arrow = early/late, yellow bar = held too short, red X = missed */
     const t = document.createElementNS(ns, "text"); t.setAttribute("x", x); t.setAttribute("y", ny + (cfg.counts ? 96 : 70)); t.setAttribute("font-size", fs); t.setAttribute("class", `fbk ${r.st}`); t.textContent = lab;
     const tt = document.createElementNS(ns, "title"); tt.textContent = r.st === "ok" ? `${ms} ms ${r.d < 0 ? "early" : "late"}` : r.st === "short" ? `held ${Math.round((r.held || 0) * 1000)} ms of ${Math.round((r.need || 0) * 1000)} ms needed` : r.st; t.appendChild(tt); svg.appendChild(t); }); }
 function feedbackLine(res, extra){ const c = k => res.filter(r => r.st === k).length, early = res.filter(r => r.st === "ok" && r.d < 0).length, late = res.filter(r => r.st === "ok" && r.d >= 0).length;
-  const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`◀ ${early} early`); if (late) bits.push(`${late} late ▶`); if (c("short")) bits.push(`HOLD! ${c("short")} held too short`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
+  const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`◀ ${early} early`); if (late) bits.push(`${late} late ▶`); if (c("short")) bits.push(`▬ ${c("short")} held too short`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
   let tip = ""; const hitD = res.filter(r => r.st === "good" || r.st === "ok").map(r => r.d), mean = hitD.length ? hitD.reduce((a, b) => a + b, 0) / hitD.length : 0;
   if (c("short")) tip = "Long notes: keep your finger DOWN for the whole note.";
   else if (early >= 2 && early > late * 2) tip = "You're rushing: wait for the beat.";
@@ -4461,7 +4468,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     if (tab === "badges"){ pane.innerHTML = `<h3>Badges</h3><p class="bl-dim bl-small">Badges come from what you play, not from BEATS.</p><div class="bl-badges" id="blBd"></div>`;
       BADGES.forEach(([k, n, how, test]) => { const has = test(pr); const d = document.createElement("div"); d.className = "bl-bd" + (has ? "" : " no"); const c = document.createElement("canvas"); c.width = 12; c.height = 12; try { BCSP.BADGE[k](c.getContext("2d")); } catch(_){} d.appendChild(c);
         d.insertAdjacentHTML("beforeend", `<div><b>${esc(n)}</b><span class="bl-dim bl-small">${esc(how)}${has ? "" : " (not yet)"}</span></div>`); $("blBd").appendChild(d); }); }
-    if (tab === "path"){ pane.innerHTML = `<h3>Unlock path</h3><p class="bl-dim bl-small">The same path for everyone, in this order. Every Practice game earns BEATS: 10 for each minute of real playing (x1.5 at 80% right or better, half under 50%), +25 for a new best, +50 for each new star, +100 for a crown, +50 for your first Daily round of the day. Levels you already have 3 stars on earn half. No daily limit. No random prizes, nothing to buy, ever.</p><div class="bl-track" id="blTk"></div>`;
+    if (tab === "path"){ pane.innerHTML = `<h3>Unlock path</h3><p class="bl-dim bl-small">The same path for everyone, in this order. Every Practice game earns BEATS: 10 for each minute of real playing (x1.5 at 80% right or better, half under 50%), +25 for a new best, +50 for each new star, +100 for a crown, +50 for your first Daily round of the day. Levels you already have 3 stars on earn half. No daily limit. No random prizes, nothing to buy, ever. STARS: 1 = clear a level, 2 = clear it on Hard, 3 = clear it on Expert. CROWN = clear it on Expert at 85% or better.</p><div class="bl-track" id="blTk"></div>`;
       const nxx = nextUnlock(pr); TRACK.forEach(r => { const got = BV(pr) >= r[0] || (pr.owned || []).includes(r[1] + "|" + r[2]); const d = document.createElement("div"); d.className = "bl-step" + (got ? " got" : (r === nxx ? " next" : ""));
         d.innerHTML = `<span class="p">${fmtB(r[0])}</span><span>${esc(r[3])}</span><span class="bl-dim bl-small">${got ? "Unlocked" : (r === nxx ? "Next" : "")}</span>`; $("blTk").appendChild(d); }); }
     if (tab === "me"){
@@ -4506,8 +4513,11 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 
   /* d59b: one finished Practice game -> BEATS (time x accuracy + improvement, no daily limit) + STARS; returns the end-screen line.
      o = {game, diff, score, acc (0-1 or null), daily, lv (SUBS index played), secs (active playing seconds)} */
-  const STAR_NAME = {1: "HEAR IT", 2: "PLAY IT", 4: "OWN IT", 8: "CROWN"};
+  const STAR_NAME = {1: "CLEAR", 2: "HARD CLEAR", 4: "EXPERT CLEAR", 8: "CROWN"};
+  /* d59f (run X, Tyler 8 Dec "introduce the beats thing more carefully"): the FIRST time a player earns BEATS, one short card explains them; never again */
+  function beatsIntro(){ try { if (localStorage.getItem("bcBeatsIntro")) return; localStorage.setItem("bcBeatsIntro", "1"); setTimeout(() => { if (typeof flashWarn === "function") flashWarn("YOU EARNED BEATS", "BEATS add up every time you play, more when you play well. They unlock new gear for your player. Nothing to buy, ever.", 7000); const w = $("pwarn"); if (w){ w.classList.add("bxIntro"); setTimeout(() => w.classList.remove("bxIntro"), 7100); } }, 1400); } catch(_){} }
   function award(o){ const out = $("endPl"); if (out) out.hidden = true; if (!o) return "";
+    setTimeout(() => { try { const t = $("endPl"); if (t && !t.hidden && /BEATS/.test(t.textContent)) beatsIntro(); } catch(_){} }, 50);
     const pr = me(), T = pr || guest(); if (pr) BV(pr); T.stars = T.stars || {}; T.pb = T.pb || {}; T.pbd = T.pbd || {};
     const secs = Math.max(0, Math.min(3600, +o.secs || 0)); if (secs < 5 && !(o.score > 0)) return "";
     const Sb = (typeof SUBS !== "undefined" && SUBS[o.lv]) || null, L = Sb ? Sb.level : -1, step = Sb ? Sb.tier : 0, acc = o.acc == null ? null : +o.acc, td = today();
@@ -4520,10 +4530,11 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     (o.bonus || []).forEach(x => { if (x && x[1] > 0) add(String(x[0]), Math.round(x[1])); });
     let got = 0; const sp = o.game === "speed" || o.game === "marathon";
     if (!o.daily && L >= 0 && acc != null){
-      if (o.game === "copy" && acc >= .75) got |= 1;
-      if (sp && step >= 1 && acc >= .8) got |= 2;
-      if (sp && step >= 2 && o.diff && o.diff !== "normal" && acc >= .8) got |= 4;
-      if (sp && acc >= .8 && o.diff === "expert") got |= 8; }
+      const clr = o.fin && (sp ? true : acc >= .75);   /* d59f: a CLEAR = finished the game (Speed Run / Marathon: 5 great lines; others 75%+). Early exits bank BEATS only. */
+      if (clr) got |= 1;
+      if (clr && o.diff && o.diff !== "normal") got |= 2;
+      if (clr && o.diff === "expert") got |= 4;
+      if (clr && o.diff === "expert" && acc >= .85) got |= 8; }   /* d59f (run X): crown only from a FINISHED Expert clear (5 great lines) at 85%+; never from an early exit */
     got = B59CAS(got, T); const nw = got & ~st0, names = [];
     [1, 2, 4].forEach(b => { if (nw & b){ add("NEW STAR: " + STAR_NAME[b], 50); names.push(STAR_NAME[b]); } }); if (nw & 8){ add("EXPERT CROWN", 100); names.push("EXPERT CROWN"); }
     if (L >= 0) T.stars[L] = B59CAS(st0 | got, T);
@@ -4558,10 +4569,14 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 
   load();
   /* d59e repair (run W): a crown only exists after an Expert clear (pr.clears has "expert"); HEAR IT only after Copycat. Removes only what is provably wrong. */
-  try { if (!S.r59e){ let ch = 0; S.profiles.forEach(p => { if (!p || !p.stars) return; const noEx = !(p.clears || []).includes("expert"), pc = B59PC(p);
+  try { if (!S.r59e && !S.r59f){ let ch = 0; S.profiles.forEach(p => { if (!p || !p.stars) return; const noEx = !(p.clears || []).includes("expert"), pc = B59PC(p);
       Object.keys(p.stars).forEach(k => { const b = p.stars[k] | 0; let n = b; if (noEx) n &= ~8; if (!pc) n &= ~1; if (n !== b){ p.stars[k] = n; ch++; } }); });
       if (S.profiles.length){ S.r59e = 1; S.r59eN = ch; save(); } }
-    const g = guest(); if (!B59PC(g)){ let gc = 0; Object.keys(g.stars).forEach(k => { const b = g.stars[k] | 0; if (b & 1){ g.stars[k] = b & ~1; gc++; } }); if (gc) gsave(g); } } catch(_){}
+    const g = guest(); if (false && !B59PC(g)){ let gc = 0; Object.keys(g.stars).forEach(k => { const b = g.stars[k] | 0; if (b & 1){ g.stars[k] = b & ~1; gc++; } }); if (gc) gsave(g); } } catch(_){}
+  /* d59f STARS migration (run X): old HEAR IT / PLAY IT / OWN IT -> same NUMBER of stars, filled from the bottom (CLEAR, HARD, EXPERT); crowns kept. Nobody loses a star. Once per device. */
+  try { const pc = b => ((b & 1) ? 1 : 0) + ((b & 2) ? 1 : 0) + ((b & 4) ? 1 : 0), mig = o => { let c = 0; if (!o || !o.stars) return 0; Object.keys(o.stars).forEach(k => { const b = o.stars[k] | 0, n = ((1 << pc(b)) - 1) | (b & 8); if (n !== b){ o.stars[k] = n; c++; } }); return c; };
+    if (!S.r59f){ let c = 0; (S.profiles || []).forEach(p => c += mig(p)); S.r59f = 1; S.r59fN = c; save(); }
+    const g2 = guest(); if (g2 && !g2.r59f){ mig(g2); g2.r59f = 1; gsave(g2); } } catch(_){}
   window.__B59ME = () => me() || guest();
   window.BCP = {open: openL, close, award, stars: L => starsOf(me() || guest(), L), beats: () => { const p = me(); return p ? BV(p) : guest().beats; }, sync, name: () => (me() || {}).name || "", world: () => (me() || {}).world || "", active: () => !!me(), _hashPin: hashPin, _store: KEY};
   const boot = () => { sync(); watch(); };
@@ -5662,9 +5677,8 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     const acc = accNow(), secs = window.__B59 ? __B59.secs() : 0, mult = acc == null ? 1 : acc < .5 ? .5 : acc < .8 ? 1 : 1.5;
     const sofar = Math.round(10 * secs / 60 * mult) + bonus().reduce((a, b) => a + b[1], 0);
     const have = window.BCP && BCP.stars ? BCP.stars(L) : 0; let pend = 0;
-    if (acc != null && acc >= .8 && SPEEDLIKE.has(game)){ if (S.tier >= 1) pend |= 2; if (S.tier >= 2 && G.diff !== "normal") pend |= 4; if (G.diff === "expert") pend |= 8; }
-    if (game === "copy" && acc != null && acc >= .75) pend |= 1;
-    const all = B59CAS(have | pend), nw = all & ~have, NM = {1: "HEAR IT", 2: "PLAY IT", 4: "OWN IT", 8: "EXPERT CROWN"};
+    if ((G.goodMax || 0) >= 5 || (!SPEEDLIKE.has(game) && acc != null && acc >= .75)){ pend |= 1; if (G.diff !== "normal") pend |= 2; if (G.diff === "expert"){ pend |= 4; if (acc != null && acc >= .85) pend |= 8; } }
+    const all = B59CAS(have | pend), nw = all & ~have, NM = {1: "CLEAR", 2: "HARD CLEAR", 4: "EXPERT CLEAR", 8: "EXPERT CROWN"};
     const stars = [1, 2, 4].map(x => B59I.star(all & x)).join("") + (all & 8 ? B59I.crown() : "");
     const what = SPEEDLIKE.has(game) ? "great lines" : "right answers";
     const draw = () => { const N = SUBS[sel.v], NL = N.level;
