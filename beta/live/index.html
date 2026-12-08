@@ -4987,7 +4987,7 @@ function showSetup(){ stopRaid(); $("#raid").hidden = true; $("#setup").hidden =
 function startRaid(){ BCA.unlock(); clearLater(); Object.assign(B, {named:false, hp:HPMAX, hearts:3, shield:0, streak:0, round:0, turn:0, att:[], running:true, stats:{}});
   B.sections.forEach(s => B.stats[s] = {turns:0, clean:0, dmg:0, pts:0}); B.everyone = false;
   $("#glImg").style.visibility = ""; { const sh = R.querySelector("#shat"); if (sh) sh.remove(); } $("#rv").hidden = true;
-  $("#setup").hidden = true; $("#raid").hidden = false; $("#endc").hidden = true; $("#card").hidden = false; $("#end").hidden = false; $("#glImg").src = stageImg(); hud();
+  $("#nt").style.visibility = ""; $("#setup").hidden = true; $("#raid").hidden = false; $("#endc").hidden = true; $("#card").hidden = false; $("#end").hidden = false; $("#glImg").src = stageImg(); hud();
   banner("GLITCH WANTS A FIGHT", "PRESS PLAY ROUND WHEN READY"); showJudge(false); $("#play").hidden = false; newLine(); drawTable(); ping(); }
 function newLine(){ B.line = liveLine(B.level); B.shown = B.line.slice(); drawCard(); }
 /* run M M8 (6 Dec: "6 teams and you're waiting"): 5+ sections can play in pairs/threes; AUTO = pairs from 6 sections */
@@ -5016,19 +5016,19 @@ function countIn(t0, nb, beatS, accents){ const ci = $("#ci"), acc = accents || 
   later(t0 + nb * beatS, () => { ci.hidden = true; }); }
 /* run M M7 + M9: the section reveal (spin in the centre, flash, slide up to the banner) runs BEFORE any count-in click is scheduled */
 let RV = 0; const addT = (fn, ms) => { const id = setTimeout(() => { TIMERS.delete(id); fn(); }, ms); TIMERS.add(id); return id; };
-function reveal(done){ const rv = $("#rv"), box = $("#rvBox"), nm = $("#rvN"), kk = $("#rvK"), sb = $("#rvS"), name = who().toUpperCase(), att = B.att.length > 0;
+function reveal(done, sub0, onLand){ const rv = $("#rv"), box = $("#rvBox"), nm = $("#rvN"), kk = $("#rvK"), sb = $("#rvS"), name = who().toUpperCase(), att = B.att.length > 0;
   const reduce = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(_){ return false; } })();
   const pool = att ? [] : groups().map(g => g.join(" + ").toUpperCase());
   box.style.transition = "none"; box.style.transform = ""; box.style.opacity = "1"; box.className = "rvbox" + (att ? " att" : "");
   kk.textContent = att ? "GLITCH ATTACK" : (B.sections.length ? "UP NEXT" : "ROUND " + (B.round + 1));
   sb.textContent = att ? B.att.map(k => `${ATTACKS[k].n}: ${ATTACKS[k].d}`).join("  +  ") : "";
-  rv.hidden = false; B.rev = {start:BCA.ctx().currentTime};
-  const land = () => { nm.textContent = att ? "EVERYONE PLAYS" : name; B.named = true; try { hud(); } catch(_){} box.classList.add("flash"); if (att) try { BCA.buzz(BCA.ctx().currentTime + .02, .1); } catch(_){} else try { BCA.blip(BCA.ctx().currentTime + .02, true, .08); } catch(_){}
+  rv.hidden = false; B.rev = {start:BCA.ctx().currentTime}; $("#nt").style.visibility = "hidden";
+  const land = () => { try { if (onLand) onLand(); } catch(_){} $("#nt").style.visibility = ""; nm.textContent = att ? "EVERYONE PLAYS" : name; B.named = true; try { hud(); } catch(_){} box.classList.add("flash"); if (att) try { BCA.buzz(BCA.ctx().currentTime + .02, .1); } catch(_){} else try { BCA.blip(BCA.ctx().currentTime + .02, true, .08); } catch(_){}
     addT(() => { box.classList.remove("flash");
       const b = $(".banner").getBoundingClientRect(), r = box.getBoundingClientRect();
       const dx = (b.left + b.width / 2) - (r.left + r.width / 2), dy = (b.top + b.height / 2) - (r.top + r.height / 2), sc = Math.min(1, b.height / Math.max(1, r.height));
       box.style.transition = reduce ? "none" : "transform .38s cubic-bezier(.5,0,.75,0), opacity .38s"; box.style.transform = `translate(${dx}px,${dy}px) scale(${sc.toFixed(3)})`; box.style.opacity = "0";
-      banner(att ? "EVERYONE PLAYS" : `${name}: PLAY IT`, att ? sb.textContent : "1 BAR COUNT-IN");
+      banner(att ? "EVERYONE PLAYS" : `${name}: PLAY IT`, att ? sb.textContent : (sub0 == null ? "1 BAR COUNT-IN" : sub0));
       addT(() => { rv.hidden = true; B.rev.done = BCA.ctx().currentTime; done(); }, reduce ? 60 : 400); }, reduce ? 300 : (att ? 900 : 620)); };
   if (reduce || pool.length < 2){ nm.textContent = att ? "GLITCH ATTACK" : name; addT(land, att && !reduce ? 450 : 250); return; }
   /* slot-machine spin: names roll past, slowing down, and stop on the section that plays */
@@ -5037,11 +5037,18 @@ function reveal(done){ const rv = $("#rv"), box = $("#rvBox"), nm = $("#rvN"), k
     k = (k + 1) % pool.length; if (step === steps - 1) k = target < 0 ? k : target; nm.textContent = pool[k]; nm.classList.remove("roll"); void nm.offsetWidth; nm.classList.add("roll");
     try { BCA.tom(BCA.ctx().currentTime + .01, step); } catch(_){} step++; addT(roll, 45 + step * step * 1.6); };
   nm.textContent = pool[k]; roll(); }
-function playRound(){ if (!B.running || $("#play").hidden) return; nxClear(); $("#play").hidden = true;
-  B.att = (B.round + 1) % 3 === 0 ? rollAttack() : []; B.everyone = B.att.length > 0;
+/* d58 W (7 Dec 10:28pm: "why is there a scrolling randomiser ... after it's already landed on the new page and has the text up the top of a section to play. The randomiser should happen first?"):
+   ONE order for every round: spin (music hidden, no section text) -> lands -> the NEW line + "<SECTION>: PLAY IT" -> (3-2-1 or PLAY ROUND) -> count-in.
+   From round 2 the spin runs straight after the HIT/MISS result, before the countdown; the new line is drawn only when the spin lands. */
+function attTxt(){ return B.att.map(k => `${ATTACKS[k].n}: ${ATTACKS[k].d}`).join("  +  "); }
+function bigTxt(){ return B.everyone ? "EVERYONE PLAYS" : `${who().toUpperCase()}: PLAY IT`; }
+function spinNext(sub, after){ B.att = (B.round + 1) % 3 === 0 ? rollAttack() : []; B.everyone = B.att.length > 0;
   if (B.att.length) $("#glImg").classList.add("atk");
-  hud(); drawCard(); banner("", ""); const my = ++RV;
-  reveal(() => { if (my === RV && B.running) schedRound(); });
+  hud(); banner("", ""); const my = ++RV; B.spun = true;
+  reveal(() => { if (my === RV && B.running) after(); }, sub, () => { if (B.pendingLine){ B.pendingLine = false; newLine(); } else drawCard(); }); }
+function playRound(){ if (!B.running || $("#play").hidden) return; nxClear(); $("#play").hidden = true;
+  if (B.spun){ B.spun = false; banner(bigTxt(), B.everyone ? attTxt() : "1 BAR COUNT-IN"); schedRound(); ping(); return; }
+  spinNext("1 BAR COUNT-IN", () => { B.spun = false; schedRound(); });
   ping(); }
 function schedRound(){
   const l = LV(), T = BCN.TS[l.ts], qS = (l.ts === "6/8" ? 40 : 60) / tempo(), barS = T.len * qS, c = BCA.ctx(), t0 = c.currentTime + .35;
@@ -5070,20 +5077,22 @@ function judge(kind){ if (!B.judging) return; showJudge(false); const g = group(
   const wasAll = B.everyone; B.everyone = false; B.named = false; B.att = [];   /* d56 U: the attack ends with its round (HUD tempo + warning were left over) */
   $("#glImg").src = stageImg(); B.round++; if (!wasAll) B.turn++; hud(); drawTable();
   if (B.hp <= 0) return finish(true); if (B.hearts <= 0) return finish(false);
-  newLine(); addT(() => { if (B.running) nextUp(); }, 1400); }
+  B.pendingLine = true; B.spun = false; addT(() => { if (B.running) nextUp(); }, 1400); }
 /* d56 U (7 Dec: "When pressing next round, it already says horns and then does the randomiser anyway ... Can we streamline/combine this.
    Once you score something, should it automatically or more seamlessly move to next round?"): the spin is the only announcement;
    with AUTO NEXT ROUND on, a 3-2-1 bar runs and the next round starts itself (PLAY NOW skips the wait, PAUSE stops it) */
 let NX = null;
 function nxClear(){ if (NX){ clearInterval(NX.iv); NX = null; } const p = $("#pause"); if (p) p.hidden = true; const b = $("#nxBar"); if (b) b.hidden = true; $("#play").textContent = "PLAY ROUND"; }
-function nextUp(){ nxClear(); const att = B.round % 3 === 2; $("#play").hidden = false; ping();
-  if (B.autoNext === false){ banner(att ? "NEXT: GLITCH ATTACK" : "NEXT ROUND", att ? "EVERYONE PLAYS · PRESS PLAY ROUND" : "PRESS PLAY ROUND"); return; }
+function nextUp(){ nxClear(); $("#play").hidden = true; ping();
+  spinNext(B.autoNext === false ? "PRESS PLAY ROUND" : "STARTS IN 3", nextReady); }
+function nextReady(){ const big = bigTxt(), pre = B.everyone ? attTxt() + " · " : ""; $("#play").hidden = false; ping();
+  if (B.autoNext === false){ banner(big, pre + "PRESS PLAY ROUND"); return; }
   const T = 3000, t0 = performance.now(), bar = $("#nxBar"), fill = bar.querySelector("i"); bar.hidden = false; $("#pause").hidden = false; $("#play").textContent = "PLAY NOW";
   const tick = () => { const left = T - (performance.now() - t0); fill.style.width = Math.max(0, 100 * left / T) + "%";
-    banner(att ? "NEXT: GLITCH ATTACK" : "NEXT ROUND", `${att ? "EVERYONE PLAYS · " : ""}STARTS IN ${Math.max(1, Math.ceil(left / 1000))}`);
+    banner(big, `${pre}STARTS IN ${Math.max(1, Math.ceil(left / 1000))}`);
     if (left <= 0){ nxClear(); if (B.running && !$("#play").hidden) playRound(); } };
   NX = {iv:setInterval(tick, 100)}; tick(); }
-function nxPause(){ nxClear(); if (!B.running) return; $("#play").hidden = false; banner("PAUSED", "PRESS PLAY ROUND WHEN READY"); ping(); }
+function nxPause(){ nxClear(); if (!B.running) return; $("#play").hidden = false; if (B.spun) banner(bigTxt(), "PAUSED · PRESS PLAY ROUND WHEN READY"); else banner("PAUSED", "PRESS PLAY ROUND WHEN READY"); ping(); }
 function ranked(){ return B.sections.map(s => ({s, ...B.stats[s], rate: B.stats[s].turns ? B.stats[s].clean / B.stats[s].turns : 0})).sort((a, b) => b.pts - a.pts || b.rate - a.rate || a.turns - b.turns); }   /* run M: ranked by POINTS */
 /* during the raid: one short line of chips, best first; at the end: the full table, best row green */
 function drawTable(){ const box = $("#secTable"); if (!B.sections.length){ box.hidden = true; return; } box.hidden = false;
@@ -5127,7 +5136,7 @@ function shatter(){ const img = $("#glImg"), r = img.getBoundingClientRect(); if
       if (t < T) requestAnimationFrame(fr); else cv.remove(); };
     requestAnimationFrame(fr); };
   src.src = GLB[7]; }
-function stopRaid(){ try { nxClear(); } catch(_){} B.running = false; B.judging = false; B.everyone = false; RV++; clearLater(); pvStop(true); { const rv = $("#rv"); if (rv) rv.hidden = true; } try { BCA.kill(); } catch(_){} const ci = $("#ci"); if (ci) ci.hidden = true; }
+function stopRaid(){ try { nxClear(); } catch(_){} B.running = false; B.judging = false; B.everyone = false; B.spun = false; RV++; clearLater(); pvStop(true); { const rv = $("#rv"); if (rv) rv.hidden = true; } try { BCA.kill(); } catch(_){} const ci = $("#ci"); if (ci) ci.hidden = true; }
 
 /* ---- Live shell: a full-window panel like King of the Hill (Live's full screen, phone remote, lights delay); CSS + ids sealed in a shadow root ---- */
 const host = document.createElement("div"); host.id = "bossRaid"; host.className = "overlay brhost"; host.hidden = true;
