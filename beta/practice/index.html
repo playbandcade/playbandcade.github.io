@@ -774,7 +774,8 @@ html.play54 #pad,html.play54 #musicWrap,html.play54 #scrGame .banner,html.play54
 }
 
 </style>
-<style id="d58b-fix">@media (max-width:700px){body.playing #scrGame .controls>#hear[disabled]{display:none}}@media (max-width:700px) and (max-height:760px){#scrGame .dtempo span{display:flex;align-items:baseline;gap:6px;line-height:1}#scrGame .dtempo span small{font-size:11px}#scrGame .dtempo .btn{min-height:40px}#scrGame .dsame{display:none}}</style><script id="d59cicons">/* ===== d59c (run U, 7 Dec night): pixel icons for BEATS, stars, the EXPERT crown, mic, chevron, trophy. Loaded in <head> so every module can use them. No emoji (rule 74). ===== */
+<style id="d58b-fix">@media (max-width:700px){body.playing #scrGame .controls>#hear[disabled]{display:none}}@media (max-width:700px) and (max-height:760px){#scrGame .dtempo span{display:flex;align-items:baseline;gap:6px;line-height:1}#scrGame .dtempo span small{font-size:11px}#scrGame .dtempo .btn{min-height:40px}#scrGame .dsame{display:none}}</style><script id="d59dcas">window.B59CAS = function(b){ b = (+b || 0) | 0; if (b & 8) b |= 7; if (b & 4) b |= 3; if (b & 2) b |= 1; return b; };</script>
+<script id="d59cicons">/* ===== d59c (run U, 7 Dec night): pixel icons for BEATS, stars, the EXPERT crown, mic, chevron, trophy. Loaded in <head> so every module can use them. No emoji (rule 74). ===== */
 (function(){
   var PAL = {g:"#FFC42E", d:"#C98F00", c:"#FFF6E4", o:"#4A4F60", O:"#363A48", w:"#FFFFFF"};
   function pix(rows, cls, label){ var h = rows.length, w = rows[0].length, r = "";
@@ -784,13 +785,14 @@ html.play54 #pad,html.play54 #musicWrap,html.play54 #scrGame .banner,html.play54
   var STAR = ["....g....", "...ggg...", "ggggggggg", ".gggggdd.", "..ggggd..", "..gg.dd..", ".gg...dd."];
   var STAR_OFF = STAR.map(function(r){ return r.replace(/g/g, "o").replace(/d/g, "O"); });
   var CROWN = ["g...g...g", "gg.gcg.gg", "ggggggggg", "gcgggggcg", "ddddddddd"];
+  var CROWN_OFF = CROWN.map(function(r){ return r.replace(/[gc]/g, "o").replace(/d/g, "O"); });
   var BEAT = ["...gg..", "...ggg.", "...g.gg", "...g..g", "...g...", "...g...", ".ggg...", "ggggd..", "ggggd..", ".ddd..."];
   var MIC = ["..ggg..", ".ggggg.", ".gcgcg.", ".ggggg.", ".gcgcg.", ".ggggg.", "g.ggg.g", "g.....g", ".g...g.", "..ggg..", "...g...", ".ggggg."];
   var CHEV = ["g...", "gg..", ".gg.", "..gg", ".gg.", "gg..", "g..."];
   var TROPHY = ["ggggggg", "gcggggd", "ggggggd", ".ggggd.", "..ggd..", "...g...", "..ggg..", ".ddddd."];
   window.B59I = {
     star: function(on){ return pix(on ? STAR : STAR_OFF, "st" + (on ? " on" : ""), on ? "star" : "no star yet"); },
-    crown: function(){ return pix(CROWN, "cr", "EXPERT crown"); },
+    crown: function(on){ return on === false ? pix(CROWN_OFF, "cr off", "no EXPERT crown yet") : pix(CROWN, "cr", "EXPERT crown"); },
     beat: function(){ return pix(BEAT, "bt"); },
     mic: function(){ return pix(MIC, "mic"); },
     chev: function(){ return pix(CHEV, "chev"); },
@@ -4260,8 +4262,8 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   function absorbGuest(pr){ const g = guest(); if (!g.beats && !Object.keys(g.stars).length) return; BV(pr); pr.beats += g.beats; pr.pts = (pr.pts || 0) + Math.round(g.beats / 5);
     Object.keys(g.stars).forEach(k => pr.stars[k] = (pr.stars[k] || 0) | g.stars[k]); Object.assign(pr.pb, g.pb); if (g.dday) pr.dday = g.dday; if (g.ms) pr.ms = Object.assign({}, g.ms, pr.ms || {});
     try { localStorage.removeItem(GKEY); } catch(_){} }
-  const starsOf = (o, L) => ((o && o.stars) || {})[L] || 0;
-  const starN = o => Object.values((o && o.stars) || {}).reduce((n, b) => n + (b & 1 ? 1 : 0) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0), 0);
+  const starsOf = (o, L) => B59CAS(((o && o.stars) || {})[L] || 0);
+  const starN = o => Object.values((o && o.stars) || {}).map(B59CAS).reduce((n, b) => n + (b & 1 ? 1 : 0) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0), 0);
   const crownN = o => Object.values((o && o.stars) || {}).filter(b => b & 8).length;   /* d56: in points order, so NEXT is really the next unlock */
   const FREE = {design:["stripes","star"], top:["gold","blue","green"], hair:["brown","black","blonde","red"], bg:["bandroom","practice"]};
   const DAILY_CAP = 4;
@@ -4415,7 +4417,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       <div class="bl-card bl-me"><canvas class="bl-av" id="blCv" width="48" height="48" aria-label="Your player"></canvas>
         <div class="bl-plate">${esc(pr.name)}</div><div class="bl-dim bl-small">World board: ${esc(pr.world || pr.name)}</div>
         <div class="bl-chips"><span class="bl-chip rank">${esc(((window.BCRANK && BCRANK().name) || "Beginner").toUpperCase())}</span><span class="bl-chip gold">${esc(TIERS[look.tier || 0].toUpperCase())} &nbsp;${esc((INSTS.find(i => i[0] === look.inst) || INSTS[9])[1].toUpperCase())}</span>${ctx.preview ? '<span class="bl-chip prev">PREVIEW ONLY</span>' : ""}</div>
-        <div class="bl-pts b59tally"><span>${B59I.beat()}<b>${fmtB(BV(pr))}</b><small>BEATS</small></span><span>${B59I.star(1)}<b>${starN(pr)}</b><small>STARS</small></span><span>${B59I.crown()}<b>${crownN(pr)}</b><small>EXPERT CROWNS</small></span></div>
+        <div class="bl-pts b59tally"><span>${B59I.beat()}<b>${fmtB(BV(pr))}</b><small>BEATS</small></span><span>${B59I.star(1)}<b>${starN(pr)}</b><small>STARS</small></span><span>${B59I.crown(crownN(pr) > 0)}<b>${crownN(pr)}</b><small>EXPERT CROWNS</small></span></div>
         <div class="bl-bar" role="progressbar" aria-label="Progress to the next unlock" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
         <p class="bl-dim bl-small">${nx ? `Next: <b>${esc(nx[3])}</b> at ${fmtB(nx[0])} BEATS, about ${left} more ${left === 1 ? "minute" : "minutes"} of good playing.` : "Everything unlocked. Legend."}</p>
         <p class="bl-dim bl-small">Every Practice game earns BEATS: 10 a minute of real playing, more when you play well, bonuses for a new best, a new star and the Daily.</p>
@@ -4490,7 +4492,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     card(); setupNote(); }
   function card(){ const box = $("bcpCard"); if (!box) return; const pr = me();
     if (pr){ if (pr.day !== today()){ pr.day = today(); pr.today = 0; save(); } const nx = nextUnlock(pr), pv = prevStep(pr), pct = nx ? Math.round((BV(pr) - pv) / (nx[0] - pv) * 100) : 100;
-      box.innerHTML = `<button class="bcp-in" id="bcpOpen" aria-label="Open your player locker"><img class="bcp-av" alt="" src="${avURL(pr.look)}"><span class="bcp-t"><b>${esc(pr.name)}</b><span class="bcp-bar"><i style="width:${pct}%"></i></span><small class="b59ct">${B59I.beat()}${fmtB(BV(pr))}<i class="gap"></i>${B59I.star(1)}${starN(pr)}<i class="gap"></i>${B59I.crown()}${crownN(pr)}<span>${nx ? ` · next: ${esc(nx[3])}` : " · all unlocked"}</span></small></span><span class="bcp-k">LOCKER</span></button>`;
+      box.innerHTML = `<button class="bcp-in" id="bcpOpen" aria-label="Open your player locker"><img class="bcp-av" alt="" src="${avURL(pr.look)}"><span class="bcp-t"><b>${esc(pr.name)}</b><span class="bcp-bar"><i style="width:${pct}%"></i></span><small class="b59ct">${B59I.beat()}${fmtB(BV(pr))}<i class="gap"></i>${B59I.star(1)}${starN(pr)}<i class="gap"></i>${B59I.crown(crownN(pr) > 0)}${crownN(pr)}<span>${nx ? ` · next: ${esc(nx[3])}` : " · all unlocked"}</span></small></span><span class="bcp-k">LOCKER</span></button>`;
     } else if (S.profiles.length){
       box.innerHTML = `<button class="bcp-in" id="bcpOpen"><span class="bcp-avs">${S.profiles.slice(0, 3).map(p => `<img class="bcp-av" alt="" src="${avURL(p.look)}">`).join("")}</span><span class="bcp-t"><b>Who's playing?</b><small>${S.profiles.some(p => p.own) ? "Tap your player (your own phone: no PIN)" : "Tap your player and type your PIN"}</small></span><span class="bcp-k">PLAYERS</span></button>`;
     } else {
@@ -4508,7 +4510,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     const pr = me(), T = pr || guest(); if (pr) BV(pr); T.stars = T.stars || {}; T.pb = T.pb || {}; T.pbd = T.pbd || {};
     const secs = Math.max(0, Math.min(3600, +o.secs || 0)); if (secs < 5 && !(o.score > 0)) return "";
     const Sb = (typeof SUBS !== "undefined" && SUBS[o.lv]) || null, L = Sb ? Sb.level : -1, step = Sb ? Sb.tier : 0, acc = o.acc == null ? null : +o.acc, td = today();
-    const st0 = L >= 0 ? (T.stars[L] || 0) : 0, mult = acc == null ? 1 : acc < .5 ? .5 : acc < .8 ? 1 : 1.5;
+    const st0 = L >= 0 ? B59CAS(T.stars[L] || 0) : 0, mult = acc == null ? 1 : acc < .5 ? .5 : acc < .8 ? 1 : 1.5;
     let play = 10 * secs / 60 * mult; if (!o.daily && (st0 & 7) === 7) play *= .5; play = Math.round(play);
     let earned = play; const bits = [], rows = [["PLAYING", play]]; const add = (lb, n) => { earned += n; bits.push(`+${n} ${lb.toLowerCase()}`); rows.push([lb, n]); };
     if (o.daily && T.dday !== td){ T.dday = td; add("FIRST DAILY TODAY", 50); }
@@ -4520,9 +4522,9 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       if (sp && step >= 1 && acc >= .8) got |= 2;
       if (sp && step >= 2 && o.diff && o.diff !== "normal" && acc >= .8) got |= 4;
       if (sp && acc >= .8 && (step === 3 || o.diff === "rests")) got |= 8; }
-    const nw = got & ~st0, names = [];
+    got = B59CAS(got); const nw = got & ~st0, names = [];
     [1, 2, 4].forEach(b => { if (nw & b){ add("NEW STAR: " + STAR_NAME[b], 50); names.push(STAR_NAME[b]); } }); if (nw & 8){ add("EXPERT CROWN", 100); names.push("EXPERT CROWN"); }
-    if (L >= 0) T.stars[L] = st0 | got;
+    if (L >= 0) T.stars[L] = B59CAS(st0 | got);
     if (o.daily) try { const n = window.BCDSTREAK ? BCDSTREAK.now() : 0; T.ms = T.ms || {}; [[3, 50], [7, 100], [14, 150], [30, 300]].forEach(([d, b]) => { if (n >= d && !T.ms[d]){ T.ms[d] = 1; add(`${d}-DAY STREAK`, b); } }); } catch(_){}
     let line, gotU = [], nb = 0, tail = "";
     if (pr){ const before = pr.beats, bb = BADGES.filter(b => b[3](pr)).length; if (pr.day !== td){ pr.day = td; pr.today = 0; }
@@ -5654,7 +5656,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     const have = window.BCP && BCP.stars ? BCP.stars(L) : 0; let pend = 0;
     if (acc != null && acc >= .8 && SPEEDLIKE.has(game)){ if (S.tier >= 1) pend |= 2; if (S.tier >= 2 && G.diff !== "normal") pend |= 4; if (S.tier === 3 || G.diff === "rests") pend |= 8; }
     if (game === "copy" && acc != null && acc >= .75) pend |= 1;
-    const all = have | pend, nw = pend & ~have, NM = {1: "HEAR IT", 2: "PLAY IT", 4: "OWN IT", 8: "EXPERT CROWN"};
+    const all = B59CAS(have | pend), nw = all & ~have, NM = {1: "HEAR IT", 2: "PLAY IT", 4: "OWN IT", 8: "EXPERT CROWN"};
     const stars = [1, 2, 4].map(x => B59I.star(all & x)).join("") + (all & 8 ? B59I.crown() : "");
     const what = SPEEDLIKE.has(game) ? "great lines" : "right answers";
     const draw = () => { const N = SUBS[sel.v], NL = N.level;
@@ -5665,7 +5667,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
         <div class="b59sofar"><span class="sb">${B59I.beat()}<b>+${sofar}</b><small>BEATS SO FAR</small></span><span class="ss"><small>LEVEL ${L + 1}</small><span>${stars}</span>${nw ? `<small class="nw">NEW: ${[1, 2, 4, 8].filter(b => nw & b).map(b => NM[b]).join(" + ")}</small>` : ""}</span></div>
         <div class="b59nx"><small>NEXT</small>${lvFig(sel.v, "lvsfig sm")}<b>${E(N.id)} ${E(N.stage)}</b><span>${E(LEVELS[NL].n)}</span></div>
         <div class="b59steps" role="radiogroup" aria-label="Step">${LETTERS.map((x, j) => { const k = subIdx(NL, j); return `<button type="button" role="radio" aria-checked="${k === sel.v}" data-v="${k}"><b>${x}</b><small>${E(SUBS[k].stage)}</small></button>`; }).join("")}</div>
-        <div class="b59steps b59df" role="radiogroup" aria-label="Difficulty">${DORD.filter(k => DIFF[k]).map(k => `<button type="button" role="radio" aria-checked="${sel.df === k}" data-df="${k}"><b>${DNAME[k]}</b>${k === "expert" ? `<small class="cr">${B59I.crown()}</small>` : `<small>x${DIFF[k].x}</small>`}</button>`).join("")}</div>
+        <div class="b59steps b59df" role="radiogroup" aria-label="Difficulty">${DORD.filter(k => DIFF[k]).map(k => `<button type="button" role="radio" aria-checked="${sel.df === k}" data-df="${k}"><b>${DNAME[k]}</b>${k === "expert" ? `<small class="cr">${B59I.crown(!!(all & 8))}</small>` : `<small>x${DIFF[k].x}</small>`}</button>`).join("")}</div>
         <button class="btn b59go" id="lvGo">LEVEL UP: PLAY ${E(N.id)}</button>
         <button class="btn alt" id="lvStay">Keep going on ${E(S.id)}</button>
         <p class="b59fine">Your ${E(S.id)} score, BEATS and stars are saved when you move up.</p></div>`;
@@ -5696,6 +5698,42 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   if (typeof menu === "function"){ const _m = menu; menu = window.menu = function(){ const r = _m.apply(this, arguments); try { watch(); } catch(_){} return r; }; }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
   setTimeout(watch, 1200);
+})();
+</script>
+<style id="d59dcss">/* d59d: LEVEL UP chip gets its own thin strip at the top of the music box (never over notes) */
+#musicWrap.b59hasgoal{padding-top:26px!important;box-sizing:border-box}
+#musicWrap .b59goal{top:4px;right:8px;padding:3px 7px}
+/* d59d: level-change banner is a calm dark card, not a red warning; it never blocks taps */
+.pwarn.b59ok{background:#1E2230;border:3px solid #FFC42E;color:#FFF6E4;top:12%;width:min(92vw,440px);max-width:none;padding:8px 14px;gap:2px;border-radius:12px}
+.pwarn.b59ok b{color:#FFC42E;font-size:22px}
+.pwarn.b59ok span{font-size:14px;line-height:1.3}
+/* d59d: grey crown = not earned yet (no pop) */
+.b59px.cr.off{animation:none!important}
+/* d59d: START pad text fits on 320 px phones */
+@media (max-width:350px){#pad{font-size:12px;line-height:1.45;letter-spacing:.04em}}
+/* d59d: two-line game titles on the start card no longer touch (WHO PLAYED IT RIGHT? at 320 px) */
+#pintro b{line-height:1.4}
+/* d59d (row 267): locked price on a Locker tile wraps to two lines instead of running out of the tile */
+.bl-it .bl-lkt{white-space:normal!important;line-height:1.25;text-align:center;max-width:100%;display:block}
+/* d59d (row 268): My progress level table fits 320-375 px phones (WebKit was 7-47 px too wide) */
+@media (max-width:400px){.plv{table-layout:fixed;font-size:11.5px}.plv td,table.plv th{padding:3px 2px}.plv td.ln{max-width:none}.plv tr>*:first-child{width:9%}.plv tr>*:nth-child(n+2):nth-child(-n+5){width:15%}.plv th{font-size:10.5px;overflow:hidden;text-overflow:ellipsis}}
+</style>
+<script id="d59d">/* ===== d59d (run V, 7 Dec night): the director's 9:32pm notes on Practice.
+   LEVEL UP chip sits on the music box's top edge, never over notes ·
+   the red level-change banner is gone the moment the count-in starts (and is no longer red) · stars fill downward (B59CAS, defined in <head>) ·
+   EXPERT crown grey until earned. Device only; nothing new is sent. No emoji (rule 74). ===== */
+(function(){
+  const $ = id => document.getElementById(id);
+  /* 1. LEVEL UP chip: give it its own strip at the top of the music box (toggled with the chip, so other games keep their full box) */
+  function stripSync(){ const w = $("musicWrap"), c = $("b59goal"); if (w) w.classList.toggle("b59hasgoal", !!(c && !c.hidden)); }
+  if (typeof hud === "function"){ const _h = hud; hud = window.hud = function(){ const r = _h.apply(this, arguments); try { stripSync(); } catch(_){} return r; }; }
+  if (typeof startGame === "function"){ const _s = startGame; startGame = window.startGame = function(){ const r = _s.apply(this, arguments); try { stripSync(); } catch(_){} return r; }; }
+  /* 2. level-change banner: not red, and gone as soon as the count-in starts */
+  function warnOff(){ const w = $("pwarn"); if (w && !w.hidden){ w.hidden = true; try { clearTimeout(flashWarn.t); } catch(_){} } }
+  if (typeof srGo === "function"){ const _g = srGo; srGo = window.srGo = function(){ warnOff(); return _g.apply(this, arguments); }; }
+  if (typeof switchLevel === "function"){ const _sw = switchLevel; switchLevel = window.switchLevel = function(){ const r = _sw.apply(this, arguments);
+      try { const w = $("pwarn"), m = $("msg"); if (w && !w.hidden && /^NOW /.test(w.textContent)){ w.classList.add("b59ok"); if (m){ const t = m.getBoundingClientRect().top; if (t > 0) w.style.top = Math.round(t - 6) + "px"; } } } catch(_){} return r; }; }
+  if (typeof flashWarn === "function"){ const _fw = flashWarn; flashWarn = window.flashWarn = function(){ const w = $("pwarn"); if (w){ w.classList.remove("b59ok"); w.style.top = ""; } return _fw.apply(this, arguments); }; }
 })();
 </script>
 </body>
