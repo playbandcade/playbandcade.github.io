@@ -774,7 +774,8 @@ html.play54 #pad,html.play54 #musicWrap,html.play54 #scrGame .banner,html.play54
 }
 
 </style>
-<style id="d58b-fix">@media (max-width:700px){body.playing #scrGame .controls>#hear[disabled]{display:none}}@media (max-width:700px) and (max-height:760px){#scrGame .dtempo span{display:flex;align-items:baseline;gap:6px;line-height:1}#scrGame .dtempo span small{font-size:11px}#scrGame .dtempo .btn{min-height:40px}#scrGame .dsame{display:none}}</style><script id="d59dcas">window.B59CAS = function(b){ b = (+b || 0) | 0; if (b & 8) b |= 7; if (b & 4) b |= 3; if (b & 2) b |= 1; return b; };</script>
+<style id="d58b-fix">@media (max-width:700px){body.playing #scrGame .controls>#hear[disabled]{display:none}}@media (max-width:700px) and (max-height:760px){#scrGame .dtempo span{display:flex;align-items:baseline;gap:6px;line-height:1}#scrGame .dtempo span small{font-size:11px}#scrGame .dtempo .btn{min-height:40px}#scrGame .dsame{display:none}}</style><script id="d59dcas">window.B59PC = function(o){ if (!o) return false; if (o.gp && o.gp.copy) return true; var pb = o.pb || {}; for (var k in pb) if (k.indexOf("copy|") === 0) return true; return false; };
+window.B59CAS = function(b, o){ b = (+b || 0) | 0; if (o === undefined && window.__B59ME){ try { o = window.__B59ME(); } catch(_){} } if (b & 8) b |= 6; if (b & 4) b |= 2; if ((b & 2) && window.B59PC(o)) b |= 1; return b; };</script>
 <script id="d59cicons">/* ===== d59c (run U, 7 Dec night): pixel icons for BEATS, stars, the EXPERT crown, mic, chevron, trophy. Loaded in <head> so every module can use them. No emoji (rule 74). ===== */
 (function(){
   var PAL = {g:"#FFC42E", d:"#C98F00", c:"#FFF6E4", o:"#4A4F60", O:"#363A48", w:"#FFFFFF"};
@@ -2653,7 +2654,7 @@ function introHide(){ const w = $("pintro"); if (w) w.hidden = true; }
 document.addEventListener("pointerdown", introHide, true); document.addEventListener("keydown", introHide, true);
 /* run B 3 Dec (pick 2 Dec): Normal / Hard / Sneaky Rests / Expert. Sneaky Rests = the old "Count the rests" switch (3-4 notes in two bars) + Hard's rules */
 const DIFF = {normal:{n:"Normal", s:"Normal", x:1, d:"Counting shown. Hear it first if you like."}, hard:{n:"Hard ×1.5", s:"Hard", x:1.5, d:"No counting, no replays."},
-  rests:{n:"Extra: Hard Rests ×1.75", s:"Extra: Hard Rests", x:1.75, d:"Fewer notes, more rests (3-4 notes in two bars): count every rest. No counting, no replays."},
+  rests:{n:"Extra:\u00a0Hard\u00a0Rests\u00a0×1.75", s:"Extra:\u00a0Hard\u00a0Rests", x:1.75, d:"Fewer notes, more rests (3-4 notes in two bars): count every rest. No counting, no replays."},
   expert:{n:"Expert ×2", s:"Expert", x:2, d:"MEMORY MODE: the music DISAPPEARS after the count-in, so you play it from memory. No counting, faster."}};
 if (P.rests){ if (!P.diff || P.diff === "normal") P.diff = "rests"; delete P.rests; }   /* the old switch becomes the difficulty */
 const diff = () => DIFF[P.diff] ? P.diff : "normal";
@@ -3346,7 +3347,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") worldClose()
    lights (visual) offset, and a quit warning. Only function declarations + var here: menu() runs before this part of the file is evaluated. */
 var SESS = {tries: 0, asked: false, scrollT: 0, quitT: 0}, LVS = {st: null};
 function dS(k){ return (DIFF[k] || DIFF.normal).s; }
-function lvChipHTML(i, df){ const S = SUBS[i]; if (!S) return ""; return `<b>LEVEL ${esc(S.id)}</b><span class="cn"> · ${esc(LEVELS[S.level].n.toUpperCase())}</span><span class="cd"> · ${esc(dS(df).toUpperCase())}</span>`; }
+function lvChipHTML(i, df){ const S = SUBS[i]; if (!S) return ""; return `<b>LEVEL ${esc(S.id)}</b><span class="cn"> · ${esc(LEVELS[S.level].n.toUpperCase())}</span><span class="cd"><i class="sep"> · </i>${esc(dS(df).toUpperCase())}</span>`; }
 function lvDefault(g){ if (g === "daily") return dailyLv(); const L = P.lastLv || {}; return SUBS[L[g]] ? L[g] : SUBS[P.lv] ? P.lv : 0; }
 /* d53: the preview shows what THIS tier plays (PV_SHOW); the level list row (lpf) shows the whole level; the Daily draws today's real line */
 const FIGTOK = {q:[["q"]], qr:[["qr"]], e:[["8","8"]], er:[["8r","8"]], h:[["h"]], w:[["w"]], dh:[["dh"]], dq:[["dq"],["8"]], s:[["16","16","16","16"]], sy:[["8"],["q"],["8"]],
@@ -4260,15 +4261,15 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   function guest(){ let g = null; try { g = JSON.parse(localStorage.getItem(GKEY) || "null"); } catch(_){} if (!g || typeof g !== "object") g = {}; g.beats = g.beats || 0; g.stars = g.stars || {}; g.pb = g.pb || {}; g.pbd = g.pbd || {}; return g; }
   function gsave(g){ try { localStorage.setItem(GKEY, JSON.stringify(g)); } catch(_){} }
   function absorbGuest(pr){ const g = guest(); if (!g.beats && !Object.keys(g.stars).length) return; BV(pr); pr.beats += g.beats; pr.pts = (pr.pts || 0) + Math.round(g.beats / 5);
-    Object.keys(g.stars).forEach(k => pr.stars[k] = (pr.stars[k] || 0) | g.stars[k]); Object.assign(pr.pb, g.pb); if (g.dday) pr.dday = g.dday; if (g.ms) pr.ms = Object.assign({}, g.ms, pr.ms || {});
+    Object.keys(g.stars).forEach(k => pr.stars[k] = (pr.stars[k] || 0) | g.stars[k]); Object.assign(pr.pb, g.pb); if (g.gp) pr.gp = Object.assign({}, pr.gp || {}, g.gp); if (g.dday) pr.dday = g.dday; if (g.ms) pr.ms = Object.assign({}, g.ms, pr.ms || {});
     try { localStorage.removeItem(GKEY); } catch(_){} }
-  const starsOf = (o, L) => B59CAS(((o && o.stars) || {})[L] || 0);
-  const starN = o => Object.values((o && o.stars) || {}).map(B59CAS).reduce((n, b) => n + (b & 1 ? 1 : 0) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0), 0);
+  const starsOf = (o, L) => B59CAS(((o && o.stars) || {})[L] || 0, o || null);
+  const starN = o => Object.values((o && o.stars) || {}).map(b => B59CAS(b, o || null)).reduce((n, b) => n + (b & 1 ? 1 : 0) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0), 0);
   const crownN = o => Object.values((o && o.stars) || {}).filter(b => b & 8).length;   /* d56: in points order, so NEXT is really the next unlock */
   const FREE = {design:["stripes","star"], top:["gold","blue","green"], hair:["brown","black","blonde","red"], bg:["bandroom","practice"]};
   const DAILY_CAP = 4;
   const PTS = {normal:40, hard:50, rests:55, expert:60};
-  const DNAME = {normal:"Normal", hard:"Hard", rests:"Extra: Hard Rests", expert:"Expert"};
+  const DNAME = {normal:"Normal", hard:"Hard", rests:"Extra:\u00a0Hard\u00a0Rests", expert:"Expert"};
   const BADGES = [["first","First Note","Finish your first session",s => s.sessions >= 1],["hat","Hat Trick","3 sessions",s => s.sessions >= 3],
     ["rest","Rest Detective","Clear an Extra: Hard Rests game",s => s.clears.includes("rests")],["expert","Expert Ears","Clear an Expert game",s => s.clears.includes("expert")],
     ["daily","Daily Regular","Play 3 Bandcade Dailies",s => s.dailies >= 3],["ten","Ten Sessions","10 sessions",s => s.sessions >= 10]];
@@ -4510,7 +4511,8 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     const pr = me(), T = pr || guest(); if (pr) BV(pr); T.stars = T.stars || {}; T.pb = T.pb || {}; T.pbd = T.pbd || {};
     const secs = Math.max(0, Math.min(3600, +o.secs || 0)); if (secs < 5 && !(o.score > 0)) return "";
     const Sb = (typeof SUBS !== "undefined" && SUBS[o.lv]) || null, L = Sb ? Sb.level : -1, step = Sb ? Sb.tier : 0, acc = o.acc == null ? null : +o.acc, td = today();
-    const st0 = L >= 0 ? B59CAS(T.stars[L] || 0) : 0, mult = acc == null ? 1 : acc < .5 ? .5 : acc < .8 ? 1 : 1.5;
+    if (o.game && !o.daily){ T.gp = T.gp || {}; T.gp[o.game] = 1; }
+    const st0 = L >= 0 ? B59CAS(T.stars[L] || 0, T) : 0, mult = acc == null ? 1 : acc < .5 ? .5 : acc < .8 ? 1 : 1.5;
     let play = 10 * secs / 60 * mult; if (!o.daily && (st0 & 7) === 7) play *= .5; play = Math.round(play);
     let earned = play; const bits = [], rows = [["PLAYING", play]]; const add = (lb, n) => { earned += n; bits.push(`+${n} ${lb.toLowerCase()}`); rows.push([lb, n]); };
     if (o.daily && T.dday !== td){ T.dday = td; add("FIRST DAILY TODAY", 50); }
@@ -4521,10 +4523,10 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       if (o.game === "copy" && acc >= .75) got |= 1;
       if (sp && step >= 1 && acc >= .8) got |= 2;
       if (sp && step >= 2 && o.diff && o.diff !== "normal" && acc >= .8) got |= 4;
-      if (sp && acc >= .8 && (step === 3 || o.diff === "rests")) got |= 8; }
-    got = B59CAS(got); const nw = got & ~st0, names = [];
+      if (sp && acc >= .8 && o.diff === "expert") got |= 8; }
+    got = B59CAS(got, T); const nw = got & ~st0, names = [];
     [1, 2, 4].forEach(b => { if (nw & b){ add("NEW STAR: " + STAR_NAME[b], 50); names.push(STAR_NAME[b]); } }); if (nw & 8){ add("EXPERT CROWN", 100); names.push("EXPERT CROWN"); }
-    if (L >= 0) T.stars[L] = B59CAS(st0 | got);
+    if (L >= 0) T.stars[L] = B59CAS(st0 | got, T);
     if (o.daily) try { const n = window.BCDSTREAK ? BCDSTREAK.now() : 0; T.ms = T.ms || {}; [[3, 50], [7, 100], [14, 150], [30, 300]].forEach(([d, b]) => { if (n >= d && !T.ms[d]){ T.ms[d] = 1; add(`${d}-DAY STREAK`, b); } }); } catch(_){}
     let line, gotU = [], nb = 0, tail = "";
     if (pr){ const before = pr.beats, bb = BADGES.filter(b => b[3](pr)).length; if (pr.day !== td){ pr.day = td; pr.today = 0; }
@@ -4555,6 +4557,12 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   if (!REDUCED) setInterval(() => { TICK++; const pr = me(); if (L && !L.hidden && view === "locker" && pr){ const look = {...pr.look, ...(ctx.preview || {})}; if ((look.tier || 0) === 3 && $("blCv")) BCSP.draw($("blCv").getContext("2d"), look, TICK); } }, 220);
 
   load();
+  /* d59e repair (run W): a crown only exists after an Expert clear (pr.clears has "expert"); HEAR IT only after Copycat. Removes only what is provably wrong. */
+  try { if (!S.r59e){ let ch = 0; S.profiles.forEach(p => { if (!p || !p.stars) return; const noEx = !(p.clears || []).includes("expert"), pc = B59PC(p);
+      Object.keys(p.stars).forEach(k => { const b = p.stars[k] | 0; let n = b; if (noEx) n &= ~8; if (!pc) n &= ~1; if (n !== b){ p.stars[k] = n; ch++; } }); });
+      if (S.profiles.length){ S.r59e = 1; S.r59eN = ch; save(); } }
+    const g = guest(); if (!B59PC(g)){ let gc = 0; Object.keys(g.stars).forEach(k => { const b = g.stars[k] | 0; if (b & 1){ g.stars[k] = b & ~1; gc++; } }); if (gc) gsave(g); } } catch(_){}
+  window.__B59ME = () => me() || guest();
   window.BCP = {open: openL, close, award, stars: L => starsOf(me() || guest(), L), beats: () => { const p = me(); return p ? BV(p) : guest().beats; }, sync, name: () => (me() || {}).name || "", world: () => (me() || {}).world || "", active: () => !!me(), _hashPin: hashPin, _store: KEY};
   const boot = () => { sync(); watch(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
@@ -5024,7 +5032,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 
   /* ---------- (4) DIFFICULTY: one stepper through every difficulty (6 Dec review: B, nothing lost) ---------- */
   const ORD = ["normal", "hard", "rests", "expert"];
-  const NAME = {normal: "NORMAL", hard: "HARD", rests: "EXTRA: HARD RESTS", expert: "EXPERT"};
+  const NAME = {normal: "NORMAL", hard: "HARD", rests: "EXTRA:\u00a0HARD\u00a0RESTS", expert: "EXPERT"};
   function stepper(){ const st = LVS.st, row = $$("lvsDfRow"); if (!st || !row || st.g === "daily") return; row.classList.add("st54on");
     let box = $$("st54"); if (!box){ box = document.createElement("div"); box.id = "st54"; row.appendChild(box); }
     const i = ORD.indexOf(st.df), d = DIFF[st.df] || DIFF.normal, er = st.df === "rests", erOk = st.df === "hard" || st.df === "rests";
@@ -5034,7 +5042,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       <button type="button" class="st54b" id="st54p" aria-label="Harder" ${i >= ORD.length - 1 ? "disabled" : ""}>${ARR}</button></div>
       ${(() => { const dd = String(d.d).replace(/^\s*Counting shown\. Hear it first if you like\.?/i, "").replace(/\s*No counting, no replays\.?/i, "").replace(/\s*No counting, faster\./i, " Faster.").trim(); return dd ? `<p class="st54s${mem ? " warn" : ""}">${E(dd)}</p>` : ""; })()}
       <div class="st54t"><span class="ch ${counting ? "on" : "off"}">COUNTING</span><span class="ch ${hear ? "on" : "off"}">HEAR IT FIRST</span>${mem ? `<span class="ch on" style="background:#F06E5A;border-color:#F06E5A">MEMORY MODE</span>` : ""}
-      <button type="button" class="ers" id="st54r" role="switch" aria-checked="${er}" aria-disabled="${!erOk}" title="${erOk ? "Fewer notes, more rests: count every rest" : "Extra: Hard Rests goes with Hard"}"><span>EXTRA: HARD RESTS</span><span class="sw54" aria-hidden="true"></span></button></div>`;
+      <button type="button" class="ers" id="st54r" role="switch" aria-checked="${er}" aria-disabled="${!erOk}" title="${erOk ? "Fewer notes, more rests: count every rest" : "Extra: Hard Rests goes with Hard"}"><span>EXTRA:&nbsp;HARD&nbsp;RESTS</span><span class="sw54" aria-hidden="true"></span></button></div>`;
     const set = df => { st.df = df; lvsDraw(); if (df === "expert") flashWarn("EXPERT = MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); };
     $$("st54m").onclick = () => { if (i > 0) set(ORD[i - 1]); };
     $$("st54p").onclick = () => { if (i < ORD.length - 1) set(ORD[i + 1]); };
@@ -5609,7 +5617,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   if (typeof SUBS === "undefined" || typeof LEVELS === "undefined" || !window.B59I) return;
   const $ = id => document.getElementById(id);
   const E = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const LETTERS = ["A", "B", "C", "D"], DORD = ["normal", "hard", "rests", "expert"], DNAME = {normal: "NORMAL", hard: "HARD", rests: "HARD RESTS", expert: "EXPERT"};
+  const LETTERS = ["A", "B", "C", "D"], DORD = ["normal", "hard", "rests", "expert"], DNAME = {normal: "NORMAL", hard: "HARD", rests: "HARD\u00a0RESTS", expert: "EXPERT"};
   const NUP = typeof LVUP_N === "number" ? LVUP_N : 5;
 
   /* ---------- 1. bonuses (big ones for perfect + first try) ---------- */
@@ -5654,7 +5662,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     const acc = accNow(), secs = window.__B59 ? __B59.secs() : 0, mult = acc == null ? 1 : acc < .5 ? .5 : acc < .8 ? 1 : 1.5;
     const sofar = Math.round(10 * secs / 60 * mult) + bonus().reduce((a, b) => a + b[1], 0);
     const have = window.BCP && BCP.stars ? BCP.stars(L) : 0; let pend = 0;
-    if (acc != null && acc >= .8 && SPEEDLIKE.has(game)){ if (S.tier >= 1) pend |= 2; if (S.tier >= 2 && G.diff !== "normal") pend |= 4; if (S.tier === 3 || G.diff === "rests") pend |= 8; }
+    if (acc != null && acc >= .8 && SPEEDLIKE.has(game)){ if (S.tier >= 1) pend |= 2; if (S.tier >= 2 && G.diff !== "normal") pend |= 4; if (G.diff === "expert") pend |= 8; }
     if (game === "copy" && acc != null && acc >= .75) pend |= 1;
     const all = B59CAS(have | pend), nw = all & ~have, NM = {1: "HEAR IT", 2: "PLAY IT", 4: "OWN IT", 8: "EXPERT CROWN"};
     const stars = [1, 2, 4].map(x => B59I.star(all & x)).join("") + (all & 8 ? B59I.crown() : "");
@@ -5734,6 +5742,50 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   if (typeof switchLevel === "function"){ const _sw = switchLevel; switchLevel = window.switchLevel = function(){ const r = _sw.apply(this, arguments);
       try { const w = $("pwarn"), m = $("msg"); if (w && !w.hidden && /^NOW /.test(w.textContent)){ w.classList.add("b59ok"); if (m){ const t = m.getBoundingClientRect().top; if (t > 0) w.style.top = Math.round(t - 6) + "px"; } } } catch(_){} return r; }; }
   if (typeof flashWarn === "function"){ const _fw = flashWarn; flashWarn = window.flashWarn = function(){ const w = $("pwarn"); if (w){ w.classList.remove("b59ok"); w.style.top = ""; } return _fw.apply(this, arguments); }; }
+})();
+</script>
+<style id="d59ecss">/* d59e: LEVEL UP squares warm up as you go (cool -> warm, the 5th gold with a pop); difficulty name never splits */
+.b59goal .pp i.on:nth-child(1){background:#5AB8FF}
+.b59goal .pp i.on:nth-child(2){background:#5FD3C4}
+.b59goal .pp i.on:nth-child(3){background:#A9DC6A}
+.b59goal .pp i.on:nth-child(4){background:#F5A54A}
+.b59goal .pp i.on:nth-child(5){background:#FFC42E;box-shadow:0 0 6px 1px rgba(255,196,46,.75);animation:b59ePop .42s ease-out 1}
+@keyframes b59ePop{0%{transform:scale(1)}45%{transform:scale(1.7)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.b59goal .pp i.on:nth-child(5){animation:none}}
+.lvchip .cd{white-space:nowrap}
+#b59eToast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:60;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 12px;border:2px solid #FFC42E;background:#1E2230;color:#FFF6E4;font:400 9px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.06em;text-align:center;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#b59eToast[hidden]{display:none}
+#b59eToast b{color:#FFC42E;font-weight:400}
+.lvchip .cd .sep{font-style:normal}
+/* phones held upright: level on line 1, difficulty whole on line 2, caret at the right */
+@media (max-width:640px) and (orientation:portrait){
+#scrGame .hudbar .lvb.lvchip{position:relative;white-space:nowrap!important;text-overflow:ellipsis;line-height:1.35!important;padding-left:22px;padding-right:22px}
+#scrGame .hudbar .lvb.lvchip .cd{display:block;overflow:hidden;text-overflow:ellipsis}
+#scrGame .hudbar .lvb.lvchip .cd .sep{display:none}
+#scrGame .hudbar .lvb.lvchip .dd{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
+}
+</style>
+<script id="d59e">/* ===== d59e (run W, 7 Dec night): the director's 10:28pm notes on Practice.
+   LEVEL UP only the first time you clear a step (after that a small toast, the game keeps going) ·
+   goal squares warm up (CSS). Crown rule + star fill rule live in the BCP module + B59CAS (head). Device only. No emoji (rule 74). ===== */
+(function(){
+  if (typeof lvUpCheck !== "function" || typeof SUBS === "undefined") return;
+  const $ = id => document.getElementById(id);
+  const NEWCLR = new Set();   /* steps first cleared on this page visit (so the first LEVEL UP still shows) */
+  if (typeof clearMark === "function"){ const _c = clearMark; clearMark = window.clearMark = function(i){ try { if (!(P.clear && P.clear[i])) NEWCLR.add(+i); } catch(_){} return _c.apply(this, arguments); }; }
+  function had(i){ try { if (P.lvUp59 && P.lvUp59[i]) return true; return !!(P.clear && P.clear[i]) && !NEWCLR.has(+i); } catch(_){ return false; } }
+  let tt = null;
+  function toast(h){ let t = $("b59eToast"); if (!t){ t = document.createElement("div"); t.id = "b59eToast"; t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); document.body.appendChild(t); }
+    t.innerHTML = h; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); }
+  const N = typeof LVUP_N === "number" ? LVUP_N : 5;
+  lvUpCheck = window.lvUpCheck = function(){
+    if (game === "daily" || game === "marathon" || (G.good || 0) < N) return false; const nx = nextSub(cfg.lv);
+    G.offered = G.offered || {}; if (nx === cfg.lv || G.offered[cfg.lv]) return false; G.offered[cfg.lv] = 1;
+    const id = SUBS[cfg.lv] ? SUBS[cfg.lv].id : "";
+    if (had(cfg.lv)){ try { toast(`<b>${N} IN A ROW!</b> ${id} ALREADY CLEARED`); } catch(_){} return false; }
+    try { P.lvUp59 = P.lvUp59 || {}; P.lvUp59[cfg.lv] = typeof dayKey === "function" ? dayKey() : 1; psave(); } catch(_){}
+    cancelAuto(); lvSheet("up"); return true; };
+  window.__B59E = {had, NEWCLR};
 })();
 </script>
 </body>
