@@ -201,16 +201,20 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
 </style>
 <style>/* d53 run M (M18): phones get air between the 3 groups (staff / what to play / mode + music), scaled to the free height, never a scroll */
 @media (max-width:700px){
-  #setup .form{gap:clamp(5px,calc((100vh - 560px) * .035 + 5px),11px)!important}
-  #setup .form>.gsp,#setup .form>#moreBtn{margin-top:clamp(0px,calc((100vh - 560px) * .11),34px)}
-  #setup .title{margin:clamp(0px,calc((100vh - 560px) * .08),18px) 0 clamp(0px,calc((100vh - 560px) * .07),20px)}
+  #setup .form{gap:clamp(5px,calc((100dvh - 560px) * .035 + 5px),11px)!important}
+  #setup .form>.gsp,#setup .form>#moreBtn{margin-top:clamp(0px,calc((100dvh - 560px) * .11),34px)}
+  #setup .title{margin:clamp(0px,calc((100dvh - 560px) * .08),18px) 0 clamp(0px,calc((100dvh - 560px) * .07),20px)}
   #setup .title p.goal{line-height:1.35}
   #setup .lvdesc{margin-top:2px}
-  #setup .chips button,#setup select{min-height:clamp(40px,calc((100vh - 560px) * .04 + 40px),48px)}
+  #setup .chips button,#setup select{min-height:clamp(40px,calc((100dvh - 560px) * .04 + 40px),48px)}
   #setup .go{margin-top:auto!important}
 }
 </style>
-</head>
+<style id="sd54">/* d54: setup always fits the visible phone screen (iPhone toolbars) */
+html,body{height:100%;height:100dvh}
+#setup.scr{overflow-y:auto!important;overscroll-behavior:contain;padding-bottom:max(10px,env(safe-area-inset-bottom))!important}
+@supports not (height:100dvh){#setup .form{gap:6px!important}#setup .form>.gsp,#setup .form>#moreBtn{margin-top:4px!important}}
+</style></head>
 <body>
 <!-- SETUP -->
 <section id="setup" class="scr">
