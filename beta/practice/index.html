@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Free rhythm games for band students: Speed Run, Copycat, Count It, Daily Challenge, Level Marathon and class leaderboards. Nicknames only, no logins.">
+<meta name="description" content="Free music practice games for band students: Speed Run, Sound Check, Beat Sleuth, Staff Defender, Key Trap, Daily Challenge, Level Marathon and class leaderboards. Nicknames only, no logins.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Bandcade">
-<meta property="og:title" content="Bandcade Practice · rhythm games on your phone"><meta property="og:description" content="Free rhythm games for band students: Speed Run, Copycat, Count It, Daily Challenge, Level Marathon and class leaderboards. Nicknames only, no logins.">
+<meta property="og:title" content="Bandcade Practice · band practice games on your phone"><meta property="og:description" content="Free music practice games for band students: Speed Run, Sound Check, Beat Sleuth, Staff Defender, Key Trap, Daily Challenge, Level Marathon and class leaderboards. Nicknames only, no logins.">
 <meta property="og:url" content="https://playbandcade.github.io/practice/"><meta property="og:image" content="https://playbandcade.github.io/practice/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0B162B">
@@ -793,7 +793,7 @@ window.B59CAS = function(b, o){ b = (+b || 0) | 0; if (o === undefined && window
   var TROPHY = ["ggggggg", "gcggggd", "ggggggd", ".ggggd.", "..ggd..", "...g...", "..ggg..", ".ddddd."];
   window.B59I = {
     star: function(on){ return pix(on ? STAR : STAR_OFF, "st" + (on ? " on" : ""), on ? "star" : "no star yet"); },
-    crown: function(on){ return on === false ? pix(CROWN_OFF, "cr off", "no EXPERT crown yet") : pix(CROWN, "cr", "EXPERT crown"); },
+    crown: function(on){ return on === false ? pix(CROWN_OFF, "cr off", "no crown yet") : pix(CROWN, "cr", "crown"); },
     beat: function(){ return pix(BEAT, "bt"); },
     mic: function(){ return pix(MIC, "mic"); },
     chev: function(){ return pix(CHEV, "chev"); },
@@ -2624,7 +2624,7 @@ const GAMES = {
   speed: {n:"SPEED RUN", c:"SR", d:"Tap the rhythm. Every clean line is faster. 2 lives."},
   copy:  {n:"COPYCAT", c:"CC", d:"Hear it once. Which line was it? A, B or C. 8 rounds."},
   right: {n:"WHO PLAYED IT RIGHT?", c:"WR", d:"Two players, one line. One of them messes it up. Who got it right? 8 rounds."},
-  count: {n:"COUNT IT", c:"CT", d:"One note lights up. Which count is it? 10 rounds. Faster = more points."},
+  count: {n:"BEAT SLEUTH", c:"CT", d:"One note lights up. Which count is it? 10 rounds. Faster = more points."},
   marathon: {n:"LEVEL MARATHON", c:"MR", d:"Speed Run that climbs a level after every clean line. 3 lives. How far can you go?"},
   daily: {n:"DAILY CHALLENGE", c:"DC", d:"Everyone in the world gets the same line today. Try as many times as you like, then submit your best."}
 };
@@ -2656,9 +2656,9 @@ function introFlash(g){ let w = $("pintro"); if (!w){ w = document.createElement
 function introHide(){ const w = $("pintro"); if (w) w.hidden = true; }
 document.addEventListener("pointerdown", introHide, true); document.addEventListener("keydown", introHide, true);
 /* run B 3 Dec (pick 2 Dec): Normal / Hard / Sneaky Rests / Expert. Sneaky Rests = the old "Count the rests" switch (3-4 notes in two bars) + Hard's rules */
-const DIFF = {normal:{n:"Normal", s:"Normal", x:1, d:"Counting shown. Hear it first if you like."}, hard:{n:"Hard ×1.5", s:"Hard", x:1.5, d:"No counting, no replays."},
-  rests:{n:"Extra:\u00a0Hard\u00a0Rests\u00a0×1.75", s:"Extra:\u00a0Hard\u00a0Rests", x:1.75, d:"Fewer notes, more rests (3-4 notes in two bars): count every rest. No counting, no replays."},
-  expert:{n:"Expert ×2", s:"Expert", x:2, d:"MEMORY MODE: the music DISAPPEARS after the count-in, so you play it from memory. No counting, faster."}};
+const DIFF = {normal:{n:"Normal", s:"Normal", x:1, d:"Counting shown. Hear it first if you like."}, hard:{n:"No help ×1.5", s:"No help", x:1.5, d:"No counting, no replays."},
+  rests:{n:"No\u00a0help\u00a0+\u00a0extra\u00a0rests\u00a0×1.75", s:"No\u00a0help\u00a0+\u00a0extra\u00a0rests", x:1.75, d:"Fewer notes, more rests (3-4 notes in two bars): count every rest. No counting, no replays."},
+  expert:{n:"Memory ×2", s:"Memory", x:2, d:"MEMORY MODE: the music DISAPPEARS after the count-in, so you play it from memory. No counting, faster."}};
 if (P.rests){ if (!P.diff || P.diff === "normal") P.diff = "rests"; delete P.rests; }   /* the old switch becomes the difficulty */
 const diff = () => DIFF[P.diff] ? P.diff : "normal";
 let game = null, G = {};
@@ -2731,7 +2731,7 @@ function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G
   const lb = $("hudLv"); if (lb){ const fixed = game === "daily" || game === "marathon", lvN = game === "marathon" && SUBS[G.lvCur] ? G.lvCur : cfg.lv, h = lvChipHTML(lvN, game === "daily" ? "normal" : G.diff) + (fixed ? "" : `<span class="dd" aria-hidden="true"> ▾</span>`);
     lb.hidden = false; lb.classList.toggle("fixed", fixed); lb.setAttribute("aria-disabled", String(fixed)); if (lb.innerHTML !== h) lb.innerHTML = h;
     lb.setAttribute("aria-label", `Level ${SUBS[lvN].id}, ${LEVELS[SUBS[lvN].level].n}, ${dS(G.diff)}${fixed ? "" : ": change level or difficulty"}`); }
-  const lv = $("hudLives"); if (lv){ const on = SPEEDLIKE.has(game) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}">●</b>`).join("")}`; } }
+  const lv = $("hudLives"); if (lv){ const on = SPEEDLIKE.has(game) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}"><svg class="ol2h" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg></b>`).join("")}`; } }
 function livesHit(){ const lv = $("hudLives"); if (!lv) return; lv.classList.remove("hit"); void lv.offsetWidth; lv.classList.add("hit");  /* d59f (run X, director 8 Dec "a bit out of sight in the corner"): big centred LIFE LOST flash with the hearts left, where the eye is; taps pass through */
   try { let o = $("lifeFx"); if (!o){ o = document.createElement("div"); o.id = "lifeFx"; o.setAttribute("aria-live", "assertive"); document.body.appendChild(o); }
     const H = "♥︎", n = Math.max(0, G.lives | 0), mx = Math.max(n, G.maxLives | 0);
@@ -2786,7 +2786,7 @@ const SR_SAME = 1;   /* d59c: the director: same rhythm getting faster? "I don't
 function srNextBpm(b, r){ const f = r <= 3 ? 1.12 : r <= 6 ? 1.08 : 1.05; return Math.min(240, Math.max(b + 6, Math.round(b * f))); }
 function srNew(){ cancelAuto(); G.lineFail = 0; const same = G.kind === "speed" && G.keepLine && G.line; G.keepLine = false; if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
   else if (!same) G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? (G.kind === "speed" && G.prevBpm ? `FASTER! ${QN()} ${G.prevBpm} → ${G.bpm}` : `${QN()} ${G.bpm}`) : GAMES[game].n, G.round ? (G.kind === "speed" ? (same ? "Same line, faster. Tap every note, not the rests." : "New line, faster. Tap every note, not the rests.") : "Faster! Same idea: tap every note, not the rests.") : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`);
-  if (G.diff === "expert"){ say("MEMORIZE IT", `Expert: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
+  if (G.diff === "expert"){ say("MEMORIZE IT", `Memory mode: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
 function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">MEMORIZE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">Long notes: keep your finger DOWN for the whole note${G.mic ? " (hold the sound)" : ""}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
   const dT = G.kind === "daily" ? (() => { const [lo, hi] = dailyRange(); return `<div class="dtempo" role="group" aria-label="Daily tempo"><button class="btn alt sm" id="dtm" ${G.bpm <= lo ? "disabled" : ""} aria-label="slower">−</button><span>${QN()} <b>${G.bpm}</b><small>×${dailyTempoX(G.bpm).toFixed(2)} bonus</small></span><button class="btn alt sm" id="dtp" ${G.bpm >= hi ? "disabled" : ""} aria-label="faster">+</button></div><small class="dsame">Same line for everyone today · tempo is your only choice · <a href="#" id="dhow0">how scoring works</a></small>`; })() : "";
   controls(dT + (G.mic ? `<button class="btn alt" id="micCal">🎺 Mic check</button>` : "") + (G.diff === "normal" ? `<button class="btn alt" data-go id="hear">Hear it first${G.kind === "daily" ? "" : " (−10)"} ▶</button>` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${dS(G.diff)})</button>`));
@@ -2984,7 +2984,7 @@ function ctNew(){ cancelAuto(); G.line = genLine({...cfg, bars: cfg.ts === "2/4"
   gp.forEach(p => { const n = posName(cfg.ts, p); if (n && !grid.includes(n)) grid.push(n); });
   const nOpt = G.diff === "normal" ? 4 : 6, others = grid.filter(x => x !== ans).sort(() => RNG() - .5).sort((x, y) => Math.abs(grid.indexOf(x) - grid.indexOf(ans)) - Math.abs(grid.indexOf(y) - grid.indexOf(ans))).slice(0, nOpt - 1);
   G.opts = others.concat(ans).sort((x, y) => grid.indexOf(x) - grid.indexOf(y)); G.ans = ans; G.t0 = performance.now(); ctDraw();
-  say("COUNT IT!", `Round ${G.round + 1} of 10. Bar ${pickE.b + 1}: which count is the glowing note?`); }
+  say("BEAT SLEUTH!", `Round ${G.round + 1} of 10. Bar ${pickE.b + 1}: which count is the glowing note?`); }
 function ctDraw(pick){ hud(); const sv = cfg.counts; cfg.counts = false; $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow() || G.line.bars.length}); cfg.counts = sv;
   document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot")); $("pad").hidden = true;
   controls(`<div class="ctopts">${G.opts.map(o => `<button class="btn ${G.done ? (o === G.ans ? "good" : o === pick ? "stop" : "alt") : "alt"} big" data-ct="${esc(o)}" ${G.done ? "disabled" : ""}>${G.done && o === G.ans ? "✓ " : G.done && o === pick ? "✗ " : ""}${esc(o)}</button>`).join("")}</div>${G.done ? `<button class="btn" id="nx">${G.round >= 10 ? "See score ▶" : "Next ▶"}</button>` : `<button class="btn" aria-hidden="true" tabindex="-1" style="visibility:hidden">Next ▶</button>`}`);   /* v3.43: the Next slot is always there so nothing jumps */
@@ -3068,7 +3068,8 @@ function markFeedback(res){ const svg = $("music").querySelector("svg"); if (!sv
   svg.querySelectorAll(".fbk").forEach(x => x.remove()); const ns = "http://www.w3.org/2000/svg";
   res.forEach(r => { const g = svg.querySelector(`[data-k="${r.key}"]`); if (!g) return; const nh = g.querySelector(".nh") || g, bb = nh.getBoundingClientRect(), x = new DOMPoint((bb.left + bb.right) / 2, 0).matrixTransform(inv).x, ny = +(nh.getAttribute("y") || 0);
     const ms = Math.round(Math.abs(r.d) * 1000), lab = r.st === "miss" ? "✗" : r.st === "short" ? "▬" : r.st === "good" ? "✓" : r.d < 0 ? "◀" : "▶";   /* d59f (run X, director 8 Dec): one compact symbol per note: yellow arrow = early/late, yellow bar = held too short, red X = missed */
-    const t = document.createElementNS(ns, "text"); t.setAttribute("x", x); t.setAttribute("y", ny + (cfg.counts ? 96 : 70)); t.setAttribute("font-size", fs); t.setAttribute("class", `fbk ${r.st}`); t.textContent = lab;
+    const t = document.createElementNS(ns, "path"), u = fs / 7, PX = {"good": "M6 0h1v1h-1zM5 1h2v1h-2zM0 2h1v1h-1zM4 2h2v1h-2zM0 3h2v1h-2zM3 3h2v1h-2zM1 4h3v1h-3zM2 5h1v1h-1z", "miss": "M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h5v1h-5zM2 3h3v1h-3zM1 4h5v1h-5zM0 5h3v1h-3zM4 5h3v1h-3zM0 6h2v1h-2zM5 6h2v1h-2z", "short": "M0 2h7v1h-7zM0 3h7v1h-7zM0 4h7v1h-7z", "early": "M4 0h2v1h-2zM3 1h3v1h-3zM2 2h4v1h-4zM1 3h5v1h-5zM2 4h4v1h-4zM3 5h3v1h-3zM4 6h2v1h-2z", "late": "M1 0h2v1h-2zM1 1h3v1h-3zM1 2h4v1h-4zM1 3h5v1h-5zM1 4h4v1h-4zM1 5h3v1h-3zM1 6h2v1h-2z"}, kk = r.st === "miss" ? "miss" : r.st === "short" ? "short" : r.st === "good" ? "good" : r.d < 0 ? "early" : "late";   /* ONE LOOK (director 8 Dec): 8-bit symbols, never emoji-able text */
+    t.setAttribute("d", PX[kk]); t.setAttribute("transform", `translate(${x - 3.5 * u} ${ny + (cfg.counts ? 96 : 70) - 6 * u}) scale(${u})`); t.setAttribute("class", `fbk ${r.st}`); t.setAttribute("shape-rendering", "crispEdges"); t.setAttribute("data-lab", lab); t.setAttribute("style", `fill:${{good:"#56B4E9", miss:"#FF5A4F", short:"#FFC42E", early:"#FFC42E", late:"#FFC42E"}[kk]};stroke:none`);
     const tt = document.createElementNS(ns, "title"); tt.textContent = r.st === "ok" ? `${ms} ms ${r.d < 0 ? "early" : "late"}` : r.st === "short" ? `held ${Math.round((r.held || 0) * 1000)} ms of ${Math.round((r.need || 0) * 1000)} ms needed` : r.st; t.appendChild(tt); svg.appendChild(t); }); }
 function feedbackLine(res, extra){ const c = k => res.filter(r => r.st === k).length, early = res.filter(r => r.st === "ok" && r.d < 0).length, late = res.filter(r => r.st === "ok" && r.d >= 0).length;
   const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`◀ ${early} early`); if (late) bits.push(`${late} late ▶`); if (c("short")) bits.push(`▬ ${c("short")} held too short`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
@@ -3123,7 +3124,7 @@ function rankNow(){ const {n, ex} = rankCount(); let r = 0; RANKS.forEach((R, k)
   r = Math.max(r, P.rankMax || 0); return {i: r, name: RANKS[r][1], n, ex, next: RANKS[r + 1] || null}; }
 function rankNextLine(R){ if (!R.next) return "Top rank. Every level cleared at Expert.";
   if (R.i === RANKS.length - 2) return `Next: Maestro. Clear all ${LEVELS.length} levels at Expert (${R.ex}/${LEVELS.length}).`;
-  const need = R.next[0] - R.n; return `Next: ${R.next[1]}. Clear ${need} more ${need === 1 ? "level" : "levels"} at Hard or Expert.`; }
+  const need = R.next[0] - R.n; return `Next: ${R.next[1]}. Clear ${need} more ${need === 1 ? "level" : "levels"} on C (Hard) or D (Expert).`; }
 function rankBanner(name){ let b = document.getElementById("rankUp"); if (!b){ b = document.createElement("div"); b.id = "rankUp"; b.setAttribute("role", "status"); document.body.appendChild(b); }
   b.innerHTML = `<small>RANK UP</small><b>${esc(name.toUpperCase())}</b>`; b.hidden = false; b.classList.remove("go"); void b.offsetWidth; b.classList.add("go");
   try { jingle("win"); } catch(_){} clearTimeout(rankBanner.t); rankBanner.t = setTimeout(() => { b.hidden = true; }, 3200); b.onclick = () => { b.hidden = true; }; }
@@ -3134,7 +3135,7 @@ function streakOf(){ const D = P.days || {}; let n = 0; const d = new Date(); if
 function progStrip(){ const days = Object.keys(P.days || {}).length, st = streakOf(), cl = Object.keys(P.clear || {}).length;
   /* v3.45 (1 Dec "what does level one of 80 cleared mean"): 80 = 20 levels × 4 tiers (1A Learn … 20D Expert). A tier is CLEARED by one clean line of it in Speed Run, Level Marathon or the Daily (80%+ of the notes in time, at most 2 extra taps) */
   return `<button class="prog" id="toProg" aria-label="My progress"><span><b>🔥 ${st}</b>${st === 1 ? "day" : "days"} in a row</span><span><b>📅 ${days}</b>${days === 1 ? "day" : "days"} practiced</span><span><b>✓ ${cl}/80</b>levels cleared (1A to 20D)</span><i>MY PROGRESS ▸</i></button>`; }
-function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P.clear || {}, out = []; const RK = rankNow(); out.push(`<div class="rankcard"><small>RANK</small><b>${esc(RK.name.toUpperCase())}</b><span>${RK.n}/${LEVELS.length} levels cleared at Hard or Expert. ${esc(rankNextLine(RK))}</span><i class="rankbar"><i style="width:${Math.round(100 * (RK.i) / (RANKS.length - 1))}%"></i></i></div>`);
+function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P.clear || {}, out = []; const RK = rankNow(); out.push(`<div class="rankcard"><small>RANK</small><b>${esc(RK.name.toUpperCase())}</b><span>${RK.n}/${LEVELS.length} levels cleared on C (Hard) or D (Expert). ${esc(rankNextLine(RK))}</span><i class="rankbar"><i style="width:${Math.round(100 * (RK.i) / (RANKS.length - 1))}%"></i></i></div>`);
   const cal = []; const d = new Date(); d.setDate(d.getDate() - 27); for (let k = 0; k < 28; k++){ const key = dayKey(d); cal.push(`<i class="${D[key] ? "on" : ""}${key === dayKey() ? " today" : ""}" title="${key}${D[key] ? " · " + D[key] + " runs" : ""}">${d.getDate()}</i>`); d.setDate(d.getDate() + 1); }
   const lv = LEVELS.map((L, i) => `<tr><th title="${esc(L.n)}">${i + 1}</th>${[0,1,2,3].map(t => { const k = subIdx(i, t); return `<td class="${C[k] ? "on" : ""}" title="${SUBS[k].id} ${SUBS[k].stage}${C[k] ? " · cleared " + C[k] : ""}">${C[k] ? "✓" : "·"}</td>`; }).join("")}<td class="ln">${esc(L.n)}</td></tr>`).join("");
   const pbs = Object.entries(P.best || {}).filter(([k, v]) => v.allS > 0).map(([k, v]) => { const [g, l] = k.split("|"); return {g, l:+l, s:v.allS}; }).filter(r => GAMES[r.g]).sort((a, b) => b.s - a.s).slice(0, 6);
@@ -3397,7 +3398,7 @@ function lvsDraw(){ const st = LVS.st; if (!st) return; const g = st.g, daily = 
     $("lvsNext").textContent = `${SUBS[nx].id} ▶`; $("lvsNext").disabled = nx === st.v; $("lvsNext").setAttribute("aria-label", `harder: ${SUBS[nx].id} ${SUBS[nx].stage}`);
     $("lvsDf").innerHTML = Object.keys(DIFF).map(k => `<button type="button" role="radio" data-sdf="${k}" aria-checked="${st.df === k}">${esc(dS(k))}<small>×${DIFF[k].x}</small></button>`).join("");
     $("lvsDfD").textContent = DIFF[st.df].d; $("lvsDfD").className = "note" + (st.df === "expert" ? " dwarn" : "");
-    $("lvsDf").querySelectorAll("[data-sdf]").forEach(x => x.onclick = () => { st.df = x.dataset.sdf; lvsDraw(); if (st.df === "expert") flashWarn("EXPERT = MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); });
+    $("lvsDf").querySelectorAll("[data-sdf]").forEach(x => x.onclick = () => { st.df = x.dataset.sdf; lvsDraw(); if (st.df === "expert") flashWarn("MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); });
     if (st.all) lvsGrid(); }
   const easier = !daily && st.v !== st.start && SUB_ORDER.indexOf(st.v) <= SUB_ORDER.indexOf(st.start) - 8;
   $("lvsWarn").hidden = !easier; if (easier) $("lvsWarn").textContent = `Back to ${S.id}? You were on ${SUBS[st.start].id}. PLAY if you mean it.`;
@@ -4310,16 +4311,16 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 
   /* ---------- unlock track (fixed order, earn-only) ---------- */
   const INSTS = [["flute","Flute"],["piccolo","Piccolo"],["oboe","Oboe"],["clarinet","Clarinet"],["bassclarinet","Bass Clarinet"],["bassoon","Bassoon"],["altosax","Alto Sax"],["tenorsax","Tenor Sax"],["barisax","Bari Sax"],["trumpet","Trumpet"],["horn","Horn"],["trombone","Trombone"],["euphonium","Euphonium"],["tuba","Tuba"],["percussion","Snare Drum"],["bells","Bells"],["timpani","Timpani"],["violin","Violin"],["viola","Viola"],["cello","Cello"],["bass","String Bass"],["piano","Piano"],["guitar","Guitar"],["eguitar","Electric Guitar"]];
-  const TIERS = ["Student","Step-up","Pro","Legendary"];
+  const TIERS = ["Student","Intermediate","Pro","Custom"];
   const TIER_NOTE = {brass:["Plain lacquer","Brighter lacquer","Gold lacquer, engraved bell","Gold, gems, sparkles"], silver:["Plain silver","Polished silver","Gold keys + lip plate","All gold, gems, sparkles"],
     wood:["Black plastic","Wood body","Wood + gold keys","Midnight + gold, gems, sparkles"], drum:["White shell","Blue shell","Coral shell, gold rims","Gold shell, gems, sparkles"]};
-  const OLD_TRACK = [[1450,"inst","eguitar","Electric guitar"],[110,"head","headphones","Headphones"],[230,"tier",1,"Step-up instrument"],[350,"top","coral","Coral shirt"],[480,"face","shades","Shades"],[610,"bg","stage","Stage background"],
+  const OLD_TRACK = [[1450,"inst","eguitar","Electric guitar"],[110,"head","headphones","Headphones"],[230,"tier",1,"Intermediate instrument"],[350,"top","coral","Coral shirt"],[480,"face","shades","Shades"],[610,"bg","stage","Stage background"],
     [740,"head","beanie","Beanie"],[870,"top","purple","Purple shirt"],[1000,"tier",2,"Pro instrument"],[1130,"head","bow","Bow"],[1260,"jacket",true,"Band jacket"],[1390,"bg","stadium","Stadium background"],
     [1520,"hair","blue","Arcade blue hair"],[1650,"back","cape","Cape"],[1780,"hair","coral","Coral hair"],[1910,"head","shako","Shako + plume"],[2040,"bg","arcade","Arcade background"],[2200,"tier",3,"Legendary instrument"],
     [290,"design","note","Note shirt"],[545,"design","bolt","Lightning shirt"],[805,"design","check","Checker shirt"],[1065,"design","chevron","Chevron shirt"],[1600,"design","glitch","Glitch shirt"]].sort((a, b) => a[0] - b[0]);
   /* d59b (deep dive 8, director 7 Dec): one currency BEATS, never spent, never lost, never bought. Re-spaced path.
      Glitch shirt + Legendary instrument sit at the end until world bosses exist (deep dive 8 puts them on bosses). */
-  const TRACK = [[50,"head","headphones","Headphones"],[150,"top","coral","Coral shirt"],[300,"design","note","Note shirt"],[500,"tier",1,"Step-up instrument"],
+  const TRACK = [[50,"head","headphones","Headphones"],[150,"top","coral","Coral shirt"],[300,"design","note","Note shirt"],[500,"tier",1,"Intermediate instrument"],
     [750,"face","shades","Shades"],[1000,"bg","stage","Stage background"],[1300,"head","beanie","Beanie"],[1650,"design","bolt","Lightning shirt"],[2000,"top","purple","Purple shirt"],
     [2400,"tier",2,"Pro instrument"],[2850,"head","bow","Bow"],[3350,"design","check","Checker shirt"],[3900,"bg","stadium","Stadium background"],[4500,"jacket",true,"Band jacket"],
     [5200,"hair","blue","Arcade blue hair"],[6000,"inst","eguitar","Electric guitar"],[6900,"design","chevron","Chevron shirt"],[7900,"back","cape","Cape"],[9000,"hair","coral","Coral hair"],
@@ -4340,9 +4341,9 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   const FREE = {design:["stripes","star"], top:["gold","blue","green"], hair:["brown","black","blonde","red"], bg:["bandroom","practice"]};
   const DAILY_CAP = 4;
   const PTS = {normal:40, hard:50, rests:55, expert:60};
-  const DNAME = {normal:"Normal", hard:"Hard", rests:"Extra:\u00a0Hard\u00a0Rests", expert:"Expert"};
+  const DNAME = {normal:"Normal", hard:"No help", rests:"+\u00a0Extra\u00a0rests", expert:"Memory"};
   const BADGES = [["first","First Note","Finish your first session",s => s.sessions >= 1],["hat","Hat Trick","3 sessions",s => s.sessions >= 3],
-    ["rest","Rest Detective","Clear an Extra: Hard Rests game",s => s.clears.includes("rests")],["expert","Expert Ears","Clear an Expert game",s => s.clears.includes("expert")],
+    ["rest","Rest Detective","Clear a game with extra rests",s => s.clears.includes("rests")],["expert","Memory Master","Clear a game in Memory mode",s => s.clears.includes("expert")],
     ["daily","Daily Regular","Play 3 Bandcade Dailies",s => s.dailies >= 3],["ten","Ten Sessions","10 sessions",s => s.sessions >= 10]];
   const unlocked = (pr, kind, val) => { if (kind === "skin" || kind === "style" || (kind === "inst" && val !== "eguitar")) return true; if (FREE[kind] && FREE[kind].includes(val)) return true;
     if (kind === "tier" && val === 0) return true; if ((kind === "head" || kind === "face" || kind === "back" || kind === "design") && !val) return true; if (kind === "jacket" && !val) return true;
@@ -4388,7 +4389,8 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   function close(){ if (!L) return; L.hidden = true; document.documentElement.classList.remove("bcp-on"); document.onkeydown = null; sync(); }
   let tt = null; function toast(m){ const t = $("blToast"); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2800); }
   function go(v, c = {}){ view = v; ctx = c; render(); if (L) L.scrollTop = 0; }
-  function render(){ const app = $("blApp"); if (!app) return; ({who: whoView, new: newView, pin: pinView, locker: lockerView, about: aboutView, ownq: ownView}[view] || whoView)(app); }
+  function render(){ const __a = $("blApp"), __s = window.__OL2SAVE ? __OL2SAVE(__a, typeof L !== "undefined" ? L : null) : null; try { return render0.apply(this, arguments); } finally { try { if (__s) __OL2REST(__a, typeof L !== "undefined" ? L : null, __s); } catch(_){} } }
+  function render0(){ const app = $("blApp"); if (!app) return; ({who: whoView, new: newView, pin: pinView, locker: lockerView, about: aboutView, ownq: ownView}[view] || whoView)(app); }
   /* d46: asked once, right after a correct PIN */
   function ownView(app){ const p = S.profiles[ctx.idx]; if (!p) return go("who");
     app.innerHTML = `<div class="bl-card bl-narrow bl-ctr"><div class="bl-tag">PIN OK</div><h1>Is this your own phone?</h1>
@@ -4489,7 +4491,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       <div class="bl-card bl-me"><canvas class="bl-av" id="blCv" width="48" height="48" aria-label="Your player"></canvas>
         <div class="bl-plate">${esc(pr.name)}</div><div class="bl-dim bl-small">World board: ${esc(pr.world || pr.name)}</div>
         <div class="bl-chips"><span class="bl-chip rank">${esc(((window.BCRANK && BCRANK().name) || "Beginner").toUpperCase())}</span><span class="bl-chip gold">${esc(TIERS[look.tier || 0].toUpperCase())} &nbsp;${esc((INSTS.find(i => i[0] === look.inst) || INSTS[9])[1].toUpperCase())}</span>${ctx.preview ? '<span class="bl-chip prev">PREVIEW ONLY</span>' : ""}</div>
-        <div class="bl-pts b59tally"><span>${B59I.beat()}<b>${fmtB(BV(pr))}</b><small>BEATS</small></span><span>${B59I.star(1)}<b>${starN(pr)}</b><small>STARS</small></span><span>${B59I.crown(crownN(pr) > 0)}<b>${crownN(pr)}</b><small>EXPERT CROWNS</small></span></div>
+        <div class="bl-pts b59tally"><span>${B59I.beat()}<b>${fmtB(BV(pr))}</b><small>BEATS</small></span><span>${B59I.star(1)}<b>${starN(pr)}</b><small>STARS</small></span><span>${B59I.crown(crownN(pr) > 0)}<b>${crownN(pr)}</b><small>CROWNS</small></span></div>
         <div class="bl-bar" role="progressbar" aria-label="Progress to the next unlock" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
         <p class="bl-dim bl-small">${nx ? `Next: <b>${esc(nx[3])}</b> at ${fmtB(nx[0])} BEATS, about ${left} more ${left === 1 ? "minute" : "minutes"} of good playing.` : "Everything unlocked. Legend."}</p>
         <p class="bl-dim bl-small">Every Practice game earns BEATS: 10 a minute of real playing, more when you play well, bonuses for a new best, a new star and the Daily.</p>
@@ -4511,7 +4513,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
         b.className = "bl-it bl-dsi" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", (pr.look.design || "") === v); const c = document.createElement("canvas"); c.width = 24; c.height = 20; try { BCSP.shirt(c.getContext("2d"), pr.look.top, v); } catch(_){}
         b.appendChild(c); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${fmtB(costOf("design", v))} BEATS</span>`); b.onclick = () => ok ? set("design", v) : tryLocked("design", v, "design", v); $("blDs").appendChild(b); }); }   /* d56 B3 */
     if (tab === "inst"){ const kind = instKind(pr.look.inst);
-      pane.innerHTML = `<h3>Your instrument</h3><p class="bl-dim bl-small">Switch any time. Upgrades count for every instrument.</p><div class="bl-grid" id="blIns"></div><h3 class="bl-sec">Upgrades</h3><div class="bl-tiers" id="blTr"></div><h3 class="bl-sec">Trumpet style</h3><div class="bl-grid" id="blSty"></div>`;
+      pane.innerHTML = `<h3>Your instrument</h3><p class="bl-dim bl-small">Switch any time. Upgrades count for every instrument.</p><div class="bl-grid" id="blIns"></div><h3 class="bl-sec">Upgrades</h3><div class="bl-tiers" id="blTr"></div><h3 class="bl-sec">Instrument view</h3><div class="bl-grid" id="blSty"></div>`;
       if (BCSP.instStyle) [["side", "Side view"], ["3d", "3D"]].forEach(([s, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", BCSP.instStyle() === s);
         b.appendChild(cv({...pr.look, inst: "trumpet", instStyle: s, bg: "practice", head: "", face: "", back: ""})); b.append(n); b.onclick = () => { BCSP.setInstStyle(s); render(); try { sync(); } catch(_){} }; $("blSty").appendChild(b); });   /* run R p_shirts */
       INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", pr.look.inst === k); const okI = unlocked(pr, "inst", k); if (!okI) b.className += " locked"; b.appendChild(cv({...pr.look, inst: k, bg: "practice", head: "", face: "", back: ""})); b.append(n); if (!okI) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${fmtB(costOf("inst", k))} BEATS</span>`); b.onclick = () => okI ? set("inst", k) : tryLocked("inst", k, "inst", k); $("blIns").appendChild(b); });
@@ -4532,7 +4534,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     if (tab === "badges"){ pane.innerHTML = `<h3>Badges</h3><p class="bl-dim bl-small">Badges come from what you play, not from BEATS.</p><div class="bl-badges" id="blBd"></div>`;
       BADGES.forEach(([k, n, how, test]) => { const has = test(pr); const d = document.createElement("div"); d.className = "bl-bd" + (has ? "" : " no"); const c = document.createElement("canvas"); c.width = 12; c.height = 12; try { BCSP.BADGE[k](c.getContext("2d")); } catch(_){} d.appendChild(c);
         d.insertAdjacentHTML("beforeend", `<div><b>${esc(n)}</b><span class="bl-dim bl-small">${esc(how)}${has ? "" : " (not yet)"}</span></div>`); $("blBd").appendChild(d); }); }
-    if (tab === "path"){ pane.innerHTML = `<h3>Unlock path</h3><p class="bl-dim bl-small">The same path for everyone, in this order. Every Practice game earns BEATS: 10 for each minute of real playing (x1.5 at 80% right or better, half under 50%), +25 for a new best, +50 for each new star, +100 for a crown, +50 for your first Daily round of the day. Levels you already have 3 stars on earn half. No daily limit. No random prizes, nothing to buy, ever. STARS: 1 = clear a level, 2 = clear it on Hard, 3 = clear it on Expert. CROWN = clear it on Expert at 85% or better.</p><div class="bl-track" id="blTk"></div>`;
+    if (tab === "path"){ pane.innerHTML = `<h3>Unlock path</h3><p class="bl-dim bl-small">The same path for everyone, in this order. Every Practice game earns BEATS: 10 for each minute of real playing (x1.5 at 80% right or better, half under 50%), +25 for a new best, +50 for each new star, +100 for a crown, +50 for your first Daily round of the day. Levels you already have 3 stars on earn half. No daily limit. No random prizes. STARS: 1 = clear a level, 2 = clear it on No help, 3 = clear it in Memory mode. CROWN = clear 5 levels in a row in Memory mode (losing ALL your lives starts the 5 again).</p><div class="bl-track" id="blTk"></div>`;
       const nxx = nextUnlock(pr); TRACK.forEach(r => { const got = BV(pr) >= r[0] || (pr.owned || []).includes(r[1] + "|" + r[2]); const d = document.createElement("div"); d.className = "bl-step" + (got ? " got" : (r === nxx ? " next" : ""));
         d.innerHTML = `<span class="p">${fmtB(r[0])}</span><span>${esc(r[3])}</span><span class="bl-dim bl-small">${got ? "Unlocked" : (r === nxx ? "Next" : "")}</span>`; $("blTk").appendChild(d); }); }
     if (tab === "me"){
@@ -4577,9 +4579,9 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 
   /* d59b: one finished Practice game -> BEATS (time x accuracy + improvement, no daily limit) + STARS; returns the end-screen line.
      o = {game, diff, score, acc (0-1 or null), daily, lv (SUBS index played), secs (active playing seconds)} */
-  const STAR_NAME = {1: "CLEAR", 2: "HARD CLEAR", 4: "EXPERT CLEAR", 8: "CROWN"};
+  const STAR_NAME = {1: "CLEAR", 2: "NO HELP CLEAR", 4: "MEMORY CLEAR", 8: "CROWN"};
   /* d59f (run X, director 8 Dec "introduce the beats thing more carefully"): the FIRST time a player earns BEATS, one short card explains them; never again */
-  function beatsIntro(){ try { if (localStorage.getItem("bcBeatsIntro")) return; localStorage.setItem("bcBeatsIntro", "1"); setTimeout(() => { if (typeof flashWarn === "function") flashWarn("YOU EARNED BEATS", "BEATS add up every time you play, more when you play well. They unlock new gear for your player. Nothing to buy, ever.", 7000); const w = $("pwarn"); if (w){ w.classList.add("bxIntro"); setTimeout(() => w.classList.remove("bxIntro"), 7100); } }, 1400); } catch(_){} }
+  function beatsIntro(){ try { if (localStorage.getItem("bcBeatsIntro")) return; localStorage.setItem("bcBeatsIntro", "1"); setTimeout(() => { if (typeof flashWarn === "function") flashWarn("YOU EARNED BEATS", "BEATS add up every time you play, more when you play well. They unlock new gear for your player.", 7000); const w = $("pwarn"); if (w){ w.classList.add("bxIntro"); setTimeout(() => w.classList.remove("bxIntro"), 7100); } }, 1400); } catch(_){} }
   function award(o){ const out = $("endPl"); if (out) out.hidden = true; if (!o) return "";
     setTimeout(() => { try { const t = $("endPl"); if (t && !t.hidden && /BEATS/.test(t.textContent)) beatsIntro(); } catch(_){} }, 50);
     const pr = me(), T = pr || guest(); if (pr) BV(pr); T.stars = T.stars || {}; T.pb = T.pb || {}; T.pbd = T.pbd || {};
@@ -4598,9 +4600,9 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       if (clr) got |= 1;
       if (clr && o.diff && o.diff !== "normal") got |= 2;
       if (clr && o.diff === "expert") got |= 4;
-      if (clr && o.diff === "expert" && acc >= .85) got |= 8; }   /* d59f (run X): crown only from a FINISHED Expert clear (5 great lines) at 85%+; never from an early exit */
+      if (window.__OL2CR && __OL2CR(true)) got |= 8; }   /* d59f (run X): crown only from a FINISHED Expert clear (5 great lines) at 85%+; never from an early exit */
     got = B59CAS(got, T); const nw = got & ~st0, names = [];
-    [1, 2, 4].forEach(b => { if (nw & b){ add("NEW STAR: " + STAR_NAME[b], 50); names.push(STAR_NAME[b]); } }); if (nw & 8){ add("EXPERT CROWN", 100); names.push("EXPERT CROWN"); }
+    [1, 2, 4].forEach(b => { if (nw & b){ add("NEW STAR: " + STAR_NAME[b], 50); names.push(STAR_NAME[b]); } }); if (nw & 8){ add("CROWN", 100); names.push("CROWN"); }
     if (L >= 0) T.stars[L] = B59CAS(st0 | got, T);
     if (o.daily) try { const n = window.BCDSTREAK ? BCDSTREAK.now() : 0; T.ms = T.ms || {}; [[3, 50], [7, 100], [14, 150], [30, 300]].forEach(([d, b]) => { if (n >= d && !T.ms[d]){ T.ms[d] = 1; add(`${d}-DAY STREAK`, b); } }); } catch(_){}
     let line, gotU = [], nb = 0, tail = "";
@@ -5121,8 +5123,8 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       <button type="button" class="st54b" id="st54p" aria-label="Harder" ${i >= ORD.length - 1 ? "disabled" : ""}>${ARR}</button></div>
       ${(() => { const dd = String(d.d).replace(/^\s*Counting shown\. Hear it first if you like\.?/i, "").replace(/\s*No counting, no replays\.?/i, "").replace(/\s*No counting, faster\./i, " Faster.").trim(); return dd ? `<p class="st54s${mem ? " warn" : ""}">${E(dd)}</p>` : ""; })()}
       <div class="st54t"><span class="ch ${counting ? "on" : "off"}">COUNTING</span><span class="ch ${hear ? "on" : "off"}">HEAR IT FIRST</span>${mem ? `<span class="ch on" style="background:#F06E5A;border-color:#F06E5A">MEMORY MODE</span>` : ""}
-      <button type="button" class="ers" id="st54r" role="switch" aria-checked="${er}" aria-disabled="${!erOk}" title="${erOk ? "Fewer notes, more rests: count every rest" : "Extra: Hard Rests goes with Hard"}"><span>EXTRA:&nbsp;HARD&nbsp;RESTS</span><span class="sw54" aria-hidden="true"></span></button></div>`;
-    const set = df => { st.df = df; lvsDraw(); if (df === "expert") flashWarn("EXPERT = MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); };
+      <button type="button" class="ers" id="st54r" role="switch" aria-checked="${er}" aria-disabled="${!erOk}" title="${erOk ? "Fewer notes, more rests: count every rest" : "Extra rests goes with No help"}"><span>EXTRA&nbsp;RESTS</span><span class="sw54" aria-hidden="true"></span></button></div>`;
+    const set = df => { st.df = df; lvsDraw(); if (df === "expert") flashWarn("MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); };
     $$("st54m").onclick = () => { if (i > 0) set(ORD[i - 1]); };
     $$("st54p").onclick = () => { if (i < ORD.length - 1) set(ORD[i + 1]); };
     $$("st54r").onclick = () => { if (!erOk) return; set(er ? "hard" : "rests"); };
@@ -5561,7 +5563,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ documen
     (pv && pv.nextSibling) ? b.insertBefore(box, pv.nextSibling) : b.insertBefore(box, b.querySelector(".gsgo"));
     draw(box, g, v);
     if (g === "speed"){ const m = document.createElement("div"); m.className = "b59micw"; b.insertBefore(m, b.querySelector(".gsgo")); micBtn(m); }
-    setb.textContent = "EXTRAS"; setb.setAttribute("aria-label", "Extras: difficulty, Extra: Hard Rests, all 80 levels"); }
+    setb.textContent = "EXTRAS"; setb.setAttribute("aria-label", "Extras: mode, extra rests, all 80 levels"); }
   function watch(){ const b = $("gs54b"); if (!b){ setTimeout(watch, 500); return; } new MutationObserver(enhance).observe(b, {childList: true}); enhance(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
 })();
@@ -5696,7 +5698,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   if (typeof SUBS === "undefined" || typeof LEVELS === "undefined" || !window.B59I) return;
   const $ = id => document.getElementById(id);
   const E = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const LETTERS = ["A", "B", "C", "D"], DORD = ["normal", "hard", "rests", "expert"], DNAME = {normal: "NORMAL", hard: "HARD", rests: "HARD\u00a0RESTS", expert: "EXPERT"};
+  const LETTERS = ["A", "B", "C", "D"], DORD = ["normal", "hard", "rests", "expert"], DNAME = {normal: "NORMAL", hard: "NO HELP", rests: "+\u00a0EXTRA\u00a0RESTS", expert: "MEMORY"};
   const NUP = typeof LVUP_N === "number" ? LVUP_N : 5;
 
   /* ---------- 1. bonuses (big ones for perfect + first try) ---------- */
@@ -5741,8 +5743,8 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     const acc = accNow(), secs = window.__B59 ? __B59.secs() : 0, mult = acc == null ? 1 : acc < .5 ? .5 : acc < .8 ? 1 : 1.5;
     const sofar = Math.round(10 * secs / 60 * mult) + bonus().reduce((a, b) => a + b[1], 0);
     const have = window.BCP && BCP.stars ? BCP.stars(L) : 0; let pend = 0;
-    if ((G.goodMax || 0) >= 5 || (!SPEEDLIKE.has(game) && acc != null && acc >= .75)){ pend |= 1; if (G.diff !== "normal") pend |= 2; if (G.diff === "expert"){ pend |= 4; if (acc != null && acc >= .85) pend |= 8; } }
-    const all = B59CAS(have | pend), nw = all & ~have, NM = {1: "CLEAR", 2: "HARD CLEAR", 4: "EXPERT CLEAR", 8: "EXPERT CROWN"};
+    if ((G.goodMax || 0) >= 5 || (!SPEEDLIKE.has(game) && acc != null && acc >= .75)){ pend |= 1; if (G.diff !== "normal") pend |= 2; if (G.diff === "expert"){ pend |= 4; if (window.__OL2CR && __OL2CR(false)) pend |= 8; } }
+    const all = B59CAS(have | pend), nw = all & ~have, NM = {1: "CLEAR", 2: "NO HELP CLEAR", 4: "MEMORY CLEAR", 8: "CROWN"};
     const stars = [1, 2, 4].map(x => B59I.star(all & x)).join("") + (all & 8 ? B59I.crown() : "");
     const what = SPEEDLIKE.has(game) ? "great lines" : "right answers";
     const draw = () => { const N = SUBS[sel.v], NL = N.level;
@@ -6020,12 +6022,12 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   const H = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
   const RM = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(_){ return false; } })();
   const COL = {speed: "#5BD0E6", hear: "#E86AA6", sd: "#B48CFF", key: "#8F96B8", count: "#6FE0A6", daily: "#FFC42E"};
-  const NAME = {speed: "SPEED RUN", hear: "HEAR IT", sd: "STAFF DEFENDER", key: "KEY TRAP", count: "COUNT IT", daily: "DAILY CHALLENGE", copy: "WHICH LINE?", right: "WHO PLAYED IT RIGHT?"};
+  const NAME = {speed: "SPEED RUN", hear: "SOUND CHECK", sd: "STAFF DEFENDER", key: "KEY TRAP", count: "BEAT SLEUTH", daily: "DAILY CHALLENGE", copy: "WHICH LINE?", right: "WHO PLAYED IT RIGHT?"};
   const DESC = {speed: "Tap the rhythm. Every clean line is faster. 2 lives.", hear: "Hear it first, then find it: two ways to play.", sd: "Name each note before Glitch steals it. Your staff, your range: set it up on the next screen.",
     key: "Glitch hides traps in the key signature. Pick your instrument, read the key, tap every note that changes.", count: "One note lights up. Which count is it? 10 rounds. Faster = more points.",
     daily: "Everyone in the world gets the same line today. Try as many times as you like, then submit your best."};
   const STEPS = [["A", "Learn"], ["B", "Intermediate"], ["C", "Hard"], ["D", "Expert"]];
-  const DFK = ["normal", "hard", "rests", "expert"], DFN = {normal: "NORMAL", hard: "HARD", rests: "HARD RESTS", expert: "EXPERT"};
+  const DFK = ["normal", "hard", "rests", "expert"], DFN = {normal: "NORMAL", hard: "NO HELP", rests: "+ EXTRA RESTS", expert: "MEMORY"};
   const KT_G = [["c", "C Instruments", "Flute, Oboe, Mallets"], ["bass", "Bass Clef", "Trombone, Euphonium, Bassoon, Tuba"], ["bb", "B@ Instruments", "Clarinet, Trumpet"],
     ["bbl", "Tenor Sax", "Bass Clarinet, Baritone T.C."], ["eb", "E@ Instruments", "Alto Sax"], ["ebl", "Bari Sax", "An octave below Alto Sax"], ["f", "F Instruments", "Horn"]];
   const KT_L = ["1 Sharp or Flat", "2 Sharps or Flats", "3 + Concert Keys", "Octave Trap", "Bar Line Reset", "Boss: Key Steal", "Minor Keys", "Raised 7th", "Accidental Mix", "Boss: Revenge"];
@@ -6055,9 +6057,10 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     document.body.appendChild(o); $$("lv62bk").onclick = () => close(); o.addEventListener("keydown", e => { if (e.key === "Escape") close(); }); return o; }
 
   function picker(k, g, st){ const L = st.lv, sp = st.step, v = subOf(L, sp), Lv = LEVELS[L] || {n: ""}, b = stars(L);
-    let h = `<div class="lvh"><button type="button" class="lvar" data-mv="-1" aria-label="Easier" ${L === 0 && sp === 0 ? "disabled" : ""}>${AL}</button><div class="lvcur"><small>LEVEL</small><b>${L + 1}${"ABCD"[sp]}</b><span class="nm">${H(Lv.n)}</span><span class="st" aria-label="${(b & 1) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0)} of 3 stars${b & 8 ? ", EXPERT crown" : ""}">${starRow(b)}</span></div><button type="button" class="lvar" data-mv="1" aria-label="Harder" ${L === 19 && sp === 3 ? "disabled" : ""}>${AR}</button></div>`;
-    h += `<div class="steps" role="radiogroup" aria-label="Step">${STEPS.map((s, i) => `<button type="button" role="radio" aria-checked="${i === sp}" data-step="${i}"><b>${s[0]}</b><small>${s[1]}${i === 3 ? I("crown", true) : ""}</small></button>`).join("")}</div>`;
-    h += `<div class="lstrip" role="radiogroup" aria-label="Level 1 to 20">${LEVELS.slice(0, 20).map((x, i) => { const sb = stars(i); return `<button type="button" role="radio" aria-checked="${i === L}" data-lv="${i}" class="${i === 19 ? "boss" : ""}" aria-label="Level ${i + 1}: ${H(x.n)}"><b>${i + 1}</b><span>${[1, 2, 4].map(q => `<i class="${sb & q ? "on" : ""}"></i>`).join("")}${sb & 8 ? '<i class="cw"></i>' : ""}</span></button>`; }).join("")}</div>`;
+    let h = `<div class="lvh"><button type="button" class="lvar" data-mv="-1" aria-label="Easier" ${L === 0 && sp === 0 ? "disabled" : ""}>${AL}</button><div class="lvcur"><small>LEVEL</small><b>${L + 1}${"ABCD"[sp]}</b><span class="nm">${H(Lv.n)}</span><span class="st" aria-label="${(b & 1) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0)} of 3 stars${b & 8 ? ", crown" : ""}">${starRow(b)}</span></div><button type="button" class="lvar" data-mv="1" aria-label="Harder" ${L === 19 && sp === 3 ? "disabled" : ""}>${AR}</button></div>`;
+    h += `<div class="steps" role="radiogroup" aria-label="Step">${STEPS.map((s, i) => `<button type="button" role="radio" aria-checked="${i === sp}" data-step="${i}"><b>${s[0]}</b><small>${s[1]}</small></button>`).join("")}</div>`;
+    const strip = `<div class="lstrip" role="radiogroup" aria-label="Level 1 to 20">${LEVELS.slice(0, 20).map((x, i) => { const sb = stars(i); return `<button type="button" role="radio" aria-checked="${i === L}" data-lv="${i}" class="${i === 19 ? "boss" : ""}${sb & 1 ? " clr" : ""}" aria-label="Level ${i + 1}: ${H(x.n)}${sb & 1 ? ", cleared" : ""}"><b>${i + 1}</b><span>${[1, 2, 4].map(q => `<i class="${sb & q ? "on" : ""}"></i>`).join("")}${sb & 8 ? '<i class="cw"></i>' : ""}</span></button>`; }).join("")}</div>`;
+    h = strip + h;   /* ONE LOOK (director 8 Dec): the 1-20 strip goes ABOVE the level pill */
     const goal = {speed: "GOAL: 5 GREAT LINES IN A ROW = LEVEL UP", copy: "THE LEVEL DECIDES THE RHYTHMS IN A, B AND C", right: "GET 6 OF 8 RIGHT TO CLEAR IT", count: "SAY THE COUNT, THEN TAP IT"}[g] || "";
     h += `<p class="goal">${goal} <span>· BEST ${best(g === "speed" && marOn() ? "marathon" : g, v)}</span></p>`; return h; }
 
@@ -6078,7 +6081,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
         h += `<button type="button" class="sw" role="switch" id="lv62mar" aria-checked="${marOn()}"><span><b>LEVEL MARATHON</b><i>Speed Run that climbs: clear a line, the next level comes in.</i></span><span class="k" aria-hidden="true"></span></button>`;
         h += `<button type="button" class="row" id="lv62mic">${I("mic")}<span class="t"><b>${mic ? "MIC MODE IS ON" : "PLAY ON YOUR INSTRUMENT"}</b><span class="d">${mic ? "Speed Run listens to your rhythm. Tap to go back to tapping." : "Mic mode (beta): the phone listens to your rhythm, not your notes. Wear headphones. Nothing is recorded."}</span></span>${I("chev")}</button>`; }
       h += `<span class="lab">DIFFICULTY</span><div class="df" role="radiogroup" aria-label="Difficulty">${DFK.map(d => `<button type="button" role="radio" data-df="${d}" aria-checked="${st.df === d}">${DFN[d]}<small>x${DIFF[d] ? DIFF[d].x : 1}</small></button>`).join("")}</div>`;
-      h += `<p class="dfd${st.df === "expert" ? " w" : ""}">${H(DIFF[st.df] ? DIFF[st.df].d : "")} Stars: clear = 1, clear on Hard = 2, on Expert = 3, Expert at 85%+ = crown.</p>`;
+      h += `<p class="dfd${st.df === "expert" ? " w" : ""}">${H(DIFF[st.df] ? DIFF[st.df].d : "")} Stars: clear = 1, No help = 2, Memory = 3.${window.__OL2CRT ? " " + __OL2CRT() : ""}</p>`;
       h += `<button type="button" class="row" data-lb="1">${I("trophy")}<span class="t"><b>LEADERBOARDS</b><span class="d">Your class board and the world board.</span></span>${I("chev")}</button></div>`; }
     if (k === "daily"){ let v = 0, f = "", sk = ""; try { v = dailyLv(); f = lvFig(v, null, dailyLine(v, dayKey())); } catch(_){}
       try { const t = $$("tiles"), dt = t && t.querySelector(':scope > [data-g="daily"]'), s = dt && dt.querySelector(".dstk"); sk = s ? s.textContent.replace(/\s+/g, " ").trim() : ""; } catch(_){}
@@ -6100,7 +6103,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     bd.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { let i = st.lv * 4 + st.step + (+b.dataset.mv); i = Math.max(0, Math.min(79, i)); st.lv = i >> 2; st.step = i & 3; redraw(k); });
     bd.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { st.step = +b.dataset.step; redraw(k); });
     bd.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { st.lv = +b.dataset.lv; redraw(k); });
-    bd.querySelectorAll("[data-df]").forEach(b => b.onclick = () => { st.df = b.dataset.df; redraw(k); if (st.df === "expert") try { flashWarn("EXPERT = MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); } catch(_){} });
+    bd.querySelectorAll("[data-df]").forEach(b => b.onclick = () => { st.df = b.dataset.df; redraw(k); if (st.df === "expert") try { flashWarn("MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); } catch(_){} });
     bd.querySelectorAll("[data-kg]").forEach(b => b.onclick = () => { st.kg = b.dataset.kg; try { localStorage.setItem("kt2.grp", JSON.stringify(st.kg)); } catch(_){} redraw(k); });
     bd.querySelectorAll("[data-kl]").forEach(b => b.onclick = () => { st.kl = +b.dataset.kl; redraw(k); });
     bd.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => { hide(); const w = $$("toWorld"); if (w) w.click(); });
@@ -6180,7 +6183,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
 @media (prefers-reduced-motion:reduce){#home60 .c61 .cab,#home60 .c61 .cab .fl,#home60 .c61 .cab .sh{animation:none!important;transition:none!important}}
 </style>
 <style id="ol1css">
-/* ONE LOOK push 1 (Tyler 8 Dec): scheme E everywhere, home fits one screen, bottom bar LOCKER / LEADERBOARDS / OPTIONS */
+/* ONE LOOK push 1 (director 8 Dec): scheme E everywhere, home fits one screen, bottom bar LOCKER / LEADERBOARDS / OPTIONS */
 header .who{display:none!important}
 #bcpCard{padding:6px 10px!important}
 #bcpCard .bcp-in{min-height:0!important;padding:6px 8px!important}
@@ -6219,6 +6222,7 @@ body.ol1home{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 #ol1snd svg{width:18px;height:18px}
 #ol1snd.off{color:#A3B9DD}
 header{display:flex;align-items:center}
+#home60 .c61.ol1nt .cab,#home60 .c61.ol1nt .cab *{transition:none!important}
 :root{--sab:env(safe-area-inset-bottom)}
 #bcpCard .bcp-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
 #bcpCard .bcp-t{min-width:0}
@@ -6227,7 +6231,7 @@ header{display:flex;align-items:center}
 @media (max-height:600px){header{padding-top:4px!important;padding-bottom:4px!important}#bcpCard .bcp-av{width:40px!important;height:40px!important}#bcpCard .b59ct{display:none!important}#home60 .c61 .inf .ds{display:none}#home60{gap:6px!important}}
 </style>
 <script id="ol1av">
-/* ONE LOOK: machine size + stage height from the space actually left, so home never scrolls (Tyler: "No scrolling especially on home page") */
+/* ONE LOOK: machine size + stage height from the space actually left, so home never scrolls (director: "No scrolling especially on home page") */
 window.__OL1AVAIL = function(stg){ const top = stg.getBoundingClientRect().top + (scrollY || 0), root = stg.closest(".c61"), inf = root && root.querySelector(".inf");
   const infH = Math.max(inf ? inf.offsetHeight : 0, 78), bar = 64 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sab")) || 0);
   return innerHeight - top - infH - 14 - bar - 22; };
@@ -6261,9 +6265,9 @@ function spr(rows,x,y,map){rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=="
 const CABS=[
  {k:"speed",t:["SPEED","RUN"],skill:"READING RHYTHM",top:"std",icon:"bolt"},
  {k:"sd",t:["STAFF","DEFENDER"],skill:"NOTE READING",top:"wings",icon:"note",wide:1},
- {k:"hear",art:"copy",t:["HEAR","IT"],skill:"EAR TO PAGE",top:"bells",icon:"ear"},
+ {k:"hear",art:"copy",t:["SOUND","CHECK"],skill:"EAR TO PAGE",top:"bells",icon:"ear"},
  {k:"key",t:["KEY","TRAP"],skill:"KEY SIGNATURES",top:"std",icon:"key"},
- {k:"count",t:["COUNT","IT"],skill:"COUNTING",top:"std",icon:"metro"}
+ {k:"count",t:["BEAT","SLEUTH"],skill:"COUNTING",top:"std",icon:"metro"}
 ];
 const ICONS7={
  bolt:["...###.","..###..",".###...","######.","...###.","..###..",".##...."],
@@ -6668,10 +6672,10 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
   const $$ = id => document.getElementById(id);
   const H = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
   let LAY = "cab";
-  try { const q = (new URLSearchParams(location.search).get("layout") || "").toLowerCase(); if (/^(a|b|c|cab)$/.test(q)) { LAY = q; localStorage.setItem("bcLay61", q); } else { const s = localStorage.getItem("bcLay61"); if (/^(a|b|c|cab)$/.test(s || "")) LAY = s; } } catch(_){}
+  try { const q = (new URLSearchParams(location.search).get("layout") || "").toLowerCase(); if (/^(a|b|c|cab)$/.test(q)) { LAY = q; } else { localStorage.removeItem("bcLay61"); } } catch(_){}
   const KEYSVG = '<span class="k60"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="5" y="1" width="2" height="14"/><rect x="10" y="1" width="2" height="14"/><rect x="2" y="5" width="13" height="2"/><rect x="2" y="10" width="13" height="2"/></svg></span>';
   const DESC = {speed: "Tap the rhythm. Every clean line is faster.", hear: "Hear it first, then find it: two ways to play.", sd: "Name each note before Glitch steals it.", key: "Key signatures in the key YOU read.", count: "One note lights up. Which count is it?"};
-  const NAME = {speed: "SPEED RUN", hear: "HEAR IT", sd: "STAFF DEFENDER", key: "KEY TRAP", count: "COUNT IT"};
+  const NAME = {speed: "SPEED RUN", hear: "SOUND CHECK", sd: "STAFF DEFENDER", key: "KEY TRAP", count: "BEAT SLEUTH"};
   const ORDER = ["speed", "sd", "hear", "key", "count"];
   function tile(k){ const T = $$("tiles"); if (!T) return null; return k === "sd" ? $$("sdTile") : T.querySelector(`:scope > [data-g="${k}"]`); }
   function icon(k){ if (k === "key") return KEYSVG; const t = tile(k === "hear" ? "copy" : k), s = t && t.querySelector("b svg"); return s ? s.outerHTML : ""; }
@@ -6697,7 +6701,7 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
       if (pv) pv.innerHTML = `<small>HOW IT PLAYS</small><p class="ds" style="padding:14px;text-align:center;margin:0">Glitch hides traps in the key signature. Pick your instrument, read the key, tap every note that changes.</p>`;
       if (gg){ gg.innerHTML = `<button type="button" class="btn" id="kt62go">START</button>`; const b2 = $$("kt62go"); if (b2) b2.onclick = () => { try { window.__GS54.close(true); } catch(_){} quick("key"); }; } return; }
     const m = hearMode();
-    if (pv) pv.innerHTML = `<small>HOW IT PLAYS</small><video muted loop playsinline autoplay preload="metadata" aria-label="Hear It: a few seconds of real play" src="pv54_copy.webm"></video>`;
+    if (pv) pv.innerHTML = `<small>HOW IT PLAYS</small><video muted loop playsinline autoplay preload="metadata" aria-label="Sound Check: a few seconds of real play" src="pv54_copy.webm"></video>`;
     const vid = pv && pv.querySelector("video"); if (vid){ vid.addEventListener("error", () => { pv.innerHTML = ""; pv.style.display = "none"; }); try { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch(_){} }
     if (gg){ gg.className = "m60"; gg.innerHTML = `<button type="button" data-m="copy" class="${m === "copy" ? "on" : ""}"><b>WHICH LINE?</b><i>Hear it once. Pick A, B or C. ${H(lvId("copy") ? "Level " + lvId("copy") : "")}</i></button>
       <button type="button" data-m="right" class="${m === "right" ? "on" : ""}"><b>WHO PLAYED IT RIGHT?</b><i>Two players, one line. Spot the mistake. ${H(lvId("right") ? "Level " + lvId("right") : "")}</i></button>
@@ -6802,6 +6806,9 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
         const keep = AU.master; AU.master = bus; try { backingBar("band_arcade", Math.max(nextT, c.currentTime + .05), barS, ch, cfg.key, bi % 4, 4); } finally { AU.master = keep; } }
       catch(_){ } finally { cfg.ts = ts0; }
       nextT += barS; bi++; } }
+  /* the app's stopAll() (carousel swipes, previews) also kills the queued music bar: queue the next bar straight away */
+  try { const _sa = stopAll; stopAll = function(){ const r = _sa.apply(this, arguments); try { const c = ctx(); if (started && mus && c){ nextT = c.currentTime + .06; setTimeout(tick, 0); } } catch(_){} return r; }; } catch(_){}
+  window.__ol1mus = () => { const c = ctx(); return {started, timer: !!timer, greeted, bi, nextT: +nextT.toFixed(2), now: c ? +c.currentTime.toFixed(2) : 0, g: bus ? +bus.gain.value.toFixed(3) : null, home: onHome()}; };
   function snd(){ if (!mus) return; const c = ctx(); if (!c) return;
     if (!greeted){ greeted = true; try { c.resume().then(() => { try { if (onHome()) jingle("start"); } catch(_){} }); } catch(_){} }
     if (onHome()) startLoop(); }
@@ -6815,12 +6822,75 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
   function refit(){ const M = window.__OL1M, st = document.querySelector("#home60 .c61 .stg"); if (!M || !st || !window.__CAB61 || !M[0].isConnected) return;
     const cv = st.querySelector(".cab.ctr canvas.px") || st.querySelector("canvas.px"); const want = __OL1S(M[0].clientWidth || 340, innerHeight, st, 66, 109);
     const have = cv ? parseFloat(cv.style.width) / 66 : 0, hh = __OL1SH(st);
-    if (Math.abs(have - want) > .05 || Math.abs(st.offsetHeight - Math.max(hh, st.offsetHeight)) > 2 || st.offsetHeight > hh + 2 && hh > 0){ try { window.__CAB61.mount(M[0], M[1]); } catch(_){} } }
+    if (Math.abs(have - want) > .05 || Math.abs(st.offsetHeight - Math.max(hh, st.offsetHeight)) > 2 || st.offsetHeight > hh + 2 && hh > 0){ M[0].classList.add("ol1nt"); try { window.__CAB61.mount(M[0], M[1]); } catch(_){} requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => M[0].classList.remove("ol1nt"), 50))); } }
   const later = () => setTimeout(refit, 250);
   if (document.readyState === "complete") later(); else addEventListener("load", later);
   try { document.fonts && document.fonts.ready.then(later); } catch(_){}
   let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (onHomeRaw()) refit(); }, 300); });
   setInterval(() => { sync(); chip(); }, 300); sync(); chip();
+})();
+</script>
+<style id="ol2css">
+#hudLives b .ol2h{width:14px;height:12px;display:inline-block;vertical-align:-1px;fill:#F06E5A}
+#hudLives b.gone .ol2h{fill:#253F71}
+#lv62 .lstrip button.clr{border-color:#FFC42E;color:#FFC42E;background:rgba(255,196,46,.1)}
+#lv62 .lstrip{margin-bottom:8px}
+#home60 .c61 .inf .ds{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip}
+@media (max-height:600px){#home60 .c61 .inf .ds{display:none}}
+#blClose{border:2px solid #FFC42E!important;color:#FFC42E!important;background:rgba(255,196,46,.08)!important;font:400 10px/1 PS2,"Press Start 2P",monospace!important;letter-spacing:.1em!important;border-radius:11px!important;min-height:44px;box-shadow:none!important}
+/* ONE LOOK (director 8 Dec): no window around the arcade: the room runs edge to edge */
+#tiles.h60{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+#home60 .c61{border:0!important;border-radius:0!important;margin-inline:calc(50% - 50vw)!important;width:100vw;max-width:100vw}
+#home60 .c61 .inf{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));border-top:0;background:linear-gradient(#0F1E3C,#0B162B)}
+#home60 .c61 .ar.l{left:10px}#home60 .c61 .ar.r{right:10px}
+/* ONE LOOK in-game (director 8 Dec: "consistent across home, setup ... but not within the games"): same buttons, pill, back/quit and machine colour as the level select */
+#scrGame .btn,#scrEnd .btn,#scrGame .controls button{font-family:PS2,"Press Start 2P",monospace!important;font-size:11px!important;letter-spacing:.1em;text-transform:uppercase;border-radius:12px!important;min-height:44px}
+#scrGame .btn.alt,#scrEnd .btn.alt{background:#172B54!important;border:2px solid #253F71!important;color:#FFF6E4!important;box-shadow:none!important}
+#scrGame .btn:not(.alt),#scrEnd .btn:not(.alt){background:#FFC42E!important;color:#0B162B!important;border:0!important;box-shadow:0 4px 0 #8A6A12!important}
+#scrGame #quit{background:rgba(255,196,46,.08)!important;border:2px solid #FFC42E!important;color:#FFC42E!important;min-width:44px}
+#scrGame #hudLv{background:#0F1E3C!important;border:2px solid #50D9EC!important;color:#FFF6E4!important;border-radius:999px!important;box-shadow:none!important}
+#scrGame #hudLv b,#scrGame #hudLv .cd{color:#50D9EC!important}
+#scrGame #hudRnd{background:transparent!important;border:2px solid #50D9EC!important;color:#50D9EC!important}
+#scrGame #hudLives{border-color:#253F71!important}
+#scrGame .b59goal{background:#0B162B!important}
+#scrGame #sub,#scrEnd .note{color:#A3B9DD}
+body[data-ol2g] #scrGame{box-shadow:inset 0 4px 0 var(--ol2g,#50D9EC)}
+body[data-ol2g="speed"],body[data-ol2g="marathon"]{--ol2g:#50D9EC}body[data-ol2g="copy"]{--ol2g:#E86AA6}body[data-ol2g="right"]{--ol2g:#F06E5A}body[data-ol2g="count"]{--ol2g:#6FE0A6}body[data-ol2g="daily"]{--ol2g:#FFC42E}
+path.fbk{stroke-width:2px;vector-effect:non-scaling-stroke}
+</style>
+<script id="ol2lk">
+/* Locker: keep every scroll position when the Locker redraws after a tap (it rebuilt the whole panel and jumped to the top) */
+window.__OL2SAVE = (app, L) => { const out = {L: L ? L.scrollTop : 0, els: []}; if (!app) return out;
+  const all = [...app.querySelectorAll("*")], idx = new Map();
+  all.forEach(e => { const k = e.id ? "#" + e.id : (typeof e.className === "string" ? e.className : ""); const n = idx.get(k) || 0; idx.set(k, n + 1); if (e.scrollTop || e.scrollLeft) out.els.push([k, n, e.scrollTop, e.scrollLeft]); });
+  out.win = scrollY; return out; };
+window.__OL2REST = (app, L, sv) => { if (!app || !sv) return; const all = [...app.querySelectorAll("*")], idx = new Map(), want = new Map(sv.els.map(x => [x[0] + "|" + x[1], x]));
+  all.forEach(e => { const k = e.id ? "#" + e.id : (typeof e.className === "string" ? e.className : ""); const n = idx.get(k) || 0; idx.set(k, n + 1); const w = want.get(k + "|" + n); if (w){ e.scrollTop = w[2]; e.scrollLeft = w[3]; } });
+  if (L && sv.L) L.scrollTop = sv.L;
+  if (!sv.again){ sv.again = 1; requestAnimationFrame(() => __OL2REST(app, L, sv)); setTimeout(() => __OL2REST(app, L, sv), 60); } };
+</script>
+<script id="ol2g">
+/* the game's machine colour as a strip across the top of the game screen */
+setInterval(() => { try { const g = typeof game === "string" ? game : ""; if (document.body.dataset.ol2g !== g) document.body.dataset.ol2g = g; } catch(_){} }, 300);
+</script>
+<script id="ol2">
+/* ONE LOOK push 2: the CROWN (director 8 Dec): clear 5 levels in a row in MEMORY mode. Losing a life is fine; losing ALL your lives starts the 5 again.
+   One count per player on this device (localStorage bcMemRun|<player>). A level counts once its LEVEL UP goal is reached (5 great lines / right answers) in Memory mode. */
+(function(){
+  const who = () => { try { return sessionStorage.getItem("bandcade-player-open") || "guest"; } catch(_){ return "guest"; } };
+  const key = () => "bcMemRun|" + who();
+  const get = () => { try { return JSON.parse(localStorage.getItem(key()) || "{}"); } catch(_){ return {}; } };
+  const put = v => { try { localStorage.setItem(key(), JSON.stringify(v)); } catch(_){} };
+  const counted = new Set();
+  function clearOne(){ const st = get(); st.n = (st.n || 0) + 1; if (st.n >= 5){ st.n = 0; st.pend = (st.pend || 0) + 1; } put(st); }
+  window.__OL2CR = consume => { const st = get(); if (!st.pend) return false; if (consume){ st.pend--; put(st); } return true; };
+  window.__OL2CRT = () => { const n = get().n || 0; return `CROWN: clear 5 levels in a row in Memory mode (you: ${n}/5). Losing a life is fine; losing ALL your lives starts the 5 again.`; };
+  try { const _g = goodRound; goodRound = function(ok){ const r = _g.apply(this, arguments);
+      try { if (ok && G.diff === "expert" && game !== "daily" && (G.good || 0) === (typeof LVUP_N === "number" ? LVUP_N : 5)){ const id = game + "|" + (G.lvCur != null ? G.lvCur : cfg.lv); if (!counted.has(id)){ counted.add(id); clearOne(); } } } catch(_){}
+      return r; }; } catch(_){}
+  try { const _l = livesHit; livesHit = function(){ const r = _l.apply(this, arguments);
+      try { if (G.diff === "expert" && !(G.lives > 0)){ const st = get(); st.n = 0; put(st); counted.clear(); } } catch(_){}
+      return r; }; } catch(_){}
 })();
 </script>
 </body>
