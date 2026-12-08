@@ -5066,6 +5066,20 @@ function schedRound(){
   later(tEnd, () => { if (!B.running) return; drawCard(false); banner("HOW DID THEY DO?", B.everyone ? "THE WHOLE BAND · BEST ON THE LEFT" : `${who().toUpperCase()} · BEST ON THE LEFT`); showJudge(true); $("#glImg").classList.remove("atk"); });
   ping(); }
 function showJudge(on){ B.judging = on; $("#judge").hidden = !on; ping(); }
+/* d58c (run Y, 8 Dec): LIFE LOST flash for Boss Raid, inside the shadow root. Non-blocking (pointer-events none), 1.6 s, reduced motion = no scale. */
+function brLifeFx(left){ let el = R.querySelector("#brLife");
+  if (!el){ const st = document.createElement("style"); st.textContent = `#brLife{position:absolute;left:50%;top:46%;z-index:50;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,16px);padding:clamp(16px,3vh,32px) clamp(28px,5vw,64px);background:rgba(24,26,34,.94);border:4px solid #F06E5A;border-radius:20px;box-shadow:0 0 0 4px #000,0 18px 60px rgba(0,0,0,.6);text-align:center}
+#brLife b{font:400 clamp(28px,6vh,64px)/1 PS2,monospace;letter-spacing:.08em;color:#F06E5A}
+#brLife .hs{display:flex;gap:clamp(10px,1.6vh,18px)}#brLife .hs i{width:clamp(34px,6vh,60px);height:clamp(30px,5.2vh,52px);background:#3b4050;clip-path:polygon(50% 100%,0 35%,15% 5%,50% 25%,85% 5%,100% 35%)}#brLife .hs i.on{background:#F06E5A}#brLife .hs i.gone{animation:brHeart 1.6s ease-out both}
+#brLife small{font:400 clamp(12px,2.2vh,22px)/1.2 PS2,monospace;letter-spacing:.12em;color:#FFF6E4}
+#brLife.go{animation:brLife 1.6s ease-out both}
+@keyframes brLife{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}22%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@keyframes brHeart{0%,20%{background:#F06E5A;transform:scale(1)}45%{background:#FFF6E4;transform:scale(1.3)}100%{background:#3b4050;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#brLife.go{animation:brLifeR 1.6s linear both}#brLife .hs i.gone{animation:none}@keyframes brLifeR{0%{opacity:0;transform:translate(-50%,-50%)}10%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}}`; R.appendChild(st);
+    el = document.createElement("div"); el.id = "brLife"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "assertive"); R.appendChild(el); }
+  const n = Math.max(0, left);
+  el.innerHTML = `<b>LIFE LOST</b><span class="hs" aria-hidden="true">${[0,1,2].map(i => `<i class="${i < n ? "on" : i === n ? "gone" : ""}"></i>`).join("")}</span><small>${n > 0 ? `${n} ${n === 1 ? "LIFE" : "LIVES"} LEFT` : "NO LIVES LEFT"}</small>`;
+  el.classList.remove("go"); void el.offsetWidth; el.classList.add("go"); }
 function judge(kind){ if (!B.judging) return; showJudge(false); const g = group(), c = BCA.ctx(), t = c.currentTime + .05, pts = PTS[kind];
   const many = g.length > 1, ptTxt = g.length ? `+${pts} POINT${pts === 1 ? "" : "S"}${many ? " EACH" : ""}` : "";
   g.forEach(s => { const st = B.stats[s]; if (!st) return; st.turns++; st.pts += pts; if (kind === "clean" || kind === "together") st.clean++; });
@@ -5073,7 +5087,7 @@ function judge(kind){ if (!B.judging) return; showJudge(false); const g = group(
     [70, 74, 77].forEach((m, i) => BCA.chip(t + i * .07, m, .09, .07)); $("#glImg").classList.add("hit"); setTimeout(() => $("#glImg").classList.remove("hit"), 500);
     if (B.streak % 3 === 0 && B.shield < 2){ B.shield++; banner(`HIT! -${dmg} HP`, ["3 HITS IN A ROW: +1 SHIELD", ptTxt].filter(Boolean).join(" · ")); } else banner(`HIT! -${dmg} HP`, [kind === "together" ? "TOGETHER BONUS" : "", ptTxt].filter(Boolean).join(" · ")); }
   else if (kind === "shaky"){ B.streak = 0; banner("NO DAMAGE", ["GLITCH SHRUGS IT OFF", ptTxt].filter(Boolean).join(" · ")); }
-  else { B.streak = 0; if (B.shield){ B.shield--; banner("SHIELD SAVED YOU", "NO HEART LOST"); } else { B.hearts--; BCA.buzz && BCA.buzz(t); banner("GLITCH STRIKES", "-1 HEART"); } }
+  else { B.streak = 0; if (B.shield){ B.shield--; banner("SHIELD SAVED YOU", "NO HEART LOST"); } else { B.hearts--; BCA.buzz && BCA.buzz(t); banner("GLITCH STRIKES", "-1 HEART"); try { brLifeFx(B.hearts); } catch(_){} } }
   const wasAll = B.everyone; B.everyone = false; B.named = false; B.att = [];   /* d56 U: the attack ends with its round (HUD tempo + warning were left over) */
   $("#glImg").src = stageImg(); B.round++; if (!wasAll) B.turn++; hud(); drawTable();
   if (B.hp <= 0) return finish(true); if (B.hearts <= 0) return finish(false);
