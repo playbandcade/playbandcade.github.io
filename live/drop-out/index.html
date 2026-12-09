@@ -441,6 +441,26 @@ body.bo .rbars{background:#101218;color:#C9C1AE}
 <div id="glitch" aria-hidden="true"></div>
 <div id="calib" class="hide"><h3>LATENCY CHECK</h3><p id="cMsg">Tap the pad exactly with each click. 4 count-in clicks, then tap the next 8.</p><button class="pad" id="cPad"><b>TAP</b><span class="ps" id="cCount">-</span></button><div class="prow" style="width:min(420px,90vw)"><button class="btn gold" id="cGo">START</button><button class="btn" id="cReset">RESET TO 0</button><button class="btn" id="cClose">DONE</button></div></div>
 
+<script>/* W3 (8 Dec): anonymous counter, same RPC + privacy rules as Live/Practice (no names, ids or text; daily counters only).
+   Off with Do Not Track / GPC / test robots / off the real site / a "don't count" device. */
+const USE2 = (() => { const SB = {url:"https://nhcawhfoemijwkzepdpc.supabase.co", key:"sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz"};
+  const page = "dropout", ver = "do50b", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
+  let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
+    || location.hostname !== "playbandcade.github.io" || localStorage.getItem("bandcade-nocount") === "1"; } catch(_){ off = true; }
+  const q = []; let t = 0, sess = false;
+  function dev(){ const w = Math.min(screen.width || innerWidth, screen.height || innerHeight), touch = matchMedia("(pointer: coarse)").matches;
+    return w < 600 ? "phone" : touch && w < 1100 ? "tablet" : innerWidth >= 1800 ? "projector" : "desktop"; }
+  function payload(list){ return {page, path, dev: dev(), ver, ev: list.slice(0, 40)}; }
+  function flush(){ clearTimeout(t); t = 0; if (!q.length) return; const body = JSON.stringify({p: payload(q.splice(0, 40))});
+    try { fetch(SB.url + "/rest/v1/rpc/bandcade_usage", {method:"POST", keepalive:true, headers:{apikey: SB.key, "Content-Type":"application/json"}, body}).catch(() => {}); } catch(_){}
+    if (q.length) t = setTimeout(flush, 30000); }
+  function add(e, l){ try { if (off) return; l = Number.isInteger(l) && l >= -1 && l <= 199 ? l : -1; q.push({e, g: e === "page_open" || e === "session_start" ? "" : page, l}); if (q.length >= 40) flush(); else if (!t) t = setTimeout(flush, 30000); } catch(_){} }
+  if (!off){ add("page_open", -1);
+    const first = () => { if (sess) return; sess = true; add("session_start", -1); };
+    addEventListener("pointerdown", first, {capture:true, once:true}); addEventListener("keydown", first, {capture:true, once:true});
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); }); addEventListener("pagehide", flush); }
+  return {add, flush, payload, get off(){ return off; }};
+})();</script>
 <script>/* ===== Bandcade prototype kit: BCN (notation) + BCA (audio). Our own code; Bravura glyphs (SIL OFL). =====
    Tokens (same as Bandcade Live core.js): w h dh q dq 8 d8 16 ; add "r" for a rest (qr, 8r, hr, 16r, dqr, d8r) ;
    "wr" = a whole-bar rest in ANY metre (drawn as one whole rest, centred) ; "~" after a note = tied to the next note.
@@ -900,7 +920,7 @@ function liveStart(){
   liveStop(true);
   LV.ts = LEVELS[S.level].ts; LV.line = LEVELS[S.level].lines[S.line % LEVELS[S.level].lines.length];
   LV.lineStart = 1; LV.pending = null; LV.judging = false; LV.barT = {}; LV.view = {active:-1, band:null, dark:false, line:LV.line, ts:LV.ts};
-  if (LV.fresh){ LV.level = 1; LV.lives = 3; LV.best = 0; LV.bestBpm = 0; LV.score = 0; LV.combo = 0; LV.bars = 0; LV.missRow = 0; LV.bestCombo = 0; LV.fresh = false; }
+  if (LV.fresh){ LV.level = 1; LV.lives = 3; LV.best = 0; LV.bestBpm = 0; LV.score = 0; LV.combo = 0; LV.bars = 0; LV.missRow = 0; LV.bestCombo = 0; LV.fresh = false; try { USE2.add("game_start", S.level | 0); } catch(_){} }
   LV.clock = BCA.Clock({bpm:liveTempo(), ts:LV.ts, onBar:liveBar});
   LV.plan = makePlan(1, true);
   LV.clock.start(.25); LV.running = true;
@@ -915,7 +935,7 @@ function liveStop(quiet){
   if (!quiet){ renderCard(); banner("PAUSED", "SPACE = START AGAIN (SAME DROP LEVEL + LIVES)", ""); }
 }
 function gameOver(){
-  liveStop(true); LV.fresh = true;
+  try { if (!LV.fresh) USE2.add("game_finish", S.level | 0); } catch(_){} liveStop(true); LV.fresh = true;
   const rec = store.get("liveBest", {bars:0, bpm:0});
   $("#overRec").innerHTML = `LONGEST DROP-OUT SURVIVED<br><b>${LV.best ? plural(LV.best) + " @ " + LV.bestBpm + " BPM" : "-"}</b><br>GOLD BARS BANKED <b>${LV.bars}</b> &middot; BEST COMBO <b>${LV.bestCombo}</b><br>STAGE REACHED <b>${stageName(LV.level)}</b><br>ALL-TIME BEST (THIS DEVICE) <b>${rec.bars ? plural(rec.bars) + " @ " + rec.bpm : "-"}</b>`;
   $("#over").classList.remove("hide");
