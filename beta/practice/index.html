@@ -2626,7 +2626,7 @@ const GAMES = {
   right: {n:"WHO PLAYED IT RIGHT?", c:"WR", d:"Two players, one line. One of them messes it up. Who got it right? 8 rounds."},
   count: {n:"BEAT SLEUTH", c:"CT", d:"One note lights up. Which count is it? 10 rounds. Faster = more points."},
   marathon: {n:"LEVEL MARATHON", c:"MR", d:"Speed Run that climbs a level after every clean line. 3 lives. How far can you go?"},
-  daily: {n:"DAILY CHALLENGE", c:"DC", d:"Everyone in the world gets the same line today. Try as many times as you like, then submit your best."}
+  daily: {n:"DAILY CHALLENGE", c:"DC", d:"Everyone in the world gets the same line today. One try: pick your tempo, then play it once."}
 };
 const SPEEDLIKE = new Set(["speed","marathon","daily"]);
 /* v3.45 (1 Dec "should each game have an 8-bit symbol"): original 16×16 pixel icons. # = ink (currentColor), o = accent (var(--hot): gold in dark, orange in light) */
@@ -2647,9 +2647,9 @@ function pixIcon(g, cls = "pix"){ const m = PIX[g]; if (!m) return ""; let r = "
 /* v3.45 (1 Dec "there are 10 rounds... make that more obvious... have a tracker"): the REAL round count of each game (Copycat + Who Played It Right = ROUNDS = 8, Count It = 10; Speed Run / Marathon / Daily have no fixed rounds, so their tracker counts lines / tries) */
 function roundTotal(g){ return g === "copy" || g === "right" ? ROUNDS : g === "count" ? 10 : 0; }
 function roundIntro(g){ const T = roundTotal(g); return T ? `${T} ROUNDS` : g === "speed" ? "ENDLESS · 2 LIVES" : g === "marathon" ? "ENDLESS · 3 LIVES" : "SAME LINE FOR EVERYONE"; }
-function roundSmall(g){ return g === "speed" ? "A new line every round, each one faster. 5 great lines in a row = LEVEL UP. Miss twice and it's over." : g === "marathon" ? "Every clean line climbs a level. 3 misses and it's over." : g === "daily" ? "Try as many times as you like, then submit your best." : g === "count" ? "One glowing note per round: which count is it? 5 right = LEVEL UP. A miss costs a life (3 lives)." : "5 right = LEVEL UP. A miss costs a life (3 lives)."; }
+function roundSmall(g){ return g === "speed" ? "A new line every round, each one faster. 5 great lines in a row = LEVEL UP. Miss twice and it's over." : g === "marathon" ? "Every clean line climbs a level. 3 misses and it's over." : g === "daily" ? "One try today. Pick your tempo, hear it, then play the line once." : g === "count" ? "One glowing note per round: which count is it? 5 right = LEVEL UP. A miss costs a life (3 lives)." : "5 right = LEVEL UP. A miss costs a life (3 lives)."; }
 function roundChip(){ const T = roundTotal(game), now = Math.max(1, Math.min(T || 1e9, G.done ? G.round : G.round + 1));
-  return T ? `<small>ROUND</small> ${now}/${T}` : game === "daily" ? `<small>TRY</small> ${dailyState().tries + 1}` : `<small>LINE</small> ${G.round + 1}`; }
+  return T ? `<small>ROUND</small> ${now}/${T}` : game === "daily" ? `<small>ONE</small> TRY` : `<small>LINE</small> ${G.round + 1}`; }
 function introFlash(g){ let w = $("pintro"); if (!w){ w = document.createElement("div"); w.id = "pintro"; w.className = "pintro"; w.setAttribute("aria-hidden", "true"); document.body.appendChild(w); }
   w.innerHTML = `${pixIcon(g, "pix big")}<b>${esc(GAMES[g].n)}</b><strong>${esc(roundIntro(g))}</strong><span>${esc(roundSmall(g))}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = "";
   clearTimeout(introFlash.t); introFlash.t = setTimeout(() => w.hidden = true, 2600); }
@@ -2790,11 +2790,11 @@ function srNew(){ cancelAuto(); G.lineFail = 0; const same = G.kind === "speed" 
   if (G.diff === "expert"){ say("MEMORIZE IT", `Memory mode: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
 function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">MEMORIZE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">Long notes: keep your finger DOWN for the whole note${G.mic ? " (hold the sound)" : ""}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
   const dT = G.kind === "daily" ? (() => { const [lo, hi] = dailyRange(); return `<div class="dtempo" role="group" aria-label="Daily tempo"><button class="btn alt sm" id="dtm" ${G.bpm <= lo ? "disabled" : ""} aria-label="slower">−</button><span>${QN()} <b>${G.bpm}</b><small>×${dailyTempoX(G.bpm).toFixed(2)} bonus</small></span><button class="btn alt sm" id="dtp" ${G.bpm >= hi ? "disabled" : ""} aria-label="faster">+</button></div><small class="dsame">Same line for everyone today · tempo is your only choice · <a href="#" id="dhow0">how scoring works</a></small>`; })() : "";
-  controls(dT + (G.mic ? `<button class="btn alt" id="micCal">🎺 Mic check</button>` : "") + (G.diff === "normal" ? `<button class="btn alt" data-go id="hear">Hear it first${G.kind === "daily" ? "" : " (−10)"} ▶</button>` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${dS(G.diff)})</button>`));
+  controls(dT + (G.mic ? `<button class="btn alt" id="micCal">🎺 Mic check</button>` : "") + ((G.diff === "normal" || G.kind === "daily") ? `<button class="btn alt" data-go id="hear">${G.kind === "daily" ? "Hear the tempo" : "Hear it first (−10)"} ▶</button>` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${dS(G.diff)})</button>`));
   if (G.kind === "daily"){ const [lo, hi] = dailyRange(), setT = v => { G.bpm = Math.max(lo, Math.min(hi, v)); P.dailyBpm = {day: dayKey(), v: G.bpm}; psave(); srDraw(); };
     $("dtm").onclick = () => setT(G.bpm - 4); $("dtp").onclick = () => setT(G.bpm + 4); $("dhow0").onclick = e => { e.preventDefault(); dailyHow(); }; }
   if (G.mic){ $("pad").textContent = MIC.cal ? "🎺 TAP HERE, THEN PLAY IT ON YOUR INSTRUMENT" : "🎺 DO THE MIC CHECK FIRST"; $("micCal").onclick = micCalibrate; }
-  $("hear").onclick = () => { cfg.bpm = G.bpm; G.hearing = true; perform([{line:G.line, tag:"m0", inst:"trumpet", sound:true}], {onEnd: () => { G.hearing = false; }}); if (G.kind !== "daily") G.score = Math.max(0, G.score - 10); hud(); $("hear").blur(); }; }
+  $("hear").onclick = () => { if (G.kind === "daily"){ d9Tempo(); $("hear").blur(); return; } cfg.bpm = G.bpm; G.hearing = true; perform([{line:G.line, tag:"m0", inst:"trumpet", sound:true}], {onEnd: () => { G.hearing = false; }}); if (G.kind !== "daily") G.score = Math.max(0, G.score - 10); hud(); $("hear").blur(); }; }
 function srGo(){
   if (G.mic && !MIC.cal){ micCalibrate(); return; }
   G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.ups = []; G.armed = true; let clickSv = null; if (G.mic){ clickSv = cfg.click; cfg.click = false; micArm(); } say("READY…", G.diff === "expert" ? "Last look! The music hides after the count-in." : "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
@@ -3153,7 +3153,7 @@ function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P
 /* ---------- DAILY: one line for everyone, tempo-fair score, first-try bonus (claude/DAILY_SCORING_30NOV.md) ---------- */
 function dailyState(){ const d = dayKey(); if (!P.daily || P.daily.day !== d) P.daily = {day: d, tries: 0}; return P.daily; }
 function dailyBase(){ return SUBS[dailyLv()].bpm; }
-function dailyRange(){ const b = dailyBase(); return [Math.round(b * .75), Math.round(b * 1.5)]; }
+function dailyRange(){ const b = dailyBase(); return [Math.round(b * .75), Math.round(b * 2)]; }
 function dailyTempoX(bpm){ const [lo, hi] = dailyRange(), b = Math.max(lo, Math.min(hi, bpm)); return Math.pow(b / dailyBase(), .7); }
 function dailyHow(){ flashWarn("HOW DAILY SCORING WORKS", `Score = 1000 × accuracy² × tempo bonus (× 1.2 on your FIRST try today). Accuracy = how close every note is (missed, extra or held-too-short notes cost you). Faster tempo = bigger bonus, but accuracy counts more: slow + clean beats fast + messy. Tempo ${dailyRange()[0]}–${dailyRange()[1]}.`, 9000); }
 /* class board insert with the Daily's first-try flag + score version. If the database doesn't have those columns yet (supabase_v341.sql not run), it falls back to the old insert. */
@@ -5410,7 +5410,7 @@ if (typeof _lvd === "function") window.lvsDraw = lvsDraw = function(){ const r =
   /* 2. the Daily tile on the game select shows the streak */
   function tile(){ var b = document.querySelector('button.tile[data-g="daily"]'); if (!b) return; var n = dstreak(), on = playedToday();
     var host = b.querySelector("i") || b;
-    var h = FLAME + '<span class="dsn">' + ((typeof dailyState === "function" && dailyState().done) ? (n ? 'STREAK ' + n + ' · DONE' : 'DONE TODAY') : (n ? 'STREAK ' + n : 'START A STREAK')) + '</span>';
+    var h = FLAME + '<span class="dsn">' + ((typeof dailyState === "function" && dailyState().done) ? (n ? 'STREAK ' + n : '') : (n ? 'STREAK ' + n : 'START A STREAK')) + '</span>';
     var e = b.querySelector(".dstk"); if (e && e.dataset.h === h && e.parentNode === host) return;
     if (!e){ e = document.createElement("span"); e.className = "dstk"; }
     if (e.parentNode !== host) host.appendChild(e);
@@ -6039,7 +6039,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   const NAME = {speed: "SPEED RUN", hear: "SOUND CHECK", sd: "STAFF DEFENDER", key: "KEY TRAP", count: "BEAT SLEUTH", daily: "DAILY CHALLENGE", copy: "WHICH LINE?", right: "WHO PLAYED IT RIGHT?"};
   const DESC = {speed: "Tap the rhythm. Every clean line is faster. 2 lives.", hear: "Hear it first, then find it: two ways to play.", sd: "Name each note before Glitch steals it. Your staff, your range: set it up on the next screen.",
     key: "Glitch hides traps in the key signature. Pick your instrument, read the key, tap every note that changes.", count: "One note lights up. Which count is it? 10 rounds. Faster = more points.",
-    daily: "Everyone in the world gets the same line today. Try as many times as you like, then submit your best."};
+    daily: "Everyone in the world gets the same line today. One try: pick your tempo, then play it once."};
   const STEPS = [["A", "Learn"], ["B", "Intermediate"], ["C", "Hard"], ["D", "Expert"]];
   const DFK = ["normal", "hard", "rests", "expert"], DFN = {normal: "NORMAL", hard: "NO HELP", rests: "+ EXTRA RESTS", expert: "MEMORY"};
   const KT_G = [["c", "C Instruments", "Flute, Oboe, Mallets"], ["bass", "Bass Clef", "Trombone, Euphonium, Bassoon, Tuba"], ["bb", "B@ Instruments", "Clarinet, Trumpet"],
@@ -6048,7 +6048,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   const AL = '<svg viewBox="0 0 4 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg>';
   const AR = AL.replace('<svg ', '<svg style="transform:scaleX(-1)" ');
   const DN = '<svg viewBox="0 0 7 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/></svg>';
-  const PLAYI = '<svg viewBox="0 0 7 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="2" height="9"/><rect x="2" y="1" width="2" height="7"/><rect x="4" y="2" width="2" height="5"/><rect x="6" y="3" width="1" height="3"/></svg>';
+  const PLAYI = '<svg viewBox="0 0 5 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="9"/><rect x="1" y="1" width="1" height="7"/><rect x="2" y="2" width="1" height="5"/><rect x="3" y="3" width="1" height="3"/><rect x="4" y="4" width="1" height="1"/></svg>';
   const mus = t => H(t).replace(/@/g, '<span class="bv">♭</span>');
   const I = n => { try { return B59I[n].apply(null, [].slice.call(arguments, 1)); } catch(_){ return ""; } };
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(_){ return null; } };
@@ -6099,7 +6099,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
       h += `<button type="button" class="row" data-lb="1">${I("trophy")}<span class="t"><b>LEADERBOARDS</b><span class="d">Your class board and the world board.</span></span>${I("chev")}</button></div>`; }
     if (k === "daily"){ let v = 0, f = "", sk = ""; try { v = dailyLv(); f = lvFig(v, null, dailyLine(v, dayKey())); } catch(_){}
       try { const t = $$("tiles"), dt = t && t.querySelector(':scope > [data-g="daily"]'), s = dt && dt.querySelector(".dstk"); sk = s ? s.textContent.replace(/\s+/g, " ").trim() : ""; } catch(_){}
-      h += `<div class="pv"><small>TODAY'S LINE · LEVEL ${H(SUBS[v] ? SUBS[v].id : "")}</small>${f}</div><div class="chips"><span>SAME LINE FOR EVERYONE</span><span>AS MANY TRIES AS YOU LIKE</span></div>${sk ? `<p class="stk">${H(sk)}</p>` : ""}<p class="goal">BEST TODAY <span>· ${best("daily", v)}</span></p>`;
+      h += `<div class="pv"><small>TODAY'S LINE · LEVEL ${H(SUBS[v] ? SUBS[v].id : "")}</small>${f}</div><div class="chips"><span>SAME LINE FOR EVERYONE</span><span>ONE TRY A DAY</span></div>${sk ? `<p class="stk">${H(sk)}</p>` : ""}<p class="goal">TODAY <span>· ${best("daily", v)}</span></p>`;
       h += `<div class="go one"><button type="button" class="start" id="lv62go">START</button></div><button type="button" class="row" data-lb="1">${I("trophy")}<span class="t"><b>LEADERBOARDS</b><span class="d">Today's world board.</span></span>${I("chev")}</button>`; }
     if (k === "sd") h += `<div class="pv"><small>HOW IT PLAYS</small><video muted loop playsinline autoplay preload="metadata" aria-label="Staff Defender: a few seconds of real play" src="staff-defender/preview.webm"></video></div><div class="chips"><span>YOUR STAFF</span><span>YOUR RANGE</span><span>SPEED LADDER OR KEYS</span></div><p class="note">Clef, instrument, range, mode and music are on the next screen.</p><div class="go one"><button type="button" class="start" id="lv62go">START</button></div>`;
     if (k === "key"){ const gr = st.kg || (st.kg = ktGrp()), kb = ktBest(), kl = st.kl || (st.kl = 1);
@@ -6688,7 +6688,7 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
   let LAY = "cab";
   try { const q = (new URLSearchParams(location.search).get("layout") || "").toLowerCase(); if (/^(a|b|c|cab)$/.test(q)) { LAY = q; } else { localStorage.removeItem("bcLay61"); } } catch(_){}
   const KEYSVG = '<span class="k60"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="5" y="1" width="2" height="14"/><rect x="10" y="1" width="2" height="14"/><rect x="2" y="5" width="13" height="2"/><rect x="2" y="10" width="13" height="2"/></svg></span>';
-  const DESC = {speed: "Tap the rhythm. Every clean line is faster.", hear: "Hear it first, then find it: two ways to play.", sd: "Name each note before Glitch steals it.", key: "Key signatures in the key YOU read.", count: "One note lights up. Which count is it?"};
+  const DESC = {speed: "Read the rhythm, tap it in time. Each clean line gets faster.", hear: "Listen, then pick the line you heard or the player who got it right.", sd: "A note lands on your staff. Name it before Glitch grabs it.", key: "Read the key signature. Tap every note it changes.", count: "A note lights up. Which count does it start on?"};
   const NAME = {speed: "SPEED RUN", hear: "SOUND CHECK", sd: "STAFF DEFENDER", key: "KEY TRAP", count: "BEAT SLEUTH"};
   const ORDER = ["speed", "sd", "hear", "key", "count"];
   function tile(k){ const T = $$("tiles"); if (!T) return null; return k === "sd" ? $$("sdTile") : T.querySelector(`:scope > [data-g="${k}"]`); }
@@ -7450,6 +7450,29 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 </script>
 <style>#hudLv .dd{display:none!important}#hudLv{position:relative;padding-right:84px!important}#hudLv::after{content:"CHANGE";position:absolute;right:8px;top:50%;transform:translateY(-50%);font:9px PS2,monospace;letter-spacing:.12em;background:#5BD0E6;color:#10122A;border-radius:6px;padding:6px 7px}
 #endLv .d9cl{font-size:.72em;opacity:.75;margin-left:.6em;letter-spacing:.08em}</style>
+<style id="d9h">
+/* row 391: PLAY keeps one place while you swipe games (text block has one fixed height; PLAY lines up with the top) */
+.c61 .inf{align-items:flex-start!important}
+.c61 .inf .tx{min-height:88px}
+.c61 .inf .play{margin-top:16px}
+body[data-ol2g="daily"] #hudLv::after,body[data-ol2g="marathon"] #hudLv::after{display:none}body[data-ol2g="daily"] #hudLv,body[data-ol2g="marathon"] #hudLv{padding-right:revert-layer}
+</style>
+<script id="d9hjs">
+/* row 395: the Daily "Hear the tempo" = 2 bars of clicks at the chosen tempo (no notes). 6/8: six eighths, accents on 1 and 4 (rule 81) */
+function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(); const ts = String(cfg.ts || "4/4"), six = ts === "6/8", per = six ? 6 : (parseInt(ts, 10) || 4), dt = six ? 60 / G.bpm / 3 : 60 / G.bpm;
+  const v = Math.max(.05, ((cfg.volClick != null ? cfg.volClick : 80) / 100)) * .45; let t = A.currentTime + .08;
+  for (let b = 0; b < 2; b++) for (let i = 0; i < per; i++){ const acc = i === 0 || (six && i === 3), o = A.createOscillator(), g = A.createGain();
+    o.type = "square"; o.frequency.value = acc ? 1568 : 1046; g.gain.setValueAtTime(v * (acc ? 1 : .55), t); g.gain.exponentialRampToValueAtTime(.0001, t + .05); o.connect(g); g.connect(A.destination); o.start(t); o.stop(t + .07); t += dt; }
+  say("TEMPO " + G.bpm, "Two bars of clicks at your tempo. Get the beat in your body, then tap the pad."); } catch(_){} }
+/* row 396: home DAILY tile when today's try is done = SEE SCORE, tap = today's score card (no redo) */
+(() => { const done = () => { try { return !!dailyState().done; } catch(_){ return false; } };
+  function upd(){ const d = document.getElementById("t62d"); if (!d) return; const sub = d.querySelector(".sub"); if (!sub) return;
+    if (done()){ if (sub.textContent !== "SEE SCORE"){ sub.dataset.d9h = sub.dataset.d9h || sub.textContent; sub.textContent = "SEE SCORE"; d.setAttribute("aria-label", "Daily Challenge done today: see your score"); } }
+    else if (sub.dataset.d9h && sub.textContent === "SEE SCORE"){ sub.textContent = sub.dataset.d9h; delete sub.dataset.d9h; } }
+  setInterval(upd, 400); upd();
+  document.addEventListener("click", e => { const d = e.target.closest && e.target.closest("#t62d"); if (!d || !done() || /[?&]daily=/.test(location.search)) return;
+    e.preventDefault(); e.stopImmediatePropagation(); try { window.d9DailyDone && d9DailyDone(); } catch(_){} }, true); })();
+</script>
 </body>
 <!-- practice ol3 (8 Dec) -->
 </html>
