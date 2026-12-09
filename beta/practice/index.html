@@ -3479,7 +3479,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "3.50c", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "d9b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -5405,7 +5405,7 @@ if (typeof _lvd === "function") window.lvsDraw = lvsDraw = function(){ const r =
   /* 2. the Daily tile on the game select shows the streak */
   function tile(){ var b = document.querySelector('button.tile[data-g="daily"]'); if (!b) return; var n = dstreak(), on = playedToday();
     var host = b.querySelector("i") || b;
-    var h = FLAME + '<span class="dsn">' + (n ? 'STREAK ' + n : 'START A STREAK') + '</span>';
+    var h = FLAME + '<span class="dsn">' + ((typeof dailyState === "function" && dailyState().done) ? (n ? 'STREAK ' + n + ' · DONE' : 'DONE TODAY') : (n ? 'STREAK ' + n : 'START A STREAK')) + '</span>';
     var e = b.querySelector(".dstk"); if (e && e.dataset.h === h && e.parentNode === host) return;
     if (!e){ e = document.createElement("span"); e.className = "dstk"; }
     if (e.parentNode !== host) host.appendChild(e);
@@ -7142,8 +7142,12 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
       try { if (navigator.share && TOUCH){ await navigator.share({text: t}); return; } } catch(e){ if (e && e.name === "AbortError") return; }
       try { await navigator.clipboard.writeText(t); ok.textContent = "Copied. Paste it in your class chat."; } catch(e){ ok.textContent = "Couldn't copy on this phone."; } };
     return true; };
+  /* d9b: the try is used at the first tap of the scored line (like a Wordle guess); leaving after that = 0 pts today */
+  const TN = tapNow; tapNow = function(){ const r = TN.apply(this, arguments);
+    try { if (game === "daily" && G && G.kind === "daily" && G.armed && G.taps && G.taps.length){ const D = dailyState(); if (!D.done && !D.lock){ D.lock = 1; psave(); } } } catch(_){} return r; };
   const SG = startGame;
-  startGame = function(g){ if (g === "daily" && !/[?&]daily=/.test(location.search) && dailyState().done){ try { stopAll(); cancelAuto(); } catch(_){} if (window.d9DailyDone()) return; } return SG.apply(this, arguments); };
+  startGame = function(g){ const D9 = dailyState(); if (g === "daily" && D9.lock && !D9.done){ D9.done = {sc: 0, res: [], left: true}; psave(); }
+    if (g === "daily" && !/[?&]daily=/.test(location.search) && dailyState().done){ try { stopAll(); cancelAuto(); } catch(_){} if (window.d9DailyDone()) return; } return SG.apply(this, arguments); };
 })();
 </script>
 </body>
