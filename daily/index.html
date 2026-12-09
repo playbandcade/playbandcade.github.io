@@ -521,7 +521,7 @@ async function answer(i){$("players").classList.remove("pickme");
  if(playing){                                                  // 24 Nov: LOCK IN while it plays; the reveal waits for the end
   locked=i;[...$("answers").children].forEach((b,k)=>{b.classList.toggle("locked",k===i)});$("msg").textContent="Locked in: "+L[i]+". Reveal after the last player.";return}
  locked=null;await initAudio();
- const ok=i===round.ans;res.push(ok);sting(ac.currentTime+.02,ok);
+ const ok=i===round.ans;res.push(ok);if(!practice&&!PROJ){S.lock=key;S.pres=res.slice();save(S)}sting(ac.currentTime+.02,ok);
  [...$("answers").children].forEach(b=>b.disabled=true);
  for(let p=0;p<4;p++){const pl=$("pl"+p);pl.classList.add(p===round.ans?"right":(p===i?"wrong":"dim"));if(p===round.ans)sprite(p,"wow")}
  $("ctrl").style.display="none";
@@ -562,7 +562,7 @@ function showEnd(r){if(PROJ)r=res;
  $("wkNote").textContent=practice||PROJ?"":(w.days===1&&w.streak>1?"Week "+w.streak+" in a row. ":"")+"Play any day next week to keep your week streak going.";}
  $("shareBtn").classList.toggle("hide",practice||PROJ);$("qrBox").classList.toggle("hide",!PROJ);if(PROJ){$("endSub").textContent="Class score · Bandcade Daily "+DL+" · "+n+"/3";$("stats").innerHTML=""}hud();cd();
 }
-function shareText(){const r=S.res||[];const n=r.filter(x=>x).length,w=weekInfo();return "Bandcade Daily "+DL+"  "+n+"/3\n"+r.map(x=>x?"\u25A0":"\u25A1").join(" ")+(w.streak>1?"\nWeek streak "+w.streak:"")+"\nWho played it right?\n"+SHARE_URL}
+function shareText(){const r=S.res||[];const n=r.filter(x=>x).length,w=weekInfo();return "Bandcade Daily "+DL+"  "+n+"/3\n"+r.map(x=>x?"\u{1F7E9}":"\u{1F7E5}").join("")+(w.streak>1?"\nWeek streak "+w.streak:"")+"\nWho played it right?\n"+SHARE_URL}
 function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1800)}
 async function share(){const t=shareText();let f=null;try{f=await cardFile()}catch(e){}
  try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});USE("share_card");return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -573,7 +573,7 @@ setInterval(()=>{if(!$("end").classList.contains("hide"))cd()},1000);
 let PROJ=false;
 function setProj(){PROJ=location.hash==="#projector";document.body.classList.toggle("proj",PROJ);if(PROJ){$("startBtn").classList.remove("hide");$("seeBtn").classList.add("hide");$("startBtn").textContent="START TODAY'S PUZZLE ON THE PROJECTOR"}hud()}
 window.addEventListener("hashchange",setProj);
-function begin(pr){if(!pr&&!PROJ)USE("start");practice=pr;seedStr=pr?("p"+Math.random()):key;ri=0;res=[];$("intro").classList.add("hide");$("end").classList.add("hide");$("game").classList.remove("hide");initAudio();startRound()}
+function begin(pr){if(!pr&&!PROJ){USE("start");S.lock=key;S.pres=[];save(S)}practice=pr;seedStr=pr?("p"+Math.random()):key;ri=0;res=[];$("intro").classList.add("hide");$("end").classList.add("hide");$("game").classList.remove("hide");initAudio();startRound()}
 $("startBtn").onclick=()=>begin(false);
 $("seeBtn").onclick=()=>{$("intro").classList.add("hide");$("end").classList.remove("hide");showEnd(S.res)};
 $("practiceBtn").onclick=()=>begin(true);
@@ -591,6 +591,7 @@ async function hearTempo(){await initAudio();playing=true;$("playBtn").disabled=
  anim=requestAnimationFrame(tick)}
 $("nextBtn").onclick=()=>{ri++;if(ri<3)startRound();else finish()};
 $("shareBtn").onclick=share;USE("page_open");
+if(S.lock===key&&S.done!==key&&!location.hash.includes("projector")){practice=false;res=(S.pres||[]).slice();while(res.length<3)res.push(false);$("intro").classList.add("hide");finish()}
 if(S.done===key){$("startBtn").classList.add("hide");$("seeBtn").classList.remove("hide")}
 (function(){const P=$("heroPlayers");CAST.forEach((c,i)=>{const d=document.createElement("div");d.className="pl";d.style.left=((XS[i]-140)/800*100-8.75)+"%";const h=SPRH[c.k];d.innerHTML='<img style="top:'+(((334-(h-20))/386*100-2.2))+'%;width:214.29%;height:auto;left:50%;transform:translateX(-50%)" src="'+SPR[c.k+(i===2?"_lit":"_idle")]+'" alt=""><span class="tag">'+L[i]+'</span>';P.appendChild(d)});$("introTag").textContent="DAILY "+DL})();
 setProj();hud();
