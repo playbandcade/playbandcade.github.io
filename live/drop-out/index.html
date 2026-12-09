@@ -446,7 +446,7 @@ body.bo .rbars{background:#101218;color:#C9C1AE}
 const USE2 = (() => { const SB = {url:"https://nhcawhfoemijwkzepdpc.supabase.co", key:"sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz"};
   const page = "dropout", ver = "do50b", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
-    || location.hostname !== "playbandcade.github.io" || localStorage.getItem("bandcade-nocount") === "1"; } catch(_){ off = true; }
+    || !/^((www\.)?bandcade\.com|playbandcade\.github\.io)$/.test(location.hostname) || localStorage.getItem("bandcade-nocount") === "1"; } catch(_){ off = true; }
   const q = []; let t = 0, sess = false;
   function dev(){ const w = Math.min(screen.width || innerWidth, screen.height || innerHeight), touch = matchMedia("(pointer: coarse)").matches;
     return w < 600 ? "phone" : touch && w < 1100 ? "tablet" : innerWidth >= 1800 ? "projector" : "desktop"; }
