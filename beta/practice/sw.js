@@ -2,7 +2,7 @@
    The page is ONE file, so caching it makes the app open offline. Network first for the page (updates arrive as soon as you're
    online), cache first for the small icons/manifest. Supabase (leaderboards, buzzers, usage counts) and anything on another
    site is never touched: it stays online-only. */
-const SCOPE = new URL(self.registration.scope).pathname, VER = "bc-3.69" + SCOPE;
+const SCOPE = new URL(self.registration.scope).pathname, VER = "bc-3.70" + SCOPE;
 const CORE = ["./", "manifest.webmanifest", "icons/APP-192.png", "icons/APP-512.png"];
 const APP = self.registration.scope.includes("/practice/") ? "practice" : "live";
 self.addEventListener("install", e => { e.waitUntil(caches.open(VER).then(c => c.addAll(CORE.map(u => u.replace("APP", APP)))).then(() => self.skipWaiting())); });
