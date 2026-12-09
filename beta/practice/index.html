@@ -4204,7 +4204,7 @@ const BCSP = (() => {
   const T3D = BCSP.INST.trumpet, F2D = [[16, 28, 2, 4, 'c'], [21, 28, 2, 4, 'c'], [26, 28, 2, 4, 'c']];
   const T2D = Object.assign({}, T3D, { hands: [[8, 15], [12, 25]], under: [0, 0], over: undefined, elbow: undefined,
     front(p) { blit('trumpet2d_f', SKIN || p); }, post: (p, skin) => fingers(F2D, skin), side: true });
-  BCSP.instStyle = () => { try { return localStorage.getItem('bc_inst_style') === '3d' ? '3d' : 'side'; } catch (_) { return 'side'; } };
+  BCSP.instStyle = () => 'side';   /* OL5: side view only (no 3D option) */
   BCSP.setInstStyle = s => { try { localStorage.setItem('bc_inst_style', s === '3d' ? '3d' : 'side'); } catch (_) {} };
   BCSP.INST_STYLE = { side: T2D, '3d': T3D };
   // INSTRUMENT SESSION (8 Dec): instruments redrawn one by one with the director; others unchanged.
@@ -4520,8 +4520,8 @@ if (typeof module !== 'undefined') module.exports = BCSP;
         b.className = "bl-it bl-dsi" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", (pr.look.design || "") === v); const c = document.createElement("canvas"); c.width = 24; c.height = 20; try { BCSP.shirt(c.getContext("2d"), pr.look.top, v); } catch(_){}
         b.appendChild(c); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">AT ${fmtB(costOf("design", v))}</span>`); b.onclick = () => ok ? set("design", v) : tryLocked("design", v, "design", v); $("blDs").appendChild(b); }); }   /* d56 B3 */
     if (tab === "inst"){ const kind = instKind(pr.look.inst);
-      pane.innerHTML = `<h3>Your instrument</h3><p class="bl-dim bl-small">Switch any time. Upgrades count for every instrument.</p><div class="bl-grid" id="blIns"></div><h3 class="bl-sec">Upgrades</h3><div class="bl-tiers" id="blTr"></div><h3 class="bl-sec">Instrument view</h3><div class="bl-grid" id="blSty"></div>`;
-      if (BCSP.instStyle) [["side", "Side view"], ["3d", "3D"]].forEach(([s, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", BCSP.instStyle() === s);
+      pane.innerHTML = `<h3>Your instrument</h3><p class="bl-dim bl-small">Switch any time. Upgrades count for every instrument.</p><div class="bl-grid" id="blIns"></div><h3 class="bl-sec">Upgrades</h3><div class="bl-tiers" id="blTr"></div>`;
+      if (false) [["side", "Side view"], ["3d", "3D"]].forEach(([s, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", BCSP.instStyle() === s);
         b.appendChild(cv({...pr.look, inst: "trumpet", instStyle: s, bg: "practice", head: "", face: "", back: ""})); b.append(n); b.onclick = () => { BCSP.setInstStyle(s); render(); try { sync(); } catch(_){} }; $("blSty").appendChild(b); });   /* run R p_shirts */
       INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", pr.look.inst === k); const okI = unlocked(pr, "inst", k); if (!okI) b.className += " locked"; b.appendChild(cv({...pr.look, inst: k, bg: "practice", head: "", face: "", back: ""})); b.append(n); if (!okI) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">AT ${fmtB(costOf("inst", k))}</span>`); b.onclick = () => okI ? set("inst", k) : tryLocked("inst", k, "inst", k); $("blIns").appendChild(b); });
       TIERS.forEach((tn, t) => { const ok = unlocked(pr, "tier", t); const d = document.createElement("button"); d.className = "bl-tier" + (pr.look.tier === t ? " on" : ""); d.appendChild(cv({...pr.look, tier: t}));
@@ -6542,7 +6542,7 @@ function drawRoom(ctx,W,H,t,keep){
 /* d61: machine art key (HEAR IT uses the Copycat machine; its screen alternates Which Line / Who Played It Right) */
 const artK=g=>g.art||g.k;
 function pvK(g,t){return g.k==="hear"?((t>>5)%2?"right":"copy"):g.k}
-const ROOMKEEP=new Set(["r_sign","r_panels","r_metro","r_floor","r_lights","r_cases"]);/* d62: DD13 redrawn cases back; band players wait for the instrument models *//* DD13: no cases, no floor items; band waits for the new instrument art */
+const ROOMKEEP=new Set(["r_sign","r_panels","r_metro","r_floor","r_lights"]);/* OL5: no cases on the floor for now *//* d62: DD13 redrawn cases back; band players wait for the instrument models *//* DD13: no cases, no floor items; band waits for the new instrument art */
 const AL='<svg viewBox="0 0 4 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg>';
 const AR=AL.replace('<svg ','<svg style="transform:scaleX(-1)" ');
 let ST=null;
@@ -6569,7 +6569,7 @@ function mount(root,o){
       if(side!==ob.side||!ob.drawn){ob.side=side;placePV2(ob);ob.drawn=1}
       const key=a>1?"h":(a?"s"+side:"c");if(a<=1&&(ob.key!==key||!a))paint(ob,a?0:tick);ob.key=key;/* side machines: one still frame, never animated; d61d: repaint only when a machine changes state, hidden ones not at all */
       const fs=(side==="l"?-1:1)*((CW2-CW)/2)*s;
-      ob.el.style.transform=`translate(-50%,-52%) translateX(${d*gap+fs}px) translateZ(${-a*100}px) rotateY(${d*-12}deg) scale(${a?0.8:1})`;
+      ob.el.style.transform=`translate(-50%,calc(-52% + var(--cabdrop,0px))) translateX(${d*gap+fs}px) translateZ(${-a*100}px) rotateY(${d*-12}deg) scale(${a?0.8:1})`;
       ob.el.style.opacity=a<=1?(a?0.75:1):0;ob.el.style.filter=a?"brightness(.6) saturate(.8)":"none";ob.el.style.zIndex=10-a;
       ob.el.style.pointerEvents=a<=1?"auto":"none";ob.el.tabIndex=a?-1:0;ob.el.classList.toggle("ctr",!a&&!reduce);ob.el.setAttribute("aria-hidden",a?"true":"false")});
     root.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===cur));
@@ -6584,7 +6584,7 @@ function mount(root,o){
   function zoom(cb){const ob=live[cur];if(!ob||reduce){cb();return}/* d62: DD13 walk-up, one eased zoom into the screen, then the level select fades in */
     stg.classList.add("z62on");ob.el.classList.remove("ctr");ob.el.classList.add("z62");ob.el.style.filter="none";
     const sx=(oxOf(ob.side)+SCR.x+SCR.w/2)*s-ob.el.offsetWidth/2,sy=(DY+SCR.y+SCR.h/2)*s-ob.el.offsetHeight/2,z=Math.min(stg.clientWidth/(SCR.w*s),stg.clientHeight/(SCR.h*s))*1.02;
-    void ob.el.offsetWidth;ob.el.style.transform=`translate(-50%,-52%) translate(${-sx*z}px,${-sy*z}px) scale(${z})`;live.forEach((x,k)=>{if(k!==cur)x.el.style.opacity=0});setTimeout(cb,430)}
+    void ob.el.offsetWidth;ob.el.style.transform=`translate(-50%,calc(-52% + var(--cabdrop,0px))) translate(${-sx*z}px,${-sy*z}px) scale(${z})`;live.forEach((x,k)=>{if(k!==cur)x.el.style.opacity=0});setTimeout(cb,430)}
   function unzoom(){const ob=live[cur];if(!ob||!ob.el.isConnected)return;ob.el.classList.add("z62");requestAnimationFrame(()=>{place();stg.classList.remove("z62on");setTimeout(()=>ob.el.classList.remove("z62"),600)})}
   window.__CAB61.zoom=zoom;window.__CAB61.unzoom=unzoom;
   root.querySelector(".ar.l").onclick=e=>{e.preventDefault();go(cur-1)};root.querySelector(".ar.r").onclick=e=>{e.preventDefault();go(cur+1)};
@@ -7104,6 +7104,12 @@ setInterval(() => { try { const g = typeof game === "string" ? game : ""; if (do
 })();
 </script>
 
+<style id="ol5">#home60{--cabdrop:16px;touch-action:manipulation}@media (max-height:760px){#home60{--cabdrop:26px}}@media (max-height:600px){#home60{--cabdrop:4px}}
+html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavior:none!important;height:100%}</style>
+<script id="ol5js">(function(){function chk(){var h=document.getElementById('home60');var on=false;
+ if(h&&h.offsetParent!==null&&!document.hidden){var e=document.elementFromPoint(innerWidth/2,Math.min(innerHeight-90,innerHeight*0.6));on=!!(e&&(h.contains(e)||(e.closest&&e.closest('#tiles'))))&&!document.querySelector('.z62on');}
+ document.documentElement.classList.toggle('bcHomeLock',on);}
+ setInterval(chk,350);addEventListener('resize',chk);document.addEventListener('visibilitychange',chk);setTimeout(chk,50);})();</script>
 </body>
 <!-- practice ol3 (8 Dec) -->
 </html>
