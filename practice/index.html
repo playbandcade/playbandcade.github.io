@@ -3490,7 +3490,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9l", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
+  const VER = "d9k", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -7487,48 +7487,6 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
 </script>
 <style id="d9i-ct">#lv62 .pv .lvsfig{overflow:visible!important;padding-top:6px}#lv62 .pv .lvsfig svg{overflow:visible!important}#scrGame #quit .qt{display:none!important}.ctopts:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}</style>
 <style id="d9j-lv">#scrGame #hudLv{display:flex!important;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;min-width:0}#scrGame #hudLv>b,#scrGame #hudLv .cd{flex:none}#scrGame #hudLv .cn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#scrGame #hudLv .dd{display:none}#scrGame #hudLv::after{position:static!important;flex:none;margin-left:auto;transform:none!important}@media (max-width:430px){#scrGame #hudLv .cd{display:none}}@media (max-width:360px){#scrGame .hudbar #hudR small{display:none}#scrGame .hudbar #hudIco{display:none}}</style>
-<style id="d9lboot">
-#bcBoot{position:fixed;inset:0;z-index:2147483000;background:#05060F;display:grid;place-items:center;text-align:center;padding:24px}
-#bcBoot .in{display:grid;gap:22px;justify-items:center}
-#bcBoot .lg{font:clamp(26px,8.5vw,56px)/1 PS2,monospace;color:#FFF6E4;text-shadow:4px 4px 0 #000}#bcBoot .lg i{color:#FFC42E;font-style:normal}
-#bcBoot .pr{font:13px PS2,monospace;letter-spacing:.3em;color:#E86AA6;margin-top:-10px}
-#bcBoot button{font:16px PS2,monospace;letter-spacing:.14em;color:#10122A;background:#FFC42E;border:0;border-radius:12px;padding:18px 26px;box-shadow:0 6px 0 #8a6400;cursor:pointer;animation:bcbP 1.2s ease-in-out infinite}
-#bcBoot button:active{transform:translateY(3px);box-shadow:0 3px 0 #8a6400}
-@keyframes bcbP{50%{box-shadow:0 6px 0 #8a6400,0 0 0 8px rgba(255,196,46,.25)}}
-#bcBoot label{font:11px PS2,monospace;letter-spacing:.12em;color:#FFF6E4;display:flex;gap:10px;align-items:center;cursor:pointer}
-#bcBoot input{width:22px;height:22px;accent-color:#FFC42E}
-#bcBoot.on{animation:bcbCrt .75s steps(12) forwards}#bcBoot.on .in{opacity:0}
-@keyframes bcbCrt{0%{clip-path:inset(49.5% 0 49.5% 0);background:#FFF6E4}30%{clip-path:inset(49.5% 0 49.5% 0);background:#FFF6E4}60%{clip-path:inset(0 0 0 0);background:#5BD0E6}100%{clip-path:inset(0 0 0 0);opacity:0}}
-@media (prefers-reduced-motion:reduce){#bcBoot button{animation:none}}
-</style>
-<script id="d9lbootjs">
-/* d9l (Tyler 9 Dec 4:33pm): PRESS START screen with SOUND ON ticked, CRT power-on, start-up jingle, then the home music.
-   Once per tab session; SOUND ON mirrors the home music button (#ol1snd, localStorage bcHomeMus). */
-(function(){
-  try { if (sessionStorage.getItem("bc-boot")) return; } catch(_){}
-  function go(){
-    if (document.getElementById("bcBoot")) return;
-    let on = true; try { on = localStorage.getItem("bcHomeMus") !== "0"; } catch(_){}
-    const o = document.createElement("div"); o.id = "bcBoot"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Start Bandcade Practice");
-    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><button type="button" id="bcBootGo">PRESS START</button><label><input type="checkbox" id="bcBootSnd"' + (on ? " checked" : "") + '> SOUND ON</label></div>';
-    document.body.appendChild(o);
-    const btn = document.getElementById("bcBootGo"); try { btn.focus(); } catch(_){}
-    o.addEventListener("pointerdown", e => e.stopPropagation(), true);
-    btn.onclick = () => {
-      const want = document.getElementById("bcBootSnd").checked, sb = document.getElementById("ol1snd");
-      try { sessionStorage.setItem("bc-boot", "1"); } catch(_){}
-      const isOn = sb ? !sb.classList.contains("off") : on;
-      o.classList.add("on"); setTimeout(() => o.remove(), 800);
-      if (!want){ if (sb && isOn) sb.click(); else try { localStorage.setItem("bcHomeMus", "0"); } catch(_){} return; }
-      try { ac().resume(); } catch(_){}
-      if (sb && !isOn){ sb.click(); try { jingle("start"); } catch(_){} return; }
-      o.style.pointerEvents = "none";
-      setTimeout(() => { try { document.body.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true})); } catch(_){} }, 0);
-    };
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
-})();
-</script>
 </body>
 <!-- practice ol3 (8 Dec) -->
 </html>
