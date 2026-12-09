@@ -3074,7 +3074,13 @@ function markFeedback(res){ const svg = $("music").querySelector("svg"); if (!sv
     const ms = Math.round(Math.abs(r.d) * 1000), lab = r.st === "miss" ? "✗" : r.st === "short" ? "▬" : r.st === "good" ? "✓" : r.d < 0 ? "◀" : "▶";   /* d59f (run X, director 8 Dec): one compact symbol per note: yellow arrow = early/late, yellow bar = held too short, red X = missed */
     const t = document.createElementNS(ns, "path"), u = fs / 7, PX = {"good": "M6 0h1v1h-1zM5 1h2v1h-2zM0 2h1v1h-1zM4 2h2v1h-2zM0 3h2v1h-2zM3 3h2v1h-2zM1 4h3v1h-3zM2 5h1v1h-1z", "miss": "M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h5v1h-5zM2 3h3v1h-3zM1 4h5v1h-5zM0 5h3v1h-3zM4 5h3v1h-3zM0 6h2v1h-2zM5 6h2v1h-2z", "short": "M0 2h7v1h-7zM0 3h7v1h-7zM0 4h7v1h-7z", "early": "M4 0h2v1h-2zM3 1h3v1h-3zM2 2h4v1h-4zM1 3h5v1h-5zM2 4h4v1h-4zM3 5h3v1h-3zM4 6h2v1h-2z", "late": "M1 0h2v1h-2zM1 1h3v1h-3zM1 2h4v1h-4zM1 3h5v1h-5zM1 4h4v1h-4zM1 5h3v1h-3zM1 6h2v1h-2z"}, kk = r.st === "miss" ? "miss" : r.st === "short" ? "short" : r.st === "good" ? "good" : r.d < 0 ? "early" : "late";   /* ONE LOOK (director 8 Dec): 8-bit symbols, never emoji-able text */
     t.setAttribute("d", PX[kk]); t.setAttribute("transform", `translate(${x - 3.5 * u} ${ny + (cfg.counts ? 96 : 70) - 6 * u}) scale(${u})`); t.setAttribute("class", `fbk ${r.st}`); t.setAttribute("shape-rendering", "crispEdges"); t.setAttribute("data-lab", lab); t.setAttribute("style", `fill:${{good:"#56B4E9", miss:"#FF5A4F", short:"#FFC42E", early:"#FFC42E", late:"#FFC42E"}[kk]};stroke:none`);
-    const tt = document.createElementNS(ns, "title"); tt.textContent = r.st === "ok" ? `${ms} ms ${r.d < 0 ? "early" : "late"}` : r.st === "short" ? `held ${Math.round((r.held || 0) * 1000)} ms of ${Math.round((r.need || 0) * 1000)} ms needed` : r.st; t.appendChild(tt); svg.appendChild(t); }); }
+    const tt = document.createElementNS(ns, "title"); tt.textContent = r.st === "ok" ? `${ms} ms ${r.d < 0 ? "early" : "late"}` : r.st === "short" ? `held ${Math.round((r.held || 0) * 1000)} ms of ${Math.round((r.need || 0) * 1000)} ms needed` : r.st; t.appendChild(tt);
+    if (kk === "early" || kk === "late"){ /* d9j (Tyler card 9 Dec 2:45pm "Tiny pixel words"): EARLY / LATE in the 8-bit font instead of a triangle */
+      const w = document.createElementNS(ns, "text"); w.textContent = kk === "early" ? "EARLY" : "LATE"; w.setAttribute("x", x); w.setAttribute("y", ny + (cfg.counts ? 96 : 70));
+      w.setAttribute("text-anchor", "middle"); w.setAttribute("class", `fbk fbw ${r.st}`); w.setAttribute("data-lab", lab);
+      w.setAttribute("style", `fill:#FFC42E;stroke:none;font-family:PS2,"Press Start 2P",monospace;font-size:${Math.max(7, u * 3.6).toFixed(1)}px;letter-spacing:.08em`);
+      w.appendChild(tt); svg.appendChild(w); }
+    else svg.appendChild(t); }); }
 function feedbackLine(res, extra){ const c = k => res.filter(r => r.st === k).length, early = res.filter(r => r.st === "ok" && r.d < 0).length, late = res.filter(r => r.st === "ok" && r.d >= 0).length;
   const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`◀ ${early} early`); if (late) bits.push(`${late} late ▶`); const over = res.filter(r => r.over).length, sh = c("short") - over; if (sh) bits.push(`▬ ${sh} held too short`); if (over) bits.push(`▬ ${over} held into the rest`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
   let tip = ""; const hitD = res.filter(r => r.st === "good" || r.st === "ok").map(r => r.d), mean = hitD.length ? hitD.reduce((a, b) => a + b, 0) / hitD.length : 0;
@@ -3484,7 +3490,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9i", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
+  const VER = "d9j", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -7474,6 +7480,7 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
     e.preventDefault(); e.stopImmediatePropagation(); try { window.d9DailyDone && d9DailyDone(); } catch(_){} }, true); })();
 </script>
 <style id="d9i-ct">#lv62 .pv .lvsfig{overflow:visible!important;padding-top:6px}#lv62 .pv .lvsfig svg{overflow:visible!important}#scrGame #quit .qt{display:none!important}.ctopts:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}</style>
+<style id="d9j-lv">#scrGame #hudLv{display:flex!important;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;min-width:0}#scrGame #hudLv>b,#scrGame #hudLv .cd{flex:none}#scrGame #hudLv .cn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#scrGame #hudLv .dd{display:none}#scrGame #hudLv::after{position:static!important;flex:none;margin-left:auto;transform:none!important}@media (max-width:430px){#scrGame #hudLv .cd{display:none}}@media (max-width:360px){#scrGame .hudbar #hudR small{display:none}#scrGame .hudbar #hudIco{display:none}}</style>
 </body>
 <!-- practice ol3 (8 Dec) -->
 </html>
