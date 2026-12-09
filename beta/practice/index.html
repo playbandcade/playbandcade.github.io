@@ -3479,7 +3479,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9b", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "d9c", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -7148,6 +7148,175 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
   const SG = startGame;
   startGame = function(g){ const D9 = dailyState(); if (g === "daily" && D9.lock && !D9.done){ D9.done = {sc: 0, res: [], left: true}; psave(); }
     if (g === "daily" && !/[?&]daily=/.test(location.search) && dailyState().done){ try { stopAll(); cancelAuto(); } catch(_){} if (window.d9DailyDone()) return; } return SG.apply(this, arguments); };
+})();
+</script>
+<script>/* LEVEL 0 = first-play tutorial (9 Dec, Tyler card "Level 0 per game"; design claude/LEVEL0_TUTORIALS_9DEC.md).
+   Shown ONCE, on a game's first PLAY on this device (P.tut[g]); "I KNOW THIS: SKIP" visible from the first second; no score, stars or BEATS.
+   Players who already have a score in the game never see it. Beta preview: ?tut=1 shows it every time.
+   SPEED RUN: bar 1 = four quarter notes at 72 (pass 3 of 4 in time), bar 2 = quarter, quarter, half (pass 2 of 3 in time + the half held 75%).
+   Ghost finger shows the first 2 taps (bar 1) and the hold (bar 2) on the first try; the next note glows before it comes; retries are free. */
+(function(){
+  if (typeof startGame !== "function" || typeof ac !== "function") return;
+  const D = document, $0 = id => D.getElementById(id);
+  const FORCE = /\/beta\//.test(location.pathname) && /[?&]tut=1\b/.test(location.search);
+  const BPM = 72, Q = 60 / BPM, WIN = .18, SPAN = 4 * Q;
+  const STEPS = [
+    {notes:[{b:0},{b:1},{b:2},{b:3}], counts:["1","2","3","4"], say:"Tap when each note starts.", need:3, ghost:[0,1]},
+    {notes:[{b:0},{b:1},{b:2,h:2}], counts:["1","2","3","(4)"], say:"Long note: hold it DOWN for 2 beats.", need:2, ghost:[2]}
+  ];
+  const tutOf = g => { try { return (P.tut || {})[g]; } catch(_){ return null; } };
+  function played(g){ try { return Object.keys(P.best || {}).some(k => k.indexOf(g + "|") === 0); } catch(_){ return false; } }
+  let shown = false;
+  function want(g){ return g === "speed" && ((FORCE && !shown) || (!tutOf(g) && !played(g))); }
+  function mark(g, how){ try { P.tut = Object.assign({}, P.tut || {}, {[g]: how}); psave(); } catch(_){} }
+
+  const css = `#l0{position:fixed;inset:0;z-index:9000;background:#10122A;color:#FFF6E4;display:flex;flex-direction:column;align-items:center;font-family:Fred,Fredoka,Arial,sans-serif;padding:max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#l0[hidden]{display:none}
+#l0 *{box-sizing:border-box}
+#l0 .l0top{width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
+#l0 .l0back{background:none;border:2px solid #5BD0E6;color:#5BD0E6;font:10px PS2,"Press Start 2P",monospace;letter-spacing:.12em;padding:9px 10px;border-radius:8px}
+#l0 .l0skip{background:none;border:0;color:#FFF6E4;opacity:.8;font:9px PS2,"Press Start 2P",monospace;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;padding:10px 2px}
+#l0 .l0tag{font:10px PS2,"Press Start 2P",monospace;letter-spacing:.14em;color:#5BD0E6;margin-top:6px}
+#l0 h2{font:400 34px Lilita,"Lilita One",sans-serif;letter-spacing:.06em;color:#FFC42E;margin:4px 0 2px;text-align:center;line-height:1}
+#l0 .l0dots{display:flex;gap:6px;margin:6px 0 8px}
+#l0 .l0dots i{width:10px;height:10px;background:#2a2e5c;display:block}
+#l0 .l0dots i.on{background:#5BD0E6}
+#l0 .l0dots i.ok{background:#4CC97A}
+#l0 .l0say{min-height:44px;font-size:17px;font-weight:600;text-align:center;max-width:340px;line-height:1.25}
+#l0 .l0card{position:relative;width:100%;max-width:400px;background:#FFF6E4;border-radius:12px;border:3px solid #5BD0E6;margin:8px 0 6px;padding:4px 0 0}
+#l0 svg.l0staff{display:block;width:100%;height:auto}
+#l0 .l0count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:28px PS2,"Press Start 2P",monospace;color:#10122A;background:rgba(255,246,228,.9);border-radius:10px}
+#l0 .l0count[hidden]{display:none}
+#l0 .l0sq{display:flex;gap:6px;justify-content:center;min-height:16px;margin:2px 0}
+#l0 .l0sq i{width:14px;height:14px;display:block}
+#l0 .l0res{min-height:22px;font:11px PS2,"Press Start 2P",monospace;letter-spacing:.08em;text-align:center;color:#FFC42E;margin:4px 0}
+#l0 .l0padw{position:relative;width:100%;max-width:400px;flex:1 1 auto;min-height:120px;max-height:260px;display:flex;margin-top:6px}
+#l0 .l0pad{position:relative;flex:1;border:0;border-radius:16px;background:#E86AA6;color:#10122A;font:16px PS2,"Press Start 2P",monospace;letter-spacing:.12em;box-shadow:0 6px 0 #9c3f6d;overflow:hidden;touch-action:none}
+#l0 .l0pad.down{transform:translateY(5px);box-shadow:0 1px 0 #9c3f6d;background:#f08bbb}
+#l0 .l0pad .fill{position:absolute;left:0;bottom:0;height:100%;width:0;background:rgba(255,196,46,.65)}
+#l0 .l0pad span{position:relative}
+#l0 .l0ghost{position:absolute;left:50%;top:-6px;width:44px;margin-left:-22px;opacity:0;pointer-events:none;transition:transform .09s,opacity .15s}
+#l0 .l0ghost.show{opacity:.85}
+#l0 .l0ghost.press{transform:translateY(40px)}
+#l0 .l0btns{width:100%;max-width:400px;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+#l0 .l0btn{border:0;border-radius:12px;padding:16px 10px;font:14px PS2,"Press Start 2P",monospace;letter-spacing:.1em;background:#FFC42E;color:#10122A;box-shadow:0 5px 0 #b3851a}
+#l0 .l0btn.alt{background:none;color:#5BD0E6;border:2px solid #5BD0E6;box-shadow:none;font-size:11px;padding:12px 10px}
+#l0 .l0btn[hidden]{display:none}
+#l0 .l0end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;width:100%;max-width:400px}
+#l0 .l0end[hidden],#l0 .l0play[hidden]{display:none}
+#l0 .l0play{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;min-height:0}
+#l0 .l0end p{font-size:17px;font-weight:600;margin:0;max-width:320px}
+#l0 .l0big{font:400 44px Lilita,"Lilita One",sans-serif;color:#FFC42E;letter-spacing:.06em;line-height:1}
+@media (max-height:640px){#l0 h2{font-size:26px}#l0 .l0say{font-size:15px;min-height:38px}#l0 .l0padw{min-height:96px}}`;
+
+  /* pixel finger (points down), drawn from squares */
+  const FINGER = (() => { const rows = ["..XXX..", "..XWX..", "..XWX..", "..XWX..", ".XXWXX.", "XWWWWWX", "XWWWWWX", "XWWWWWX", ".XWWWX.", "..XXX.."].reverse(); let r = "";
+    rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${ch === "X" ? "#10122A" : "#FFF6E4"}"/>`; }));
+    return `<svg class="l0ghost" viewBox="0 0 7 10" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`; })();
+
+  let ov = null, S = null;
+  function build(){ if (ov) return ov; const st = D.createElement("style"); st.textContent = css; D.head.appendChild(st);
+    ov = D.createElement("div"); ov.id = "l0"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Level 0");
+    ov.innerHTML = `<div class="l0top"><button type="button" class="l0back" id="l0back">BACK</button><button type="button" class="l0skip" id="l0skip">I KNOW THIS: SKIP</button></div>
+      <div class="l0tag">LEVEL 0</div><h2 id="l0title">SPEED RUN</h2><div class="l0dots" id="l0dots"><i></i><i></i></div>
+      <div class="l0play" id="l0play"><div class="l0say" id="l0say"></div>
+        <div class="l0card"><svg class="l0staff" id="l0staff" viewBox="0 0 320 120"></svg><div class="l0count" id="l0count" hidden></div></div>
+        <div class="l0sq" id="l0sq"></div><div class="l0res" id="l0res"></div>
+        <div class="l0padw"><button type="button" class="l0pad" id="l0pad"><div class="fill" id="l0fill"></div><span id="l0padt">TAP TO START</span></button>${FINGER}</div>
+        <div class="l0btns"><button type="button" class="l0btn" id="l0next" hidden>NEXT</button><button type="button" class="l0btn alt" id="l0go" hidden>GO TO LEVEL 1A</button></div></div>
+      <div class="l0end" id="l0end" hidden><div class="l0big">CLEAR!</div><p id="l0endp">Tap when a note starts. Hold the long notes.<br>Next: a new line each round, a bit faster.</p>
+        <div class="l0btns"><button type="button" class="l0btn" id="l0now">NOW LEVEL 1A</button></div></div>`;
+    D.body.appendChild(ov);
+    const pad = $0("l0pad");
+    pad.addEventListener("pointerdown", e => { e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch(_){} down(); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => pad.addEventListener(n, () => up()));
+    pad.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); if (!e.repeat) down(); } });
+    pad.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") up(); });
+    pad.addEventListener("click", e => e.preventDefault());
+    $0("l0back").onclick = () => close(false);
+    $0("l0skip").onclick = () => { mark(S.g, "skip"); close(true); };
+    $0("l0now").onclick = () => { mark(S.g, "done"); close(true); };
+    $0("l0go").onclick = () => { mark(S.g, "done"); close(true); };
+    $0("l0next").onclick = () => { S.step++; S.tries = 0; stepDraw(); };
+    return ov; }
+
+  function lvName(){ try { return "LEVEL " + SUBS[cfg.lv].id; } catch(_){ return "LEVEL 1A"; } }
+  function open(g, go){ build(); shown = true; S = {g, go, step:0, tries:0, run:null}; try { stopAll(); } catch(_){} try { ac(); } catch(_){}
+    $0("l0title").textContent = (GAMES[g] && GAMES[g].n) || "SPEED RUN"; $0("l0now").textContent = "NOW " + lvName(); $0("l0go").textContent = "GO TO " + lvName();
+    $0("l0play").hidden = false; $0("l0end").hidden = true; ov.hidden = false; D.body.classList.add("l0on"); stepDraw(); }
+  function close(start){ stop(); ov.hidden = true; D.body.classList.remove("l0on"); const go = S && S.go; S = null; if (start && go) go(); }
+
+  /* ---- notation: one-line percussion staff, Bravura glyphs (same font as the game), staff space 10 px (rule 80) ---- */
+  const Y = 62, X0 = 92, BW = 212;
+  function staffSVG(st){ const bx = b => X0 + 14 + b * (BW - 20) / 4;
+    let s = `<line x1="10" y1="${Y}" x2="${X0 + BW}" y2="${Y}" stroke="#10122A" stroke-width="1.6"/>`
+      + `<text x="16" y="${Y}" font-family="Brav" font-size="40" fill="#10122A"></text>`
+      + `<text x="52" y="${Y - 10}" font-family="Brav" font-size="40" fill="#10122A"></text><text x="52" y="${Y + 10}" font-family="Brav" font-size="40" fill="#10122A"></text>`
+      + `<line x1="${X0 + BW}" y1="${Y - 20}" x2="${X0 + BW}" y2="${Y + 20}" stroke="#10122A" stroke-width="1.6"/>`
+      + `<line id="l0ph" x1="${X0}" y1="${Y - 36}" x2="${X0}" y2="${Y + 22}" stroke="#5BD0E6" stroke-width="3" opacity="0"/>`;
+    st.notes.forEach((n, i) => { const x = bx(n.b); s += `<g id="l0n${i}" fill="#10122A" stroke="#10122A"><circle cx="${x + 6}" cy="${Y}" r="15" fill="#E86AA6" stroke="none" opacity="0" class="gl"/>`
+      + `<text x="${x}" y="${Y}" font-family="Brav" font-size="40" stroke="none">${n.h ? "" : ""}</text><line x1="${x + 11.2}" y1="${Y - 2}" x2="${x + 11.2}" y2="${Y - 35}" stroke-width="1.3"/></g>`; });
+    st.counts.forEach((c, b) => s += `<text x="${bx(b) + 6}" y="${Y + 44}" text-anchor="middle" font-family="PS2" font-size="11" fill="${c[0] === "(" ? "#7a7f9a" : "#10122A"}">${c}</text>`);
+    return s; }
+  const COL = {hit:"#2E9E5B", miss:"#F06E5A", short:"#C99412"}, SQ = {hit:"#4CC97A", miss:"#F06E5A", short:"#FFC42E"};
+  function noteCol(i, st){ const g = $0("l0n" + i); if (!g) return; g.setAttribute("fill", COL[st] || "#10122A"); g.setAttribute("stroke", COL[st] || "#10122A"); }
+  function glow(i, on){ const g = $0("l0n" + i); if (g) g.querySelector(".gl").setAttribute("opacity", on ? ".55" : "0"); }
+
+  function stepDraw(){ stop(); const st = STEPS[S.step];
+    $0("l0dots").querySelectorAll("i").forEach((d, i) => d.className = i < S.step ? "ok" : i === S.step ? "on" : "");
+    $0("l0say").textContent = st.say; $0("l0staff").innerHTML = staffSVG(st); $0("l0sq").innerHTML = ""; $0("l0res").textContent = "";
+    $0("l0padt").textContent = "TAP TO START"; $0("l0fill").style.width = "0"; $0("l0next").hidden = true; $0("l0go").hidden = true; $0("l0count").hidden = true; ghost(false); }
+
+  /* ---- one try: tap pad -> 1 bar count-in -> the bar; live marking; judged at the end ---- */
+  function nowV(){ const c = ac(); return c.currentTime - (c.outputLatency || c.baseLatency || 0); }
+  function lat(){ try { return tapLat(); } catch(_){ const c = ac(); return c.outputLatency || c.baseLatency || 0; } }
+  function begin(){ const c = ac(), st = STEPS[S.step], t0 = c.currentTime + .25 + SPAN;   /* t0 = first note (after a 4-beat count-in) */
+    for (let k = 0; k < 8; k++){ try { metClick(t0 - SPAN + k * Q, k % 4 === 0 ? 2 : 1); } catch(_){} }
+    S.run = {t0, st, res: st.notes.map(() => null), held: {}, cur: -1, ghostOn: S.tries === 0, raf: 0};
+    st.notes.forEach((n, i) => noteCol(i, null)); $0("l0sq").innerHTML = ""; $0("l0res").textContent = ""; $0("l0next").hidden = true;
+    $0("l0padt").textContent = "READY…"; loop(); }
+  function down(){ if (!S) return; const p = $0("l0pad"); p.classList.add("down"); try { ac(); } catch(_){}
+    const R = S.run; if (!R){ begin(); return; } if (R.done) return;
+    blip(); const t = ac().currentTime - lat(); let bi = -1, bd = 9;
+    R.st.notes.forEach((n, i) => { if (R.res[i]) return; const d = Math.abs(t - (R.t0 + n.b * Q)); if (d < bd){ bd = d; bi = i; } });
+    if (bi < 0 || bd > WIN) return; const n = R.st.notes[bi];
+    if (n.h){ R.res[bi] = "hold"; R.cur = bi; R.held[bi] = t; noteCol(bi, "hit"); }
+    else { R.res[bi] = "hit"; noteCol(bi, "hit"); } }
+  function up(){ const p = $0("l0pad"); if (p) p.classList.remove("down"); const R = S && S.run; if (!R || R.cur < 0) return; endHold(ac().currentTime - lat()); }
+  function endHold(t){ const R = S.run, i = R.cur; if (i < 0) return; R.cur = -1; const n = R.st.notes[i], held = t - R.held[i], need = .75 * n.h * Q;
+    R.res[i] = held >= need - .02 ? "hit" : "short"; noteCol(i, R.res[i]); $0("l0fill").style.width = "0"; }
+  function loop(){ const R = S && S.run; if (!R) return; const v = nowV(), rel = v - R.t0;
+    if (rel < -.12){ const k = Math.floor((rel + SPAN) / Q); $0("l0padt").textContent = k < 0 ? "READY…" : "COUNT " + Math.min(4, k + 1); }   /* the count-in shows ON THE PAD so the music stays readable */
+    else if (R.cur < 0 && $0("l0padt").textContent !== "TAP!") $0("l0padt").textContent = "TAP!";
+    const ph = $0("l0ph"); if (ph){ if (rel >= -.05 && rel <= SPAN){ const x = X0 + 14 + 6 + Math.max(0, rel) / Q * (BW - 20) / 4; ph.setAttribute("x1", x); ph.setAttribute("x2", x); ph.setAttribute("opacity", ".8"); } else ph.setAttribute("opacity", "0"); }
+    let g = false, gp = false;
+    R.st.notes.forEach((n, i) => { const tn = n.b * Q; glow(i, !R.res[i] && rel > tn - .45 && rel < tn + .05);
+      if (!R.res[i] && rel > tn + WIN){ R.res[i] = "miss"; noteCol(i, "miss"); }
+      if (R.ghostOn && R.st.ghost.indexOf(i) >= 0){ const len = n.h ? n.h * Q * .95 : .16; if (rel > tn - .5 && rel < tn + len + .2) g = true; if (rel >= tn - .03 && rel < tn + len) gp = true; } });
+    ghost(g, gp);
+    if (R.cur >= 0){ const n = R.st.notes[R.cur], tt = ac().currentTime - lat(), f = Math.min(1, (tt - R.held[R.cur]) / (.75 * n.h * Q)); $0("l0fill").style.width = (f * 100).toFixed(1) + "%"; $0("l0padt").textContent = f >= 1 ? "GOOD HOLD" : "HOLD…"; }
+    if (rel > SPAN + .25){ judge(); return; }
+    R.raf = requestAnimationFrame(loop); }
+  function ghost(show, press){ const gh = ov && ov.querySelector(".l0ghost"); if (!gh) return; gh.classList.toggle("show", !!show); gh.classList.toggle("press", !!press); }
+  function judge(){ const R = S.run; if (R.cur >= 0) endHold(R.t0 + SPAN); R.done = true; cancelAnimationFrame(R.raf); ghost(false); $0("l0count").hidden = true;
+    const ph = $0("l0ph"); if (ph) ph.setAttribute("opacity", "0");
+    R.res = R.res.map(r => r === "hold" ? "hit" : r || "miss"); R.res.forEach((r, i) => { noteCol(i, r); glow(i, false); });
+    const hits = R.res.filter(r => r === "hit").length, n = R.res.length, holdOk = R.st.notes.every((x, i) => !x.h || R.res[i] === "hit");
+    $0("l0sq").innerHTML = R.res.map(r => `<i style="background:${SQ[r]}"></i>`).join("");
+    const pass = hits >= R.st.need && holdOk; S.tries++; S.run = null; $0("l0pad").classList.remove("down"); $0("l0fill").style.width = "0";
+    if (pass){ $0("l0res").textContent = `${hits} OF ${n} IN TIME. NICE!`; $0("l0padt").textContent = "TAP TO GO AGAIN";
+      if (S.step < STEPS.length - 1){ $0("l0next").hidden = false; $0("l0next").textContent = "NEXT"; } else setTimeout(() => { if (S){ $0("l0play").hidden = true; $0("l0end").hidden = false; $0("l0dots").querySelectorAll("i").forEach(d => d.className = "ok"); } }, 900); }
+    else { const short = R.res.indexOf("short") >= 0;
+      $0("l0res").textContent = short ? "HOLD THE LONG NOTE FOR 2 BEATS" : `${hits} OF ${n} IN TIME. TRY AGAIN`;
+      $0("l0padt").textContent = "TAP TO TRY AGAIN"; if (S.tries >= 2) $0("l0go").hidden = false; } }
+  function stop(){ if (S && S.run){ cancelAnimationFrame(S.run.raf); S.run = null; } try { stopAll(); } catch(_){} }
+  function blip(){ try { const c = ac(), t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = 880; g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.0001, t + .07); o.connect(g).connect(AU.master || c.destination); o.start(t); o.stop(t + .08); } catch(_){} }
+
+  const _sg = startGame;
+  startGame = window.startGame = function(g){ const self = this, args = arguments;
+    if (want(g) && !(window.L0 && L0.busy)){ open(g, () => { L0.busy = true; try { _sg.apply(self, args); } finally { L0.busy = false; } }); return; }
+    return _sg.apply(this, arguments); };
+  window.L0 = {open: g => open(g || "speed", null), want, busy:false, steps: STEPS, _s: () => S};
 })();
 </script>
 </body>
