@@ -3324,7 +3324,7 @@ function worldEnd(S){ const row = $("endWorld"); W.posted = false; W.last = null
     const acc = game === "daily" ? (G.bestBits ? G.bestBits.acc : null) : SPEEDLIKE.has(game) ? (G.accN ? G.accT / G.accN : null) : n ? (G.right || 0) / n : null;
     const bpm = Math.round(Math.max(30, Math.min(300, SPEEDLIKE.has(game) ? G.bpm : cfg.bpm)));
     W.last = {day: dayKey(), game, lv: String(S.lv), score: S.score, acc: acc === null || !isFinite(acc) ? null : Math.round(Math.max(0, Math.min(1, acc)) * 1000) / 1000, bpm,
-      first: game === "daily" && !!G.bestFirst && P.wFirstDay !== dayKey(), mode: `tap:${game === "daily" ? "normal" : (G.diff || "normal")}`, score_v: game === "daily" ? 2 : 1}; }
+      first: game === "daily" && !!G.bestFirst && P.wFirstDay !== dayKey(), mode: `tap:${game === "daily" ? "normal" : G.diff === "rests" ? "hard" : (G.diff || "normal")}`, score_v: game === "daily" ? 2 : 1}; }
   row.hidden = !worldOnline(); $("wPost").hidden = !W.last; $("wPost").disabled = false; $("wPost").textContent = "🌍 Post to the World board"; }
 function worldSheet(){ let d = $("wSheet"); if (!d){ d = document.createElement("div"); d.id = "wSheet"; d.className = "lvsheet"; document.body.appendChild(d); } d.hidden = false; return d; }
 function worldClose(){ const d = $("wSheet"); if (d) d.hidden = true; }
@@ -3490,7 +3490,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9l", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
+  const VER = "d9m", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -7061,9 +7061,9 @@ setInterval(() => { try { const g = typeof game === "string" ? game : ""; if (do
     const lv = lvOf(g), L = SUBS[lv] || {id: "?", n: ""};
     h += g === "daily" ? `<div class="stp"><span>TODAY'S LINE · LEVEL ${H(L.id)}<small>Same line for everyone today</small></span></div>`
       : `<div class="stp"><button type="button" data-lv="-1" aria-label="Easier level" ${lv <= 0 ? "disabled" : ""}>&lt;</button><span>LEVEL ${H(L.id)}<small>${H(L.n || "")}</small></span><button type="button" data-lv="1" aria-label="Harder level" ${lv >= SUBS.length - 1 ? "disabled" : ""}>&gt;</button></div>`;
-    h += `<div id="ol3L"><p class="msg">Loading...</p></div>`;
+    h += `<div id="ol3L"><p class="msg">Loading...</p></div><button type="button" class="d9beat" id="d9beat">${window.d9bLab ? d9bLab(g, lv, 0) : "PLAY"}</button>`;
     h += S.who === "world" ? `<p class="fine">World board: made-up names only.${!hasCls() ? " Got a class code? Add it in OPTIONS to see your class board too." : ""} <a href="../privacy/" target="_blank" rel="noopener">Privacy</a></p>` : `<p class="fine">Only people with your class code see this board.</p>`;
-    bd.innerHTML = h; wire(); list(g, lv); }
+    bd.innerHTML = h; wire(); const db = $$("d9beat"); if (db) db.onclick = () => { close(); window.d9bGo && d9bGo(g, lv); }; list(g, lv); }
   function wire(){
     bd.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; draw(); });
     bd.querySelectorAll("[data-md]").forEach(b => b.onclick = () => { S.mode[S.tab] = b.dataset.md; draw(); });
@@ -7071,7 +7071,7 @@ setInterval(() => { try { const g = typeof game === "string" ? game : ""; if (do
     bd.querySelectorAll("[data-per]").forEach(b => b.onclick = () => { S.per = b.dataset.per; draw(); });
     bd.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { const g = gameOf(S.tab); S.lv[g] = Math.max(0, Math.min(SUBS.length - 1, lvOf(g) + +b.dataset.lv)); draw(); }); }
   const out = (id, html) => { if (id === req && $$("ol3L")) $$("ol3L").innerHTML = html; };
-  const rowsHtml = (rows, me) => `<ol class="lst">${rows.map((r, i) => `<li class="${me && r.n === me ? "me" : ""}"><em>${i + 1}</em><span>${H(r.n)}</span><b>${(+r.s || 0).toLocaleString("en-US")}</b></li>`).join("")}</ol>`;
+  const rowsHtml = (rows, me) => { try { const b = $$("d9beat"), g = gameOf(S.tab), t = rows[0]; if (b && t && window.d9bLab) b.textContent = d9bLab(g, lvOf(g), +t.s || 0, !!me && String(t.n) === String(me)); } catch(_){} return `<ol class="lst">${rows.map((r, i) => `<li class="${me && r.n === me ? "me" : ""}"><em>${i + 1}</em><span>${H(r.n)}</span><b>${(+r.s || 0).toLocaleString("en-US")}</b></li>`).join("")}</ol>`; };
   async function list(g, lv){ const id = ++req;
     if (!online()){ out(id, `<p class="msg">Leaderboards need the internet.</p>`); return; }
     const per = g === "daily" ? "day" : S.per, when = per === "day" ? "today" : per === "week" ? "this week" : "yet";
@@ -7111,12 +7111,13 @@ setInterval(() => { try { const g = typeof game === "string" ? game : ""; if (do
     try { auto = P.auto !== false; mic = !!P.mic; cls = P.cls || ""; nick = P.nick || ""; } catch(_){}
     try { const p = $$("toProg"), m = p && p.textContent.replace(/\s+/g, " ").match(/(\d+)\s*days? in a row.*?(\d+)\s*days? practiced.*?(\d+\/\d+)/i); if (m) st = `${m[1]}-day streak · ${m[2]} days practiced · ${m[3]} levels`; } catch(_){}
     box.innerHTML = lab("YOU") + `<div class="grp">${row("chg", "NAME + CLASS", (nick ? nick : "No class name yet") + (cls ? " · class " + H(cls) : ""))}${row("toSync", "TAP SYNC", "Line up the taps with your phone's sound.")}</div>`
-      + lab("GAME SETTINGS") + `<div class="grp">${row("autoTog", "AUTO NEXT", "Moves on after a clean run.", pill(auto))}${row("micTog", "MIC MODE<sup>BETA</sup>", "Play Speed Run on your instrument. Nothing is recorded or uploaded.", pill(mic))}</div>`
+      + lab("GAME SETTINGS") + `<div class="grp">${row("autoTog", "AUTO NEXT", "Moves on after a clean run.", pill(auto))}${row("micTog", "MIC MODE<sup>BETA</sup>", "Play Speed Run on your instrument. Nothing is recorded or uploaded.", pill(mic))}${row("wAuto", "WORLD BOARD", "Your best scores go up under a made-up name.", pill(P.wauto === 1))}</div>`
       + lab("PROGRESS") + `<div class="grp">${row("toProg", "MY PROGRESS", H(st))}${row("toLb", "MY BESTS", "Your best score at every level.")}</div>`
       + lab("EXTRAS") + `<div class="grp">${row("x:scTile", "SCALE CLIMB", "Scales, one step at a time.")}${row("x:toBuzz", "BUZZER", "Join Bandcade Live on the projector.")}${row("toBoard", "TEACHER: SCORE CODES", "For the director's computer.")}</div>`
       + lab("HELP") + `<div class="grp">${row("howTog", "HOW TO PLAY", "")}</div>`
       + `<p class="fine">Saved on this phone (this browser), not online.<br>Teachers and parents: <a href="mailto:bandcade@gmail.com">bandcade@gmail.com</a> · <a href="../privacy/" target="_blank" rel="noopener">Privacy</a></p>`; }
   box.addEventListener("click", e => { const b = e.target.closest("[data-o3]"); if (!b) return; e.stopPropagation(); const id = b.dataset.o3;
+    if (id === "wAuto"){ window.d9wSet && d9wSet(P.wauto === 1 ? 0 : 1); odraw(); return; }
     if (id === "autoTog" || (id === "micTog" && P.mic)){ const o = $$(id); if (o) o.click(); setTimeout(odraw, 50); return; }
     const t = id.startsWith("x:") ? id.slice(2) : id; $$("ol1bk").click(); const o = $$(t); if (o) setTimeout(() => o.click(), 30); });
   const sh = $$("ol1opt"); sh.classList.add("ol3pg"); new MutationObserver(() => { if (!sh.hidden) odraw(); }).observe(sh, {attributes: true, attributeFilter: ["hidden"]}); odraw();
@@ -7527,6 +7528,50 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
     };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+<style id="d9m">
+.d9beat{display:block;width:100%;min-height:56px;margin:14px 0 4px;border:0;border-radius:12px;background:#FFC42E;color:#10122A;font:400 14px/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.08em;box-shadow:0 5px 0 #8a6400;cursor:pointer;padding:10px}
+.d9beat:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6400}
+#d9w{border:2px solid #5BD0E6;border-radius:12px;background:#151837;padding:9px 10px;margin:6px 0 0;width:100%;box-sizing:border-box;text-align:center;color:#FFF6E4}
+@media (max-height:800px){#d9w.ask{position:fixed;left:10px;right:10px;bottom:10px;width:auto;z-index:60;box-shadow:0 0 0 100vmax rgba(5,6,15,.55)}}#d9w[hidden]{display:none!important}#d9w b{display:block;font:400 11px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.04em;color:#5BD0E6}
+#d9w p{margin:2px 0 6px;font-size:15px;line-height:1.3}#d9w .rw{display:flex;gap:10px}#d9w .rw button{flex:1;min-height:48px;border-radius:10px;font:400 12px PS2,"Press Start 2P",monospace;letter-spacing:.08em;cursor:pointer;border:2px solid #2E3366;background:#1F2350;color:#FFF6E4}
+#d9w .rw .y{background:#FFC42E;border-color:#FFC42E;color:#10122A}#d9w .rw button:only-child{flex:1}
+</style>
+<script id="d9mjs">
+/* d9m (director's card 9 Dec 2:57pm): ask once, then best scores go to the World board by themselves; switch in OPTIONS + Locker (ME).
+   P.wauto: undefined = not asked, 1 = on, 0 = off. The row sent is exactly W.last (made-up name, never a typed one). */
+(function(){
+  const $$ = id => document.getElementById(id);
+  window.d9wSet = v => { P.wauto = v ? 1 : 0; if (v){ worldName(); P.wok = 1; } psave(); };
+  const box = () => { let c = $$("d9w"); if (!c){ c = document.createElement("div"); c.id = "d9w"; c.setAttribute("aria-live", "polite"); const s = $$("scrEnd"), m = s.querySelector(".endmain"); if (m) m.parentNode.insertBefore(c, m.nextSibling); else s.appendChild(c); } return c; };
+  const nick = hide => { const p = $$("pf56"); if (p) p.hidden = hide || !!P.nick; };
+  const line = (t, btn) => { const c = box(); c.hidden = false; c.className = ""; c.innerHTML = `<b>${t}</b>` + (btn ? `<div class="rw" style="margin-top:10px"><button type="button" id="d9wSee">${btn}</button></div>` : ""); const b = $$("d9wSee"); return b; };
+  const see = row => { try { const L = __OL3LB, T = {speed:"speed", marathon:"speed", copy:"hear", right:"hear", count:"count", daily:"daily"}[row.game]; if (L.S.mode[T]) L.S.mode[T] = row.game; L.S.lv[row.game] = +row.lv; L.open(T); L.S.who = "world"; L.S.picked = 1; L.open(T); } catch(_){} };
+  async function post(){ const row = W.last; if (!row || W.posted || W.busy) return; W.busy = true; line("SENDING YOUR SCORE...");
+    const body = {day: row.day, game: row.game, lv: row.lv, nick_gen: worldName(), score: row.score, acc: row.acc, bpm: row.bpm, first: row.first, mode: row.mode, score_v: row.score_v};
+    let ok = false; try { await sbWorldPost(body); ok = true; } catch(_){}
+    W.busy = false; if (W.last !== row) return;                       /* a new game started meanwhile */
+    if (ok){ W.posted = true; if (body.first){ P.wFirstDay = body.day; psave(); } $$("wPost").textContent = "On the World board"; $$("wPost").disabled = true; line("ON THE WORLD BOARD<br>AS " + esc(body.nick_gen).toUpperCase(), "SEE THE BOARD").onclick = () => see(row); }
+    else line("COULDN'T REACH THE WORLD BOARD", "TRY AGAIN").onclick = post; }
+  const _we = worldEnd;
+  window.worldEnd = worldEnd = function(S){ _we.apply(this, arguments); W.busy = false; const c = box(); c.hidden = true;
+    if (!W.last || !worldOnline()) return;
+    const best = game === "daily" || !!(S.r && (S.r.newAll || S.r.newDay));
+    if (P.wauto === 1){ if (best) post(); return; }
+    if (P.wauto === 0) return;
+    c.hidden = false; c.className = "ask"; c.innerHTML = `<b>SHARE YOUR BEST SCORES ON THE WORLD BOARD?</b><p><strong>${esc(worldName())}</strong> (made-up name only)</p><div class="rw"><button type="button" class="y" id="d9wY">YES</button><button type="button" id="d9wN">NO THANKS</button></div>`;
+    $$("d9wY").onclick = () => { d9wSet(1); post(); }; $$("d9wN").onclick = () => { d9wSet(0); c.hidden = true; nick(false); }; };
+  /* one question at a time: the nickname box waits until the World board question is answered */
+  const _eg = window.endGame; window.endGame = endGame = function(){ const r = _eg.apply(this, arguments); try { if ($$("d9wY") && !$$("d9w").hidden) nick(true); } catch(_){} return r; };
+  /* PLAY / BEAT on each board */
+  const done = () => { try { return !!dailyState().done; } catch(_){ return false; } };
+  window.d9bLab = (g, lv, top, mine) => g === "daily" ? (done() ? "SEE TODAY'S SCORE" : top ? "BEAT " + top.toLocaleString("en-US") : "PLAY TODAY'S DAILY") : mine ? "BEAT YOUR " + top.toLocaleString("en-US") : top ? "BEAT " + top.toLocaleString("en-US") : "PLAY LEVEL " + SUBS[lv].id;
+  window.d9bGo = (g, lv) => { try { menu(); } catch(_){} if (g === "daily"){ const t = $$("t62d"); if (t) t.click(); return; } try { setLevel(lv); startGame(g); } catch(e){ console.warn("d9b", e); } };
+  /* Locker > ME: the same switch */
+  function lock(){ const p = $$("blPane"), on = document.querySelector('#bcpL .bl-tabs [data-t="me"][aria-selected="true"]'); if (!p || !on || $$("d9wL")) return;
+    const b = document.createElement("button"); b.type = "button"; b.id = "d9wL"; b.className = "bl-ghost"; b.style.cssText = "width:100%;margin-top:12px"; const t = () => b.textContent = "World board: best scores " + (P.wauto === 1 ? "ON" : "OFF"); t(); b.onclick = () => { d9wSet(P.wauto === 1 ? 0 : 1); t(); }; p.appendChild(b); }
+  setInterval(lock, 400);
 })();
 </script>
 </body>
