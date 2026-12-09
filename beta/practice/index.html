@@ -2771,10 +2771,11 @@ function endGame(extra){
 
 /* ---------- SPEED RUN: tap the rhythm ---------- */
 function onsetsOf(line){ const T = TS[cfg.ts], out = []; let last = null; line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { const key = `m0-${b}-${i}`;
-  if (e.tc){ if (last){ last.ties.push(key); last.dur += e.dur; } return; } if (e.rest){ last = null; return; } last = {pos: b * T.len + e.start, key, ties:[], dur: e.dur}; out.push(last); }));
+  if (e.tc){ if (last){ last.ties.push(key); last.dur += e.dur; } return; } if (e.rest){ if (last && last.restAfter == null) last.restAfter = e.dur; last = null; return; } last = {pos: b * T.len + e.start, key, ties:[], dur: e.dur}; out.push(last); }));
   out.forEach(o => o.hold = holdNeed(o.dur)); return out; }
 /* v3.41 HOLD LONG NOTES (30 Nov): half notes / dotted halves / tied notes worth 2+ beats must be held ≥ 75 % of their length, whole notes (4+) ≥ 80 %. Short notes are plain taps. */
-function holdNeed(dur){ return dur >= 4 - 1e-6 ? .8 : dur >= 2 - 1e-6 ? .75 : 0; }
+function holdNeed(dur){ if (cfg.ts === "6/8" && dur >= 1.5 - 1e-6 && dur < 2 - 1e-6 && ((typeof G === "object" && G && G.bpm) || cfg.bpm) <= 100) return .7;   /* 9 Dec (voice batch): slow 6/8 dotted quarter = hold it */
+  return dur >= 4 - 1e-6 ? .8 : dur >= 2 - 1e-6 ? .75 : 0; }
 function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.maxLives = G.lives; G.bpm = cfg.bpm; G.lvCur = cfg.lv; G.tries = 0; G.best = 0;
   if (kind === "daily"){ const [lo, hi] = dailyRange(); G.bpm = P.dailyBpm && P.dailyBpm.day === dayKey() ? Math.max(lo, Math.min(hi, P.dailyBpm.v)) : dailyBase(); }
   G.mic = kind === "speed" && !!P.mic && MIC.ok;
@@ -2813,6 +2814,8 @@ function srJudge(){
     if (bi >= 0 && bd <= .15){ used.add(bi); r.d = G.taps[bi] - t;
       if (o.hold){ const up = G.ups[bi], nextT = G.taps.filter(x => x > G.taps[bi] + .03).sort((a, b) => a - b)[0], end = up != null ? up : Math.min(nextT ?? tEnd, tEnd), held = end - G.taps[bi], need = o.hold * o.dur * G.qs;
         r.held = held; r.need = need; if (held < need - .02){ r.st = "short"; el.forEach(x => x.classList.add("short")); res.push(r); pts += 20; return; } }
+      if (o.restAfter != null){ const up = G.ups[bi], nEnd = t + o.dur * G.qs, lim = nEnd + Math.max(.12, .5 * o.restAfter * G.qs);   /* 9 Dec (voice batch): holding into the rest costs you */
+        if (up != null && up > lim){ r.st = "short"; r.over = true; r.held = up - G.taps[bi]; el.forEach(x => x.classList.add("short")); res.push(r); pts += 20; return; } }
       hits++; if (bd <= .06){ perfect++; pts += 100; r.st = "good"; el.forEach(x => x.classList.add("good")); } else { pts += 50; r.st = "ok"; el.forEach(x => x.classList.add("ok")); }
       credit += bd <= tight ? 1 : Math.max(0, 1 - (bd - tight) / (win - tight)); }
     else el.forEach(x => x.classList.add("miss"));
@@ -3073,9 +3076,9 @@ function markFeedback(res){ const svg = $("music").querySelector("svg"); if (!sv
     t.setAttribute("d", PX[kk]); t.setAttribute("transform", `translate(${x - 3.5 * u} ${ny + (cfg.counts ? 96 : 70) - 6 * u}) scale(${u})`); t.setAttribute("class", `fbk ${r.st}`); t.setAttribute("shape-rendering", "crispEdges"); t.setAttribute("data-lab", lab); t.setAttribute("style", `fill:${{good:"#56B4E9", miss:"#FF5A4F", short:"#FFC42E", early:"#FFC42E", late:"#FFC42E"}[kk]};stroke:none`);
     const tt = document.createElementNS(ns, "title"); tt.textContent = r.st === "ok" ? `${ms} ms ${r.d < 0 ? "early" : "late"}` : r.st === "short" ? `held ${Math.round((r.held || 0) * 1000)} ms of ${Math.round((r.need || 0) * 1000)} ms needed` : r.st; t.appendChild(tt); svg.appendChild(t); }); }
 function feedbackLine(res, extra){ const c = k => res.filter(r => r.st === k).length, early = res.filter(r => r.st === "ok" && r.d < 0).length, late = res.filter(r => r.st === "ok" && r.d >= 0).length;
-  const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`◀ ${early} early`); if (late) bits.push(`${late} late ▶`); if (c("short")) bits.push(`▬ ${c("short")} held too short`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
+  const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`◀ ${early} early`); if (late) bits.push(`${late} late ▶`); const over = res.filter(r => r.over).length, sh = c("short") - over; if (sh) bits.push(`▬ ${sh} held too short`); if (over) bits.push(`▬ ${over} held into the rest`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
   let tip = ""; const hitD = res.filter(r => r.st === "good" || r.st === "ok").map(r => r.d), mean = hitD.length ? hitD.reduce((a, b) => a + b, 0) / hitD.length : 0;
-  if (c("short")) tip = "Long notes: keep your finger DOWN for the whole note.";
+  if (over) tip = "Let go when the rest starts: rests are silent."; else if (c("short")) tip = "Long notes: keep your finger DOWN for the whole note.";
   else if (early >= 2 && early > late * 2) tip = "You're rushing: wait for the beat.";
   else if (late >= 2 && late > early * 2) tip = Math.abs(mean) > .05 ? "Always a bit late? Try Tap sync." : "A little behind: get ready one beat early.";
   else if (extra) tip = "Rests are silent: no taps there.";
@@ -3479,7 +3482,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9e", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "d9f", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
