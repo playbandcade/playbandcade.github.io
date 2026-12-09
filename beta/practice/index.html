@@ -2647,7 +2647,7 @@ function pixIcon(g, cls = "pix"){ const m = PIX[g]; if (!m) return ""; let r = "
 /* v3.45 (1 Dec "there are 10 rounds... make that more obvious... have a tracker"): the REAL round count of each game (Copycat + Who Played It Right = ROUNDS = 8, Count It = 10; Speed Run / Marathon / Daily have no fixed rounds, so their tracker counts lines / tries) */
 function roundTotal(g){ return g === "copy" || g === "right" ? ROUNDS : g === "count" ? 10 : 0; }
 function roundIntro(g){ const T = roundTotal(g); return T ? `${T} ROUNDS` : g === "speed" ? "ENDLESS · 2 LIVES" : g === "marathon" ? "ENDLESS · 3 LIVES" : "SAME LINE FOR EVERYONE"; }
-function roundSmall(g){ return g === "speed" ? "A new line every round, each one faster. 5 great lines in a row = LEVEL UP. Miss twice and it's over." : g === "marathon" ? "Every clean line climbs a level. 3 misses and it's over." : g === "daily" ? "Try as many times as you like, then submit your best." : g === "count" ? "One glowing note per round: which count is it?" : "Watch the tracker at the top: ROUND 1/" + roundTotal(g) + "."; }
+function roundSmall(g){ return g === "speed" ? "A new line every round, each one faster. 5 great lines in a row = LEVEL UP. Miss twice and it's over." : g === "marathon" ? "Every clean line climbs a level. 3 misses and it's over." : g === "daily" ? "Try as many times as you like, then submit your best." : g === "count" ? "One glowing note per round: which count is it? 5 right = LEVEL UP. A miss costs a life (3 lives)." : "5 right = LEVEL UP. A miss costs a life (3 lives)."; }
 function roundChip(){ const T = roundTotal(game), now = Math.max(1, Math.min(T || 1e9, G.done ? G.round : G.round + 1));
   return T ? `<small>ROUND</small> ${now}/${T}` : game === "daily" ? `<small>TRY</small> ${dailyState().tries + 1}` : `<small>LINE</small> ${G.round + 1}`; }
 function introFlash(g){ let w = $("pintro"); if (!w){ w = document.createElement("div"); w.id = "pintro"; w.className = "pintro"; w.setAttribute("aria-hidden", "true"); document.body.appendChild(w); }
@@ -2731,7 +2731,7 @@ function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G
   const lb = $("hudLv"); if (lb){ const fixed = game === "daily" || game === "marathon", lvN = game === "marathon" && SUBS[G.lvCur] ? G.lvCur : cfg.lv, h = lvChipHTML(lvN, game === "daily" ? "normal" : G.diff) + (fixed ? "" : `<span class="dd" aria-hidden="true"> ▾</span>`);
     lb.hidden = false; lb.classList.toggle("fixed", fixed); lb.setAttribute("aria-disabled", String(fixed)); if (lb.innerHTML !== h) lb.innerHTML = h;
     lb.setAttribute("aria-label", `Level ${SUBS[lvN].id}, ${LEVELS[SUBS[lvN].level].n}, ${dS(G.diff)}${fixed ? "" : ": change level or difficulty"}`); }
-  const lv = $("hudLives"); if (lv){ const on = SPEEDLIKE.has(game) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}"><svg class="ol2h" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg></b>`).join("")}`; } }
+  const lv = $("hudLives"); if (lv){ const on = (SPEEDLIKE.has(game) || LIVESG.has(game)) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}"><svg class="ol2h" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg></b>`).join("")}`; } }
 function livesHit(){ const lv = $("hudLives"); if (!lv) return; lv.classList.remove("hit"); void lv.offsetWidth; lv.classList.add("hit");  /* d59f (run X, director 8 Dec "a bit out of sight in the corner"): big centred LIFE LOST flash with the hearts left, where the eye is; taps pass through */
   try { let o = $("lifeFx"); if (!o){ o = document.createElement("div"); o.id = "lifeFx"; o.setAttribute("aria-live", "assertive"); document.body.appendChild(o); }
     const H = "♥︎", n = Math.max(0, G.lives | 0), mx = Math.max(n, G.maxLives | 0);
@@ -2742,7 +2742,7 @@ function flashWarn(big, small, ms = 3200){ let w = $("pwarn"); if (!w){ w = docu
   w.innerHTML = `<b>${esc(big)}</b><span>${esc(small)}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = ""; clearTimeout(flashWarn.t); flashWarn.t = setTimeout(() => w.hidden = true, ms); w.onclick = () => w.hidden = true; }
 function say(big, small){ $("msg").textContent = big; $("sub").textContent = small || ""; }
 function controls(html){ $("ctl").innerHTML = html + `<button class="btn stop" id="stop" hidden>■ Stop</button>`; $("stop").onclick = () => { stopAll(); }; }
-function startGame(g){ cancelAuto(); setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0, diff: diff()}; P.lastG = g; if (g !== "daily") P.lastLv = Object.assign({}, P.lastLv || {}, {[g]: cfg.lv}); psave();
+function startGame(g){ cancelAuto(); setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0, diff: diff()}; if (LIVESG.has(g)){ G.lives = 3; G.maxLives = 3; } P.lastG = g; if (g !== "daily") P.lastLv = Object.assign({}, P.lastLv || {}, {[g]: cfg.lv}); psave();
   if (g === "daily"){ const dl = dailyLv(); cfg = {...cfg, ...SUBS[dl], lv:dl, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: Math.min(SUBS[dl].bars, 2), restMode:"normal"}; G.diff = "normal"; }   /* the Daily ignores difficulty + rests: one line for everyone */
   cfg.counts = G.diff === "normal"; if (G.diff === "expert") cfg.bpm = Math.round(cfg.bpm * 1.12); show("scrGame"); ac(); loadSamples();
   ({speed: () => srStart("speed"), marathon: () => srStart("marathon"), daily: () => srStart("daily"), copy:ccStart, right:wrStart, count:ctStart})[g](); if (!startGame.quiet) introFlash(g); startGame.quiet = false; }
@@ -2750,7 +2750,7 @@ function startGame(g){ cancelAuto(); setLevel(cfg.lv); game = g; G = {score:0, r
 function submitScore(){ const mult = (DIFF[G.diff] || DIFF.normal).x, score = Math.round(G.score * mult), r = recordBest(game + (G.mic ? "~mic" : ""), score), lv = cfg.lv, code = scoreCode(game, lv, score);
   const send = !G.mic && P.cls && P.cls.length >= 4 && score > 0 ? sbAddScoreX(P.cls, P.nick, game, lv, score, game === "daily" ? {first: !!G.bestFirst, v: 2} : null) : null;
   return {mult, score, r, lv, code, send}; }
-function endGame(extra){
+function endGame(extra){ if (G && G.outL){ extra = `OUT OF LIVES${extra ? " · " + extra : ""}`; G.outL = false; }
   stopAll(); cancelAuto(); lvSheetHide(); const S = submitScore(), {mult, score, r} = S;
   if (mult > 1) extra = `${extra || ""}${extra ? " · " : ""}${dS(G.diff)} ×${mult}`;
   $("endT").textContent = r.newAll ? "NEW HIGH SCORE!" : r.newDay ? "BEST TODAY!" : "GAME OVER";
@@ -3233,7 +3233,9 @@ $("progBack").onclick = menu;
 /* 5 good rounds in a row → suggest the next tier (2A → 2B). Good = Speed Run: clean + 90%+ notes in time, no extra taps, no short holds; Copycat / Who Played It Right / Count It: a right answer.
    Marathon climbs by itself and the Daily is one fixed line, so they never suggest. */
 const LVUP_N = 5;
-function goodRound(ok){ G.good = ok ? (G.good || 0) + 1 : 0; G.goodMax = Math.max(G.goodMax || 0, G.good); }
+const LIVESG = new Set(["copy","right","count"]);   /* d9g (Tyler 9 Dec "we should simply lose lives"): Sound Check + Beat Sleuth = 3 lives, a miss costs a life, LEVEL UP progress is kept */
+function goodRound(ok){ if (LIVESG.has(game) && G.maxLives){ if (ok) G.good = (G.good || 0) + 1; else { G.lives = Math.max(0, (G.lives | 0) - 1); hud(); livesHit(); if (!G.lives){ G.outL = true; G.round = game === "count" ? 10 : ROUNDS; } } }
+  else G.good = ok ? (G.good || 0) + 1 : 0; G.goodMax = Math.max(G.goodMax || 0, G.good || 0); }
 function lvUpCheck(){ if (game === "daily" || game === "marathon" || (G.good || 0) < LVUP_N) return false; const nx = nextSub(cfg.lv);
   G.offered = G.offered || {}; if (nx === cfg.lv || G.offered[cfg.lv]) return false; G.offered[cfg.lv] = 1; cancelAuto(); lvSheet("up"); return true; }
 function lvSheetHide(){ const d = $("lvSheet"); if (d) d.hidden = true; }
@@ -3242,7 +3244,7 @@ function lvSheet(mode){ let d = $("lvSheet"); if (!d){ d = document.createElemen
   const cur = cfg.lv, S = SUBS[cur], nx = nextSub(cur), p = SUB_ORDER.indexOf(cur), pv = p > 0 ? SUB_ORDER[p - 1] : cur, sel = { v: cur, df: diff() }, saved = mode === "end" ? 0 : Math.round(G.score * (DIFF[G.diff] || DIFF.normal).x);
   const nm = i => `${SUBS[i].id} ${SUBS[i].stage}`;
   d.innerHTML = `<div class="lvbox" role="dialog" aria-modal="true" aria-labelledby="lvT">
-    <b id="lvT">${mode === "up" ? `${LVUP_N} GREAT ROUNDS IN A ROW!` : "LEVEL + DIFFICULTY"}</b>
+    <b id="lvT">${mode === "up" ? (SPEEDLIKE.has(game) ? `${LVUP_N} GREAT ROUNDS IN A ROW!` : `${LVUP_N} RIGHT!`) : "LEVEL + DIFFICULTY"}</b>
     ${mode === "up" ? `<p>Ready for <b>${esc(nm(nx))}</b> · ${esc(SUBS[nx].n)}?</p><button class="btn" id="lvGo">⬆ Try ${esc(SUBS[nx].id)} now</button>` : ""}
     <div class="lvstep"><button class="btn alt sm" id="lvPrev" ${pv === cur ? "disabled" : ""} aria-label="easier: ${esc(nm(pv))}">◀ ${esc(SUBS[pv].id)}</button><span id="lvNow">${lvFig(cur, "lvsfig sm")}<b>${esc(S.id)}</b> ${esc(S.stage)}<small>${esc(S.n)}</small></span><button class="btn alt sm" id="lvNext" ${nx === cur ? "disabled" : ""} aria-label="harder: ${esc(nm(nx))}">${esc(SUBS[nx].id)} ▶</button></div>
     <label class="lvpick"><span>Any level</span><select id="lvSel">${LEVELS.map((L, i) => `<optgroup label="Level ${i + 1} · ${esc(L.n)}">${[0,1,2,3].map(j => { const k = subIdx(i, j); return `<option value="${k}" ${k === cur ? "selected" : ""}>${SUBS[k].id} ${SUBS[k].stage}</option>`; }).join("")}</optgroup>`).join("")}</select></label>
@@ -4608,7 +4610,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     (o.bonus || []).forEach(x => { if (x && x[1] > 0) add(String(x[0]), Math.round(x[1])); });
     let got = 0; const sp = o.game === "speed" || o.game === "marathon";
     if (!o.daily && L >= 0 && acc != null){
-      const clr = o.fin && (sp ? true : acc >= .75);   /* d59f: a CLEAR = finished the game (Speed Run / Marathon: 5 great lines; others 75%+). Early exits bank BEATS only. */
+      const clr = o.fin && (sp ? true : (G.goodMax || 0) >= 5);   /* d9g: Sound Check + Beat Sleuth clear = 5 right before the 3 lives run out (was 75%) */   /* d59f: a CLEAR = finished the game (Speed Run / Marathon: 5 great lines; others 75%+). Early exits bank BEATS only. */
       if (clr) got |= 1;
       if (clr && o.diff && o.diff !== "normal") got |= 2;
       if (clr && o.diff === "expert") got |= 4;
@@ -5556,7 +5558,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ documen
       <div class="b59steps" role="radiogroup" aria-label="Step">${LETTERS.map((x, j) => { const k = subIdx(L, j); return `<button type="button" role="radio" aria-checked="${j === step}" data-v="${k}"><b>${x}</b><small>${E(SUBS[k].stage)}</small></button>`; }).join("")}</div>
       <div class="b59strip" role="radiogroup" aria-label="Level 1 to 20">${LEVELS.map((_, i) => { const k = subIdx(i, Math.min(step, 3)), b = (window.BCP && BCP.stars) ? BCP.stars(i) : 0, n = (b & 1 ? 1 : 0) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0);
         return `<button type="button" role="radio" aria-checked="${i === L}" data-v="${k}" aria-label="Level ${i + 1}: ${E(LEVELS[i].n)}, ${n} of 3 stars"><b>${i + 1}</b><span>${[0, 1, 2].map(q => `<i class="${q < n ? "on" : ""}"></i>`).join("")}</span></button>`; }).join("")}</div>
-      <p class="b59best">${g === "speed" ? "GOAL: 5 GREAT LINES IN A ROW = LEVEL UP" : "GOAL: 5 RIGHT IN A ROW = LEVEL UP"} <span>· BEST ${st.all}</span></p>`;
+      <p class="b59best">${g === "speed" ? "GOAL: 5 GREAT LINES IN A ROW = LEVEL UP" : "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES"} <span>· BEST ${st.all}</span></p>`;
     const cur = box.querySelector('.b59strip [aria-checked="true"]'); if (cur) try { const sc = box.querySelector(".b59strip"); sc.scrollLeft = cur.offsetLeft - sc.clientWidth / 2 + cur.clientWidth / 2; } catch(_){}
     const set = nv => { pick(g, nv); draw(box, g, nv); const pv = $("gs54pv"); if (pv){ try { pv.innerHTML = `<small>WHAT YOU PLAY</small>${lvFig(nv)}`; } catch(_){} } };
     box.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { const p = SUB_ORDER.indexOf(v), q = Math.max(0, Math.min(SUB_ORDER.length - 1, p + +b.dataset.mv)); set(SUB_ORDER[q]); });
@@ -5732,8 +5734,8 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     if (!on){ if (c) c.hidden = true; return; }
     if (!c){ c = document.createElement("div"); c.id = "b59goal"; c.className = "b59goal"; c.setAttribute("aria-live", "polite"); w.appendChild(c); }
     const n = Math.min(NUP, G.good || 0), what = SPEEDLIKE.has(game) ? "GREAT LINES" : "RIGHT";
-    const h = `<span class="lb">LEVEL UP</span><span class="pp" aria-hidden="true">${Array.from({length: NUP}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span><span class="tx">${n} OF ${NUP} ${what} IN A ROW</span>`;
-    c.hidden = false; if (c.innerHTML !== h) c.innerHTML = h; c.setAttribute("aria-label", `Level up goal: ${n} of ${NUP} ${what.toLowerCase()} in a row`); }
+    const h = `<span class="lb">LEVEL UP</span><span class="pp" aria-hidden="true">${Array.from({length: NUP}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span><span class="tx">${n} OF ${NUP} ${what}${SPEEDLIKE.has(game) ? " IN A ROW" : ""}</span>`;
+    c.hidden = false; if (c.innerHTML !== h) c.innerHTML = h; c.setAttribute("aria-label", `Level up goal: ${n} of ${NUP} ${what.toLowerCase()}${SPEEDLIKE.has(game) ? " in a row" : ""}`); }
   if (typeof hud === "function"){ const _h = hud; hud = window.hud = function(){ const r = _h.apply(this, arguments); try { goalChip(); } catch(_){} return r; }; }
   if (typeof goodRound === "function"){ const _g = goodRound; goodRound = window.goodRound = function(){ const r = _g.apply(this, arguments); try { goalChip(); } catch(_){} return r; }; }
 
@@ -5755,7 +5757,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     const acc = accNow(), secs = window.__B59 ? __B59.secs() : 0, mult = acc == null ? 1 : acc < .5 ? .5 : acc < .8 ? 1 : 1.5;
     const sofar = Math.round(10 * secs / 60 * mult) + bonus().reduce((a, b) => a + b[1], 0);
     const have = window.BCP && BCP.stars ? BCP.stars(L) : 0; let pend = 0;
-    if ((G.goodMax || 0) >= 5 || (!SPEEDLIKE.has(game) && acc != null && acc >= .75)){ pend |= 1; if (G.diff !== "normal") pend |= 2; if (G.diff === "expert"){ pend |= 4; if (window.__OL2CR && __OL2CR(false)) pend |= 8; } }
+    if ((G.goodMax || 0) >= 5){ pend |= 1; if (G.diff !== "normal") pend |= 2; if (G.diff === "expert"){ pend |= 4; if (window.__OL2CR && __OL2CR(false)) pend |= 8; } }
     const all = B59CAS(have | pend), nw = all & ~have, NM = {1: "CLEAR", 2: "NO HELP CLEAR", 4: "MEMORY CLEAR", 8: "CROWN"};
     const stars = [1, 2, 4].map(x => B59I.star(all & x)).join("") + (all & 8 ? B59I.crown() : "");
     const what = SPEEDLIKE.has(game) ? "great lines" : "right answers";
@@ -5763,7 +5765,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
       d.innerHTML = `<div class="lvbox b59up" role="dialog" aria-modal="true" aria-labelledby="b59upT">
         <span class="b59tag">GAME STILL GOING</span>
         <b class="b59lu" id="b59upT">LEVEL UP!</b>
-        <p class="b59why">${NUP} ${what} in a row on <b>${E(S.id)}</b>. You've cleared it.</p>
+        <p class="b59why">${NUP} ${what}${SPEEDLIKE.has(game) ? " in a row" : ""} on <b>${E(S.id)}</b>. You've cleared it.</p>
         <div class="b59sofar"><span class="sb">${B59I.beat()}<b>+${sofar}</b><small>BEATS SO FAR</small></span><span class="ss"><small>LEVEL ${L + 1}</small><span>${stars}</span>${nw ? `<small class="nw">NEW: ${[1, 2, 4, 8].filter(b => nw & b).map(b => NM[b]).join(" + ")}</small>` : ""}</span></div>
         <div class="b59nx"><small>NEXT</small>${lvFig(sel.v, "lvsfig sm")}<b>${E(N.id)} ${E(N.stage)}</b><span>${E(LEVELS[NL].n)}</span></div>
         <div class="b59steps" role="radiogroup" aria-label="Step">${LETTERS.map((x, j) => { const k = subIdx(NL, j); return `<button type="button" role="radio" aria-checked="${k === sel.v}" data-v="${k}"><b>${x}</b><small>${E(SUBS[k].stage)}</small></button>`; }).join("")}</div>
@@ -5874,7 +5876,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     if (game === "daily" || game === "marathon" || (G.good || 0) < N) return false; const nx = nextSub(cfg.lv);
     G.offered = G.offered || {}; if (nx === cfg.lv || G.offered[cfg.lv]) return false; G.offered[cfg.lv] = 1;
     const id = SUBS[cfg.lv] ? SUBS[cfg.lv].id : "";
-    if (had(cfg.lv)){ try { toast(`<b>${N} IN A ROW!</b> ${id} ALREADY CLEARED`); } catch(_){} return false; }
+    if (had(cfg.lv)){ try { toast(`<b>${SPEEDLIKE.has(game) ? N + " IN A ROW!" : N + " RIGHT!"}</b> ${id} ALREADY CLEARED`); } catch(_){} return false; }
     try { P.lvUp59 = P.lvUp59 || {}; P.lvUp59[cfg.lv] = typeof dayKey === "function" ? dayKey() : 1; psave(); } catch(_){}
     cancelAuto(); lvSheet("up"); return true; };
   window.__B59E = {had, NEWCLR};
@@ -6073,7 +6075,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     h += `<div class="steps" role="radiogroup" aria-label="Step">${STEPS.map((s, i) => `<button type="button" role="radio" aria-checked="${i === sp}" data-step="${i}"><b>${s[0]}</b><small>${s[1]}</small></button>`).join("")}</div>`;
     const strip = `<div class="lstrip" role="radiogroup" aria-label="Level 1 to 20">${LEVELS.slice(0, 20).map((x, i) => { const sb = stars(i); return `<button type="button" role="radio" aria-checked="${i === L}" data-lv="${i}" class="${i === 19 ? "boss" : ""}${sb & 1 ? " clr" : ""}" aria-label="Level ${i + 1}: ${H(x.n)}${sb & 1 ? ", cleared" : ""}"><b>${i + 1}</b><span>${[1, 2, 4].map(q => `<i class="${sb & q ? "on" : ""}"></i>`).join("")}${sb & 8 ? '<i class="cw"></i>' : ""}</span></button>`; }).join("")}</div>`;
     h = strip + h;   /* ONE LOOK (director 8 Dec): the 1-20 strip goes ABOVE the level pill */
-    const goal = {speed: "GOAL: 5 GREAT LINES IN A ROW = LEVEL UP", copy: "THE LEVEL DECIDES THE RHYTHMS IN A, B AND C", right: "GET 6 OF 8 RIGHT TO CLEAR IT", count: "SAY THE COUNT, THEN TAP IT"}[g] || "";
+    const goal = {speed: "GOAL: 5 GREAT LINES IN A ROW = LEVEL UP", copy: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", right: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", count: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES"}[g] || "";
     h += `<p class="goal">${goal} <span>· BEST ${best(g === "speed" && marOn() ? "marathon" : g, v)}</span></p>`; return h; }
 
   function body(k){ const o = el(), bd = $$("lv62bd"), g = k === "hear" ? hearMode() : k;
@@ -7167,8 +7169,8 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
   const PLAYED = {speed:["speed"], hear:["copy", "right"], count:["count"]};
   const TITLE = {speed:"SPEED RUN", hear:"SOUND CHECK", count:"BEAT SLEUTH"};   /* approved names 8 Dec (ONE_LOOK_DECISIONS) */
   const END = {speed:"Tap when a note starts. Hold the long notes.<br>Next: a new line each round, a bit faster.",
-    hear:"Read the line first. Then listen for the player who changes it.<br>Next: 8 rounds.",
-    count:"Every note starts on a count. Find it.<br>Next: 10 rounds. Faster answers = more points."};
+    hear:"Read the line first. Then listen for the player who changes it.<br>Next: 5 right = LEVEL UP. 3 lives.",
+    count:"Every note starts on a count. Find it.<br>Next: 5 right = LEVEL UP. 3 lives. Faster = more points."};
   const tutOf = k => { try { return (P.tut || {})[k]; } catch(_){ return null; } };
   function played(k){ try { return Object.keys(P.best || {}).some(b => PLAYED[k].some(g => b.indexOf(g + "|") === 0)); } catch(_){ return false; } }
   const shown = {};
@@ -7397,6 +7399,57 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
   window.L0 = {open: (g, go) => open(g || "speed", go || null), want, busy:false, _s: () => S};
 })();
 </script>
+<style id="d9g">
+/* d9g row 384 (Tyler 9 Dec "the x in the top right ... is still very small"): 48 px exit, 20 px pixel X */
+#scrGame #quit{min-width:48px!important;width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}
+#scrGame #quit .qx{font-size:0;display:inline-block;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22/%3E%3C/svg%3E") center/contain no-repeat}
+/* lives + score + exit on one HUD row on narrow phones (Sound Check / Beat Sleuth now have hearts) */
+@media (max-width:440px){body[data-ol2g="copy"] #scrGame #hudR small,body[data-ol2g="right"] #scrGame #hudR small,body[data-ol2g="count"] #scrGame #hudR small{display:none}}
+@media (max-width:400px){body[data-ol2g="copy"] #scrGame #hudRnd small,body[data-ol2g="right"] #scrGame #hudRnd small,body[data-ol2g="count"] #scrGame #hudRnd small{display:none}}
+/* d9g row 383: setup squeeze when the phone is short (every approved element stays) */
+#lv62bd.fitA .in{gap:6px}
+#lv62bd.fitA .pv{padding-top:24px;padding-bottom:6px}
+#lv62bd.fitA .hd p{line-height:1.2}
+#lv62bd.fitA .lstrip{margin-bottom:4px}
+</style>
+<script id="d9gjs">
+/* d9g row 383 (Tyler 9 Dec "I can still scroll in setups"): the setup body fits the screen at every phone height: squeeze spacing first, then scale (not below 0.8) */
+(() => { const D = document, $$ = id => D.getElementById(id);
+  function fit(){ const bd = $$("lv62bd"); if (!bd) return; const inn = bd.querySelector(".in"); if (!inn) return;
+    inn.style.zoom = ""; bd.classList.remove("fitA");
+    if (bd.scrollHeight <= bd.clientHeight + 1) return; bd.classList.add("fitA");
+    if (bd.scrollHeight <= bd.clientHeight + 1) return;
+    const cs = getComputedStyle(bd), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), need = inn.scrollHeight, room = bd.clientHeight - pad;
+    if (need > 0) inn.style.zoom = String(Math.max(.8, Math.floor(room / need * 1000) / 1000)); }
+  let raf = 0; const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => requestAnimationFrame(fit)); };
+  function watch(){ const bd = $$("lv62bd"); if (!bd || bd.dataset.d9g) return; bd.dataset.d9g = "1"; new MutationObserver(later).observe(bd, {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "aria-expanded", "class"]}); later(); }
+  addEventListener("resize", later); try { D.fonts && D.fonts.ready.then(later); } catch(_){}
+  watch(); setInterval(watch, 250);
+  try { const _o = __LV62.open; __LV62.open = function(){ const r = _o.apply(this, arguments); watch(); later(); return r; }; } catch(_){}
+  window.__D9G = {fit};
+})();
+/* d9g row 385 (Tyler 9 Dec "it's unclear that it's a dropdown"; card: CHANGE LEVEL button): the end screen's level button says CHANGE LEVEL and opens that game's level select */
+(() => { const KOF = {speed: "speed", marathon: "speed", copy: "hear", right: "hear", count: "count"};
+  const _e = endGame; endGame = window.endGame = function(){ const r = _e.apply(this, arguments);
+    try { const eb = document.getElementById("endLv"), g = game, k = KOF[g];
+      if (eb && !eb.hidden && k && !/^\s*⬆/.test(eb.textContent)){ const id = SUBS[cfg.lv] ? SUBS[cfg.lv].id : "";
+        eb.innerHTML = `CHANGE LEVEL${id ? ` <small class="d9cl">NOW ${id}</small>` : ""}`; eb.setAttribute("aria-label", `Change level (now ${id})`);
+        eb.onclick = () => { try { if (typeof tapOk === "function" && !tapOk()) return; } catch(_){}
+          try { if (g === "copy" || g === "right") localStorage.setItem("bcLast60", "hear"); } catch(_){}
+          try { menu(); } catch(_){} try { window.__LV62 && __LV62.open(k, true); } catch(_){} }; } } catch(_){}
+    return r; }; })();
+/* row 385 in game: the level pill is a CHANGE LEVEL button that goes to the level select (score so far is banked first, like QUIT) */
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#hudLv"); if (!b) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const KOF = {speed: "speed", copy: "hear", right: "hear", count: "count"}, g = game, k = KOF[g]; if (!k) return;
+  try { if (G.armed || (AU.cues && AU.cues.length)) return; } catch(_){}
+  try { stopAll(); cancelAuto(); } catch(_){}
+  try { if (G.score > 0) endGame("Changed level"); } catch(_){}
+  try { if (g === "copy" || g === "right") localStorage.setItem("bcLast60", "hear"); } catch(_){}
+  try { menu(); } catch(_){} try { window.__LV62 && __LV62.open(k, true); } catch(_){} }, true);
+</script>
+<style>#hudLv .dd{display:none!important}#hudLv{position:relative;padding-right:84px!important}#hudLv::after{content:"CHANGE";position:absolute;right:8px;top:50%;transform:translateY(-50%);font:9px PS2,monospace;letter-spacing:.12em;background:#5BD0E6;color:#10122A;border-radius:6px;padding:6px 7px}
+#endLv .d9cl{font-size:.72em;opacity:.75;margin-left:.6em;letter-spacing:.08em}</style>
 </body>
 <!-- practice ol3 (8 Dec) -->
 </html>
