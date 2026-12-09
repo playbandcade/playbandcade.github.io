@@ -141,8 +141,8 @@ main.pre{visibility:hidden}
  function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();var t=ac.currentTime+.05;
   [[0,0],[4,.09],[7,.18],[12,.27]].forEach(function(p){blip(t+p[1],hz(p[0]),.16,.06,"square")});blip(t+.36,hz(19),.5,.06,"square");blip(t+.36,hz(-12),.6,.09,"triangle");}catch(_){}}
  var bt=document.getElementById("boot"),bs=document.getElementById("bootSnd"),mn=document.querySelector("main");
- try{if(localStorage.getItem("bc-home-snd")==="0")bs.checked=false}catch(_){}
- document.getElementById("bootGo").onclick=function(){var snd=bs.checked;try{localStorage.setItem("bc-home-snd",snd?"1":"0")}catch(_){}
+ try{if(localStorage.getItem("bc-home-snd")==="0"||localStorage.getItem("bcHomeMus")==="0")bs.checked=false}catch(_){}
+ document.getElementById("bootGo").onclick=function(){var snd=bs.checked;try{localStorage.setItem("bc-home-snd",snd?"1":"0");localStorage.setItem("bcHomeMus",snd?"1":"0");sessionStorage.setItem("bc-boot","1")}catch(_){}
   if(snd)chime();bt.classList.add("on");mn.classList.remove("pre");
   setTimeout(function(){bt.remove();if(snd&&!on){sb.onclick()}},snd?800:750)};
  document.getElementById("bootGo").focus();
