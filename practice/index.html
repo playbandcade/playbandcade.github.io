@@ -6,7 +6,7 @@
 <meta name="description" content="Free music practice games for band students: Speed Run, Sound Check, Beat Sleuth, Staff Defender, Key Trap, Daily Challenge, Level Marathon and class leaderboards. Nicknames only, no logins.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Bandcade">
 <meta property="og:title" content="Bandcade Practice · band practice games on your phone"><meta property="og:description" content="Free music practice games for band students: Speed Run, Sound Check, Beat Sleuth, Staff Defender, Key Trap, Daily Challenge, Level Marathon and class leaderboards. Nicknames only, no logins.">
-<meta property="og:url" content="https://playbandcade.github.io/practice/"><meta property="og:image" content="https://playbandcade.github.io/practice/og.png">
+<meta property="og:url" content="https://bandcade.com/practice/"><meta property="og:image" content="https://bandcade.com/practice/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0D1422">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACv0lEQVR42u2aX0hTURzHv+feO7e5jZgZWxqtfIqQoUVZSIQEFkagEEEPkVIP9tCDvdRDVLCwnqInE2b0kiHhS1STQAkKh0olZJP+QCJmc+VqrK253T+n9152F3c0zzm/53MO537u7/x+39/vHOKva6Dg2CRwbgKAACAACAACgAAgAAgA3Jpi9YKvBlyoryUlzVkrAL9yFOksxadlA/OLBqIxHdF5HbTMQp1YXQvEH7otW+trkiIcKWAookLTOTwCdRsJrp6y49nNamzZRPiNATsDEkavOOHzEn6DYMAnIdRt5zsLHNuvINgg8Z0GO1oUvgEcaJTZALDygyKZpjBoqZlBqmwhZNaae7MAAJeDoLNVQajbDqeJGFfjIWwdgewaxfCEiuvDeVPjdYPRLBCZ1kyNS6QMNgGsps0Fg7nPjAKorzW3lbEZjU0A5zttRccsr1I8mdLYyAKyBGxwEQQbJPQcsaF9d/GtXBrKQ9XBBoAvI6WVzf0PChh/o6HiGyJWW14FLt/L4/64ymc5HJnR8HRaA7c9wa5WBZO3q3G0ReG3IeL1EIQvOHC63cZvP4AQoP+MHQeDjFSDm09ksPVkBrvOZdF3J49UprgSlAhw46wdNpkRD1B1IJ6kGHmu4mLYXDG03S+hrUlh7wi8fGde4RzeI7MHoBS3btzGIIBDzebd2so7gv+uBN1Ogo69MkI9VabneJwMAJgddKHKBnjdBISUKo/p+gfgr/n3v/gtRfm+Hn/90eAbwKOoyi+AyZiOiVmdTwDxJEXfQB5cFkMflgx0Xcth6btR2R2hxYSBgM86romfFHfHVAw+LljeDyzLE5m2Jhm3eh0lpzlNBzI5ivRvioUVirkFHdGYjhdvdctvg8oKAOKZnAAgAAgAAgDYeSr7/vi+df+RO0anhAcIAAKAACCksPAAAUAAEAD+tj9KIdGRtghOZQAAAABJRU5ErkJggg==">
@@ -949,7 +949,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
   <div class="row"><button class="btn alt sm" id="chg">Change name / class</button><button class="btn alt sm" id="toSync">Tap sync</button><button class="btn sm" id="toLb" hidden>🏆 Class leaderboard</button><button class="btn alt sm" id="toWorld">🌍 World</button><button class="btn alt sm" id="toBoard">Teacher: score codes</button></div>
  </div>
  <div class="tiles" id="tiles"></div>
- <p class="note">Teachers and parents: questions or ideas? Email <a href="mailto:bandcade@gmail.com?subject=Bandcade%20Practice" style="color:var(--gold)">bandcade@gmail.com</a>. Students: please ask a grown-up to email for you. New games daily: YouTube @Bandcade · TikTok @playbandcade. Band directors: play these with your whole band in <a href="https://playbandcade.github.io/live" target="_blank" rel="noopener" style="color:var(--gold)">Bandcade Live</a>. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
+ <p class="note">Teachers and parents: questions or ideas? Email <a href="mailto:bandcade@gmail.com?subject=Bandcade%20Practice" style="color:var(--gold)">bandcade@gmail.com</a>. Students: please ask a grown-up to email for you. New games daily: YouTube @Bandcade · TikTok @playbandcade. Band directors: play these with your whole band in <a href="https://bandcade.com/live" target="_blank" rel="noopener" style="color:var(--gold)">Bandcade Live</a>. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
 </section>
 
 <section id="scrLv" class="panel lvs" hidden>
@@ -2516,7 +2516,7 @@ function splash(big, small, ms = 1600){ const s = $("splash"); if (!s) return; s
 </script>
 <script>/* Supabase (free tier): class leaderboards. Publishable key = safe in the browser; table rules only allow reading and adding fresh scores. */
 const SB = {url:"https://nhcawhfoemijwkzepdpc.supabase.co", key:"sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz"};
-const SITE = "https://playbandcade.github.io";
+const SITE = "https://bandcade.com";
 async function sbFetch(path, opt = {}){
   if (window.DPREV && (opt.method || "GET") !== "GET" && !/_board|_compare/.test(path)) throw new Error("preview: not posted");
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
@@ -3490,11 +3490,11 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9j", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
+  const VER = "d9k", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
-    || location.hostname !== "playbandcade.github.io" || localStorage.getItem("bandcade-nocount") === "1"; } catch(_){ off = true; }
+    || !/^((www\.)?bandcade\.com|playbandcade\.github\.io)$/.test(location.hostname) || localStorage.getItem("bandcade-nocount") === "1"; } catch(_){ off = true; }
   const q = []; let t = 0, sess = false;
   function dev(){ const w = Math.min(screen.width || innerWidth, screen.height || innerHeight), vw = innerWidth, touch = matchMedia("(pointer: coarse)").matches;
     return w < 600 ? "phone" : touch && w < 1100 ? "tablet" : vw >= 1800 ? "projector" : "desktop"; }
@@ -4345,6 +4345,9 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     [2400,"tier",2,"Pro instrument"],[2850,"head","bow","Bow"],[3350,"design","check","Checker shirt"],[3900,"bg","stadium","Stadium background"],[4500,"jacket",true,"Band jacket"],
     [5200,"hair","blue","Arcade blue hair"],[6000,"inst","eguitar","Electric guitar"],[6900,"design","chevron","Chevron shirt"],[7900,"back","cape","Cape"],[9000,"hair","coral","Coral hair"],
     [10200,"head","shako","Shako + plume"],[11500,"bg","arcade","Arcade background"],[12800,"design","glitch","Glitch shirt"],[14000,"tier",3,"Legendary instrument"]];
+  /* d9k BEATS STORE (Tyler 9 Dec): BEATS are now spent. Price = half the old path point, rounded to 50 (min 50). pr.beats stays = lifetime earned (ranks); pr.spent = spent; balance = beats - spent. */
+  TRACK.forEach(r => { r[4] = r[0]; r[0] = Math.max(50, Math.round(r[0] * 0.5 / 50) * 50); }); TRACK.sort((a, b) => a[0] - b[0]);
+  const BAL = pr => Math.max(0, BV(pr) - ((pr && pr.spent) || 0));
   /* move an old player over once: keep every item they had, starting BEATS = old points x 5 */
   function BV(pr){ if (!pr) return 0; if (typeof pr.beats !== "number"){ const old = pr.pts || 0; pr.beats = old * 5; pr.owned = OLD_TRACK.filter(r => old >= r[0]).map(r => r[1] + "|" + r[2]); pr.stars = pr.stars || {}; pr.pb = pr.pb || {}; pr.pbd = pr.pbd || {}; try { save(); } catch(_){} } return pr.beats; }
   const fmtB = n => Math.round(n).toLocaleString("en-US");
@@ -4367,11 +4370,11 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     ["daily","Daily Regular","Play 3 Bandcade Dailies",s => s.dailies >= 3],["ten","Ten Sessions","10 sessions",s => s.sessions >= 10]];
   const unlocked = (pr, kind, val) => { if (kind === "skin" || kind === "style" || (kind === "inst" && val !== "eguitar")) return true; if (FREE[kind] && FREE[kind].includes(val)) return true;
     if (kind === "tier" && val === 0) return true; if ((kind === "head" || kind === "face" || kind === "back" || kind === "design") && !val) return true; if (kind === "jacket" && !val) return true;
-    if ((pr.owned || []).includes(kind + "|" + val)) return true; const t = TRACK.find(r => r[1] === kind && r[2] === val); return !!t && BV(pr) >= t[0]; };
+    if ((pr.owned || []).includes(kind + "|" + val)) return true; return false; };
   const costOf = (kind, val) => (TRACK.find(r => r[1] === kind && r[2] === val) || [0])[0];
   const labelOf = (kind, val) => { const t = TRACK.find(r => r[1] === kind && r[2] === val); return t ? t[3] : "This"; };
-  const nextUnlock = pr => TRACK.find(r => r[0] > BV(pr) && !(pr.owned || []).includes(r[1] + "|" + r[2]));
-  const prevStep = pr => { let p = 0; for (const r of TRACK) if (r[0] <= BV(pr)) p = r[0]; return p; };
+  const nextUnlock = pr => TRACK.find(r => !(pr.owned || []).includes(r[1] + "|" + r[2]) && r[0] > BAL(pr)) || null;
+  const prevStep = pr => 0;
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
   /* ---------- storage: this device only, every access guarded ---------- */
@@ -4427,7 +4430,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       <div class="bl-players" id="blPls"></div><p class="bl-dim bl-small" style="margin-top:12px"><button class="bl-link" id="blAbout">How players work (privacy)</button></p></div>`;
     const box = $("blPls");
     S.profiles.forEach((p, i) => { const b = document.createElement("button"); b.className = "bl-pl"; b.appendChild(cv(p.look, "bl-av"));
-      b.insertAdjacentHTML("beforeend", `<span class="bl-nm">${esc(p.name)}</span><span class="bl-tag">${fmtB(BV(p))} BEATS</span>${p.own ? `<span class="bl-mine">MY PHONE</span>` : ""}`);
+      b.insertAdjacentHTML("beforeend", `<span class="bl-nm">${esc(p.name)}</span><span class="bl-tag">${fmtB(BAL(p))} BEATS</span>${p.own ? `<span class="bl-mine">MY PHONE</span>` : ""}`);
       b.onclick = () => { if (p.own){ setOpen(p.name); sync(); go("locker", {tab: "look"}); toast(`Welcome back, ${p.name}!`); } else go("pin", {idx: i}); }; box.appendChild(b); });
     const nb = document.createElement("button"); nb.className = "bl-pl bl-new"; nb.innerHTML = `<span class="bl-caps">+ NEW PLAYER</span><span class="bl-dim bl-small">first time here</span>`;
     nb.onclick = () => go("new", {step: 1, names: [], pick: null, look: {skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, head: "", face: "", back: "", jacket: false, bg: "bandroom"}});
@@ -4463,7 +4466,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
         <div class="bl-row" style="margin-top:14px"><button class="bl-go bl-caps" id="blDone">LET'S GO</button></div>
         <p class="bl-dim bl-small">You start with a student instrument. Finish Practice games to upgrade it.</p></div></div></div>`;
       BCSP.draw($("blCv").getContext("2d"), ctx.look, 0);
-      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", ctx.look.inst === k); b.appendChild(cv({...ctx.look, inst: k, tier: 0})); let lk = false; try { lk = k === "eguitar" && !unlocked(typeof pr !== "undefined" ? pr : (typeof prog === "function" ? prog() : {}), "inst", "eguitar"); } catch(_){ lk = k === "eguitar"; } b.append(lk ? n + " · 6,000 BEATS" : n); if (lk){ b.disabled = true; b.style.opacity = ".55"; b.title = "Earn 6,000 BEATS to unlock (playing only, never money)"; } b.onclick = () => { if (lk) return; ctx.look.inst = k; render(); }; $("blIns").appendChild(b); });
+      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", ctx.look.inst === k); b.appendChild(cv({...ctx.look, inst: k, tier: 0})); let lk = false; try { lk = k === "eguitar" && !unlocked(typeof pr !== "undefined" ? pr : (typeof prog === "function" ? prog() : {}), "inst", "eguitar"); } catch(_){ lk = k === "eguitar"; } b.append(lk ? n + " · buy in the Locker" : n); if (lk){ b.disabled = true; b.style.opacity = ".55"; b.title = "Buy it in the Locker with BEATS (earned by playing, never money)"; } b.onclick = () => { if (lk) return; ctx.look.inst = k; render(); }; $("blIns").appendChild(b); });
       swatches($("blSk"), BCSP.SKINS.map((c, i) => [i, c, "Skin tone " + (i + 1)]), ctx.look.skin, v => { ctx.look.skin = v; render(); });
       ["short","spiky","long","puffs","curly"].forEach(st => { const b = document.createElement("button"); b.textContent = st[0].toUpperCase() + st.slice(1); b.setAttribute("aria-pressed", ctx.look.hairStyle === st); if (ctx.look.hairStyle === st) b.className = "bl-go"; b.onclick = () => { ctx.look.hairStyle = st; render(); }; $("blHs").appendChild(b); });
       swatches($("blHc"), FREE.hair.map(h => [h, BCSP.HAIRS[h], h + " hair"]), ctx.look.hairCol, v => { ctx.look.hairCol = v; render(); });
@@ -4506,23 +4509,26 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     const pr = me(); if (!pr) return go("who");
     if (pr.day !== today()){ pr.day = today(); pr.today = 0; save(); }
     const look = {...pr.look, ...(ctx.preview || {})}, nx = nextUnlock(pr), pv = prevStep(pr);
-    const pct = nx ? Math.round((BV(pr) - pv) / (nx[0] - pv) * 100) : 100, left = nx ? Math.max(1, Math.ceil((nx[0] - BV(pr)) / 10)) : 0, tab = ctx.tab || "look";
+    const pct = nx ? Math.min(100, Math.round(BAL(pr) / nx[0] * 100)) : 100, left = nx ? Math.max(1, Math.ceil((nx[0] - BAL(pr)) / 10)) : 0, tab = ctx.tab || "look";
     app.innerHTML = `<div class="bl-locker">
       <div class="bl-card bl-me"><canvas class="bl-av" id="blCv" width="48" height="48" aria-label="Your player"></canvas>
         <div class="bl-plate">${esc(pr.name)}</div><div class="bl-dim bl-small">World board: ${esc(pr.world || pr.name)}</div>
         <div class="bl-chips"><span class="bl-chip rank">${esc(((window.BCRANK && BCRANK().name) || "Beginner").toUpperCase())}</span><span class="bl-chip gold">${esc(TIERS[look.tier || 0].toUpperCase())} &nbsp;${esc((INSTS.find(i => i[0] === look.inst) || INSTS[9])[1].toUpperCase())}</span>${ctx.preview ? '<span class="bl-chip prev">PREVIEW ONLY</span>' : ""}</div>
-        <div class="bl-pts b59tally"><span>${B59I.beat()}<b>${fmtB(BV(pr))}</b><small>BEATS</small></span><span>${B59I.star(1)}<b>${starN(pr)}</b><small>STARS</small></span><span>${B59I.crown(crownN(pr) > 0)}<b>${crownN(pr)}</b><small>CROWNS</small></span></div>
-        <div class="bl-bar" role="progressbar" aria-label="Progress to the next unlock" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
-        <p class="bl-dim bl-small">${nx ? `Next: <b>${esc(nx[3])}</b> at ${fmtB(nx[0])} BEATS, about ${left} more ${left === 1 ? "minute" : "minutes"} of good playing.` : "Everything unlocked. Legend."}</p>
-        <p class="bl-dim bl-small">Every Practice game earns BEATS: 10 a minute of real playing, more when you play well, bonuses for a new best, a new star and the Daily.</p>
+        <div class="bl-pts b59tally"><span>${B59I.beat()}<b>${fmtB(BAL(pr))}</b><small>BEATS</small></span><span>${B59I.star(1)}<b>${starN(pr)}</b><small>STARS</small></span><span>${B59I.crown(crownN(pr) > 0)}<b>${crownN(pr)}</b><small>CROWNS</small></span></div>
+        <div class="bl-bar" role="progressbar" aria-label="BEATS saved toward the next item" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+        <p class="bl-dim bl-small">${nx ? `Save up: <b>${esc(nx[3])}</b> costs ${fmtB(nx[0])} BEATS, about ${left} more ${left === 1 ? "minute" : "minutes"} of good playing. Tap any item to buy it.` : "Tap any item to buy it with your BEATS."}</p>
+        <p class="bl-dim bl-small">Spend BEATS on new gear. Every Practice game earns them: 10 a minute of real playing, more when you play well, bonuses for a new best, a new star and the Daily.</p>
         <div class="bl-row" style="margin-top:8px"><button class="bl-go bl-caps" id="blPlay">PLAY</button><button class="bl-ghost" id="blOut">Switch player</button></div>
       </div>
-      <div class="bl-card"><div class="bl-tabs" role="tablist">${[["look","LOOK"],["inst","INSTRUMENT"],["gear","GEAR"],["stage","STAGE"],["badges","BADGES"],["path","UNLOCKS"],["me","ME"]].map(([k, n]) => `<button role="tab" aria-selected="${tab === k}" data-t="${k}">${n}</button>`).join("")}</div><div id="blPane"></div></div></div>`;
+      <div class="bl-card"><div class="bl-tabs" role="tablist">${[["look","LOOK"],["inst","INSTRUMENT"],["gear","GEAR"],["stage","STAGE"],["badges","BADGES"],["me","ME"]].map(([k, n]) => `<button role="tab" aria-selected="${tab === k}" data-t="${k}">${n}</button>`).join("")}</div><div id="blPane"></div></div></div>`;
     BCSP.draw($("blCv").getContext("2d"), look, TICK);
     app.querySelectorAll(".bl-tabs button").forEach(b => b.onclick = () => { ctx.tab = b.dataset.t; ctx.preview = null; render(); });
     $("blOut").onclick = () => { setOpen(null); sync(); go("who"); }; $("blPlay").onclick = close;
     const pane = $("blPane"), set = (k, v) => { pr.look[k] = v; ctx.preview = null; save(); sync(); render(); };
-    const tryLocked = (k, v, kind, val) => { ctx.preview = {[k]: v}; render(); toast(`${labelOf(kind, val)} unlocks when you reach ${fmtB(costOf(kind, val))} BEATS. BEATS never go down: just keep playing.`); };
+    const tryLocked = (k, v, kind, val) => { const id = kind + "|" + val, price = costOf(kind, val), have = BAL(pr);
+      if (ctx.arm === id && have >= price){ pr.spent = (pr.spent || 0) + price; pr.owned = (pr.owned || []); if (!pr.owned.includes(id)) pr.owned.push(id); ctx.arm = null; set(k, v); toast(`BOUGHT: ${labelOf(kind, val)}. ${fmtB(BAL(pr))} BEATS left.`); return; }
+      ctx.arm = id; ctx.preview = {[k]: v}; render();
+      toast(have >= price ? `${labelOf(kind, val)}: ${fmtB(price)} BEATS. You have ${fmtB(have)}. Tap it again to buy.` : `${labelOf(kind, val)}: ${fmtB(price)} BEATS. You have ${fmtB(have)}: ${fmtB(price - have)} more to go. Keep playing!`); };
     if (tab === "look"){
       pane.innerHTML = `<h3>Skin tone</h3><p class="bl-dim bl-small">Every skin tone is free, always.</p><div class="bl-row" id="blSk"></div><h3 class="bl-sec">Hair style</h3><div class="bl-row" id="blHs"></div><h3 class="bl-sec">Hair color</h3><div class="bl-row" id="blHc"></div><h3 class="bl-sec">Shirt</h3><div class="bl-row" id="blTp"></div><h3 class="bl-sec">Shirt design</h3><div class="bl-grid bl-ds" id="blDs"></div>`;
       swatches($("blSk"), BCSP.SKINS.map((c, i) => [i, c, "Skin tone " + (i + 1)]), pr.look.skin, v => set("skin", v));
@@ -4531,26 +4537,26 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       swatches($("blTp"), Object.entries(BCSP.TOPS).map(([k, c]) => [k, c, k + " shirt"]), pr.look.top, (v, lk) => lk ? tryLocked("top", v, "top", v) : set("top", v), v => unlocked(pr, "top", v) ? "" : "locked");
       [["", "Plain"], ["stripes", "Stripes"], ["star", "Star"], ["note", "Note"], ["bolt", "Lightning"], ["check", "Checker"], ["chevron", "Chevron"], ["glitch", "Glitch"]].forEach(([v, n]) => { const ok = unlocked(pr, "design", v), b = document.createElement("button");
         b.className = "bl-it bl-dsi" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", (pr.look.design || "") === v); const c = document.createElement("canvas"); c.width = 24; c.height = 20; try { BCSP.shirt(c.getContext("2d"), pr.look.top, v); } catch(_){}
-        b.appendChild(c); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">AT ${fmtB(costOf("design", v))}</span>`); b.onclick = () => ok ? set("design", v) : tryLocked("design", v, "design", v); $("blDs").appendChild(b); }); }   /* d56 B3 */
+        b.appendChild(c); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${B59I.beat()}${fmtB(costOf("design", v))}</span>`); b.onclick = () => ok ? set("design", v) : tryLocked("design", v, "design", v); $("blDs").appendChild(b); }); }   /* d56 B3 */
     if (tab === "inst"){ const kind = instKind(pr.look.inst);
       pane.innerHTML = `<h3>Your instrument</h3><p class="bl-dim bl-small">Switch any time. Upgrades count for every instrument.</p><div class="bl-grid" id="blIns"></div><h3 class="bl-sec">Upgrades</h3><div class="bl-tiers" id="blTr"></div>`;
       if (false) [["side", "Side view"], ["3d", "3D"]].forEach(([s, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", BCSP.instStyle() === s);
         b.appendChild(cv({...pr.look, inst: "trumpet", instStyle: s, bg: "practice", head: "", face: "", back: ""})); b.append(n); b.onclick = () => { BCSP.setInstStyle(s); render(); try { sync(); } catch(_){} }; $("blSty").appendChild(b); });   /* run R p_shirts */
-      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", pr.look.inst === k); const okI = unlocked(pr, "inst", k); if (!okI) b.className += " locked"; b.appendChild(cv({...pr.look, inst: k, bg: "practice", head: "", face: "", back: ""})); b.append(n); if (!okI) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">AT ${fmtB(costOf("inst", k))}</span>`); b.onclick = () => okI ? set("inst", k) : tryLocked("inst", k, "inst", k); $("blIns").appendChild(b); });
+      INSTS.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", pr.look.inst === k); const okI = unlocked(pr, "inst", k); if (!okI) b.className += " locked"; b.appendChild(cv({...pr.look, inst: k, bg: "practice", head: "", face: "", back: ""})); b.append(n); if (!okI) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${B59I.beat()}${fmtB(costOf("inst", k))}</span>`); b.onclick = () => okI ? set("inst", k) : tryLocked("inst", k, "inst", k); $("blIns").appendChild(b); });
       TIERS.forEach((tn, t) => { const ok = unlocked(pr, "tier", t); const d = document.createElement("button"); d.className = "bl-tier" + (pr.look.tier === t ? " on" : ""); d.appendChild(cv({...pr.look, tier: t}));
         d.insertAdjacentHTML("beforeend", `<span class="t">${tn.toUpperCase()}</span><span class="s">${esc(TIER_NOTE[kind][t])}</span><span class="s ${ok ? "ok" : "no"}">${ok ? (pr.look.tier === t ? "Using" : "Unlocked") : fmtB(costOf("tier", t)) + " BEATS"}</span>`);
         d.onclick = () => ok ? set("tier", t) : tryLocked("tier", t, "tier", t); $("blTr").appendChild(d); }); }
     if (tab === "gear"){
       pane.innerHTML = `<h3>Head</h3><div class="bl-grid" id="blHd"></div><h3 class="bl-sec">Face</h3><div class="bl-grid" id="blFc"></div><h3 class="bl-sec">Back</h3><div class="bl-grid" id="blBk"></div><h3 class="bl-sec">Uniform</h3><div class="bl-grid" id="blJk"></div>`;
       const tile = (box, k, kind, v, name) => { const ok = unlocked(pr, kind, v); const b = document.createElement("button"); b.className = "bl-it" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", pr.look[k] === v);
-        b.appendChild(cv({...pr.look, [k]: v})); b.append(name); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">AT ${fmtB(costOf(kind, v))}</span>`); b.onclick = () => ok ? set(k, v) : tryLocked(k, v, kind, v); box.appendChild(b); };
+        b.appendChild(cv({...pr.look, [k]: v})); b.append(name); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${B59I.beat()}${fmtB(costOf(kind, v))}</span>`); b.onclick = () => ok ? set(k, v) : tryLocked(k, v, kind, v); box.appendChild(b); };
       [["","None"],["headphones","Headphones"],["beanie","Beanie"],["bow","Bow"],["shako","Shako + plume"]].forEach(([v, n]) => tile($("blHd"), "head", "head", v, n));
       [["","None"],["shades","Shades"]].forEach(([v, n]) => tile($("blFc"), "face", "face", v, n));
       [["","None"],["cape","Cape"]].forEach(([v, n]) => tile($("blBk"), "back", "back", v, n));
       [[false,"Shirt"],[true,"Band jacket"]].forEach(([v, n]) => tile($("blJk"), "jacket", "jacket", v, n)); }
     if (tab === "stage"){ pane.innerHTML = `<h3>Background</h3><div class="bl-grid" id="blBg"></div>`;
       [["bandroom","Band room"],["practice","Practice room"],["stage","Stage"],["stadium","Stadium"],["arcade","Arcade"]].forEach(([v, n]) => { const ok = unlocked(pr, "bg", v); const b = document.createElement("button"); b.className = "bl-it" + (ok ? "" : " locked"); b.setAttribute("aria-pressed", pr.look.bg === v);
-        b.appendChild(cv({...pr.look, bg: v})); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">AT ${fmtB(costOf("bg", v))}</span>`); b.onclick = () => ok ? set("bg", v) : tryLocked("bg", v, "bg", v); $("blBg").appendChild(b); }); }
+        b.appendChild(cv({...pr.look, bg: v})); b.append(n); if (!ok) b.insertAdjacentHTML("beforeend", `<span class="bl-lkt">${B59I.beat()}${fmtB(costOf("bg", v))}</span>`); b.onclick = () => ok ? set("bg", v) : tryLocked("bg", v, "bg", v); $("blBg").appendChild(b); }); }
     if (tab === "badges"){ pane.innerHTML = `<h3>Badges</h3><p class="bl-dim bl-small">Badges come from what you play, not from BEATS.</p><div class="bl-badges" id="blBd"></div>`;
       BADGES.forEach(([k, n, how, test]) => { const has = test(pr); const d = document.createElement("div"); d.className = "bl-bd" + (has ? "" : " no"); const c = document.createElement("canvas"); c.width = 12; c.height = 12; try { BCSP.BADGE[k](c.getContext("2d")); } catch(_){} d.appendChild(c);
         d.insertAdjacentHTML("beforeend", `<div><b>${esc(n)}</b><span class="bl-dim bl-small">${esc(how)}${has ? "" : " (not yet)"}</span></div>`); $("blBd").appendChild(d); }); }
@@ -4585,8 +4591,8 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     } catch(_){}
     card(); setupNote(); }
   function card(){ const box = $("bcpCard"); if (!box) return; const pr = me();
-    if (pr){ if (pr.day !== today()){ pr.day = today(); pr.today = 0; save(); } const nx = nextUnlock(pr), pv = prevStep(pr), pct = nx ? Math.round((BV(pr) - pv) / (nx[0] - pv) * 100) : 100;
-      box.innerHTML = `<button class="bcp-in" id="bcpOpen" aria-label="Open your player locker"><img class="bcp-av" alt="" src="${avURL(pr.look)}"><span class="bcp-t"><b>${esc(pr.name)}</b><span class="bcp-bar"><i style="width:${pct}%"></i></span><small class="b59ct">${B59I.beat()}${fmtB(BV(pr))}<i class="gap"></i>${B59I.star(1)}${starN(pr)}<i class="gap"></i>${B59I.crown(crownN(pr) > 0)}${crownN(pr)}<span>${nx ? ` · next: ${esc(nx[3])}` : " · all unlocked"}</span></small></span><span class="bcp-k">LOCKER</span></button>`;
+    if (pr){ if (pr.day !== today()){ pr.day = today(); pr.today = 0; save(); } const nx = nextUnlock(pr), pv = prevStep(pr), pct = nx ? Math.min(100, Math.round(BAL(pr) / nx[0] * 100)) : 100;
+      box.innerHTML = `<button class="bcp-in" id="bcpOpen" aria-label="Open your player locker"><img class="bcp-av" alt="" src="${avURL(pr.look)}"><span class="bcp-t"><b>${esc(pr.name)}</b><span class="bcp-bar"><i style="width:${pct}%"></i></span><small class="b59ct">${B59I.beat()}${fmtB(BAL(pr))}<i class="gap"></i>${B59I.star(1)}${starN(pr)}<i class="gap"></i>${B59I.crown(crownN(pr) > 0)}${crownN(pr)}<span>${nx ? ` · save for: ${esc(nx[3])}` : ""}</span></small></span><span class="bcp-k">LOCKER</span></button>`;
     } else if (S.profiles.length){
       box.innerHTML = `<button class="bcp-in" id="bcpOpen"><span class="bcp-avs">${S.profiles.slice(0, 3).map(p => `<img class="bcp-av" alt="" src="${avURL(p.look)}">`).join("")}</span><span class="bcp-t"><b>Who's playing?</b><small>${S.profiles.some(p => p.own) ? "Tap your player (your own phone: no PIN)" : "Tap your player and type your PIN"}</small></span><span class="bcp-k">PLAYERS</span></button>`;
     } else {
@@ -4601,7 +4607,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
      o = {game, diff, score, acc (0-1 or null), daily, lv (SUBS index played), secs (active playing seconds)} */
   const STAR_NAME = {1: "CLEAR", 2: "NO HELP CLEAR", 4: "MEMORY CLEAR", 8: "CROWN"};
   /* d59f (run X, director 8 Dec "introduce the beats thing more carefully"): the FIRST time a player earns BEATS, one short card explains them; never again */
-  function beatsIntro(){ try { if (localStorage.getItem("bcBeatsIntro")) return; localStorage.setItem("bcBeatsIntro", "1"); setTimeout(() => { if (typeof flashWarn === "function") flashWarn("YOU EARNED BEATS", "BEATS add up every time you play, more when you play well. They unlock new gear for your player.", 7000); const w = $("pwarn"); if (w){ w.classList.add("bxIntro"); setTimeout(() => w.classList.remove("bxIntro"), 7100); } }, 1400); } catch(_){} }
+  function beatsIntro(){ try { if (localStorage.getItem("bcBeatsIntro")) return; localStorage.setItem("bcBeatsIntro", "1"); setTimeout(() => { if (typeof flashWarn === "function") flashWarn("YOU EARNED BEATS", "BEATS add up every time you play, more when you play well. Spend them on new gear in the Locker.", 7000); const w = $("pwarn"); if (w){ w.classList.add("bxIntro"); setTimeout(() => w.classList.remove("bxIntro"), 7100); } }, 1400); } catch(_){} }
   function award(o){ const out = $("endPl"); if (out) out.hidden = true; if (!o) return "";
     setTimeout(() => { try { const t = $("endPl"); if (t && !t.hidden && /BEATS/.test(t.textContent)) beatsIntro(); } catch(_){} }, 50);
     const pr = me(), T = pr || guest(); if (pr) BV(pr); T.stars = T.stars || {}; T.pb = T.pb || {}; T.pbd = T.pbd || {};
@@ -4630,9 +4636,9 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       const d = PTS[o.diff] ? o.diff : "normal", cleared = acc == null ? true : acc >= .6;
       pr.sessions++; if (o.daily) pr.dailies++; if (cleared && !o.daily && !pr.clears.includes(d)) pr.clears.push(d);
       pr.beats += earned; pr.pts = (pr.pts || 0) + Math.round(earned / 5); pr.today++;   /* pts kept so the live page still reads this save */
-      gotU = TRACK.filter(r => r[0] > before && r[0] <= pr.beats && !(pr.owned || []).includes(r[1] + "|" + r[2])).map(r => r[3]); nb = BADGES.filter(b => b[3](pr)).length - bb; save();
+      gotU = []; nb = BADGES.filter(b => b[3](pr)).length - bb; save();
       const nx = nextUnlock(pr);
-      line = `${pr.name}: +${earned} BEATS` + (bits.length ? ` (${bits.join(", ")})` : "") + "." + (gotU.length ? ` UNLOCKED: ${gotU.join(", ")}!` : (nx ? ` Next: ${nx[3]} at ${fmtB(nx[0])}.` : "")) + (nb ? " New badge!" : ""); tail = (gotU.length ? `UNLOCKED: ${gotU.join(", ")}!` : (nx ? `Next: ${nx[3]} at ${fmtB(nx[0])} BEATS` : "")) + (nb ? " · New badge!" : "");
+      line = `${pr.name}: +${earned} BEATS` + (bits.length ? ` (${bits.join(", ")})` : "") + "." + (gotU.length ? ` UNLOCKED: ${gotU.join(", ")}!` : ` ${fmtB(BAL(pr))} BEATS to spend in the Locker.`) + (nb ? " New badge!" : ""); tail = (gotU.length ? `UNLOCKED: ${gotU.join(", ")}!` : `${fmtB(BAL(pr))} BEATS to spend in the Locker`) + (nb ? " · New badge!" : "");
     } else { T.beats += earned; gsave(T); line = `+${earned} BEATS` + (bits.length ? ` (${bits.join(", ")})` : "") + `. ${fmtB(T.beats)} waiting: make your player to keep them.`; tail = `${fmtB(T.beats)} BEATS waiting: make your player to keep them.`; }
     if (out){ const sv = L >= 0 ? (T.stars[L] || 0) : 0, stars = [1, 2, 4].map(b => B59I.star(sv & b)).join("") + (sv & 8 ? B59I.crown() + '<small class="ex">EXPERT</small>' : "");
       out.innerHTML = `<div class="b59e"><div class="b59eh"><img class="bcp-av sm" alt="" src="${avURL(pr ? pr.look : {skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, bg: "bandroom"})}"><b class="b59b">${B59I.beat()}+${earned} BEATS</b></div>`
