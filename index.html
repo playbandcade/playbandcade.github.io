@@ -34,7 +34,7 @@ a.card:hover,a.card:focus-visible{border-color:var(--gd);outline:none}a.card:act
 .card.pk{border-color:var(--pk)}.card.pk .dev{color:var(--pk)}
 .card.cy{border-color:var(--cy)}.card.cy .dev{color:var(--cy)}
 .card.gd{border-color:var(--gd)}.card.gd .dev{color:var(--gd)}
-.card .who.lt{color:var(--cy);margin-top:-4px}
+.card .who.lt{color:var(--cy)}
 body.laptop #cLive{align-content:center}
 body.phone #cLive{padding:16px 18px}body.phone #cLive .nm{font-size:30px}
 .card.big{padding:22px 22px 20px}
@@ -47,7 +47,15 @@ body.phone #cLive{padding:16px 18px}body.phone #cLive .nm{font-size:30px}
 .links a{color:var(--gd)}
 .sw{font-size:14px;color:var(--mu);text-align:center}.sw button{font:inherit;color:var(--gd);background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px}
 footer{font-size:14px;color:var(--mu);text-align:center;display:grid;gap:6px}footer a{color:var(--gd)}
-/* PHONE layout: Practice + Daily first, Live last */
+/* PHONE layout: Practice + Daily first, Live last; fits one screen */
+body.phone main{padding:10px 12px 12px;gap:10px;min-height:100dvh;align-content:start}
+body.phone .hero h1{font-size:22px;margin:2px 0 2px}body.phone .hero p{font-size:14px}body.phone .press{display:none}
+body.phone .order{gap:8px!important}body.phone a.card{padding:11px 14px 10px;gap:3px;border-radius:14px}
+body.phone .card .nm{font-size:28px}body.phone .card .tx{font-size:13.5px;line-height:1.3}body.phone .card .who{font-size:9px}
+body.phone .dev{font-size:9px}body.phone .dev svg{width:24px;height:24px}
+body.phone #cLive .nm{font-size:24px}body.phone #cLive .tx{display:none}
+body.phone .links{font-size:13px;gap:4px 14px}body.phone .sw{font-size:12px}body.phone .sw button{padding:2px 4px}
+body.phone footer{font-size:12px}body.phone .logo{font-size:22px}body.phone .snd{min-height:34px;padding:7px 9px}
 body.phone .lap-only{display:none}
 body.phone .order{display:grid;gap:14px}
 body.phone #cLive{order:3}body.phone #cPrac{order:1}body.phone #cDaily{order:2}
@@ -62,10 +70,24 @@ body.laptop .order{display:grid;gap:14px}
 body.laptop #cLive{order:-1}
 @media (min-width:860px){body.laptop #cLive{grid-column:1}body.laptop #cPrac,body.laptop #cDaily{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.press{animation:none}}
+#boot{position:fixed;inset:0;z-index:10;background:#05060F;display:grid;place-items:center;text-align:center;padding:24px}
+#boot .in{display:grid;gap:22px;justify-items:center}
+#boot .lg{font:clamp(30px,9vw,64px)/1 PS2,monospace;color:var(--cr);text-shadow:4px 4px 0 #000}#boot .lg i{color:var(--gd);font-style:normal}
+#boot button.st{font:16px PS2,monospace;letter-spacing:.14em;color:#10122A;background:var(--gd);border:0;border-radius:12px;padding:18px 26px;box-shadow:0 6px 0 #8a6400;cursor:pointer;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 6px 0 #8a6400,0 0 0 8px rgba(255,196,46,.25)}}
+#boot button.st:active{transform:translateY(3px);box-shadow:0 3px 0 #8a6400}
+#boot label{font:11px PS2,monospace;letter-spacing:.12em;color:var(--cr);display:flex;gap:10px;align-items:center;cursor:pointer}
+#boot input{width:22px;height:22px;accent-color:#FFC42E}
+#boot small{font-size:14px;color:var(--mu)}
+#boot.on{animation:crt .75s steps(12) forwards}
+@keyframes crt{0%{clip-path:inset(49.5% 0 49.5% 0);background:#FFF6E4}30%{clip-path:inset(49.5% 0 49.5% 0);background:#FFF6E4}60%{clip-path:inset(0 0 0 0);background:#5BD0E6}100%{clip-path:inset(0 0 0 0);opacity:0}}
+#boot.on .in{opacity:0}
+main.pre{visibility:hidden}
 </style></head><body class="laptop">
+<div id="boot" role="dialog" aria-label="Start Bandcade"><div class="in"><div class="lg">BAND<i>CADE</i></div><button class="st" id="bootGo" type="button">PRESS START</button><label><input type="checkbox" id="bootSnd" checked> SOUND ON</label><small>Rhythm and ear games for band. Free, no logins.</small></div></div>
 <div id="stars"></div>
 <div id="bg" aria-hidden="true"><svg viewBox="0 0 364 60" preserveAspectRatio="xMidYMax meet" shape-rendering="crispEdges"><g transform="translate(4 14)"><path fill="#2A2E63" d="M2 0h22v6h-1v14h3v4h-3v22H2V24h-1v-4h1z"/><rect x="3" y="1" width="20" height="4" fill="#E86AA6" opacity=".9"/><rect x="5" y="8" width="16" height="11" fill="#0B0D20"/><rect x="6" y="9" width="14" height="9" fill="#E86AA6" opacity=".35"/><rect x="1" y="20" width="24" height="3" fill="#3A3F75"/><rect x="6" y="21" width="2" height="1" fill="#E86AA6"/><rect x="15" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="18" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="10" y="30" width="6" height="4" fill="#1B1E3D"/><rect x="12" y="31" width="2" height="2" fill="#E86AA6" opacity=".7"/></g><g transform="translate(40 14)"><path fill="#2A2E63" d="M2 0h22v6h-1v14h3v4h-3v22H2V24h-1v-4h1z"/><rect x="3" y="1" width="20" height="4" fill="#5BD0E6" opacity=".9"/><rect x="5" y="8" width="16" height="11" fill="#0B0D20"/><rect x="6" y="9" width="14" height="9" fill="#5BD0E6" opacity=".35"/><rect x="1" y="20" width="24" height="3" fill="#3A3F75"/><rect x="6" y="21" width="2" height="1" fill="#5BD0E6"/><rect x="15" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="18" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="10" y="30" width="6" height="4" fill="#1B1E3D"/><rect x="12" y="31" width="2" height="2" fill="#5BD0E6" opacity=".7"/></g><g transform="translate(76 14)"><path fill="#2A2E63" d="M2 0h22v6h-1v14h3v4h-3v22H2V24h-1v-4h1z"/><rect x="3" y="1" width="20" height="4" fill="#FFC42E" opacity=".9"/><rect x="5" y="8" width="16" height="11" fill="#0B0D20"/><rect x="6" y="9" width="14" height="9" fill="#FFC42E" opacity=".35"/><rect x="1" y="20" width="24" height="3" fill="#3A3F75"/><rect x="6" y="21" width="2" height="1" fill="#FFC42E"/><rect x="15" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="18" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="10" y="30" width="6" height="4" fill="#1B1E3D"/><rect x="12" y="31" width="2" height="2" fill="#FFC42E" opacity=".7"/></g><g transform="translate(112 14)"><path fill="#2A2E63" d="M2 0h22v6h-1v14h3v4h-3v22H2V24h-1v-4h1z"/><rect x="3" y="1" width="20" height="4" fill="#7BE38C" opacity=".9"/><rect x="5" y="8" width="16" height="11" fill="#0B0D20"/><rect x="6" y="9" width="14" height="9" fill="#7BE38C" opacity=".35"/><rect x="1" y="20" width="24" height="3" fill="#3A3F75"/><rect x="6" y="21" width="2" height="1" fill="#7BE38C"/><rect x="15" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="18" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="10" y="30" width="6" height="4" fill="#1B1E3D"/><rect x="12" y="31" width="2" height="2" fill="#7BE38C" opacity=".7"/></g><g transform="translate(148 14)"><path fill="#2A2E63" d="M2 0h22v6h-1v14h3v4h-3v22H2V24h-1v-4h1z"/><rect x="3" y="1" width="20" height="4" fill="#B58CFF" opacity=".9"/><rect x="5" y="8" width="16" height="11" fill="#0B0D20"/><rect x="6" y="9" width="14" height="9" fill="#B58CFF" opacity=".35"/><rect x="1" y="20" width="24" height="3" fill="#3A3F75"/><rect x="6" y="21" width="2" height="1" fill="#B58CFF"/><rect x="15" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="18" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="10" y="30" width="6" height="4" fill="#1B1E3D"/><rect x="12" y="31" width="2" height="2" fill="#B58CFF" opacity=".7"/></g><g transform="translate(184 14)"><path fill="#2A2E63" d="M2 0h22v6h-1v14h3v4h-3v22H2V24h-1v-4h1z"/><rect x="3" y="1" width="20" height="4" fill="#E86AA6" opacity=".9"/><rect x="5" y="8" width="16" height="11" fill="#0B0D20"/><rect x="6" y="9" width="14" height="9" fill="#E86AA6" opacity=".35"/><rect x="1" y="20" width="24" height="3" fill="#3A3F75"/><rect x="6" y="21" width="2" height="1" fill="#E86AA6"/><rect x="15" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="18" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="10" y="30" width="6" height="4" fill="#1B1E3D"/><rect x="12" y="31" width="2" height="2" fill="#E86AA6" opacity=".7"/></g><g transform="translate(220 14)"><path fill="#2A2E63" d="M2 0h22v6h-1v14h3v4h-3v22H2V24h-1v-4h1z"/><rect x="3" y="1" width="20" height="4" fill="#5BD0E6" opacity=".9"/><rect x="5" y="8" width="16" height="11" fill="#0B0D20"/><rect x="6" y="9" width="14" height="9" fill="#5BD0E6" opacity=".35"/><rect x="1" y="20" width="24" height="3" fill="#3A3F75"/><rect x="6" y="21" width="2" height="1" fill="#5BD0E6"/><rect x="15" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="18" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="10" y="30" width="6" height="4" fill="#1B1E3D"/><rect x="12" y="31" width="2" height="2" fill="#5BD0E6" opacity=".7"/></g><g transform="translate(256 14)"><path fill="#2A2E63" d="M2 0h22v6h-1v14h3v4h-3v22H2V24h-1v-4h1z"/><rect x="3" y="1" width="20" height="4" fill="#FFC42E" opacity=".9"/><rect x="5" y="8" width="16" height="11" fill="#0B0D20"/><rect x="6" y="9" width="14" height="9" fill="#FFC42E" opacity=".35"/><rect x="1" y="20" width="24" height="3" fill="#3A3F75"/><rect x="6" y="21" width="2" height="1" fill="#FFC42E"/><rect x="15" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="18" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="10" y="30" width="6" height="4" fill="#1B1E3D"/><rect x="12" y="31" width="2" height="2" fill="#FFC42E" opacity=".7"/></g><g transform="translate(292 14)"><path fill="#2A2E63" d="M2 0h22v6h-1v14h3v4h-3v22H2V24h-1v-4h1z"/><rect x="3" y="1" width="20" height="4" fill="#7BE38C" opacity=".9"/><rect x="5" y="8" width="16" height="11" fill="#0B0D20"/><rect x="6" y="9" width="14" height="9" fill="#7BE38C" opacity=".35"/><rect x="1" y="20" width="24" height="3" fill="#3A3F75"/><rect x="6" y="21" width="2" height="1" fill="#7BE38C"/><rect x="15" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="18" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="10" y="30" width="6" height="4" fill="#1B1E3D"/><rect x="12" y="31" width="2" height="2" fill="#7BE38C" opacity=".7"/></g><g transform="translate(328 14)"><path fill="#2A2E63" d="M2 0h22v6h-1v14h3v4h-3v22H2V24h-1v-4h1z"/><rect x="3" y="1" width="20" height="4" fill="#B58CFF" opacity=".9"/><rect x="5" y="8" width="16" height="11" fill="#0B0D20"/><rect x="6" y="9" width="14" height="9" fill="#B58CFF" opacity=".35"/><rect x="1" y="20" width="24" height="3" fill="#3A3F75"/><rect x="6" y="21" width="2" height="1" fill="#B58CFF"/><rect x="15" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="18" y="21" width="2" height="1" fill="#FFF6E4"/><rect x="10" y="30" width="6" height="4" fill="#1B1E3D"/><rect x="12" y="31" width="2" height="2" fill="#B58CFF" opacity=".7"/></g><rect y="59" width="364" height="1" fill="#3A3F75"/></svg></div>
-<main>
+<main class="pre">
  <div class="top"><div class="logo" aria-label="Bandcade">BAND<i>CADE</i></div>
   <button class="snd" id="snd" aria-pressed="false" aria-label="Music on or off"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor"><path d="M0 3h2V2h1V1h1v6H3V6H2V5H0z"/><path id="sndw" d="M5 3h1v2H5zM6 2h1v1H6zM6 5h1v1H6z"/></svg><span id="sndt">MUSIC</span></button></div>
  <div class="hero"><h1>Rhythm and ear games for band.</h1><p>Free. No logins. Made by a band director.</p><div class="press" aria-hidden="true">PICK YOUR SCREEN</div></div>
@@ -116,6 +138,14 @@ body.laptop #cLive{order:-1}
  sb.onclick=function(){on=!on;sb.setAttribute("aria-pressed",on);
   if(on){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();tm=setInterval(tick,150)}catch(_){on=false;sb.setAttribute("aria-pressed",false)}}
   else{clearInterval(tm)}};
+ function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();var t=ac.currentTime+.05;
+  [[0,0],[4,.09],[7,.18],[12,.27]].forEach(function(p){blip(t+p[1],hz(p[0]),.16,.06,"square")});blip(t+.36,hz(19),.5,.06,"square");blip(t+.36,hz(-12),.6,.09,"triangle");}catch(_){}}
+ var bt=document.getElementById("boot"),bs=document.getElementById("bootSnd"),mn=document.querySelector("main");
+ try{if(localStorage.getItem("bc-home-snd")==="0")bs.checked=false}catch(_){}
+ document.getElementById("bootGo").onclick=function(){var snd=bs.checked;try{localStorage.setItem("bc-home-snd",snd?"1":"0")}catch(_){}
+  if(snd)chime();bt.classList.add("on");mn.classList.remove("pre");
+  setTimeout(function(){bt.remove();if(snd&&!on){sb.onclick()}},snd?800:750)};
+ document.getElementById("bootGo").focus();
  document.addEventListener("visibilitychange",function(){if(document.hidden&&on){on=false;clearInterval(tm);sb.setAttribute("aria-pressed",false)}});
 })();
 </script>
