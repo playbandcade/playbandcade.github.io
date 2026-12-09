@@ -3479,7 +3479,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9d", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "d9e", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -7154,15 +7154,15 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
    Shown ONCE, on a game's first PLAY on this device (P.tut[key]); "I KNOW THIS: SKIP" visible from the first second; no score, stars or BEATS.
    Players who already have a score in that game never see it. Beta preview: ?tut=1 shows it on the first PLAY of each game after every page load.
    SPEED RUN (speed): bar 1 = 4 quarters at 72 (pass 3 of 4 in time); bar 2 = q q half (2 of 3 in time + half held 75%). Ghost finger on try 1.
-   HEAR IT (copy + right): one written line, 2 players, one adds an obvious extra note (bar 1) / cuts the long note in two (bar 2). Pick right once per bar.
-   COUNT IT (count): watch q q h with the beat buttons lit in order, then name the beat 3 glowing notes start on. */
+   SOUND CHECK (copy + right): one written line, 2 players, one adds an obvious extra note (bar 1) / cuts the long note in two (bar 2). Pick right once per bar.
+   BEAT SLEUTH (count): watch q q h with the beat buttons lit in order, then name the beat 3 glowing notes start on. */
 (function(){
   if (typeof startGame !== "function" || typeof ac !== "function") return;
   const D = document, $0 = id => D.getElementById(id);
   const FORCE = /\/beta\//.test(location.pathname) && /[?&]tut=1\b/.test(location.search);
   const KEY = {speed:"speed", copy:"hear", right:"hear", count:"count"};
   const PLAYED = {speed:["speed"], hear:["copy", "right"], count:["count"]};
-  const TITLE = {speed:"SPEED RUN", hear:"HEAR IT", count:"COUNT IT"};
+  const TITLE = {speed:"SPEED RUN", hear:"SOUND CHECK", count:"BEAT SLEUTH"};   /* approved names 8 Dec (ONE_LOOK_DECISIONS) */
   const END = {speed:"Tap when a note starts. Hold the long notes.<br>Next: a new line each round, a bit faster.",
     hear:"Read the line first. Then listen for the player who changes it.<br>Next: 8 rounds.",
     count:"Every note starts on a count. Find it.<br>Next: 10 rounds. Faster answers = more points."};
@@ -7328,7 +7328,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
       else { $0("l0padt").textContent = "TAP TO TRY AGAIN"; failed(R.res.indexOf("short") >= 0 ? "HOLD THE LONG NOTE FOR 2 BEATS" : `${hits} OF ${n} IN TIME. TRY AGAIN`); } }
     return {steps, draw, down, up, pad:true}; })();
 
-  /* ===================== HEAR IT ===================== */
+  /* ===================== SOUND CHECK ===================== */
   const HI = (() => { const Q = 60 / 96, SPAN = 4 * Q;
     /* each player = list of [beat, length in beats]; the wrong one is obvious on purpose */
     const steps = [
@@ -7355,7 +7355,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
       else { b.classList.add("bad"); failed(st.hint); $0("l0next").hidden = false; $0("l0next").className = "l0btn"; $0("l0next").textContent = "LISTEN AGAIN"; $0("l0next").onclick = playBoth; } }
     return {steps, draw, pad:false}; })();
 
-  /* ===================== COUNT IT ===================== */
+  /* ===================== BEAT SLEUTH ===================== */
   const CI = (() => { const Q = 60 / 72, SPAN = 4 * Q;
     const NOTES = [{b:0},{b:1},{b:2,h:2}], CNT = ["1","2","3","(4)"];
     const steps = [{notes:NOTES, counts:CNT, say:"Every note starts on a count. Watch and count along."},
