@@ -2828,10 +2828,11 @@ function srJudge(){
   if (G.kind === "daily"){ const D = dailyState(), first = !D.tries; D.tries++; psave(); G.tries++;
     const T = dailyTempoX(G.bpm), sc = Math.round(1000 * G.acc * G.acc * T * (first ? 1.2 : 1));
     if (sc >= G.best){ G.best = sc; G.bestFirst = first; G.bestBits = {acc: G.acc, T, first}; G.bestRes = (res || []).map(r => r.st); } G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
-    say(`${first ? "FIRST TRY! " : ""}${sc} POINTS`, `Accuracy ${Math.round(G.acc * 100)}% × tempo bonus ×${T.toFixed(2)}${first ? " × first try ×1.2" : ""}. ${fbTxt} Your BEST counts (${G.best}).`);
-    controls(`<button class="btn good" id="dsub">✓ Submit my best: ${G.best}${G.bestFirst ? " · FIRST TRY" : ""}</button><button class="btn alt" id="nx">↻ Try again</button><button class="btn alt sm" id="dhow">(i) How scoring works</button>`);
+    say(`${first ? "FIRST TRY! " : ""}${sc} POINTS`, `Accuracy ${Math.round(G.acc * 100)}% × tempo bonus ×${T.toFixed(2)}${first ? " × first try ×1.2" : ""}. ${fbTxt} One try a day: this score counts.`);
+    if (first){ D.done = {sc, res: (res || []).map(r => r.st), acc: G.acc, bpm: G.bpm, lv: cfg.lv}; psave(); }   /* d9: ONE scored try a day */
+    controls(`<button class="btn good" id="dsub">SEE MY RESULT: ${G.best}</button><button class="btn alt sm" id="dhow">(i) How scoring works</button>`);
     $("dhow").onclick = dailyHow;
-    $("dsub").onclick = () => endGame(`Daily challenge ${dayKey()} · ${SUBS[cfg.lv].id} · best of ${G.tries} ${G.tries === 1 ? "try" : "tries"}${G.bestFirst ? " · FIRST TRY" : ""}`); $("nx").onclick = () => { G.taps = []; srDraw(); }; return; }
+    $("dsub").onclick = () => endGame(`Daily challenge ${dayKey()} · ${SUBS[cfg.lv].id} · one try a day`); return; }
   /* v3.45 LEVEL-UP: a "good" round = clean AND 90%+ of the notes in time, no extra taps, no long note let go early */
   goodRound(pass && hits / exp.length >= .9 && !extra && !shorts);
   if (pass && G.kind === "marathon"){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point"); const pf = typeof srPerf === "function" && srPerf(res, extra);
@@ -3097,9 +3098,10 @@ function endSyncShow(){ const box = $("endSync"); if (!box) return; const o = (G
 
 /* d49 DAILY SHARE: spoiler-free (no rhythm, no nickname) */
 function dailyShareText(){ const d = new Date(), M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const sq = (G.bestRes || []).map(st => st === "good" ? "■" : (st === "ok" || st === "short") ? "▣" : "□").join("");
-  return `BANDCADE DAILY · ${d.getDate()} ${M[d.getMonth()]}\n${G.best} pts${G.bestFirst ? " · first try" : ""}\n${sq}\nplaybandcade.github.io/practice`; }
-function dailyShareShow(){ const box = $("endShare"); if (!box) return; box.hidden = true; if (game !== "daily" || !(G.best > 0)) return;
+  const D = dailyState(), dn = D.done || {}, rs = dn.res || G.bestRes || [], pts = dn.sc != null ? dn.sc : G.best;
+  const sq = rs.map(st => st === "good" ? "\u{1F7E9}" : (st === "ok" || st === "short") ? "\u{1F7E8}" : "\u{1F7E5}").join("");
+  return `BANDCADE DAILY · ${d.getDate()} ${M[d.getMonth()]}\n${pts} pts\n${sq}\ncan you beat it? tinyurl.com/bandcadepractice`; }
+function dailyShareShow(){ const box = $("endShare"); if (!box) return; box.hidden = true; if (game !== "daily" || !(G.best > 0 || (dailyState().done || {}).sc > 0)) return;
   box.innerHTML = `<button class="btn" id="dShare" type="button">SHARE MY RESULT</button><span class="note" id="dShareOk" aria-live="polite"></span>`; box.hidden = false;
   $("dShare").onclick = async () => { const t = dailyShareText(), ok = $("dShareOk");
     try { if (navigator.share && TOUCH){ await navigator.share({text: t}); return; } } catch(e){ if (e && e.name === "AbortError") return; }
@@ -7110,6 +7112,40 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
  if(h&&h.offsetParent!==null&&!document.hidden){var e=document.elementFromPoint(innerWidth/2,Math.min(innerHeight-90,innerHeight*0.6));on=!!(e&&(h.contains(e)||(e.closest&&e.closest('#tiles'))))&&!document.querySelector('.z62on');}
  document.documentElement.classList.toggle('bcHomeLock',on);}
  setInterval(chk,350);addEventListener('resize',chk);document.addEventListener('visibilitychange',chk);setTimeout(chk,50);})();</script>
+<script id="d9daily">/* ===== d9 (9 Dec): the Daily is ONE scored try a day (Tyler 7:07am: "Daily once you do shouldn't be able to retry").
+   startGame("daily") after today's try shows today's result + share + countdown instead of a new game. */
+(function(){
+  const css = document.createElement("style"); css.textContent = `
+  #d9done{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(10,12,30,.82);padding:16px}
+  #d9done[hidden]{display:none}
+  #d9done .bx{background:#10122A;border:3px solid #5BD0E6;box-shadow:0 0 0 3px #181A22,0 8px 0 #000;max-width:340px;width:100%;padding:18px 16px;text-align:center;color:#FFF6E4;font-family:Fredoka,system-ui,sans-serif}
+  #d9done .t{font-family:"Press Start 2P",monospace;font-size:13px;letter-spacing:.14em;color:#FFC42E;line-height:1.6}
+  #d9done .pts{font-family:"Press Start 2P",monospace;font-size:26px;letter-spacing:.08em;margin:14px 0 10px}
+  #d9done .sq{display:flex;gap:6px;justify-content:center;margin:0 0 12px}
+  #d9done .sq i{width:22px;height:22px;border:2px solid #181A22;box-shadow:inset 0 3px 0 rgba(255,255,255,.3)}
+  #d9done .sq i.g{background:#54CA70}#d9done .sq i.y{background:#FFC42E}#d9done .sq i.r{background:#F06E5A}
+  #d9done .nx{font-family:"Press Start 2P",monospace;font-size:10px;letter-spacing:.14em;color:#5BD0E6;margin:0 0 14px;line-height:1.8}
+  #d9done .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  #d9done .ok{min-height:18px;font-size:13px;margin-top:8px;color:#8C92AA}`; document.head.appendChild(css);
+  function cdTxt(){ const n = new Date(), m = new Date(n); m.setHours(24, 0, 0, 0); const s = Math.max(0, Math.floor((m - n) / 1000));
+    return [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(v => String(v).padStart(2, "0")).join(":"); }
+  function close(){ const w = document.getElementById("d9done"); if (w) w.hidden = true; clearInterval(close.t); }
+  window.d9DailyDone = function(){ const D = dailyState(), dn = D.done; if (!dn) return false;
+    let w = document.getElementById("d9done"); if (!w){ w = document.createElement("div"); w.id = "d9done"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); document.body.appendChild(w); }
+    const sq = (dn.res || []).map(st => `<i class="${st === "good" ? "g" : (st === "ok" || st === "short") ? "y" : "r"}"></i>`).join("");
+    w.innerHTML = `<div class="bx"><div class="t">TODAY'S DAILY<br>DONE</div><div class="pts">${+dn.sc || 0}</div><div class="sq">${sq}</div>
+      <div class="nx">NEXT DAILY IN <b id="d9cd">${cdTxt()}</b></div>
+      <div class="row"><button class="btn" id="d9share" type="button">SHARE MY RESULT</button><button class="btn alt" id="d9close" type="button">BACK</button></div><div class="ok" id="d9ok" aria-live="polite"></div></div>`;
+    w.hidden = false; clearInterval(close.t); close.t = setInterval(() => { const e = document.getElementById("d9cd"); if (e) e.textContent = cdTxt(); }, 1000);
+    w.querySelector("#d9close").onclick = () => { close(); try { menu(); } catch(_){} };
+    w.querySelector("#d9share").onclick = async () => { const t = dailyShareText(), ok = w.querySelector("#d9ok");
+      try { if (navigator.share && TOUCH){ await navigator.share({text: t}); return; } } catch(e){ if (e && e.name === "AbortError") return; }
+      try { await navigator.clipboard.writeText(t); ok.textContent = "Copied. Paste it in your class chat."; } catch(e){ ok.textContent = "Couldn't copy on this phone."; } };
+    return true; };
+  const SG = startGame;
+  startGame = function(g){ if (g === "daily" && !/[?&]daily=/.test(location.search) && dailyState().done){ try { stopAll(); cancelAuto(); } catch(_){} if (window.d9DailyDone()) return; } return SG.apply(this, arguments); };
+})();
+</script>
 </body>
 <!-- practice ol3 (8 Dec) -->
 </html>
