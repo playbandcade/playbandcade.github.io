@@ -2879,7 +2879,7 @@ const WRCOL = ["#009E73", "#CC79A7"];
 function wrWho(i, ready){ const t = $("wrWho"); $("music").classList.toggle("p1", i === 0); $("music").classList.toggle("p2", i === 1);
   document.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("playing", +b.dataset.p === i)); if (!t) return;
   t.className = "wrwho" + (i >= 0 ? " on p" + (i + 1) : "");
-  t.innerHTML = i >= 0 ? `<i aria-hidden="true">${i ? "■" : "●"}</i>PLAYER ${i + 1} ${ready ? "· GET READY" : "IS PLAYING"}<small>${i ? "clarinet" : "trumpet"}</small>` : `<span class="p1"><i aria-hidden="true">●</i>PLAYER 1</span><span class="then">then</span><span class="p2"><i aria-hidden="true">■</i>PLAYER 2</span>`; }
+  t.innerHTML = i >= 0 ? `<i aria-hidden="true">${i ? "■" : "●"}</i>PLAYER ${i + 1} ${ready ? "· GET READY" : "IS PLAYING"}` : `<span class="p1"><i aria-hidden="true">●</i>PLAYER 1</span><span class="then">then</span><span class="p2"><i aria-hidden="true">■</i>PLAYER 2</span>`; }
 function wrDraw(pick){ hud(); $("music").innerHTML = `<div id="wrWho" class="wrwho" aria-live="polite"></div>` + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"w"}], {per: narrow()}); wrWho(-1);
   const pb = i => `<button class="btn ${G.done ? (i === G.ok ? "good" : (i === pick ? "stop" : "alt")) : "alt"} big pp${i + 1}" data-p="${i}" ${G.done || !G.heard ? "disabled" : ""}><i aria-hidden="true">${i ? "■" : "●"}</i> PLAYER ${i + 1}${G.done && i === G.ok ? " ✓" : G.done && i === pick ? " ✗" : ""}</button>`;
   if (G.done){ controls(pb(0) + pb(1) + `<button class="btn fixw" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right || 0} of ${ROUNDS} right`) : wrNew(); if (pick === G.ok && G.round < ROUNDS) autoNext(wrNew, 1600); else focusNx(); if (G.round < ROUNDS) lvUpCheck(); return; }
@@ -3074,7 +3074,13 @@ function markFeedback(res){ const svg = $("music").querySelector("svg"); if (!sv
     const ms = Math.round(Math.abs(r.d) * 1000), lab = r.st === "miss" ? "✗" : r.st === "short" ? "▬" : r.st === "good" ? "✓" : r.d < 0 ? "◀" : "▶";   /* d59f (run X, director 8 Dec): one compact symbol per note: yellow arrow = early/late, yellow bar = held too short, red X = missed */
     const t = document.createElementNS(ns, "path"), u = fs / 7, PX = {"good": "M6 0h1v1h-1zM5 1h2v1h-2zM0 2h1v1h-1zM4 2h2v1h-2zM0 3h2v1h-2zM3 3h2v1h-2zM1 4h3v1h-3zM2 5h1v1h-1z", "miss": "M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h5v1h-5zM2 3h3v1h-3zM1 4h5v1h-5zM0 5h3v1h-3zM4 5h3v1h-3zM0 6h2v1h-2zM5 6h2v1h-2z", "short": "M0 2h7v1h-7zM0 3h7v1h-7zM0 4h7v1h-7z", "early": "M4 0h2v1h-2zM3 1h3v1h-3zM2 2h4v1h-4zM1 3h5v1h-5zM2 4h4v1h-4zM3 5h3v1h-3zM4 6h2v1h-2z", "late": "M1 0h2v1h-2zM1 1h3v1h-3zM1 2h4v1h-4zM1 3h5v1h-5zM1 4h4v1h-4zM1 5h3v1h-3zM1 6h2v1h-2z"}, kk = r.st === "miss" ? "miss" : r.st === "short" ? "short" : r.st === "good" ? "good" : r.d < 0 ? "early" : "late";   /* ONE LOOK (director 8 Dec): 8-bit symbols, never emoji-able text */
     t.setAttribute("d", PX[kk]); t.setAttribute("transform", `translate(${x - 3.5 * u} ${ny + (cfg.counts ? 96 : 70) - 6 * u}) scale(${u})`); t.setAttribute("class", `fbk ${r.st}`); t.setAttribute("shape-rendering", "crispEdges"); t.setAttribute("data-lab", lab); t.setAttribute("style", `fill:${{good:"#56B4E9", miss:"#FF5A4F", short:"#FFC42E", early:"#FFC42E", late:"#FFC42E"}[kk]};stroke:none`);
-    const tt = document.createElementNS(ns, "title"); tt.textContent = r.st === "ok" ? `${ms} ms ${r.d < 0 ? "early" : "late"}` : r.st === "short" ? `held ${Math.round((r.held || 0) * 1000)} ms of ${Math.round((r.need || 0) * 1000)} ms needed` : r.st; t.appendChild(tt); svg.appendChild(t); }); }
+    const tt = document.createElementNS(ns, "title"); tt.textContent = r.st === "ok" ? `${ms} ms ${r.d < 0 ? "early" : "late"}` : r.st === "short" ? `held ${Math.round((r.held || 0) * 1000)} ms of ${Math.round((r.need || 0) * 1000)} ms needed` : r.st; t.appendChild(tt);
+    if (kk === "early" || kk === "late"){ /* d9j (Tyler card 9 Dec 2:45pm "Tiny pixel words"): EARLY / LATE in the 8-bit font instead of a triangle */
+      const w = document.createElementNS(ns, "text"); w.textContent = kk === "early" ? "EARLY" : "LATE"; w.setAttribute("x", x); w.setAttribute("y", ny + (cfg.counts ? 96 : 70));
+      w.setAttribute("text-anchor", "middle"); w.setAttribute("class", `fbk fbw ${r.st}`); w.setAttribute("data-lab", lab);
+      w.setAttribute("style", `fill:#FFC42E;stroke:none;font-family:PS2,"Press Start 2P",monospace;font-size:${Math.max(7, u * 3.6).toFixed(1)}px;letter-spacing:.08em`);
+      w.appendChild(tt); svg.appendChild(w); }
+    else svg.appendChild(t); }); }
 function feedbackLine(res, extra){ const c = k => res.filter(r => r.st === k).length, early = res.filter(r => r.st === "ok" && r.d < 0).length, late = res.filter(r => r.st === "ok" && r.d >= 0).length;
   const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`◀ ${early} early`); if (late) bits.push(`${late} late ▶`); const over = res.filter(r => r.over).length, sh = c("short") - over; if (sh) bits.push(`▬ ${sh} held too short`); if (over) bits.push(`▬ ${over} held into the rest`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
   let tip = ""; const hitD = res.filter(r => r.st === "good" || r.st === "ok").map(r => r.d), mean = hitD.length ? hitD.reduce((a, b) => a + b, 0) / hitD.length : 0;
@@ -3484,7 +3490,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9f", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app"]);
+  const VER = "d9j", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -7175,14 +7181,14 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
   function played(k){ try { return Object.keys(P.best || {}).some(b => PLAYED[k].some(g => b.indexOf(g + "|") === 0)); } catch(_){ return false; } }
   const shown = {};
   function want(g){ const k = KEY[g]; return !!k && ((FORCE && !shown[k]) || (!tutOf(k) && !played(k))); }
-  function mark(k, how){ try { P.tut = Object.assign({}, P.tut || {}, {[k]: how}); psave(); } catch(_){} }
+  function mark(k, how){ try { if (S && S.g) USE.add("tut", KEY[S.g] ? S.g : "speed", how === "done" ? 1 : 2); } catch(_){} try { P.tut = Object.assign({}, P.tut || {}, {[k]: how}); psave(); } catch(_){} }
 
   const css = `#l0{position:fixed;inset:0;z-index:9000;background:#10122A;color:#FFF6E4;display:flex;flex-direction:column;align-items:center;font-family:Fred,Fredoka,Arial,sans-serif;padding:max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #l0[hidden],#l0 [hidden]{display:none!important}
 #l0 *{box-sizing:border-box}
 #l0 .l0top{width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
 #l0 .l0back{background:none;border:2px solid #5BD0E6;color:#5BD0E6;font:10px PS2,"Press Start 2P",monospace;letter-spacing:.12em;padding:9px 10px;border-radius:8px}
-#l0 .l0skip{background:none;border:0;color:#FFF6E4;opacity:.8;font:9px PS2,"Press Start 2P",monospace;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;padding:10px 2px}
+#l0 .l0skip{background:none;border:2px solid #FFC42E;color:#FFC42E;font:10px PS2,"Press Start 2P",monospace;letter-spacing:.12em;padding:9px 10px;border-radius:8px}
 #l0 .l0tag{font:10px PS2,"Press Start 2P",monospace;letter-spacing:.14em;color:#5BD0E6;margin-top:6px}
 #l0 h2{font:400 34px Lilita,"Lilita One",sans-serif;letter-spacing:.06em;color:#FFC42E;margin:4px 0 2px;text-align:center;line-height:1}
 #l0 .l0dots{display:flex;gap:6px;margin:6px 0 8px}
@@ -7229,7 +7235,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
   let ov = null, S = null;
   function build(){ if (ov) return ov; const st = D.createElement("style"); st.textContent = css; D.head.appendChild(st);
     ov = D.createElement("div"); ov.id = "l0"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Level 0");
-    ov.innerHTML = `<div class="l0top"><button type="button" class="l0back" id="l0back">BACK</button><button type="button" class="l0skip" id="l0skip">I KNOW THIS: SKIP</button></div>
+    ov.innerHTML = `<div class="l0top"><button type="button" class="l0back" id="l0back">BACK</button><button type="button" class="l0skip" id="l0skip">SKIP TUTORIAL</button></div>
       <div class="l0tag">LEVEL 0</div><h2 id="l0title">SPEED RUN</h2><div class="l0dots" id="l0dots"><i></i><i></i></div>
       <div class="l0play" id="l0play"><div class="l0say" id="l0say"></div>
         <div class="l0card" id="l0card"><div class="l0who" id="l0who"></div><svg class="l0staff" id="l0staff" viewBox="0 0 320 120"></svg></div>
@@ -7254,7 +7260,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
     return ov; }
 
   function lvName(){ try { return "LEVEL " + SUBS[cfg.lv].id; } catch(_){ return "LEVEL 1A"; } }
-  function open(g, go){ build(); const k = KEY[g] || "speed"; shown[k] = true; S = {g, k, go, step:0, tries:0, run:null, c: CTRL[k]}; stopSound(); try { ac(); loadSamples(); } catch(_){}
+  function open(g, go){ build(); const k = KEY[g] || "speed"; shown[k] = true; try { USE.add("tut", KEY[g] ? g : "speed", 0); } catch(_){} S = {g, k, go, step:0, tries:0, run:null, c: CTRL[k]}; stopSound(); try { ac(); loadSamples(); } catch(_){}
     $0("l0title").textContent = TITLE[k]; $0("l0now").textContent = "NOW " + lvName(); $0("l0go").textContent = "GO TO " + lvName(); $0("l0endp").innerHTML = END[k];
     $0("l0dots").innerHTML = S.c.steps.map(() => "<i></i>").join("");
     $0("l0play").hidden = false; $0("l0end").hidden = true; ov.hidden = false; D.body.classList.add("l0on"); stepDraw(); }
@@ -7339,7 +7345,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
     const steps = [
       {notes:[{b:0},{b:1},{b:2},{b:3}], counts:["1","2","3","4"], say:"Read the line. Then listen: who played it RIGHT?", ok:[[0,1],[1,1],[2,1],[3,1]], bad:[[0,1],[1,1],[2,.5],[2.5,.5],[3,1]], ans:1, hint:"Listen for the EXTRA note."},
       {notes:[{b:0},{b:1},{b:2,h:2}], counts:["1","2","3","(4)"], say:"Same idea. Watch the long note.", ok:[[0,1],[1,1],[2,2]], bad:[[0,1],[1,1],[2,1],[3,1]], ans:0, hint:"The long note lasts 2 beats. Who cut it in two?"}];
-    function draw(st){ answers("two", [0, 1].map(i => `<button type="button" class="l0a p${i + 1}" data-a="${i}" disabled>PLAYER ${i + 1}<small>${i ? "clarinet" : "trumpet"}</small></button>`).join(""));
+    function draw(st){ answers("two", [0, 1].map(i => `<button type="button" class="l0a p${i + 1}" data-a="${i}" disabled>PLAYER ${i + 1}</button>`).join(""));
       $0("l0ans").querySelectorAll("[data-a]").forEach(b => b.onclick = () => pick(+b.dataset.a));
       $0("l0next").hidden = false; $0("l0next").textContent = "PLAY"; $0("l0next").onclick = playBoth; }
     function playBoth(){ stopRun(); stopSound(); const st = HI.steps[S.step], c = ac(), t0 = c.currentTime + .25, p1 = st.ans === 0 ? st.ok : st.bad, p2 = st.ans === 0 ? st.bad : st.ok;
@@ -7473,6 +7479,8 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
   document.addEventListener("click", e => { const d = e.target.closest && e.target.closest("#t62d"); if (!d || !done() || /[?&]daily=/.test(location.search)) return;
     e.preventDefault(); e.stopImmediatePropagation(); try { window.d9DailyDone && d9DailyDone(); } catch(_){} }, true); })();
 </script>
+<style id="d9i-ct">#lv62 .pv .lvsfig{overflow:visible!important;padding-top:6px}#lv62 .pv .lvsfig svg{overflow:visible!important}#scrGame #quit .qt{display:none!important}.ctopts:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}</style>
+<style id="d9j-lv">#scrGame #hudLv{display:flex!important;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;min-width:0}#scrGame #hudLv>b,#scrGame #hudLv .cd{flex:none}#scrGame #hudLv .cn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#scrGame #hudLv .dd{display:none}#scrGame #hudLv::after{position:static!important;flex:none;margin-left:auto;transform:none!important}@media (max-width:430px){#scrGame #hudLv .cd{display:none}}@media (max-width:360px){#scrGame .hudbar #hudR small{display:none}#scrGame .hudbar #hudIco{display:none}}</style>
 </body>
 <!-- practice ol3 (8 Dec) -->
 </html>
