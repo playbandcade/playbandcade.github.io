@@ -152,7 +152,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </section>
 
   <section id="setup" class="su" hidden>
-    <div class="row" style="justify-content:space-between"><button class="back" id="suBack">‹ LEVELS</button><span class="phase" id="suPh">LEVEL 1</span></div>
+    <div class="row" style="justify-content:space-between;margin-top:10px"><button class="back" id="suBack">‹ LEVELS</button><span class="phase" id="suPh">LEVEL 1</span></div>
     <h2 id="suT"></h2>
     <p class="what" id="suW"></p>
     <div class="pv"><span class="tag" id="suTag">LOOKS LIKE THIS</span><svg id="suSv" viewBox="0 0 360 134" aria-label="example"></svg></div>
@@ -798,10 +798,11 @@ window.__L0GRP={"c": "treble", "bass": "bass", "bb": "treble", "bbl": "treble", 
 
   const css = `#l0{position:fixed;inset:0;z-index:9000;background:#10122A;color:#FFF6E4;display:flex;flex-direction:column;align-items:center;font-family:Fred,Fredoka,Arial,sans-serif;padding:max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #l0[hidden],#l0 [hidden]{display:none!important}
+html.l0on body>.wrap{visibility:hidden}
 #l0 *{box-sizing:border-box}
 #l0 .l0top{width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
 #l0 .l0back{background:none;border:2px solid #5BD0E6;color:#5BD0E6;font:10px PS2,"Press Start 2P",monospace;letter-spacing:.12em;padding:9px 10px;border-radius:8px}
-#l0 .l0skip{background:none;border:0;color:#FFF6E4;opacity:.8;font:9px PS2,"Press Start 2P",monospace;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;padding:10px 2px}
+#l0 .l0skip{background:none;border:2px solid #FFC42E;border-radius:8px;color:#FFC42E;font:10px PS2,"Press Start 2P",monospace;letter-spacing:.1em;padding:9px 10px}
 #l0 .l0tag{font:10px PS2,"Press Start 2P",monospace;letter-spacing:.14em;color:#5BD0E6;margin-top:6px}
 #l0 h2{font:400 34px Lilita,"Lilita One",sans-serif;letter-spacing:.06em;color:#FFC42E;margin:4px 0 2px;text-align:center;line-height:1}
 #l0 .l0dots{display:flex;gap:6px;margin:6px 0 8px}#l0 .l0dots i{width:10px;height:10px;background:#2a2e5c;display:block}#l0 .l0dots i.on{background:#5BD0E6}#l0 .l0dots i.ok{background:#4CC97A}
@@ -831,7 +832,7 @@ window.__L0GRP={"c": "treble", "bass": "bass", "bb": "treble", "bbl": "treble", 
     kt:"The key signature changes those notes for the WHOLE line.<br>Next: name the key, then find every trap."};
   function build(){ if (ov) return; const st = D.createElement("style"); st.textContent = css; D.head.appendChild(st);
     ov = D.createElement("div"); ov.id = "l0"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Level 0");
-    ov.innerHTML = `<div class="l0top"><button type="button" class="l0back" id="l0back">BACK</button><button type="button" class="l0skip" id="l0skip">I KNOW THIS: SKIP</button></div>
+    ov.innerHTML = `<div class="l0top"><button type="button" class="l0back" id="l0back">BACK</button><button type="button" class="l0skip" id="l0skip">SKIP TUTORIAL</button></div>
       <div class="l0tag">LEVEL 0</div><h2>${TITLE[MODE]}</h2><div class="l0dots" id="l0dots"></div>
       <div class="l0play" id="l0play"><div class="l0say" id="l0say"></div><div class="l0card"><svg id="l0sv" viewBox="0 0 320 130"></svg></div>
         <div class="l0sq" id="l0sq"></div><div class="l0res" id="l0res"></div><div class="l0ans" id="l0ans" hidden></div>
@@ -840,9 +841,9 @@ window.__L0GRP={"c": "treble", "bass": "bass", "bb": "treble", "bbl": "treble", 
     D.body.appendChild(ov);
     $0("l0back").onclick = () => close(false); $0("l0skip").onclick = () => { mark("skip"); close(true); };
     $0("l0now").onclick = () => { mark("done"); close(true); }; $0("l0go").onclick = () => { mark("done"); close(true); }; }
-  function open(go){ build(); shown = true; S = {go, clef: clefNow(), step: 0, tries: 0}; try { ac(); } catch(_){} ov.hidden = false; $0("l0play").hidden = false; $0("l0end").hidden = true;
+  function open(go){ build(); shown = true; S = {go, clef: clefNow(), step: 0, tries: 0}; try { ac(); } catch(_){} ov.hidden = false; D.documentElement.classList.add("l0on"); $0("l0play").hidden = false; $0("l0end").hidden = true;
     $0("l0dots").innerHTML = (MODE === "kt" ? "<i></i><i></i>" : "<i></i>"); draw(); }
-  function close(start){ if (S) clearTimeout(S.t); ov.hidden = true; const go = S && S.go; S = null; if (start && go) go(); }
+  function close(start){ if (S) clearTimeout(S.t); ov.hidden = true; D.documentElement.classList.remove("l0on"); const go = S && S.go; S = null; if (start && go) go(); }
   function dots(){ $0("l0dots").querySelectorAll("i").forEach((d, i) => d.className = i < S.step ? "ok" : i === S.step ? "on" : ""); }
   function clear(){ $0("l0dots").querySelectorAll("i").forEach(d => d.className = "ok"); setTimeout(() => { if (S){ $0("l0play").hidden = true; $0("l0end").hidden = false; } }, 900); }
   function failed(msg){ S.tries++; $0("l0res").textContent = msg; if (S.tries >= 2) $0("l0go").hidden = false; }
@@ -903,9 +904,11 @@ window.__L0GRP={"c": "treble", "bass": "bass", "bb": "treble", "bbl": "treble", 
   /* ---- hook: the game's own start ---- */
   /* the game's PLAY button (Key Trap's code sits in a block, so its start() can't be wrapped: catch the button's click first, then click it again) */
   let busy = false; const btnId = MODE === "sd" ? "start" : "suGo";
-  D.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#" + btnId); if (!b || busy || !want()) return;
+  D.addEventListener("click", e => { const b = e.target.closest && (e.target.closest("#" + btnId) || (MODE === "kt" && e.target.closest("button.lv"))); if (!b || busy || !want()) return;   /* 9 Dec (row 414): Level 0 comes when you pick a level, BEFORE the game opens */
     e.stopImmediatePropagation(); e.preventDefault(); open(() => { busy = true; try { b.click(); } finally { busy = false; } }); }, true);
   window.L0 = {open: go => open(go || null), want, _s: () => S};
+  /* the Practice level select opens Key Trap with ?lv=N (straight to the START card): Level 0 goes first there too */
+  if (MODE === "kt" && /[?&]lv=\d/.test(location.search) && want()) open(null);
 })();
 </script>
 </body>
