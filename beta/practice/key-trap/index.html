@@ -771,5 +771,142 @@ home();
 (function(){ let n = 0; try { n = +new URLSearchParams(location.search).get("lv") || 0; } catch(_){} if (n >= 1 && n <= E.LEVELS.length) setup(n); })();   /* d62: ?lv=N from the Practice level select */
 }
 </script>
+<script>window.__L0MODE="kt";
+window.__L0GL={"gClef": {"d": "M376 415C374 427 376 428 382 434C398 449 419 470 438 491C522 583 572 702 572 815C572 902 548 988 507 1048C492 1070 466 1098 455 1098C441 1098 410 1072 390 1050C316 968 292 843 292 739C292 681 299 616 306 575C308 563 309 561 297 551C233 498 164 437 112 373C43 287 0 194 0 87C0 -87 119 -252 364 -252C387 -252 413 -250 433 -246C444 -244 446 -243 448 -255C460 -322 475 -409 475 -456C475 -604 375 -622 316 -622C262 -622 236 -606 236 -593C236 -586 245 -583 268 -576C299 -567 335 -540 335 -482C335 -427 300 -380 239 -380C172 -380 132 -433 132 -495C132 -560 171 -658 322 -658C389 -658 519 -628 519 -458C519 -401 501 -306 490 -244C488 -232 489 -233 503 -227C604 -187 671 -102 671 11C671 139 577 252 430 252C404 252 404 252 401 270ZM470 943C503 943 530 916 530 861C530 792 497 728 419 650C403 634 379 611 356 591C349 585 345 586 343 599C339 625 337 659 337 691C337 847 409 943 470 943ZM361 262C364 243 364 244 346 238C258 208 201 129 201 44C201 -46 248 -110 316 -133C324 -136 336 -139 343 -139C351 -139 355 -134 355 -128C355 -121 347 -118 340 -115C298 -97 268 -54 268 -8C268 49 307 92 368 109C384 113 386 112 388 101L438 -197C440 -208 439 -208 424 -211C408 -214 388 -216 368 -216C193 -216 80 -119 80 20C80 79 90 158 173 252C233 319 279 356 326 394C336 402 338 401 340 390ZM430 103C428 115 429 118 441 117C522 110 589 42 589 -46C589 -109 551 -160 495 -188C483 -194 481 -194 479 -182Z", "bb": [0, -658, 671, 1098], "w": 671}, "fClef": {"d": "M252 262C78 262 0 135 0 39C0 -41 42 -110 123 -110C186 -110 229 -66 229 -4C229 60 182 100 133 100C106 100 96 93 83 93C70 93 67 101 67 111C67 151 127 224 229 224C335 224 381 120 381 -37C381 -140 359 -260 297 -356C237 -449 134 -534 10 -605C1 -610 -5 -615 -5 -623C-5 -629 -1 -635 8 -635C13 -635 19 -633 25 -630C158 -565 286 -489 392 -375C479 -281 531 -159 531 -28C531 146 425 262 252 262ZM629 180C598 180 574 156 574 125C574 94 598 70 629 70C660 70 684 94 684 125C684 156 660 180 629 180ZM630 -71C599 -71 576 -94 576 -125C576 -156 599 -179 630 -179C661 -179 684 -156 684 -125C684 -94 661 -71 630 -71Z", "bb": [-5, -635, 684, 262], "w": 684}, "flat": {"d": "M12 -170C15 -174 18 -175 21 -175C24 -175 27 -173 27 -173C57 -156 81 -129 106 -112C195 -50 226 11 226 57C226 114 182 150 136 153C129 153 122 152 115 150C104 147 92 143 81 136C75 131 64 122 59 122C57 122 56 122 54 123C47 126 43 133 43 140C44 162 50 402 50 422C50 433 41 439 31 439C17 439 1 429 0 411C0 411 4 -160 12 -170ZM47 -81C47 -81 44 -21 44 19C44 35 45 47 46 51C50 63 76 85 90 93C99 98 108 100 116 100C126 100 135 96 141 89C151 78 157 61 157 42C157 24 152 3 140 -18C127 -42 98 -74 68 -93C64 -95 61 -96 58 -96C49 -96 47 -86 47 -81Z", "bb": [0, -175, 226, 439], "w": 226}, "noteheadBlack": {"d": "M97 -125C186 -125 295 -43 295 42C295 93 255 125 198 125C88 125 0 44 0 -42C0 -94 43 -125 97 -125Z", "bb": [0, -125, 295, 125], "w": 295}};
+window.__L0GRP={"c": "treble", "bass": "bass", "bb": "treble", "bbl": "treble", "eb": "treble", "ebl": "treble", "f": "treble"};
+/* LEVEL 0 for STAFF DEFENDER + KEY TRAP (9 Dec, design claude/LEVEL0_TUTORIALS_9DEC.md). Same look and rules as the Practice Level 0:
+   shown once on the game's first PLAY on this device (localStorage "bandcade-l0"), SKIP visible from the first second, no score / stars / BEATS.
+   Players with a saved best never see it. Beta preview: ?tut=1 (beta only) shows it on the first PLAY after each page load.
+   STAFF DEFENDER: 3 notes on lines of the player's clef, no timer, the right letter glows after a miss. Pass = 3 right.
+   KEY TRAP: F major, one flat. Step 1 shows what the flat means; step 2 = tap the one B (the trap); it glows after 3 s if not found. */
+(function(){
+  const MODE = window.__L0MODE; if (!MODE) return;
+  const D = document, $0 = id => D.getElementById(id);
+  const FORCE = /\/beta\//.test(location.pathname) && /[?&]tut=1\b/.test(location.search); let shown = false;
+  const LS = "bandcade-l0", get = () => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch(_){ return {}; } };
+  function mark(how){ try { const o = get(); o[MODE] = how; localStorage.setItem(LS, JSON.stringify(o)); } catch(_){} }
+  function played(){ try { return MODE === "sd" ? !!(localStorage.getItem("ck.best51") || localStorage.getItem("ck.best")) : !!localStorage.getItem("kt2.best"); } catch(_){ return false; } }
+  function want(){ return (FORCE && !shown) || (!get()[MODE] && !played()); }
+  const LET = "CDEFGAB", CLEF = {treble:{bl:2, g:"gClef", gp:2}, bass:{bl:4, g:"fClef", gp:6}, alto:{bl:3, g:"cClef", gp:4}, tenor:{bl:1, g:"cClef", gp:6}};
+  /* glyphs = the page's own Bravura outlines (GL), so they match the game exactly */
+  const GLX = () => window.__L0GL || GL;
+  const GLF = (n, x, yy, fill = "#10122A", k = .04) => { try { const g = GLX()[n]; return g ? `<path d="${g.d}" transform="translate(${x.toFixed(2)},${yy.toFixed(2)}) scale(${k},${-k})" fill="${fill}"/>` : ""; } catch(_){ return ""; } };
+  const hasGL = n => { try { return !!GLX()[n]; } catch(_){ return false; } };
+  const FLATPOS = {treble:4, bass:2, alto:3, tenor:5};
+  function clefNow(){ let c = "treble"; try { c = MODE === "sd" ? cfg.clef : (window.__L0GRP || {})[JSON.parse(localStorage.getItem("kt2.grp") || "\"c\"")] || "treble"; } catch(_){} return CLEF[c] && hasGL(CLEF[c].g) ? c : "treble"; }
+  const letterAt = (clef, pos) => LET[(((CLEF[clef].bl + pos) % 7) + 7) % 7];
+
+  const css = `#l0{position:fixed;inset:0;z-index:9000;background:#10122A;color:#FFF6E4;display:flex;flex-direction:column;align-items:center;font-family:Fred,Fredoka,Arial,sans-serif;padding:max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#l0[hidden],#l0 [hidden]{display:none!important}
+#l0 *{box-sizing:border-box}
+#l0 .l0top{width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
+#l0 .l0back{background:none;border:2px solid #5BD0E6;color:#5BD0E6;font:10px PS2,"Press Start 2P",monospace;letter-spacing:.12em;padding:9px 10px;border-radius:8px}
+#l0 .l0skip{background:none;border:0;color:#FFF6E4;opacity:.8;font:9px PS2,"Press Start 2P",monospace;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;padding:10px 2px}
+#l0 .l0tag{font:10px PS2,"Press Start 2P",monospace;letter-spacing:.14em;color:#5BD0E6;margin-top:6px}
+#l0 h2{font:400 34px Lilita,"Lilita One",sans-serif;letter-spacing:.06em;color:#FFC42E;margin:4px 0 2px;text-align:center;line-height:1}
+#l0 .l0dots{display:flex;gap:6px;margin:6px 0 8px}#l0 .l0dots i{width:10px;height:10px;background:#2a2e5c;display:block}#l0 .l0dots i.on{background:#5BD0E6}#l0 .l0dots i.ok{background:#4CC97A}
+#l0 .l0say{min-height:44px;font-size:17px;font-weight:600;text-align:center;max-width:340px;line-height:1.25}
+#l0 .l0card{width:100%;max-width:400px;background:#FFF6E4;border-radius:12px;border:3px solid #5BD0E6;margin:8px 0 6px;padding:2px 0}
+#l0 svg{display:block;width:100%;height:auto}
+#l0 svg .tap{cursor:pointer}
+#l0 .l0sq{display:flex;gap:6px;justify-content:center;min-height:16px;margin:2px 0}#l0 .l0sq i{width:14px;height:14px;display:block}
+#l0 .l0res{min-height:22px;font:11px PS2,"Press Start 2P",monospace;letter-spacing:.08em;text-align:center;color:#FFC42E;margin:4px 0;line-height:1.5}
+#l0 .l0ans{width:100%;max-width:400px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+#l0 .l0a{border:3px solid #5BD0E6;background:#1a1d3d;color:#FFF6E4;border-radius:10px;padding:14px 0;font:14px PS2,"Press Start 2P",monospace;min-height:56px}
+#l0 .l0a.lit{background:#5BD0E6;color:#10122A;animation:l0p .6s ease-in-out infinite alternate}#l0 .l0a.ok{background:#4CC97A;border-color:#4CC97A;color:#10122A}#l0 .l0a.bad{background:#F06E5A;border-color:#F06E5A;color:#10122A}
+@keyframes l0p{to{transform:translateY(-3px)}}
+#l0 .l0btns{width:100%;max-width:400px;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#l0 .l0btn{border:0;border-radius:12px;padding:16px 10px;font:14px PS2,"Press Start 2P",monospace;letter-spacing:.1em;background:#FFC42E;color:#10122A;box-shadow:0 5px 0 #b3851a}
+#l0 .l0btn.alt{background:none;color:#5BD0E6;border:2px solid #5BD0E6;box-shadow:none;font-size:11px;padding:12px 10px}
+#l0 .l0play{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;min-height:0}
+#l0 .l0end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;width:100%;max-width:400px}
+#l0 .l0end p{font-size:17px;font-weight:600;margin:0;max-width:320px}
+#l0 .l0big{font:400 44px Lilita,"Lilita One",sans-serif;color:#FFC42E;letter-spacing:.06em;line-height:1}
+@media (prefers-reduced-motion:reduce){#l0 .l0a.lit{animation:none}}
+@media (max-height:640px){#l0 h2{font-size:26px}#l0 .l0say{font-size:15px;min-height:38px}}`;
+
+  let ov = null, S = null;
+  const TITLE = {sd:"STAFF DEFENDER", kt:"KEY TRAP"};
+  const END = {sd:"Name each note. Lines and spaces, bottom to top.<br>Next: the notes move. Name them before Glitch steals them.",
+    kt:"The key signature changes those notes for the WHOLE line.<br>Next: name the key, then find every trap."};
+  function build(){ if (ov) return; const st = D.createElement("style"); st.textContent = css; D.head.appendChild(st);
+    ov = D.createElement("div"); ov.id = "l0"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Level 0");
+    ov.innerHTML = `<div class="l0top"><button type="button" class="l0back" id="l0back">BACK</button><button type="button" class="l0skip" id="l0skip">I KNOW THIS: SKIP</button></div>
+      <div class="l0tag">LEVEL 0</div><h2>${TITLE[MODE]}</h2><div class="l0dots" id="l0dots"></div>
+      <div class="l0play" id="l0play"><div class="l0say" id="l0say"></div><div class="l0card"><svg id="l0sv" viewBox="0 0 320 130"></svg></div>
+        <div class="l0sq" id="l0sq"></div><div class="l0res" id="l0res"></div><div class="l0ans" id="l0ans" hidden></div>
+        <div class="l0btns"><button type="button" class="l0btn" id="l0next" hidden>NEXT</button><button type="button" class="l0btn alt" id="l0go" hidden>START THE GAME</button></div></div>
+      <div class="l0end" id="l0end" hidden><div class="l0big">CLEAR!</div><p>${END[MODE]}</p><div class="l0btns"><button type="button" class="l0btn" id="l0now">NOW THE REAL GAME</button></div></div>`;
+    D.body.appendChild(ov);
+    $0("l0back").onclick = () => close(false); $0("l0skip").onclick = () => { mark("skip"); close(true); };
+    $0("l0now").onclick = () => { mark("done"); close(true); }; $0("l0go").onclick = () => { mark("done"); close(true); }; }
+  function open(go){ build(); shown = true; S = {go, clef: clefNow(), step: 0, tries: 0}; try { ac(); } catch(_){} ov.hidden = false; $0("l0play").hidden = false; $0("l0end").hidden = true;
+    $0("l0dots").innerHTML = (MODE === "kt" ? "<i></i><i></i>" : "<i></i>"); draw(); }
+  function close(start){ if (S) clearTimeout(S.t); ov.hidden = true; const go = S && S.go; S = null; if (start && go) go(); }
+  function dots(){ $0("l0dots").querySelectorAll("i").forEach((d, i) => d.className = i < S.step ? "ok" : i === S.step ? "on" : ""); }
+  function clear(){ $0("l0dots").querySelectorAll("i").forEach(d => d.className = "ok"); setTimeout(() => { if (S){ $0("l0play").hidden = true; $0("l0end").hidden = false; } }, 900); }
+  function failed(msg){ S.tries++; $0("l0res").textContent = msg; if (S.tries >= 2) $0("l0go").hidden = false; }
+  function beep(ok){ try { const c = ac(), t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.setValueAtTime(ok ? 660 : 180, t); if (ok) o.frequency.setValueAtTime(990, t + .07);
+    g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0001, t + .18); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .2); } catch(_){} }
+
+  /* ---- staff: 5 lines, staff space 10 px (rule 80), Bravura glyphs ---- */
+  const YB = 92, SP = 10, y = p => YB - p * SP / 2;
+  function staff(clef, opts = {}){ const c = CLEF[clef]; let s = "";
+    for (let i = 0; i < 5; i++) s += `<line x1="12" x2="308" y1="${y(i * 2)}" y2="${y(i * 2)}" stroke="#10122A" stroke-width="1.3"/>`;
+    s += `<line x1="308" x2="308" y1="${y(8)}" y2="${y(0)}" stroke="#10122A" stroke-width="1.6"/>` + GLF(c.g, 18, y(c.gp));
+    if (opts.flat) s += `<g id="l0ks"><rect x="54" y="${y(FLATPOS[clef]) - 20}" width="20" height="28" rx="4" fill="#FFC42E" opacity="0" class="gl"/>` + GLF("flat", 58, y(FLATPOS[clef])) + `</g>`;
+    return s; }
+  function ledgers(x, p, w){ let s = ""; for (let q = 10; q <= p; q += 2) s += `<line x1="${x - 5}" x2="${x + w + 5}" y1="${y(q)}" y2="${y(q)}" stroke="#10122A" stroke-width="1.6"/>`;
+    for (let q = -2; q >= p; q -= 2) s += `<line x1="${x - 5}" x2="${x + w + 5}" y1="${y(q)}" y2="${y(q)}" stroke="#10122A" stroke-width="1.6"/>`; return s; }
+
+  /* ===================== STAFF DEFENDER ===================== */
+  const SD_POS = [2, 6, 4];   /* lines 2, 4 and 3 (from the bottom) of the player's clef */
+  function sdDraw(){ dots(); const cl = S.clef, i = S.q || 0, p = SD_POS[i], x = 170;
+    $0("l0say").textContent = i === 0 ? "Name the note. No timer here." : "Next note. Count the lines from the bottom.";
+    $0("l0sv").innerHTML = staff(cl) + ledgers(x, p, 17) + `<ellipse cx="${x + 8.5}" cy="${y(p)}" rx="17" ry="12" fill="#FFC42E" opacity=".35"/>` + GLF("whole", x, y(p))
+      + `<text x="300" y="124" text-anchor="end" font-family="PS2" font-size="9" fill="#7a7f9a">${cl.toUpperCase()} CLEF</text>`;
+    $0("l0sq").innerHTML = SD_POS.map((_, j) => `<i style="background:${j < i ? "#4CC97A" : "#2a2e5c"}"></i>`).join("");
+    const a = $0("l0ans"); a.hidden = false; a.innerHTML = [...LET].map(l => `<button type="button" class="l0a" data-l="${l}">${l}</button>`).join("");
+    a.querySelectorAll("[data-l]").forEach(b => b.onclick = () => sdPick(b)); }
+  function sdPick(b){ const right = letterAt(S.clef, SD_POS[S.q || 0]);
+    if (b.dataset.l === right){ beep(true); b.classList.add("ok"); $0("l0ans").querySelectorAll("[data-l]").forEach(x => { x.disabled = true; x.classList.remove("lit"); }); S.q = (S.q || 0) + 1;
+      if (S.q >= SD_POS.length){ $0("l0sq").innerHTML = SD_POS.map(() => `<i style="background:#4CC97A"></i>`).join(""); $0("l0res").textContent = "3 RIGHT. NICE!"; clear(); }
+      else { $0("l0res").textContent = `RIGHT! IT'S ${right}.`; S.t = setTimeout(() => { if (S){ $0("l0res").textContent = ""; sdDraw(); } }, 900); } }
+    else { beep(false); b.classList.add("bad"); b.disabled = true; failed("TRY THE GLOWING LETTER");
+      const r = $0("l0ans").querySelector(`[data-l="${right}"]`); if (r) r.classList.add("lit"); } }
+
+  /* ===================== KEY TRAP ===================== */
+  const KT_DEG = [0, 2, 3, 4, 2, 1, 0], KT_TRAP = 2;   /* F A B C A G F: the B is the trap (the key makes it B-flat) */
+  function ktPos(){ let f = ((3 - CLEF[S.clef].bl) % 7 + 7) % 7; if (f > 3) f -= 7; return KT_DEG.map(d => f + d); }
+  function ktSVG(found){ const ps = ktPos(); let s = staff(S.clef, {flat:true});
+    ps.forEach((p, i) => { const x = 98 + i * 30, up = p < 4, sx = up ? x + 11.6 : x + .6, sy2 = up ? y(p) - 34 : y(p) + 34, col = found && i === KT_TRAP ? "#C99412" : "#10122A";
+      s += `<g class="tap" data-i="${i}"><rect x="${x - 8}" y="8" width="28" height="118" fill="transparent"/><circle cx="${x + 6}" cy="${y(p)}" r="13" fill="#E86AA6" opacity="0" class="gl"/>${ledgers(x, p, 12)}`
+        + `<g class="hd">` + GLF("noteheadBlack", x, y(p), col) + `</g><line x1="${sx}" x2="${sx}" y1="${y(p) + (up ? -2 : 2)}" y2="${sy2}" stroke="${col}" stroke-width="1.3"/>`
+        + `<text class="lab" x="${x + 6}" y="124" text-anchor="middle" font-family="PS2" font-size="9" fill="#C99412"></text></g>`; });
+    return s; }
+  function ktDraw(){ dots(); clearTimeout(S.t); $0("l0ans").hidden = true; $0("l0res").textContent = ""; $0("l0go").hidden = true;
+    if (S.step === 0){ $0("l0say").textContent = "This flat sits on the B line. It means: every B in this line is B-flat.";
+      $0("l0sv").innerHTML = ktSVG(false); const k = $0("l0ks").querySelector(".gl"); k.setAttribute("opacity", ".7");
+      $0("l0next").hidden = false; $0("l0next").textContent = "GOT IT"; $0("l0next").onclick = () => { S.step = 1; S.tries = 0; ktDraw(); }; return; }
+    $0("l0next").hidden = true; $0("l0say").textContent = "TRAP! Tap the note the key signature changes.";
+    $0("l0sv").innerHTML = ktSVG(false);
+    $0("l0sv").querySelectorAll("[data-i]").forEach(g => g.addEventListener("click", () => ktTap(+g.dataset.i)));
+    S.t = setTimeout(ktHint, 3000); }
+  function ktHint(){ if (!S || S.done) return; const g = $0("l0sv").querySelector(`[data-i="${KT_TRAP}"] .gl`); if (g) g.setAttribute("opacity", ".45"); const k = $0("l0ks") && $0("l0ks").querySelector(".gl"); if (k) k.setAttribute("opacity", ".7");
+    $0("l0res").textContent = "HINT: FIND THE NOTE ON THE FLAT'S LINE"; }
+  function ktTap(i){ if (!S || S.done) return; const g = $0("l0sv").querySelector(`[data-i="${i}"]`), lab = g.querySelector(".lab");
+    if (i === KT_TRAP){ S.done = true; clearTimeout(S.t); beep(true); g.querySelectorAll(".hd path").forEach(t => t.setAttribute("fill", "#C99412")); g.querySelectorAll("line").forEach(l => l.setAttribute("stroke", "#C99412"));
+      lab.textContent = "B"; lab.setAttribute("x", +lab.getAttribute("x") - 4); lab.insertAdjacentHTML("afterend", GLF("flat", +lab.getAttribute("x") + 5, 121, "#C99412", .028)); g.querySelector(".gl").setAttribute("opacity", "0"); $0("l0res").textContent = "TRAP FOUND! IT'S B-FLAT."; clear(); }
+    else { beep(false); lab.setAttribute("fill", "#F06E5A"); lab.textContent = "X"; failed(`NOT THAT ONE: ${letterAt(S.clef, ktPos()[i])} STAYS ${letterAt(S.clef, ktPos()[i])}`); } }
+  const draw = () => MODE === "sd" ? sdDraw() : ktDraw();
+
+  /* ---- hook: the game's own start ---- */
+  /* the game's PLAY button (Key Trap's code sits in a block, so its start() can't be wrapped: catch the button's click first, then click it again) */
+  let busy = false; const btnId = MODE === "sd" ? "start" : "suGo";
+  D.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#" + btnId); if (!b || busy || !want()) return;
+    e.stopImmediatePropagation(); e.preventDefault(); open(() => { busy = true; try { b.click(); } finally { busy = false; } }); }, true);
+  window.L0 = {open: go => open(go || null), want, _s: () => S};
+})();
+</script>
 </body>
 </html>
