@@ -80,7 +80,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:8px}
 </main>
 <script>/* Supabase (free tier): class leaderboards. Publishable key = safe in the browser; table rules only allow reading and adding fresh scores. */
 const SB = {url:"https://nhcawhfoemijwkzepdpc.supabase.co", key:"sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz"};
-const SITE = "https://playbandcade.github.io";
+const SITE = "https://bandcade.com";
 async function sbFetch(path, opt = {}){
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
   try { const r = await fetch(SB.url + "/rest/v1/" + path, {...opt, signal: ctl.signal, headers: {apikey: SB.key, "Content-Type": "application/json", ...(opt.headers || {})}});
