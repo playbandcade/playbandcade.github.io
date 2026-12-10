@@ -3490,7 +3490,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9m", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
+  const VER = "d9o", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -6834,6 +6834,8 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
       nextT += barS; bi++; } }
   /* the app's stopAll() (carousel swipes, previews) also kills the queued music bar: queue the next bar straight away */
   try { const _sa = stopAll; stopAll = function(){ const r = _sa.apply(this, arguments); try { const c = ctx(); if (started && mus && c){ nextT = c.currentTime + .06; setTimeout(tick, 0); } } catch(_){} return r; }; } catch(_){}
+  window.__ol1go = () => { mus = true; greeted = true; paintSb(); if (onHome()) startLoop(); };
+  window.__ol1off = () => { mus = false; paintSb(); stopLoop(); };
   window.__ol1mus = () => { const c = ctx(); return {started, timer: !!timer, greeted, bi, nextT: +nextT.toFixed(2), now: c ? +c.currentTime.toFixed(2) : 0, g: bus ? +bus.gain.value.toFixed(3) : null, home: onHome()}; };
   function snd(){ if (!mus) return; const c = ctx(); if (!c) return;
     if (!greeted){ greeted = true; try { c.resume().then(() => { try { if (onHome()) jingle("start"); } catch(_){} }); } catch(_){} }
@@ -7489,43 +7491,84 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
 <style id="d9i-ct">#lv62 .pv .lvsfig{overflow:visible!important;padding-top:6px}#lv62 .pv .lvsfig svg{overflow:visible!important}#scrGame #quit .qt{display:none!important}.ctopts:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}</style>
 <style id="d9j-lv">#scrGame #hudLv{display:flex!important;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;min-width:0}#scrGame #hudLv>b,#scrGame #hudLv .cd{flex:none}#scrGame #hudLv .cn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#scrGame #hudLv .dd{display:none}#scrGame #hudLv::after{position:static!important;flex:none;margin-left:auto;transform:none!important}@media (max-width:430px){#scrGame #hudLv .cd{display:none}}@media (max-width:360px){#scrGame .hudbar #hudR small{display:none}#scrGame .hudbar #hudIco{display:none}}</style>
 <style id="d9lboot">
-#bcBoot{position:fixed;inset:0;z-index:2147483000;background:#05060F;display:grid;place-items:center;text-align:center;padding:24px}
-#bcBoot .in{display:grid;gap:22px;justify-items:center}
-#bcBoot .lg{font:clamp(26px,8.5vw,56px)/1 PS2,monospace;color:#FFF6E4;text-shadow:4px 4px 0 #000}#bcBoot .lg i{color:#FFC42E;font-style:normal}
-#bcBoot .pr{font:13px PS2,monospace;letter-spacing:.3em;color:#E86AA6;margin-top:-10px}
-#bcBoot button{font:16px PS2,monospace;letter-spacing:.14em;color:#10122A;background:#FFC42E;border:0;border-radius:12px;padding:18px 26px;box-shadow:0 6px 0 #8a6400;cursor:pointer;animation:bcbP 1.2s ease-in-out infinite}
-#bcBoot button:active{transform:translateY(3px);box-shadow:0 3px 0 #8a6400}
+#bcBoot{position:fixed;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden;touch-action:manipulation}
+#bcBoot .in{display:grid;gap:30px;justify-items:center;position:relative;z-index:2}
+#bcBoot .lg{font:clamp(30px,10vw,72px)/1 PS2,monospace;color:#FFF6E4;text-shadow:4px 4px 0 #2A2E63}#bcBoot .lg i{color:#FFC42E;font-style:normal}
+#bcBoot .pr{font:13px PS2,monospace;letter-spacing:.3em;text-indent:.3em;color:#E86AA6;margin-top:-16px}
+#bcBoot button{font:14px/1.5 PS2,monospace;letter-spacing:.08em;cursor:pointer;border:0}
+#bcBoot .go{color:#10122A;background:#FFC42E;border-radius:12px;padding:18px 22px;box-shadow:0 6px 0 #8a6400;animation:bcbP 1.2s ease-in-out infinite;margin-top:14px}
+#bcBoot .go:active{transform:translateY(3px);box-shadow:0 3px 0 #8a6400}
+#bcBoot .no{background:none;color:#9AA3C7;font-size:10px;min-height:44px;padding:10px 14px;margin-top:-14px}
+#bcBoot button:focus-visible{outline:3px solid #5BD0E6;outline-offset:4px}
 @keyframes bcbP{50%{box-shadow:0 6px 0 #8a6400,0 0 0 8px rgba(255,196,46,.25)}}
-#bcBoot label{font:11px PS2,monospace;letter-spacing:.12em;color:#FFF6E4;display:flex;gap:10px;align-items:center;cursor:pointer}
-#bcBoot input{width:22px;height:22px;accent-color:#FFC42E}
-#bcBoot.on{animation:bcbCrt .75s steps(12) forwards}#bcBoot.on .in{opacity:0}
-@keyframes bcbCrt{0%{clip-path:inset(49.5% 0 49.5% 0);background:#FFF6E4}30%{clip-path:inset(49.5% 0 49.5% 0);background:#FFF6E4}60%{clip-path:inset(0 0 0 0);background:#5BD0E6}100%{clip-path:inset(0 0 0 0);opacity:0}}
-@media (prefers-reduced-motion:reduce){#bcBoot button{animation:none}}
+#bcBoot canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:1}
+#bcBoot.on{padding:0;cursor:pointer}#bcBoot.on .in{display:none}
+@media (prefers-reduced-motion:reduce){#bcBoot .go{animation:none}#bcBoot.on{transition:opacity .5s}}
 </style>
 <script id="d9lbootjs">
-/* d9l (Tyler 9 Dec 4:33pm): PRESS START screen with SOUND ON ticked, CRT power-on, start-up jingle, then the home music.
-   Once per tab session; SOUND ON mirrors the home music button (#ol1snd, localStorage bcHomeMus). */
+/* d9o (Tyler 9 Dec 9:33pm): black start screen -> START WITH SOUND ON -> low synth rises + crackle -> fanfare -> old-TV static clears onto the cabinets.
+   Once per tab session; bandcade.com's Practice card clears the flag, so coming from the front page always plays it. A tap skips it.
+   Static is fine-grained and dim (the whole screen never flashes); reduced-motion gets a plain fade. The fanfare is original. */
 (function(){
   try { if (sessionStorage.getItem("bc-boot")) return; } catch(_){}
+  const T_PIC = 1.75, T_END = 2.5;      /* s: picture starts to show (fanfare pickup) / picture clean (last chord) */
+  function sound(){
+    const c = ac(), t0 = c.currentTime + .06, out = c.createGain(); out.gain.value = 1.05; out.connect(AU.master);
+    const osc = (type, f, t, d, v, dest, det) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (det) o.detune.value = det; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .015); g.gain.setValueAtTime(v, t + d * .55); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(dest); o.start(t); o.stop(t + d + .03); return o; };
+    /* 1. low synth, Bb rising an octave while the filter opens */
+    const lp = c.createBiquadFilter(), rg = c.createGain(); lp.type = "lowpass"; lp.Q.value = 5; lp.frequency.setValueAtTime(140, t0); lp.frequency.exponentialRampToValueAtTime(2600, t0 + T_PIC);
+    rg.gain.setValueAtTime(.0001, t0); rg.gain.exponentialRampToValueAtTime(.05, t0 + .25); rg.gain.exponentialRampToValueAtTime(.17, t0 + T_PIC - .05); rg.gain.exponentialRampToValueAtTime(.0001, t0 + T_PIC + .3); lp.connect(rg); rg.connect(out);
+    [[58.27, -9], [58.27, 9], [116.54, 4], [174.61, -4]].forEach(([f, d]) => { const o = c.createOscillator(); o.type = "sawtooth"; o.detune.value = d; o.frequency.setValueAtTime(f, t0); o.frequency.setValueAtTime(f, t0 + .35); o.frequency.exponentialRampToValueAtTime(f * 2, t0 + T_PIC); o.connect(lp); o.start(t0); o.stop(t0 + T_PIC + .35); });
+    /* 2. switch-on thunk, then crackle + hiss that dies as the picture clears */
+    const th = osc("sine", 150, t0, .16, .4, out); th.frequency.exponentialRampToValueAtTime(45, t0 + .14);
+    const L = Math.ceil(c.sampleRate * T_END), bf = c.createBuffer(1, L, c.sampleRate), x = bf.getChannelData(0); let pop = 0;
+    for (let i = 0; i < L; i++){ const k = i / L, env = k < .12 ? k / .12 : k > .7 ? (1 - k) / .3 : 1; if (Math.random() < 34 / c.sampleRate) pop = (Math.random() < .5 ? -1 : 1) * (.4 + Math.random() * .6); pop *= .985; x[i] = env * ((Math.random() * 2 - 1) * .07 + pop * (Math.random() * .6 + .4)); }
+    const n = c.createBufferSource(), hp = c.createBiquadFilter(), ng = c.createGain(); n.buffer = bf; hp.type = "highpass"; hp.frequency.value = 900; ng.gain.value = .3; n.connect(hp); hp.connect(ng); ng.connect(out); n.start(t0);
+    /* 3. fanfare: F Bb C | Eb chord | Bb chord (concert Bb), brassy saw + 8-bit square on top */
+    const f0 = t0 + T_PIC, hz = m => 440 * Math.pow(2, (m - 69) / 12);
+    const br = (m, t, d, v) => { const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(hz(m) * 1.5, t); f.frequency.exponentialRampToValueAtTime(hz(m) * 6, t + .06); f.frequency.exponentialRampToValueAtTime(hz(m) * 2.5, t + d); f.connect(out); osc("sawtooth", hz(m), t, d, v, f, -5); osc("sawtooth", hz(m), t, d, v, f, 5); };
+    [[65, 0], [70, .13], [72, .26]].forEach(([m, d]) => { br(m, f0 + d, .13, .24); osc("square", hz(m + 12), f0 + d, .1, .05, out); });
+    [51, 58, 63, 67, 75].forEach(m => br(m, f0 + .42, .25, .12)); osc("square", hz(75), f0 + .42, .22, .05, out);
+    [46, 53, 58, 65, 70, 74, 77].forEach(m => br(m, f0 + .7, 1.5, .11)); [70, 74, 77, 82].forEach((m, i) => osc("square", hz(m + 12), f0 + .7 + i * .06, .5, .035, out));
+    return out;
+  }
   function go(){
     if (document.getElementById("bcBoot")) return;
-    let on = true; try { on = localStorage.getItem("bcHomeMus") !== "0"; } catch(_){}
     const o = document.createElement("div"); o.id = "bcBoot"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Start Bandcade Practice");
-    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><button type="button" id="bcBootGo">PRESS START</button><label><input type="checkbox" id="bcBootSnd"' + (on ? " checked" : "") + '> SOUND ON</label></div>';
+    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
     document.body.appendChild(o);
-    const btn = document.getElementById("bcBootGo"); try { btn.focus(); } catch(_){}
-    o.addEventListener("pointerdown", e => e.stopPropagation(), true);
-    btn.onclick = () => {
-      const want = document.getElementById("bcBootSnd").checked, sb = document.getElementById("ol1snd");
-      try { sessionStorage.setItem("bc-boot", "1"); } catch(_){}
-      const isOn = sb ? !sb.classList.contains("off") : on;
-      o.classList.add("on"); setTimeout(() => o.remove(), 800);
-      if (!want){ if (sb && isOn) sb.click(); else try { localStorage.setItem("bcHomeMus", "0"); } catch(_){} return; }
-      try { ac().resume(); } catch(_){}
-      if (sb && !isOn){ sb.click(); try { jingle("start"); } catch(_){} return; }
-      o.style.pointerEvents = "none";
-      setTimeout(() => { try { document.body.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true})); } catch(_){} }, 0);
-    };
+    try { document.getElementById("bcBootGo").focus({focusVisible: false}); } catch(_){}
+    let run = false;
+    const start = want => { if (run) return; run = true;
+      try { sessionStorage.setItem("bc-boot", "1"); localStorage.setItem("bcHomeMus", want ? "1" : "0"); } catch(_){}
+      if (!want) try { __ol1off(); } catch(_){}
+      let bus = null; if (want) try { const c = ac(); c.resume(); bus = sound(); } catch(e){ console.warn("boot", e); }
+      const t0 = performance.now() + 60, calm = matchMedia("(prefers-reduced-motion:reduce)").matches; let over = false;
+      const music = ms => { if (want) setTimeout(() => { try { __ol1go(); } catch(_){} }, ms); };
+      const end = skip => { if (over) return; over = true; o.remove();
+        if (skip && bus) try { const c = ac(); bus.gain.setTargetAtTime(0, c.currentTime, .06); } catch(_){}
+        music(skip ? 250 : 1500); };                /* the last chord rings, then the home music */
+      o.classList.add("on");
+      setTimeout(() => { o.onclick = () => end(true); }, 350);
+      if (calm){ o.style.opacity = 0; setTimeout(() => end(false), T_END * 1000); return; }
+      const cv = document.createElement("canvas"), g = cv.getContext("2d"), W = cv.width = Math.min(340, Math.round(innerWidth / 3)), H = cv.height = Math.round(W * innerHeight / innerWidth); o.appendChild(cv);
+      const im = g.createImageData(W, H), d = im.data; let last = 0;
+      setTimeout(() => end(false), T_END * 1000 + 400);   /* never stuck, even if frames stop */
+      const frame = now => { if (over) return; const t = (now - t0) / 1000; if (t >= T_END) return end(false); requestAnimationFrame(frame);
+        if (now - last < 42) return; last = now;
+        const open = t < .3 ? 0 : Math.min(1, (t - .3) / .3), half = Math.max(1, open * open * H / 2), wide = Math.min(1, Math.max(0, t) / .25) * W / 2;
+        const p = Math.max(0, (t - T_PIC) / (T_END - T_PIC)), dens = 1 - p, roll = (t * .55 % 1) * H, tear = H * (.2 + .6 * Math.random()), tl = p > 0 ? 3 + Math.random() * 10 : 0;
+        if (p > 0){ o.style.background = "rgba(0,0,0," + (.75 * (1 - p) * (1 - p)).toFixed(2) + ")"; const bl = "blur(" + (5 * (1 - p)).toFixed(1) + "px) saturate(" + (1 + 1.5 * (1 - p)).toFixed(1) + ")"; o.style.webkitBackdropFilter = bl; o.style.backdropFilter = bl; }
+        for (let y = 0, i = 0; y < H; y++){ const dy = Math.abs(y - H / 2), line = dy < 1 && t < .6, band = Math.abs(y - roll) < H * .06, torn = Math.abs(y - tear) < tl, dim = y & 1 ? .72 : 1, ln = .75 + Math.random() * .5;
+          for (let x = 0; x < W; x++, i += 4){ const dx = Math.abs(x - W / 2);
+            if (t < .6 && (dy > half || (open === 0 && dx > wide))){ d[i + 3] = 0; continue; }
+            if (line){ d[i] = 255; d[i + 1] = 246; d[i + 2] = 228; d[i + 3] = 230; continue; }
+            const v = Math.random(), a = v * v * 190 * dim * ln + (band ? 34 : 0); d[i] = a * .92; d[i + 1] = a; d[i + 2] = a * 1.12;
+            d[i + 3] = p === 0 ? 255 : torn ? 235 * Math.random() : Math.random() < dens * (band ? 1 : .85) ? 235 * dens + 20 : 0; } }
+        g.putImageData(im, 0, 0); };
+      requestAnimationFrame(frame); };
+    document.getElementById("bcBootGo").onclick = e => { e.stopPropagation(); start(true); };
+    document.getElementById("bcBootNo").onclick = e => { e.stopPropagation(); start(false); };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
