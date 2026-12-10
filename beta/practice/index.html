@@ -818,7 +818,41 @@ window.B59CAS = function(b, o){ b = (+b || 0) | 0; if (o === undefined && window
 #l0 .l0padw{flex:0 1 34vh!important;min-height:200px;max-height:320px!important;margin-top:clamp(10px,2vh,22px)!important}
 #l0 .l0ans{margin-top:clamp(10px,2vh,22px)!important}#l0 .l0ans.two .l0a,#l0 .l0ans.four .l0a{min-height:88px;font-size:15px}#l0 .l0a{min-height:70px}
 #l0 .l0btns{margin:clamp(14px,2.4vh,24px) 0 auto!important}#l0 .l0btn{min-height:58px}}
-</style><style>@media(max-width:340px),(max-height:500px){#tapSndRow .tapbt{display:none}}</style></head>
+</style><style>@media(max-width:340px),(max-height:500px){#tapSndRow .tapbt{display:none}}</style><style id="lv2css">
+#bcpL.lv2on{overflow:hidden!important}#bcpL.lv2on .bl-top{display:none!important}#bcpL.lv2on .bl-wrap{height:100dvh!important;min-height:0!important;padding:0!important;max-width:520px;margin:0 auto}#bcpL.lv2on #blApp{height:100%!important;padding:0!important;margin:0!important;display:block!important}
+#bcpL .lv2{height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));font-family:Fred,Fredoka,sans-serif}
+#bcpL .lv2 button{font:400 11px/1.2 PS2,monospace!important;letter-spacing:.04em;border:2px solid #2E3A5C;background:#18223A;color:#FFF6E4;border-radius:10px;min-height:44px;margin:0;padding:4px 10px;box-shadow:none;cursor:pointer}
+#bcpL .lv2 .hd{display:flex;gap:8px;align-items:center;flex:none}#bcpL .lv2 .hd .nm{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;font:400 20px/1 Lilita,"Lilita One",sans-serif;color:#FFF6E4;white-space:nowrap}#bcpL .lv2 .hd .nm canvas{width:26px;height:26px;image-rendering:pixelated;border-radius:5px;border:2px solid #FFC42E}
+#bcpL .lv2 .hd .bk{border-color:#FFC42E;color:#FFC42E}
+#bcpL .lv2 .vst{flex:1 1 auto;min-height:150px;position:relative;display:flex;justify-content:center;align-items:stretch;border:3px solid #2E3A5C;border-radius:16px;overflow:hidden;background:#0B0F1E}
+#bcpL .lv2 .vst canvas{position:absolute;inset:0;margin:auto;image-rendering:pixelated;height:100%;width:auto;aspect-ratio:1;max-width:none}
+#bcpL .lv2 .vst .bgfill{filter:blur(14px) brightness(.6);transform:scale(1.5)}
+#bcpL .lv2 .tal{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}#bcpL .lv2 .tal span{display:flex;align-items:center;gap:6px;background:rgba(11,15,30,.86);border-radius:9px;padding:5px 8px;font:400 11px/1 PS2,monospace;color:#FFF6E4}#bcpL .lv2 .tal svg,#bcpL .lv2 .tal img,#bcpL .lv2 .tal canvas{position:static!important;width:18px!important;height:18px!important;margin:0!important}
+#bcpL .lv2 .ttl{flex:none;text-align:center;color:#FFC42E;font:400 10px/1.2 PS2,monospace;white-space:nowrap;margin:-2px 0 0}
+#bcpL .lv2 .act{flex:none;display:flex;align-items:center;gap:8px;min-height:48px}#bcpL .lv2 .act .w{flex:1;min-width:0}#bcpL .lv2 .act b{display:block;font:500 18px/1.15 Fred,Fredoka,sans-serif;color:#FFF6E4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bcpL .lv2 .act small{font:400 14px/1.2 Fred,Fredoka,sans-serif;color:#A9B4D0}
+#bcpL .lv2 .act button{min-width:142px}#bcpL .lv2 .act .buy{background:#57D48A;border-color:#57D48A;color:#0D1422}#bcpL .lv2 .act .on{background:#18223A;color:#8FE3B4;border-color:#2E6B4C}#bcpL .lv2 .act .no{color:#A9B4D0}
+#bcpL .lv2 .cats{flex:none;display:flex;gap:5px}#bcpL .lv2 .cats button{flex:1 1 auto;padding:4px 5px;font:500 14px/1 Fred,Fredoka,sans-serif!important;letter-spacing:0}#bcpL .lv2 .cats [aria-selected=true]{background:#FFC42E;border-color:#FFC42E;color:#0D1422}
+#bcpL .lv2 .subs{flex:none;display:flex;gap:6px}#bcpL .lv2 .subs button{flex:1;min-height:36px;font:500 14px/1 Fred,Fredoka,sans-serif!important;letter-spacing:0;padding:2px 4px;background:transparent}#bcpL .lv2 .subs [aria-selected=true]{border-color:#FFC42E;color:#FFC42E}
+#bcpL .lv2 .tray{flex:none;height:202px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,97px);grid-auto-columns:80px;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-content:start}#bcpL .lv2 .tray::-webkit-scrollbar{display:none}
+#bcpL .lv2 .it{position:relative;min-height:0!important;padding:3px!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;background:#121A2E!important}#bcpL .lv2 .it canvas{width:64px;height:64px;image-rendering:pixelated;border-radius:7px;flex:none}#bcpL .lv2 .it i{font:500 12px/1 Fred,Fredoka,sans-serif;font-style:normal;white-space:nowrap;letter-spacing:0;color:#FFF6E4;max-width:74px;overflow:hidden;text-overflow:ellipsis}
+#bcpL .lv2 .it[aria-pressed=true]{border-color:#FFC42E;background:#2B2A2C!important}#bcpL .lv2 .it u{position:absolute;left:5px;right:5px;bottom:25px;text-decoration:none;background:rgba(11,15,30,.9);border-radius:5px;padding:3px 0;font:400 9px/1 PS2,monospace;color:#FFC42E;letter-spacing:0}#bcpL .lv2 .it .sw{width:60px;height:60px;border-radius:12px;margin:2px;border:2px solid #0B0F1E;flex:none}
+#bcpL .lv2 .play{flex:none;background:#FFC42E!important;color:#0D1422!important;border-color:#FFC42E!important;font-size:18px!important;min-height:54px!important;box-shadow:0 4px 0 #B98510!important;margin-bottom:4px!important}
+#bcpL .lv2 .bdg{grid-column:auto}#bcpL .lv2 .tray.bd{grid-auto-columns:184px}#bcpL .lv2 .bd .it{flex-direction:row;gap:8px;padding:8px!important;text-align:left;align-items:center}#bcpL .lv2 .bd .it canvas{width:48px;height:48px}#bcpL .lv2 .bd .it i{white-space:normal;font-size:14px;line-height:1.15;max-width:none}#bcpL .lv2 .bd .it.no{opacity:.6}
+@media(max-height:720px){#bcpL .lv2{gap:6px}#bcpL .lv2 .tray{height:97px;grid-template-rows:97px}#bcpL .lv2 .play{min-height:48px!important}}
+#bcpL .lv2 .vst canvas{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}#bcpL .lv2 .vst .bgfill{object-fit:cover}
+#bcpL .bl-keys [data-k=back],#bcpL .bl-keys [data-k=x]{font-size:13px;letter-spacing:0;padding:8px 2px}@media(max-height:640px){#bcpL.np12 .bl-wrap{padding-bottom:8px!important}#bcpL.np12 .bl-top{margin-bottom:6px!important}#bcpL.np12 .bl-card{padding:10px 12px!important}#bcpL.np12 h1{font-size:20px!important;line-height:1.15!important}#bcpL.np12 .bl-names{gap:6px;margin:8px 0}#bcpL.np12 .bl-names button{min-height:54px;padding:4px 12px}#bcpL.np12 .bl-card:has(.bl-names)>p{display:none}#bcpL.np12 .bl-pinrow{margin:6px 0}#bcpL.np12 .bl-keys{gap:7px}#bcpL.np12 .bl-keys button{min-height:50px}#bcpL.np12 .bl-err{min-height:1.2em;line-height:1.2}}@media(max-height:480px) and (orientation:landscape){#bcpL.np12 .bl-names{grid-template-columns:1fr 1fr}#bcpL.np12 .bl-keys{grid-template-columns:repeat(6,1fr);max-width:none}}
+#bcpL .lv2 .set{position:absolute;left:8px;top:8px;z-index:2;width:44px;min-width:44px;padding:0!important;display:grid;place-items:center;background:rgba(11,15,30,.86)}#bcpL .lv2 .set svg{width:22px;height:22px;display:block}
+#bcpL .lv2 button:focus-visible{outline:3px solid #F06E5A!important;outline-offset:2px}
+#bcpL .lv2 .rw{flex:none;display:flex;align-items:center;gap:10px;text-align:left}#bcpL .lv2 .rw>div{flex:1;min-width:0}#bcpL .lv2 .rw b{display:block;font:500 17px/1.2 Fred,Fredoka,sans-serif;color:#FFF6E4}#bcpL .lv2 .rw small{display:block;font:400 14px/1.2 Fred,Fredoka,sans-serif;color:#A9B4D0}#bcpL .lv2 .rw button{flex:none;width:108px}#bcpL .lv2 .rw .yes{background:#57D48A;border-color:#57D48A;color:#0D1422}#bcpL .lv2 .rw .bad{color:#FF9A8A;border-color:#7A3F3A}#bcpL .lv2 .rw .arm{background:#F06E5A;border-color:#F06E5A;color:#0D1422;font-size:9px!important}
+#bcpL .lv2 .svl{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto}#bcpL .lv2 .svl .rw{background:#121A2E;border:2px solid #2E3A5C;border-radius:12px;padding:9px 10px}#bcpL .lv2 .who{display:flex;align-items:center;gap:12px;padding:2px 2px 6px;text-align:left}#bcpL .lv2 .who canvas{width:76px;height:76px;image-rendering:pixelated;border-radius:12px;flex:none}#bcpL .lv2 .who b{display:block;font:400 22px/1.15 Lilita,"Lilita One",sans-serif}#bcpL .lv2 .who small{font:400 14px/1.3 Fred,Fredoka,sans-serif;color:#A9B4D0}#bcpL .lv2.sv .nm{padding-right:76px}
+#bcpL .lv2 .stp{flex:none;min-width:62px;text-align:center;font:400 9px/1.3 PS2,monospace;color:#FFC42E}
+@media(max-width:350px){#bcpL .lv2 .cats{gap:3px}#bcpL .lv2 .cats button{padding:4px 2px;font-size:12.5px!important}#bcpL .lv2 .hd .nm{font-size:17px;gap:5px}#bcpL .lv2 .hd button{padding:4px 7px;font-size:10px!important}#bcpL .lv2 .act button{min-width:118px;font-size:10px!important}}
+@media(max-height:600px){#bcpL .lv2.sv .who canvas{width:48px;height:48px}#bcpL .lv2 .svl .rw{padding:6px 9px}}
+/* laptop, tablet or phone on its side: picture on the left, everything else on the right, the tray scrolls up and down */
+@media(min-width:640px) and (orientation:landscape){#bcpL.lv2on .bl-wrap{max-width:1080px}#bcpL .lv2:not(.sv){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto;column-gap:18px}#bcpL .lv2 .hd,#bcpL .lv2 .ttl{grid-column:1/3}#bcpL .lv2 .hd{grid-row:1}#bcpL .lv2 .ttl{grid-row:2}#bcpL .lv2 .vst{grid-column:1;grid-row:3/9;min-height:0}#bcpL .lv2 .act{grid-column:2;grid-row:3}#bcpL .lv2 .cats{grid-column:2;grid-row:4}#bcpL .lv2 .subs{grid-column:2;grid-row:5}#bcpL .lv2 .tray,#bcpL .lv2 .tray.bd{grid-column:2;grid-row:6;height:auto;min-height:0;grid-auto-flow:row;grid-template-rows:none;grid-auto-rows:97px;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));grid-auto-columns:auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3D4C78 transparent}#bcpL .lv2 .tray::-webkit-scrollbar{display:block;width:8px}#bcpL .lv2 .tray::-webkit-scrollbar-thumb{background:#3D4C78;border-radius:4px}#bcpL .lv2 .tray.bd{grid-template-columns:repeat(auto-fill,minmax(184px,1fr))}#bcpL .lv2>.rw{grid-column:2;grid-row:7}#bcpL .lv2 .play{grid-column:2;grid-row:8}#bcpL .lv2.sv{max-width:560px;margin:0 auto}}
+@media(min-width:900px) and (min-height:600px) and (orientation:landscape){#bcpL .lv2:not(.sv){padding:18px 20px;gap:10px;column-gap:24px}#bcpL .lv2 .ttl{font-size:12px}#bcpL .lv2 .hd .nm{font-size:26px}#bcpL.lv2on .bl-wrap{height:min(100dvh,820px)!important}#bcpL .lv2 .cats button,#bcpL .lv2 .subs button{font-size:16px!important}#bcpL .lv2 .tray{grid-auto-rows:104px!important}#bcpL .lv2 .it canvas{width:70px;height:70px}}
+@media(max-height:480px) and (orientation:landscape){#bcpL .lv2{gap:4px!important;column-gap:12px!important;padding-top:4px!important;padding-bottom:4px!important}#bcpL .lv2 .act{min-height:44px}#bcpL .lv2 .play{min-height:44px!important;box-shadow:none!important;margin-bottom:0!important}}
+</style></head>
 <body>
 <script>/* ===== RULE 74 (2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live (d43) and Practice (d44) UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
@@ -2091,7 +2125,7 @@ function renderMusic(staves, o = {}){
   /* pick bars-per-line so the music is as big as possible on this screen */
   let per = o.per || (cfg.per !== "auto" ? Math.min(nb, +cfg.per) : 0);
   if (!per){
-    const wrap = $("musicWrap"), cw = Math.max(320, (wrap ? wrap.clientWidth : 1200) - 36), ch = o.ch || window.__mh || Math.max(300, window.innerHeight - 330);
+    const wrap = $("musicWrap"), cw = Math.max(320, (wrap ? wrap.clientWidth : 1200) - 36), ch = o.ch || (matchMedia("(orientation:landscape) and (max-height:520px)").matches && wrap && wrap.clientHeight > 60 ? Math.max(90, Math.min(wrap.clientHeight, window.innerHeight - 224) - 16) : 0) || window.__mh || Math.max(300, window.innerHeight - 330);
     const opts = [...new Set([Math.min(nb, 4), Math.min(nb, 2), 1].filter(x => x >= 1 && x <= nb))];
     let best = -1; const cand = [];
     opts.forEach(pp => { let mx = 0; for (let b = 0; b < nb; b += pp) mx = Math.max(mx, natSum(b, Math.min(nb, b + pp)) * (Math.min(nb, b + pp) - b < pp ? pp / (Math.min(nb, b + pp) - b) : 1)); const W0 = 70 + 3.4*SP + sig0*1.05*SP + 3.0*SP + mx, H0 = Math.ceil(nb / pp) * (staves.reduce((a, st) => a + stH0(st), 0) + .8*SP);
@@ -3622,8 +3656,10 @@ const BCSP = (() => {
   const DK = '#181A22', CREAM = '#FFF6E4', GOLD = '#FFC42E', GOLDD = '#C98A12', GOLDL = '#FFE9A0',
         CORAL = '#F06E5A', CORALD = '#B8483A', BLUE = '#4F8FE8', BLUED = '#2F5FB0', WHITE = '#FFFFFF';
   const SKINS = ['#FCDCC4', '#F1C27D', '#E0A877', '#C68642', '#8D5524', '#5C3A1E'];
-  const HAIRS = { brown: '#4A3122', black: '#1F1B1E', blonde: '#E8C15A', red: '#B5532E', blue: '#4F8FE8', coral: '#F06E5A' };
-  const TOPS = { gold: '#FFC42E', blue: '#4F8FE8', green: '#4E9F6A', coral: '#F06E5A', purple: '#8A6BE0' };
+  const HAIRS = { brown: '#4A3122', black: '#2A252B', blonde: '#E8C15A', red: '#B5532E', blue: '#4F8FE8', coral: '#F06E5A',
+    darkbrown: '#2E1D16', auburn: '#7A2E22', ginger: '#DB7A35', sandy: '#B98A54', platinum: '#F0E6CC', silver: '#A9B0C2', pink: '#F58AC0', purple: '#8A55D8', teal: '#2FB3A8', green: '#57B85C' };
+  const TOPS = { gold: '#FFC42E', blue: '#4F8FE8', green: '#4E9F6A', coral: '#F06E5A', purple: '#8A6BE0',
+    red: '#CF3B3F', orange: '#F2903A', pink: '#F48BBE', teal: '#2FA7A0', navy: '#2C3F86', maroon: '#7C2438', white: '#ECEAF2', black: '#2B2D3A' };
 
   function shade(hex, f) { // f<1 darker, f>1 lighter
     const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
@@ -4045,14 +4081,66 @@ const BCSP = (() => {
   };
 
   /* ---------- hair (d48, the director: 'Make the hair better more detail/softer/detail'): rounded cap, 4 tones, strands, soft fringe ---------- */
+  let HSK = '#E0A877';   // skin under the hair (fade)
+  const hx = c => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const mix = (a, b, k) => { const p = hx(a), q = hx(b); return '#' + p.map((v, i) => Math.round(v + (q[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+  const inPoly = (P0, x, y) => { let c = false; for (let i = 0, j = P0.length - 1; i < P0.length; j = i++) { const [a, b] = P0[i], [e, f] = P0[j]; if ((b > y) !== (f > y) && x < (e - a) * (y - b) / (f - b) + a) c = !c; } return c; };
+  /* mass(points, {c, l, d, s, ol, face}): fill + lit top-left edge + shaded right/bottom edge + outline. s = grid step (1 or .5). Over the forehead the outline is a soft hair shadow, not black. */
+  function mass(pts, o) { const s = o.s || 1, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.floor(Math.min(...xs)) - 1, x1 = Math.ceil(Math.max(...xs)) + 1, y0 = Math.floor(Math.min(...ys)) - 1, y1 = Math.ceil(Math.max(...ys)) + 1;
+    const W = Math.round((x1 - x0) / s), H0 = Math.round((y1 - y0) / s), on = (i, j) => i >= 0 && j >= 0 && i < W && j < H0 && M[j * W + i], M = new Uint8Array(W * H0);
+    for (let j = 0; j < H0; j++) for (let i = 0; i < W; i++) M[j * W + i] = inPoly(pts, x0 + (i + .5) * s, y0 + (j + .5) * s) ? 1 : 0;
+    const q = (i, j, c) => R(x0 + i * s, y0 + j * s, s, s, c);
+    for (let j = 0; j < H0; j++) for (let i = 0; i < W; i++) if (!on(i, j) && (on(i - 1, j) || on(i + 1, j) || on(i, j - 1) || on(i, j + 1))) { const x = x0 + i * s, y = y0 + j * s; if (o.face && x >= 16 && x < 32 && y >= 10) { if (on(i, j - 1)) q(i, j, o.face); } else if (o.ol !== null) q(i, j, o.ol || DK); }
+    for (let j = 0; j < H0; j++) for (let i = 0; i < W; i++) if (on(i, j)) q(i, j, !on(i, j - 1) || (!on(i - 1, j) && on(i + 1, j)) ? (o.l || o.c) : !on(i + 1, j) || !on(i, j + 1) ? (o.d || o.c) : o.c); }
+  const curve = (a, b, c, col, s = 1) => { const n = 40, seen = {}; for (let i = 0; i <= n; i++) { const t = i / n, x = (1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * b[0] + t * t * c[0], y = (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * b[1] + t * t * c[1], X0 = Math.floor(x / s) * s, Y0 = Math.floor(y / s) * s, k = X0 + '|' + Y0; if (!seen[k]) { seen[k] = 1; R(X0, Y0, s, s, col); } } };
+  const mir = a => a.map(([x, y]) => [48 - x, y]);
   function hair(style, col) {
-    const d = shade(col, .7), dd = shade(col, .55), l = shade(col, 1.28), ll = shade(col, 1.5);
+    const dk0 = lum(col) < .16, d = shade(col, dk0 ? .5 : .7), dd = shade(col, .55), l = shade(col, 1.28), ll = shade(col, 1.5);
     const cap = (x, y, w, h, r) => { shp(x - 1, y - 1, w + 2, h + 2, r + 1, DK); shp(x, y, w, h, r, col); };
     const sheen = (x0, y, w) => { R(x0, y, w, 1, l); R(x0 + 2, y, Math.max(1, w - 6), 1, ll); };
     const strands = (xs, y0, y1) => { for (const x of xs) for (let y = y0; y <= y1; y++) P(x + ((y - y0) >> 1), y, d); };
     // soft fringe: uneven locks over the forehead, each lock 2-3 px with a dark tip
     const fringe = (x0, x1, y, locks) => { for (let i = 0; i < locks.length; i++) { const x = x0 + Math.round(i * (x1 - x0) / locks.length), h = locks[i];
       R(x, y, 3, h, col); P(x, y + h - 1, d); P(x + 2, y + h - 2, d); R(x - 1, y + h, 1, 1, DK); } };
+
+    const lock0 = 0;
+    /* LOCKER v2 (9 Dec, Tyler: "We need a lot more hairstyles the long hair one is very straight and flat and the spikes is kind of weird") */
+    const lock = (pts, w, tip = 1) => { // a soft lock of hair: list of [x,y] centres, width w, tapered tip
+      const o = []; for (let q = 1; q < pts.length; q++) line(pts[q - 1][0], pts[q - 1][1], pts[q][0], pts[q][1], (x, y) => o.push([x, y]));
+      const ww = i => Math.max(1, i > o.length - 4 && tip ? w - (i - (o.length - 4)) : w);
+      o.forEach(([x, y], i) => R(x - (ww(i) >> 1) - 1, y, ww(i) + 2, 1, DK)); const e = o[o.length - 1]; P(e[0], e[1] + 1, DK);
+      o.forEach(([x, y], i) => { const k = ww(i), x0 = x - (k >> 1); R(x0, y, k, 1, col); if (k > 2) { P(x0, y, l); P(x0 + k - 1, y, d); } if (k > 3 && i % 5 === 2) P(x0 + 2, y, d); }); };
+    const part = (x, y0, y1) => { for (let y = y0; y <= y1; y++) P(x, y, d); };
+    const frame = y1 => { R(14, 12, 3, y1 - 12, col); R(13, 12, 1, y1 - 12, DK); R(31, 12, 3, y1 - 12, col); R(34, 12, 1, y1 - 12, DK); P(16, y1 - 1, d); P(31, y1 - 1, d); P(14, 14, l); };
+    const wm = k => '#' + hx(col).map(v => Math.min(255, Math.round(v * k + 10)).toString(16).padStart(2, '0')).join(''), lw = lum(col) > .6 ? l : wm(1.28), lw2 = lum(col) > .6 ? ll : wm(1.6), sd = shade(col, .5), HM0 = { c: col, l: lw, d, face: sd };
+    if (style === 'spiky') { // tufts, all a little different and leaning to one side (the first version looked like a crown)
+      mass([[15, 18], [15, 12], [12, 9.6], [15, 9], [14, 5.5], [18, 7], [19.4, 3], [22.4, 5.8], [26, 2], [27, 5.6], [31.6, 3.6], [31, 7], [35.4, 7.6], [33, 10.6], [33, 18], [31.6, 18], [31.4, 13.4], [29, 15.8], [27.6, 13], [25, 15.6], [23, 13], [20.6, 15.8], [19, 13], [17, 15], [16.4, 18]], HM0);
+      curve([18, 8], [20, 9], [20, 13], d); curve([23, 7], [25, 9], [24, 12], d); curve([28, 7], [29, 9], [28, 12], d); curve([20, 5], [21, 7], [22, 9], lw); curve([26, 4], [26, 6], [27, 8], lw); return; }
+    if (style === 'long' || style === 'wavy') { const wv = style === 'wavy';
+      const side = wv ? [[17, 9], [13.4, 13], [12, 16], [13.6, 19], [11, 23], [12.8, 26], [10.8, 30], [13, 33], [15.4, 30.4], [17, 27], [15.6, 24], [17.2, 20], [16, 17], [17, 13]] : [[17, 9], [13.4, 12], [12.2, 18], [12.4, 24], [11, 30], [12.6, 33], [15.6, 31.6], [16.6, 26], [16, 20], [17, 13]];
+      mass(side, { c: col, l: lw, d }); mass(mir(side), { c: col, l: col, d });
+      mass([[14, 15], [14, 10], [17, 6.6], [21, 5.4], [27, 5.4], [31, 6.6], [34, 10], [34, 15], [32, 17], [31, 14], [27, 12.4], [24, 9.6], [21, 12.4], [17, 14], [16, 17]], HM0);
+      for (const x of [14, 33]) { curve([x, 13], wv ? [x + (x < 24 ? 2 : -2), 18] : [x, 20], [x + (x < 24 ? 0 : -1), 29], d); } curve([24, 6], [24, 8], [24, 9], d); curve([22, 7], [18, 8], [16, 12], d); curve([26, 7], [30, 8], [32, 12], d); R(18, 7, 3, 1, lw2); R(27, 7, 3, 1, lw); return; }
+    if (style === 'bob') { cap(14, 6, 20, 9, 7); frame(22); R(13, 22, 5, 1, DK); R(30, 22, 5, 1, DK); R(13, 20, 4, 2, col); R(31, 20, 4, 2, col); R(12, 19, 1, 3, DK); R(35, 19, 1, 3, DK); P(16, 21, d); P(31, 21, d); R(17, 12, 14, 3, col); for (let x = 18; x < 31; x += 3) { P(x, 14, d); } R(17, 15, 14, 1, shade(col, .45)); sheen(18, 8, 11); return; }
+    if (style === 'ponytail') { mass([[15, 15], [15, 10], [18, 6.8], [23, 5.6], [29, 6], [33, 9], [33, 15], [31.8, 14.6], [30, 12.4], [24, 11], [18, 12.6], [16.2, 14.6]], HM0);
+      curve([17, 12], [22, 8], [32, 8], d); curve([21, 11], [26, 9], [32, 9], d); curve([18, 8], [23, 6], [29, 7], lw2); box(31, 5, 4, 5, GOLD); P(32, 6, GOLDL); P(33, 8, GOLDD); return; }
+    if (style === 'braids') { const li = dk0 ? mix(col, '#8E7A86', .5) : lw; mass([[15, 17], [14.8, 11], [18, 7.6], [24, 6.6], [30, 7.6], [33.2, 11], [33, 17], [31.8, 17], [31, 13.6], [27.6, 12], [24, 9.6], [20.4, 12], [17, 13.6], [16.2, 17]], HM0);
+      curve([24, 7], [24, 8], [24, 10], sd); curve([23, 8], [19, 9], [17, 13], d); curve([25, 8], [29, 9], [31, 13], d); R(18, 8, 3, 1, li); R(27, 8, 3, 1, li);
+      for (const s of [-1, 1]) { const X0 = k => 24 + s * (9.6 + (k > 1 ? .4 : 0)); for (let k = 0; k < 5; k++) { const x = X0(k), y = 16.5 + k * 3; mass([[x - 2, y + .2], [x, y - .8], [x + 2, y + .2], [x + 1.7, y + 2.6], [x, y + 3.4], [x - 1.7, y + 2.6]], { s: .5, c: col, l: col, d: col }); }
+        for (let k = 0; k < 5; k++) { const x = X0(k), y = 16.5 + k * 3; mass([[x - 2, y + .2], [x, y - .8], [x + 2, y + .2], [x + 1.7, y + 2.6], [x, y + 3.4], [x - 1.7, y + 2.6]], { s: .5, ol: null, c: col, l: li, d: sd }); R(x - .5, y + 2, 1, .5, sd); }
+        const x = X0(5); R(x - 1.5, 31, 3, 1.5, CORAL); mass([[x - 1, 32.5], [x + 1, 32.5], [x + 1.2, 34.5], [x, 35.6], [x - 1.2, 34.5]], { s: .5, c: col, l: li, d }); } return; }
+    if (style === 'afro') { R(15, 7, 18, 7, col); for (let x = 15; x < 33; x += 2) P(x, 13 + (x % 4 ? 0 : 1), col); R(14, 12, 2, 6, col); R(32, 12, 2, 6, col); for (const [x, y] of [[16, 5], [21, 3], [27, 4], [32, 7], [12, 9], [19, 8], [25, 8], [30, 11], [14, 13], [34, 13], [23, 6], [17, 11], [28, 10]]) { P(x, y, l); P(x + 1, y + 1, d); } return; }
+    if (style === 'shaved') { for (let y = 8; y < 18; y++) { const k = y < 12 ? .5 : [.46, .38, .3, .22, .14, .07][y - 12], c = mix(HSK, col, k); if (y < 12) { const w = [6, 8, 9, 9][y - 8]; R(24 - w, y, w * 2, 1, c); } else { R(15, y, 2, 1, c); R(31, y, 2, 1, c); } } R(17, 12, 14, 1, mix(HSK, col, .34)); R(18, 7, 12, 1, DK); R(16, 8, 2, 1, DK); R(30, 8, 2, 1, DK); R(15, 9, 1, 1, DK); R(32, 9, 1, 1, DK); for (let y = 9; y < 12; y++) for (let x = 17 + (y % 2); x < 31; x += 3) P(x, y, mix(HSK, col, .66)); R(19, 8, 6, 1, mix(HSK, '#FFFFFF', .28)); return; }
+    if (style === 'fade') { // lower and rounder than before; sharp hairline, sides fade into the skin
+      for (let y = 11; y < 19; y++) { const k = [.92, .85, .7, .55, .4, .26, .14, .06][y - 11], c = mix(HSK, col, k); R(15, y, 2, 1, c); R(31, y, 2, 1, c); if (y < 14) { P(17, y, mix(HSK, col, k * .8)); P(30, y, mix(HSK, col, k * .8)); } }
+      mass([[15, 12.6], [15, 10], [17, 7.8], [20.5, 6.8], [27.5, 6.8], [31, 7.8], [33, 10], [33, 12.6]], { c: col, l: col, d: col }); R(17, 12, 14, 1, col); R(17, 13, 14, 1, mix(HSK, col, .35));
+      for (let y = 8; y < 12; y++) for (let x = 17 + (y % 2); x < 32; x += 2) P(x, y, (x + y * 3) % 4 < 2 ? (dk0 ? lw : d) : col); R(20, 7, 7, 1, lw); return; }
+    if (style === 'swoop') { // side part, lower on top
+      mass([[15, 18], [14.8, 12], [14.8, 9.6], [17.4, 7], [22, 5.8], [28, 5.8], [32, 7.6], [33.4, 10.6], [33, 18], [31.6, 18], [31.4, 13.6], [29.6, 11], [27.6, 13], [23, 14.8], [17.6, 15.6], [18.6, 14], [16.6, 14.6], [16.4, 18]], HM0);
+      curve([29, 10], [25, 13], [19, 14], d); curve([28, 8], [22, 10], [17, 13], d); curve([29, 7], [21, 7], [16, 11], lw); curve([27, 6.5], [22, 6], [18, 8], lw2); curve([30, 8], [32, 10], [32, 14], d); return; }
+    if (style === 'bun') { shp(18, 0, 12, 8, 4, DK); shp(19, 1, 10, 6, 3, col); R(21, 1, 5, 1, lw); curve([20, 4], [23, 2], [27, 4], d); curve([22, 5], [24, 4], [27, 5], d); R(20, 6, 8, 1, CORAL); mass([[15, 17], [14.8, 11], [18, 7.6], [24, 6.6], [30, 7.6], [33.2, 11], [33, 17], [31.8, 17], [31, 13.6], [28, 12], [24, 11.4], [20, 12], [17, 13.6], [16.2, 17]], HM0); curve([24, 7], [19, 8], [17, 12], d); curve([24, 7], [23, 9], [22, 11], d); curve([24, 7], [29, 8], [31, 12], d); R(18, 8, 3, 1, lw); return; }
+    if (style === 'locs') { cap(14, 5, 20, 9, 7); for (const [x, e] of [[13, 25], [16, 17], [31, 17], [34, 25]]) { R(x - 1, 10, 4, e - 9, DK); R(x, 10, 2, e - 11, col); for (let y = 12; y < e - 1; y += 3) { P(x, y, l); P(x + 1, y + 1, d); } } for (const x of [18, 21, 24, 27]) { R(x, 9, 2, 5, col); P(x, 13, d); P(x + 1, 10, l); } P(13, 22, GOLD); P(14, 22, GOLD); P(34, 20, GOLD); P(35, 20, GOLD); sheen(18, 7, 10); return; }
+    if (style === 'scarf') { shp(12, 4, 24, 24, 10, DK); shp(13, 5, 22, 22, 9, col); shp(17, 11, 14, 14, 5, DK); C.save(); C.beginPath(); C.rect(18, 12, 12, 12); C.clip(); C.restore(); for (let i = 0; i < 10; i++) { P(16 + i, 7 + (i >> 3), l); P(14, 10 + i, d); P(33, 11 + i, d); } return; }
     if (style === 'short') { cap(15, 7, 18, 8, 5); R(15, 12, 2, 6, col); R(31, 12, 2, 6, col); R(14, 12, 1, 6, DK); R(33, 12, 1, 6, DK);
       fringe(17, 31, 13, [2, 3, 2, 3, 2]); sheen(18, 9, 11); strands([20, 24, 28], 10, 12); P(16, 16, d); P(31, 16, d); R(17, 8, 3, 1, dd); }
     if (style === 'spiky') { cap(15, 8, 18, 7, 4); for (const [x, h] of [[15, 4], [19, 5], [23, 6], [27, 5], [30, 3]]) { R(x, 8 - h, 3, h + 1, DK); R(x + 1, 9 - h, 1, h, col); P(x + 1, 9 - h, l); }
@@ -4063,7 +4151,7 @@ const BCSP = (() => {
     if (style === 'puffs') { for (const x of [10, 29]) { shp(x, 3, 9, 9, 4, DK); shp(x + 1, 4, 7, 7, 3, col); R(x + 2, 5, 3, 1, l); P(x + 2, 6, ll); P(x + 5, 9, d); P(x + 3, 10, d); }
       cap(15, 8, 18, 6, 4); R(17, 12, 14, 2, col); for (let x = 17; x < 31; x += 3) P(x, 13, d); sheen(18, 9, 9); }
     if (style === 'curly') { for (const [x, y] of [[13, 9], [17, 6], [22, 5], [27, 6], [31, 9], [13, 13], [31, 13]]) { shp(x, y, 7, 7, 3, DK); shp(x + 1, y + 1, 5, 5, 2, col); P(x + 2, y + 2, l); P(x + 4, y + 4, d); }
-      R(17, 9, 14, 5, col); for (const [x, y] of [[18, 11], [22, 10], [26, 11], [29, 12]]) { P(x, y, d); P(x + 1, y - 1, l); } fringe(17, 31, 13, [2, 2, 2, 2, 2]); }
+      R(16, 8, 17, 6, col); for (const [x, y] of [[33, 10], [32, 13], [30, 8], [17, 13], [18, 11], [22, 10], [26, 11], [29, 12]]) { P(x, y, d); P(x + 1, y - 1, l); } fringe(17, 31, 13, [2, 2, 2, 2, 2]); }
   }
 
   /* ---------- d56 shirt designs (run P, the director 6 Dec: "should have more shirt designs"): drawn on the chest (x16-31, y28-35), under arms + instrument ---------- */
@@ -4101,30 +4189,71 @@ const BCSP = (() => {
     note(ap, c, c2) { const k = inkOn(c), p = ap[Math.min(3, ap.length - 3)]; if (!p) return; P(p[0], p[1] - 1, k); P(p[0], p[1], k); P(p[0] - 1, p[1] + 1, k); P(p[0], p[1] + 1, k); P(p[0] + 1, p[1] - 1, k); },
     bolt(ap, c, c2) { const k = accOn(c), p = ap[Math.min(3, ap.length - 3)]; if (!p) return; P(p[0] + 1, p[1] - 1, k); P(p[0], p[1] - 1, k); P(p[0], p[1], k); P(p[0] - 1, p[1] + 1, k); P(p[0], p[1] + 1, k); }
   };
+
+  /* LOCKER v2 OUTFITS (9 Dec, Tyler: "rather than shirt designs like different outfits": tuxedo, concert blacks, dress, marching uniforms). sl = sleeve color, pants, chest() over the torso, cuff = pixel at the wrist */
+  const X = (a, c) => a.forEach(([x, y, w, hh]) => R(x, y, w, hh, c));
+  const lapel = (c, sh) => { for (let i = 0; i < 9; i++) { const w = Math.max(0, 4 - (i >> 1)); if (w) R(24 - w, 26 + i, w * 2, 1, sh); R(22 - w, 26 + i, 2, 1, c); R(24 + w, 26 + i, 2, 1, c); } };
+  const OUTFIT = {
+    tux: { rim: '#59607E', top: '#2F3344', pants: '#232634', cuff: WHITE, chest() { lapel('#5A6180', WHITE); R(21, 26, 2, 3, '#0B0C10'); R(25, 26, 2, 3, '#0B0C10'); R(23, 27, 2, 1, '#0B0C10'); P(24, 31, '#0B0C10'); P(24, 33, '#0B0C10'); R(17, 30, 3, 1, WHITE); P(18, 29, CORAL); R(16, 36, 16, 1, '#3C4054'); } },
+    suit: { rim: '#6A7294', top: '#383D52', pants: '#2A2E3E', cuff: '#8B93AB', chest() { lapel('#59607E', '#12131A'); R(23, 27, 2, 7, '#59607A'); P(23, 34, '#59607A'); R(22, 26, 4, 1, '#59607A'); P(24, 36, '#59607A'); } },
+    dress: { rim: '#59607E', top: '#2C3040', pants: '#2C3040', cuff: null, sleeveShort: 1, chest(skin) { R(19, 25, 10, 2, skin); R(20, 27, 8, 1, skin); R(21, 28, 6, 1, skin); for (const x of [20, 22, 24, 26]) P(x, 27, CREAM); P(21, 28, CREAM); P(25, 28, CREAM); P(23, 28, CREAM); R(16, 35, 16, 1, '#59607A'); },
+      over() { for (let y = 37; y < 45; y++) { const s = Math.min(5, (y - 36) >> 1) + 1; R(16 - s, y, 16 + 2 * s, 1, DK); R(17 - s, y, 14 + 2 * s, 1, y === 44 ? '#59607A' : '#2C3040'); } for (const x of [17, 21, 26, 30]) for (let y = 38; y < 44; y++) P(x + Math.round((x - 24) * (y - 38) * .04), y, '#3A3E4E'); } },
+    blouse: { rim: '#5F6788', top: '#343950', pants: '#191B24', cuff: '#59607A', chest(skin) { R(21, 25, 6, 2, skin); R(22, 27, 4, 1, skin); R(23, 28, 2, 1, skin); X([[19, 26, 2, 2], [27, 26, 2, 2], [20, 28, 2, 1], [26, 28, 2, 1]], '#414659'); for (const y of [30, 32, 34]) P(23, y, '#8B93AB'); R(15, 36, 18, 2, '#0B0C10'); R(22, 36, 4, 2, '#C9D0DE'); } },
+    marchblue: { top: '#2C3F9A', pants: '#20295E', cuff: GOLD, stripe: GOLD, hi: 1, chest() { R(20, 25, 8, 2, GOLD); for (let i = 0; i < 9; i++) { R(17 + i * 1.5 | 0, 27 + i, 3, 1, WHITE); R(28 - (i * 1.5 | 0), 27 + i, 3, 1, WHITE); } box(21, 29, 6, 5, GOLD); P(23, 31, CORALD); P(24, 31, CORALD); R(15, 25, 4, 2, GOLD); R(29, 25, 4, 2, GOLD); for (const x of [15, 17, 30, 32]) P(x, 27, GOLDD); R(15, 36, 18, 2, WHITE); R(22, 36, 4, 2, GOLD); } },
+    marchred: { top: '#B8282F', pants: '#23252F', cuff: WHITE, stripe: WHITE, chest() { R(20, 25, 8, 2, WHITE); for (let y = 27; y < 36; y++) R(19 + ((y - 27) >> 2), y, 10 - 2 * ((y - 27) >> 2), 1, WHITE); for (const y of [28, 30, 32, 34]) { R(20 + ((y - 27) >> 2), y, 8 - 2 * ((y - 27) >> 2), 1, GOLD); } R(15, 25, 4, 2, WHITE); R(29, 25, 4, 2, WHITE); R(15, 36, 18, 2, '#0B0C10'); R(22, 36, 4, 2, GOLD); } },
+    marchmod: { rim: '#4A4F66', top: '#1E2029', pants: '#1E2029', cuff: '#2FB3A8', stripe: '#2FB3A8', chest() { R(20, 25, 8, 2, '#1E2029'); for (let y = 26; y < 37; y++) { const x = 17 + (y - 26); R(x, y, 31 - x, 1, '#ECEAF2'); R(x - 2, y, 2, 1, '#2FB3A8'); } R(28, 28, 2, 2, GOLD); R(29, 25, 4, 2, '#2FB3A8'); } },
+    hoodie: { tint: 1, pants: '#2B3350', chest(skin, c, c2) { shp(17, 24, 14, 5, 2, c2); R(21, 25, 6, 2, skin); R(20, 27, 8, 1, c2); R(21, 28, 1, 4, CREAM); R(26, 28, 1, 4, CREAM); box(19, 32, 10, 5, c2, shade(c2, .7)); R(16, 37, 16, 1, c2); } },
+    varsity: { tint: 1, pants: '#2B3350', sleeve: '#F3EAD6', chest(skin, c, c2) { R(21, 25, 6, 2, WHITE); R(19, 25, 2, 2, CREAM); R(27, 25, 2, 2, CREAM); R(23, 27, 2, 9, c2); for (const y of [28, 31, 34]) P(24, y, CREAM); R(18, 28, 1, 5, CREAM); R(19, 28, 2, 1, CREAM); R(19, 30, 2, 1, CREAM); R(19, 32, 2, 1, CREAM); P(21, 29, CREAM); P(21, 31, CREAM); for (let x = 16; x < 32; x += 2) P(x, 36, CREAM); R(16, 37, 16, 1, c2); } }
+  };
+  const HATY = { beanie: 14, shako: 14, cap: 14, tophat: 14, jester: 14, wizard: 14 };   // hats that cover the top of the hair: hair shows from this row down
   function draw(ctx, L, t = 0) {
-    C = ctx; ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, 48, 48);
+    C = ctx; BCSP.__ctx = ctx; ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, 48, 48); const OF = OUTFIT[L.outfit] || null;
     (BG[L.bg] || BG.bandroom)(t);
     const skin = SKINS[L.skin] || SKINS[0], sk2 = shade(skin, .82);
-    const top = L.jacket ? (L.jacketCol || '#2F3E8C') : (TOPS[L.top] || GOLD), top2 = shade(top, .75);
-    const inst = INST[L.inst] || INST.trumpet, pal = tierPal(inst.kind, L.tier || 0);
+    const top = OF && OF.top ? OF.top : L.jacket && !OF ? (L.jacketCol || '#2F3E8C') : (TOPS[L.top] || GOLD), top2 = shade(top, .75);
+    const inst = L.inst === 'none' ? {kind: 'brass', hands: [[13, 37], [34, 37]], front() {}} : INST[L.inst] || INST.trumpet, pal = tierPal(inst.kind, L.tier || 0);
     // cape (behind everything)
-    if (L.back === 'cape') { for (let y = 26; y < 45; y++) { const s = Math.floor((y - 26) / 3); R(12 - s, y, 24 + 2 * s, 1, DK); R(13 - s, y, 22 + 2 * s, 1, y > 42 ? CORALD : CORAL); } }
+    const capeW = y => Math.round(1 + 5 * Math.sin(Math.min(1, (y - 25) / 15) * 1.45));
+    if (L.back === 'cape' || L.back === 'capegold') { const cc = L.back === 'cape' ? '#C8343C' : '#4B2E9E', cd = shade(cc, .68), cl = shade(cc, 1.22), sw = (t >> 2) % 2;
+      for (let y = 25; y < 46; y++) { const s = capeW(y); R(14 - s, y, 20 + 2 * s, 1, DK); R(15 - s, y, 18 + 2 * s, 1, cc); for (const k of [-.92, -.62, .62, .92]) { const x = Math.round(24 + k * (9 + s)); P(x, y, cd); P(x + 1, y, cl); } }
+      for (let i = -18; i <= 18; i++) { const y = 45 + ((Math.floor((i + 40 + sw) / 4)) % 2); if (Math.abs(i) < 14) { P(24 + i, y, cd); P(24 + i, y + 1, DK); } }
+      if (L.back === 'capegold') for (let y = 26; y < 46; y++) { const s = capeW(y); P(15 - s, y, GOLD); P(32 + s, y, GOLD); } }
+    if (L.back === 'jet') { for (const [x, s] of [[6.5, -1], [33.5, 1]]) { const f = (t >> 1) % 2; mass([[x + 1.5, 40], [x + 6.5, 40], [x + 5.4, 43.5 + f], [x + 4, 46 + f], [x + 2.6, 43.5 + f]], { s: .5, ol: null, c: '#FF8A2E', l: '#FFC42E', d: '#E5464B' }); R(x + 3, 40, 2, 3 + f, '#FFF1B8');
+        shp(x, 20, 8, 18, 4, DK); shp(x + 1, 21, 6, 16, 3, '#AEB9D6'); R(x + 2, 23, 1, 11, '#F2F6FF'); R(x + 6, 24, 1, 11, '#6F7BA0'); R(x + 1, 27, 6, 2, '#E5464B'); R(x + 1, 27, 6, .5, '#FF9A8F'); rbox(x + 1, 37, 6, 3, '#4A5272', 1); } }
+    if (L.back === 'wings') { const fl = (t >> 2) % 2; for (const s of [-1, 1]) { const X = v => 24 + s * v, pt = a => a.map(([x, y]) => [X(x), y - (x > 12 ? fl : 0)]);
+        mass(pt([[7, 26], [13, 18], [19, 12.5], [20.6, 16], [22.6, 21], [21.6, 27], [22, 33], [18.6, 30.6], [17, 36.5], [13.6, 33.4], [11, 38], [8, 34]]), { s: .5, c: '#8A55D8', l: '#B98BFF', d: '#5B2FA6' });
+        for (const q of [[20.6, 19], [21.6, 31], [16.6, 35], [11, 36.5]]) curve([X(9), 25], [X((9 + q[0]) / 2 + 1), (25 + q[1]) / 2 - 3], [X(q[0]), q[1] - (q[0] > 12 ? fl : 0)], '#4B2E9E', .5); curve([X(8), 25], [X(13), 17], [X(19), 13 - fl], '#D9BFFF', 1); } }
+    if (L.back === 'pack') { rbox(11.5, 23, 25, 18, '#E2733B', 4); R(12.5, 27, 1, 11, '#F7A873'); rbox(9, 31, 4, 8, '#B5551F', 1); rbox(35, 31, 4, 8, '#B5551F', 1); R(10, 32, 2, 1, '#F7A873'); R(36, 32, 2, 1, '#F7A873'); }   // body + two side pockets
+    if (L.back === 'case') { const ax = 9.5, ay = 41, bx = 39.5, by = 9.5, n = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / n, uy = (by - ay) / n, W = [[0, 3], [.04, 5.2], [.12, 6.4], [.24, 6.2], [.36, 4.8], [.48, 5.2], [.58, 4.6], [.66, 2.9], [.9, 2.7], [.93, 3.5], [.98, 3.3], [1, 2]], at = (u, v) => [ax + ux * u * n - uy * v, ay + uy * u * n + ux * v];
+      mass(W.map(([u, w]) => at(u, -w)).concat(W.slice().reverse().map(([u, w]) => at(u, w))), { s: .5, c: '#39436B', l: '#93A2D6', d: '#232A48' }); for (const [a, b] of [[.06, .6], [.68, .9]]) { const p = at(a, 0), q = at(b, 0); curve(p, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], q, '#7483B8', .5); } for (const [u, v] of [[.14, -4.6], [.8, 1.6], [.9, 1.6]]) { const g = at(u, v); R(g[0] - 1, g[1] - 1, 2.5, 2, DK); R(g[0] - .5, g[1] - .5, 1.5, 1, GOLD); } }
     // long hair behind the body
-    if (L.hairStyle === 'long') { R(14, 22, 4, 8, DK); R(15, 22, 2, 7, HAIRS[L.hairCol] || HAIRS.brown); R(30, 22, 4, 8, DK); R(31, 22, 2, 7, HAIRS[L.hairCol] || HAIRS.brown); }
+    { const hb = HAIRS[L.hairCol] || HAIRS.brown, hd = shade(hb, .72), hs = L.hairStyle; C.save(); if (HATY[L.head]) { C.beginPath(); C.rect(0, 14, 48, 48); C.clip(); }   // long hair behind a hat starts under the brim
+      if (hs === 'long' || hs === 'wavy') { shp(11, 8, 26, 26, 9, DK); shp(12, 9, 24, 24, 8, hd); for (let x = 14; x < 35; x += 4) for (let y = 24; y < 32; y++) P(x + ((y >> 2) % 2), y, shade(hb, .55)); }
+      if (hs === 'bob') { shp(12, 7, 24, 17, 8, DK); shp(13, 8, 22, 15, 7, hd); }
+      if (hs === 'locs') { for (const x of [12, 16, 20, 24, 28, 32]) { R(x - 1, 14, 5, 17 + (x % 3), DK); R(x, 14, 3, 16 + (x % 3), hd); P(x + 1, 28, hb); } }
+      if (hs === 'afro') { C.save(); C.beginPath(); C.rect(0, HATY[L.head] ? 15 : 0, 48, 48); C.clip(); for (const [x, y, r] of [[9, 5, 11], [15, 0, 10], [23, 0, 10], [28, 5, 11], [9, 11, 10], [29, 11, 10]]) shp(x, y, r, r, 5, DK); for (const [x, y, r] of [[10, 6, 9], [16, 1, 8], [24, 1, 8], [29, 6, 9], [10, 12, 8], [30, 12, 8]]) shp(x, y, r, r, 4, hb); shp(14, 3, 20, 13, 6, hb); C.restore(); }
+      if (hs === 'puffs' && HATY[L.head]) for (const x of [7, 32]) { shp(x, 14, 9, 9, 4, DK); shp(x + 1, 15, 7, 7, 3, hb); R(x + 2, 16, 3, 1, shade(hb, 1.28)); P(x + 5, 20, hd); }   // low puffs under a hat
+      if (hs === 'ponytail') { const ty = HATY[L.head] ? 6 : 0; C.save(); C.translate(0, ty); mass([[32, 7], [35, 4.6], [39, 5.6], [41.4, 10], [41, 16], [42, 21], [40.4, 27], [38, 32], [37.6, 27], [36, 22], [36.6, 16], [36, 11], [33, 10]], { c: hb, l: lum(hb) > .6 ? shade(hb, 1.28) : mix(hb, '#FFB070', .22), d: hd }); curve([36, 7], [40, 11], [39, 20], hd); curve([39, 19], [40, 24], [38, 29], hd); C.restore(); } C.restore(); }
     if (inst.back) inst.back(pal);
     // legs + shoes
-    const pants = L.jacket ? '#1F2440' : '#2B3350';
-    if (inst.legs) inst.legs(pants, L); else {
+    const pants = OF ? OF.pants : L.jacket ? '#1F2440' : '#2B3350';
+    if (inst.legs) { inst.legs(pants, L); const ss = OF ? OF.stripe : L.jacket ? GOLD : null; if (ss) { R(16, 41, 1, 3, ss); R(31, 41, 1, 3, ss); }
+      if (OF && OF.over) { const c = OF.pants; mass([[15, 35], [33, 35], [35.6, 38], [36.6, 44], [11.4, 44], [12.4, 38]], { c, l: '#4A5068', d: '#20232E' }); for (const x of [17, 21, 27, 31]) curve([x, 37], [x, 40], [x + (x < 24 ? -2 : 2), 43], '#3F4459'); R(12, 43, 24, 1, '#59607A'); } } else {
     rbox(17, 37, 7, 9, pants, 2); rbox(24, 37, 7, 9, pants, 2);
-    if (L.jacket) { R(19, 38, 1, 7, GOLD); R(28, 38, 1, 7, GOLD); }
+    if (L.jacket && !OF) { R(19, 38, 1, 7, GOLD); R(28, 38, 1, 7, GOLD); } if (OF && OF.stripe) { R(18, 38, 1, 5, OF.stripe); R(29, 38, 1, 5, OF.stripe); }
     rbox(15, 43, 9, 5, '#20232C', 2); rbox(24, 43, 9, 5, '#20232C', 2); R(16, 44, 3, 1, '#4A4F60'); R(25, 44, 3, 1, '#4A4F60');
     R(16, 46, 7, 1, '#6A6F80'); R(25, 46, 7, 1, '#6A6F80'); P(19, 44, CREAM); P(28, 44, CREAM);   // soles + laces
-    }
+    if (OF && OF.over) OF.over(); }
     // torso
     rbox(15, 25, 18, 14, top, 4); R(30, 28, 1, 9, top2); R(29, 37, 2, 1, top2);
-    if (L.jacket) { R(20, 25, 8, 2, GOLD); for (const y of [28, 31, 34]) { P(22, y, GOLD); P(25, y, GOLD); } R(15, 25, 4, 2, GOLD); R(29, 25, 4, 2, GOLD); R(16, 36, 16, 1, GOLD); }
+    if (OF) OF.chest(sk2, top, top2); else if (L.jacket) { R(20, 25, 8, 2, GOLD); for (const y of [28, 31, 34]) { P(22, y, GOLD); P(25, y, GOLD); } R(15, 25, 4, 2, GOLD); R(29, 25, 4, 2, GOLD); R(16, 36, 16, 1, GOLD); }
     else { R(20, 25, 8, 1, DK); R(21, 26, 6, 1, sk2); P(20, 26, DK); P(27, 26, DK); P(21, 27, DK); P(26, 27, DK);   // collar
       if (L.design && DESIGN[L.design]) { const o = (DPL[L.inst] || {})[L.design] || [0, 0]; C.save(); C.beginPath(); C.rect(16, 28, 16, 8); C.clip(); C.translate(o[0], o[1]); DESIGN[L.design](top, top2); C.restore(); } else { box(17, 29, 5, 4, top2); R(18, 30, 3, 1, shade(top, 1.15)); } R(15, 36, 18, 2, '#2A2230'); P(23, 36, GOLD); P(24, 36, GOLD); }   // pocket (or a d56 shirt design) + belt
+    if (L.back === 'cape' || L.back === 'capegold') { const cc = L.back === 'cape' ? '#C8343C' : '#4B2E9E'; for (const [x, s] of [[14, 1], [30, -1]]) { R(x, 24, 4, 5, DK); R(x + (s > 0 ? 0 : 1), 25, 3, 3, cc); } R(18, 27, 12, 1, GOLD); box(22, 26, 4, 4, GOLD); P(23, 27, GOLDL); }
+    if (L.back === 'jet') { for (const x of [17, 28.5]) { R(x - .5, 25, 3.5, 11, DK); R(x, 25, 2.5, 10.5, '#4A5272'); R(x, 25, .5, 10.5, '#AEB9D6'); } R(17, 31, 14, 2.5, DK); R(17, 31.5, 14, 1.5, '#4A5272'); R(22.5, 31, 3, 2.5, '#E5464B'); }
+    if (L.back === 'pack' || L.back === 'case') { const c = L.back === 'pack' ? '#A94D20' : '#5B4433'; if (L.back === 'pack') { for (const x of [17, 28.5]) { R(x - .5, 25, 3.5, 11, DK); R(x, 25, 2.5, 10.5, '#8A4520'); R(x, 25, .5, 10.5, '#C9783F'); R(x - .5, 31, 3.5, 2, DK); R(x, 31, 2.5, 1.5, GOLD); R(x, 31, 2.5, .5, GOLDL); } } else for (let i = 0; i < 11; i++) { R(29 - i, 26 + i, 4, 1, DK); R(30 - i, 26 + i, 2, 1, '#5B6A9E'); } }
+    if (L.head === 'pencil') { const ax = 38.4, ay = 6.6, bx = 32.2, by = 20.4, n = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / n, uy = (by - ay) / n, w = u => u < 3.6 ? Math.max(.12, u / 3.6 * 1.5) : 1.5, pc = (u, v) => u < 1.3 ? '#2B2D3A' : u < 3.6 ? '#F3D9AE' : v < -.45 ? GOLDD : v > .5 ? GOLDL : GOLD;
+      for (const pass of [0, 1]) for (let y = 3; y < 20; y += .5) for (let x = 29; x < 43; x += .5) { const dx = x + .25 - ax, dy = y + .25 - ay, u = dx * ux + dy * uy, v = -dx * uy + dy * ux; if (pass ? u >= 0 && u <= n && Math.abs(v) <= w(u) : u >= -.7 && u <= n && Math.abs(v) <= w(Math.max(0, u)) + .8) R(x, y, .5, .5, pass ? pc(u, v) : DK); } }   // drawn behind the head: the ear and the hair cover the rest
     // neck + head
     R(21, 24, 6, 2, sk2);
     rbox(13, 15, 4, 5, skin, 2); rbox(31, 15, 4, 5, skin, 2);                     // ears
@@ -4143,31 +4272,63 @@ const BCSP = (() => {
                                 // lips on the mouthpiece
     // hair + headwear
     const hc = HAIRS[L.hairCol] || HAIRS.brown;
-    if (L.head !== 'shako' && L.head !== 'beanie') hair(L.hairStyle || 'short', hc);
-    else R(16, 13, 16, 2, hc);
+    HSK = skin;
+    if (!HATY[L.head]) hair(L.hairStyle || 'short', hc);
+    else { const hy = HATY[L.head]; if (hy > 13) R(16, 13, 16, 2, hc); C.save(); C.beginPath(); C.rect(0, hy, 48, 48); C.clip(); hair(L.hairStyle || 'short', hc); C.restore(); }
     if (L.face === 'shades') { box(18, 16, 6, 4, DK, DK); box(25, 16, 6, 4, DK, DK); R(23, 17, 3, 1, DK); P(19, 17, '#7FA7E8'); P(26, 17, '#7FA7E8'); R(15, 17, 3, 1, DK); R(30, 17, 3, 1, DK); }
     if (L.head === 'headphones') { R(15, 6, 18, 2, DK); R(16, 7, 16, 1, CORAL); R(13, 8, 3, 6, DK); R(32, 8, 3, 6, DK); box(11, 13, 6, 8, CORAL); box(31, 13, 6, 8, CORAL); R(12, 15, 1, 4, '#FFB0A2'); R(32, 15, 1, 4, '#FFB0A2'); }
-    if (L.head === 'beanie') { box(15, 5, 18, 10, BLUE); R(16, 6, 6, 1, '#9CC2F5'); R(15, 11, 18, 4, DK); R(16, 12, 16, 2, BLUED); for (let x = 17; x < 32; x += 2) P(x, 12, BLUE); box(21, 1, 6, 5, CREAM); }
-
-    if (L.head === 'shako') { box(17, 2, 14, 10, '#2F3E8C'); R(18, 3, 3, 8, '#4757A8'); R(17, 8, 14, 2, GOLD); box(22, 3, 4, 4, GOLD); P(23, 4, GOLDL);
-      R(16, 11, 16, 2, DK); R(23, 0, 2, 3, DK); P(23, 0, CREAM); P(24, 0, CORAL); R(21, 0, 1, 2, CORAL); R(26, 0, 1, 2, CORAL); box(20, -2, 8, 5, CORAL); R(22, 0, 4, 1, CREAM); }
+    if (L.head === 'beanie') { const bc = '#3E7BD6', bd = '#2A559E', bl = '#7FB0F2'; shp(21, 0, 7, 6, 2, DK); shp(22, 1, 5, 4, 1, CREAM); P(23, 2, WHITE); P(25, 3, '#CFC6B2'); shp(13, 3, 22, 11, 7, DK); shp(14, 4, 20, 9, 6, bc); for (let x = 16; x < 33; x += 3) { for (let y = 5 + (Math.abs(x - 24) > 6 ? 3 : 0); y < 10; y++) P(x, y, bd); } R(17, 6, 5, 1, bl); rbox(12, 10, 24, 5, bd, 2); for (let x = 14; x < 34; x += 2) R(x, 11, 1, 3, bc); R(14, 11, 20, 1, bl); }
+    if (L.head === 'shako') { mass([[22.6, 6], [20.6, 3.6], [21, 1.4], [24, .8], [27, 1.4], [27.4, 3.6], [25.4, 6]], { c: '#E5464B', l: '#FF8E86', d: '#B8282F' }); P(23, 3, '#FF9A8F'); P(25, 4, '#B8282F');
+      rbox(15, 5, 18, 9, '#22263A', 2); R(16, 6, 16, 1, WHITE); R(17, 7, 2, 6, '#3B4160'); box(21, 6, 6, 6, GOLD); P(23, 8, WHITE); P(24, 8, WHITE); P(23, 9, '#C98A12'); P(24, 9, '#C98A12'); for (let i = 0; i < 16; i++) P(16 + i, 11 + (i > 3 && i < 12 ? 1 : 0), GOLD); rbox(13, 13, 22, 3, '#0B0C10', 1); R(15, 13, 12, 1, '#6A7190'); }
+    if (L.head === 'tophat') { rbox(16, 0, 16, 13, '#2B2E3C', 1); R(18, 1, 2, 8, '#5A607A'); R(17, 1, 14, 1, '#454A5E'); R(17, 9, 14, 2, CORAL); R(17, 9, 14, .5, '#FFB0A2'); rbox(11, 11, 26, 4, '#2B2E3C', 2); R(13, 12, 18, 1, '#5A607A'); }
+    if (L.head === 'crown') { for (const x of [15, 19, 23, 27, 31]) { R(x - 1, 2, 4, 4, DK); } rbox(14, 5, 20, 6, GOLD, 1); for (const x of [15, 19, 23, 27, 31]) { R(x, 3, 2, 3, GOLD); P(x, 3, GOLDL); } R(15, 6, 18, 1, GOLDL); R(15, 9, 18, 1, GOLDD); P(19, 7, CORAL); P(20, 7, CORAL); P(24, 7, BLUE); P(23, 7, BLUE); P(28, 7, CORAL); P(27, 7, CORAL); }
+    if (L.head === 'jester') { // three points with bells: triplets
+      mass([[24, 13], [17, 13], [13, 13], [11, 10.6], [8.6, 11], [7, 14.6], [5.4, 13], [6.4, 7.6], [10, 4.4], [15, 4], [20, 6], [24, 9]], { s: .5, c: '#E5464B', l: '#FF9A8F', d: '#A8262E' }); mass([[24, 13], [31, 13], [35, 13], [37, 10.6], [39.4, 11], [41, 14.6], [42.6, 13], [41.6, 7.6], [38, 4.4], [33, 4], [28, 6], [24, 9]], { s: .5, c: '#2FA56B', l: '#8FE8B8', d: '#1C6E46' });
+      mass([[18.4, 12], [19, 7.6], [21.6, 4.6], [24, 2.6], [26.4, 4.6], [29, 7.6], [29.6, 12]], { s: .5, c: '#FFC42E', l: '#FFE9A0', d: '#C98A12' }); for (const [x, y] of [[4, 13.5], [40, 13.5], [22, .5]]) { shp(x, y, 4, 4, 1, DK); R(x + 1, y + 1, 2, 2, '#FFE36A'); R(x + 1.5, y + 2, 1, 1, '#C98A12'); }
+      rbox(13, 11, 22, 4, '#5B2FA6', 1); for (const x of [16, 20, 24, 28, 31]) R(x, 12, 1.5, 1.5, '#FFE9A0'); }
+    if (L.head === 'wizard') { // the hat with a clock: time changes
+      mass([[15, 12.5], [17.6, 7.6], [20, 4], [22.6, 1.4], [27, .8], [31.6, 3], [28.6, 3.4], [28.4, 5], [30.6, 8], [33, 12.5]], { s: .5, c: '#3B4FC4', l: '#8FA4FF', d: '#27318A' }); mass([[8, 13.6], [12, 11.4], [18, 11], [30, 11], [36, 11.4], [40, 13.6], [34, 15.2], [24, 15.8], [14, 15.2]], { s: .5, c: '#3B4FC4', l: '#8FA4FF', d: '#27318A' });
+      shp(20, 4.5, 8, 8, 3, DK); shp(20.5, 5, 7, 7, 3, GOLD); shp(21.5, 6, 5, 5, 2, CREAM); R(23.5, 6.5, 1, 2.5, DK); const q = (t >> 2) % 2; R(24, 8, q ? 2 : 1.5, 1, DK); }
+    if (L.head === 'flame') { C.save(); C.translate(0, 2); // final boss: a burning crown
+      const f = (t >> 1) % 2; mass([[14, 9], [13.4, 4 + f], [16, 6], [17, 1 - f], [20, 5], [24, -2 + f], [28, 5], [31, 1 - f], [32, 6], [34.6, 4 + f], [34, 9]], { s: .5, c: '#FF7A2E', l: '#FFB84A', d: '#E5464B' }); mass([[16.5, 9], [17.5, 5 + f], [20.5, 7], [24, 2 + f], [27.5, 7], [30.5, 5 + f], [31.5, 9]], { s: .5, ol: null, c: '#FFE36A', l: '#FFF6C8', d: '#FFC42E' });
+      rbox(13.5, 8, 21, 5, '#2B2E3C', 1); R(14.5, 9, 19, .5, '#7A83A8'); for (const x of [16, 23, 30]) { R(x - .5, 9.5, 3, 2.5, DK); R(x, 10, 2, 1.5, '#FF4D6A'); R(x, 10, 1, .5, '#FFC4CF'); } C.restore(); }
+    if (L.face === 'odd') { // one big lens, one small: 5/8 and 7/8
+      R(15, 17, 18, 1.5, '#6B3F1E'); shp(15, 12.5, 10, 10, 4, DK); shp(15.5, 13, 9, 9, 4, '#D9963A'); shp(16.5, 14, 7, 7, 3, DK); shp(17, 14.5, 6, 6, 2, '#5FD8C8'); R(18, 15.5, 2, 1, WHITE); R(18, 16.5, 1, 1, WHITE); shp(25.5, 14.5, 6, 6, 2, DK); shp(26, 15, 5, 5, 2, '#D9963A'); R(27, 16, 3, 3, '#FFC42E'); R(27, 16, 1, 1, WHITE); }
+    if (L.face === 'threed') { // two colors at once: four against three
+      R(14.5, 15, 19, .5, DK); R(14.5, 15, 1, 2, DK); R(32.5, 15, 1, 2, DK); rbox(15.5, 14, 17, 6.5, '#F7F3E8', 1); R(17, 15.5, 6, 3.5, '#E5303C'); R(25, 15.5, 6, 3.5, '#1F8FE0'); R(17.5, 16, 2, 1, '#FF9AA2'); R(25.5, 16, 2, 1, '#A5DCFF'); R(23.5, 19, 1, 1.5, DK); }
+    if (L.head === 'cap') { // smaller: the crown is as wide as the head, the brim barely wider
+      shp(14, 4, 20, 11, 7, DK); shp(15, 5, 18, 10, 6, GOLD); R(17, 8, .5, 4, GOLDL); R(18, 6, 2.5, .5, GOLDL); curve([27.5, 6], [29.5, 8.5], [29.5, 12.5], GOLDD, .5); R(30.5, 9, 1, 3.5, GOLDD); rbox(22.5, 3, 3, 2, GOLDD, 1);
+      mass([[18, 12.5], [17.6, 8.6], [19, 6.4], [22, 5.6], [25.6, 6.2], [26.8, 8.6], [26.4, 12.5]], { s: .5, ol: null, c: CREAM, l: WHITE, d: '#E3D8BF' }); R(22.5, 6.5, .5, 4, DK); R(23, 6.5, 1, 1, DK); R(23.5, 7.5, .5, 1, DK); R(20.5, 9.5, 2.5, 1.5, DK); R(21, 9, 2, .5, DK);
+      mass([[11.5, 14.2], [12.4, 12.9], [15.6, 11.9], [21.5, 11.6], [28, 12], [31.8, 13], [31, 14], [26, 14.4], [18.5, 15.2], [13.4, 15.5], [11.8, 15]], { s: .5, c: CORAL, l: '#FFB0A2', d: CORALD }); curve([13.8, 13.4], [19, 12.1], [27, 12.7], '#FFD0C6', .5); }
+    const lens = (x, w, hh, c, hi) => { box(x, 16, w, hh, c, DK); P(x + 1, 17, hi); P(x + 2, 17, hi); };
+    if (L.face === 'round') { for (const x of [17, 25]) { shp(x, 15, 7, 6, 2, GOLD); shp(x + 1, 16, 5, 4, 1, '#2B2D3A'); P(x + 2, 16, '#9CC2F5'); } R(24, 17, 1, 1, GOLD); R(15, 17, 2, 1, GOLD); R(32, 17, 1, 1, GOLD); }
+    if (L.face === 'star') { const S5 = (cx, cy, r) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * .5 : r; return [cx + k * Math.cos(a), cy + k * Math.sin(a)]; }); R(15, 16.5, 18, .5, DK);
+      for (const x of [20, 28]) { mass(S5(x, 17.6, 4.1), { s: .5, c: '#2FB4E8', l: '#B5EEFF', d: '#1673B8' }); R(x - .5, 15.5, .5, 1, WHITE); } }   // solid pink stars with a dark edge: the gold ones blended into the skin
+    if (L.face === 'pixel') { R(15, 15, 18, 2, '#0B0C10'); R(17, 17, 6, 1, '#0B0C10'); R(26, 17, 6, 1, '#0B0C10'); R(18, 18, 4, 1, '#0B0C10'); R(27, 18, 4, 1, '#0B0C10'); P(18, 16, WHITE); P(19, 17, WHITE); P(27, 16, WHITE); P(28, 17, WHITE); }
+    if (L.face === 'neon') { box(16, 15, 16, 5, '#2FB3A8', DK); R(17, 16, 14, 1, '#A8FFF0'); R(17, 18, 7, 1, '#F58AC0'); R(24, 18, 7, 1, '#8A55D8'); }
+    if (L.face === 'glasses') { const fr = '#31406E', hi = '#A9BCEB'; for (const x of [17, 25]) { C.globalAlpha = .14; R(x + .5, 15, 5, 4.5, WHITE); C.globalAlpha = 1; R(x + .5, 14.5, 5, .5, hi); R(x + .5, 15, 5, .5, fr); R(x + .5, 19.5, 5, .5, fr); R(x, 15, .5, 4.5, fr); R(x + 5.5, 15, .5, 4.5, fr); P(x + 1, 15.5, 'rgba(255,255,255,.75)'); } R(23, 16.5, 2, .5, fr); R(15, 16.5, 2, .5, fr); R(31, 16.5, 2, .5, fr); }
+    if (L.face === 'monocle') { for (const [x, y] of [[26, 14], [27, 14], [28, 14], [29, 14], [25, 15], [30, 15], [24, 16], [24, 17], [24, 18], [24, 19], [31, 16], [31, 17], [31, 18], [31, 19], [25, 20], [30, 20], [26, 21], [27, 21], [28, 21], [29, 21]]) P(x, y, GOLD); for (let i = 0; i < 7; i++) P(32 + (i > 2 ? 1 : 0), 20 + i, i % 2 ? GOLDD : GOLD); P(26, 15, WHITE); }
+    if (L.head === 'bow') { const bl = [[27, 10], [22, 6.4], [20.6, 8], [20.4, 13], [22, 14.6], [27, 12.4]], o = { c: CORAL, l: '#FFB0A2', d: CORALD }; mass(bl, o); mass(bl.map(([x, y]) => [56 - x, y]), o); curve([23, 9], [25, 10], [26, 11], CORALD); curve([32, 9], [30, 10], [29, 11], CORALD); rbox(26, 8, 4, 6, '#FF8E7C', 1); P(27, 9, '#FFD3CB'); }   // where the hair meets the head
     // arms, instrument, hands
     const [hr, hl] = inst.hands;
-    const sleeve = top;
+    const sleeve = OF && OF.sleeve ? OF.sleeve : top;
     // d50: per-instrument arm/hand order (under = hand behind the instrument, over = arm in front of it, elbow = bent arm)
     const ov = inst.over || [0, 0], un = inst.under || [0, 0], el = inst.elbow || [];
     const A = (i, sx, sy, h) => { const pts = el[i] ? [[sx, sy], ...(Array.isArray(el[i][0]) ? el[i] : [el[i]]), h] : [[sx, sy], h];
       for (let q = 1; q < pts.length; q++) line(pts[q - 1][0], pts[q - 1][1], pts[q][0], pts[q][1], (x, y) => { if ((L.inst === 'euphonium' || L.inst === 'tuba') && i === 1 && Math.abs(x - sx) + Math.abs(y - sy) < 3) return; R(x - 2, y - 2, 5, 5, DK); });
       for (let q = 1; q < pts.length; q++) line(pts[q - 1][0], pts[q - 1][1], pts[q][0], pts[q][1], (x, y) => R(x - 1, y - 1, 3, 3, sleeve));
-      if (!L.jacket && L.design && SDECO[L.design]) { const ap = armPath(pts); if (ap.length > 5) SDECO[L.design](ap, top, top2); } };
+      if (OF && OF.rim) { const ap = armPath(pts); for (let q = 1; q < ap.length - 1; q++) { let [a, b] = perp(ap[q - 1], ap[q + 1]); if (b > 0 || (b === 0 && a > 0)) { a = -a; b = -b; } P(ap[q][0] + a, ap[q][1] + b, OF.rim); } }
+      if (OF && OF.cuff) { const ap = armPath(pts), e = ap.length - 4; if (e > 1) { across(ap[e], perp(ap[e - 1], ap[e + 1]), OF.cuff); if (OF.hi) across(ap[2], perp(ap[1], ap[3]), OF.cuff); } }
+      if (OF && OF.sleeveShort) { const ap = armPath(pts); for (let i = 5; i < ap.length; i++) R(ap[i][0] - 1, ap[i][1] - 1, 3, 3, skin); }
+      if (!OF && !L.jacket && L.design && SDECO[L.design]) { const ap = armPath(pts); if (ap.length > 5) SDECO[L.design](ap, top, top2); }
+      if (inst.hs && /^[tT]$/.test(inst.hs[i]) && L.inst !== 'piano') armPath(pts).slice(-3).forEach(([x, y]) => R(x - 1, y - 1, 3, 3, skin)); };   // fingertips on a tube or valves: the part of the hand behind it is skin, not sleeve
     if (!ov[0]) A(0, 16, 28, hr); if (!ov[1]) A(1, 31, 28, hl);
-    if (L.jacket) { P(hr[0], hr[1] + 2, GOLD); P(hl[0], hl[1] + 2, GOLD); }
+    if (L.jacket && !OF) { P(hr[0], hr[1] + 2, GOLD); P(hl[0], hl[1] + 2, GOLD); }
     if (un[0]) hand(hr[0], hr[1], skin); if (un[1]) hand(hl[0], hl[1], skin);
     inst.front(pal);
-    if (ov[0]) { A(0, 16, 28, hr); if (L.jacket) P(hr[0], hr[1] + 2, GOLD); } if (ov[1]) { A(1, 31, 28, hl); if (L.jacket) P(hl[0], hl[1] + 2, GOLD); }
+    if (ov[0]) { A(0, 16, 28, hr); if (L.jacket && !OF) P(hr[0], hr[1] + 2, GOLD); } if (ov[1]) { A(1, 31, 28, hl); if (L.jacket && !OF) P(hl[0], hl[1] + 2, GOLD); }
     if (!un[0]) hand(hr[0], hr[1], skin); if (!un[1]) hand(hl[0], hl[1], skin);
     if (inst.post) inst.post(pal, skin);
-    if (L.head === 'bow') { box(9, 5, 6, 6, CORAL); box(16, 5, 6, 6, CORAL); box(14, 6, 3, 4, CORALD); R(10, 7, 2, 1, '#FFB0A2'); R(17, 7, 2, 1, '#FFB0A2'); P(13, 11, CORAL); P(17, 11, CORAL); }   // drawn last + on the viewer's left: never behind a bell
     // legendary sparkle
     if (pal.gem) { const pts = [[4, 8], [42, 18], [8, 40], [44, 38], [38, 4], [2, 26]]; for (let i = 0; i < pts.length; i++) { if ((t + i) % 3 === 0) { const [x, y] = pts[i]; P(x, y, WHITE); P(x - 1, y, GOLD); P(x + 1, y, GOLD); P(x, y - 1, GOLD); P(x, y + 1, GOLD); } } }
   }
@@ -4182,7 +4343,7 @@ const BCSP = (() => {
     daily(c) { C = c; R(0, 0, 12, 12, '#1B2740'); box(2, 2, 8, 8, CREAM); R(2, 2, 8, 3, CORAL); P(4, 7, DK); P(6, 7, DK); P(8, 7, DK); }
   };
 
-  return { draw, SKINS, HAIRS, TOPS, INST, BG, BADGE, shade, DESIGN, shirt, DPL };
+  return { draw, SKINS, HAIRS, TOPS, INST, BG, BADGE, shade, DESIGN, shirt, DPL, OUTFIT };
 })();
 /* run K d54: style D instruments + room (fork B) */
 /* bcsp_d54_inst.js (run K, 6 Dec; run Q 7 Dec: trumpet/euphonium/tuba/flute/piccolo fixed, 9 more instruments + 4 backgrounds in style D): ART STYLE D for the Practice avatar (decided 5 Dec 9:35pm, row 162).
@@ -4337,6 +4498,39 @@ const BCSP = (() => {
     if (BCSP.DPL) { if (m.dpl) BCSP.DPL[k] = m.dpl; else delete BCSP.DPL[k]; }
   }
   BCSP.STYLE_D = Object.keys(BCSP.INST).filter(k => BCSP.INST[k].styleD);
+
+  /* LOCKER v2 STAGES (9 Dec, Tyler: "a few more options that look more impressive as you go up"). 48 grid on a 2x canvas: half pixels are crisp */
+  { const O = BCSP.BG; let c = null; const Rr = (x, y, w, h, k) => { c.fillStyle = k; c.fillRect(x, y, w, h); }; const SW = (t, ph, amp, sp = .25) => t ? Math.round(amp * Math.sin(t * sp + ph) * 2) / 2 : 0, grad = (y0, y1, a) => { const n = a.length; for (let i = 0; i < n; i++) Rr(0, y0 + (y1 - y0) * i / n, 48, (y1 - y0) / n + .5, a[i]); };
+    const beam = (x, tx, w, col, al) => { c.globalAlpha = al; c.fillStyle = col; c.beginPath(); c.moveTo(x, 0); c.lineTo(tx - w, 42); c.lineTo(tx + w, 42); c.fill(); c.globalAlpha = 1; };
+    const crowd = (y, col, hi, t) => { for (let i = 0; i < 17; i++) { const x = i * 3 - 1, b = ((i * 7 + (t >> 2)) % 5 === 0) ? -.5 : 0; Rr(x, y + b + (i % 3) * .5, 2.5, 3, col); Rr(x - .5, y + 2.5 + b, 3.5, 5, col); if (i % 4 === 1) Rr(x + 2, y - 2 + b, .5, 3, hi); } Rr(0, y + 6, 48, 5, col); };
+    const NEW = {
+      gym(t) { grad(0, 34, ['#33405E', '#2E3A56', '#2A354F']); for (let x = 2; x < 48; x += 9) { Rr(x, 3, 6, 9, '#4C5E86'); Rr(x, 3, 6, .5, '#7C90BC'); } for (let i = 0; i < 6; i++) { Rr(0, 17 + i * 3, 48, 1.5, i % 2 ? '#6B4A33' : '#7C573C'); Rr(0, 18.5 + i * 3, 48, .5, '#3C2A1F'); } Rr(0, 35, 48, 13, '#C08A4E'); for (let y = 36; y < 48; y += 2) Rr(0, y, 48, .5, '#A8743C'); Rr(0, 39, 48, .5, '#ECEAF2'); for (const x of [6, 18, 30, 42]) { Rr(x - 3 + SW(t, x, .5), 13, 5, 4, ['#CF3B3F', '#FFC42E', '#4F8FE8', '#57B85C'][(x / 12) | 0]); } },
+      parade(t) { grad(0, 26, ['#6FB7EE', '#86C5F2', '#9FD3F5', '#BCE1F7']); for (const [x, w, h, k] of [[0, 9, 20, '#C9725A'], [9, 8, 15, '#E0B673'], [17, 7, 18, '#8E9CC2'], [31, 8, 16, '#D98D6A'], [39, 9, 21, '#A4B57E']]) { Rr(x, 30 - h, w, h, k); for (let yy = 32 - h; yy < 26; yy += 4) for (let xx = x + 1; xx < x + w - 1; xx += 3) Rr(xx, yy, 1.5, 2, '#F8F1DC'); } crowd(26, '#3C466E', '#FFC42E', t); Rr(0, 34, 48, 14, '#5A6072'); Rr(0, 34, 48, 1, '#B9BFCF'); for (let x = -2; x < 48; x += 8) Rr(x, 42, 4, 1, '#F2D478'); for (let i = 0; i < 26; i++) Rr((i * 17 + 48 + SW(t, i, 1.5)) % 48, (i * 11 + t * .5) % 32, 1, 1, ['#F06E5A', '#FFC42E', '#FFFFFF', '#8A55D8'][i % 4]); },
+      neon(t) { grad(0, 40, ['#0D0A22', '#140E30', '#1C123E', '#26164C']); beam(6, 15 + SW(t, 0, 4, .12), 5, '#F58AC0', .28); beam(42, 33 + SW(t, 2, 4, .12), 5, '#4FD8E8', .28); beam(24, 24, 9, '#8A55D8', .3); for (let i = 0; i < 5; i++) { Rr(3 + i * 9, 1, 5, 2, '#2B2D3A'); Rr(4 + i * 9, 3, 3, 1, ['#F58AC0', '#4FD8E8', '#FFC42E', '#4FD8E8', '#F58AC0'][(i + (t >> 3)) % 5]); } for (let i = 0; i < 12; i++) { const hh = t ? 6.5 + SW(t, i * 1.7, 3.5, .45) : 3 + ((i * 5) % 9); Rr(i * 4 + .5, 34 - hh, 3, hh, i % 2 ? '#7A3FD0' : '#2FB3A8'); } for (const x of [1, 39]) { Rr(x, 18, 8, 18, '#0B0C10'); for (const y of [20, 28]) { Rr(x + 1.5, y, 5, 5, '#3A3E4F'); Rr(x + 3, y + 1.5, 2, 2, '#8B93AB'); } } Rr(0, 36, 48, 12, '#181030'); Rr(0, 36, 48, 1, '#F58AC0'); for (let x = 0; x < 48; x += 6) Rr(x, 40, 3, .5, '#4FD8E8'); },
+      opera(t) { grad(0, 38, ['#4A1520', '#541925', '#5E1D2A']); for (let r = 0; r < 3; r++) { const y = 6 + r * 9; Rr(0, y, 48, 6, '#2A0D14'); for (let x = 1; x < 48; x += 6) { Rr(x, y + 1, 4, 5, '#6E2431'); Rr(x + 1, y + 3, 2, 2, '#E8B98E'); } Rr(0, y + 5.5, 48, 2, '#D9A23A'); Rr(0, y + 5.5, 48, .5, '#FFE9A0'); for (let x = 2; x < 48; x += 4) Rr(x, y + 6.5, 1, .5, '#8A5A12'); } Rr(19, 0, 10, 1, '#FFC42E'); for (let i = 0; i < 7; i++) { Rr(18 + i * 2, 2 + (i % 2), 1, 2, ((t >> 2) + i) % 3 ? '#FFE9A0' : '#FFFFFF'); } for (const x of [0, 41]) { Rr(x, 0, 7, 40, '#A8202C'); for (let k = 1; k < 7; k += 2) Rr(x + k, 0, .5, 40, '#751420'); Rr(x, 24, 7, 1.5, '#FFC42E'); } Rr(0, 38, 48, 10, '#A46A3A'); for (let x = 0; x < 48; x += 5) Rr(x, 38, .5, 10, '#84522A'); Rr(0, 38, 48, 1, '#D9A066'); },
+      festival(t) { grad(0, 34, ['#2B1A55', '#5A2A72', '#9A3F7A', '#DE6A66', '#F7A35C', '#FFD07A']); Rr(21, 20, 8, 8, '#FFE9A0'); Rr(19, 22, 12, 4, '#FFE9A0'); for (const x of [1, 43]) { Rr(x, 4, .5, 32, '#1A1428'); Rr(x + 3.5, 4, .5, 32, '#1A1428'); for (let y = 5; y < 36; y += 3) Rr(x, y, 4, .5, '#1A1428'); } Rr(0, 3, 48, 3, '#1A1428'); for (let i = 0; i < 8; i++) Rr(3 + i * 6, 6, 2, 1.5, (i + (t >> 3)) % 3 ? '#FFC42E' : '#FFFFFF'); crowd(29, '#1E1634', '#FFC42E', t); Rr(0, 37, 48, 11, '#241A38'); Rr(0, 37, 48, 1, '#FFC42E'); for (let i = 0; i < 5; i++) { const a = (t * .5 + i * 7) % 20; for (let k = 0; k < 6; k++) Rr([8, 38, 14, 33, 24][i] + Math.round(Math.cos(k) * a / 4), 10 + (i % 3) * 3 + Math.round(Math.sin(k) * a / 4), .5, .5, ['#FFE9A0', '#F58AC0', '#A8FFF0'][i % 3]); } },
+      space(t) { grad(0, 48, ['#070818', '#0C0D26', '#121236', '#1A1746']); for (let i = 0; i < 46; i++) Rr((i * 31.7) % 48 | 0, (i * i * 7.3 + i * 5) % 34 | 0, (i + (t >> 2)) % 7 ? .5 : 1, (i + (t >> 2)) % 7 ? .5 : 1, i % 5 ? '#FFFFFF' : '#FFE9A0'); for (let y = -7; y <= 7; y++) { const w = Math.sqrt(49 - y * y); Rr(36 - w, 11 + y, 2 * w, 1, y < -3 ? '#F7A35C' : y < 1 ? '#E9825A' : y < 4 ? '#CF6552' : '#A64A4C'); } for (let a = 0; a < 6.28; a += .03) { const u = 11 * Math.cos(a), v = 2.6 * Math.sin(a), x = u * .96 + v * .28, y = -u * .28 + v * .96; if (v > 0 || x * x + y * y > 52) Rr(Math.round((36 + x) * 2) / 2, Math.round((11 + y) * 2) / 2, 1, .5, v > 0 ? '#FFE9A0' : '#C9A060'); } for (let y = -3; y <= 3; y++) { const w = Math.sqrt(9.5 - y * y); Rr(8 - w, 8 + y, 2 * w, 1, y < 0 ? '#C9D0DE' : '#8B93AB'); } for (let x = 0; x < 48; x++) { const y = 37 + Math.round(1.5 * Math.sin(x * .35)); Rr(x, y, 1, 11, '#6E5AA8'); Rr(x, y, 1, 1, '#B7A2F0'); } for (const [x, y] of [[5, 42], [16, 45], [33, 43], [43, 41]]) { Rr(x, y, 4, 1.5, '#4C3C80'); } }
+    };
+    /* 10 Dec: gym with a hoop, a scoreboard and people; a concert hall of its own (wood, organ pipes, acoustic panels); practice room with a window, its stand no longer beside the flute */
+    const circ = (x, y, r, k, a0 = 0, a1 = 6.3) => { for (let a = a0; a < a1; a += .5 / r) Rr(Math.round((x + r * Math.cos(a)) * 2) / 2, Math.round((y + r * Math.sin(a)) * 2) / 2, .5, .5, k); };
+    NEW.gym = t => { grad(0, 34, ['#3A486B', '#354262', '#303C59']); for (let x = 14; x < 34; x += 7) { Rr(x, 2, 5, 7, '#8FA9D8'); Rr(x, 2, 5, .5, '#D6E4FF'); Rr(x + 2.25, 2, .5, 7, '#4C5E86'); Rr(x, 5, 5, .5, '#4C5E86'); }
+      for (let i = 0; i < 5; i++) { Rr(0, 18 + i * 3.4, 48, 2.2, i % 2 ? '#7C573C' : '#8E6546'); Rr(0, 20.2 + i * 3.4, 48, 1.2, '#3C2A1F'); } const S = ['#F1C27D', '#8D5524', '#E0A877', '#5A3620', '#FFDBAC'], T = ['#CF3B3F', '#FFC42E', '#4F8FE8', '#57B85C', '#ECEAF2', '#8A55D8']; for (let r = 0; r < 4; r++) for (let i = 0; i < 12; i++) { if ((i * 5 + r * 3) % 4 === 0) continue; const x = i * 4 + (r % 2) * 2, y = 15.5 + r * 3.4 - ((i * 7 + r + t) % 6 === 0 ? .5 : 0); Rr(x, y, 2, 2, S[(i + r * 2) % 5]); Rr(x, y - .5, 2, .5, '#23252F'); Rr(x - .5, y + 2, 3, 1.5, T[(i * 3 + r) % 6]); }
+      Rr(1, 2, 12, 8, '#0B0C10'); Rr(1.5, 2.5, 11, 7, '#23252F'); Rr(2, 3, 4.5, 3.5, '#0B0C10'); Rr(7.5, 3, 4.5, 3.5, '#0B0C10'); const DG = { 2: ['111', '001', '111', '100', '111'], 4: ['101', '101', '111', '001', '001'], 1: ['010', '110', '010', '010', '111'] }; for (const [x, n, k] of [[2.5, 2, '#FF7A6E'], [4.5, 4, '#FF7A6E'], [8, 2, '#FFC42E'], [10, 1, '#FFC42E']]) DG[n].forEach((q, j) => [...q].forEach((z, i) => { if (z === '1') Rr(Math.round((x + i * .5) * 2) / 2, 3.5 + j * .5, .5, .5, k); })); Rr(4, 7.5, 6, 1, t % 2 ? '#57B85C' : '#8FE39A');
+      Rr(41, 0, 1.5, 5, '#5A6072'); Rr(35, 3, 12, 8.5, '#ECEAF2'); Rr(35.5, 3.5, 11, 7.5, '#FFFFFF'); Rr(38.5, 6, 5, .5, '#CF3B3F'); Rr(38.5, 6, .5, 4, '#CF3B3F'); Rr(43, 6, .5, 4, '#CF3B3F'); Rr(37.5, 11.5, 7, 1, '#F2903A'); for (let y = 12.5, k = 0; y < 17; y += 1, k++) for (let x = 38 + k * .3; x < 44.4 - k * .3; x += 1.5) Rr(Math.round((x + (k % 2) * .5) * 2) / 2, y, .5, 1, '#ECEAF2');
+      Rr(0, 35, 48, 13, '#D09A5A'); for (let y = 36; y < 48; y += 2) Rr(0, y, 48, .5, '#BC8446'); for (let x = 3; x < 48; x += 9) for (let y = 35; y < 48; y += 4) Rr(x + (y % 8 ? 4 : 0), y, .5, 2, '#BC8446'); Rr(0, 35, 48, 1, '#CF3B3F'); Rr(0, 37.5, 48, .5, '#FFFFFF'); circ(24, 47, 12, '#FFFFFF', 3.14, 6.29); Rr(17, 4, 14, 0, '#FFFFFF'); };
+    NEW.stage = t => { grad(0, 38, ['#6B4426', '#7A4F2C', '#875A34', '#94653C']); for (let x = 0; x < 48; x += 6) { Rr(x, 0, .5, 38, '#4E2F19'); Rr(x + .5, 0, .5, 38, '#A8774A'); } for (const x of [2, 8, 14, 20, 26, 32, 38, 44]) { const hh = 13 - Math.abs(x - 23) * .28; Rr(x - 1.5, 2, 1.5, hh, '#C9A34A'); Rr(x, 2, 1.5, hh + 1.5, '#E3C068'); Rr(x + 1.5, 2, 1.5, hh, '#C9A34A'); Rr(x - 1.5, 2, .5, hh, '#FFF0B8'); Rr(x, 2, .5, hh + 1.5, '#FFF0B8'); Rr(x + 1.5, 2, .5, hh, '#FFF0B8'); for (const q of [-1.5, 0, 1.5]) Rr(x + q + .5, hh - .5, .5, 1, '#4E2F19'); } Rr(0, 17, 48, 1.5, '#4E2F19'); Rr(0, 17, 48, .5, '#C58A57');
+      for (const [x, s] of [[0, 1], [38, -1]]) for (let i = 0; i < 3; i++) { Rr(x, 20 + i * 5.5, 10, 4.5, '#B98755'); Rr(x, 20 + i * 5.5, 10, .5, '#E4BB88'); Rr(x, 24 + i * 5.5, 10, .5, '#7A4F2C'); Rr(s > 0 ? 9.5 : x, 20 + i * 5.5, .5, 4.5, '#5E3A20'); } for (const x of [8, 24, 40]) { Rr(x - 2, 0, 4, 1, '#23252F'); Rr(x - 1, 1, 2, .5, (t + x) % 3 ? '#FFE9A0' : '#FFFFFF'); c.globalAlpha = .09; c.fillStyle = '#FFF3C4'; c.beginPath(); c.moveTo(x, 1); c.lineTo(x - 9, 40); c.lineTo(x + 9, 40); c.fill(); c.globalAlpha = 1; }
+      Rr(0, 37, 48, 11, '#C99560'); for (let x = 0; x < 48; x += 4) Rr(x, 37, .5, 11, '#A97743'); Rr(0, 37, 48, .5, '#EBC292'); for (const x of [4, 43]) { Rr(x - 3, 31, 6, 3.5, '#1B1D26'); Rr(x - 2.5, 31.5, 5, 2, '#F3EAD6'); Rr(x, 34.5, .5, 8, '#1B1D26'); Rr(x - 2, 42, 4.5, .5, '#1B1D26'); } };
+    { const pr = O.practice; NEW.practice = t => { pr(t); const m = c.getTransform(), k = m.a || 1, cp = (sx, sy, w, hh, dx, dy) => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(c.canvas, sx * k + m.e, sy * k + m.f, w * k, hh * k, dx * k + m.e, dy * k + m.f, w * k, hh * k); c.restore(); };
+      cp(11, 14, 12, 26, 0, 14);   // clean wall and floor where the stand was
+      Rr(1, 2, 13, 14, '#0B0C10'); Rr(1.5, 2.5, 12, 13, '#E8DFC9'); for (let y = 0; y < 11; y++) Rr(2.5, 3.5 + y, 10, 1, ['#6FB7EE', '#7CBFF0', '#89C6F2', '#97CEF4', '#A5D6F6', '#B3DDF7', '#C1E4F9', '#CFEAFA', '#8CC98A', '#77BA75', '#68AC68'][y]); Rr(9, 4.5, 2.5, 2.5, '#FFE27A'); Rr(8.5, 5, 3.5, 1.5, '#FFE27A'); const q = (t >> 2) % 3 * .5; Rr(3.5 + q, 6, 3.5, 1, '#FFFFFF'); Rr(4 + q, 5.5, 2, .5, '#FFFFFF'); Rr(3, 10, 2.5, 2, '#4E9F6A'); Rr(4, 12, .5, 1.5, '#6B4A33'); Rr(7, 3.5, .5, 11, '#E8DFC9'); Rr(2.5, 9, 10, .5, '#E8DFC9'); Rr(1, 15.5, 13, 1, '#C9BC9C');
+      c.globalAlpha = .1; c.fillStyle = '#FFF3C4'; c.beginPath(); c.moveTo(3, 37); c.lineTo(14, 37); c.lineTo(22, 47); c.lineTo(8, 47); c.fill(); c.globalAlpha = 1; }; }
+    Object.keys(NEW).forEach(k => O[k] = t => { c = BCSP.__ctx; if (c) NEW[k](t || 0); });
+    /* the older picture stages get a light layer on top, only while they move (t > 0) */
+    const OVER = { stage(t) { beam(24, 24 + SW(t, 0, 5, .1), 9, '#FFE9A0', .1); }, stadium(t) { const k = t >> 3; for (let i = 0; i < 4; i++) { const n = (k * 37 + i * 53) % 28; Rr(n < 14 ? n + 1 : n + 19, 20 + ((k * 5 + i * 3) % 6), 1, 1, '#FFFFFF'); } },
+      arcade(t) { for (const [x, ph] of [[4, 0], [40, 2]]) Rr(x + SW(t, ph, 1.5, .3), 15.5 + SW(t, ph + 1, 1, .2), 1, 1, '#FFF6E4'); } };
+    Object.keys(OVER).forEach(k => { const o = O[k]; O[k] = t => { o(t); c = BCSP.__ctx; if (t && c) OVER[k](t); }; });
+    BCSP.MOVES = k => !!(NEW[k] || OVER[k]); }
   { const od = BCSP.draw; BCSP.draw = function (ctx, L, t = 0) { CURI = BCSP.INST[(L && L.inst)] || null; CURL = L || null; FXT = t || 0;
       try { return od(ctx, L, t); } finally { CURI = null; CURL = null; } }; }
   // 96 px canvas: same CSS size as today (every avatar canvas/img in Practice has a CSS width), twice the pixels
@@ -4398,12 +4592,19 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   /* d59b (deep dive 8, director 7 Dec): one currency BEATS, never spent, never lost, never bought. Re-spaced path.
      Glitch shirt + Legendary instrument sit at the end until world bosses exist (deep dive 8 puts them on bosses). */
   const TRACK = [[50,"head","headphones","Headphones"],[150,"top","coral","Coral shirt"],[300,"design","note","Note shirt"],[500,"tier",1,"Intermediate instrument"],
-    [750,"face","shades","Shades"],[1000,"bg","stage","Stage background"],[1300,"head","beanie","Beanie"],[1650,"design","bolt","Lightning shirt"],[2000,"top","purple","Purple shirt"],
-    [2400,"tier",2,"Pro instrument"],[2850,"head","bow","Bow"],[3350,"design","check","Checker shirt"],[3900,"bg","stadium","Stadium background"],[4500,"jacket",true,"Band jacket"],
+    [750,"face","shades","Shades"],[1000,"bg","stage","Concert hall"],[1300,"head","beanie","Beanie"],[1650,"design","bolt","Lightning shirt"],[2000,"top","purple","Purple shirt"],
+    [2400,"tier",2,"Pro instrument"],[2850,"head","bow","Bow"],[3350,"design","check","Checker shirt"],[3900,"bg","stadium","Stadium"],[4500,"jacket",true,"Band jacket"],
     [5200,"hair","blue","Arcade blue hair"],[6000,"inst","eguitar","Electric guitar"],[6900,"design","chevron","Chevron shirt"],[7900,"back","cape","Cape"],[9000,"hair","coral","Coral hair"],
-    [10200,"head","shako","Shako + plume"],[11500,"bg","arcade","Arcade background"],[12800,"design","glitch","Glitch shirt"],[14000,"tier",3,"Legendary instrument"]];
+    [10200,"head","shako","Marching hat"],[11500,"bg","arcade","Arcade"],[12800,"design","glitch","Glitch shirt"],[14000,"tier",3,"Custom instrument"]];
   /* d9k BEATS STORE (Tyler 9 Dec): BEATS are now spent. Price = half the old path point, rounded to 50 (min 50). pr.beats stays = lifetime earned (ranks); pr.spent = spent; balance = beats - spent. */
   TRACK.forEach(r => { r[4] = r[0]; r[0] = Math.max(50, Math.round(r[0] * 0.5 / 50) * 50); }); TRACK.sort((a, b) => a[0] - b[0]);
+  /* 10 Dec: older items lowered to fit next to the new ones */
+  { const NP = {"top|purple": 150, "hair|blue": 400, "hair|coral": 600, "head|beanie": 300, "head|bow": 400, "design|bolt": 300, "design|check": 400, "design|chevron": 500, "design|glitch": 1500, "head|shako": 2500}; TRACK.forEach(r => { const k = r[1] + "|" + r[2]; if (NP[k]) r[0] = NP[k]; }); }
+  /* LOCKER v2 items (price in BEATS; about 10 to 20 BEATS for a minute of good playing) */
+  [[200,"outfit","hoodie","Hoodie"],[500,"outfit","varsity","Varsity jacket"],[700,"outfit","suit","Concert black suit"],[700,"outfit","blouse","Concert black top"],[700,"outfit","dress","Concert black dress"],[1000,"outfit","tux","Tuxedo"],[1800,"outfit","marchblue","Marching: classic blue"],[2200,"outfit","marchred","Marching: red and white"],[3000,"outfit","marchmod","Marching: modern"],
+   [100,"head","pencil","Pencil behind the ear"],[300,"head","cap","Note cap"],[3500,"head","tophat","Top hat"],[300,"face","round","Round shades"],[600,"face","star","Star shades"],[900,"face","pixel","Pixel shades"],[1500,"face","neon","Neon visor"],[2500,"face","monocle","Monocle"],[200,"back","pack","Backpack"],[500,"back","case","Instrument case"],[6000,"back","capegold","Royal cape"],
+   [250,"bg","gym","School gym"],[900,"bg","parade","Parade"],[2500,"bg","neon","Neon club"],[4000,"bg","opera","Opera house"],[5000,"bg","festival","Festival"],[8000,"bg","space","Space"],
+   [150,"top","orange","Orange shirt"],[150,"top","pink","Pink shirt"],[150,"top","teal","Teal shirt"],[150,"top","maroon","Maroon shirt"],[400,"hair","pink","Pink hair"],[400,"hair","teal","Teal hair"],[600,"hair","purple","Purple hair"],[600,"hair","green","Green hair"]].forEach(r => TRACK.push([...r, 1e9])); TRACK.sort((a, b) => a[0] - b[0]);
   const BAL = pr => Math.max(0, BV(pr) - ((pr && pr.spent) || 0));
   /* move an old player over once: keep every item they had, starting BEATS = old points x 5 */
   function BV(pr){ if (!pr) return 0; if (typeof pr.beats !== "number"){ const old = pr.pts || 0; pr.beats = old * 5; pr.owned = OLD_TRACK.filter(r => old >= r[0]).map(r => r[1] + "|" + r[2]); pr.stars = pr.stars || {}; pr.pb = pr.pb || {}; pr.pbd = pr.pbd || {}; try { save(); } catch(_){} } return pr.beats; }
@@ -4418,7 +4619,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   const starsOf = (o, L) => B59CAS(((o && o.stars) || {})[L] || 0, o || null);
   const starN = o => Object.values((o && o.stars) || {}).map(b => B59CAS(b, o || null)).reduce((n, b) => n + (b & 1 ? 1 : 0) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0), 0);
   const crownN = o => Object.values((o && o.stars) || {}).filter(b => b & 8).length;   /* d56: in points order, so NEXT is really the next unlock */
-  const FREE = {design:["stripes","star"], top:["gold","blue","green"], hair:["brown","black","blonde","red"], bg:["bandroom","practice"]};
+  const FREE = {design:["stripes","star"], top:["gold","blue","green","red","navy","white","black"], face:["glasses"], hair:["brown","black","blonde","red","darkbrown","auburn","ginger","sandy","platinum","silver"], bg:["bandroom","practice"]};
   const DAILY_CAP = 4;
   const PTS = {normal:40, hard:50, rests:55, expert:60};
   const DNAME = {normal:"Normal", hard:"No help", rests:"+\u00a0Extra\u00a0rests", expert:"Memory"};
@@ -4426,7 +4627,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     ["rest","Rest Detective","Clear a game with extra rests",s => s.clears.includes("rests")],["expert","Memory Master","Clear a game in Memory mode",s => s.clears.includes("expert")],
     ["daily","Daily Regular","Play 3 Bandcade Dailies",s => s.dailies >= 3],["ten","Ten Sessions","10 sessions",s => s.sessions >= 10]];
   const unlocked = (pr, kind, val) => { if (kind === "skin" || kind === "style" || (kind === "inst" && val !== "eguitar")) return true; if (FREE[kind] && FREE[kind].includes(val)) return true;
-    if (kind === "tier" && val === 0) return true; if ((kind === "head" || kind === "face" || kind === "back" || kind === "design") && !val) return true; if (kind === "jacket" && !val) return true;
+    if (kind === "tier" && val === 0) return true; if ((kind === "head" || kind === "face" || kind === "back" || kind === "design" || kind === "outfit") && !val) return true; if (kind === "jacket" && !val) return true;
     if ((pr.owned || []).includes(kind + "|" + val)) return true; return false; };
   const costOf = (kind, val) => (TRACK.find(r => r[1] === kind && r[2] === val) || [0])[0];
   const labelOf = (kind, val) => { const t = TRACK.find(r => r[1] === kind && r[2] === val); return t ? t[3] : "This"; };
@@ -4454,7 +4655,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 
   /* ---------- drawing ---------- */
   let TICK = 0;
-  function cv(look, cls){ const c = document.createElement("canvas"); c.width = 48; c.height = 48; if (cls) c.className = cls; try { BCSP.draw(c.getContext("2d"), look, TICK); } catch(_){} return c; }
+  function cv(look, cls){ const c = document.createElement("canvas"); c.width = 48; c.height = 48; if (cls) c.className = cls; try { BCSP.draw(c.getContext("2d"), look, 0); } catch(_){} return c; }
   const urlCache = {};
   function avURL(look){ const k = JSON.stringify(look) + "|" + (BCSP.instStyle ? BCSP.instStyle() : ""); if (urlCache[k]) return urlCache[k]; try { return urlCache[k] = cv(look).toDataURL(); } catch(_){ return ""; } }
   const instKind = i => (BCSP.INST[i] || BCSP.INST.trumpet).kind;
@@ -4467,16 +4668,16 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     L.addEventListener("keydown", e => { if (e.key === "Escape") close(); }); }
   function openL(v, c){ ensure(); L.hidden = false; document.documentElement.classList.add("bcp-on"); go(v || (me() ? "locker" : "who"), c || {}); }
   function close(){ if (!L) return; L.hidden = true; document.documentElement.classList.remove("bcp-on"); document.onkeydown = null; sync(); }
-  let tt = null; function toast(m){ const t = $("blToast"); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2800); }
-  function go(v, c = {}){ view = v; ctx = c; render(); if (L) L.scrollTop = 0; }
+  let tt = null; function toast(m){ const t = $("blToast"); if (!t) return; t.textContent = m; t.hidden = false; { const v = L.querySelector(".lv2 .vst"), r = v && v.getBoundingClientRect(); t.style.cssText = r ? `top:${Math.round(r.bottom - 58)}px!important;left:${Math.round(r.left + r.width / 2)}px!important;right:auto!important;transform:translateX(-50%)!important;width:max-content;max-width:${Math.round(r.width - 24)}px!important` : ""; } clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2800); }
+  function go(v, c = {}){ view = v; ctx = c; render(); if (L) L.scrollTop = 0; if (v === "locker") seeSel(); }
   function render(){ const __a = $("blApp"), __s = window.__OL2SAVE ? __OL2SAVE(__a, typeof L !== "undefined" ? L : null) : null; try { return render0.apply(this, arguments); } finally { try { if (__s) __OL2REST(__a, typeof L !== "undefined" ? L : null, __s); } catch(_){} } }
-  function render0(){ const app = $("blApp"); if (!app) return; ({who: whoView, new: newView, pin: pinView, locker: lockerView, about: aboutView, ownq: ownView}[view] || whoView)(app); }
+  function render0(){ const app = $("blApp"); if (!app) return; if (L) L.classList.toggle("np12", (view === "new" && ctx.step < 3) || view === "pin" || view === "ownq"); ({who: whoView, new: newView, pin: pinView, locker: lockerView2, about: aboutView, ownq: ownView}[view] || whoView)(app); if (L) L.classList.toggle("lv2on", !!app.querySelector(".lv2")); }
   /* d46: asked once, right after a correct PIN */
   function ownView(app){ const p = S.profiles[ctx.idx]; if (!p) return go("who");
     app.innerHTML = `<div class="bl-card bl-narrow bl-ctr"><div class="bl-tag">PIN OK</div><h1>Is this your own phone?</h1>
       <p class="bl-dim">If it is, <b>${esc(p.name)}</b> opens with one tap next time, no PIN. If other people use this device or computer, keep the PIN.</p>
       <div class="bl-col"><button class="bl-go bl-caps" id="blOwnY">YES, MY PHONE</button><button id="blOwnN">No, ask for my PIN</button></div>
-      <p class="bl-dim bl-small">You can change this any time in your locker (ME).</p></div>`;
+      <p class="bl-dim bl-small">You can change this any time in your Locker settings.</p></div>`;
     $("blOwnY").onclick = () => { p.own = true; p.askedOwn = true; save(); go("locker", {tab: "look"}); toast("Done. Next time: one tap, no PIN."); };
     $("blOwnN").onclick = () => { p.askedOwn = true; save(); go("locker", {tab: "look"}); }; }
 
@@ -4511,25 +4712,20 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       onDone: async pin => { if (!ctx.pin1){ if (easyPin(pin)) return "Too easy to guess. Try another."; ctx.pin1 = pin; ctx.pin = ""; render(); return; }
         if (pin !== ctx.pin1){ ctx.pin1 = null; ctx.pin = ""; render(); toast("Those didn't match. Start the PIN again."); return; }
         try { ctx.salt = newSalt(); ctx.hash = await hashPin(pin, ctx.salt); } catch(_){ return "This browser can't lock a PIN safely, so no player was made."; }
-        ctx.pin = ""; ctx.pin1 = null; ctx.step = 3; render(); },   /* the PIN itself is dropped here: only salt + hash go on */
+        ctx.pin = ""; ctx.pin1 = null; ctx.step = 3; document.onkeydown = null; render(); seeSel(); },   /* the PIN itself is dropped here: only salt + hash go on */
       onBack: () => { ctx.step = 1; render(); }});
-    if (ctx.step === 3){
-      app.innerHTML = `<div class="bl-card bl-ctr"><div class="bl-tag">NEW PLAYER &nbsp;3 OF 3</div><h1>${esc(cls(nm))}</h1>
-        <div class="bl-locker"><div><canvas class="bl-av" id="blCv" width="48" height="48" aria-label="Your player"></canvas></div>
-        <div><h3>Your instrument</h3><div class="bl-grid" id="blIns"></div>
-        <h3 class="bl-sec">Skin tone</h3><div class="bl-row" id="blSk"></div>
-        <h3 class="bl-sec">Hair</h3><div class="bl-row" id="blHs"></div><div class="bl-row" style="margin-top:8px" id="blHc"></div>
-        <label class="bl-own bl-own-big"><input type="checkbox" id="blOwn"> <span><b>This is my phone</b><small>Next time it opens with one tap, no PIN</small></span></label>
-        <div class="bl-row" style="margin-top:14px"><button class="bl-go bl-caps" id="blDone">LET'S GO</button></div>
-        <p class="bl-dim bl-small">You start with a student instrument. Finish Practice games to upgrade it.</p></div></div></div>`;
-      BCSP.draw($("blCv").getContext("2d"), ctx.look, 0);
-      INSTL.forEach(([k, n]) => { const b = document.createElement("button"); b.className = "bl-it"; b.setAttribute("aria-pressed", ctx.look.inst === k); b.appendChild(cv({...ctx.look, inst: k, tier: 0})); let lk = false; try { lk = k === "eguitar" && !unlocked(typeof pr !== "undefined" ? pr : (typeof prog === "function" ? prog() : {}), "inst", "eguitar"); } catch(_){ lk = k === "eguitar"; } b.append(lk ? n + " · buy in the Locker" : n); if (lk){ b.disabled = true; b.style.opacity = ".55"; b.title = "Buy it in the Locker with BEATS (earned by playing, never money)"; } b.onclick = () => { if (lk) return; ctx.look.inst = k; render(); }; $("blIns").appendChild(b); });
-      swatches($("blSk"), BCSP.SKINS.map((c, i) => [i, c, "Skin tone " + (i + 1)]), ctx.look.skin, v => { ctx.look.skin = v; render(); });
-      ["short","spiky","long","puffs","curly"].forEach(st => { const b = document.createElement("button"); b.textContent = st[0].toUpperCase() + st.slice(1); b.setAttribute("aria-pressed", ctx.look.hairStyle === st); if (ctx.look.hairStyle === st) b.className = "bl-go"; b.onclick = () => { ctx.look.hairStyle = st; render(); }; $("blHs").appendChild(b); });
-      swatches($("blHc"), FREE.hair.map(h => [h, BCSP.HAIRS[h], h + " hair"]), ctx.look.hairCol, v => { ctx.look.hairCol = v; render(); });
-      $("blOwn").checked = !!ctx.own; $("blOwn").onchange = e => ctx.own = e.target.checked;
+    if (ctx.step === 3){ const look = ctx.look, cap1 = s => s === "darkbrown" ? "Dark brown" : s[0].toUpperCase() + s.slice(1), N3 = {Instrument: ["inst", INSTL], Hair: ["hairStyle", Object.entries(HN)], "Hair color": ["hairCol", FREE.hair.map(k => [k, cap1(k)])], Skin: ["skin", BCSP.SKINS.map((c, i) => [i, "Tone " + (i + 1), c])], Shirt: ["top", FREE.top.map(k => [k, cap1(k)])]}, tb = N3[ctx.nt] ? ctx.nt : "Instrument", [key, items] = N3[tb];
+      app.innerHTML = `<div class="lv2 nv"><div class="hd"><button class="bk" id="v2b">BACK</button><div class="nm"><span>${esc(cls(nm))}</span></div><div class="stp">3 OF 3</div></div>
+        <div class="vst"><canvas class="bgfill" width="48" height="48"></canvas><canvas id="v2c" width="48" height="48" aria-label="Your player"></canvas></div>
+        <div class="cats" role="tablist">${Object.keys(N3).map(k => `<button role="tab" aria-selected="${k === tb}" data-n="${k}">${k}</button>`).join("")}</div><div class="tray" id="v2t"></div>
+        <div class="rw"><div><b>This is my phone</b><small>Next time: one tap, no PIN</small></div><button id="blOwn" role="switch" aria-checked="${!!ctx.own}" aria-label="This is my phone" class="${ctx.own ? "yes" : ""}">${ctx.own ? "ON" : "OFF"}</button></div><button class="play" id="blDone">LET'S GO</button></div>`;
+      big(app, look); $("v2b").onclick = () => { ctx.step = 1; render(); }; $("blOwn").onclick = () => { ctx.own = !ctx.own; render(); };
+      app.querySelectorAll("[data-n]").forEach(b => b.onclick = () => tabTo(() => ctx.nt = b.dataset.n));
+      items.forEach(x => { const b = document.createElement("button"); b.className = "it"; b.setAttribute("aria-pressed", look[key] === x[0]);
+        if (key === "skin"){ const s = document.createElement("span"); s.className = "sw"; s.style.background = x[2]; b.appendChild(s); } else b.appendChild(key === "inst" ? cv({...look, inst: x[0]}) : crop({...look, [key]: x[0], inst: "none", bg: "practice"}, key === "top" ? 14 : 0));
+        b.insertAdjacentHTML("beforeend", `<i>${esc(x[1])}</i>`); b.onclick = () => { const sc = $("v2t").scrollLeft; look[key] = x[0]; render(); $("v2t").scrollLeft = sc; }; $("v2t").appendChild(b); });
       $("blDone").onclick = () => { const name = cls(nm);
-        S.profiles.push({name, world: world(nm), salt: ctx.salt, hash: ctx.hash, iter: 100000, own: !!ctx.own, look: ctx.look, pts: 0, beats: 0, owned: [], stars: {}, pb: {}, pbd: {}, sessions: 0, dailies: 0, clears: [], day: today(), today: 0, made: Date.now()}); absorbGuest(S.profiles[S.profiles.length - 1]);
+        S.profiles.push({name, world: world(nm), salt: ctx.salt, hash: ctx.hash, iter: 100000, own: !!ctx.own, look: ctx.look, pts: 0, beats: 0, owned: [], stars: {}, pb: {}, pbd: {}, sessions: 0, dailies: 0, clears: [], day: today(), today: 0, made: Date.now(), lv2: 1}); absorbGuest(S.profiles[S.profiles.length - 1]);
         save(); try { if (canSave) USE.add("player_new"); } catch(_){} setOpen(name); sync(); go("locker", {tab: "look"}); toast(canSave ? `Welcome, ${name}!` : "This browser isn't saving (private mode?). Your player lasts until you close it."); };
     }
   }
@@ -4561,6 +4757,54 @@ if (typeof module !== 'undefined') module.exports = BCSP;
         f.n++; if (f.n >= 5){ f.until = Date.now() + 30000; f.n = 0; render(); return; }
         return `Not that one. ${5 - f.n} ${5 - f.n === 1 ? "try" : "tries"} before a 30 s wait.`; },
       onBack: () => go("who")}); }
+
+  /* ---------- LOCKER v2: one screen, no page scroll. One big player, one action button, one tray you swipe sideways ---------- */
+  const HN = {short:"Short",swoop:"Swoop",fade:"Fade",shaved:"Shaved",spiky:"Spiky",curly:"Curly",afro:"Afro",locs:"Locs",long:"Long",wavy:"Wavy",bob:"Bob",ponytail:"Ponytail",braids:"Braids",bun:"Bun",puffs:"Puffs"};
+  const ON = [["","T-shirt"],["hoodie","Hoodie"],["varsity","Varsity"],["suit","Black suit"],["blouse","Black top"],["dress","Black dress"],["tux","Tuxedo"],["@jacket","Band jacket"],["marchblue","Classic blue"],["marchred","Red + white"],["marchmod","Modern"]];
+  const CATS = () => ({ Look: {Hair: ["hairStyle", "style", Object.entries(HN)], "Hair color": ["hairCol", "hair", Object.entries(BCSP.HAIRS).map(([k, c]) => [k, k === "darkbrown" ? "Dark brown" : k[0].toUpperCase() + k.slice(1), c])], Skin: ["skin", "skin", BCSP.SKINS.map((c, i) => [i, "Tone " + (i + 1), c])]},
+    Outfit: {Outfit: ["outfit", "outfit", ON], "T-shirt color": ["top", "top", Object.entries(BCSP.TOPS).map(([k, c]) => [k, k[0].toUpperCase() + k.slice(1), c])], Design: ["design", "design", [["", "Plain"], ["stripes", "Stripes"], ["star", "Star"], ["note", "Note"], ["bolt", "Lightning"], ["check", "Checker"], ["chevron", "Chevron"], ["glitch", "Glitch"]]]},
+    Gear: {Head: ["head", "head", [["", "None"], ["headphones", "Headphones"], ["pencil", "Pencil"], ["cap", "Note cap"], ["beanie", "Beanie"], ["bow", "Bow"], ["tophat", "Top hat"], ["shako", "Marching hat"]]], Face: ["face", "face", [["", "None"], ["glasses", "Glasses"], ["shades", "Shades"], ["round", "Round"], ["star", "Star"], ["pixel", "Pixel"], ["neon", "Neon"], ["monocle", "Monocle"]]], Back: ["back", "back", [["", "None"], ["pack", "Backpack"], ["case", "Case"], ["cape", "Cape"], ["capegold", "Royal cape"]]]},
+    Instrument: {Upgrade: ["tier", "tier", TIERS.map((n, i) => [i, n])], Choose: ["inst", "inst", INSTL.concat([["eguitar", "Electric guitar"]])]},
+    Stage: {Stage: ["bg", "bg", [["bandroom", "Band room"], ["practice", "Practice"], ["gym", "School gym"], ["stage", "Concert hall"], ["parade", "Parade"], ["stadium", "Stadium"], ["neon", "Neon club"], ["opera", "Opera house"], ["festival", "Festival"], ["arcade", "Arcade"], ["space", "Space"]]]}, Badges: {} });
+  const titleOf = look => `${((window.BCRANK && BCRANK().name) || "Beginner")} ${(INSTS.find(i => i[0] === look.inst) || INSTS[9])[1]}`.toUpperCase();
+  const crop = (look, y) => { const f = cv(look), q = document.createElement("canvas"), k = f.width / 48; q.width = q.height = 34 * k; q.getContext("2d").drawImage(f, -7 * k, -y * k); return q; };
+  const tabTo = f => { const t = $("v2t"); if (t) t.scrollLeft = t.scrollTop = 0; f(); render(); seeSel(); };
+  const seeSel = () => { const t = $("v2t"), b = t && t.querySelector('[aria-pressed="true"]'); if (!b) return; const a = t.getBoundingClientRect(), r = b.getBoundingClientRect(); if (r.right > a.right) t.scrollLeft += r.left - a.left - (a.width - r.width) / 2; if (r.bottom > a.bottom + 2) t.scrollTop += r.top - a.top - (a.height - r.height) / 2; };
+  const big = (app, look) => { const c = $("v2c"); c._look = look; BCSP.draw(c.getContext("2d"), look, RM.matches ? 0 : TICK); BCSP.draw(app.querySelector(".bgfill").getContext("2d"), look, 0); };
+  /* player settings: opened by the gear on the picture */
+  function setView(app, pr){ const back = ctx.from || {}, row = (id, t, s, b, cls = "", on) => `<div class="rw"><div><b>${t}</b><small>${s}</small></div><button id="${id}" class="${cls}"${on === undefined ? "" : ` role="switch" aria-checked="${on}" aria-label="${t}"`}>${b}</button></div>`, wb = typeof P !== "undefined" && P.wauto === 1;
+    app.innerHTML = `<div class="lv2 sv"><div class="hd"><button class="bk" id="svB">BACK</button><div class="nm"><span>Settings</span></div></div><div class="svl"><div class="who"><canvas width="48" height="48" aria-hidden="true"></canvas><div><b>${esc(pr.name)}</b><small>Saved on this device only</small></div></div>
+      ${row("svOwn", "This is my phone", "Opens with one tap, no PIN", pr.own ? "ON" : "OFF", pr.own ? "yes" : "", !!pr.own)}${window.d9wSet ? row("svW", "World board", "Best scores go up, made-up name only", wb ? "ON" : "OFF", wb ? "yes" : "", wb) : ""}${row("svL", "Lock this player", "Asks for your PIN next time", "LOCK")}${row("svA", "How players work", "What is saved, and where", "READ")}${row("svD", "Delete this player", "BEATS and items are gone for good", "DELETE", "bad")}</div></div>`;
+    BCSP.draw(app.querySelector(".who canvas").getContext("2d"), pr.look, 0);
+    const twice = (id, txt, fn) => { const b = $(id), t0 = b.textContent; let a = 0; b.onclick = () => { if (a) return fn(); a = 1; b.textContent = txt; b.classList.add("arm"); setTimeout(() => { a = 0; if (b.isConnected){ b.textContent = t0; b.classList.remove("arm"); } }, 3500); }; };
+    $("svB").onclick = () => go("locker", back); $("svOwn").onclick = () => { pr.own = !pr.own; pr.askedOwn = true; save(); render(); const b = $("svOwn"); if (b) b.focus(); };
+    if ($("svW")) $("svW").onclick = () => { d9wSet(wb ? 0 : 1); render(); const b = $("svW"); if (b) b.focus(); };
+    twice("svL", "KNOW YOUR PIN?", () => { pr.own = false; pr.askedOwn = true; save(); setOpen(null); sync(); go("who"); toast("Locked. Your PIN opens it."); }); $("svA").onclick = () => go("about", {back: "me"});
+    twice("svD", "SURE?", () => { S.profiles = S.profiles.filter(p => p !== pr); save(); setOpen(null); sync(); go("who"); toast("Player deleted from this device."); }); }
+
+  function lockerView2(app){ const pr = me(); if (!pr) return go("who"); if (ctx.tab === "me") return setView(app, pr); const C = CATS(), cat = C[ctx.cat] ? ctx.cat : "Look", subs = Object.keys(C[cat]), sub = subs.includes(ctx.sub) ? ctx.sub : subs[0];
+    const real = {...pr.look}, pk = ctx.pick, jk = real.jacket && !real.outfit, wear = (k, v) => k === "outfit" ? (v === "@jacket" ? {outfit: "", jacket: true} : {outfit: v, jacket: false}) : k === "top" || k === "design" ? {[k]: v, outfit: real.outfit === "hoodie" || real.outfit === "varsity" ? (k === "design" ? "" : real.outfit) : "", jacket: false} : {[k]: v};
+    const look = {...real, ...(pk ? wear(pk[0], pk[2]) : {})}, idOf = (kind, v) => v === "@jacket" ? ["jacket", true] : [kind, v], ok = (kind, v) => unlocked(pr, ...idOf(kind, v)), cost = (kind, v) => costOf(...idOf(kind, v));
+    const cur = k => k === "outfit" ? (jk ? "@jacket" : real.outfit || "") : (real[k] === undefined ? "" : real[k]);
+    const BD = BADGES.filter(b => b[3](pr)).pop();
+    app.innerHTML = `<div class="lv2"><div class="hd"><button class="bk" id="v2b">BACK</button><div class="nm"><span>${esc(pr.name)}</span></div><button id="v2s">SWITCH</button></div><div class="ttl">${esc(titleOf(look))}</div>
+      <div class="vst"><canvas class="bgfill" width="48" height="48"></canvas><canvas id="v2c" width="48" height="48" aria-label="Your player"></canvas><button class="set" id="v2set" aria-label="Player settings"><svg viewBox="0 0 11 11" aria-hidden="true" shape-rendering="crispEdges"><path fill="#FFF6E4" d="M4 0h3v2h1V1h2v2H9v1h2v3H9v1h1v2H8V9H7v2H4V9H3v1H1V8h1V7H0V4h2V3H1V1h2v1h1z"/><path fill="#0B0F1E" d="M4 4h3v3H4z"/></svg></button><div class="tal"><span>${B59I.beat()}${fmtB(BAL(pr))}</span><span>${B59I.star(1)}${starN(pr)}</span><span>${B59I.crown(crownN(pr) > 0)}${crownN(pr)}</span></div></div>
+      <div class="act" id="v2a"></div><div class="cats" role="tablist">${Object.keys(C).map(k => `<button role="tab" aria-selected="${k === cat}" data-c="${k}">${k}</button>`).join("")}</div>
+      ${subs.length > 1 ? `<div class="subs">${subs.map(k => `<button aria-selected="${k === sub}" data-s="${k}">${k}</button>`).join("")}</div>` : ""}<div class="tray${cat === "Badges" ? " bd" : ""}" id="v2t"></div><button class="play" id="v2p">PLAY</button></div>`;
+    big(app, look);
+    if (BD){ const c = document.createElement("canvas"); c.width = c.height = 12; BCSP.BADGE[BD[0]](c.getContext("2d")); app.querySelector(".nm").appendChild(c); }
+    $("v2set").onclick = () => go("locker", {tab: "me", from: {cat, sub}}); $("v2b").onclick = close; $("v2p").onclick = close; $("v2s").onclick = () => { setOpen(null); sync(); go("who"); };
+    app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => tabTo(() => ctx = {cat: b.dataset.c})); app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => tabTo(() => ctx = {cat, sub: b.dataset.s}));
+    const tray = $("v2t"), act = $("v2a");
+    if (cat === "Badges"){ const n = BADGES.filter(b => b[3](pr)).length; act.innerHTML = `<div class="w"><b>${n} of ${BADGES.length} badges</b><small>You earn these by playing. BEATS can't buy them.</small></div>`;
+      BADGES.forEach(([k, nm, how, test]) => { const d = document.createElement("div"); d.className = "it" + (test(pr) ? "" : " no"); d.style.cssText = "border:2px solid #2E3A5C;border-radius:10px"; const c = document.createElement("canvas"); c.width = c.height = 12; BCSP.BADGE[k](c.getContext("2d")); d.appendChild(c); d.insertAdjacentHTML("beforeend", `<i><b>${esc(nm)}</b><br>${esc(how)}</i>`); tray.appendChild(d); }); return; }
+    const [key, kind, items] = C[cat][sub], sel = pk && pk[0] === key ? pk[2] : cur(key), it = items.find(x => x[0] === sel) || items[0], own = ok(kind, it[0]), price = own ? 0 : cost(kind, it[0]), have = BAL(pr), worn = cur(key) === it[0];
+    act.innerHTML = `<div class="w"><b>${esc(it[1])}</b><small>${worn ? "You're using this" : own ? "Yours" : have >= price ? `${fmtB(price)} BEATS` : `${fmtB(price)} BEATS. ${fmtB(price - have)} to go`}</small></div><button id="v2go" class="${worn ? "on" : own || have >= price ? "buy" : "no"}" ${worn || (!own && have < price) ? "disabled" : ""}>${worn ? "USING" : own ? "USE" : have >= price ? "BUY" : "KEEP PLAYING"}</button>`;
+    $("v2go").onclick = () => { if (!own){ if (BAL(pr) < price) return; pr.spent = (pr.spent || 0) + price; pr.owned = pr.owned || []; pr.owned.push(idOf(kind, it[0]).join("|")); toast(`BOUGHT: ${it[1]}`); } Object.assign(pr.look, wear(key, it[0])); ctx.pick = null; save(); sync(); render(); };
+    items.forEach(x => { const b = document.createElement("button"), lk = !ok(kind, x[0]); b.className = "it"; b.setAttribute("aria-pressed", x[0] === sel);
+      if (key === "skin"){ const s = document.createElement("span"); s.className = "sw"; s.style.background = x[2]; b.appendChild(s); } else { const big = {...real, ...wear(key, x[0]), ...(key === "inst" || key === "tier" || key === "bg" ? {} : {inst: "none", bg: "practice"})}; const z = key === "inst" || key === "tier" || key === "bg" ? null : key === "outfit" || key === "top" || key === "design" || key === "back" ? [7, 14] : [7, 0], f = cv(big); if (z){ const q = document.createElement("canvas"), k = f.width / 48; q.width = q.height = 34 * k; q.getContext("2d").drawImage(f, -z[0] * k, -z[1] * k); b.appendChild(q); } else b.appendChild(f); }
+      b.insertAdjacentHTML("beforeend", `<i>${esc(x[1])}</i>${lk ? `<u>${fmtB(cost(kind, x[0]))}</u>` : ""}`);
+      b.onclick = () => { const sc = tray.scrollLeft; if (!lk){ Object.assign(pr.look, wear(key, x[0])); ctx = {cat, sub}; save(); sync(); } else ctx = {cat, sub, pick: [key, kind, x[0]]}; render(); $("v2t").scrollLeft = sc; }; tray.appendChild(b); }); }
 
   function lockerView(app){
     const pr = me(); if (!pr) return go("who");
@@ -4640,10 +4884,10 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       <li>Your PIN is never saved. Only a scrambled check of it (a salted hash) is kept, so it can be checked when you come back.</li>
       <li>Your look, BEATS, stars and badges are saved in this browser only. Nothing about your player is sent anywhere.</li>
       <li>A new phone, another browser or clearing this one starts a new player. A PIN can't be reset.</li>
-      <li>BEATS only come from playing Practice games. No money, no random prizes, nothing to buy.</li></ul>
+      <li>BEATS only come from playing Practice games. You spend them in the Locker. No real money, no random prizes.</li></ul>
       <p class="bl-dim bl-small">Class-board and World-board scores work the same as before: see the Privacy page.</p>
       <div class="bl-row" style="margin-top:12px"><button class="bl-go bl-caps" id="blBk">BACK</button></div></div>`;
-    $("blBk").onclick = () => go(ctx.back === "locker" && me() ? "locker" : "who"); }
+    $("blBk").onclick = () => ctx.back === "me" && me() ? go("locker", {tab: "me"}) : go(ctx.back === "locker" && me() ? "locker" : "who"); }
 
   /* ---------- link to Practice: names, menu card, points, boards ---------- */
   function sync(){ const pr = me(); try {
@@ -4661,7 +4905,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     $("bcpOpen").onclick = () => openL(); }
   function setupNote(){ const pr = me(), pick = $("nickPick"); if (!pick) return; let n = $("bcpSetNote");
     if (!n){ n = document.createElement("p"); n.id = "bcpSetNote"; n.className = "note bcp-note"; pick.parentNode.insertBefore(n, pick); }
-    n.hidden = !pr; if (pr) n.innerHTML = `You're playing as your player <b>${esc(pr.name)}</b>. To change the name, tap <b>Switch player</b> in your player's locker.`;
+    n.hidden = !pr; if (pr) n.innerHTML = `You're playing as your player <b>${esc(pr.name)}</b>. To change the name, tap <b>SWITCH</b> in your Locker.`;
     [pick, $("nickRoll"), $("nickOwn"), $("nickLab")].forEach(e => { if (e) e.hidden = !!pr; }); if (pr && $("nick")) $("nick").value = pr.name; }
 
   /* d59b: one finished Practice game -> BEATS (time x accuracy + improvement, no daily limit) + STARS; returns the end-screen line.
@@ -4718,10 +4962,16 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       if (!names.some(n => t.includes(n))) return; const first = r.querySelector("span, td") || r; const im = document.createElement("img"); im.className = "bcp-av xs"; im.alt = ""; im.src = avURL(pr.look); first.insertBefore(im, first.firstChild); }); }
   function watch(){ BOARDS.forEach(id => { const el = $(id); if (!el || el._bcp) return; el._bcp = 1; decorate(el); new MutationObserver(() => decorate(el)).observe(el, {childList: true, subtree: true}); }); }
 
-  /* legendary sparkle on the open locker */
-  if (!REDUCED) setInterval(() => { TICK++; const pr = me(); if (L && !L.hidden && view === "locker" && pr){ const look = {...pr.look, ...(ctx.preview || {})}; if ((look.tier || 0) === 3 && $("blCv")) BCSP.draw($("blCv").getContext("2d"), look, TICK); } }, 220);
+  /* the BIG picture moves (stage lights, crowds, cape, custom instrument): 4 small redraws a second, only while the Locker is open and on screen. Nothing moves with "reduce motion" on. */
+  const RM = matchMedia("(prefers-reduced-motion: reduce)");
+  setInterval(() => { if (!L || L.hidden || document.hidden || RM.matches) return; const c = $("v2c"), k = c && c._look; if (!k || !((k.tier || 0) === 3 || /^cape/.test(k.back || "") || BCSP.MOVES(k.bg))) return; TICK++; BCSP.draw(c.getContext("2d"), k, TICK); }, 250);
 
   load();
+  /* LOCKER v2, once per saved player: fill in anything a very old save doesn't have, and keep whatever the player is wearing */
+  function tidy(p){ if (!p || typeof p !== "object" || !p.name) return; const A = (k, v) => { if (!p[k] || typeof p[k] !== "object") p[k] = v; }; BV(p); A("owned", []); A("clears", []); A("stars", {}); A("pb", {}); A("pbd", {}); ["sessions", "dailies", "today"].forEach(k => { if (!(p[k] >= 0)) p[k] = 0; });
+    p.look = Object.assign({skin: 2, hairStyle: "short", hairCol: "brown", top: "gold", inst: "trumpet", tier: 0, head: "", face: "", back: "", jacket: false, bg: "bandroom"}, p.look || {});
+    if (!p.lv2){ const w = p.look; [["hair", w.hairCol], ["top", w.top], ["design", w.design], ["head", w.head], ["face", w.face], ["back", w.back], ["bg", w.bg], ["tier", w.tier || 0], ["inst", w.inst], ["outfit", w.outfit], ["jacket", !!w.jacket]].forEach(([k, v]) => { if (v && !unlocked(p, k, v)) p.owned.push(k + "|" + v); }); p.lv2 = 1; } }
+  try { S.profiles = S.profiles.filter(p => p && p.name); const j0 = JSON.stringify(S); S.profiles.forEach(tidy); if (JSON.stringify(S) !== j0) save(); } catch(_){}
   /* d59e repair (run W): a crown only exists after an Expert clear (pr.clears has "expert"); HEAR IT only after Copycat. Removes only what is provably wrong. */
   try { if (!S.r59e && !S.r59f){ let ch = 0; S.profiles.forEach(p => { if (!p || !p.stars) return; const noEx = !(p.clears || []).includes("expert"), pc = B59PC(p);
       Object.keys(p.stars).forEach(k => { const b = p.stars[k] | 0; let n = b; if (noEx) n &= ~8; if (!pc) n &= ~1; if (n !== b){ p.stars[k] = n; ch++; } }); });
@@ -6289,7 +6539,7 @@ body.ol1home{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 #t62d .ic svg{display:none}
 #t62d .ic{width:30px;height:30px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFC42E' d='M5 0h1v1H5zM4 1h3v2H4zM0 3h11v1H0zM1 4h9v1H1zM2 5h7v2H2zM1 7h4v1H1zM6 7h4v1H6zM1 8h3v1H1zM7 8h3v1H7zM0 9h2v1H0zM9 9h2v1H9z'/%3E%3Cpath fill='%23FFF6E4' d='M5 1h1v1H5zM4 3h1v1H4z'/%3E%3C/svg%3E") center/contain no-repeat}
 /* bottom bar (DD13 tab style) */
-#ol1bar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(3,1fr);background:#121B2E;border-top:2px solid #2D3B57;padding:0 0 env(safe-area-inset-bottom)}
+#ol1bar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);background:#121B2E;border-top:2px solid #2D3B57;padding:0 0 env(safe-area-inset-bottom)}
 #ol1bar[hidden]{display:none}
 #ol1bar button{background:none;border:0;color:#A4B0C6;font:400 8px/1 PS2,"Press Start 2P",monospace;letter-spacing:.1em;padding:10px 0 12px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #ol1bar button svg{width:22px;height:22px;display:block}
@@ -6853,9 +7103,7 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
 </script>
 
 <div id="ol1bar" role="navigation" aria-label="Home menu" hidden>
-<button type="button" data-o="lock"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h9v11H1zM2 1v9h3V1zM6 1v9h3V1z"/><path fill="currentColor" d="M3 3h1v1H3zM7 3h1v1H7zM3 5h1v2H3zM7 5h1v2H7z"/></svg>LOCKER</button>
-<button type="button" data-o="lb"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5FC6D6" d="M2 0h2v1h1v2H4V2H3V1H2zM7 0h2v1H8v1H7v1H6V1h1z"/><path fill="#FFC42E" d="M4 3h3v1h1v1h1v3H8v1H7v1H4V9H3V8H2V5h1V4h1z"/><path fill="#FFF6E4" d="M5 5h1v3H5zM4 5h1v1H4z"/></svg>LEADERBOARDS</button>
-<button type="button" data-o="opt"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h3v2h1V1h1v1h1v1H9v1h2v3H9v1h1v1H9v1H8V9H7v2H4V9H3v1H2V9H1V8h1V7H0V4h2V3H1V2h1V1h1v1h1zM4 4v3h3V4z"/></svg>OPTIONS</button>
+<button type="button" data-o="lock"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h9v11H1zM2 1v9h3V1zM6 1v9h3V1z"/><path fill="currentColor" d="M3 3h1v1H3zM7 3h1v1H7zM3 5h1v2H3zM7 5h1v2H7z"/></svg>LOCKER</button> <button type="button" data-o="boss" id="bl1tab"><span class="bl1i"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#F06E5A" d="M0 0h1v1h1v1h1v1H2v1H1V2H0zM10 0h1v2h-1v2H9V3H8V2h1V1h1z"/><path fill="currentColor" d="M3 2h5v1h1v5H8v2H3V8H2V3h1z"/><path fill="#121B2E" d="M3 4h2v2H3zM6 4h2v2H6zM4 8h1v1H4zM6 8h1v1H6z"/><path fill="#FFC42E" d="M4 5h1v1H4zM6 5h1v1H6z"/></svg><svg class="bl1k" viewBox="0 0 7 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#121B2E" d="M1 2h1V0h3v2h1v1h1v5H0V3h1z"/><path fill="#FFC42E" d="M2 1h3v2H4V2H3v1H2zM1 3h5v4H1z"/><path fill="#121B2E" d="M3 4h1v2H3z"/></svg></span>BOSSES</button> <button type="button" data-o="lb"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5FC6D6" d="M2 0h2v1h1v2H4V2H3V1H2zM7 0h2v1H8v1H7v1H6V1h1z"/><path fill="#FFC42E" d="M4 3h3v1h1v1h1v3H8v1H7v1H4V9H3V8H2V5h1V4h1z"/><path fill="#FFF6E4" d="M5 5h1v3H5zM4 5h1v1H4z"/></svg><span class="bl1w">LEADERBOARDS</span><span class="bl1s">BOARDS</span></button> <button type="button" data-o="opt"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h3v2h1V1h1v1h1v1H9v1h2v3H9v1h1v1H9v1H8V9H7v2H4V9H3v1H2V9H1V8h1V7H0V4h2V3H1V2h1V1h1v1h1zM4 4v3h3V4z"/></svg>OPTIONS</button>
 </div>
 <div id="ol1opt" role="dialog" aria-modal="true" aria-label="Options" hidden>
 <div class="top"><button type="button" class="ol1bk" id="ol1bk"><svg viewBox="0 0 4 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg>BACK</button><h2>OPTIONS</h2></div>
@@ -7805,6 +8053,26 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
 /* tutorials: NEXT always on the screen, CLEAR in the middle */
 #l0 .l0play:has(#l0next:not([hidden])) .l0padw,#l0 .l0play:has(#l0go:not([hidden])) .l0padw{flex:0 1 110px!important;min-height:64px!important}
 #l0 .l0end .l0btns{margin:18px 0 0!important}#l0 .l0end{padding-top:24px}
-</style></body>
+</style><style id="bl1css">.bl1i{position:relative;display:block;width:22px;height:22px}.bl1i>svg:first-child{width:22px;height:22px;display:block}.bl1k{position:absolute;right:-7px;bottom:-4px;width:11px!important;height:13px!important}#bl1tab.open .bl1k{display:none!important}.bl1s{display:none}@media(max-width:399px){.bl1w{display:none}.bl1s{display:inline}}
+#bl1{position:fixed;inset:0;z-index:970;background:rgba(5,9,18,.78);display:grid;place-items:center;padding:16px}#bl1[hidden]{display:none}
+#bl1 .bx{width:min(420px,100%);background:#121B2E;border:2px solid #F06E5A;border-radius:18px;padding:20px 18px 16px;color:#FFF6E4;box-shadow:0 6px 0 #5a2620}
+#bl1 h2{margin:0 0 6px;font:400 14px/1.3 PS2,"Press Start 2P",monospace;letter-spacing:.1em;color:#F06E5A;text-align:center}#bl1 p{margin:0 0 12px;font:400 15px/1.4 Fred,Fredoka,sans-serif;color:#B4C0D6;text-align:center}
+#bl1 ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}#bl1 li{display:flex;align-items:center;gap:10px;background:#0D1422;border:2px solid #2D3B57;border-radius:10px;padding:8px 10px;font:600 15px/1.2 Fred,Fredoka,sans-serif}
+#bl1 li b{font:400 10px PS2,"Press Start 2P",monospace;color:#A4B0C6;min-width:28px}#bl1 li span{flex:1}#bl1 li i{font:400 8px PS2,"Press Start 2P",monospace;letter-spacing:.06em;font-style:normal;color:#A4B0C6;white-space:nowrap}#bl1 li.ok{border-color:#6FE0A6}#bl1 li.ok i{color:#6FE0A6}
+#bl1 .n{font:400 11px PS2,"Press Start 2P",monospace;letter-spacing:.08em;color:#FFC42E;text-align:center;margin:0 0 12px}#bl1 button{display:block;width:100%;min-height:50px;border:0;border-radius:12px;background:#FFC42E;color:#10122A;font:400 12px PS2,"Press Start 2P",monospace;letter-spacing:.08em;box-shadow:0 4px 0 #8a6400;cursor:pointer}</style><script id="bl1js">(function(){ const LV = [15, 16, 17, 18, 19], $$ = id => document.getElementById(id);
+  const me = () => { try { return JSON.parse(localStorage.getItem("bandcade-practice-me") || "{}") || {}; } catch(_){ return {}; } };
+  const done = L => { const C = me().clear || {}; return [L * 3, L * 3 + 1, L * 3 + 2, 60 + L].some(k => C[k]); };
+  window.BCBOSS = {open: () => LV.every(done), n: () => LV.filter(done).length};
+  const E = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function mark(){ const t = $$("bl1tab"); if (t){ const o = BCBOSS.open(); t.classList.toggle("open", o); t.setAttribute("aria-label", o ? "Bosses" : `Bosses, locked: ${BCBOSS.n()} of 5 levels cleared`); } }
+  function sheet(){ let s = $$("bl1"); if (!s){ s = document.createElement("div"); s.id = "bl1"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-label", "Boss Raid"); document.body.appendChild(s); s.addEventListener("click", e => { if (e.target === s || e.target.closest("button")) s.hidden = true; }); }
+    const names = typeof LEVELS !== "undefined" ? LEVELS : [];
+    s.innerHTML = `<div class="bx"><h2>BOSS RAID IS LOCKED</h2><p>Seven bosses, each with a prize you can only win. Clear these five Speed Run levels to open the door. Any letter, A to D, counts.</p><ul>${LV.map(L => `<li class="${done(L) ? "ok" : ""}"><b>${L + 1}</b><span>${E((names[L] || {}).n || "Level " + (L + 1))}</span><i>${done(L) ? "CLEARED" : "NOT YET"}</i></li>`).join("")}</ul><div class="n">${BCBOSS.n()} OF 5 CLEARED</div><button type="button">OK</button></div>`;
+    s.hidden = false; const b = s.querySelector("button"); b && b.focus(); }
+  function go(){ if (BCBOSS.open()) location.href = "boss/?src=prac"; else sheet(); }
+  const bar = $$("ol1bar"); if (bar) bar.addEventListener("click", e => { const b = e.target.closest('button[data-o="boss"]'); if (!b) return; e.stopImmediatePropagation(); try { if (typeof snd === "function") snd(); } catch(_){} go(); }, true);
+  mark(); if (bar) new MutationObserver(mark).observe(bar, {attributes: true, attributeFilter: ["hidden"]}); addEventListener("pageshow", mark); addEventListener("storage", mark);
+  addEventListener("keydown", e => { const s = $$("bl1"); if (e.key === "Escape" && s && !s.hidden) s.hidden = true; });
+})();</script></body>
 <!-- practice d10 -->
 </html>
