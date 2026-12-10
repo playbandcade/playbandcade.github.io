@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bandcade Live for Band Directors</title>
-<meta name="description" content="Put a rhythm on the projector and your whole band plays it. Boss Raid: the whole band vs Glitch. Free, no logins. Get the free Band Room Pack of printable rhythm sheets.">
+<title>Free rhythm games for band: projector warm-ups | Bandcade</title>
+<meta name="description" content="Free rhythm reading games for your band room projector. Pick a level, press GO, and the whole band plays the line together. 20 levels, count-ins, backing music, printable sheets. No logins.">
 <meta name="theme-color" content="#181A22">
 <meta property="og:title" content="Bandcade Live: free rhythm games for your band room">
 <meta property="og:description" content="One click: a new rhythm, a count-in and backing music. Your whole band plays it, then takes on Glitch in Boss Raid. Free Band Room Pack of printable rhythm sheets.">
-<meta property="og:image" content="https://playbandcade.github.io/teachers/live-play.jpg">
+<meta property="og:image" content="https://bandcade.com/teachers/live-play.jpg">
 <style>/* fonts are served from this site (privacy, 2 Dec 2026): no Google Fonts request. SIL Open Font License. */
 @font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
 @font-face{font-family:"Lilita One";src:url(fonts/lilita-one.woff2) format('woff2');font-display:swap}
@@ -31,7 +31,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
 .btn.sm{min-height:42px;font-size:17px;padding:6px 16px}
 .btn .pix{width:18px;height:18px}
-.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;padding:22px 0 36px}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"t v" "c v";gap:0 36px;align-items:center;padding:22px 0 36px}.h-t{grid-area:t;align-self:end}.h-c{grid-area:c;align-self:start}.hero .clip{grid-area:v}
 .kick{font:11px "Press Start 2P",monospace;letter-spacing:.12em;color:var(--gold);margin:0 0 14px;line-height:1.6}
 h1{font:400 clamp(34px,4.6vw,54px)/1.05 "Lilita One",sans-serif;letter-spacing:.01em;margin:0 0 14px}
 h1 em{font-style:normal;color:var(--gold)}
@@ -79,7 +79,7 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 .btn .sh{display:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:1000px){.games{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:860px){.hero,.pack,.split,.boss{grid-template-columns:1fr}.steps,.feats{grid-template-columns:1fr}.phone{margin:0 auto}.logo small{display:none}.hero{gap:22px}}
+@media(max-width:860px){.hero,.pack,.split,.boss{grid-template-columns:1fr}.steps,.feats{grid-template-columns:1fr}.phone{margin:0 auto}.logo small{display:none}.hero{grid-template-areas:"t" "v" "c";gap:14px}.hero .lead{margin-bottom:0}}
 @media(max-width:600px){
  body{font-size:17px}
  .packbar{font-size:14px;padding:7px 12px}
@@ -119,30 +119,32 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
  <symbol id="i-note" viewBox="0 0 8 8"><rect x="4" y="0" width="1" height="6"/><rect x="5" y="0" width="2" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="2" y="5" width="3" height="2"/><rect x="1" y="6" width="2" height="1"/></symbol>
  <symbol id="i-snd" viewBox="0 0 8 8"><rect x="0" y="3" width="2" height="2"/><rect x="2" y="2" width="1" height="4"/><rect x="3" y="1" width="1" height="6"/><rect x="5" y="2" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="3" width="1" height="2"/></symbol>
 </svg>
-<div class="packbar">Free for band directors: <a href="https://bandcade.kit.com/8ae303e27d" data-pack>get the Band Room Pack of printable rhythm sheets</a></div>
+<div class="packbar">Winter break: <a href="winter-break-rhythm-challenge.pdf">12 days, one line a day. Print the free kit</a></div>
 <div class="wrap">
 <header class="top">
   <a class="logo" href="#top">BAND<i>CADE</i> <small>for band directors</small></a>
-  <a class="btn gold sm" href="https://bandcade.kit.com/8ae303e27d" data-pack><span class="lg">Free Band Room Pack</span><span class="sh">Free pack</span></a>
+  <a class="btn gold sm" href="../live/?src=tch">Open Live</a>
 </header>
 
 <main id="top">
 <section class="hero">
-  <div>
-    <p class="kick">FREE RHYTHM GAMES FOR THE PROJECTOR</p>
-    <h1>Put a rhythm on the projector. <em>Your whole band plays it.</em></h1>
-    <p class="lead">Bandcade Live gives you a new rhythm at your level, a count-in and backing music in one click. Counting under the notes, every section's concert note, and Boss Raid for the end of rehearsal. Free, in any browser.</p>
-    <div class="ctas">
-      <a class="btn gold" href="https://bandcade.kit.com/8ae303e27d" data-pack>Get the free Band Room Pack</a>
-      <a class="btn ghost" href="../live/">Open Bandcade Live <svg class="pix" aria-hidden="true"><use href="#i-play"/></svg></a>
-    </div>
-    <p class="trust">Made by a working band director. No logins, no student accounts, no ads.</p>
+  <div class="h-t">
+    <p class="kick">FREE FOR BAND DIRECTORS</p>
+    <h1>Rhythm games for <em>your whole band.</em></h1>
+    <p class="lead">Put a line on the projector and press GO. Count-in, backing music, everyone plays. It fills five minutes, and there's nothing to install.</p>
   </div>
   <figure class="clip">
     <div class="vbox"><video id="bossClip" src="boss-raid.mp4" poster="boss-raid-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Boss Raid in Bandcade Live, recorded from the app: Glitch's health bar, the next sections up, a count-in, then the band's two-bar rhythm with counting"></video>
     <button type="button" class="snd" id="sndBtn" aria-pressed="false"><svg class="pix" aria-hidden="true"><use href="#i-snd"/></svg><span>Sound on</span></button></div>
     <figcaption>BOSS RAID IN BANDCADE LIVE · RECORDED IN THE APP</figcaption>
   </figure>
+  <div class="h-c">
+    <div class="ctas">
+      <a class="btn gold" href="../live/?src=tch">Try it now <svg class="pix" aria-hidden="true"><use href="#i-play"/></svg></a>
+      <a class="btn ghost" href="https://bandcade.kit.com/8ae303e27d" data-pack>Free printable sheets</a>
+    </div>
+    <p class="trust">No logins. No student accounts. No ads. Made by a working band director.</p>
+  </div>
 </section>
 
 <section class="steps" aria-label="How it works">
@@ -168,22 +170,21 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   <div class="pack">
     <div>
       <h2>The free Band Room Pack</h2>
-      <p>Printable rhythm sheets made with Bandcade's own print feature, ready for tomorrow's warm-up.</p>
+      <p>One-page rhythm sheets for the start of rehearsal.</p>
       <ul>
-        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>7 sight-reading sheets, 8 lines each: quarter notes, eighths, half + whole notes, off-beats, dotted quarters, syncopation</li>
-        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>A <b>Count the Rests</b> sheet: only 3 or 4 notes in two bars, so students have to count</li>
-        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>An answer key with counting for every sheet</li>
-        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>A one-page quick-start for Bandcade Live on your projector</li>
+        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>8 sheets, 8 lines each: quarter rests, eighths, half + whole notes, 3/4, dotted quarters, count the rests, off-beats, syncopation</li>
+        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>An <b>Easy version</b> of every sheet with the counting written in, for the same stand</li>
+        <li><svg class="pix" aria-hidden="true"><use href="#i-check"/></svg>Links to play the same skills on the projector and at home</li>
       </ul>
       <a class="btn gold" href="https://bandcade.kit.com/8ae303e27d" data-pack>Send me the pack</a>
       <p class="small">For teachers and other adults (18+) only. The sign-up page is run by Kit, a separate email service with its own privacy policy: you enter your email there and the pack comes to your inbox. Unsubscribe any time. <a href="../privacy/">Privacy</a></p>
     </div>
-    <div class="sheets" aria-hidden="true"><img src="sheet-1.jpg" alt=""><img src="sheet-2.jpg" alt=""></div>
+    <div class="sheets" aria-hidden="true"><img src="sheet-1-v4.jpg" alt=""><img src="sheet-2-v4.jpg" alt=""></div>
   </div>
 </section>
 
 <section class="sec">
-  <h2>Games your band will ask for</h2>
+  <h2>Four ways to use it</h2>
   <p class="lead">Use them for five minutes at the end of rehearsal, or let Warm-up autopilot run 5, 10 or 15 minutes for you.</p>
   <div class="games">
     <div class="game"><img src="live-play-dark.jpg" width="1280" height="720" loading="lazy" alt="Play It screen"><div><h3>Play It</h3><p>Everyone together, split parts, or a team battle with scores.</p></div></div>
@@ -195,23 +196,23 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   <div class="feats">
     <div class="feat"><b><svg class="pix" aria-hidden="true"><use href="#i-phone"/></svg>Phone remote</b>Walk the room and press GO from your phone.</div>
     <div class="feat"><b><svg class="pix" aria-hidden="true"><use href="#i-print"/></svg>Print / PDF</b>Sight-reading sheets with an answer key, for any level.</div>
-    <div class="feat"><b><svg class="pix" aria-hidden="true"><use href="#i-note"/></svg>Today's Daily</b>One new line a day, the same on the projector, on every phone and in the 9pm video.</div>
+    <div class="feat"><b><svg class="pix" aria-hidden="true"><use href="#i-note"/></svg>Today's Daily</b>One new line a day, the same on your projector and on every student's phone.</div>
   </div>
 </section>
 
 <section class="sec split">
   <div>
     <h2>Practice at home: Bandcade Practice</h2>
-    <p class="lead">Students open playbandcade.github.io/practice on a phone and play Speed Run, Staff Defender, Sound Check, Key Trap, Beat Sleuth and the Daily Challenge. To join your class leaderboard they pick a made-up nickname and type your class code.</p>
+    <p class="lead">Students open bandcade.com/practice on a phone or computer and play Speed Run, Staff Defender, Sound Check, Key Trap, Beat Sleuth and the Daily Challenge. To join your class leaderboard they pick a made-up nickname and type your class code.</p>
     <p class="small">Nicknames only: no student accounts, emails or real names. Practice progress stays on the student's device.</p>
   </div>
-  <img class="phone" src="practice-phone.jpg" width="390" height="844" loading="lazy" alt="Bandcade Practice on a phone: the game menu">
+  <img class="phone" src="practice-phone-v2.jpg" width="390" height="844" loading="lazy" alt="Bandcade Practice on a phone: the arcade game menu">
 </section>
 
 <section class="sec faq">
   <h2>Questions</h2>
   <details><summary>Is it really free?</summary><p>Yes. Bandcade Live and Bandcade Practice are free to use in your band room.</p></details>
-  <details><summary>What do I need?</summary><p>A computer with a browser and speakers, and a projector or big screen. Open playbandcade.github.io/live and press Light or Dark mode to start.</p></details>
+  <details><summary>What do I need?</summary><p>A computer with a browser and speakers, and a projector or big screen. Open bandcade.com/live and press Light or Dark mode to start.</p></details>
   <details><summary>Do students need accounts?</summary><p>No. Bandcade Live runs on your screen. For Bandcade Practice, students only pick a made-up nickname (never a real name) if they want their scores on your class leaderboard.</p></details>
   <details><summary>Where does the music come from?</summary><p>All backing music, sounds and rhythms are original to Bandcade. No copyrighted songs.</p></details>
 </section>
@@ -220,7 +221,7 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   <h2>Try it in your next rehearsal</h2>
   <div class="ctas">
     <a class="btn gold" href="https://bandcade.kit.com/8ae303e27d" data-pack>Get the free Band Room Pack</a>
-    <a class="btn ghost" href="../live/">Open Bandcade Live <svg class="pix" aria-hidden="true"><use href="#i-play"/></svg></a>
+    <a class="btn ghost" href="../live/?src=tch">Open Bandcade Live <svg class="pix" aria-hidden="true"><use href="#i-play"/></svg></a>
   </div>
 </section>
 </main>
@@ -235,6 +236,13 @@ footer{padding:30px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   b.addEventListener("click", function(){ var on = v.muted; v.muted = !on; if (on){ v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
     b.setAttribute("aria-pressed", on ? "true" : "false"); b.querySelector("span").textContent = on ? "Sound off" : "Sound on"; });
 })();
+</script>
+<script>
+(function(){ try { if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver || localStorage.getItem("bandcade-nocount") === "1" || !/^((www\.)?bandcade\.com)$/.test(location.hostname)) return; } catch(_){ return; }
+  var t = new URLSearchParams(location.search).get("src"), w = Math.min(screen.width, screen.height), ver = "t1" + (["fb","kit","dm","em","tf","tt","yt"].indexOf(t) < 0 ? "" : "." + t);
+  function send(e){ try { fetch("https://nhcawhfoemijwkzepdpc.supabase.co/rest/v1/rpc/bandcade_usage", {method:"POST", keepalive:true, headers:{apikey:"sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz", "Content-Type":"application/json"},
+    body:JSON.stringify({p:{page:"teachers", path:/\/beta\//.test(location.pathname) ? "beta" : "live", dev:w < 600 ? "phone" : matchMedia("(pointer: coarse)").matches ? "tablet" : "desktop", ver:ver, ev:[{e:e}]}})}).catch(function(){}); } catch(_){} }
+  send("page_open"); document.addEventListener("click", function(ev){ if (ev.target.closest && ev.target.closest("[data-pack]")) send("teacher_pack_click"); }, true); })();
 </script>
 </body>
 </html>
