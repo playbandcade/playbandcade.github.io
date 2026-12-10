@@ -237,7 +237,7 @@ function lifeFx(n, mx){ let o = document.getElementById("lifeFx"); if (!o){ o = 
 #l0 .l0padw{flex:0 1 34vh!important;min-height:200px;max-height:320px!important;margin-top:clamp(10px,2vh,22px)!important}
 #l0 .l0ans{margin-top:clamp(10px,2vh,22px)!important}#l0 .l0ans.two .l0a,#l0 .l0ans.four .l0a{min-height:88px;font-size:15px}#l0 .l0a{min-height:70px}
 #l0 .l0btns{margin:clamp(14px,2.4vh,24px) 0 auto!important}#l0 .l0btn{min-height:58px}}
-</style></head>
+</style><style>.keys.k17.stack.six{grid-template-columns:repeat(15,minmax(0,1fr))}#setup .sumb b{text-align:right;line-height:1.5;flex:0 0 auto;white-space:nowrap}</style></head>
 <body>
 <!-- SETUP -->
 <section id="setup" class="scr">
@@ -249,10 +249,10 @@ function lifeFx(n, mx){ let o = document.getElementById("lifeFx"); if (!o){ o = 
   <div class="form">
         <div class="clefrow"><select id="clefSel" aria-label="Clef"></select><select id="inst" aria-label="Instrument"></select></div>
     <p class="range" hidden><span id="range"></span></p>
-        <div class="cards c3" id="trkChips" role="group" aria-label="What to play"></div>
+        <div class="cards c2" id="trkChips" role="group" aria-label="What to play"></div>
     <div class="lvrow" id="lvChips" role="group" aria-label="Level"></div>
     <p class="lvdesc" id="lvDesc"></p>
-    <button type="button" class="sumb" id="sumBtn"><span id="sumTxt"></span><b>CHANGE</b></button>
+    <button type="button" class="sumb" id="sumBtn"><span id="sumTxt"></span><b>CHANGE RANGE</b></button>
     <p class="mnote" id="modeNote" hidden></p>
     <button type="button" class="moreb" id="moreBtn" hidden>OPTIONS</button>
     <button class="go" id="start">START</button>
@@ -444,14 +444,14 @@ const KEYLV = [
   {n: 5, name: "SHARPS + FLATS",    short: "Accidentals, no key signature", sub: "Accidentals on the notes, no key signature", accs: true, T: 5.0},
   {n: 6, name: "BOSS: GLITCH",      short: "Boss: keys + accidentals", sub: "Keys up to 4 sharps or flats, plus accidentals", keys: [1, -1, 2, -2, 3, -3, 4, -4], accs: true, T: 4.6, boss: true},
 ].map(L => Object.assign({track: "keys", clear: L.boss ? 30 : 20, max: 1}, L));
-/* sd56 KEY MIX (director 8 Dec: "up to one sharp or flat, up to two"): every key up to that size, mixed. Written keys. Stops at 5: 6 and 7 need E♯ or C♭, which the note buttons do not have. */
-const MIXLV = [1, 2, 3, 4, 5].map((n, i) => { const keys = [0]; for (let k = 1; k <= n; k++) keys.push(k, -k);
-  return {n, track: "mix", mix: true, name: "UP TO " + n + (n === 1 ? " SHARP OR FLAT" : " SHARPS OR FLATS"), keys, short: n < 5 ? keys.map(k => KEY_NAMES[k + 7]).join(" ") : "11 keys, C to B and D♭", sub: "Any key up to " + n + (n === 1 ? " sharp or flat" : " sharps or flats") + ", mixed", T: [6.0, 5.6, 5.2, 4.8, 4.4][i], clear: 28, max: 1, boss: n === 5}; });
+/* sd56 KEY MIX (director 8 Dec: "up to one sharp or flat, up to two"): every key up to that size, mixed. Written keys. 6 (F♯ and G♭ major) adds an E♯ and a C♭ button. */
+const MIXLV = [1, 2, 3, 4, 5, 6].map((n, i) => { const keys = [0]; for (let k = 1; k <= n; k++) keys.push(k, -k);
+  return {n, track: "mix", mix: true, name: "UP TO " + n + (n === 1 ? " SHARP OR FLAT" : " SHARPS OR FLATS"), keys, short: n < 5 ? keys.map(k => KEY_NAMES[k + 7]).join(" ") : n === 5 ? "11 keys, C to B and D♭" : "13 keys, C to F♯ and G♭", sub: "Any key up to " + n + (n === 1 ? " sharp or flat" : " sharps or flats") + ", mixed", T: [6.0, 5.6, 5.2, 4.8, 4.4, 4.2][i], clear: 28, max: 1, boss: n === 6}; });
 /* the biggest signatures of the level come 1st and 3rd, everything else is shuffled; never the same key twice in a row */
 function mixSeq(L, rnd = Math.random){ const top = [L.n, -L.n], rest = L.keys.filter(k => Math.abs(k) !== L.n); if (rnd() < .5) top.reverse(); for (let i = rest.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
   return [top[0], rest[0], top[1], ...rest.slice(1)]; }
 const TRACKS = {speed: LADDER, keys: KEYLV, mix: MIXLV};
-const isK = t => t === "keys" || t === "mix", TN = {speed: "SPEED LADDER", keys: "KEYS", mix: "KEY MIX"};
+const isK = t => t === "keys" || t === "mix", TN = {speed: "SPEED LADDER", keys: "KEYS", mix: "KEYS"};
 const LEVELS = LADDER;   /* legacy name */
 const lvObj = (track, n) => { const t = TRACKS[track] || LADDER; return t[Math.max(1, Math.min(t.length, (n | 0) || 1)) - 1]; };
 /* old 7-step levels (d50 and older) -> the new tracks: progress migration + old assign links */
@@ -617,7 +617,7 @@ Object.keys(cfg).forEach(k => { if (cfg[k] === undefined) cfg[k] = DEF[k]; });
 if (OLD){ try { const [t, n] = fromOldLv(+OLD.lv || 1); cfg.track = t; cfg.lv = n; cfg.lvBy = {[t]: n}; cfg.oldLv = OLD.lv; cfg.rng = {};
   const oi = instById(OLD.inst); if (oi){ if (OLD.grade === "custom" && OLD.lo && OLD.hi) cfg.rng[oi.id] = [natName(OLD.lo), natName(OLD.hi)]; else if (OLD.grade === "2" || OLD.grade === "3") cfg.rng[oi.id] = defRange(oi, OLD.grade); }
   store.set("cfg51", cfg); } catch(_){ } }
-if (!TRACKS[cfg.track]) cfg.track = "speed"; if (!cfg.rng || typeof cfg.rng !== "object") cfg.rng = {}; if (!cfg.lvBy || typeof cfg.lvBy !== "object") cfg.lvBy = {};
+if (!TRACKS[cfg.track]) cfg.track = "speed"; if (cfg.track === "keys"){ cfg.lv = Math.min(4, +cfg.lv || 1); cfg.track = "mix"; } if (!cfg.rng || typeof cfg.rng !== "object") cfg.rng = {}; if (!cfg.lvBy || typeof cfg.lvBy !== "object") cfg.lvBy = {};
 cfg.lv = Math.max(1, Math.min(TRACKS[cfg.track].length, +cfg.lv || 1));
 const Q = new URLSearchParams(location.search); let assigned = false;
 let ASG = null;
@@ -680,15 +680,15 @@ function drawSetup(){
   $("hi").onchange = e => { let a = li, b = +e.target.value; if (b - a < 7) a = Math.max(0, b - 7); if (b - a < 7) b = a + 7; setRange(ns[a], ns[b]); drawSetup(); };
   $("rngReset").hidden = !(cfg.rng && cfg.rng[cfg.inst]); $("rngReset").onclick = () => { SFX.tick(); cfg.rng = Object.assign({}, cfg.rng); delete cfg.rng[cfg.inst]; save(); drawSetup(); };
   const nN = E.notesIn(lo, hi, () => [0]).length;
-  $("range").innerHTML = `${nN} notes${tl ? ` · written pitch` : ""}`; { const pn = x => E.full ? E.full(x) : E.ascii(x); $("sumTxt").innerHTML = `Range ${pn(lo)} to ${pn(hi)} · ${cfg.mode === "inf" ? "Infinite" : "Climb"} · ${cfg.music === false ? "No music" : cfg.mstyle === "chill" ? "Chill music" : "Battle music"}`; } $("rangeInfo").textContent = `${E.ascii(lo)} to ${E.ascii(hi)}, ${nN} notes${tl ? ", written pitch" : ""}`;
+  $("range").innerHTML = `${nN} notes${tl ? ` · written pitch` : ""}`; { const pn = x => E.full ? E.full(x) : E.ascii(x); $("sumTxt").innerHTML = `${pn(lo)} to ${pn(hi)} · ${cfg.mode === "inf" ? "Infinite" : "Climb"} · ${cfg.music === false ? "No music" : cfg.mstyle === "chill" ? "Chill music" : "Battle music"}`; } $("rangeInfo").textContent = `${E.ascii(lo)} to ${E.ascii(hi)}, ${nN} notes${tl ? ", written pitch" : ""}`;
   $("rStaff").innerHTML = rangeStaff(lo, hi); $("rStaff").setAttribute("aria-label", `Range: ${E.ascii(lo)} to ${E.ascii(hi)}${tl ? ", written pitch" : ""}`); $("range").title = tl ? `${inst.name.replace(/ \(.*/, "")} ${tl}: you read the written note` : "";
   /* WHAT TO PLAY: speed ladder (10) or keys (6); the level decides the difficulty */
-  cards($("trkChips"), [["speed", "SPEED LADDER", "Faster each level"], ["keys", "KEYS", "2 keys a level"], ["mix", "KEY MIX", "Up to 5 ♯ or ♭"]], cfg.track, v => { cfg.lvBy = Object.assign({}, cfg.lvBy, {[cfg.track]: cfg.lv}); cfg.track = v; cfg.lv = cfg.lvBy[v] || 1; save(); drawSetup(); });
+  cards($("trkChips"), [["speed", "SPEED LADDER", "Faster each level"], ["mix", "KEYS", "Up to 6 ♯ or ♭"]], cfg.track === "keys" ? "mix" : cfg.track, v => { cfg.lvBy = Object.assign({}, cfg.lvBy, {[cfg.track]: cfg.lv}); cfg.track = v; cfg.lv = cfg.lvBy[v] || 1; save(); drawSetup(); });
   const TL = E.TRACKS[cfg.track]; $("lvChips").innerHTML = ""; $("lvChips").style.setProperty("--n", TL.length);
   TL.forEach(L => { const b = document.createElement("button"); b.type = "button"; b.dataset.lv = L.n; b.textContent = L.n; b.setAttribute("aria-pressed", String(L.n === cfg.lv)); if (L.boss) b.classList.add("boss");
-    b.setAttribute("aria-label", ({speed: "Speed level ", keys: "Keys level ", mix: "Key Mix level "})[cfg.track] + L.n + ": " + (isK(cfg.track) ? L.name.toLowerCase() : L.sub)); b.onclick = () => { SFX.tick(); cfg.lv = L.n; save(); drawSetup(); }; $("lvChips").appendChild(b); });
+    b.setAttribute("aria-label", ({speed: "Speed level ", keys: "Keys level ", mix: "Keys level "})[cfg.track] + L.n + ": " + (isK(cfg.track) ? L.name.toLowerCase() : L.sub)); b.onclick = () => { SFX.tick(); cfg.lv = L.n; save(); drawSetup(); }; $("lvChips").appendChild(b); });
   const L = E.lvObj(cfg.track, cfg.lv);
-  $("lvDesc").innerHTML = cfg.track === "mix" ? `<b>UP TO ${L.n}</b> ${accHTML(L.short)}` : cfg.track === "keys" ? `<b>LEVEL ${L.n}</b> ${accHTML(L.short || L.sub)}` : `<b>LEVEL ${L.n}</b> ${fmtT(L.T)} seconds per note`;
+  $("lvDesc").innerHTML = cfg.track === "mix" ? `<b>UP TO ${L.n} ${accHTML("♯")} OR ${accHTML("♭")}</b> ${accHTML(L.short)}` : cfg.track === "keys" ? `<b>LEVEL ${L.n}</b> ${accHTML(L.short || L.sub)}` : `<b>LEVEL ${L.n}</b> ${fmtT(L.T)} seconds per note`;
   cfg.any = false; const T = [["sound", cfg.sound ? "SOUND ON" : "SOUND OFF"]]; $("togs").innerHTML = "";
   T.forEach(([k, t]) => { const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", String(!!cfg[k])); b.title = {any: "On = F♯ and G♭ both count (keys levels). Off = name the note as written", sound: "Arcade sounds + each note's real pitch"}[k]; b.onclick = () => { cfg[k] = !cfg[k]; save(); drawSetup(); SFX.tick(); }; $("togs").appendChild(b); });
   const B5 = store.get("best51", {}), bC = B5[bestKey("levels")], bI = B5[bestKey("inf")];
@@ -702,7 +702,7 @@ function drawSetup(){
   drawLook();
   const b = store.get("best51", {})[bestKey()], ob = legacyBest(); $("bestTxt").textContent = b ? `Best here: ${b.toLocaleString()}` : ob ? `Best before the new levels: ${ob.toLocaleString()}` : "No best yet here";
   if (ASG){ const ai = E.instById(ASG.inst), same = ["inst", "track", "lv"].every(k => ASG[k] === cfg[k]) && JSON.stringify((ASG.rng || {})[ASG.inst] || null) === JSON.stringify((cfg.rng || {})[cfg.inst] || null); $("assigned").hidden = false;
-    $("assigned").innerHTML = `<b><i class="pxi">${pixSVG(PIX_PIN, PCOL)}</i> YOUR DIRECTOR SET</b> ${ai.name} · ${({speed: "Speed Ladder", keys: "Keys", mix: "Key Mix"})[ASG.track]} level ${ASG.lv}${same ? "" : ` · <button class="linkbtn" id="asgBack">You changed it: go back</button>`}`;
+    $("assigned").innerHTML = `<b><i class="pxi">${pixSVG(PIX_PIN, PCOL)}</i> YOUR DIRECTOR SET</b> ${ai.name} · ${({speed: "Speed Ladder", keys: "Keys", mix: "Keys"})[ASG.track]} level ${ASG.lv}${same ? "" : ` · <button class="linkbtn" id="asgBack">You changed it: go back</button>`}`;
     if (!same) $("asgBack").onclick = () => { Object.assign(cfg, ASG, {rng: {...ASG.rng}}); save(); drawSetup(); }; }
   GSTAGE = stageOf(cfg.lv, cfg.track); try { PVW.draw(); } catch(_){}
   if (BOARD && Q.get("from") === "live"){ const br = document.querySelector("#setup .brand"); if (br && !br.dataset.live){ br.dataset.live = 1; br.href = "../../live/"; br.setAttribute("aria-label", "Back to Bandcade Live"); br.innerHTML = "← <b>BAND</b><i>CADE</i>&nbsp;LIVE"; } }
@@ -715,7 +715,7 @@ function drawLook(){ const box = $("lookChips"); box.innerHTML = ""; const th = 
   const t = document.createElement("button"); t.className = "sw th"; t.id = "themeBtn"; t.setAttribute("aria-label", "Staff color: " + th.name + " (tap to change)");
   t.innerHTML = `<svg viewBox="0 0 40 24" aria-hidden="true"><rect width="40" height="24" rx="6" fill="${th.bg}" stroke="${th.ink}" stroke-opacity=".4"/>${[6, 9, 12, 15, 18].map(y => `<rect x="5" y="${y - .4}" width="30" height=".8" fill="${th.ink}"/>`).join("")}</svg><span>${th.name} staff</span>`;
   t.onclick = () => { SFX.tick(); cfg.theme = cfg.theme === "paper" ? "dark" : "paper"; save(); drawLook(); PVW.draw(); }; box.appendChild(t); }
-$("assignBtn").onclick = () => { const i = E.instById(cfg.inst); document.querySelector("#linkBox b").textContent = `ASSIGN: ${i.name} · notes ${rngTxt()} · ${({speed: "Speed Ladder", keys: "Keys", mix: "Key Mix"})[cfg.track]} level ${cfg.lv}. Students open the link and press START.`; $("linkTxt").value = assignURL(); if (!LIVE_HOST) document.querySelector("#linkBox b").textContent += ` (PREVIEW: this link starts working once ${GAME_NAME} is on bandcade.com)`; $("linkBox").hidden = false; $("linkTxt").select(); };
+$("assignBtn").onclick = () => { const i = E.instById(cfg.inst); document.querySelector("#linkBox b").textContent = `ASSIGN: ${i.name} · notes ${rngTxt()} · ${({speed: "Speed Ladder", keys: "Keys", mix: "Keys"})[cfg.track]} level ${cfg.lv}. Students open the link and press START.`; $("linkTxt").value = assignURL(); if (!LIVE_HOST) document.querySelector("#linkBox b").textContent += ` (PREVIEW: this link starts working once ${GAME_NAME} is on bandcade.com)`; $("linkBox").hidden = false; $("linkTxt").select(); };
 $("linkClose").onclick = () => $("linkBox").hidden = true;
 $("moreDone").onclick = () => { $("moreOpts").hidden = true; $("start").focus({preventScroll: true}); };
 $("pvw").onclick = $("sumBtn").onclick = $("moreBtn").onclick = $("moreBtn2").onclick = () => { SFX.tick(); $("moreOpts").hidden = false; };
@@ -797,7 +797,7 @@ function hud(){ const sc = $("hSc");
   if (G.inf){ queueMicrotask(() => { $("hLv").textContent = "INFINITE"; $("hMul").innerHTML = ""; }); } $("hLv").textContent = (isK(G.track) ? TN[G.track] + " " : "LV ") + G.lv + (G.inf ? " INF" : ""); const m = E.mult(G.streak); $("hMul").innerHTML = G.streak >= 5 ? `x${m}` : G.streak ? `${G.streak}<i class="pxi">${pixSVG(PIX_FLAME, PCOL)}</i>` : "";
   $("lives").innerHTML = `<small>LIVES</small>` + [0, 1, 2].map(i => LIFE.replace("<svg", `<svg class="${i < G.lives ? "" : "gone"}"`)).join("");
   const L = E.lvObj(G.track, G.lv), avg = G.times.length ? (G.times.reduce((a, b) => a + b, 0) / G.times.length).toFixed(1) : "";
-  $("iL").innerHTML = G.inf ? `<b>${accHTML(isK(G.track) ? L.name : "LEVEL " + G.lv)}</b> · Glitch ${GSTAGE}` : `<b>${accHTML(isK(G.track) ? L.name : "LEVEL " + G.lv)}</b> ${G.lvRight}/${L.clear}`;
+  $("iL").innerHTML = G.inf ? `<b>${accHTML(G.track === "mix" ? `UP TO ${L.n} ♯ OR ♭` : isK(G.track) ? L.name : "LEVEL " + G.lv)}</b> · Glitch ${GSTAGE}` : `<b>${accHTML(G.track === "mix" ? `UP TO ${L.n} ♯ OR ♭` : isK(G.track) ? L.name : "LEVEL " + G.lv)}</b> ${G.lvRight}/${L.clear}`;
   $("iR").innerHTML = SC && SC.key ? "Key: " + accHTML(keyShort(SC.key)) : G.track === "speed" ? `${fmtT(G.T)} s per note${avg ? ` · you ${avg} s` : ""}` : (cfg.clef === "grand" ? "Grand staff" : E.CLEFS[cfg.clef].name + " clef"); }
 function accMode(){ return false; }   /* d51: one-tap names, no sign-then-letter */
 /* ANSWER PAD: one row of 7 letters in keyboard order (C D E F G A B). Each letter already carries the key signature
@@ -810,15 +810,15 @@ const PAD_ORDER = ["C", "D", "E", "F", "G", "A", "B"];
 const PADMODE = (() => { try { return new URLSearchParams(location.search).get("pad") === "row" ? "row" : "stack"; } catch(_){ return "stack"; } })();
 const SH17 = [0, 1, 3, 4, 5], FL17 = [1, 2, 4, 5, 6], ROWC = [1, 3, 5, 6, 8, 10, 12];
 function keyBtn(l, a){ const k = $("keys"); return k.querySelector(`[data-l="${l}"][data-a="${a}"]`) || null; }
-function drawKeys(){ const box = $("keys"), full = isK(G.track), sig = full ? "k17 " + PADMODE : "k7";
+function drawKeys(){ const box = $("keys"), full = isK(G.track), six = G.track === "mix" && G.lv >= 6, sig = full ? "k17 " + PADMODE + (six ? " six" : "") : "k7", o = six ? 1 : 0, SH = six ? [...SH17, 2] : SH17, FL = six ? [0, ...FL17] : FL17;
   if (box.dataset.sig !== sig){ box.dataset.sig = sig; box.innerHTML = ""; box.className = "keys " + sig;
     const mk = (l, a, col, row) => { const b = document.createElement("button"); b.type = "button"; b.dataset.l = l; b.dataset.a = a; const ch = E.LET[l];
       b.innerHTML = `<b>${ch}</b>${a ? `<small>${accHTML(a > 0 ? "♯" : "♭")}</small>` : ""}`; b.setAttribute("aria-label", ch + (a > 0 ? " sharp" : a < 0 ? " flat" : ""));
       if (a) b.classList.add("acc"); if (col) b.style.gridColumn = col; if (row) b.style.gridRow = row;
       b.addEventListener("pointerdown", e => { e.preventDefault(); answer(l, a); }); box.appendChild(b); };
     if (!full) for (let l = 0; l < 7; l++) mk(l, 0);
-    else if (PADMODE === "row"){ for (let l = 0; l < 7; l++) mk(l, 0, `${ROWC[l]}`, "1 / span 2"); SH17.forEach(l => mk(l, 1, `${ROWC[l] + 1}`, "1")); FL17.forEach(l => mk(l, -1, `${ROWC[l] - 1}`, "2")); }
-    else { for (let l = 0; l < 7; l++) mk(l, 0, `${2 * l + 1} / span 2`, "2"); SH17.forEach(l => mk(l, 1, `${2 * l + 2} / span 2`, "1")); FL17.forEach(l => mk(l, -1, `${2 * l} / span 2`, "3")); } }
+    else if (PADMODE === "row" && !six){ for (let l = 0; l < 7; l++) mk(l, 0, `${ROWC[l]}`, "1 / span 2"); SH17.forEach(l => mk(l, 1, `${ROWC[l] + 1}`, "1")); FL17.forEach(l => mk(l, -1, `${ROWC[l] - 1}`, "2")); }
+    else { for (let l = 0; l < 7; l++) mk(l, 0, `${2 * l + 1 + o} / span 2`, "2"); SH.forEach(l => mk(l, 1, `${2 * l + 2 + o} / span 2`, "1")); FL.forEach(l => mk(l, -1, `${2 * l + o} / span 2`, "3")); } }
   $("accrow").hidden = true; $("padHint").hidden = true; $("pad").classList.remove("acc"); }
 [...$("accrow").children].forEach(b => { const i = b.querySelector("i"); i.innerHTML = accHTML(i.textContent); });
 
@@ -880,7 +880,7 @@ function steal(n){ const g = SC.gl, home = SC.glHome, fx = SC.fx, t0 = performan
   if (G.stealing > 0){ /* Glitch is already busy: this note just fades into the glitch-green and vanishes */ const t1 = performance.now(); const f = now => { const k = (now - t1) / 300; if (k < 1 && n.el.isConnected){ n.el.setAttribute("opacity", (1 - k).toFixed(2)); return requestAnimationFrame(f); } if (n.el.isConnected) n.el.remove(); G.notes = G.notes.filter(x => x !== n); if (SC && SC.gl === g) target(); }; return requestAnimationFrame(f); }
   const GW = 21, GH = 19.5;   /* sprite size (14 × 13 px at 1.5) */
   const to = {x: Math.max(2, Math.min(SC.W - GW - 2, n.x + HEAD_W / 2 - GW / 2 + 4)), y: Math.max(1, n.yc - S * .55 - GH)};
-  const bag = bagSprite(g, 1.5); bag.setAttribute("opacity", 0); const BX = -9, BY = 9;   /* bag at Glitch's left hand */
+  const bag = el("g", {}, g); const BX = -9, BY = 9;   /* bag at Glitch's left hand */
   const head0 = {x: n.x + HEAD_W / 2, y: n.yc}; let shook = false, burstDone = false; const streaks = []; G.stealing = (G.stealing || 0) + 1;
   const pose = (x, y, sx = 1, sy = 1) => g.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) translate(${GW / 2},${GH}) scale(${sx.toFixed(3)},${sy.toFixed(3)}) translate(${-GW / 2},${-GH})`);
   const Z = 1.45;   /* Glitch looms bigger while he grabs */
@@ -898,7 +898,7 @@ function steal(n){ const g = SC.gl, home = SC.glHome, fx = SC.fx, t0 = performan
       if (!burstDone && t > 200){ burstDone = true; pixelBurst(head0.x, head0.y); if (n.head) n.head.setAttribute("fill", TH().stolen); }
       const pop = Math.min(1, (t - 190) / 90); bag.setAttribute("opacity", pop > 0 ? 1 : 0); const bs = pop <= 0 ? .01 : pop < 1 ? pop * 1.2 : 1;
       bag.setAttribute("transform", `translate(${BX + 5.25 * (1 - bs)},${BY + 10.5 * (1 - bs)}) scale(${bs.toFixed(3)})`);
-      if (t > 250){ const k = ease(Math.min(1, (t - 250) / 200)); noteTo(k, gx + GW / 2 + (BX + 5.25 - GW / 2) * sx, gy + GH + (BY + 4 - GH) * sy); } }
+      if (t > 250){ const k = ease(Math.min(1, (t - 250) / 200)); noteTo(k, gx + GW / 2, gy + GH * .55); } }
     else { const u = Math.min(1, (t - 480) / (STEAL_MS - 480)), p = ease(u); gx = to.x + (home.x - to.x) * p; gy = to.y + (home.y - to.y) * p - Math.sin(u * Math.PI) * 10; const z = Z + (1 - Z) * p; sx = z * (1 - .12 * Math.sin(u * Math.PI)); sy = z * (1 + .16 * Math.sin(u * Math.PI));
       if (n.el.isConnected) n.el.remove(); const bs = u > .7 ? Math.max(.01, 1 - (u - .7) / .3) : 1; bag.setAttribute("transform", `translate(${BX + 5.25 * (1 - bs)},${BY + 10.5 * (1 - bs)}) scale(${bs.toFixed(3)})`); }
     streaks.forEach((r, i) => r.setAttribute("opacity", Math.max(0, 1 - t / (200 + i * 30)).toFixed(2)));
@@ -999,15 +999,14 @@ var PVW = (() => { let st = null, raf = 0, last = 0; const box = $("pvw"), sv = 
   function draw(){ const r = box.getBoundingClientRect(); if (!r.width || !r.height) return; box.classList.toggle("paper", cfg.theme === "paper"); sv.innerHTML = "";
     const [lo, hi] = E.rangeOf(cfg), list = staffList(), ext = {}; list.forEach(s => ext[s] = [0, 8]);
     E.notesIn(lo, hi, E.COMMON).forEach(p => { const s = E.staffOf(p, cfg.clef), q = E.posOf(p, s); ext[s][0] = Math.min(ext[s][0], q); ext[s][1] = Math.max(ext[s][1], q); });
-    let y = 17; const ys = {}; list.forEach((s, i) => { y += (ext[s][1] - 8) * S / 2; ys[s] = y + 4 * S; y = ys[s] - ext[s][0] * S / 2 + (i < list.length - 1 ? 2 * S : 0); }); const H = y + 12, Hv = Math.max(H, r.height / 1.55), W = Math.max(150, Hv * r.width / r.height);   /* never bigger than 15 px a staff space */
-    sv.setAttribute("viewBox", `0 ${((H - Hv) / 2).toFixed(1)} ${W.toFixed(1)} ${Hv.toFixed(1)}`); const ink = TH().ink, x0 = 30; let cw = 0;
+    let y = 33; const ys = {}; list.forEach((s, i) => { y += (ext[s][1] - 8) * S / 2; ys[s] = y + 4 * S; y = ys[s] - ext[s][0] * S / 2 + (i < list.length - 1 ? 2 * S : 0); }); const H = y + 18, Hv = Math.max(H, r.height / 1.55), W = Math.max(150, Hv * r.width / r.height);   /* never bigger than 15 px a staff space */
+    sv.setAttribute("viewBox", `0 ${((H - Hv) / 2).toFixed(1)} ${W.toFixed(1)} ${Hv.toFixed(1)}`); const ink = TH().ink, x0 = 5; let cw = 0;
     list.forEach(s => { for (let q = 0; q <= 8; q += 2) el("rect", {x: x0, y: ys[s] - q * S / 2 - LINE_TH / 2, width: W - x0 - 4, height: LINE_TH, fill: ink, opacity: .9}, sv); const c = E.CLEFS[s]; glyph(c.glyph, x0 + 3, ys[s] - (c.glyphLine - c.bottom) * S / 2, sv, "clef").setAttribute("fill", ink); cw = Math.max(cw, gw(c.glyph)); });
-    const g = el("g", {transform: `translate(4,${Math.max(4, ys[list[0]] - 30).toFixed(1)})`}, sv); glitchSprite(g, 1.5, true);
-    const rz = 46; { const xr = W - rz + 8, yy = [lo, hi].map(p => { const s = E.staffOf(p, cfg.clef); return [s, E.posOf(p, s)]; }); let lyp = null;
-      el("rect", {x: W - rz, y: ys[list[0]] - 4 * S - 4, width: rz - 4, height: ys[list[list.length - 1]] - ys[list[0]] + 4 * S + 8, rx: 3, fill: "#5FC6D6", opacity: .1}, sv);
+    const g = el("g", {transform: `translate(7,${(ys[list[0]] - 4 * S - 31).toFixed(1)})`}, sv); glitchSprite(g, 1.5, true);
+    const rz = 52; { const xr = W - rz + 8, yy = [lo, hi].map(p => { const s = E.staffOf(p, cfg.clef); return [s, E.posOf(p, s)]; }); let lyp = null;
       [lo, hi].forEach((p, i) => { const [s, q] = yy[i], yc = ys[s] - q * S / 2, near = i && lyp !== null && Math.abs(lyp - yc) < 7, x = xr + (near ? HEAD_W + 2 : 0);
         E.ledgers(q).forEach(lq => el("rect", {x: x - LEDGER_EXT, y: ys[s] - lq * S / 2 - LEDGER_TH / 2, width: HEAD_W + 2 * LEDGER_EXT, height: LEDGER_TH, fill: ink}, sv));
-        glyph("whole", x, yc, sv, "rg").setAttribute("fill", "#5FC6D6"); if (!near){ const t = el("text", {x: (xr + HEAD_W + 5).toFixed(1), y: (yc + 2.4).toFixed(1), fill: "#5FC6D6", "font-family": "Fred,Fredoka,sans-serif", "font-weight": 700, "font-size": 7.5, stroke: cfg.theme === "paper" ? "#FBF5E6" : "#121B2E", "stroke-width": 2.4, "paint-order": "stroke"}, sv); t.textContent = E.full(p); } lyp = yc; }); }
+        glyph("whole", x, yc, sv, "rg").setAttribute("fill", "#5FC6D6"); if (!near){ const t = el("text", {x: (xr + HEAD_W + 5).toFixed(1), y: (yc + 2.4).toFixed(1), fill: "#5FC6D6", "font-family": "Fred,Fredoka,sans-serif", "font-weight": 700, "font-size": 7.5, stroke: cfg.theme === "paper" ? "#FBF5E6" : "#121B2E", "stroke-width": 2.4, "paint-order": "stroke"}, sv); t.textContent = E.full(p); const w = el("text", {x: (xr + HEAD_W / 2).toFixed(1), y: (i ? yc - 7.5 : yc + 12).toFixed(1), "text-anchor": "middle", fill: "#5FC6D6", "font-family": "PS2,monospace", "font-size": 4.6, "letter-spacing": .3, stroke: cfg.theme === "paper" ? "#FBF5E6" : "#121B2E", "stroke-width": 2, "paint-order": "stroke"}, sv); w.textContent = i ? "HIGHEST" : "LOWEST"; } lyp = yc; }); }
     const L = E.lvObj(cfg.track, cfg.lv); st = {W: W - rz + 2, y: ys, list, ksX: x0 + 3 + cw + 3, ks: el("g", {}, sv), n: 0, seg: 0, seq: L.mix ? {n: L.n, a: E.mixSeq(L)} : null, key: null};
     const yt = ys[list[0]] - 4 * S, yb = ys[list[list.length - 1]]; st.gl = el("rect", {y: yt, width: 2, height: yb - yt, fill: TH().gate}, sv); st.ng = el("g", {class: "pn"}, sv); setKey(E.pool(Object.assign({}, cfg, {kseq: st.seq}), cfg.lv, 0, cfg.track).key); next();
     if (REDUCED()) st.x = st.gate + (st.W - st.gate) * .55; st.ng.setAttribute("transform", `translate(${st.x.toFixed(2)},0)`); last = 0; cancelAnimationFrame(raf); if (!REDUCED()) raf = requestAnimationFrame(loop); }
