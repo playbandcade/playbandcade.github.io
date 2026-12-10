@@ -291,7 +291,7 @@ const KT = (() => {
       warm: ["pick", "name", "which"], lines: ["octave", "octave", "listen", "octave", "find", "octave"]},
     {n: 5, name: "Natural Signs", what: "A natural sign lasts until the bar line.", keys: 4, mode: "major", stage: 4,
       warm: ["pick", "stay", "concert", "stay"], lines: ["find", "bar", "listen", "bar", "octave", "bar"]},
-    {n: 6, name: "Key Steal", what: "Memorize the key before Glitch steals it.", keys: 4, mode: "major", stage: 6, boss: true, look: [3200, 2600],
+    {n: 6, name: "Key Steal", what: "Boss: Glitch takes the key signature away. Memorize it first.", keys: 4, mode: "major", stage: 6, boss: true, look: [3200, 2600],
       warm: ["name", "pick"], lines: ["steal", "steal", "stealbar", "steal", "stealoct", "steal"]},
     {n: 7, name: "Minor Keys", what: "Same key signatures, now with minor names.", keys: 2, mode: "minor", stage: 2,
       warm: ["minor", "relative", "pickmin", "relative"], lines: ["find", "find", "listen", "octave", "bar"]},
@@ -299,7 +299,7 @@ const KT = (() => {
       warm: ["r7name", "r7fix", "pickmin", "r7name"], lines: ["r7", "r7", "listen", "r7", "bar", "r7"]},
     {n: 9, name: "Accidentals", what: "Does the sign still count? Same spot, new octave, new bar.", keys: 3, mode: "mix", stage: 4,
       warm: ["stayany", "r7fix", "stayany", "stayany"], lines: ["bar", "acc1", "r7", "listen", "acc1", "acc"]},
-    {n: 10, name: "Glitch's Revenge", what: "Faster steals, in major and minor keys.", keys: 4, mode: "mix", stage: 7, boss: true, look: [2800, 2000], wide: true,
+    {n: 10, name: "Glitch's Revenge", what: "Last boss: Glitch takes the key away even faster. Major and minor.", keys: 4, mode: "mix", stage: 7, boss: true, look: [2800, 2000], wide: true,
       warm: ["pickmin", "stayany", "r7name", "stayany"], lines: ["steal", "stealr7", "listen", "stealoct", "stealacc1", "stealr7", "stealacc"]},
   ];
   const whatOf = (lv, g) => g.shift && lv.whatT ? lv.whatT : lv.what;
@@ -371,7 +371,7 @@ const KT = (() => {
       if (kind === "listen" && !keyT.length) continue;
       const line = {kind, f, minor, clef: g.clef, notes, targets, bar: notes.some(n => n.sign !== undefined)};
       line.names = notes.map(nm);
-      line.wrong = kind === "listen" ? pick(r, keyT) : -1;
+      line.wrong = kind === "listen" ? pick(r, keyT.some(x => x) ? keyT.filter(x => x) : keyT) : -1;   /* not the first note: you need something to compare with */
       line.play = notes.map((n, x) => midi(x === line.wrong ? Object.assign({}, n, {a: 0}) : n) + g.trans);
       line.hasSign = line.bar;
       return line;
@@ -529,22 +529,17 @@ const SFX = {
 let playT = [], lineBusy = 0, lineG = null;
 /* v2b (run X): the melody has its own gain, so moving to the next question cuts it (director 8 Dec: keep playing after the answer, stop on next) */
 function stopLine(){ playT.forEach(clearTimeout); playT = []; const g = lineG; lineG = null; if (!g || !AC) return; try { const t = AC.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .05); setTimeout(() => { try { g.disconnect(); } catch(_){} }, 120); } catch(_){} }
-function playLine(midis, onNote){ stopLine(); if (!sndOn) return 0; const a = ac(); if (!a) return 0; const beat = 60 / 96, t0 = a.currentTime + .08; lineG = a.createGain(); lineG.gain.value = 1; lineG.connect(master); const LG = lineG;
-  /* v2b (run X, director 8 Dec "add some eighth notes, rests, make the melodies a bit more interesting"): a rhythm per line, seeded by its notes so every replay of the
-     same line has the same rhythm. Quarters, eighth pairs, dotted quarter + eighth, the odd quarter rest (never first/last). Staff shows noteheads only, so nothing contradicts it. */
-  const R = rhythmFor(midis); music.duck(R.total * beat + .4);
-  midis.forEach((m, i) => { tone(lowUp(m), t0 + R.at[i] * beat, R.d[i] * beat * .9, .22, "triangle", LG);
-    if (onNote) playT.push(setTimeout(() => onNote(i), (t0 - a.currentTime + R.at[i] * beat) * 1000)); });
-  if (onNote) playT.push(setTimeout(() => onNote(-1), (t0 - a.currentTime + R.total * beat) * 1000));
-  return R.total * beat; }
-function rhythmFor(midis){ let h = 2166136261; midis.forEach(m => { h ^= (m + 128); h = Math.imul(h, 16777619) >>> 0; }); const rnd = () => { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; };
-  const n = midis.length, d = new Array(n).fill(1), at = new Array(n).fill(0); let t = 0, i = 0;
-  while (i < n){ const r = rnd(), pair = i + 1 < n - 1;
-    if (pair && r < .3){ d[i] = .5; d[i + 1] = .5; at[i] = t; at[i + 1] = t + .5; t += 1; i += 2; }
-    else if (pair && r < .45){ d[i] = 1.5; d[i + 1] = .5; at[i] = t; at[i + 1] = t + 1.5; t += 2; i += 2; }
-    else { d[i] = i === n - 1 ? 2 : 1; at[i] = t; t += d[i]; i++; }
-    if (i > 1 && i < n - 1 && rnd() < .18) t += 1; }
-  return {d, at, total: t}; }
+function playLine(midis, onNote, l, chord){ stopLine(); if (!sndOn) return 0; const a = ac(); if (!a) return 0; const beat = 60 / 96, t0 = a.currentTime + .08; lineG = a.createGain(); lineG.gain.value = 1; lineG.connect(master); const LG = lineG;
+  const R = l ? rhythmOf(l) : QTR(midis.length), pre = chord ? 3 * beat : 0; music.duck(pre + R.total * beat + .4);
+  if (chord) chord.forEach((m, k) => tone(m, t0 + k * beat / 3, (3 - k) * beat / 3 + beat, .13, "triangle", LG));   /* the key chord: root, 3rd, 5th */
+  midis.forEach((m, i) => { tone(lowUp(m), t0 + pre + R.at[i] * beat, R.d[i] * beat * .9, .22, "triangle", LG);
+    if (onNote) playT.push(setTimeout(() => onNote(i), (t0 - a.currentTime + pre + R.at[i] * beat) * 1000)); });
+  if (onNote) playT.push(setTimeout(() => onNote(-1), (t0 - a.currentTime + pre + R.total * beat) * 1000));
+  return pre + R.total * beat; }
+const QTR = n => ({d: Array(n).fill(1), at: Array.from({length: n}, (_, i) => i), total: n, two: false, pairs: []});
+function rhythmOf(l){ if (l.rh) return l.rh; let x = 7; l.notes.forEach(n => { x = (x * 31 + n.d + 64) % 9973; }); const pat = {q: [1, 1, 1], a: [.5, .5, 1], b: [1, .5, .5]};
+  const bars = x % 5 < 2 ? ["q", "q"] : [["a", "b"], ["b", "a"], ["a", "a"]][x % 3]; const d = bars.flatMap(k => pat[k]), at = []; let t = 0; d.forEach(v => { at.push(t); t += v; });
+  return l.rh = {d, at, total: t, two: bars[0] !== "q", pairs: bars.flatMap((k, b) => k === "a" ? [[3 * b, 3 * b + 1]] : k === "b" ? [[3 * b + 1, 3 * b + 2]] : [])}; }
 
 /* ---------- MUSIC: quiet chiptune loop in the level's key (concert pitch).
    k10 (director 8 Dec "stops too long, restarts randomly: smooth fade in/out"): the loop never stops while you play. It only fades: down in .35 s for a melody or a listening round,
@@ -595,7 +590,7 @@ function drawStaff(svg, clef, f, opts = {}){
   const lines = staffLines(svg, X0, W - 6), c = E.CLEFS[clef]; glyph(c.glyph, X0 + 4, yPos(c.glyphPos), lines);
   R.ks = el("g", {class: "ks"}, svg); drawKS(R.ks, clef, f);
   /* time signature: always the same distance after the last sharp or flat (director 7 Dec) */
-  const tx = R.L.tx; if (!opts.scale){ glyph("timeSig3", tx, yPos(6), lines); glyph("timeSig4", tx, yPos(2), lines); }
+  const tx = R.L.tx; if (!opts.scale){ glyph(opts.line && rhythmOf(opts.line).two ? "timeSig2" : "timeSig3", tx, yPos(6), lines); glyph("timeSig4", tx, yPos(2), lines); }
   if (!opts.scale) el("rect", {x: R.L.barX, y: yPos(8), width: .16 * S, height: 4 * S, fill: C.ink}, lines);
   const xe = W - 6; el("rect", {x: xe - 7, y: yPos(8), width: .16 * S, height: 4 * S, fill: C.ink}, lines); el("rect", {x: xe - 5, y: yPos(8), width: .5 * S, height: 4 * S, fill: C.ink}, lines);
   R.notesG = el("g", {}, svg); R.labG = el("g", {}, svg); R.colG = el("g", {}, svg);
@@ -604,13 +599,18 @@ function drawStaff(svg, clef, f, opts = {}){
   return R; }
 function drawKS(g, clef, f){ g.innerHTML = ""; let x = KS_X; E.keySigGlyphs(clef, f).forEach(k => { const n = k.a > 0 ? "sharp" : "flat"; glyph(n, x, yPos(k.pos), g); x += GL[n].bb[2] * K + 1.6; }); }
 const SIGN_G = {"-1": "flat", "0": "natural", "1": "sharp", "2": "dsharp"};
-function drawNotes(R, line){
+function drawNotes(R, line){ const pairs = rhythmOf(line).pairs, bm = {};   /* eighth pairs: one stem direction (the note farther from the middle line decides), a beam that leans at most one space */
+  pairs.forEach(pr => { const P = pr.map(i => E.posOf(line.notes[i].d, line.clef)), far = Math.abs(P[0] - 4) >= Math.abs(P[1] - 4) ? P[0] : P[1], down = far === 4 ? true : far > 4, Y = P.map(yPos), X = pr.map(i => R.L.noteX(i) + (down ? 0 : HEAD_W - STEM_TH)), s = down ? 1 : -1;
+    const lean = Math.max(-S, Math.min(S, (Y[1] - Y[0]) / 2)); let a = Y[0] + s * STEM_LEN, b = a + lean; { const k = 3 * S - s * (b - Y[1]); if (k > 0){ a += s * k; b += s * k; } }
+    const mid = yPos(4); if (s * (mid - a) > 0 && s * (mid - b) > 0){ const k = s > 0 ? mid - Math.min(a, b) : mid - Math.max(a, b); a += k; b += k; }
+    bm[pr[0]] = {down, y: a}; bm[pr[1]] = {down, y: b}; const th = .5 * S, x1 = X[0], x2 = X[1] + STEM_TH, o = down ? -th : 0; el("path", {d: `M${x1.toFixed(2)} ${(a + o).toFixed(2)}L${x2.toFixed(2)} ${(b + o).toFixed(2)}V${(b + o + th).toFixed(2)}L${x1.toFixed(2)} ${(a + o + th).toFixed(2)}Z`, fill: C.ink, class: "beam"}, R.notesG); });
   line.notes.forEach((n, i) => { const p = E.posOf(n.d, line.clef), x = R.L.noteX(i), y = yPos(p), g = el("g", {"data-i": i}, R.notesG);
     for (let q = 10; q <= p; q += 2) el("rect", {x: x - .4 * S, y: yPos(q) - .08 * S, width: HEAD_W + .8 * S, height: .16 * S, fill: C.ink}, g);
     for (let q = -2; q >= p; q -= 2) el("rect", {x: x - .4 * S, y: yPos(q) - .08 * S, width: HEAD_W + .8 * S, height: .16 * S, fill: C.ink}, g);
     if (n.sign !== undefined){ const gn = SIGN_G[n.sign]; glyph(gn, x - GL[gn].bb[2] * K - 2.6, y, g); }
     glyph("noteheadBlack", x, y, g);
-    if (p >= 4) el("rect", {x: x, y: y + .168 * S, width: STEM_TH, height: STEM_LEN - .168 * S, fill: C.ink}, g);
+    if (bm[i]){ const b = bm[i]; if (b.down) el("rect", {x, y: y + .168 * S, width: STEM_TH, height: b.y - y - .168 * S, fill: C.ink}, g); else el("rect", {x: x + HEAD_W - STEM_TH, y: b.y, width: STEM_TH, height: y - .168 * S - b.y, fill: C.ink}, g); }
+    else if (p >= 4) el("rect", {x: x, y: y + .168 * S, width: STEM_TH, height: STEM_LEN - .168 * S, fill: C.ink}, g);
     else el("rect", {x: x + HEAD_W - STEM_TH, y: y - STEM_LEN, width: STEM_TH, height: STEM_LEN - .168 * S, fill: C.ink}, g);
     R.notes.push(g);
     if (R.colG){ const col = el("rect", {class: "col", x: x - R.L.slot / 2 + HEAD_W / 2, y: 4, width: R.L.slot, height: 128, tabindex: 0, role: "button", "aria-label": "note " + (i + 1), "data-i": i}, R.colG); R.cols.push(col); }
@@ -624,11 +624,11 @@ function label(R, i, txt, col){ const x = R.L.noteX(i) + HEAD_W / 2; const old =
 /* ---------- raised 7th staff: notes 5 6 7 1 of the scale, whole-note heads are not used anywhere in the game, so plain heads; the 7th sits in a box ---------- */
 function drawScale(svg, q){ const R = drawStaff(svg, q.clef, q.f, {stage: G ? G.lv.stage : 4, scale: true}), x0 = ksEnd(q.f) + 34, gap = (W - 40 - x0) / 4; R.L = Object.assign({}, R.L, {slot: gap, noteX: i => x0 + i * gap}); R.colG = null;
   const x = R.L.noteX(q.at), y = yPos(E.posOf(q.notes[q.at].d, q.clef)); R.box = el("rect", {x: x - 19, y: y - 22, width: HEAD_W + 25, height: 44, rx: 4, fill: C.glow, opacity: .34}); svg.insertBefore(R.box, svg.firstChild);
-  drawNotes(R, {notes: q.notes, clef: q.clef}); ["5", "6", "7", "1"].forEach((t, i) => label(R, i, t, i === q.at ? C.gold : C.ink)); return R; }
+  drawNotes(R, {notes: q.notes, clef: q.clef, rh: QTR(q.notes.length)}); ["5", "6", "7", "1"].forEach((t, i) => label(R, i, t, i === q.at ? C.gold : C.ink)); return R; }
 
 /* accidental question: the whole line, the asked note gold in a box */
 function drawStay(svg, q){ const R = drawStaff(svg, q.clef, q.f, {stage: G ? G.lv.stage : 4}); R.colG = null; const x = R.L.noteX(q.at), y = yPos(E.posOf(q.notes[q.at].d, q.clef)); R.box = el("rect", {x: x - 6, y: y - 15, width: HEAD_W + 12, height: 30, rx: 4, fill: C.glow, opacity: .4}); svg.insertBefore(R.box, svg.firstChild);
-  drawNotes(R, {notes: q.notes, clef: q.clef}); paint(R, q.at, C.gold); return R; }
+  drawNotes(R, {notes: q.notes, clef: q.clef, rh: QTR(q.notes.length)}); paint(R, q.at, C.gold); return R; }
 const STAY_T = {same: s => `Same spot, same measure: the ${s} still counts.`, bar: s => `New measure: the bar line ended the ${s}.`, oct: s => `Another octave: the ${s} only counts on its own line or space.`};
 
 /* ---------- TIPS (on the result card after a mistake) ---------- */
@@ -685,7 +685,7 @@ function setup(n){ if (n) SEL = n; const lv = E.LEVELS[SEL - 1];
   const base = SHOW[lv.n];
   const keys = E.levelKeys(lv, grp).filter(f => base !== "r7" || E.r7ok(f)), f = lv.n === 8 && keys.includes(-1) ? -1 : keys.filter(k => Math.abs(k) === Math.min(lv.keys, 3)).pop() || keys[0];
   const line = E.makeLine(E.rng(lv.n * 977 + 1), f, grp, base, {minor: base === "r7" || lv.mode === "minor", wide: lv.wide, one: true});
-  const R = drawStaff($("suSv"), line.clef, f, {stage: lv.stage}); R.colG = null; drawNotes(R, line); line.targets.forEach(i => { paint(R, i, C.gold); label(R, i, line.names[i], C.gold); });
+  const R = drawStaff($("suSv"), line.clef, f, {stage: lv.stage, line}); R.colG = null; drawNotes(R, line); line.targets.forEach(i => { paint(R, i, C.gold); label(R, i, line.names[i], C.gold); });
   if (lv.boss) R.ks.setAttribute("opacity", .35); $("suSv").setAttribute("aria-label", "Example line. Tap: " + line.targets.map(i => line.names[i]).join(", "));
   sync(); show("setup"); }
 function sync(){ $("snd").setAttribute("aria-pressed", sndOn); $("mus").setAttribute("aria-pressed", musOn && sndOn); }
@@ -716,7 +716,13 @@ function hud(){ $("hLv").textContent = "LV " + G.lv.n; $("hSc").textContent = G.
   $("pips").innerHTML = G.steps.map((_, i) => `<i class="${i === G.i && G.res[i] === undefined ? "on" : G.res[i] === undefined ? "" : G.res[i] ? "ok" : "x"}"></i>`).join(""); $("pips").setAttribute("aria-label", `question ${G.i + 1} of ${G.steps.length}`); }
 function lose(why, noAuto){ G.hearts--; G.wrong++; G.res[G.i] = false; if (why) G.traps[why] = (G.traps[why] || 0) + 1; SFX.bad(); const h = $("hH"); hud(); h.classList.remove("hit"); void h.offsetWidth; h.classList.add("hit");
   if (!noAuto){ const o = $("life"), n = G.hearts; o.innerHTML = `<b>${n ? "-1 LIFE" : "OUT OF LIVES"}</b><span>${hearts(n)}</span><small>${n ? `${n} ${n === 1 ? "LIFE" : "LIVES"} LEFT` : ""}</small>`; o.classList.remove("go"); void o.offsetWidth; o.classList.add("go"); }
-  if (G.R) hop(G.R); if (G.hearts <= 0){ G.busy = true; const g = G; if (!noAuto) setTimeout(() => { if (G === g) finish(); }, 1200); return true; } return false; }
+  if (G.R) hop(G.R); if (G.hearts <= 0){ G.busy = true; const g = G; if (!noAuto) setTimeout(() => { if (G !== g) return; if (G.l) reveal(); else finish(); }, 1200); return true; } return false; }
+/* Tyler 10 Dec: "it should also correct you if you lose your last life on that question" */
+function reveal(){ const l = G.l, R = G.R, listen = l.kind === "listen", show = listen ? [l.wrong] : l.targets; stopLine();
+  if (l.steal){ drawKS(R.ks, l.clef, l.f); R.ks.setAttribute("opacity", 1); } show.forEach(i => { paint(R, i, C.gold); label(R, i, l.names[i], C.gold); });
+  setTimeout(() => { if (G && G.l === l && sndOn) playLine(l.play.map((m, i) => i === l.wrong ? m + l.notes[i].a : m), null, l); }, 300);
+  const key = `${E.keyName(l.f, l.minor)}: ${E.keySigNames(l.f).join(" ")}`;
+  card({good: false, title: "THE ANSWER", body: mus(listen ? `The gold note was played as ${E.LET[l.notes[l.wrong].l]} natural. It should be ${l.names[l.wrong]}. ${key}` : `The gold notes are the ones to tap. ${key}`), btn: "FINISH"}); }
 function gain(p){ G.score += p; G.right++; SFX.ok(); hud(); }
 function next(){ closeCard(); G.i++; G.busy = false; G.l = null; G.q = null; stopLine(); music.duck(0); clearInterval(G.lookIv);
   if (G.i >= G.steps.length) return finish(); hud(); $("fb").innerHTML = ""; $("lookBar").hidden = true;
@@ -763,9 +769,9 @@ const PH = {listen: "LISTEN", octave: "OCTAVES", bar: "NATURAL SIGN", r7: "RAISE
 function trap(l){ $("opts").hidden = true; $("stage").hidden = false; $("stage").classList.remove("short"); $("hear").hidden = false; const boss = l.steal, ph = $("phase");
   ph.textContent = boss ? "KEY STEAL" : PH[l.kind]; ph.className = "phase" + (boss ? " boss" : "");
   music.setKey(l.f, grp.trans, l.minor, G.lv.boss);
-  G.R = drawStaff($("sv"), l.clef, l.f, {stage: G.lv.stage}); drawNotes(G.R, l); G.l = l; G.found = new Set(); G.tapped = new Set(); G.bad = 0; G.badKinds = [];
+  G.R = drawStaff($("sv"), l.clef, l.f, {stage: G.lv.stage, line: l}); drawNotes(G.R, l); G.l = l; G.found = new Set(); G.tapped = new Set(); G.bad = 0; G.badKinds = [];
   const left = `${l.targets.length} to find.`;
-  const ask = () => { if (l.kind === "listen"){ $("prompt").textContent = "One note was played wrong. Tap it."; $("psub").textContent = "HEAR IT plays it again."; }
+  const ask = () => { if (l.kind === "listen"){ $("prompt").textContent = "One note was played wrong. Tap it."; $("psub").textContent = "First the key chord, then the line. HEAR IT plays it again."; }
     else if (l.hasSign){ $("prompt").textContent = "Tap every note that plays sharp or flat."; $("psub").textContent = `Check the key and the signs. ${left}`; }
     else { $("prompt").textContent = `Tap every note the key makes ${l.f > 0 ? "sharp" : "flat"}.`; $("psub").textContent = (l.kind === "octave" ? "Check every octave. " : "") + left; } };
   G.busy = false; ask();
@@ -774,7 +780,9 @@ function trap(l){ $("opts").hidden = true; $("stage").hidden = false; $("stage")
     G.lookIv = setInterval(() => { if (G !== g) return; const k = Math.min(1, (performance.now() - t0) / look); $("lookFill").style.width = ((1 - k) * 100) + "%"; if (k >= 1){ clearInterval(G.lookIv); $("lookBar").hidden = true;
       stealKey(G.R, () => { if (!G || G.l !== l) return; G.busy = false; $("hear").hidden = false; ask(); $("psub").textContent = "Glitch stole the key! " + $("psub").textContent; }); } }, 50); }
   G.t0 = performance.now(); }
-function hear(){ if (!G || !G.l) return; const R = G.R, l = G.l; const d = playLine(l.play, i => { R.notes.forEach((g, j) => { if (!G || G.l !== l || G.found.has(j) || G.tapped.has(j)) return; paint(R, j, j === i ? C.green : C.ink); }); });
+/* the tonic chord of the line's key at sounding pitch, in the octave at or below its lowest note */
+function keyChord(l){ const pc = (((7 * l.f + (l.minor ? 9 : 0) + grp.trans) % 12) + 12) % 12, low = lowUp(Math.min(...l.play)); let t = low - (((low - pc) % 12) + 12) % 12; if (t < 48) t += 12; return [t, t + (l.minor ? 3 : 4), t + 7]; }
+function hear(){ if (!G || !G.l) return; const R = G.R, l = G.l; const d = playLine(l.play, i => { R.notes.forEach((g, j) => { if (!G || G.l !== l || G.found.has(j) || G.tapped.has(j)) return; paint(R, j, j === i ? C.green : C.ink); }); }, l, l.kind === "listen" ? keyChord(l) : null);
   if (!d) $("fb").innerHTML = '<span class="c">Sound is off. Turn it on from the level screen.</span>'; }
 $("hear").addEventListener("click", () => { unlock(); hear(); });
 function tapNote(i){ if (!G || G.busy || !G.l || G.tapped.has(i) || G.found.has(i)) return; const l = G.l, R = G.R, n = l.notes[i];
@@ -795,7 +803,7 @@ document.addEventListener("keydown", e => { if ($("play").hidden || !G || !$("ve
 function done(){ G.busy = true; const l = G.l, R = G.R;
   if (l.steal){ drawKS(R.ks, l.clef, l.f); R.ks.setAttribute("opacity", 1); R.ks.querySelectorAll("path").forEach(p => p.setAttribute("fill", C.gold)); }
   const keyLine = `${E.keyName(l.f, l.minor)}: ${E.keySigNames(l.f).join(" ")}` + (grp.shift ? ` (concert ${E.keyName(l.f - grp.shift, l.minor)})` : "");
-  setTimeout(() => { if (G && G.l === l) playLine(l.play.map((m, i) => i === l.wrong ? m + l.notes[i].a : m)); }, 450);
+  setTimeout(() => { if (G && G.l === l) playLine(l.play.map((m, i) => i === l.wrong ? m + l.notes[i].a : m), null, l); }, 450);
   const clean = !G.bad; if (clean && l.kind !== "listen") G.score += 100; hud(); SFX.win();
   const body = l.kind === "listen" ? mus(`It was played as ${E.LET[l.notes[l.wrong].l]} natural. The key makes it ${l.names[l.wrong]}. ${keyLine}`) : mus(keyLine), first = G.badKinds[0];
   setTimeout(() => { if (!G || G.l !== l || G.hearts <= 0) return;
@@ -850,7 +858,7 @@ $("eMenu").addEventListener("click", () => toSetup());
    The old one was a layer on top of the game, so a strip of the game's gold button could show above CLEAR!. Now it is a screen of its own: nothing is behind it. */
 const L0 = {step: 0, t: 0, get(){ try { return JSON.parse(localStorage.getItem("bandcade-l0") || "{}") || {}; } catch(_){ return {}; } }, mark(v){ try { const o = L0.get(); o.kt = v; localStorage.setItem("bandcade-l0", JSON.stringify(o)); } catch(_){} },
   want(){ let force = false; try { force = /\/beta\//.test(location.pathname) && /[?&]tut=1\b/.test(location.search); } catch(_){} return force || (!L0.get().kt && !Object.keys(best).length); },
-  line(){ const F = E.dia(E.P(grp.clef === "bass" ? "F2" : "F4")), notes = [0, 2, 3, 4, 2, 1].map(x => Object.assign(E.fromDia(F + x), {d: F + x})); E.resolve(notes, -1); return {notes, clef: grp.clef, f: -1}; },
+  line(){ const F = E.dia(E.P(grp.clef === "bass" ? "F2" : "F4")), notes = [0, 2, 3, 4, 2, 1].map(x => Object.assign(E.fromDia(F + x), {d: F + x})); E.resolve(notes, -1); return {notes, clef: grp.clef, f: -1, rh: QTR(6)}; },
   open(){ show("l0"); $("l0G").src = GLB[1]; if (!known()) openSheet(() => L0.go(0)); else L0.go(0); },
   go(s){ clearTimeout(L0.t); L0.step = s; L0.done = false; $("l0end").hidden = s < 2; $("l0play").hidden = s > 1; $("l0skip").hidden = s > 1; $("l0pips").innerHTML = [0, 1].map(i => `<i class="${i < s ? "ok" : i === s ? "on" : ""}"></i>`).join(""); $("l0fb").innerHTML = "";
     const b = $("l0next"); b.style.visibility = s === 1 ? "hidden" : ""; b.textContent = s === 0 ? "GOT IT" : `PLAY LEVEL ${SEL}`; if (s > 1){ sparks(document.querySelector("#l0end .float"), true); return; }
