@@ -4404,7 +4404,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   function guest(){ let g = null; try { g = JSON.parse(localStorage.getItem(GKEY) || "null"); } catch(_){} if (!g || typeof g !== "object") g = {}; g.beats = g.beats || 0; g.stars = g.stars || {}; g.pb = g.pb || {}; g.pbd = g.pbd || {}; return g; }
   function gsave(g){ try { localStorage.setItem(GKEY, JSON.stringify(g)); } catch(_){} }
   function absorbGuest(pr){ const g = guest(); if (!g.beats && !Object.keys(g.stars).length) return; BV(pr); pr.beats += g.beats; pr.pts = (pr.pts || 0) + Math.round(g.beats / 5);
-    Object.keys(g.stars).forEach(k => pr.stars[k] = (pr.stars[k] || 0) | g.stars[k]); Object.assign(pr.pb, g.pb); if (g.gp) pr.gp = Object.assign({}, pr.gp || {}, g.gp); if (g.dday) pr.dday = g.dday; if (g.ms) pr.ms = Object.assign({}, g.ms, pr.ms || {});
+    Object.keys(g.stars).forEach(k => pr.stars[k] = (pr.stars[k] || 0) | g.stars[k]); Object.assign(pr.pb, g.pb); if (g.gp) pr.gp = Object.assign({}, pr.gp || {}, g.gp); if (g.dday) pr.dday = g.dday; if (g.gst){ pr.gst = pr.gst || {}; Object.keys(g.gst).forEach(k => pr.gst[k] = Math.max(pr.gst[k] || 0, g.gst[k])); } if (g.gday && !(pr.gday && pr.gday.d === g.gday.d && pr.gday.paid)) pr.gday = g.gday; if (g.ms) pr.ms = Object.assign({}, g.ms, pr.ms || {});
     try { localStorage.removeItem(GKEY); } catch(_){} }
   const starsOf = (o, L) => B59CAS(((o && o.stars) || {})[L] || 0, o || null);
   const starN = o => Object.values((o && o.stars) || {}).map(b => B59CAS(b, o || null)).reduce((n, b) => n + (b & 1 ? 1 : 0) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0), 0);
@@ -4659,7 +4659,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
      o = {game, diff, score, acc (0-1 or null), daily, lv (SUBS index played), secs (active playing seconds)} */
   const STAR_NAME = {1: "CLEAR", 2: "NO HELP CLEAR", 4: "MEMORY CLEAR", 8: "CROWN"};
   /* d59f (run X, director 8 Dec "introduce the beats thing more carefully"): the FIRST time a player earns BEATS, one short card explains them; never again */
-  function beatsIntro(){ try { if (localStorage.getItem("bcBeatsIntro")) return; localStorage.setItem("bcBeatsIntro", "1"); setTimeout(() => { if (typeof flashWarn === "function") flashWarn("YOU EARNED BEATS", "BEATS add up every time you play, more when you play well. Spend them on new gear in the Locker.", 7000); const w = $("pwarn"); if (w){ w.classList.add("bxIntro"); setTimeout(() => w.classList.remove("bxIntro"), 7100); } }, 1400); } catch(_){} }
+  function beatsIntro(){ try { if (localStorage.getItem("bcBeatsIntro")) return; setTimeout(() => { const q = document.getElementById("d9wY"); if (q && q.offsetParent) return; localStorage.setItem("bcBeatsIntro", "1"); if (typeof flashWarn === "function") flashWarn("YOU EARNED BEATS", "BEATS add up every time you play, more when you play well. Spend them on new gear in the Locker.", 7000); const w = $("pwarn"); if (w){ w.classList.add("bxIntro"); setTimeout(() => w.classList.remove("bxIntro"), 7100); } }, 1400); } catch(_){} }
   function award(o){ const out = $("endPl"); if (out) out.hidden = true; if (!o) return "";
     setTimeout(() => { try { const t = $("endPl"); if (t && !t.hidden && /BEATS/.test(t.textContent)) beatsIntro(); } catch(_){} }, 50);
     const pr = me(), T = pr || guest(); if (pr) BV(pr); T.stars = T.stars || {}; T.pb = T.pb || {}; T.pbd = T.pbd || {};
@@ -4672,6 +4672,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     if (o.daily && T.dday !== td){ T.dday = td; add("FIRST DAILY TODAY", 50); }
     const k = o.game + "|" + o.lv; if (o.score > 0 && o.score > (T.pb[k] || 0)){ T.pb[k] = o.score; if (T.pbd[k] !== td){ T.pbd[k] = td; add("NEW BEST", 25); } }
     (o.bonus || []).forEach(x => { if (x && x[1] > 0) add(String(x[0]), Math.round(x[1])); });
+    { const gk = {marathon: "speed", copy: "hear", right: "hear"}[o.game] || o.game, ALL = ["speed", "sd", "hear", "key", "count"]; if (!o.daily && ALL.includes(gk)){ let D = T.gday; if (!D || D.d !== td) D = T.gday = {d: td, g: {}}; D.g[gk] = (D.g[gk] || 0) + secs; if (!D.paid && ALL.every(g => D.g[g] >= 30)){ D.paid = 1; add("ALL 5 GAMES TODAY", 100); } } }   /* 10 Dec: Key Trap + Staff Defender write the same gday */
     let got = 0; const sp = o.game === "speed" || o.game === "marathon";
     if (!o.daily && L >= 0 && acc != null){
       const clr = o.fin && (sp ? true : (G.goodMax || 0) >= 5);   /* d9g: Sound Check + Beat Sleuth clear = 5 right before the 3 lives run out (was 75%) */   /* d59f: a CLEAR = finished the game (Speed Run / Marathon: 5 great lines; others 75%+). Early exits bank BEATS only. */
@@ -4723,6 +4724,8 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     const g2 = guest(); if (g2 && !g2.r59f){ mig(g2); g2.r59f = 1; gsave(g2); } } catch(_){}
   window.__B59ME = () => me() || guest();
   window.BCP = {tally: () => { const p = me(), g = p || guest(); try { return {beats: p ? BV(p) : (g.beats || 0), stars: starN(g), crowns: crownN(g)}; } catch(_){ return null; } }, open: openL, close, award, stars: L => starsOf(me() || guest(), L), beats: () => { const p = me(); return p ? BV(p) : guest().beats; }, sync, name: () => (me() || {}).name || "", world: () => (me() || {}).world || "", active: () => !!me(), _hashPin: hashPin, _store: KEY};
+  /* 10 Dec: the player save can change on another page (Key Trap, Staff Defender, a second tab): read it again before anything is saved here */
+  { const again = () => { if (L && !L.hidden && view !== "locker") return; load(); if (L && !L.hidden) go(view, ctx); sync(); }; addEventListener("pageshow", e => { if (e.persisted) again(); }); addEventListener("storage", e => { if (e.key === KEY) again(); }); }
   const boot = () => { sync(); watch(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   setInterval(watch, 2000);
@@ -6141,17 +6144,15 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     const strip = `<div class="lstrip" role="radiogroup" aria-label="Level 1 to 20">${LEVELS.slice(0, 20).map((x, i) => { const sb = stars(i); return `<button type="button" role="radio" aria-checked="${i === L}" data-lv="${i}" class="${i === 19 ? "boss" : ""}${sb & 1 ? " clr" : ""}" aria-label="Level ${i + 1}: ${H(x.n)}${sb & 1 ? ", cleared" : ""}"><b>${i + 1}</b><span>${[1, 2, 4].map(q => `<i class="${sb & q ? "on" : ""}"></i>`).join("")}${sb & 8 ? '<i class="cw"></i>' : ""}</span></button>`; }).join("")}</div>`;
     h = strip + h;   /* ONE LOOK (director 8 Dec): the 1-20 strip goes ABOVE the level pill */
     const goal = {speed: "GOAL: 5 GREAT LINES IN A ROW = LEVEL UP", copy: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", right: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", count: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES"}[g] || "";
-    h += `<p class="goal">${goal} <span>· BEST ${best(g === "speed" && marOn() ? "marathon" : g, v)}</span></p>`; return h; }
+    { const bb = best(g === "speed" && marOn() ? "marathon" : g, v); h += `<p class="goal">${goal}${bb && String(bb) !== "0" ? ` <span>· BEST ${bb}</span>` : ""}</p>`; } return h; }
 
   function body(k){ const o = el(), bd = $$("lv62bd"), g = k === "hear" ? hearMode() : k;
     const st = ST[k] || (ST[k] = Object.assign(pick(g === "speed" && marOn() ? "marathon" : g), {df: (() => { try { return diff(); } catch(_){ return "normal"; } })()}));
-    let h = `<div class="in"><div class="hd"><span class="gi" style="color:${COL[k]}">${gIcon(k)}</span><div><h2>${NAME[k]}</h2><p>${H(DESC[k])}</p></div></div>`;
+    let h = `<div class="in"><div class="hd"><span class="gi" style="color:${COL[k]}">${gIcon(k)}</span><div><p>${H(DESC[k])}</p></div></div>`;
     if (k === "hear") h += `<div class="modes" role="radiogroup" aria-label="Way to play"><button type="button" role="radio" data-hm="copy" aria-checked="${g === "copy"}"><b>WHICH LINE?</b><i>Hear it once. Pick A, B or C.</i></button><button type="button" role="radio" data-hm="right" aria-checked="${g === "right"}"><b>WHO PLAYED IT RIGHT?</b><i>Two players, one line. Spot the mistake.</i></button></div>`;
     if (k === "speed" || k === "count"){ let f = ""; try { f = lvFig(subOf(st.lv, st.step)); } catch(_){} h += `<div class="pv"><small>${k === "count" ? "WHICH COUNT IS THE LIT NOTE?" : "WHAT YOU PLAY"}</small>${f}</div>`; }
     if (k === "hear"){ h += g === "copy" ? `<div class="pv"><small>HOW A ROUND WORKS</small><div class="flow"><div class="s"><b>1</b><span>Hear one line, once. No music on screen yet.</span></div><div class="s"><b>2</b><span>Three lines appear. Which one did you hear?</span></div></div></div>`
       : `<div class="pv"><small>PLAYER 1 OR PLAYER 2?</small><div class="flow"><div class="s"><b>1</b><span>Two players play the same line.</span></div><div class="s"><b>2</b><span>One of them messes up one note. Tap who got it right.</span></div></div></div>`; }
-    if (k === "speed") h += `<div class="chips"><span>ENDLESS</span><span>2 LIVES</span><span>FASTER EVERY CLEAN LINE</span></div>`;
-    if (k === "count") h += `<div class="chips"><span>3 LIVES</span><span>FASTER = HIGHER SCORE</span></div>`;
     if (["speed", "hear", "count"].includes(k)){
       h += picker(k, g, st);
       h += `<div class="go"><button type="button" class="start" id="lv62go">START${st.df !== "normal" ? `<small>${DFN[st.df]}</small>` : ""}</button><button type="button" class="more" id="lv62more" aria-expanded="${moreOpen}" aria-controls="lv62mp">MORE${DN}</button></div>`;
@@ -6164,7 +6165,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
       h += `<button type="button" class="row" data-lb="1">${I("trophy")}<span class="t"><b>LEADERBOARDS</b><span class="d">Your class board and the world board.</span></span>${I("chev")}</button></div>`; }
     if (k === "daily"){ let v = 0, f = "", sk = ""; try { v = dailyLv(); f = lvFig(v, null, dailyLine(v, dayKey())); } catch(_){}
       try { const t = $$("tiles"), dt = t && t.querySelector(':scope > [data-g="daily"]'), s = dt && dt.querySelector(".dstk"); sk = s ? s.textContent.replace(/\s+/g, " ").trim() : ""; } catch(_){}
-      h += `<div class="pv"><small>TODAY'S LINE · DAILY ${H(dailyNo())}</small>${f}</div><div class="chips"><span>SAME LINE FOR EVERYONE</span><span>ONE TRY A DAY</span></div>${sk ? `<p class="stk">${H(sk)}</p>` : ""}`;
+      h += `<div class="pv"><small>TODAY'S LINE · DAILY ${H(dailyNo())}</small>${f}</div>${sk ? `<p class="stk">${H(sk)}</p>` : ""}`;
       h += `<div class="go one" id="d10d"><button type="button" class="start" id="lv62go">START</button></div><button type="button" class="row" data-lb="1">${I("trophy")}<span class="t"><b>LEADERBOARDS</b><span class="d">Today's world board.</span></span>${I("chev")}</button>`; }
     if (k === "key"){ const gr = st.kg || (st.kg = ktGrp()), kb = ktBest(), kl = st.kl || (st.kl = 1);
       h += `<span class="lab">YOUR INSTRUMENT</span><div class="grp" role="radiogroup" aria-label="Your instrument">${KT_G.map(x => `<button type="button" role="radio" data-kg="${x[0]}" aria-checked="${x[0] === gr}"><b>${mus(x[1])}</b><small>${H(x[2])}</small></button>`).join("")}</div>`;
@@ -6209,8 +6210,9 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   let busy = false;
   function open(k, nozoom){ if (busy) return;
     if (k === "sd"){ busy = true; let w = 0; const go = () => { if (w) return; w = 1; busy = false; start("sd"); }; if (nozoom || RM || !window.__CAB61 || !__CAB61.zoom){ go(); return; } try { __CAB61.zoom(go); } catch(_){ go(); } setTimeout(go, 900); return; } if (k === "hear" && !GAMES.copy) return;
-    if (nozoom || RM || !window.__CAB61 || !__CAB61.zoom){ show(k); return; }
-    busy = true; let done = false; const fin = () => { if (done) return; done = true; busy = false; show(k); };
+    const first = () => { let w = false; try { w = !nozoom && ["speed", "hear", "count"].includes(k) && window.__L0W && __L0W(k === "hear" ? hearMode() : k); } catch(_){} show(k); if (w){ const b = $$("lv62go"); if (b) b.click(); } };   /* 10 Dec */
+    if (nozoom || RM || !window.__CAB61 || !__CAB61.zoom){ first(); return; }
+    busy = true; let done = false; const fin = () => { if (done) return; done = true; busy = false; first(); };
     try { __CAB61.zoom(fin); } catch(_){ fin(); } setTimeout(fin, 900); }
   window.__LV62 = {open: function(k){ if (k === "key"){ ls("bcLast60", "key"); location.href = "key-trap/"; return; } return open.apply(null, arguments); }, close, hide, cur: () => cur};   /* k10: Key Trap has one setup, its own */
 
@@ -6223,7 +6225,8 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     if (k === "sd"){ const t = $$("sdTile"); location.href = t && t.href ? t.href : "staff-defender/"; return; }
     if (k === "key"){ location.href = "key-trap/"; return; }
     const g = k === "hear" ? hearMode() : k === "speed" && marOn() && GAMES.marathon ? "marathon" : k; if (!GAMES[g]) return; lvScreen(g); lvsPlay(); }
-  function top(dailyIcon, dailyId){ return `<div class="t62"><button type="button" class="cont" id="t62c" aria-label="Continue: ${H(contSub())}"><span class="ic">${PLAYI}</span><span class="tx"><span class="lb">CONTINUE</span>${contSub().split(" · ").map(x => `<span class="sub">${H(x)}</span>`).join("")}</span></button>`
+  const isNew = () => { try { return !ls("bcLast60") && !Object.keys(P.best || {}).length; } catch(_){ return false; } };
+  function top(dailyIcon, dailyId){ return `<div class="t62"><button type="button" class="cont" id="t62c" aria-label="${isNew() ? "Start here" : "Continue"}: ${H(contSub())}"><span class="ic">${PLAYI}</span><span class="tx"><span class="lb">${isNew() ? "START HERE" : "CONTINUE"}</span>${contSub().split(" · ").map(x => `<span class="sub">${H(x)}</span>`).join("")}</span></button>`
     + `<button type="button" class="dly" id="t62d" aria-label="Daily Challenge ${H(dailyNo())}"><span class="ic">${dailyIcon}</span><span class="tx"><span class="lb">DAILY</span><span class="sub">${H(dailyNo())}</span><span class="sk61" hidden></span></span></button></div>`; }
   function wireTop(root){ const q = id => root ? root.querySelector("#" + id) : $$(id), c = q("t62c"), d = q("t62d"); if (c) c.onclick = e => { e.preventDefault(); cont(); }; if (d) d.onclick = e => { e.preventDefault(); open("daily", true); }; }
   window.__T62 = {top, wireTop};
@@ -7255,6 +7258,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
   function played(k){ try { return Object.keys(P.best || {}).some(b => PLAYED[k].some(g => b.indexOf(g + "|") === 0)); } catch(_){ return false; } }
   const shown = {};
   function want(g){ const k = KEY[g]; return !!k && ((FORCE && !shown[k]) || (!tutOf(k) && !played(k))); }
+  window.__L0W = want;
   function mark(k, how){ try { if (S && S.g) USE.add("tut", KEY[S.g] ? S.g : "speed", how === "done" ? 1 : 2); } catch(_){} try { P.tut = Object.assign({}, P.tut || {}, {[k]: how}); psave(); } catch(_){} }
 
   const css = `#l0{position:fixed;inset:0;z-index:9000;background:#10122A;color:#FFF6E4;display:flex;flex-direction:column;align-items:center;font-family:Fred,Fredoka,Arial,sans-serif;padding:max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -7770,6 +7774,6 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
     if ((b && b.offsetParent !== null && getComputedStyle(b).visibility !== "hidden") || (b && b.getClientRects().length) || !d || !m || m.hidden || !d.getClientRects().length) return;
     clearInterval(iv); try { const u = new URL(location.href); u.searchParams.delete("go"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch(_){} d.click(); }, 120); })();
 </script>
-</body>
+<style id="calm">/* 10 Dec: the music gets the free space, START sits lower, near the thumb */@media(max-width:700px){#lv62 .in{display:flex!important;flex-direction:column;min-height:100%}#lv62 .in>.pv{flex:1 1 120px;max-height:210px}#lv62 .in:has(#lv62mp:not([hidden]))>.pv{flex:0 0 auto}}#lv62 .hd p{color:var(--ink)}#t62c .lb{white-space:nowrap;letter-spacing:.02em}</style></body>
 <!-- practice d10 -->
 </html>
