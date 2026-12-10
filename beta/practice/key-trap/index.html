@@ -141,7 +141,7 @@ h1,h2{font-family:Lilita,Fred,sans-serif;font-weight:400;line-height:1.05;letter
 
 /* end + Level 0 end */
 .end{text-align:center;align-items:center;justify-content:center;gap:10px}.end h2{font-size:40px;color:var(--gold)}.end.lost h2{color:var(--miss)}
-.end .st svg{width:34px;height:34px}.end .st{gap:8px}
+@media (max-height:640px){.earn small{display:none!important}.res .big{font-size:50px!important}}.earn{text-align:center;display:grid;gap:3px;justify-items:center}.earn[hidden]{display:none}.earn b{font:13px PS2,monospace;color:var(--gold)}.earn span{font-size:15px}.earn small{font-size:14px;opacity:.85}.end .st svg{width:34px;height:34px}.end .st{gap:8px}
 .end .box{width:100%;background:var(--card);border:2px solid var(--line);border-radius:var(--rad);padding:10px 12px;text-align:left;font-size:15px}.end .box b{font:9px PS2,monospace;letter-spacing:.08em;color:var(--acc);display:block;margin-bottom:5px}.end ul{margin:0;padding-left:18px}
 .end .bt{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.end .bt .big{grid-column:1/-1}
 .float{position:relative;width:104px;height:104px}.float img{width:100%;height:100%;image-rendering:pixelated;animation:bob 1.6s ease-in-out infinite}
@@ -205,7 +205,7 @@ html[data-look=c] .phase{box-shadow:none}html[data-look=c] .sub{color:#D9CFEA}
 
   <section class="scr end" id="end" hidden>
     <div class="float" id="fl"><img id="endG" alt=""></div>
-    <h2 id="eT"></h2><div class="st" id="eStars" role="img"></div><p id="eScore"></p>
+    <h2 id="eT"></h2><div class="st" id="eStars" role="img"></div><p id="eScore"></p><div class="earn" id="eEarn" hidden></div>
     <div class="box" id="eBox"><b>WATCH OUT FOR</b><div id="eTraps"></div></div>
     <div class="bt"><button class="btn big" id="eNext">NEXT LEVEL</button><button class="btn alt" id="eRetry">PLAY AGAIN</button><button class="btn alt" id="eMenu">LEVELS</button></div>
   </section>
@@ -711,7 +711,7 @@ addEventListener("popstate", () => { if (!$("play").hidden || !$("end").hidden){
 function start(n){ const lv = E.LEVELS[n - 1]; const seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0; SEL = n;
   const L = E.makeLevel(lv, grp, seed); G = {lv, L, steps: [...L.warm.map(q => ({q})), ...L.lines.map(l => ({l}))], i: -1, score: 0, hearts: 3, traps: {}, wrong: 0, right: 0, res: []};
   window.__KT = G; if (!inGame()) try { history.pushState({kt: 1}, ""); } catch(_){}
-  closeCard(); show("play"); music.hold(false); music.setKey(L.lines[0].f, grp.trans, L.lines[0].minor, lv.boss); music.start(); next(); }
+  closeCard(); show("play"); BCEARN.reset(() => !$("play").hidden); music.hold(false); music.setKey(L.lines[0].f, grp.trans, L.lines[0].minor, lv.boss); music.start(); next(); }
 function hud(){ $("hLv").textContent = "LV " + G.lv.n; $("hSc").textContent = G.score; $("hH").innerHTML = hearts(G.hearts); $("hH").setAttribute("aria-label", G.hearts + " lives left");
   $("pips").innerHTML = G.steps.map((_, i) => `<i class="${i === G.i && G.res[i] === undefined ? "on" : G.res[i] === undefined ? "" : G.res[i] ? "ok" : "x"}"></i>`).join(""); $("pips").setAttribute("aria-label", `question ${G.i + 1} of ${G.steps.length}`); }
 function lose(why, noAuto){ G.hearts--; G.wrong++; G.res[G.i] = false; if (why) G.traps[why] = (G.traps[why] || 0) + 1; SFX.bad(); const h = $("hH"); hud(); h.classList.remove("hit"); void h.offsetWidth; h.classList.add("hit");
@@ -812,11 +812,32 @@ function stealKey(R, then){ SFX.steal(); const h = R.gHome, to = {x: KS_X - 2, y
 
 const TRAP_TXT = {listen: "Listening for the wrong note", bar: "An accidental lasts until the bar line", sign: "A printed sign beats the key", octave: "An accidental only changes its own octave"};
 const WARM_TXT = {name: "Naming major keys", minor: "Naming minor keys", pick: "Finding the key signature", pickmin: "Finding a minor key signature", relative: "Major and minor pairs", which: "Which notes the key changes", concert: "Concert key to your key", r7name: "The raised 7th", r7fix: "The sign for the raised 7th", stay: "How long a sharp, flat or natural lasts"};
+/* BEATS for this game (Tyler 10 Dec). Same player save and same rules as Practice: 10 BEATS a minute of real playing, x1.5 when you play well, x0.5 when you don't,
+   +25 new best (once a day per game), +50 for each new star, +100 once a day for playing all five games (30 s or more of each). Saved on this device only. */
+const BCEARN = (() => { const KEY = "bandcade-player-v1", GKEY = "bandcade-guest-v1", SKEY = "bandcade-player-open", ALL = ["speed", "sd", "hear", "key", "count"];
+  let sec = 0, act = 0, isOn = () => false; const touch = () => { act = Date.now(); }; ["pointerdown", "keydown"].forEach(e => addEventListener(e, touch, true));
+  setInterval(() => { try { if (!document.hidden && isOn() && Date.now() - act < 20000) sec++; } catch(_){} }, 1000);
+  const day = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }, rd = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(_){ return null; } };
+  const O = (o, k) => o[k] && typeof o[k] === "object" ? o[k] : (o[k] = {});
+  function give(o){ const secs = Math.min(3600, sec); sec = 0; if (secs < 5) return null;
+    try { const S = rd(KEY), ps = S && Array.isArray(S.profiles) ? S.profiles.filter(p => p && p.name) : []; let nm = null; try { nm = sessionStorage.getItem(SKEY); } catch(_){}
+      let pr = ps.find(p => p.name === nm) || (ps.length === 1 && ps[0].own ? ps[0] : null); if (pr && typeof pr.beats !== "number") return null;   /* a very old save: Practice updates it first */
+      let T = pr; if (!T){ T = rd(GKEY); if (!T || typeof T !== "object") T = {}; T.beats = +T.beats || 0; O(T, "stars"); }
+      const td = day(), pb = O(T, "pb"), pbd = O(T, "pbd"), gs = O(T, "gst"), rows = []; let m = o.acc < .5 ? .5 : o.acc < .8 ? 1 : 1.5; const sk = o.game + "|" + o.lv; if ((gs[sk] || 0) >= 3) m *= .5;
+      let n = Math.round(10 * secs / 60 * m); const add = (t, b) => { n += b; rows.push([t, b]); };
+      const bk = o.game + "|" + (o.setup || o.lv); if (o.score > 0 && o.score > (pb[bk] || 0)){ pb[bk] = o.score; if (pbd[o.game] !== td){ pbd[o.game] = td; add("New best", 25); } }
+      if (o.stars > (gs[sk] || 0)){ const k = o.stars - (gs[sk] || 0); gs[sk] = o.stars; add(k > 1 ? k + " new stars" : "New star", 50 * k); }
+      let D = T.gday; if (!D || D.d !== td) D = T.gday = {d: td, g: {}}; D.g[o.game] = (D.g[o.game] || 0) + secs; if (!D.paid && ALL.every(g => D.g[g] >= 30)){ D.paid = 1; add("All 5 games today", 100); }
+      T.beats += n; if (pr){ pr.pts = (pr.pts || 0) + Math.round(n / 5); pr.sessions = (pr.sessions || 0) + 1; localStorage.setItem(KEY, JSON.stringify(S)); } else localStorage.setItem(GKEY, JSON.stringify(T));
+      return {n, rows, left: D.paid ? 0 : ALL.filter(g => !(D.g[g] >= 30)).length, bal: pr ? Math.max(0, pr.beats - (pr.spent || 0)) : T.beats, player: !!pr}; } catch(_){ return null; } }
+  function paint(el, r){ if (!el) return; el.hidden = !r; if (!r) return; const f = n => n.toLocaleString("en-US");
+    el.innerHTML = `<b>+${f(r.n)} BEATS</b>` + (r.rows.length ? `<span>${r.rows.map(([t, b]) => `${t} +${b}`).join(" · ")}</span>` : "") + `<small>${r.player ? `${f(r.bal)} to spend in the Locker` : `${f(r.bal)} waiting. Make your player in Practice to keep them.`}</small>`; }
+  return {reset(f){ isOn = f; sec = 0; touch(); }, give, paint}; })();
 function finish(){ if (!G || $("play").hidden) return; closeCard(); stopLine(); music.stop(); clearInterval(G.lookIv); $("life").className = ""; const ok = G.hearts > 0, n = Math.max(0, G.hearts), key = grp.id + G.lv.n;
   if (ok && n > (best[key] || 0)){ best[key] = n; store.set("best", best); }
   $("endG").src = GLB[G.lv.stage]; sparks($("fl"), ok); $("end").classList.toggle("lost", !ok);
   $("eT").textContent = ok ? (G.lv.boss ? "GLITCH BEATEN" : "LEVEL CLEAR") : "GLITCH WINS"; $("eStars").innerHTML = stars(n); $("eStars").setAttribute("aria-label", n + " of 3 stars");
-  $("eScore").textContent = `Score ${G.score}`;
+  $("eScore").textContent = `Score ${G.score}`; BCEARN.paint($("eEarn"), BCEARN.give({game: "key", lv: G.lv.n, score: G.score, stars: ok ? n : 0, acc: !ok ? .4 : n === 3 ? 1 : .7}));
   const t = Object.entries(G.traps).sort((a, b) => b[1] - a[1]).slice(0, 3); $("eBox").hidden = !t.length; $("eTraps").innerHTML = "<ul>" + t.map(([k]) => `<li>${mus(TRAP_TXT[k] || (k.startsWith("warm ") ? WARM_TXT[k.slice(5)] : "The notes in " + k.slice(4)))}</li>`).join("") + "</ul>";
   $("eNext").hidden = !ok || G.lv.n >= E.LEVELS.length; $("eRetry").className = ok && G.lv.n < 10 ? "btn alt" : "btn big"; $("eMenu").style.gridColumn = ok && G.lv.n < 10 ? "" : "1/-1"; if (ok) SFX.clear(); show("end"); }
 function sparks(fl, on){ fl.querySelectorAll("i").forEach(x => x.remove()); if (on) for (let k = 0; k < 7; k++){ const s = document.createElement("i"); s.style.left = (8 + k * 14) + "%"; s.style.top = (20 + (k * 37) % 60) + "%"; s.style.animationDelay = (k * .2) + "s"; fl.appendChild(s); } }
