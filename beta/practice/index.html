@@ -6212,7 +6212,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     if (nozoom || RM || !window.__CAB61 || !__CAB61.zoom){ show(k); return; }
     busy = true; let done = false; const fin = () => { if (done) return; done = true; busy = false; show(k); };
     try { __CAB61.zoom(fin); } catch(_){ fin(); } setTimeout(fin, 900); }
-  window.__LV62 = {open, close, hide, cur: () => cur};
+  window.__LV62 = {open: function(k){ if (k === "key"){ ls("bcLast60", "key"); location.href = "key-trap/"; return; } return open.apply(null, arguments); }, close, hide, cur: () => cur};   /* k10: Key Trap has one setup, its own */
 
   /* the top row: CONTINUE (1 tap back into the last game + level) + DAILY (today's challenge + streak) */
   function lastG(){ const g = ls("bcLast60"); return ["speed", "hear", "sd", "key", "count"].includes(g) ? g : "speed"; }
@@ -7762,6 +7762,13 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
     later(); return r; };
   new MutationObserver(later).observe($$("scrEnd"), {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"]}); addEventListener("resize", later);
 })();
+</script>
+<script id="d11go">/* 10 Dec: one Daily. bandcade.com/daily and the front page button land here: ?go=daily opens the Daily after PRESS START, once */
+(() => { try { if (new URLSearchParams(location.search).get("go") !== "daily") return; } catch(_){ return; }
+  const t0 = Date.now(), iv = setInterval(() => { const b = document.getElementById("bcBoot"), d = document.getElementById("t62d"), m = document.getElementById("scrMenu");
+    if (Date.now() - t0 > 600000){ clearInterval(iv); return; }
+    if ((b && b.offsetParent !== null && getComputedStyle(b).visibility !== "hidden") || (b && b.getClientRects().length) || !d || !m || m.hidden || !d.getClientRects().length) return;
+    clearInterval(iv); try { const u = new URL(location.href); u.searchParams.delete("go"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch(_){} d.click(); }, 120); })();
 </script>
 </body>
 <!-- practice d10 -->
