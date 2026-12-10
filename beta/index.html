@@ -69,6 +69,10 @@ body.laptop .phone-only{display:none}
 body.laptop .order{display:grid;gap:14px}
 body.laptop #cLive{order:-1}
 @media (min-width:860px){body.laptop #cLive{grid-column:1}body.laptop #cPrac,body.laptop #cDaily{grid-column:2}}
+a.dly{display:flex;align-items:center;gap:14px;text-decoration:none;color:#10122A;background:var(--gd);border-radius:16px;padding:14px 18px;min-height:64px;box-shadow:0 6px 0 #8A6A12;transition:transform .08s}a.dly:active{transform:translateY(3px);box-shadow:0 3px 0 #8A6A12}a.dly:hover,a.dly:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
+a.dly svg{width:34px;height:34px;flex:none}a.dly b{display:block;font:400 26px/1.1 Lilita,sans-serif}a.dly i{font-style:normal;font-size:15px}body.phone a.dly{padding:10px 14px}body.phone a.dly b{font-size:23px}body.phone a.dly i{font-size:13.5px}
+main,main>*,.order>*{min-width:0}.hero h1,.hero p{overflow-wrap:anywhere}
+@media (max-width:340px){body.phone .logo{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.press{animation:none}}
 </style></head><body class="laptop">
 <div id="stars"></div>
@@ -85,11 +89,7 @@ body.laptop #cLive{order:-1}
    <div class="who">FOR STUDENTS</div>
    <div class="tx">Five arcade games: Speed Run, Staff Defender, Sound Check, Key Trap, Beat Sleuth. Earn stars and beats, join your class board.</div>
   </a>
-  <a class="card gd small" id="cDaily" href="daily/">
-   <div class="dev"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="currentColor" d="M1 2h8v8H1zM2 4v5h6V4z"/><path fill="currentColor" d="M2 1h1v2H2zM7 1h1v2H7zM4 5h2v2H4z"/></svg>ONE TRY A DAY</div>
-   <div class="nm">Today's Daily<svg class="go" viewBox="0 0 5 7" shape-rendering="crispEdges"><path fill="#FFC42E" d="M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z"/></svg></div>
-   <div class="tx">Who played it right? Then play today's line. Share your score.</div>
-  </a>
+  <a class="dly" id="cDaily" href="practice/?go=daily"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 2h8v8H1zM2 4v5h6V4z"/><path fill="currentColor" d="M2 1h1v2H2zM7 1h1v2H7zM4 5h2v2H4z"/></svg><span><b>Play today's Daily</b><i>One line. One try. Same for everyone.</i></span></a>
   <a class="card cy big" id="cLive" href="live/">
    <div class="dev"><svg viewBox="0 0 12 10" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h12v7H0zM1 1v5h10V1z"/><path fill="currentColor" d="M5 7h2v2h2v1H3V9h2z"/></svg>ON THE PROJECTOR</div>
    <div class="nm">Live<svg class="go" viewBox="0 0 5 7" shape-rendering="crispEdges"><path fill="#FFC42E" d="M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z"/></svg></div>
