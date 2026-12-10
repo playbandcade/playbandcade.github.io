@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script id="bcBg">/* sound stops in the background: the home music used to wake its own audio up again while the app was away */
+(function(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var L=[],M=[],R=C.prototype.resume,HP=HTMLMediaElement.prototype,PL=HP.play;
+function W(o){var c=o?new C(o):new C();L.push(c);return c}W.prototype=C.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;
+C.prototype.resume=function(){if(document.hidden){this._bcW=1;return Promise.resolve()}return R.apply(this,arguments)};
+HP.play=function(){if(this.tagName==="AUDIO"){if(M.indexOf(this)<0)M.push(this);if(document.hidden){this._bcW=1;return Promise.resolve()}}return PL.apply(this,arguments)};
+function hide(){L.forEach(function(c){if(c.state!=="closed"&&c.state!=="suspended"){c._bcW=1;try{c.suspend().catch(function(){})}catch(_){}}});M.forEach(function(a){if(!a.paused){a._bcW=1;a.pause()}})}
+function show(){if(document.hidden)return;M.forEach(function(a){if(a._bcW){a._bcW=0;try{var p=PL.call(a);p&&p.catch(function(){})}catch(_){}}});L.forEach(function(c){if(c._bcW&&c.state!=="closed"){c._bcW=0;try{R.call(c).catch(function(){})}catch(_){}}})}
+document.addEventListener("visibilitychange",function(){document.hidden?hide():show()});addEventListener("pagehide",hide);addEventListener("pageshow",show);document.addEventListener("freeze",hide);})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Free music practice games for band students: Speed Run, Sound Check, Beat Sleuth, Staff Defender, Key Trap, Daily Challenge, Level Marathon and class leaderboards. Nicknames only, no logins.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Bandcade">
@@ -3491,7 +3498,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9q", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
+  const VER = "d9r", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
