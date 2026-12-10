@@ -3512,6 +3512,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
+  const SRC=(()=>{try{const t=new URLSearchParams(location.search).get("src");return ["fb","kit","dm","em","tf","tt","yt","tch"].includes(t)?"."+t:""}catch(_){return ""}})();
   const VER = "d9w", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut","player_new","player_back","visit_back"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
@@ -3521,7 +3522,7 @@ const USE = (() => {
   function dev(){ const w = Math.min(screen.width || innerWidth, screen.height || innerHeight), vw = innerWidth, touch = matchMedia("(pointer: coarse)").matches;
     return w < 600 ? "phone" : touch && w < 1100 ? "tablet" : vw >= 1800 ? "projector" : "desktop"; }
   /* the payload: only whitelisted words + a level number (exported for the privacy check in qa) */
-  function payload(list){ return {page, path, dev: dev(), ver: VER, ev: list.slice(0, 40).map(x => ({e: x.e, g: x.g, l: x.l}))}; }
+  function payload(list){ return {page, path, dev: dev(), ver: VER + SRC, ev: list.slice(0, 40).map(x => ({e: x.e, g: x.g, l: x.l}))}; }
   function flush(){ /* keepalive fetch (sendBeacon can't carry the apikey header) */ clearTimeout(t); t = 0; if (!q.length) return; const body = JSON.stringify({p: payload(q.splice(0, 40))});
     try { const url = SB.url + "/rest/v1/rpc/bandcade_usage";
       fetch(url, {method:"POST", keepalive:true, headers:{apikey: SB.key, "Content-Type":"application/json"}, body}).catch(() => {}); } catch(_){}
