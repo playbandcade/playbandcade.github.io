@@ -3297,7 +3297,7 @@ function cmpStats(rows, score){ const me = `${cleanCls(P.cls)}|${String(P.nick).
 async function cmpShow(g, lv, score){ const el = $("endCmp"); if (!el) return; el.hidden = true; el.innerHTML = ""; const id = cmpShow.id = (cmpShow.id || 0) + 1;
   if (!(score > 0) || G.mic) return;
   /* privacy (2 Dec): the bandcade_compare RPC returns only the other players' best scores (numbers, no names or class codes); the old direct read is the fallback until it exists */
-  let rows; try { const best = await sbRpc("bandcade_compare", {p_game: g, p_lv: +lv, p_day: g === "daily" ? nyDay() : null, p_cls: cleanCls(P.cls), p_nick: P.nick});
+  let rows; try { const best = await sbRpc("bandcade_compare", {p_game: g, p_lv: +lv, p_day: g === "daily" ? nyDay() : null, p_cls: cleanCls(P.cls), p_nick: cleanCls(P.cls) ? P.nick : ""});
       rows = (best || []).map((sc, i) => ({cls: "#", nick: String(i), score: sc})); }
     catch(e){ if (!/HTTP 404/.test(String(e && e.message))) return;
       try { rows = await sbFetch(`scores?game=eq.${g}&lv=eq.${+lv}&select=cls,nick,score${g === "daily" ? "&day=eq." + nyDay() : ""}&order=score.desc&limit=3000`); } catch(_){ return; } }
