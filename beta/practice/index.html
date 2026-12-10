@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><style>html.bcw{background:#000!important}html.bcw body{visibility:hidden!important}html.bcw #bcBoot,html.bcw #bcBoot *{visibility:visible}</style><script>/* 10 Dec: no half-built pages while loading */document.documentElement.classList.add("bcw");window.__bcw=function(){document.documentElement.classList.remove("bcw")};setTimeout(__bcw,4000);</script>
 <meta charset="utf-8"><script id="bcBg">/* sound stops in the background: the home music used to wake its own audio up again while the app was away */
 (function(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var L=[],M=[],R=C.prototype.resume,HP=HTMLMediaElement.prototype,PL=HP.play;
 function W(o){var c=o?new C(o):new C();L.push(c);return c}W.prototype=C.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;
@@ -2756,7 +2756,7 @@ function livesHit(){ const lv = $("hudLives"); if (!lv) return; lv.classList.rem
     o.classList.remove("go"); void o.offsetWidth; o.classList.add("go"); window.__lifeT = Date.now(); } catch(_){} }
 /* a big warning banner (Expert memory mode) */
 function flashWarn(big, small, ms = 3200){ let w = $("pwarn"); if (!w){ w = document.createElement("div"); w.id = "pwarn"; w.className = "pwarn"; document.body.appendChild(w); }
-  w.innerHTML = `<b>${esc(big)}</b><span>${esc(small)}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = ""; clearTimeout(flashWarn.t); flashWarn.t = setTimeout(() => w.hidden = true, ms); w.onclick = () => w.hidden = true; }
+  w.innerHTML = `<b>${esc(big)}</b><span>${esc(small)}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = ""; clearTimeout(flashWarn.t); flashWarn.t = setTimeout(() => w.hidden = true, ms); w.onclick = () => w.hidden = true; w.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); setTimeout(() => { w.hidden = true; }, 250); }; }
 function say(big, small){ $("msg").textContent = big; $("sub").textContent = small || ""; }
 function controls(html){ $("ctl").innerHTML = html + `<button class="btn stop" id="stop" hidden>■ Stop</button>`; $("stop").onclick = () => { stopAll(); }; }
 function startGame(g){ cancelAuto(); $("music").classList.remove("p1", "p2"); setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0, diff: diff()}; if (LIVESG.has(g)){ G.lives = 3; G.maxLives = 3; } P.lastG = g; if (g !== "daily") P.lastLv = Object.assign({}, P.lastLv || {}, {[g]: cfg.lv}); psave();
@@ -6915,13 +6915,17 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
   window.__ol1off = () => { mus = false; paintSb(); stopLoop(); };
   window.__ol1mus = () => { const c = ctx(); return {started, timer: !!timer, greeted, bi, nextT: +nextT.toFixed(2), now: c ? +c.currentTime.toFixed(2) : 0, g: bus ? +bus.gain.value.toFixed(3) : null, home: onHome()}; };
   function snd(){ if (!mus) return; const c = ctx(); if (!c) return;
-    if (!greeted){ greeted = true; try { c.resume().then(() => { try { if (onHome()) jingle("start"); } catch(_){} }); } catch(_){} }
+    if (window.__bootT && performance.now() - __bootT < 3300){ try { c.resume(); } catch(_){} return; }   /* the start-up sound is still playing */
+    greeted = true; try { c.resume(); } catch(_){}
     if (onHome()) startLoop(); }
   sb.onclick = e => { e.stopPropagation(); mus = !mus; try { localStorage.setItem("bcHomeMus", mus ? "1" : "0"); } catch(_){} paintSb(); if (mus){ greeted = true; startLoop(); } else stopLoop(); };
   addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#ol1snd")) return; if (onHomeRaw()) snd(); }, {capture: true, passive: true});
   /* the bar shows only on home */
   function sync(){ const h = onHomeRaw() || !sh.hidden; bar.hidden = !h || !sh.hidden; document.body.classList.toggle("ol1home", h);
-    if (mus && started && !onHome()) stopLoop(); if (mus && greeted && !started && onHome()) startLoop(); }
+    if (mus && started && !onHome()) stopLoop();
+    { const g = $$("scrGame"), e = $$("scrEnd"); if ((g && !g.hidden) || (e && !e.hidden)) sync.was = 1; }
+    if (mus && greeted && !started && onHome()){ if (sync.was){ sync.was = 0; tag(); } startLoop(); } }
+  function tag(){ const c = ctx(); if (!c || cfg.sfx === false) return; try { const o = c.createGain(); o.gain.value = .3; o.connect(AU.master); BCFAN(c, o, c.currentTime + .05, "t1"); nextT = c.currentTime + 1; started = true; setTimeout(() => { try { o.disconnect(); } catch(_){} }, 2000); } catch(_){} }
   function chip(){ const c = $$("bcpCard"), k = c && c.querySelector(".bcp-k"); if (c) c.classList.toggle("ol1nok", !!(k && /LOCKER/.test(k.textContent))); }
   /* re-fit the machines once fonts + pictures have loaded (the first draw can run before the page settles), and after a turn/resize */
   function refit(){ const M = window.__OL1M, st = document.querySelector("#home60 .c61 .stg"); if (!M || !st || !window.__CAB61 || !M[0].isConnected) return;
@@ -7584,6 +7588,16 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
 #bcBoot.on{padding:0;cursor:pointer}#bcBoot.on .in{display:none}
 @media (prefers-reduced-motion:reduce){#bcBoot .go{animation:none}#bcBoot.on{transition:opacity .5s}}
 </style>
+<script>/* 10 Dec, Tyler: one start-up sound (his rise + crackle), made more like a fanfare; a short piece of the same tune when you come back to the home screen. Original, concert B flat. */
+function BCFAN(c, out, f0, k){ const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const osc = (type, f, t, d, v, dest, det) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (det) o.detune.value = det; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.setValueAtTime(v, t + d * .6); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(dest); o.start(t); o.stop(t + d + .03); };
+  const br = (m, t, d, v) => { const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(hz(m) * 1.5, t); f.frequency.exponentialRampToValueAtTime(hz(m) * 6, t + .05); f.frequency.exponentialRampToValueAtTime(hz(m) * 2.5, t + d); f.connect(out); osc("sawtooth", hz(m), t, d, v, f, -5); osc("sawtooth", hz(m), t, d, v, f, 5); };
+  const mel = (m, t, d) => { br(m, f0 + t, d, .17); osc("square", hz(m + 12), f0 + t, d * .9, .04, out); }, ch = (a, t, d, v) => a.forEach(m => br(m, f0 + t, d, v || .075));
+  if (k === "a"){ [0, .12, .24].forEach(t => mel(65, t, .1)); mel(70, .36, .33); ch([46, 58, 62, 65], .36, .33); mel(72, .72, .17); ch([53, 57, 60, 65], .72, .17); mel(74, .9, .17); ch([50, 58, 62, 65], .9, .17); mel(77, 1.08, 1.25); ch([46, 53, 58, 65, 70, 74], 1.08, 1.25, .07); [82, 86, 89, 94].forEach((m, i) => osc("square", hz(m), f0 + 1.14 + i * .07, .4, .03, out)); return 2.35; }
+  if (k === "b"){ [[70, 0], [74, .1], [77, .2]].forEach(([m, t]) => mel(m, t, .09)); mel(79, .31, .27); ch([51, 58, 63, 67], .31, .27); mel(81, .6, .27); ch([53, 60, 65, 69], .6, .27); mel(82, .89, 1.25); ch([46, 53, 58, 65, 70, 74], .89, 1.25, .07); return 2.15; }
+  if (k === "t1"){ mel(72, 0, .12); mel(74, .13, .12); mel(77, .26, .6); ch([58, 62, 65, 70], .26, .6, .05); return .9; }
+  if (k === "t2"){ mel(81, 0, .16); ch([53, 60, 65], 0, .16, .06); mel(82, .18, .6); ch([58, 62, 65, 70], .18, .6, .05); return .8; } }
+</script>
 <script id="d9lbootjs">
 /* d9o (Tyler 9 Dec 9:33pm): black start screen -> START WITH SOUND ON -> low synth rises + crackle -> fanfare -> old-TV static clears onto the cabinets.
    Once per tab session; bandcade.com's Practice card clears the flag, so coming from the front page always plays it. A tap skips it.
@@ -7604,12 +7618,7 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
     const L = Math.ceil(c.sampleRate * T_END), bf = c.createBuffer(1, L, c.sampleRate), x = bf.getChannelData(0); let pop = 0;
     for (let i = 0; i < L; i++){ const k = i / L, env = k < .12 ? k / .12 : k > .7 ? (1 - k) / .3 : 1; if (Math.random() < 34 / c.sampleRate) pop = (Math.random() < .5 ? -1 : 1) * (.4 + Math.random() * .6); pop *= .985; x[i] = env * ((Math.random() * 2 - 1) * .07 + pop * (Math.random() * .6 + .4)); }
     const n = c.createBufferSource(), hp = c.createBiquadFilter(), ng = c.createGain(); n.buffer = bf; hp.type = "highpass"; hp.frequency.value = 900; ng.gain.value = .17; n.connect(hp); hp.connect(ng); ng.connect(out); n.start(t0);
-    /* 3. fanfare: F Bb C | Eb chord | Bb chord (concert Bb), brassy saw + 8-bit square on top */
-    const f0 = t0 + T_PIC, hz = m => 440 * Math.pow(2, (m - 69) / 12);
-    const br = (m, t, d, v) => { const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(hz(m) * 1.5, t); f.frequency.exponentialRampToValueAtTime(hz(m) * 6, t + .06); f.frequency.exponentialRampToValueAtTime(hz(m) * 2.5, t + d); f.connect(out); osc("sawtooth", hz(m), t, d, v, f, -5); osc("sawtooth", hz(m), t, d, v, f, 5); };
-    [[65, 0], [70, .1], [72, .2]].forEach(([m, d]) => { br(m, f0 + d, .11, .2); osc("square", hz(m + 12), f0 + d, .1, .05, out); });
-    [51, 58, 63, 67, 75].forEach(m => br(m, f0 + .31, .23, .12)); osc("square", hz(75), f0 + .31, .2, .05, out);
-    [46, 53, 58, 65, 70, 74, 77].forEach(m => br(m, f0 + .5, 1.15, .1)); [70, 74, 77, 82].forEach((m, i) => osc("square", hz(m + 12), f0 + .5 + i * .06, .5, .035, out));
+    BCFAN(c, out, t0 + T_PIC, "a");   /* 3. the fanfare */
     return out;
   }
   function go(){
@@ -7619,15 +7628,15 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
     document.body.appendChild(o);
     try { document.getElementById("bcBootGo").focus({focusVisible: false}); } catch(_){}
     let run = false;
-    const start = want => { if (run) return; run = true;
+    const start = want => { if (run) return; run = true; try { __bcw(); } catch(_){}
       try { sessionStorage.setItem("bc-boot", "1"); localStorage.setItem("bcHomeMus", want ? "1" : "0"); } catch(_){}
       if (!want) try { __ol1off(); } catch(_){}
-      let bus = null; if (want) try { const c = ac(); c.resume(); bus = sound(); } catch(e){ console.warn("boot", e); }
+      let bus = null; if (want) try { const c = ac(); c.resume(); bus = sound(); window.__bootT = performance.now(); } catch(e){ console.warn("boot", e); }
       const t0 = performance.now() + 60, calm = matchMedia("(prefers-reduced-motion:reduce)").matches; let over = false;
       const music = ms => { if (want) setTimeout(() => { try { __ol1go(); } catch(_){} }, ms); };
       const end = skip => { if (over) return; over = true; o.remove();
-        if (skip && bus) try { const c = ac(); bus.gain.setTargetAtTime(0, c.currentTime, .06); } catch(_){}
-        music(skip ? 200 : 1000); };                /* the last chord rings, then the home music */
+        if (skip) window.__bootT = 0; if (skip && bus) try { const c = ac(); bus.gain.setTargetAtTime(0, c.currentTime, .06); } catch(_){}
+        music(skip ? 200 : 1900); };                /* the last chord rings, then the home music */
       o.classList.add("on");
       setTimeout(() => { o.onclick = () => end(true); }, 250);
       if (calm){ o.style.opacity = 0; setTimeout(() => end(false), T_END * 1000); return; }
@@ -7776,13 +7785,26 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
   new MutationObserver(later).observe($$("scrEnd"), {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"]}); addEventListener("resize", later);
 })();
 </script>
-<script id="d11go">/* 10 Dec: one Daily. bandcade.com/daily and the front page button land here: ?go=daily opens the Daily after PRESS START, once */
-(() => { try { if (new URLSearchParams(location.search).get("go") !== "daily") return; } catch(_){ return; }
-  const t0 = Date.now(), iv = setInterval(() => { const b = document.getElementById("bcBoot"), d = document.getElementById("t62d"), m = document.getElementById("scrMenu");
-    if (Date.now() - t0 > 600000){ clearInterval(iv); return; }
-    if ((b && b.offsetParent !== null && getComputedStyle(b).visibility !== "hidden") || (b && b.getClientRects().length) || !d || !m || m.hidden || !d.getClientRects().length) return;
-    clearInterval(iv); try { const u = new URL(location.href); u.searchParams.delete("go"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch(_){} d.click(); }, 120); })();
+<script id="d11go">/* 10 Dec: bandcade.com/daily lands here with ?go=daily. The Daily page opens behind the start screen; nothing else shows in between */
+(() => { let go = false; try { go = new URLSearchParams(location.search).get("go") === "daily"; } catch(_){}
+  const t0 = Date.now(), iv = setInterval(() => { const b = document.getElementById("bcBoot"), d = document.getElementById("t62d"), m = document.getElementById("scrMenu"), late = Date.now() - t0 > 3000, home = d && m && !m.hidden && d.getClientRects().length;
+    if (!go){ if (b || home || late || document.querySelector("section:not([hidden]):not(#scrMenu)")){ clearInterval(iv); requestAnimationFrame(() => __bcw()); } return; }
+    if (!home && !late) return; clearInterval(iv);
+    try { const u = new URL(location.href); u.searchParams.delete("go"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch(_){}
+    if (home) d.click(); requestAnimationFrame(() => requestAnimationFrame(() => { __bcw(); if (b) try { document.getElementById("bcBootGo").focus({focusVisible: false}); } catch(_){} })); }, 40); })();
 </script>
-<style id="calm">/* 10 Dec: the music gets the free space, START sits lower, near the thumb */@media(max-width:700px){#lv62 .in{display:flex!important;flex-direction:column;min-height:100%}#lv62 .in>.pv{flex:1 1 120px;max-height:210px}#lv62 .in:has(#lv62mp:not([hidden]))>.pv{flex:0 0 auto}}#lv62 .hd p{color:var(--ink)}#t62c .lb{white-space:nowrap;letter-spacing:.02em}</style></body>
+<style id="calm">/* 10 Dec: the music gets the free space, START sits lower, near the thumb */@media(max-width:700px){#lv62 .in{display:flex!important;flex-direction:column;min-height:100%}#lv62 .in>.pv{flex:1 1 120px;max-height:210px}#lv62 .in:has(#lv62mp:not([hidden]))>.pv{flex:0 0 auto}}#lv62 .hd p{color:var(--ink)}#t62c .lb{white-space:nowrap;letter-spacing:.02em}</style><style id="d14css">.pwarn{pointer-events:auto!important}
+/* the Daily is the big thing on the home screen */
+#home60 .t62{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
+#home60 #t62d{order:1;min-height:74px!important;background:#FFC42E!important;color:#10122A!important;border-color:#10122A!important;box-shadow:0 4px 0 #8a6400,0 0 0 2px #FFC42E!important;justify-content:flex-start;gap:14px;padding:10px 16px!important}
+#home60 #t62d .tx,#home60 #t62d .tx *{color:#10122A!important}#home60 #t62d .ic{background-color:#10122A;background-size:68%;background-origin:border-box;border-radius:9px;padding:5px;box-sizing:border-box;flex:none;display:grid;place-items:center;color:#FFC42E!important}#home60 #t62d .lb{font-size:15px!important}#home60 #t62d .ic{width:46px;height:46px}
+#home60 #t62d::after{content:"One line. One try. Same for everyone.";margin-left:auto;max-width:132px;text-align:right;font:600 13px/1.25 Fred,Fredoka,sans-serif;color:#10122A}
+#home60 #t62c{order:2;min-height:50px!important;background:#121B2E!important;color:#FFF6E4!important;border:2px solid #FFC42E!important;box-shadow:none!important}#home60 #t62c .lb{color:#FFC42E!important}#home60 #t62c .sub{color:#FFF6E4!important}#home60 #t62c .ic{color:#FFC42E!important}#home60 #t62c .tx{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+@media(max-height:880px){#home60 .t62{grid-template-columns:11fr 9fr!important}#home60 #t62d,#home60 #t62c{min-height:60px!important;padding:8px 10px!important}#home60 #t62d{gap:8px}#home60 #t62d::after{display:none}#home60 #t62d .ic{width:38px;height:38px}#home60 #t62c .tx{flex-direction:column!important;gap:3px}#home60 #t62c .lb{font-size:10px!important}}
+@media(min-width:800px){#home60 .t62{grid-template-columns:3fr 2fr!important}}
+/* tutorials: NEXT always on the screen, CLEAR in the middle */
+#l0 .l0play:has(#l0next:not([hidden])) .l0padw,#l0 .l0play:has(#l0go:not([hidden])) .l0padw{flex:0 1 110px!important;min-height:64px!important}
+#l0 .l0end .l0btns{margin:18px 0 0!important}#l0 .l0end{padding-top:24px}
+</style></body>
 <!-- practice d10 -->
 </html>
