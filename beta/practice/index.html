@@ -3116,7 +3116,7 @@ function endSyncShow(){ const box = $("endSync"); if (!box) return; const o = (G
 /* d49 DAILY SHARE: spoiler-free (no rhythm, no nickname) */
 function dailyShareText(){ const d = new Date(), M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const D = dailyState(), dn = D.done || {}, rs = dn.res || G.bestRes || [], pts = dn.sc != null ? dn.sc : G.best;
-  const sq = rs.map(st => st === "good" ? "\u25A0" : (st === "ok" || st === "short") ? "\u25A3" : "\u25A1").join("");   /* rule 74: full = on time, half = close, empty = missed */
+  const sq = rs.map(st => st === "good" ? "\u{1F7E9}" : (st === "ok" || st === "short") ? "\u{1F7E8}" : "\u{1F7E5}").join("");   /* colored squares: the one exception to rule 74 */
   const no = dailyNo(); return `BANDCADE DAILY ${no[0] === "#" ? no : M[d.getMonth()] + " " + d.getDate()}\nSCORE ${pts}\n${sq}\ncan you beat it? bandcade.com`; }
 function dailyShareShow(){ const box = $("endShare"); if (!box) return; box.hidden = true; if (game !== "daily" || !(G.best > 0 || (dailyState().done || {}).sc > 0)) return;
   box.innerHTML = `<button class="btn" id="dShare" type="button">SHARE MY RESULT</button><span class="note" id="dShareOk" aria-live="polite"></span>`; box.hidden = false;
@@ -3307,7 +3307,7 @@ function cmpStats(rows, score){ const me = `${cleanCls(P.cls)}|${String(P.nick).
 async function cmpShow(g, lv, score){ const el = $("endCmp"); if (!el) return; el.hidden = true; el.innerHTML = ""; const id = cmpShow.id = (cmpShow.id || 0) + 1;
   if (!(score > 0) || G.mic) return;
   /* privacy (2 Dec): the bandcade_compare RPC returns only the other players' best scores (numbers, no names or class codes); the old direct read is the fallback until it exists */
-  let rows; try { const best = await sbRpc("bandcade_compare", {p_game: g, p_lv: +lv, p_day: g === "daily" ? nyDay() : null, p_cls: cleanCls(P.cls), p_nick: P.nick});
+  let rows; try { const best = await sbRpc("bandcade_compare", {p_game: g, p_lv: +lv, p_day: g === "daily" ? nyDay() : null, p_cls: cleanCls(P.cls), p_nick: cleanCls(P.cls) ? P.nick : ""});
       rows = (best || []).map((sc, i) => ({cls: "#", nick: String(i), score: sc})); }
     catch(e){ if (!/HTTP 404/.test(String(e && e.message))) return;
       try { rows = await sbFetch(`scores?game=eq.${g}&lv=eq.${+lv}&select=cls,nick,score${g === "daily" ? "&day=eq." + nyDay() : ""}&order=score.desc&limit=3000`); } catch(_){ return; } }
