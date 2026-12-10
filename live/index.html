@@ -2534,13 +2534,13 @@ const DCH_FROZEN = ["2026-12-08", "2026-12-10", "2026-12-15", "2026-12-17"];
 function dailyChal(L, ts){ const T = {"4/4":[4, 1], "3/4":[3, 1], "2/4":[2, 1], "6/8":[2, 1.5]}[ts] || [4, 1]; let att = 0, rst = 0, sub = 0, held = 0;
   L.bars.forEach(b => { const ev = b.ev.filter(e => !e.tc), n = ev.filter(e => !e.rest); if (n.length === 1 && ev.length === 1) held++;
     ev.forEach(e => { if (e.rest) rst++; else att++; if (e.dur < T[1] - 1e-6) sub++; }); });
-  const need = T[0] + 2, ok = att + rst >= need && att >= T[0] && sub > 0 && held < L.bars.length;
+  const need = (T[0] + 2) * (L.bars.length === 4 ? 2 : 1), ok = att + rst >= need && att >= T[0] * (L.bars.length === 4 ? 2 : 1) && sub > 0 && held < L.bars.length;
   return {att, rst, need, sub, held, ok, score: att + rst + Math.min(sub, 4) - 3 * held}; }
 function dailyRule(day, lv, gen){ const L0 = gen(""); if (day <= "2026-12-07" || DCH_FROZEN.includes(day)) return L0;
   const ts = (SUBS_D52[lv] || SUBS_D52[0]).ts || "4/4"; let best = L0, bs = dailyChal(L0, ts); if (bs.ok) return L0;
   for (let k = 1; k <= 40; k++){ const L = gen("|r" + k), c = dailyChal(L, ts); if (c.ok) return L; if (c.score > bs.score){ best = L; bs = c; } }
   return best; }
-function dailyLine(lv, day){ const dd = day || dayKeyLocal(), S = SUBS_D52[lv] || SUBS_D52[0];   /* d53: the Daily keeps the d52 level settings (same line as Practice + videos) */ return dailyRule(dd, lv, salt => genLine({...base, ...S, bars: Math.min(S.bars, 2), marks:"none", scale:"major", focusW: undefined}, mulberry(hashStr(`daily|${dd}|${lv}` + salt)))); }
+function dailyLine(lv, day){ const dd = day || dayKeyLocal(), S = SUBS_D52[lv] || SUBS_D52[0];   /* d53: the Daily keeps the d52 level settings (same line as Practice + videos) */ return dailyRule(dd, lv, salt => genLine({...base, ...S, bars: S.ts === "2/4" && dd >= "2026-12-10" ? 4 : Math.min(S.bars, 2) /* a Daily is never under 6 beats: 2/4 = 4 measures (director 9 Dec) */, marks:"none", scale:"major", focusW: undefined}, mulberry(hashStr(`daily|${dd}|${lv}` + salt)))); }
 
 /* ---------- audio ---------- */
 const AU = {ctx:null, buf:{}, srcs:[], cues:[], raf:0, master:null, loaded:false};
