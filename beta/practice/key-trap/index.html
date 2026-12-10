@@ -10,8 +10,9 @@ function hide(){L.forEach(function(c){if(c.state!=="closed"&&c.state!=="suspende
 function show(){if(document.hidden)return;M.forEach(function(a){if(a._bcW){a._bcW=0;try{var p=PL.call(a);p&&p.catch(function(){})}catch(_){}}});L.forEach(function(c){if(c._bcW&&c.state!=="closed"){c._bcW=0;try{R.call(c).catch(function(){})}catch(_){}}})}
 document.addEventListener("visibilitychange",function(){document.hidden?hide():show()});addEventListener("pagehide",hide);addEventListener("pageshow",show);document.addEventListener("freeze",hide);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Key Trap · Bandcade Practice<!-- v2c split · d62 --></title>
+<title>Key Trap · Bandcade Practice</title>
 <meta name="description" content="Key Trap: a free key-signature game for band students. Pick your instrument, read the key, tap every note that changes before Glitch catches you.">
+<meta property="og:title" content="Key Trap"><meta property="og:description" content="Key Trap: a free key-signature game for band students. Pick your instrument, read the key, tap every note that changes before Glitch catches you."><meta property="og:url" content="https://bandcade.com/practice/key-trap/"><meta property="og:image" content="https://bandcade.com/practice/og.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 /* VOICE: arcade game for 11-14 year old band players: punchy, never babyish.
    IDEA: a band folder page under an arcade cabinet light; Glitch lurks by the clef.
@@ -153,7 +154,6 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       <button class="toggle" id="snd" aria-pressed="true">SOUND ON</button>
       <button class="toggle" id="mus" aria-pressed="true">MUSIC ON</button>
       <span style="flex:1"></span>
-      <button class="toggle" id="lookBtn">GLITCH LOOKS</button>
     </div>
     <p class="hint">No sound? Turn the volume up and tap once anywhere. Sound plays at concert pitch.</p>
   </section>
@@ -202,7 +202,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 <div class="veil" id="looksV" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="lkT">
   <h2 id="lkT" style="font-size:30px">GLITCH LOOKS</h2>
-  <p style="font-size:14px">3 new options for a glitchier Glitch: new eyes, new mouth. The approved Glitch stays until you pick one. Tell Claude which one you like.</p>
+  <p style="font-size:14px">3 new options for a glitchier Glitch: new eyes, new mouth. The approved Glitch stays until you pick one.</p>
   <div class="looks" id="looks"></div>
   <button class="btn big" id="lkDone">DONE</button>
 </div></div>
@@ -767,7 +767,6 @@ $("eMenu").addEventListener("click", home);
 /* Glitch looks picker */
 function renderLooks(){ $("looks").innerHTML = Object.entries(LOOKS).map(([id, o]) => { const keep = lookId; lookId = id; const src = glitchSrc(1, 0); lookId = keep;
   return `<button class="look" data-k="${id}" aria-pressed="${id === lookId}"><img src="${src}" data-lk="${id}" alt=""><b>${esc(o.name)}</b><small>${esc(o.sub)}</small></button>`; }).join(""); }
-$("lookBtn").addEventListener("click", () => { renderLooks(); $("looksV").hidden = false; });
 $("looks").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; lookId = b.dataset.k; store.set("look", lookId); SFX.click(); renderLooks(); $("heroG").src = glitchSrc(1); });
 $("lkDone").addEventListener("click", () => { $("looksV").hidden = true; });
 setInterval(() => { if ($("looksV").hidden) return; const f = [0, 1, 0, 2, 0, 3][Math.floor(performance.now() / 160) % 6];
