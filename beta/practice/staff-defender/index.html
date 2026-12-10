@@ -109,7 +109,7 @@ select{width:100%;font:600 16px Fred,sans-serif;background:var(--panel);color:va
 
 /* RESULTS */
 .res{align-items:center;text-align:center;justify-content:center}
-.res .t{font:12px PS2,monospace;color:var(--coral)}
+@media (max-height:640px){.earn small{display:none!important}.res .big{font-size:50px!important}}.earn{text-align:center;display:grid;gap:3px;justify-items:center}.earn[hidden]{display:none}.earn b{font:13px PS2,monospace;color:var(--gold)}.earn span{font-size:15px}.earn small{font-size:14px;opacity:.85}.res .t{font:12px PS2,monospace;color:var(--coral)}
 .res .big{font:400 clamp(64px,18vw,130px)/1 Lilita,sans-serif;color:var(--gold);text-shadow:0 5px 0 var(--coral)}
 .res .best{font:10px PS2,monospace;color:var(--lime);min-height:12px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%;max-width:460px}
@@ -228,7 +228,16 @@ function lifeFx(n, mx){ let o = document.getElementById("lifeFx"); if (!o){ o = 
   o.innerHTML = `<b>${n ? "−1 LIFE" : "OUT OF LIVES"}</b><span>${Array.from({length: mx}, (_, i) => `<i class="${i < n ? "on" : "off"}">${H}</i>`).join("")}</span><small>${n ? `${n} ${n === 1 ? "LIFE" : "LIVES"} LEFT` : ""}</small>`;
   o.classList.remove("go"); void o.offsetWidth; o.classList.add("go"); }</script>
 <style>#lifeFx{position:fixed;left:50%;top:28%;transform:translate(-50%,-50%) scale(.6);z-index:9999;pointer-events:none;opacity:0;text-align:center;background:rgba(24,26,34,.92);border:3px solid #FF3B3B;border-radius:16px;padding:14px 22px;display:flex;flex-direction:column;gap:6px;align-items:center;min-width:200px}#lifeFx b{font-family:PS2,"Press Start 2P",monospace;font-size:18px;color:#FF3B3B;letter-spacing:.08em}#lifeFx span{font-size:34px;line-height:1;letter-spacing:6px}#lifeFx i{font-style:normal}#lifeFx i.on{color:#F06E5A}#lifeFx i.off{color:#5a5d6b}#lifeFx small{font-family:Fred,Fredoka,sans-serif;font-weight:700;color:#FFF6E4;font-size:14px;letter-spacing:.1em}#lifeFx.go{animation:lifeFx 1.3s ease-out both}@keyframes lifeFx{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}22%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}@media (prefers-reduced-motion:reduce){#lifeFx.go{animation:lifeFxR 1.3s linear both}@keyframes lifeFxR{0%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}}</style>
-</head>
+<style id="calm">/* 10 Dec: setup as simple as Key Trap */#setup .sumb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:2px solid #2D3B57;border-radius:12px;background:#121B2E;color:var(--ink);font:500 15px/1.3 Fred,Fredoka,sans-serif;text-align:left;cursor:pointer}#setup .sumb b{font:400 9px PS2,monospace;color:#5FC6D6;letter-spacing:.08em}#moreBtn2{visibility:hidden}#pvw{cursor:pointer}#setup .sheetin{box-sizing:border-box}#setup .sheetin .rng{width:100%}#setup .sheetin .go{margin-top:4px!important}</style><style id="tutsp">/* 10 Dec, Tyler: "everything seems very high" */
+#l0{background:#0D1422!important}
+@media(min-height:641px){
+#l0 .l0tag{margin-top:clamp(12px,4.5vh,44px)!important}#l0 h2{font-size:40px!important;margin:10px 0 6px!important}#l0 .l0dots{margin:10px 0 0!important}#l0 .l0dots i{width:12px;height:12px}
+#l0 .l0say{font-size:20px!important;margin-top:auto;min-height:50px;display:grid;place-items:center}
+#l0 .l0card{margin:clamp(12px,2.6vh,26px) 0 clamp(8px,1.6vh,16px)!important;padding-block:clamp(4px,1.4vh,14px)!important}
+#l0 .l0padw{flex:0 1 34vh!important;min-height:200px;max-height:320px!important;margin-top:clamp(10px,2vh,22px)!important}
+#l0 .l0ans{margin-top:clamp(10px,2vh,22px)!important}#l0 .l0ans.two .l0a,#l0 .l0ans.four .l0a{min-height:88px;font-size:15px}#l0 .l0a{min-height:70px}
+#l0 .l0btns{margin:clamp(14px,2.4vh,24px) 0 auto!important}#l0 .l0btn{min-height:58px}}
+</style></head>
 <body>
 <!-- SETUP -->
 <section id="setup" class="scr">
@@ -239,21 +248,20 @@ function lifeFx(n, mx){ let o = document.getElementById("lifeFx"); if (!o){ o = 
   <div id="boardBar" class="boardbar" hidden></div>
   <div class="form">
         <div class="clefrow"><select id="clefSel" aria-label="Clef"></select><select id="inst" aria-label="Instrument"></select></div>
-    <div class="rng"><label><span>LOWEST</span><select id="lo" aria-label="Lowest note"></select></label><div class="rstaff" id="rStaff" role="img"></div><label><span>HIGHEST</span><select id="hi" aria-label="Highest note"></select></label></div>
     <p class="range" hidden><span id="range"></span></p>
         <div class="cards c3" id="trkChips" role="group" aria-label="What to play"></div>
     <div class="lvrow" id="lvChips" role="group" aria-label="Level"></div>
     <p class="lvdesc" id="lvDesc"></p>
-    <div class="cards c2" id="modeChips" role="group" aria-label="Mode"></div>
-    <div class="musr"><p class="lab">MUSIC</p><div class="chips" id="musChips" role="group" aria-label="Music"></div></div>
+    <button type="button" class="sumb" id="sumBtn"><span id="sumTxt"></span><b>CHANGE</b></button>
     <p class="mnote" id="modeNote" hidden></p>
     <button type="button" class="moreb" id="moreBtn" hidden>OPTIONS</button>
     <button class="go" id="start">START</button>
     <div class="foot"><span id="bestTxt" hidden></span><button class="linkbtn" id="assignBtn"><i class="pxi" id="pinIco"></i> Assign link (directors)</button></div>
   </div>
+<div class="sheet" id="moreOpts" hidden><div class="sheetin" role="dialog" aria-label="Options"><p class="lab">MODE</p><div class="cards c2" id="modeChips" role="group" aria-label="Mode"></div><p class="lab">NOTE RANGE</p><div class="rng"><label><span>LOWEST</span><select id="lo" aria-label="Lowest note"></select></label><div class="rstaff" id="rStaff" role="img"></div><label><span>HIGHEST</span><select id="hi" aria-label="Highest note"></select></label></div><p class="rinfo"><span id="rangeInfo"></span> <button type="button" class="linkbtn" id="rngReset" hidden>Reset range</button></p><div class="musr"><p class="lab">MUSIC</p><div class="chips" id="musChips" role="group" aria-label="Music"></div></div><div class="tog" id="togs"></div><p class="lab">NOTE COLOR</p><div class="look" id="lookChips"></div><button type="button" class="go alt mdone" id="moreDone">DONE</button></div></div>
 </section>
 
-<div class="sheet" id="moreOpts" hidden><div class="sheetin" role="dialog" aria-label="Options"><p class="lab">OPTIONS</p><div class="tog" id="togs"></div><p class="lab">NOTE RANGE</p><p class="rinfo"><span id="rangeInfo"></span> <button type="button" class="linkbtn" id="rngReset" hidden>Reset range</button></p><p class="lab">NOTE COLOR</p><div class="look" id="lookChips"></div><button type="button" class="go alt mdone" id="moreDone">DONE</button></div></div>
+
 
 <!-- GAME -->
 <section id="game" class="scr" hidden>
@@ -269,6 +277,7 @@ function lifeFx(n, mx){ let o = document.getElementById("lifeFx"); if (!o){ o = 
   <div class="t" id="rT">GAME OVER</div>
   <div class="big" id="rS">0</div>
   <div class="best" id="rB"></div>
+  <div class="earn" id="rEarn" hidden></div>
   <div class="stats" id="rStats"></div>
   <div class="stole" id="rStole"></div>
   <div class="turns" id="rTurns" hidden></div>
@@ -671,7 +680,7 @@ function drawSetup(){
   $("hi").onchange = e => { let a = li, b = +e.target.value; if (b - a < 7) a = Math.max(0, b - 7); if (b - a < 7) b = a + 7; setRange(ns[a], ns[b]); drawSetup(); };
   $("rngReset").hidden = !(cfg.rng && cfg.rng[cfg.inst]); $("rngReset").onclick = () => { SFX.tick(); cfg.rng = Object.assign({}, cfg.rng); delete cfg.rng[cfg.inst]; save(); drawSetup(); };
   const nN = E.notesIn(lo, hi, () => [0]).length;
-  $("range").innerHTML = `${nN} notes${tl ? ` · written pitch` : ""}`; $("rangeInfo").textContent = `${E.ascii(lo)} to ${E.ascii(hi)}, ${nN} notes${tl ? ", written pitch" : ""}`;
+  $("range").innerHTML = `${nN} notes${tl ? ` · written pitch` : ""}`; { const pn = x => E.full ? E.full(x) : E.ascii(x); $("sumTxt").innerHTML = `Range ${pn(lo)} to ${pn(hi)} · ${cfg.mode === "inf" ? "Infinite" : "Climb"} · ${cfg.music === false ? "No music" : cfg.mstyle === "chill" ? "Chill music" : "Battle music"}`; } $("rangeInfo").textContent = `${E.ascii(lo)} to ${E.ascii(hi)}, ${nN} notes${tl ? ", written pitch" : ""}`;
   $("rStaff").innerHTML = rangeStaff(lo, hi); $("rStaff").setAttribute("aria-label", `Range: ${E.ascii(lo)} to ${E.ascii(hi)}${tl ? ", written pitch" : ""}`); $("range").title = tl ? `${inst.name.replace(/ \(.*/, "")} ${tl}: you read the written note` : "";
   /* WHAT TO PLAY: speed ladder (10) or keys (6); the level decides the difficulty */
   cards($("trkChips"), [["speed", "SPEED LADDER", "Faster each level"], ["keys", "KEYS", "2 keys a level"], ["mix", "KEY MIX", "Up to 5 ♯ or ♭"]], cfg.track, v => { cfg.lvBy = Object.assign({}, cfg.lvBy, {[cfg.track]: cfg.lv}); cfg.track = v; cfg.lv = cfg.lvBy[v] || 1; save(); drawSetup(); });
@@ -709,7 +718,7 @@ function drawLook(){ const box = $("lookChips"); box.innerHTML = ""; const th = 
 $("assignBtn").onclick = () => { const i = E.instById(cfg.inst); document.querySelector("#linkBox b").textContent = `ASSIGN: ${i.name} · notes ${rngTxt()} · ${({speed: "Speed Ladder", keys: "Keys", mix: "Key Mix"})[cfg.track]} level ${cfg.lv}. Students open the link and press START.`; $("linkTxt").value = assignURL(); if (!LIVE_HOST) document.querySelector("#linkBox b").textContent += ` (PREVIEW: this link starts working once ${GAME_NAME} is on bandcade.com)`; $("linkBox").hidden = false; $("linkTxt").select(); };
 $("linkClose").onclick = () => $("linkBox").hidden = true;
 $("moreDone").onclick = () => { $("moreOpts").hidden = true; $("start").focus({preventScroll: true}); };
-$("moreBtn").onclick = $("moreBtn2").onclick = () => { SFX.tick(); $("moreOpts").hidden = false; };
+$("pvw").onclick = $("sumBtn").onclick = $("moreBtn").onclick = $("moreBtn2").onclick = () => { SFX.tick(); $("moreOpts").hidden = false; };
 $("moreOpts").addEventListener("pointerdown", e => { if (e.target === $("moreOpts")) $("moreOpts").hidden = true; });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("moreOpts").hidden){ $("moreOpts").hidden = true; } });
 $("linkCopy").onclick = async () => { try { await navigator.clipboard.writeText($("linkTxt").value); $("linkCopy").textContent = "COPIED"; } catch(_){ $("linkTxt").select(); document.execCommand && document.execCommand("copy"); $("linkCopy").textContent = "COPIED"; } setTimeout(() => $("linkCopy").textContent = "COPY LINK", 1500); };
@@ -767,14 +776,14 @@ function drawNote(n){ const g = el("g", {class: "nt", "data-name": E.ascii(n.p),
 
 /* ---------- GAME STATE ---------- */
 const G = {}, KCFG = {kseq: null}, KCF = () => Object.assign({}, cfg, KCFG);   /* the shuffled key order is never saved with the settings */
-function newGame(){ Object.assign(G, {track: cfg.track, ot: false, otT: 0, inf: cfg.mode === "inf", won: false, lv: cfg.lv, score: 0, lives: 3, streak: 0, bestStreak: 0, right: 0, wrong: 0, stolen: 0, lvRight: 0, seg: 0, segCount: 0, notes: [], misses: {}, times: [], mod: null, freeze: 0, running: false, paused: false, pendingKey: false, keyHold: 0, stealing: 0, last: null, spawnWait: .3, reached: cfg.lv});
+function newGame(){ BCEARN.reset(() => G.running && !G.paused); Object.assign(G, {track: cfg.track, ot: false, otT: 0, inf: cfg.mode === "inf", won: false, lv: cfg.lv, score: 0, lives: 3, streak: 0, bestStreak: 0, right: 0, wrong: 0, stolen: 0, lvRight: 0, seg: 0, segCount: 0, notes: [], misses: {}, times: [], mod: null, freeze: 0, running: false, paused: false, pendingKey: false, keyHold: 0, stealing: 0, last: null, spawnWait: .3, reached: cfg.lv});
   startLevel(G.lv, true); try { USE2.add("game_start", G.lv | 0); } catch(_){} }
 function startLevel(n, first){ G.lv = n; const L = E.lvObj(G.track, n), len = E.TRACKS[G.track].length; GSTAGE = G.inf ? Math.min(7, stageOf(n) + Math.floor((G.right || 0) / 10)) : stageOf(n);
   G.lvRight = 0; G.seg = 0; G.segCount = 0; G.T = G.ot ? G.otT : L.T; KCFG.kseq = L.mix ? {n: L.n, a: E.mixSeq(L)} : null; G.pool = E.pool(KCF(), n, 0, G.track);
   G.notes.forEach(x => x.el && x.el.remove()); G.notes = []; G.mod = null; G.keyHold = 0; clearTimeout(G.kbT); $("kb").hidden = true;
   show("game"); buildScene(G.pool.key); drawKeys(); hud();
   const keys = isK(G.track), head = G.ot ? "OVERTIME" : keys ? L.name : `${fmtT(L.T)} SECONDS`;
-  overlay(`<small>${G.inf ? "INFINITE &nbsp;· &nbsp;" : ""}${TN[G.track]} &nbsp;· &nbsp;LEVEL ${n} OF ${len}</small><h2>${accHTML(head)}</h2>${G.inf ? "<p><b>3 lives. How many notes can you name? Every 10, it gets faster.</b></p>" : ""}<p>${G.ot ? "Ladder cleared. Every 10 notes: 5% faster. How long can you last?" : keys ? accHTML(L.sub) : "per note. Plain notes: tap the letter."}${G.pool.key ? `<br>Key: <b>${accHTML(E.keyName(G.pool.key))}</b>` : ""}${keys ? `<br>Tap the full name: ${accHTML("F♯")}, not F.` : ""}</p><div class="ready" id="rd">3</div><small>Name the note before it reaches the GOLD line</small>`);
+  overlay(`<small>${G.inf ? "INFINITE &nbsp;· &nbsp;" : ""}${TN[G.track]} &nbsp;· &nbsp;LEVEL ${n} OF ${len}</small><h2>${accHTML(head)}</h2><p>${G.ot ? "Ladder cleared. Every 10 notes: 5% faster. How long can you last?" : keys ? accHTML(L.sub) : "per note. Plain notes: tap the letter."}${G.pool.key ? `<br>Key: <b>${accHTML(E.keyName(G.pool.key))}</b>` : ""}${keys ? `<br>Tap the full name: ${accHTML("F♯")}, not F.` : ""}</p>${G.inf ? "<p><b>3 lives. How many notes can you name? Every 10, it gets faster.</b></p>" : ""}<div class="ready" id="rd">3</div><small>Name the note before it reaches the GOLD line</small>`);
   let c = 3; SFX.start(); const iv = setInterval(() => { c--; if (c > 0){ $("rd").textContent = c; SFX.tick(); } else { clearInterval(iv); $("ov").hidden = true; G.trans = false; G.running = true; G.lastT = performance.now(); requestAnimationFrame(frame); } }, first ? 650 : 550); }
 function show(id){ ["setup", "game", "results"].forEach(s => $(s).hidden = s !== id); }
 function overlay(html){ $("ovBox").innerHTML = html; $("ov").hidden = false; }
@@ -928,6 +937,27 @@ function enterOT(){ G.running = false; G.trans = true; G.ot = true; G.otT = Math
   overlay(`<small>LADDER CLEAR!</small><h2>+${bonus}</h2><p>${G.lives === 3 ? "Lives full" : "+1 life"} · next: <b>OVERTIME</b><br>${fmtT(G.otT)} seconds per note, faster every 10 notes</p>`);
   G.lcT = setTimeout(() => { G.reached = Math.max(G.reached, G.lv); startLevel(G.lv); }, 2100); }
 function bossBeaten(){ G.running = false; G.trans = false; G.won = true; G.score += 5000; SFX.win(); hud(); setTimeout(gameOver, 300); }
+/* BEATS for this game (Tyler 10 Dec). Same player save and same rules as Practice: 10 BEATS a minute of real playing, x1.5 when you play well, x0.5 when you don't,
+   +25 new best (once a day per game), +50 for each new star, +100 once a day for playing all five games (30 s or more of each). Saved on this device only. */
+const BCEARN = (() => { const KEY = "bandcade-player-v1", GKEY = "bandcade-guest-v1", SKEY = "bandcade-player-open", ALL = ["speed", "sd", "hear", "key", "count"];
+  let sec = 0, act = 0, isOn = () => false; const touch = () => { act = Date.now(); }; ["pointerdown", "keydown"].forEach(e => addEventListener(e, touch, true));
+  setInterval(() => { try { if (!document.hidden && isOn() && Date.now() - act < 20000) sec++; } catch(_){} }, 1000);
+  const day = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }, rd = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(_){ return null; } };
+  const O = (o, k) => o[k] && typeof o[k] === "object" ? o[k] : (o[k] = {});
+  function give(o){ const secs = Math.min(3600, sec); sec = 0; if (secs < 5) return null;
+    try { const S = rd(KEY), ps = S && Array.isArray(S.profiles) ? S.profiles.filter(p => p && p.name) : []; let nm = null; try { nm = sessionStorage.getItem(SKEY); } catch(_){}
+      let pr = ps.find(p => p.name === nm) || (ps.length === 1 && ps[0].own ? ps[0] : null); if (pr && typeof pr.beats !== "number") return null;   /* a very old save: Practice updates it first */
+      let T = pr; if (!T){ T = rd(GKEY); if (!T || typeof T !== "object") T = {}; T.beats = +T.beats || 0; O(T, "stars"); }
+      const td = day(), pb = O(T, "pb"), pbd = O(T, "pbd"), gs = O(T, "gst"), rows = []; let m = o.acc < .5 ? .5 : o.acc < .8 ? 1 : 1.5; const sk = o.game + "|" + o.lv; if ((gs[sk] || 0) >= 3) m *= .5;
+      let n = Math.round(10 * secs / 60 * m); const add = (t, b) => { n += b; rows.push([t, b]); };
+      const bk = o.game + "|" + (o.setup || o.lv); if (o.score > 0 && o.score > (pb[bk] || 0)){ pb[bk] = o.score; if (pbd[o.game] !== td){ pbd[o.game] = td; add("New best", 25); } }
+      if (o.stars > (gs[sk] || 0)){ const k = o.stars - (gs[sk] || 0); gs[sk] = o.stars; add(k > 1 ? k + " new stars" : "New star", 50 * k); }
+      let D = T.gday; if (!D || D.d !== td) D = T.gday = {d: td, g: {}}; D.g[o.game] = (D.g[o.game] || 0) + secs; if (!D.paid && ALL.every(g => D.g[g] >= 30)){ D.paid = 1; add("All 5 games today", 100); }
+      T.beats += n; if (pr){ pr.pts = (pr.pts || 0) + Math.round(n / 5); pr.sessions = (pr.sessions || 0) + 1; localStorage.setItem(KEY, JSON.stringify(S)); } else localStorage.setItem(GKEY, JSON.stringify(T));
+      return {n, rows, left: D.paid ? 0 : ALL.filter(g => !(D.g[g] >= 30)).length, bal: pr ? Math.max(0, pr.beats - (pr.spent || 0)) : T.beats, player: !!pr}; } catch(_){ return null; } }
+  function paint(el, r){ if (!el) return; el.hidden = !r; if (!r) return; const f = n => n.toLocaleString("en-US");
+    el.innerHTML = `<b>+${f(r.n)} BEATS</b>` + (r.rows.length ? `<span>${r.rows.map(([t, b]) => `${t} +${b}`).join(" · ")}</span>` : "") + `<small>${r.player ? `${f(r.bal)} to spend in the Locker` : `${f(r.bal)} waiting. Make your player in Practice to keep them.`}</small>`; }
+  return {reset(f){ isOn = f; sec = 0; touch(); }, give, paint}; })();
 function gameOver(){ if (!$("results").hidden) return; try { USE2.add("game_finish", G.lv | 0); } catch(_){} G.running = false; G.trans = false; clearTimeout(G.lcT); clearTimeout(G.overT); $("ov").hidden = true; G.paused = false; if (!G.won) SFX.over();
   const best = store.get("best51", {}); const k = bestKey(); const isBest = G.score > (best[k] || 0); if (isBest){ best[k] = G.score; store.set("best51", best); }
   const tot = G.right + G.wrong + G.stolen; const acc = tot ? Math.round(G.right / tot * 100) : 0; const avg = G.times.length ? (G.times.reduce((a, b) => a + b, 0) / G.times.length).toFixed(1) : "–";
@@ -937,6 +967,7 @@ function gameOver(){ if (!$("results").hidden) return; try { USE2.add("game_fini
   $("rStats").innerHTML = [[G.right, "NOTES NAMED"], [acc + "%", "ACCURACY"], [G.bestStreak, "BEST STREAK"], [avg + "s", "AVG ANSWER"], [isK(G.track) ? G.lv + " OF " + E.TRACKS[G.track].length : "LV " + G.lv, isK(G.track) ? E.lvObj(G.track, G.lv).name : fmtT(G.T) + "S PER NOTE"], [G.times.filter(t => t < 1).length, "UNDER 1 SECOND"]].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
   const m = Object.entries(G.misses).sort((a, b) => b[1] - a[1]).slice(0, 4); const pretty = s => E.full(E.P(s));
   $("rStole").innerHTML = m.length ? `Glitch stole: ${m.map(([n, c]) => `<b>${pretty(n)}</b>${c > 1 ? " ×" + c : ""}`).join(", ")}. Practice these!` : "Glitch didn't steal a single note!";
+  BCEARN.paint($("rEarn"), BOARD ? null : BCEARN.give({game: "sd", lv: G.lv, setup: k, score: G.score, stars: 0, acc: tot ? G.right / tot : 0}));   /* not on the class board */
   show("results"); }
 
 /* ---------- WIRING ---------- */
@@ -972,7 +1003,12 @@ var PVW = (() => { let st = null, raf = 0, last = 0; const box = $("pvw"), sv = 
     sv.setAttribute("viewBox", `0 ${((H - Hv) / 2).toFixed(1)} ${W.toFixed(1)} ${Hv.toFixed(1)}`); const ink = TH().ink, x0 = 30; let cw = 0;
     list.forEach(s => { for (let q = 0; q <= 8; q += 2) el("rect", {x: x0, y: ys[s] - q * S / 2 - LINE_TH / 2, width: W - x0 - 4, height: LINE_TH, fill: ink, opacity: .9}, sv); const c = E.CLEFS[s]; glyph(c.glyph, x0 + 3, ys[s] - (c.glyphLine - c.bottom) * S / 2, sv, "clef").setAttribute("fill", ink); cw = Math.max(cw, gw(c.glyph)); });
     const g = el("g", {transform: `translate(4,${Math.max(4, ys[list[0]] - 30).toFixed(1)})`}, sv); glitchSprite(g, 1.5, true);
-    const L = E.lvObj(cfg.track, cfg.lv); st = {W, y: ys, list, ksX: x0 + 3 + cw + 3, ks: el("g", {}, sv), n: 0, seg: 0, seq: L.mix ? {n: L.n, a: E.mixSeq(L)} : null, key: null};
+    const rz = 46; { const xr = W - rz + 8, yy = [lo, hi].map(p => { const s = E.staffOf(p, cfg.clef); return [s, E.posOf(p, s)]; }); let lyp = null;
+      el("rect", {x: W - rz, y: ys[list[0]] - 4 * S - 4, width: rz - 4, height: ys[list[list.length - 1]] - ys[list[0]] + 4 * S + 8, rx: 3, fill: "#5FC6D6", opacity: .1}, sv);
+      [lo, hi].forEach((p, i) => { const [s, q] = yy[i], yc = ys[s] - q * S / 2, near = i && lyp !== null && Math.abs(lyp - yc) < 7, x = xr + (near ? HEAD_W + 2 : 0);
+        E.ledgers(q).forEach(lq => el("rect", {x: x - LEDGER_EXT, y: ys[s] - lq * S / 2 - LEDGER_TH / 2, width: HEAD_W + 2 * LEDGER_EXT, height: LEDGER_TH, fill: ink}, sv));
+        glyph("whole", x, yc, sv, "rg").setAttribute("fill", "#5FC6D6"); if (!near){ const t = el("text", {x: (xr + HEAD_W + 5).toFixed(1), y: (yc + 2.4).toFixed(1), fill: "#5FC6D6", "font-family": "Fred,Fredoka,sans-serif", "font-weight": 700, "font-size": 7.5, stroke: cfg.theme === "paper" ? "#FBF5E6" : "#121B2E", "stroke-width": 2.4, "paint-order": "stroke"}, sv); t.textContent = E.full(p); } lyp = yc; }); }
+    const L = E.lvObj(cfg.track, cfg.lv); st = {W: W - rz + 2, y: ys, list, ksX: x0 + 3 + cw + 3, ks: el("g", {}, sv), n: 0, seg: 0, seq: L.mix ? {n: L.n, a: E.mixSeq(L)} : null, key: null};
     const yt = ys[list[0]] - 4 * S, yb = ys[list[list.length - 1]]; st.gl = el("rect", {y: yt, width: 2, height: yb - yt, fill: TH().gate}, sv); st.ng = el("g", {class: "pn"}, sv); setKey(E.pool(Object.assign({}, cfg, {kseq: st.seq}), cfg.lv, 0, cfg.track).key); next();
     if (REDUCED()) st.x = st.gate + (st.W - st.gate) * .55; st.ng.setAttribute("transform", `translate(${st.x.toFixed(2)},0)`); last = 0; cancelAnimationFrame(raf); if (!REDUCED()) raf = requestAnimationFrame(loop); }
   function loop(t){ if ($("setup").hidden){ raf = 0; return; } if (shown() && last){ const dt = Math.min(.05, (t - last) / 1000); st.x -= (st.W - 6 - HEAD_W - st.gate) / st.T * dt; if (st.x - st.aw <= st.gate + 1) next(); st.ng.setAttribute("transform", `translate(${st.x.toFixed(2)},0)`); } last = t; raf = requestAnimationFrame(loop); }
