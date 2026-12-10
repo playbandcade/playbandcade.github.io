@@ -940,7 +940,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <p id="nickErr" class="nickerr" role="alert" hidden></p>
  <label>Class code (optional)<input type="text" id="cls" maxlength="8" autocomplete="off" placeholder="e.g. BAND7"></label>
  <div class="row"><button class="btn" id="setGo">PRESS START</button><span id="setOut" class="note"></span></div>
- <p class="note">Your streak, progress and bests are saved on <b>this phone</b> (this browser). Come back on the same phone to keep them. No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard. We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
+ <p class="note">Your streak, progress and bests are saved on <b>this device</b> (this browser). Come back on the same device to keep them. No class code: your scores stay on this device. With a class code: only your nickname and scores go to your class leaderboard. We count anonymous usage (which games and levels are played) to improve Bandcade. No names, no accounts, nothing personal. <a class="privlink" data-privacy href="../privacy/" target="_blank" rel="noopener">ⓘ Privacy</a></p>
 </section>
 
 <section id="scrMenu" hidden style="display:grid;gap:12px">
@@ -1005,14 +1005,14 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <div class="syncend" id="syncEnd" hidden><button class="btn" id="syncPlay">LET'S PLAY</button><button class="btn alt" id="syncAgain">TRY AGAIN</button></div>
  <div class="row"><button class="btn" id="syncGo" hidden>Start</button><button class="btn alt" id="syncBack">Done</button></div>
  <details class="vislab" id="visBox"><summary class="visbtn"><span>ADJUST THE LIGHTS</span><small>Lights flash before or after the click?</small></summary>
-  <p class="note">Tap sync fixes your taps. If the lights (the glowing notes and count boxes) still flash before or after the click, move them here. Saved on this phone.</p>
+  <p class="note">Tap sync fixes your taps. If the lights (the glowing notes and count boxes) still flash before or after the click, move them here. Saved on this device.</p>
   <div class="row visrow"><button type="button" class="btn alt sm" id="visM">Earlier</button><b id="visV">0 ms</b><button type="button" class="btn alt sm" id="visP">Later</button><button type="button" class="btn alt sm" id="visT">Test the lights</button></div></details>
 </section>
 <section id="scrOnb" class="panel onb" hidden>
  <h1 class="big1">HOW TO PLAY</h1>
  <ol class="onbl">
   <li><b>👆 Tap the big pad on every NOTE</b><span>Not on the rests. Long notes (half notes and longer): keep your finger <b>down</b> for the whole note.</span></li>
-  <li><b>🎯 Do Tap sync once</b><span>10 seconds. Phones add a tiny delay; this stops it costing you points.</span></li>
+  <li><b>🎯 Do Tap sync once</b><span>10 seconds. Phones and laptops add a tiny delay; this stops it costing you points.</span></li>
   <li><b>🏆 Pick a game</b><span>Clean runs speed up. After every run the music shows each note: ✓ perfect · ◀ early · late ▶ · HOLD! · ✗ missed.</span></li>
  </ol>
  <p class="note">🔊 Volume up. iPhone: flip the silent switch off.</p>
@@ -1026,7 +1026,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
 <section id="scrMic" class="panel" hidden>
  <h2 class="big1" style="font-size:36px">🎺 MIC MODE <sup class="beta">BETA</sup></h2>
  <p>Speed Run listens to you <b>play the line on your instrument</b> instead of tapping. It hears when each note starts and how long you hold it.</p>
- <ul class="micl"><li>🔒 Your sound is analyzed <b>on this phone only</b>. Nothing is recorded or uploaded.</li><li>🤫 Works best in a quiet room, phone 1–2 m away. Winds, brass and percussion.</li><li>🧪 It's a beta: if it mishears you, tell your director or bandcade@gmail.com. Mic scores stay on this phone.</li></ul>
+ <ul class="micl"><li>🔒 Your sound is analyzed <b>on this device only</b>. Nothing is recorded or uploaded.</li><li>🤫 Works best in a quiet room, phone 1–2 m away. Winds, brass and percussion.</li><li>🧪 It's a beta: if it mishears you, tell your director or bandcade@gmail.com. Mic scores stay on this device.</li></ul>
  <p id="micOut" class="note" aria-live="polite"></p>
  <div class="row"><button class="btn" id="micOn">Turn on + mic check</button><button class="btn alt" id="micBack">Back</button></div>
 </section>
@@ -2718,8 +2718,8 @@ function menu(){
   if ($("contTile")) $("contTile").onclick = () => { if (tapOk()) lvScreen(P.lastG); };
   /* v3.41: progress strip + options (auto next, mic beta, how to play) */
   if ($("progRow")) $("progRow").remove(); if ($("optRow")) $("optRow").remove();
-  $("tiles").insertAdjacentHTML("beforebegin", `<div id="progRow">${progStrip()}<p class="note psaved">Saved on <b>this phone</b> (this browser), not online. Come back on the same phone to keep your streak. Keep the same nickname so your class scores stay together.</p></div>`); $("toProg").onclick = progScreen;
-  $("menuTop").insertAdjacentHTML("beforeend", `<div class="row diff" id="optRow"><span>Options</span><button type="button" id="autoTog" aria-pressed="${P.auto !== false}">${P.auto !== false ? "Auto next: ON" : "Auto next: off"}</button><button type="button" id="micTog" aria-pressed="${!!P.mic}">${P.mic ? "🎺 Mic mode: ON" : "🎺 Mic mode"} <sup>BETA</sup></button><button type="button" id="howTog">How to play</button><small>${P.mic ? "Speed Run listens to your instrument. Your sound stays on this phone: nothing is recorded or uploaded." : "Auto next moves on after a clean run. Mic mode (beta): play Speed Run on your instrument."}</small></div>`);
+  $("tiles").insertAdjacentHTML("beforebegin", `<div id="progRow">${progStrip()}<p class="note psaved">Saved on <b>this device</b> (this browser), not online. Come back on the same device to keep your streak. Keep the same nickname so your class scores stay together.</p></div>`); $("toProg").onclick = progScreen;
+  $("menuTop").insertAdjacentHTML("beforeend", `<div class="row diff" id="optRow"><span>Options</span><button type="button" id="autoTog" aria-pressed="${P.auto !== false}">${P.auto !== false ? "Auto next: ON" : "Auto next: off"}</button><button type="button" id="micTog" aria-pressed="${!!P.mic}">${P.mic ? "🎺 Mic mode: ON" : "🎺 Mic mode"} <sup>BETA</sup></button><button type="button" id="howTog">How to play</button><small>${P.mic ? "Speed Run listens to your instrument. Your sound stays on this device: nothing is recorded or uploaded." : "Auto next moves on after a clean run. Mic mode (beta): play Speed Run on your instrument."}</small></div>`);
   $("autoTog").onclick = () => { P.auto = P.auto === false; psave(); menu(); };
   $("micTog").onclick = () => { if (P.mic){ P.mic = false; micStop(); psave(); menu(); } else micIntro(); };
   $("howTog").onclick = () => onboard(true);
@@ -2761,7 +2761,7 @@ function endGame(extra){ if (G && G.outL){ extra = `OUT OF LIVES${extra ? " · "
   const code = S.code;
   $("endCode").textContent = code; $("codeBox").hidden = score <= 0;
   $("endCls").textContent = P.cls ? "Sending to your class board…" : "Add a class code (Change name / class) to join your class leaderboard.";
-  if (G.mic){ $("endCls").textContent = "🎺 Mic mode (beta) scores stay on this phone while it's in beta."; }
+  if (G.mic){ $("endCls").textContent = "🎺 Mic mode (beta) scores stay on this device while it's in beta."; }
   else if (S.send) S.send.then(() => { $("endCls").textContent = `✓ On the CLASS ${P.cls} leaderboard. (Backup code for your teacher: ${code})`; $("codeBox").hidden = true; })
     .catch(() => { $("endCls").textContent = `Couldn't reach the class board. Give your teacher your nickname (${P.nick}) and this code for CLASS ${P.cls}.`; });
   const nx = nextSub(cfg.lv), eb = $("endLv"); if (eb){ const up = (G.goodMax || 0) >= 5 && nx !== cfg.lv && game !== "daily" && game !== "marathon"; eb.hidden = game === "daily"; eb.textContent = up ? `⬆ Try ${SUBS[nx].id} ${SUBS[nx].stage}` : `Level ${SUBS[cfg.lv].id} ▾`; eb.classList.toggle("alt", !up); eb.onclick = () => up ? (setLevel(nx), startGame(game)) : lvSheet("end"); }
@@ -2935,7 +2935,7 @@ function nickErr(m){ const e = $("nickErr"); e.textContent = m; e.hidden = !m; i
 $("cls").addEventListener("keydown", e => { if (e.key === "Enter") $("setGo").click(); });
 $("chg").onclick = () => { $("nick").value = P.nick; $("cls").value = P.cls; nickPickDraw(P.nick); show("scrSetup"); }
 /* ===== CLASS-BOARD NAME PICKER (run A 2 Dec, the director's card: generated names, never typed). Adjective + instrument + 2 digits, ONE word, ≤14 chars,
-   from the World board word lists (already school-checked). A nickname already saved on this phone stays an option (kids already on a board keep it).
+   from the World board word lists (already school-checked). A nickname already saved on this device stays an option (kids already on a board keep it).
    Server rule unchanged (one word, no spaces); cleanNick() still checks every pick. ===== */
 const NICK_THINGS = ["Podium","Baton","Guiro","Cowbell","Woodblock","Cymbal","Gong","Bongo","Conga","Claves","Maracas","Shaker","Mallet","Drumstick","Metronome","Tuner","Reed","Mute","Valve","Slide","Chimes","Kettle"];   /* band-room objects + percussion (1 Dec) */
 const NICK_BADNUM = [13, 67, 69, 88];   /* never meme/inappropriate numbers (1 Dec); 2 digits only, so 420/666/911/1488 can't occur */
@@ -3155,7 +3155,7 @@ function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P
     <h3>LAST 4 WEEKS</h3><div class="pcal">${cal.join("")}</div>
     <h3>LEVELS CLEARED <small>(✓ = one clean Speed Run, Marathon or Daily line, 80%+ in time)</small></h3><table class="plv"><tr><th></th><th>Learn</th><th>Inter.</th><th>Hard</th><th>Expert</th><th></th></tr>${lv}</table>
     <h3>PERSONAL BESTS</h3>${pbs.length ? `<ol class="ppb">${pbs.map(r => `<li><span>${GAMES[r.g].n} · ${esc(SUBS[r.l] ? SUBS[r.l].id : "")}</span><b>${r.s}</b></li>`).join("")}</ol>` : `<p class="note">Play a game: your bests show up here.</p>`}
-    <p class="note">Saved on <b>this phone</b> (this browser) only, not online, so come back on the same phone to keep your streak. It doesn't depend on your nickname, but keep the same nickname so your class leaderboard scores stay together. Clearing the browser's data resets it.</p>`; }
+    <p class="note">Saved on <b>this device</b> (this browser) only, not online, so come back on the same device to keep your streak. It doesn't depend on your nickname, but keep the same nickname so your class leaderboard scores stay together. Clearing the browser's data resets it.</p>`; }
 /* ---------- DAILY: one line for everyone, tempo-fair score, first-try bonus (claude/DAILY_SCORING_30NOV.md) ---------- */
 function dailyState(){ const d = dayKey(); if (!P.daily || P.daily.day !== d) P.daily = {day: d, tries: 0}; return P.daily; }
 function dailyBase(){ return SUBS[dailyLv()].bpm; }
@@ -3172,7 +3172,7 @@ function onboard(again){ stopAll(); show("scrOnb"); P.onb = 1; psave();
 /* ---------- TAP SYNC, easier: tap the big pad, the clicks start with your first tap; every tap shows as a dot ---------- */
 const SY = {on:false, taps:[], t0:0, beat:.6, n:16, after:null};
 function syncScreen(after){ stopAll(); SY.after = after || null; SY.on = false; show("scrSync"); $("syncDots").innerHTML = ""; $("syncPad").classList.remove("live");
-  $("syncMsg").innerHTML = P.sync ? `Now: <b>${Math.abs(P.sync)} ms ${P.sync >= 0 ? "later" : "earlier"}</b> is fixed for this phone. Run it again any time.` : `Phones add a tiny delay. Fix it once (10 seconds):`;
+  $("syncMsg").innerHTML = P.sync ? `Now: <b>${Math.abs(P.sync)} ms ${P.sync >= 0 ? "later" : "earlier"}</b> is fixed for this device. Run it again any time.` : `Phones and laptops add a tiny delay. Fix it once (10 seconds):`;
   $("syncHow").innerHTML = `1. Volume up &nbsp; 2. Tap the big pad: the clicks start &nbsp; 3. Tap on <b>every</b> click`;
   $("syncPad").textContent = "TAP HERE TO START"; $("syncGo").hidden = true; $("syncBack").textContent = after ? "Skip ▶" : "Done"; $("syncBack").hidden = false; if ($("syncEnd")) $("syncEnd").hidden = true; runBWire(); visDraw(); }
 function syncRun(){ const c = ac(); if ($("syncEnd")) $("syncEnd").hidden = true; if ($("syncBack")) $("syncBack").hidden = false; SY.on = true; SY.taps = []; SY.beat = 60 / 100; SY.t0 = c.currentTime + .4; $("syncDots").innerHTML = ""; $("syncGo").hidden = true;
@@ -3186,7 +3186,7 @@ function syncDone(){ SY.on = false; $("syncPad").classList.remove("live"); const
   $("syncPad").textContent = "TAP HERE TO TRY AGAIN";
   if (offs.length < 6){ $("syncMsg").textContent = "Not enough taps on the clicks. Try again: tap on every click."; syncEnd(false); return; }
   const med = offs[Math.floor(offs.length / 2)], spread = offs[Math.floor(offs.length * .8)] - offs[Math.floor(offs.length * .2)]; P.sync = Math.round(med * 1000); P.synced = 1; psave(); jingle("point");
-  $("syncMsg").innerHTML = `✓ Done. Your taps land <b>${Math.abs(P.sync)} ms ${P.sync >= 0 ? "late" : "early"}</b> on this phone, so the games now move every tap by that much.${spread > .08 ? " Your taps were a bit uneven: run it once more for a better fix." : ""}`;
+  $("syncMsg").innerHTML = `✓ Done. Your taps land <b>${Math.abs(P.sync)} ms ${P.sync >= 0 ? "late" : "early"}</b> on this device, so the games now move every tap by that much.${spread > .08 ? " Your taps were a bit uneven: run it once more for a better fix." : ""}`;
   $("syncBack").textContent = SY.after ? "Let's play ▶" : "Done"; syncEnd(true); }
 (function(){ const sp = $("syncPad"); if (!sp) return; sp.onpointerdown = syncTap; document.addEventListener("keydown", e => { if (!$("scrSync").hidden && !["Escape","Tab","Shift","Enter"].includes(e.key)) syncTap(e); }); })();
 
@@ -3425,34 +3425,35 @@ function lvsNum(){ const st = LVS.st, raw = String($("lvsNum").value || "").trim
 function lvsPlay(){ const st = LVS.st; if (!st) return;
   if (st.g !== "daily"){ P.diff = st.df; setLevel(st.v); P.lastLv = Object.assign({}, P.lastLv || {}, {[st.g]: st.v}); }
   P.lastG = st.g; psave(); startGame(st.g); }
-/* CONTINUE card: last game + level on this phone (hidden on a first visit) */
+/* CONTINUE card: last game + level on this device (hidden on a first visit) */
 function contTile(){ return ""; /* OL3: old tile retired */ const g = P.lastG; if (!g || !GAMES[g]) return ""; const v = g === "daily" ? dailyLv() : lvDefault(g), S = SUBS[v];
   return `<button class="tile cont" id="contTile" data-cg="${g}"><b>${pixIcon(g)}CONTINUE</b><span>${esc(GAMES[g].n)} · LEVEL ${esc(S.id)} · ${esc(S.n)}${g === "daily" ? "" : " · " + esc(dS(diff()))}</span><i>OPENS THE LEVEL SCREEN</i></button>`; }
 /* ---------- "HAVE YOU SYNCED?" (2 Dec ~10pm): in the first 1-2 tap attempts of a session, 60%+ of the hits early (or late) by more than 60 ms
    on average = the phone's delay, not the player -> one prompt with SYNC NOW (straight to Tap sync, then back to the same game + level).
-   Also on a first attempt under 50% when this phone has never synced. Once per session; "Don't ask again" is kept on this phone. ---------- */
+   Also on a first attempt under 50% when this device has never synced. Once per session; "Don't ask again" is kept on this device. ---------- */
 function syncAskCheck(res, hits, total){ if (G.mic || SESS.asked || P.noSyncAsk) return; SESS.tries++; if (SESS.tries > 2) return;
   const d = (res || []).filter(r => r.st === "good" || r.st === "ok" || r.st === "short").map(r => r.d); let why = null;
   if (d.length >= 4){ const mean = d.reduce((a, b) => a + b, 0) / d.length, late = d.filter(x => x > .035).length / d.length, early = d.filter(x => x < -.035).length / d.length;
     if (late >= .5 && mean > .04) why = {dir: "late", ms: Math.round(mean * 1000)}; else if (early >= .5 && mean < -.04) why = {dir: "early", ms: Math.round(-mean * 1000)}; }
   if (!why && SESS.tries === 1 && total > 0 && !P.sync && !P.synced) why = {dir: null, tough: hits / total < .5};
   if (why){ SESS.asked = true; SESS.why = why; setTimeout(() => syncAsk(why), 0); } }
-function syncAsk(why){ { const wt = 1450 - (Date.now() - (window.__lifeT || 0)); if (wt > 0 && !why._lw){ why._lw = 1; setTimeout(() => syncAsk(why), wt); return; } }  /* d59g: wait for the -1 LIFE flash */ cancelAuto(); let d = $("syncAsk"); if (!d){ d = document.createElement("div"); d.id = "syncAsk"; d.className = "lvsheet"; document.body.appendChild(d); }
+function syncAsk(why){ if (!$("scrGame").classList.contains("judged") || $("scrGame").hidden || ($("lvSheet") && !$("lvSheet").hidden)){ SESS.asked = false; return; }   /* d9p: the player has already moved on */ { const wt = 1450 - (Date.now() - (window.__lifeT || 0)); if (wt > 0 && !why._lw){ why._lw = 1; setTimeout(() => syncAsk(why), wt); return; } }  /* d59g: wait for the -1 LIFE flash */ cancelAuto(); let d = $("syncAsk"); if (!d){ d = document.createElement("div"); d.id = "syncAsk"; d.className = "lvsheet"; document.body.appendChild(d); }
   const g = game, lv = cfg.lv, S = SUBS[lv];
   d.innerHTML = `<div class="lvbox sabox" role="dialog" aria-modal="true" aria-labelledby="saT">
     <b id="saT">HAVE YOU SYNCED?</b>
-    <p class="sabig">${why.dir ? `Your taps are all about <b>${why.ms} ms ${why.dir}</b>.` : (why.tough ? `That one was tough, and this phone has never been synced.` : `This phone has never been synced. It takes 10 seconds and makes the judging fair.`)}</p>
-    <p class="note">Phones add a tiny delay${why.dir === "early" ? " (or your headphones do)" : ""}. Tap sync fixes it in 10 seconds, then you come straight back to ${esc(GAMES[g].n)} · LEVEL ${esc(S.id)}.</p>
+    <p class="sabig">${why.dir ? `Your taps are all about <b>${why.ms} ms ${why.dir}</b>.` : (why.tough ? `That one was tough, and this device has never been synced.` : `This device has never been synced. It takes 10 seconds and makes the judging fair.`)}</p>
+    <p class="note">Phones and laptops add a tiny delay${why.dir === "early" ? " (or your headphones do)" : ""}. Tap sync fixes it in 10 seconds, then you come straight back to ${esc(GAMES[g].n)} · LEVEL ${esc(S.id)}.</p>
     <button class="btn" id="saGo">SYNC NOW <span aria-hidden="true">▶</span></button>
     <div class="row lvbtns"><button class="btn alt sm" id="saNo">Not now</button><button class="btn alt sm" id="saNever">Don't ask again</button></div></div>`;
   d.hidden = false; G.armed = false; G.ready = false;
   $("saGo").onclick = () => { d.hidden = true; if (typeof USE !== "undefined" && USE.add) try { USE.add("sync_prompt", "go", lv); } catch(_){}
     syncScreen(() => { setLevel(lv); startGame.quiet = true; startGame(g); }); };
-  $("saNo").onclick = () => { d.hidden = true; G.ready = true; focusNx(); };
-  $("saNever").onclick = () => { P.noSyncAsk = 1; psave(); d.hidden = true; G.ready = true; focusNx(); };
+  const onward = () => { d.hidden = true; G.ready = false; const b = $("nx"); if (b && b.classList.contains("auto") && P.auto !== false) b.click(); else if (b) focusNx(); };   /* d9p */
+  $("saNo").onclick = onward;
+  $("saNever").onclick = () => { P.noSyncAsk = 1; psave(); onward(); };
   setTimeout(() => { if (!TOUCH) $("saGo").focus(); }, 30); }
 /* ---------- LIGHTS (visual) OFFSET (2 Dec: "beat lights out of time after audio sync"): Tap sync moves your TAPS; this moves the LIGHTS
-   (highlighted notes, count boxes, the sync pad blink) later or earlier, separately. Stored on this phone as P.vis (ms). ---------- */
+   (highlighted notes, count boxes, the sync pad blink) later or earlier, separately. Stored on this device as P.vis (ms). ---------- */
 function visApply(){ window.VIS_OFF = Math.max(-120, Math.min(250, +P.vis || 0)) / 1000; }
 function visDraw(){ const v = Math.round((+P.vis || 0)); $("visV").textContent = `${v > 0 ? "+" : ""}${v} ms`; $("visM").disabled = v <= -120; $("visP").disabled = v >= 250; }
 function visSet(dv){ P.vis = Math.max(-120, Math.min(250, Math.round((+P.vis || 0) + dv))); psave(); visApply(); visDraw(); }
@@ -3490,7 +3491,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9o", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
+  const VER = "d9p", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -4351,7 +4352,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   /* move an old player over once: keep every item they had, starting BEATS = old points x 5 */
   function BV(pr){ if (!pr) return 0; if (typeof pr.beats !== "number"){ const old = pr.pts || 0; pr.beats = old * 5; pr.owned = OLD_TRACK.filter(r => old >= r[0]).map(r => r[1] + "|" + r[2]); pr.stars = pr.stars || {}; pr.pb = pr.pb || {}; pr.pbd = pr.pbd || {}; try { save(); } catch(_){} } return pr.beats; }
   const fmtB = n => Math.round(n).toLocaleString("en-US");
-  /* guest play (before a player exists) is kept on this phone and handed to the first player made */
+  /* guest play (before a player exists) is kept on this device and handed to the first player made */
   const GKEY = "bandcade-guest-v1";
   function guest(){ let g = null; try { g = JSON.parse(localStorage.getItem(GKEY) || "null"); } catch(_){} if (!g || typeof g !== "object") g = {}; g.beats = g.beats || 0; g.stars = g.stars || {}; g.pb = g.pb || {}; g.pbd = g.pbd || {}; return g; }
   function gsave(g){ try { localStorage.setItem(GKEY, JSON.stringify(g)); } catch(_){} }
@@ -4417,7 +4418,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   /* d46: asked once, right after a correct PIN */
   function ownView(app){ const p = S.profiles[ctx.idx]; if (!p) return go("who");
     app.innerHTML = `<div class="bl-card bl-narrow bl-ctr"><div class="bl-tag">PIN OK</div><h1>Is this your own phone?</h1>
-      <p class="bl-dim">If it is, <b>${esc(p.name)}</b> opens with one tap next time, no PIN. If other people use this phone or computer, keep the PIN.</p>
+      <p class="bl-dim">If it is, <b>${esc(p.name)}</b> opens with one tap next time, no PIN. If other people use this device or computer, keep the PIN.</p>
       <div class="bl-col"><button class="bl-go bl-caps" id="blOwnY">YES, MY PHONE</button><button id="blOwnN">No, ask for my PIN</button></div>
       <p class="bl-dim bl-small">You can change this any time in your locker (ME).</p></div>`;
     $("blOwnY").onclick = () => { p.own = true; p.askedOwn = true; save(); go("locker", {tab: "look"}); toast("Done. Next time: one tap, no PIN."); };
@@ -4426,7 +4427,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   function whoView(app){
     app.innerHTML = `<div class="bl-card"><div class="bl-tag">WHO'S PLAYING?</div><h1>Pick your player</h1>
       <p class="bl-how"><b>First time?</b> Tap <b>+ NEW PLAYER</b>. <b>Coming back?</b> Tap your player and type your PIN. On your own phone, tick <b>This is my phone</b> once and it opens with one tap.</p>
-      <p class="bl-dim bl-small">Players live on this phone or computer only. Names are made for you, so nobody types a real name.</p>
+      <p class="bl-dim bl-small">Players live on this device or computer only. Names are made for you, so nobody types a real name.</p>
       <div class="bl-players" id="blPls"></div><p class="bl-dim bl-small" style="margin-top:12px"><button class="bl-link" id="blAbout">How players work (privacy)</button></p></div>`;
     const box = $("blPls");
     S.profiles.forEach((p, i) => { const b = document.createElement("button"); b.className = "bl-pl"; b.appendChild(cv(p.look, "bl-av"));
@@ -5851,11 +5852,11 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
 })();
 </script>
 <style id="d59ecss">/* d59e: LEVEL UP squares warm up as you go (cool -> warm, the 5th gold with a pop); difficulty name never splits */
-.b59goal .pp i.on:nth-child(1){background:#5AB8FF}
-.b59goal .pp i.on:nth-child(2){background:#5FD3C4}
-.b59goal .pp i.on:nth-child(3){background:#A9DC6A}
-.b59goal .pp i.on:nth-child(4){background:#F5A54A}
-.b59goal .pp i.on:nth-child(5){background:#FFC42E;box-shadow:0 0 6px 1px rgba(255,196,46,.75);animation:b59ePop .42s ease-out 1}
+.b59goal .pp i.on:nth-child(1){background:#FFD23F}
+.b59goal .pp i.on:nth-child(2){background:#FF9A2E}
+.b59goal .pp i.on:nth-child(3){background:#F2483B}
+.b59goal .pp i.on:nth-child(4){background:#E8359B}
+.b59goal .pp i.on:nth-child(5){background:#B45CFF;box-shadow:0 0 6px 1px rgba(180,92,255,.85);animation:b59ePop .42s ease-out 1}
 @keyframes b59ePop{0%{transform:scale(1)}45%{transform:scale(1.7)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.b59goal .pp i.on:nth-child(5){animation:none}}
 .lvchip .cd{white-space:nowrap}
@@ -7112,12 +7113,12 @@ setInterval(() => { try { const g = typeof game === "string" ? game : ""; if (do
   function odraw(){ let auto = true, mic = false, cls = "", nick = "", st = "";
     try { auto = P.auto !== false; mic = !!P.mic; cls = P.cls || ""; nick = P.nick || ""; } catch(_){}
     try { const p = $$("toProg"), m = p && p.textContent.replace(/\s+/g, " ").match(/(\d+)\s*days? in a row.*?(\d+)\s*days? practiced.*?(\d+\/\d+)/i); if (m) st = `${m[1]}-day streak · ${m[2]} days practiced · ${m[3]} levels`; } catch(_){}
-    box.innerHTML = lab("YOU") + `<div class="grp">${row("chg", "NAME + CLASS", (nick ? nick : "No class name yet") + (cls ? " · class " + H(cls) : ""))}${row("toSync", "TAP SYNC", "Line up the taps with your phone's sound.")}</div>`
+    box.innerHTML = lab("YOU") + `<div class="grp">${row("chg", "NAME + CLASS", (nick ? nick : "No class name yet") + (cls ? " · class " + H(cls) : ""))}${row("toSync", "TAP SYNC", "Line up the taps with your device's sound.")}</div>`
       + lab("GAME SETTINGS") + `<div class="grp">${row("autoTog", "AUTO NEXT", "Moves on after a clean run.", pill(auto))}${row("micTog", "MIC MODE<sup>BETA</sup>", "Play Speed Run on your instrument. Nothing is recorded or uploaded.", pill(mic))}${row("wAuto", "WORLD BOARD", "Your best scores go up under a made-up name.", pill(P.wauto === 1))}</div>`
       + lab("PROGRESS") + `<div class="grp">${row("toProg", "MY PROGRESS", H(st))}${row("toLb", "MY BESTS", "Your best score at every level.")}</div>`
       + lab("EXTRAS") + `<div class="grp">${row("x:scTile", "SCALE CLIMB", "Scales, one step at a time.")}${row("x:toBuzz", "BUZZER", "Join Bandcade Live on the projector.")}${row("toBoard", "TEACHER: SCORE CODES", "For the director's computer.")}</div>`
       + lab("HELP") + `<div class="grp">${row("howTog", "HOW TO PLAY", "")}</div>`
-      + `<p class="fine">Saved on this phone (this browser), not online.<br>Teachers and parents: <a href="mailto:bandcade@gmail.com">bandcade@gmail.com</a> · <a href="../privacy/" target="_blank" rel="noopener">Privacy</a></p>`; }
+      + `<p class="fine">Saved on this device (this browser), not online.<br>Teachers and parents: <a href="mailto:bandcade@gmail.com">bandcade@gmail.com</a> · <a href="../privacy/" target="_blank" rel="noopener">Privacy</a></p>`; }
   box.addEventListener("click", e => { const b = e.target.closest("[data-o3]"); if (!b) return; e.stopPropagation(); const id = b.dataset.o3;
     if (id === "wAuto"){ window.d9wSet && d9wSet(P.wauto === 1 ? 0 : 1); odraw(); return; }
     if (id === "autoTog" || (id === "micTog" && P.mic)){ const o = $$(id); if (o) o.click(); setTimeout(odraw, 50); return; }
@@ -7160,7 +7161,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
     w.querySelector("#d9close").onclick = () => { close(); try { menu(); } catch(_){} };
     w.querySelector("#d9share").onclick = async () => { const t = dailyShareText(), ok = w.querySelector("#d9ok");
       try { if (navigator.share && TOUCH){ await navigator.share({text: t}); return; } } catch(e){ if (e && e.name === "AbortError") return; }
-      try { await navigator.clipboard.writeText(t); ok.textContent = "Copied. Paste it in your class chat."; } catch(e){ ok.textContent = "Couldn't copy on this phone."; } };
+      try { await navigator.clipboard.writeText(t); ok.textContent = "Copied. Paste it in your class chat."; } catch(e){ ok.textContent = "Couldn't copy on this device."; } };
     return true; };
   /* d9b: the try is used at the first tap of the scored line (like a Wordle guess); leaving after that = 0 pts today */
   const TN = tapNow; tapNow = function(){ const r = TN.apply(this, arguments);
@@ -7217,7 +7218,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
 #l0 .l0pad.down{transform:translateY(5px);box-shadow:0 1px 0 #9c3f6d;background:#f08bbb}
 #l0 .l0pad .fill{position:absolute;left:0;bottom:0;height:100%;width:0;background:rgba(255,196,46,.65)}
 #l0 .l0pad span{position:relative}
-#l0 .l0ghost{position:absolute;left:50%;top:-6px;width:44px;margin-left:-22px;opacity:0;pointer-events:none;transition:transform .09s,opacity .15s}
+#l0 .l0ghost{position:absolute;left:50%;top:-26px;width:76px;margin-left:-27px;opacity:0;pointer-events:none;transition:transform .09s,opacity .15s}
 #l0 .l0ghost.show{opacity:.85}
 #l0 .l0ghost.press{transform:translateY(40px)}
 #l0 .l0ans{width:100%;max-width:400px;display:grid;gap:10px;margin-top:8px}
@@ -7239,7 +7240,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
 
   const FINGER = (() => { const rows = ["..XXX..", "..XWX..", "..XWX..", "..XWX..", ".XXWXX.", "XWWWWWX", "XWWWWWX", "XWWWWWX", ".XWWWX.", "..XXX.."].reverse(); let r = "";
     rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${ch === "X" ? "#10122A" : "#FFF6E4"}"/>`; }));
-    return `<svg class="l0ghost" viewBox="0 0 7 10" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`; })();
+    return `<svg class="l0ghost" viewBox="0 0 18 19" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="6" height="1" fill="#10122A"/><rect x="5" y="1" width="1" height="1" fill="#10122A"/><rect x="6" y="1" width="6" height="1" fill="#5BD0E6"/><rect x="12" y="1" width="1" height="1" fill="#10122A"/><rect x="5" y="2" width="1" height="1" fill="#10122A"/><rect x="6" y="2" width="6" height="1" fill="#5BD0E6"/><rect x="12" y="2" width="1" height="1" fill="#10122A"/><rect x="4" y="3" width="10" height="1" fill="#10122A"/><rect x="3" y="4" width="1" height="1" fill="#10122A"/><rect x="4" y="4" width="10" height="1" fill="#FFD9B0"/><rect x="14" y="4" width="1" height="1" fill="#10122A"/><rect x="2" y="5" width="1" height="1" fill="#10122A"/><rect x="3" y="5" width="12" height="1" fill="#FFD9B0"/><rect x="15" y="5" width="1" height="1" fill="#10122A"/><rect x="1" y="6" width="1" height="1" fill="#10122A"/><rect x="2" y="6" width="13" height="1" fill="#FFD9B0"/><rect x="15" y="6" width="1" height="1" fill="#10122A"/><rect x="1" y="7" width="1" height="1" fill="#10122A"/><rect x="2" y="7" width="2" height="1" fill="#FFD9B0"/><rect x="4" y="7" width="1" height="1" fill="#10122A"/><rect x="5" y="7" width="11" height="1" fill="#FFD9B0"/><rect x="16" y="7" width="1" height="1" fill="#10122A"/><rect x="1" y="8" width="1" height="1" fill="#10122A"/><rect x="2" y="8" width="2" height="1" fill="#FFD9B0"/><rect x="4" y="8" width="1" height="1" fill="#10122A"/><rect x="5" y="8" width="11" height="1" fill="#FFD9B0"/><rect x="16" y="8" width="1" height="1" fill="#10122A"/><rect x="1" y="9" width="1" height="1" fill="#10122A"/><rect x="2" y="9" width="2" height="1" fill="#FFD9B0"/><rect x="4" y="9" width="1" height="1" fill="#10122A"/><rect x="5" y="9" width="3" height="1" fill="#FFD9B0"/><rect x="8" y="9" width="1" height="1" fill="#10122A"/><rect x="9" y="9" width="2" height="1" fill="#FFD9B0"/><rect x="11" y="9" width="1" height="1" fill="#10122A"/><rect x="12" y="9" width="2" height="1" fill="#FFD9B0"/><rect x="14" y="9" width="1" height="1" fill="#10122A"/><rect x="15" y="9" width="1" height="1" fill="#FFD9B0"/><rect x="16" y="9" width="1" height="1" fill="#10122A"/><rect x="2" y="10" width="1" height="1" fill="#10122A"/><rect x="3" y="10" width="1" height="1" fill="#FFD9B0"/><rect x="4" y="10" width="1" height="1" fill="#10122A"/><rect x="5" y="10" width="3" height="1" fill="#FFD9B0"/><rect x="8" y="10" width="1" height="1" fill="#10122A"/><rect x="9" y="10" width="2" height="1" fill="#FFD9B0"/><rect x="11" y="10" width="1" height="1" fill="#10122A"/><rect x="12" y="10" width="2" height="1" fill="#FFD9B0"/><rect x="14" y="10" width="1" height="1" fill="#10122A"/><rect x="15" y="10" width="1" height="1" fill="#FFD9B0"/><rect x="16" y="10" width="1" height="1" fill="#10122A"/><rect x="2" y="11" width="3" height="1" fill="#10122A"/><rect x="5" y="11" width="3" height="1" fill="#FFD9B0"/><rect x="8" y="11" width="1" height="1" fill="#10122A"/><rect x="9" y="11" width="1" height="1" fill="#E0A878"/><rect x="10" y="11" width="1" height="1" fill="#FFD9B0"/><rect x="11" y="11" width="1" height="1" fill="#10122A"/><rect x="12" y="11" width="1" height="1" fill="#E0A878"/><rect x="13" y="11" width="1" height="1" fill="#FFD9B0"/><rect x="14" y="11" width="1" height="1" fill="#10122A"/><rect x="15" y="11" width="1" height="1" fill="#E0A878"/><rect x="16" y="11" width="1" height="1" fill="#10122A"/><rect x="4" y="12" width="1" height="1" fill="#10122A"/><rect x="5" y="12" width="3" height="1" fill="#FFD9B0"/><rect x="8" y="12" width="8" height="1" fill="#10122A"/><rect x="4" y="13" width="1" height="1" fill="#10122A"/><rect x="5" y="13" width="3" height="1" fill="#FFD9B0"/><rect x="8" y="13" width="1" height="1" fill="#10122A"/><rect x="4" y="14" width="1" height="1" fill="#10122A"/><rect x="5" y="14" width="3" height="1" fill="#FFD9B0"/><rect x="8" y="14" width="1" height="1" fill="#10122A"/><rect x="4" y="15" width="1" height="1" fill="#10122A"/><rect x="5" y="15" width="3" height="1" fill="#FFD9B0"/><rect x="8" y="15" width="1" height="1" fill="#10122A"/><rect x="4" y="16" width="1" height="1" fill="#10122A"/><rect x="5" y="16" width="1" height="1" fill="#FFD9B0"/><rect x="6" y="16" width="2" height="1" fill="#FFF1DF"/><rect x="8" y="16" width="1" height="1" fill="#10122A"/><rect x="4" y="17" width="1" height="1" fill="#10122A"/><rect x="5" y="17" width="1" height="1" fill="#E0A878"/><rect x="6" y="17" width="1" height="1" fill="#FFF1DF"/><rect x="7" y="17" width="1" height="1" fill="#E0A878"/><rect x="8" y="17" width="1" height="1" fill="#10122A"/><rect x="5" y="18" width="3" height="1" fill="#10122A"/></svg>`; })();
 
   let ov = null, S = null;
   function build(){ if (ov) return ov; const st = D.createElement("style"); st.textContent = css; D.head.appendChild(st);
