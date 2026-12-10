@@ -151,15 +151,15 @@ a.tile{text-decoration:none}a.tile.sdt{border:2px dashed var(--gold)}
 .diff button{border-color:var(--muted)!important}
 @media(max-width:640px){.music .cnt{font-size:30px}table.pb{font-size:13px}table.pb td,table.pb th{padding:4px 3px}}
 /* ===== v3.41 practice upgrade ===== */
-#sndPill{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 22px;border-radius:18px;border:3px solid #fff;background:#D55E00;color:#fff;font:600 20px Fredoka,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4);cursor:pointer;max-width:92vw}#sndPill[hidden]{display:none}#sndPill small{font-size:13px;font-weight:400}
+#sndPill{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 22px;border-radius:18px;border:3px solid #fff;background:#D55E00;color:#fff;font:600 20px Fred,Fredoka,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4);cursor:pointer;max-width:92vw}#sndPill[hidden]{display:none}#sndPill small{font-size:13px;font-weight:400}
 /* colour-blind safe (Okabe-Ito): perfect = blue, close = orange, missed/short = vermilion; symbols carry the meaning too */
 .music .ev.good .nh,.music .ev.good .stem{fill:#56B4E9!important}.music .beam.good{fill:#56B4E9!important}
 .music .ev.ok .nh,.music .ev.ok .stem{fill:#E69F00!important}.music .beam.ok{fill:#E69F00!important}
 .music .ev.miss .nh,.music .ev.miss .stem,.music .ev.short .nh,.music .ev.short .stem{fill:#D55E00!important}.music .beam.miss{fill:#D55E00!important}
 .music .ev.short .nh{stroke:#D55E00;stroke-width:3;stroke-dasharray:3 3}
-.music text.fbk{font-family:Fredoka,Arial,sans-serif;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--bg,#0D1422);stroke-width:4px}
+.music text.fbk{font-family:Fred,Fredoka,Arial,sans-serif;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--bg,#0D1422);stroke-width:4px}
 .music text.fbk.good{fill:#56B4E9}.music text.fbk.ok{fill:#FFC42E}.music text.fbk.miss{fill:#FF3B3B}.music text.fbk.short{fill:#FFC42E}
-.holdtip{margin:6px auto 0;text-align:center;font:600 14px Fredoka,Arial,sans-serif;color:var(--gold,#FFC42E)}
+.holdtip{margin:6px auto 0;text-align:center;font:600 14px Fred,Fredoka,Arial,sans-serif;color:var(--gold,#FFC42E)}
 .pad.held{background:rgba(255,196,46,.28)!important;border-style:solid!important}
 .btn.good{background:#56B4E9!important;color:#080C16!important}.btn.stop{background:#D55E00!important;color:#fff!important}.card.ok{background:#1d4f6b!important;border-color:#56B4E9!important}.card.bad{border-color:#D55E00!important}
 /* big tap targets + visible focus */
@@ -172,13 +172,13 @@ a.tile{text-decoration:none}a.tile.sdt{border:2px dashed var(--gold)}
 .btn.auto{position:relative;overflow:hidden}.btn.auto::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:rgba(0,0,0,.35);transform-origin:left;animation:autobar var(--auto,2s) linear forwards}
 @keyframes autobar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* progress */
-.prog{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;width:100%;padding:12px 14px;border-radius:16px;border:2px solid var(--gold,#FFC42E);background:rgba(255,196,46,.08);color:inherit;font:500 13px Fredoka,Arial,sans-serif;cursor:pointer;text-align:left}
+.prog{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;width:100%;padding:12px 14px;border-radius:16px;border:2px solid var(--gold,#FFC42E);background:rgba(255,196,46,.08);color:inherit;font:500 13px Fred,Fredoka,Arial,sans-serif;cursor:pointer;text-align:left}
 .prog span{display:flex;gap:6px;align-items:baseline}.prog b{font:20px Lilita,sans-serif;color:var(--gold,#FFC42E);letter-spacing:.05em;word-spacing:.12em}.prog i{margin-left:auto;font:11px PS2,monospace;color:var(--gold,#FFC42E);font-style:normal;letter-spacing:.08em;word-spacing:.12em}
 .pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.pstats div{background:rgba(255,255,255,.06);border-radius:14px;padding:10px}.pstats b{display:block;font:34px Lilita,sans-serif;color:var(--gold,#FFC42E);letter-spacing:.05em;word-spacing:.12em}.pstats span{font-size:13px}
 .pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.pcal i{font-style:normal;text-align:center;padding:7px 0;border-radius:8px;background:rgba(255,255,255,.06);font-size:13px;opacity:.6}.pcal i.on{background:#56B4E9;color:#080C16;opacity:1;font-weight:700}.pcal i.today{outline:2px solid var(--gold,#FFC42E)}
 table.plv{border-collapse:collapse;width:100%;font-size:13px}table.plv td,table.plv th{padding:3px 4px;text-align:center}table.plv td.on{color:#56B4E9;font-weight:700}table.plv td.ln{text-align:left;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .ppb{padding-left:20px}.ppb li{display:flex;justify-content:space-between;padding:3px 0}
-#scrProg h3{font:13px PS2,monospace;color:var(--gold,#FFC42E);margin:16px 0 8px;letter-spacing:.08em;word-spacing:.12em}#scrProg h3 small{font:400 12px Fredoka,Arial,sans-serif;color:inherit;opacity:.7}
+#scrProg h3{font:13px PS2,monospace;color:var(--gold,#FFC42E);margin:16px 0 8px;letter-spacing:.08em;word-spacing:.12em}#scrProg h3 small{font:400 12px Fred,Fredoka,Arial,sans-serif;color:inherit;opacity:.7}
 /* onboarding */
 .onbl{padding-left:0;list-style:none;display:grid;gap:12px}.onbl li{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px;display:grid;gap:4px}.onbl b{font-size:19px}.onbl span{font-size:15px;opacity:.9}
 /* tap sync */
@@ -187,7 +187,7 @@ table.plv{border-collapse:collapse;width:100%;font-size:13px}table.plv td,table.
 .sdots{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:12px;opacity:.85}.sdots>div{position:relative;flex:1;height:26px;border-radius:13px;background:rgba(255,255,255,.07)}
 .sdots>div::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:2px;background:var(--gold,#FFC42E)}.sdots i{position:absolute;top:7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#56B4E9}.sdots i.warm{opacity:.35}
 /* daily tempo + mic */
-.dtempo{display:flex;align-items:center;gap:10px;justify-content:center;width:100%}.dtempo span{display:grid;text-align:center;font:22px Lilita,sans-serif;letter-spacing:.05em;word-spacing:.12em}.dtempo small{font:600 12px Fredoka,Arial,sans-serif;color:var(--gold,#FFC42E)}
+.dtempo{display:flex;align-items:center;gap:10px;justify-content:center;width:100%}.dtempo span{display:grid;text-align:center;font:22px Lilita,sans-serif;letter-spacing:.05em;word-spacing:.12em}.dtempo small{font:600 12px Fred,Fredoka,Arial,sans-serif;color:var(--gold,#FFC42E)}
 .dsame{display:block;width:100%;text-align:center;opacity:.8;margin:2px 0 6px}.dsame a{color:var(--gold,#FFC42E)}
 .micl{padding-left:18px;display:grid;gap:6px}sup.beta,#micTog sup{font:9px PS2,monospace;color:#E69F00;letter-spacing:.08em;word-spacing:.12em}
 .pwarn{cursor:pointer}
@@ -265,12 +265,12 @@ body[data-theme=light] .rnd{background:var(--hot);color:#fff}
 @keyframes pin{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
 /* Who Played It Right: the player's name above bar 1, in that player's colour (+ a shape, so colour is never the only signal) */
 .wrwho{flex:none;align-self:stretch;display:flex;align-items:center;gap:8px;height:30px;margin:0 0 2px;padding:0 10px;border-radius:10px;font:11px PS2,monospace;color:var(--muted);white-space:nowrap;overflow:hidden;letter-spacing:.08em;word-spacing:.12em}
-.wrwho i{font-style:normal;margin-right:5px}.wrwho .p1{color:#009E73}.wrwho .p2{color:#CC79A7}.wrwho .then{font:600 13px Fred,sans-serif}
-body[data-theme=light] .wrwho .p1{color:#00785A}body[data-theme=light] .wrwho .p2{color:#A4467E}
-.wrwho.on{color:#080C16;font-size:12px}.wrwho.on.p1{background:#009E73}.wrwho.on.p2{background:#CC79A7}.wrwho small{font:600 12px Fred,sans-serif;margin-left:auto;opacity:.85}
-#music.p1{outline:4px solid #009E73;border-radius:14px}#music.p2{outline:4px solid #CC79A7;border-radius:14px}
-.btn.pp1 i{color:#009E73}.btn.pp2 i{color:#CC79A7}.btn.playing.pp1{box-shadow:0 0 0 4px #009E73!important}.btn.playing.pp2{box-shadow:0 0 0 4px #CC79A7!important}.btn.playing i{color:#0D1422}
-.count.cp1{background:#009E73!important}.count.cp2{background:#CC79A7!important}.count.cp1 small,.count.cp2 small{font-size:10px;color:#080C16}
+.wrwho i{font-style:normal;margin-right:5px}.wrwho .p1{color:#5BD0E6}.wrwho .p2{color:#E86AA6}.wrwho .then{font:600 13px Fred,sans-serif}
+body[data-theme=light] .wrwho .p1{color:#1B7C90}body[data-theme=light] .wrwho .p2{color:#A4467E}
+.wrwho.on{color:#080C16;font-size:12px}.wrwho.on.p1{background:#5BD0E6}.wrwho.on.p2{background:#E86AA6}.wrwho small{font:600 12px Fred,sans-serif;margin-left:auto;opacity:.85}
+#music.p1{outline:4px solid #5BD0E6;border-radius:14px}#music.p2{outline:4px solid #E86AA6;border-radius:14px}
+.btn.pp1 i{color:#5BD0E6}.btn.pp2 i{color:#E86AA6}.btn.playing.pp1{box-shadow:0 0 0 4px #5BD0E6!important}.btn.playing.pp2{box-shadow:0 0 0 4px #E86AA6!important}.btn.playing i{color:#0D1422}
+.count.cp1{background:#5BD0E6!important}.count.cp2{background:#E86AA6!important}.count.cp1 small,.count.cp2 small{font-size:10px;color:#080C16}
 /* level sheet */
 .lvsheet{position:fixed;inset:0;z-index:70;background:rgba(10,12,18,.6);display:grid;place-items:center;padding:12px}
 .lvbox{background:var(--panel);color:var(--ink);border:3px solid var(--gold);border-radius:18px;padding:14px;display:grid;gap:8px;width:min(100%,440px);max-height:calc(100dvh - 24px);overflow:auto;text-align:center}
@@ -326,8 +326,8 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 .lvsgrid .lprow{display:grid;grid-template-columns:1fr repeat(4,auto);gap:5px;align-items:center;padding:5px 0;border-top:1px solid rgba(127,127,127,.18)}
 .lvsgrid .lprow .lpname{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:8px;min-width:0}.lvsgrid .lpname span{font-size:14px;line-height:1.15}
 .lvsgrid .lpf svg{display:block;max-width:100%;height:auto}
-.lvsgrid .lprow button{border:2px solid transparent;background:var(--panel);color:var(--ink);border-radius:9px;padding:3px 8px;font:700 15px Fredoka,Arial,sans-serif;display:grid;justify-items:center;min-width:58px;min-height:48px;cursor:pointer}
-.lvsgrid .lprow button small{font:600 10px Fredoka,Arial,sans-serif;color:var(--muted)}.lvsgrid .lprow button.on{border-color:var(--gold);background:var(--gold);color:#0D1422}.lvsgrid .lprow button.on small{color:#0D1422}
+.lvsgrid .lprow button{border:2px solid transparent;background:var(--panel);color:var(--ink);border-radius:9px;padding:3px 8px;font:700 15px Fred,Fredoka,Arial,sans-serif;display:grid;justify-items:center;min-width:58px;min-height:48px;cursor:pointer}
+.lvsgrid .lprow button small{font:600 10px Fred,Fredoka,Arial,sans-serif;color:var(--muted)}.lvsgrid .lprow button.on{border-color:var(--gold);background:var(--gold);color:#0D1422}.lvsgrid .lprow button.on small{color:#0D1422}
 @media(max-width:700px){.lvsgrid .lprow{grid-template-columns:repeat(4,1fr)}.lvsgrid .lprow .lpname{grid-column:1/-1}.lvsgrid .lprow button{min-width:0;padding:3px 4px}}
 .lpfig{display:block;color:var(--ink);fill:currentColor;overflow:visible;max-width:100%;height:auto}.lpfig text{font-family:Brav;font-size:40px}.lpfig .t3{text-anchor:middle}.lpfig .lpsl{opacity:.45}
 .lvsfoot{position:sticky;bottom:0;z-index:5;display:grid;gap:8px;background:var(--panel2);padding:10px 0 14px;margin:0 -2px;box-shadow:0 -10px 16px -10px rgba(0,0,0,.5)}
@@ -809,7 +809,7 @@ window.B59CAS = function(b, o){ b = (+b || 0) | 0; if (o === undefined && window
   };
 })();
 </script>
-<style id="d59fcss">#pwarn.bxIntro{background:#121B2E!important;border:3px solid #FFC42E!important;color:#FFF6E4!important}#pwarn.bxIntro b{color:#FFC42E!important}.pbg{border:2px solid #3a3d4a;border-radius:12px;margin:8px 0;background:#121B2E}.pbg summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;padding:10px 12px;cursor:pointer;list-style:none}.pbg summary::-webkit-details-marker{display:none}.pbg .pbn{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:18px;color:#FFF6E4}.pbg .pbl{grid-row:2;font-size:13px;color:#A4B0C6}.pbg summary b{grid-row:1/3;grid-column:2;align-self:center;font-family:PS2,"Press Start 2P",monospace;font-size:16px;color:#FFC42E}.pbg[open]{border-color:#FFC42E}.pbg table{margin:0 8px 10px;width:calc(100% - 16px)}/* d59f: game preview score boxes never clip (director 8 Dec "crammed together or almost overlapping") */@media (max-width:420px){#gs54b .gsst{gap:4px!important}#gs54b .gsst>div{min-width:0;padding-left:2px!important;padding-right:2px!important}#gs54b .gsst small{white-space:normal!important;letter-spacing:.02em!important;line-height:1.2;overflow-wrap:anywhere;display:block;text-align:center}#gs54b .gsst b{display:block;text-align:center}}#lifeFx{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);z-index:9999;pointer-events:none;opacity:0;text-align:center;background:rgba(24,26,34,.92);border:3px solid #FF3B3B;border-radius:16px;padding:14px 22px;display:flex;flex-direction:column;gap:6px;align-items:center;min-width:200px}#lifeFx b{font-family:PS2,"Press Start 2P",monospace;font-size:18px;color:#FF3B3B;letter-spacing:.08em}#lifeFx span{font-size:34px;line-height:1;letter-spacing:6px}#lifeFx i{font-style:normal}#lifeFx i.on{color:#F06E5A}#lifeFx i.off{color:#5a5d6b}#lifeFx small{font-family:Fredoka,Arial,sans-serif;font-weight:700;color:#FFF6E4;font-size:14px;letter-spacing:.1em}#lifeFx.go{animation:lifeFx 1.3s ease-out both}@keyframes lifeFx{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}22%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}@media (prefers-reduced-motion:reduce){#lifeFx.go{animation:lifeFxR 1.3s linear both}@keyframes lifeFxR{0%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}}</style></head>
+<style id="d59fcss">#pwarn.bxIntro{background:#121B2E!important;border:3px solid #FFC42E!important;color:#FFF6E4!important}#pwarn.bxIntro b{color:#FFC42E!important}.pbg{border:2px solid #3a3d4a;border-radius:12px;margin:8px 0;background:#121B2E}.pbg summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;padding:10px 12px;cursor:pointer;list-style:none}.pbg summary::-webkit-details-marker{display:none}.pbg .pbn{font-family:Fred,Fredoka,Arial,sans-serif;font-weight:700;font-size:18px;color:#FFF6E4}.pbg .pbl{grid-row:2;font-size:13px;color:#A4B0C6}.pbg summary b{grid-row:1/3;grid-column:2;align-self:center;font-family:PS2,"Press Start 2P",monospace;font-size:16px;color:#FFC42E}.pbg[open]{border-color:#FFC42E}.pbg table{margin:0 8px 10px;width:calc(100% - 16px)}/* d59f: game preview score boxes never clip (director 8 Dec "crammed together or almost overlapping") */@media (max-width:420px){#gs54b .gsst{gap:4px!important}#gs54b .gsst>div{min-width:0;padding-left:2px!important;padding-right:2px!important}#gs54b .gsst small{white-space:normal!important;letter-spacing:.02em!important;line-height:1.2;overflow-wrap:anywhere;display:block;text-align:center}#gs54b .gsst b{display:block;text-align:center}}#lifeFx{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);z-index:9999;pointer-events:none;opacity:0;text-align:center;background:rgba(24,26,34,.92);border:3px solid #FF3B3B;border-radius:16px;padding:14px 22px;display:flex;flex-direction:column;gap:6px;align-items:center;min-width:200px}#lifeFx b{font-family:PS2,"Press Start 2P",monospace;font-size:18px;color:#FF3B3B;letter-spacing:.08em}#lifeFx span{font-size:34px;line-height:1;letter-spacing:6px}#lifeFx i{font-style:normal}#lifeFx i.on{color:#F06E5A}#lifeFx i.off{color:#5a5d6b}#lifeFx small{font-family:Fred,Fredoka,Arial,sans-serif;font-weight:700;color:#FFF6E4;font-size:14px;letter-spacing:.1em}#lifeFx.go{animation:lifeFx 1.3s ease-out both}@keyframes lifeFx{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}22%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}@media (prefers-reduced-motion:reduce){#lifeFx.go{animation:lifeFxR 1.3s linear both}@keyframes lifeFxR{0%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}}</style></head>
 <body>
 <script>/* ===== RULE 74 (2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live (d43) and Practice (d44) UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
@@ -988,7 +988,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <p id="endB"></p><div id="endSync" class="endsync" hidden></div>
  <div id="codeBox" class="row" style="justify-content:center"><span class="code" id="endCode"></span><button class="btn alt sm" id="copy">Copy</button></div>
  <p id="endCls" class="note"></p>
- <div class="row wrow" id="endWorld" hidden><button class="btn sm" id="wPost">🌍 Post to the World board</button><button class="btn alt sm" id="wView">🌍 World</button></div>
+ <div class="row wrow" id="endWorld" hidden><button class="btn alt sm" id="wPost">POST TO THE WORLD BOARD</button><button class="btn alt sm" id="wView" hidden>LEADERBOARDS</button></div>
  <div id="endCmp" class="cmp" aria-live="polite" hidden></div>
  </div>
 </section>
@@ -1010,7 +1010,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <p class="note" id="syncHow"></p>
  <div class="pad" id="syncPad" role="button" tabindex="0">TAP HERE TO START</div>
  <div class="sdots" aria-hidden="true"><span>early</span><div id="syncDots"></div><span>late</span></div>
- <div class="syncend" id="syncEnd" hidden><button class="btn" id="syncPlay">LET'S PLAY</button><button class="btn alt" id="syncAgain">TRY AGAIN</button></div>
+ <div class="syncend" id="syncEnd" hidden><button class="btn" id="syncPlay">PLAY</button><button class="btn alt" id="syncAgain">TRY AGAIN</button></div>
  <div class="row"><button class="btn" id="syncGo" hidden>Start</button><button class="btn alt" id="syncBack">Done</button></div>
  <details class="vislab" id="visBox"><summary class="visbtn"><span>ADJUST THE LIGHTS</span><small>Lights flash before or after the click?</small></summary>
   <p class="note">Tap sync fixes your taps. If the lights (the glowing notes and count boxes) still flash before or after the click, move them here. Saved on this device.</p>
@@ -1021,7 +1021,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <ol class="onbl">
   <li><b>👆 Tap the big pad on every NOTE</b><span>Not on the rests. Long notes (half notes and longer): keep your finger <b>down</b> for the whole note.</span></li>
   <li><b>🎯 Do Tap sync once</b><span>10 seconds. Phones and laptops add a tiny delay; this stops it costing you points.</span></li>
-  <li><b>🏆 Pick a game</b><span>Clean runs speed up. After every run the music shows each note: ✓ perfect · ◀ early · late ▶ · HOLD! · ✗ missed.</span></li>
+  <li><b>🏆 Pick a game</b><span>Clean runs speed up. After every run the music shows each note: ✓ on time, EARLY, LATE, a bar = held too short, ✗ missed.</span></li>
  </ol>
  <p class="note">🔊 Volume up. iPhone: flip the silent switch off.</p>
  <div class="row"><button class="btn" id="onbGo">🎯 Tap sync now (10 s)</button><button class="btn alt" id="onbSkip">Skip: let's play ▶</button></div>
@@ -2630,9 +2630,9 @@ function psave(){ try { localStorage.setItem("bandcade-practice-me", JSON.string
 cfg.view = "perc"; cfg.labels = "none"; cfg.counts = true; cfg.countStyle = "full"; cfg.faces = "off"; cfg.guide = "trumpet"; cfg.click = true; cfg.countIn = 1; cfg.snare = false; cfg.backing = "none"; cfg.hilite = true; cfg.marks = "none";
 const GAMES = {
   speed: {n:"SPEED RUN", c:"SR", d:"Tap the rhythm. Every clean line is faster. 2 lives."},
-  copy:  {n:"WHICH LINE?", c:"CC", d:"Hear it once. Which line was it? A, B or C. 8 rounds."},
-  right: {n:"WHO PLAYED IT RIGHT?", c:"WR", d:"Two players, one line. One of them messes it up. Who got it right? 8 rounds."},
-  count: {n:"BEAT SLEUTH", c:"CT", d:"One note lights up. Which count is it? 10 rounds. Faster = more points."},
+  copy:  {n:"WHICH LINE?", c:"CC", d:"Hear it once. Which line was it? A, B or C."},
+  right: {n:"WHO PLAYED IT RIGHT?", c:"WR", d:"Two players, one line. One of them messes it up. Who got it right?"},
+  count: {n:"BEAT SLEUTH", c:"CT", d:"One note lights up. Which count is it? Faster = higher score."},
   marathon: {n:"LEVEL MARATHON", c:"MR", d:"Speed Run that climbs a level after every clean line. 3 lives. How far can you go?"},
   daily: {n:"DAILY CHALLENGE", c:"DC", d:"Everyone in the world gets the same line today. One try: pick your tempo, then play it once."}
 };
@@ -2643,21 +2643,21 @@ const PIX = {
   speed:   ["......####......",".......##.......","....########....","...#........#..#","..#....o.....###",".#.....o......#.",".#.....o......#.","#......o.......#","#......oooo....#","#..............#",".#............#.",".#............#.","..#..........#..","...#........#...","....########....","................"],
   copy:    ["................","...##......##...","...#.#.....#.#..","...#..#....#..#.","...#...#...#...#","...#.......#....","...#.......#....","...#.......#....","...#.......#....",".###......o#....","####.....ooo....","####....oooo....",".##......oo.....","................","..############..","................"],
   right:   ["................","..###......ooo..",".#####....ooooo.",".#####....ooooo.",".#####....ooooo.","..###......ooo..","................",".#####....ooooo.","#######..ooooooo","#######..ooooooo","#######..ooooooo","#.###.#..o.ooo.o","..#.#......o.o..","..#.#......o.o..",".##.##....oo.oo.","................"],
-  count:   ["################","#..............#","#.o.o.o......o.#","#--------------#","#......o.o.o.o.#","#..............#","#.o.o.....o.o..#","#--------------#","#..............#","#.o......o.o.o.#","#--------------#","#..............#","################",".#............#.",".#............#.","................"],
+  count:   ["..........","..####....",".#....#...","#..##..#..","#..#.#.#..","#.##...#..",".#....#...","..#####...","......###.",".........."],   /* exact pixels of the icon on the BEAT SLEUTH machine */
   marathon:["........#oooo...","........#ooo....","........#o......","........#.......",".......###......","......#...#.....","......#....#....",".....#......#...","....#...##...#..","...#...#..#...#.","..#...#....#...#",".#...#......#..#",".#..#........#.#","#..#..........##","################","................"],
   daily:   ["..#........#....","..#........#....","################","#..............#","################","#..............#","#......o.......#","#......o.......#","#..ooooooooo...#","#....ooooo.....#","#.....ooo......#","#....oo.oo.....#","#...o.....o....#","#..............#","################","................"],
   buzz:    ["....########....","...#........#...","...#.######.#...","...#.#....#.#...","...#.#.oo.#.#...","...#.#.oo.#.#...","...#.#....#.#...","...#.######.#...","...#........#...","...#..oooo..#...","...#.oooooo.#...","...#.oooooo.#...","...#..oooo..#...","...#........#...","....########....","................"]
 };
 const SD_TILE = `<a class="tile sdt" href="staff-defender/" id="sdTile"><b>${pixIcon("sd")}STAFF DEFENDER</b><span>Name each note before Glitch steals it! Treble, bass, alto, tenor + piano. 7 levels.</span><i>NEW · NOTE READING</i></a>`;   /* v3.50 run A2 (1 Dec "add Staff Defender to the beta tonight") */
 function pixIcon(g, cls = "pix"){ const m = PIX[g]; if (!m) return ""; let r = "";
-  m.forEach((row, y) => { let x = 0; while (x < 16){ const c = row[x]; if (c === "." ){ x++; continue; } let w = 1; while (x + w < 16 && row[x + w] === c) w++; r += `<rect x="${x}" y="${y}" width="${w}" height="${c === "-" ? .5 : 1}"${c === "o" ? ' class="a"' : ""}/>`; x += w; } });
-  return `<svg class="${cls}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${r}</svg>`; }
+  const W = m[0].length; m.forEach((row, y) => { let x = 0; while (x < W){ const c = row[x]; if (c === "." ){ x++; continue; } let w = 1; while (x + w < W && row[x + w] === c) w++; r += `<rect x="${x}" y="${y}" width="${w}" height="${c === "-" ? .5 : 1}"${c === "o" ? ' class="a"' : ""}/>`; x += w; } });
+  return `<svg class="${cls}" viewBox="0 0 ${W} ${m.length}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${r}</svg>`; }
 /* v3.45 (1 Dec "there are 10 rounds... make that more obvious... have a tracker"): the REAL round count of each game (Copycat + Who Played It Right = ROUNDS = 8, Count It = 10; Speed Run / Marathon / Daily have no fixed rounds, so their tracker counts lines / tries) */
 function roundTotal(g){ return g === "copy" || g === "right" ? ROUNDS : g === "count" ? 10 : 0; }
-function roundIntro(g){ const T = roundTotal(g); return T ? `${T} ROUNDS` : g === "speed" ? "ENDLESS · 2 LIVES" : g === "marathon" ? "ENDLESS · 3 LIVES" : "SAME LINE FOR EVERYONE"; }
-function roundSmall(g){ return g === "speed" ? "A new line every round, each one faster. 5 great lines in a row = LEVEL UP. Miss twice and it's over." : g === "marathon" ? "Every clean line climbs a level. 3 misses and it's over." : g === "daily" ? "One try today. Pick your tempo, hear it, then play the line once." : g === "count" ? "One glowing note per round: which count is it? 5 right = LEVEL UP. A miss costs a life (3 lives)." : "5 right = LEVEL UP. A miss costs a life (3 lives)."; }
+function roundIntro(g){ const T = roundTotal(g); return T ? "5 RIGHT = LEVEL UP" : g === "speed" ? "ENDLESS · 2 LIVES" : g === "marathon" ? "ENDLESS · 3 LIVES" : "SAME LINE FOR EVERYONE"; }
+function roundSmall(g){ return g === "speed" ? "A new line every round, each one faster. 5 great lines in a row = LEVEL UP. Miss twice and it's over." : g === "marathon" ? "Every clean line climbs a level. 3 misses and it's over." : g === "daily" ? "One try today. Pick your tempo, hear it, then play the line once." : g === "count" ? "Which count is the glowing note? A miss costs a life. 3 lives." : "A miss costs a life. 3 lives."; }
 function roundChip(){ const T = roundTotal(game), now = Math.max(1, Math.min(T || 1e9, G.done ? G.round : G.round + 1));
-  return T ? `<small>ROUND</small> ${now}/${T}` : game === "daily" ? `<small>ONE</small> TRY` : `<small>LINE</small> ${G.round + 1}`; }
+  return T ? "" : game === "daily" ? `<small>ONE</small> TRY` : `<small>LINE</small> ${G.round + 1}`; }
 function introFlash(g){ let w = $("pintro"); if (!w){ w = document.createElement("div"); w.id = "pintro"; w.className = "pintro"; w.setAttribute("aria-hidden", "true"); document.body.appendChild(w); }
   w.innerHTML = `${pixIcon(g, "pix big")}<b>${esc(GAMES[g].n)}</b><strong>${esc(roundIntro(g))}</strong><span>${esc(roundSmall(g))}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = "";
   clearTimeout(introFlash.t); introFlash.t = setTimeout(() => w.hidden = true, 2600); }
@@ -2736,7 +2736,7 @@ function menu(){
 function hud(){ $("hudL").textContent = GAMES[game].n; $("hudM").textContent = G.hud(); $("hudR").innerHTML = `<small>SCORE </small>${G.score}`;
   const ic = $("hudIco"); if (ic && ic.dataset.g !== game){ ic.innerHTML = pixIcon(game); ic.dataset.g = game; ic.title = GAMES[game].n; }
   const rc = $("hudRnd"); if (rc){ const h = roundChip(); if (rc.innerHTML !== h) rc.innerHTML = h; }
-  const lb = $("hudLv"); if (lb){ const fixed = game === "daily" || game === "marathon", lvN = game === "marathon" && SUBS[G.lvCur] ? G.lvCur : cfg.lv, h = lvChipHTML(lvN, game === "daily" ? "normal" : G.diff) + (fixed ? "" : `<span class="dd" aria-hidden="true"> ▾</span>`);
+  const lb = $("hudLv"); if (lb){ const fixed = game === "daily" || game === "marathon", lvN = game === "marathon" && SUBS[G.lvCur] ? G.lvCur : cfg.lv, h = (game === "daily" ? `<b>DAILY ${dailyNo()}</b><span class="cn">${cfg.ts} TIME</span>` : lvChipHTML(lvN, G.diff)) + (fixed ? "" : `<span class="dd" aria-hidden="true"> ▾</span>`);
     lb.hidden = false; lb.classList.toggle("fixed", fixed); lb.setAttribute("aria-disabled", String(fixed)); if (lb.innerHTML !== h) lb.innerHTML = h;
     lb.setAttribute("aria-label", `Level ${SUBS[lvN].id}, ${LEVELS[SUBS[lvN].level].n}, ${dS(G.diff)}${fixed ? "" : ": change level or difficulty"}`); }
   const lv = $("hudLives"); if (lv){ const on = (SPEEDLIKE.has(game) || LIVESG.has(game)) && G.kind !== "daily" && G.maxLives; lv.hidden = !on; if (on) lv.innerHTML = `<small>LIVES</small>${Array.from({length:G.maxLives}, (_, i) => `<b class="${i < G.lives ? "" : "gone"}"><svg class="ol2h" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg></b>`).join("")}`; } }
@@ -2750,7 +2750,7 @@ function flashWarn(big, small, ms = 3200){ let w = $("pwarn"); if (!w){ w = docu
   w.innerHTML = `<b>${esc(big)}</b><span>${esc(small)}</span>`; w.hidden = false; w.style.animation = "none"; void w.offsetWidth; w.style.animation = ""; clearTimeout(flashWarn.t); flashWarn.t = setTimeout(() => w.hidden = true, ms); w.onclick = () => w.hidden = true; }
 function say(big, small){ $("msg").textContent = big; $("sub").textContent = small || ""; }
 function controls(html){ $("ctl").innerHTML = html + `<button class="btn stop" id="stop" hidden>■ Stop</button>`; $("stop").onclick = () => { stopAll(); }; }
-function startGame(g){ cancelAuto(); setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0, diff: diff()}; if (LIVESG.has(g)){ G.lives = 3; G.maxLives = 3; } P.lastG = g; if (g !== "daily") P.lastLv = Object.assign({}, P.lastLv || {}, {[g]: cfg.lv}); psave();
+function startGame(g){ cancelAuto(); $("music").classList.remove("p1", "p2"); setLevel(cfg.lv); game = g; G = {score:0, round:0, streak:0, diff: diff()}; if (LIVESG.has(g)){ G.lives = 3; G.maxLives = 3; } P.lastG = g; if (g !== "daily") P.lastLv = Object.assign({}, P.lastLv || {}, {[g]: cfg.lv}); psave();
   if (g === "daily"){ const dl = dailyLv(); cfg = {...cfg, ...SUBS[dl], lv:dl, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: SUBS[dl].ts === "2/4" && dayKey() >= "2026-12-10" ? 4 : Math.min(SUBS[dl].bars, 2), restMode:"normal"}; G.diff = "normal"; }   /* the Daily ignores difficulty + rests: one line for everyone */
   cfg.counts = G.diff === "normal"; if (G.diff === "expert") cfg.bpm = Math.round(cfg.bpm * 1.12); show("scrGame"); ac(); loadSamples();
   ({speed: () => srStart("speed"), marathon: () => srStart("marathon"), daily: () => srStart("daily"), copy:ccStart, right:wrStart, count:ctStart})[g](); if (!startGame.quiet) introFlash(g); startGame.quiet = false; }
@@ -2787,7 +2787,7 @@ function holdNeed(dur){ if (cfg.ts === "6/8" && dur >= 1.5 - 1e-6 && dur < 2 - 1
 function srStart(kind){ G.kind = kind; G.lives = kind === "speed" ? 2 : 3; G.maxLives = G.lives; G.bpm = cfg.bpm; G.lvCur = cfg.lv; G.tries = 0; G.best = 0;
   if (kind === "daily"){ const [lo, hi] = dailyRange(); G.bpm = P.dailyBpm && P.dailyBpm.day === dayKey() ? Math.max(lo, Math.min(hi, P.dailyBpm.v)) : dailyBase(); }
   G.mic = kind === "speed" && !!P.mic && MIC.ok;
-  G.hud = () => kind === "daily" ? `DAILY ${SUBS[cfg.lv].id} · ${QN()} ${G.bpm} · BEST ${G.best}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm}`; srNew(); }
+  G.hud = () => kind === "daily" ? `${QN()} ${G.bpm}` : `${kind === "marathon" ? SUBS[G.lvCur].id + " · " : ""}${QN()} ${G.bpm}`; srNew(); }
 function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i], lv: cfg.lv, custom:false, view:"perc", labels:"none", marks:"none", snare:false, bars: SUBS[i].ts === "2/4" ? Math.max(4, SUBS[i].bars) : Math.min(SUBS[i].bars, 2), restMode: G.diff === "rests" ? "lots" : "normal", ...keep}; G.bpm = SUBS[i].bpm + (G.diff === "expert" ? 10 : 0); }
 /* d58b (7 Dec fix run): SPEED RUN ramp. Steepest first: x1.12 for clean lines 1-3, x1.08 for 4-6, x1.05 after; at least +6 bpm; cap 240.
    Each line is played SR_SAME times (new line, then the same line faster), so the speed-up is easy to hear. */
@@ -2797,8 +2797,8 @@ function srNew(){ cancelAuto(); G.lineFail = 0; const same = G.kind === "speed" 
   else if (!same) G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? (G.kind === "speed" && G.prevBpm ? `FASTER! ${QN()} ${G.prevBpm} → ${G.bpm}` : `${QN()} ${G.bpm}`) : GAMES[game].n, G.round ? (G.kind === "speed" ? (same ? "Same line, faster. Tap every note, not the rests." : "New line, faster. Tap every note, not the rests.") : "Faster! Same idea: tap every note, not the rests.") : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`);
   if (G.diff === "expert"){ say("MEMORIZE IT", `Memory mode: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
 function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">MEMORIZE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">Long notes: keep your finger DOWN for the whole note${G.mic ? " (hold the sound)" : ""}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
-  const dT = G.kind === "daily" ? (() => { const [lo, hi] = dailyRange(); return `<div class="dtempo" role="group" aria-label="Daily tempo"><button class="btn alt sm" id="dtm" ${G.bpm <= lo ? "disabled" : ""} aria-label="slower">−</button><span>${QN()} <b>${G.bpm}</b><small>×${dailyTempoX(G.bpm).toFixed(2)} bonus</small></span><button class="btn alt sm" id="dtp" ${G.bpm >= hi ? "disabled" : ""} aria-label="faster">+</button></div><small class="dsame">Same line for everyone today · tempo is your only choice · <a href="#" id="dhow0">how scoring works</a></small>`; })() : "";
-  controls(dT + (G.mic ? `<button class="btn alt" id="micCal">🎺 Mic check</button>` : "") + ((G.diff === "normal" || G.kind === "daily") ? `<button class="btn alt" data-go id="hear">${G.kind === "daily" ? "Hear the tempo" : "Hear it first (−10) ▶"}</button>${G.kind === "daily" && !G.mic ? `<button class="btn alt" id="dsync">${P.sync || P.synced ? "Sync again" : "Tap sync"}</button>` : ""}` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${dS(G.diff)})</button>`));
+  const dT = G.kind === "daily" ? (() => { const [lo, hi] = dailyRange(); return `<div class="dtempo" role="group" aria-label="Daily tempo"><button class="btn alt sm" id="dtm" ${G.bpm <= lo ? "disabled" : ""} aria-label="slower">−</button><span>${QN()} <b>${G.bpm}</b><small>×${dailyTempoX(G.bpm).toFixed(2)} bonus</small></span><button class="btn alt sm" id="dtp" ${G.bpm >= hi ? "disabled" : ""} aria-label="faster">+</button></div><small class="dsame"><a href="#" id="dhow0">How scoring works</a></small>`; })() : "";
+  controls(dT + (G.mic ? `<button class="btn alt" id="micCal">🎺 Mic check</button>` : "") + ((G.diff === "normal" || G.kind === "daily") ? `<button class="btn alt" data-go id="hear">${G.kind === "daily" ? "HEAR THE TEMPO" : "HEAR IT FIRST (−10)"}</button>${G.kind === "daily" && !G.mic ? `<button class="btn alt" id="dsync">${P.sync || P.synced ? "Sync again" : "Tap sync"}</button>` : ""}` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${dS(G.diff)})</button>`));
   if (G.kind === "daily"){ const [lo, hi] = dailyRange(), setT = v => { G.bpm = Math.max(lo, Math.min(hi, v)); P.dailyBpm = {day: dayKey(), v: G.bpm}; psave(); srDraw(); };
     $("dtm").onclick = () => setT(G.bpm - 4); $("dtp").onclick = () => setT(G.bpm + 4); $("dhow0").onclick = e => { e.preventDefault(); dailyHow(); }; const ds = $("dsync"); if (ds) ds.onclick = () => { try { stopAll(); } catch(_){} syncScreen(() => { startGame.quiet = true; startGame("daily"); }); }; }   /* 9 Dec: sync before your one try; the try is not used */
   if (G.mic){ $("pad").textContent = MIC.cal ? "🎺 TAP HERE, THEN PLAY IT ON YOUR INSTRUMENT" : "🎺 DO THE MIC CHECK FIRST"; $("micCal").onclick = micCalibrate; }
@@ -2839,11 +2839,11 @@ function srJudge(){
   if (G.kind === "daily"){ const D = dailyState(), first = !D.tries; D.tries++; psave(); G.tries++;
     const T = dailyTempoX(G.bpm), sc = Math.round(1000 * G.acc * G.acc * T * (first ? 1.2 : 1));
     if (sc >= G.best){ G.best = sc; G.bestFirst = first; G.bestBits = {acc: G.acc, T, first}; G.bestRes = (res || []).map(r => r.st); } G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
-    say(`${first ? "FIRST TRY! " : ""}${sc} POINTS`, `Accuracy ${Math.round(G.acc * 100)}% × tempo bonus ×${T.toFixed(2)}${first ? " × first try ×1.2" : ""}. ${fbTxt} One try a day: this score counts.`);
+    say(`SCORE ${sc}`, `Accuracy ${Math.round(G.acc * 100)}%. ${fbTxt}`);
     if (first){ D.done = {sc, res: (res || []).map(r => r.st), acc: G.acc, bpm: G.bpm, lv: cfg.lv}; psave(); }   /* d9: ONE scored try a day */
-    controls(`<button class="btn good" id="dsub">SEE MY RESULT: ${G.best}</button><button class="btn alt sm" id="dhow">(i) How scoring works</button>`);
+    controls(`<button class="btn good" id="dsub">SEE MY RESULT</button><button class="btn alt sm" id="dhow">HOW SCORING WORKS</button>`);
     $("dhow").onclick = dailyHow;
-    $("dsub").onclick = () => endGame(`Daily challenge ${dayKey()} · ${SUBS[cfg.lv].id} · one try a day`); return; }
+    $("dsub").onclick = () => endGame(`Daily ${dailyNo()} · one try a day`); return; }
   /* v3.45 LEVEL-UP: a "good" round = clean AND 90%+ of the notes in time, no extra taps, no long note let go early */
   goodRound(pass && hits / exp.length >= .9 && !extra && !shorts);
   if (pass && G.kind === "marathon"){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point"); const pf = typeof srPerf === "function" && srPerf(res, extra);
@@ -2864,7 +2864,7 @@ const ROUNDS = 8;
 function ccCfgP(){ const extra = cfg.ts === "6/8" ? ["dq","q8","e3"] : ["q","e","qr"]; return {...cfg, rhythms: cfg.rhythms.length >= 3 ? cfg.rhythms : [...new Set(cfg.rhythms.concat(extra))], ccKind:"rhythm"}; }
 function cardSvgP(L, i, natMin){ const sv = [cfg.counts, cfg.faces]; cfg.counts = false; try { return renderMusic([{line:L, view:"perc", key:cfg.key, tag:"c" + i}], {per: (innerHeight > innerWidth * 1.4 && innerWidth < 640 && L.bars.length > 1) ? (cfg.ts === "2/4" ? 2 : 1) : L.bars.length, natMin, crop:true});   /* v3.43: tall phones stack the bars so the music is bigger (letters shrank) */   /* phones too: one row per card (29 Nov) */ } finally { [cfg.counts, cfg.faces] = sv; } }
 function ccStart(){ G.hud = () => `STREAK ${G.streak}`; ccNew(); }
-function ccNew(){ cancelAuto(); G.set = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG); G.done = false; G.plays = 0; $("pad").hidden = true; ccDraw(); say("WHICH LINE?", `Round ${G.round + 1} of ${ROUNDS}. Press Play. It plays once. Replay costs 25 points.`); }
+function ccNew(){ cancelAuto(); G.set = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms: cfg.ts === "6/8" ? ["dq","q8","e3","dqr"] : ["q","qr","e","er","h"]}, RNG); G.done = false; G.plays = 0; $("pad").hidden = true; ccDraw(); say("WHICH LINE?", `${G.round + 1 >= ROUNDS ? "Last one. " : ""}Press PLAY. It plays once. A replay costs 25.`); }
 function ccDraw(pick){ hud(); const S = G.set;
   $("music").innerHTML = `<div class="cards">${(() => { G.nm = Math.max(...S.cards.map((L, i) => { cardSvgP(L, i); return renderMusic.lastNat || 0; })); return ""; })()}${S.cards.map((L, i) => `<button class="card ${G.done ? (i === S.answer ? "ok" : (i === pick ? "bad" : "no")) : ""}" data-c="${i}" ${G.done || !G.plays ? "disabled" : ""} aria-label="line ${"ABC"[i]}"><span class="L">${"ABC"[i]}${G.done && i === S.answer ? "✓" : G.done && i === pick ? "✗" : ""}</span>${cardSvgP(L, i, G.nm)}</button>`).join("")}</div>`;
   document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => ccPick(+b.dataset.c));
@@ -2881,15 +2881,15 @@ function ccPick(i){ if (G.done) return; stopAll(); G.done = true; G.round++; G.r
 function wrStart(){ G.hud = () => `STREAK ${G.streak}`; wrNew(); }
 function wrNew(){ cancelAuto(); const S = copycatSet(ccCfgP(), RNG) || copycatSet({...ccCfgP(), rhythms:["q","qr","e","er","h"]}, RNG);
   const wrong = S.cards.find((_, i) => i !== S.answer); G.ok = RNG() < .5 ? 0 : 1; G.parts = G.ok === 0 ? [S.cards[S.answer], wrong] : [wrong, S.cards[S.answer]]; G.line = S.cards[S.answer]; G.done = false; G.heard = false; $("pad").hidden = true;
-  wrDraw(); say("WHO PLAYED IT RIGHT?", `Round ${G.round + 1} of ${ROUNDS}. Player 1 plays, then Player 2 straight after. One makes a mistake.`); }
+  wrDraw(); say("WHO PLAYED IT RIGHT?", `${G.round + 1 >= ROUNDS ? "Last one. " : ""}Player 1, then Player 2. One makes a mistake.`); }
 /* v3.45 (1 Dec): one colour per player (Okabe-Ito bluish green / reddish purple, never colour alone: the name is always written) + the name above bar 1 */
-const WRCOL = ["#009E73", "#CC79A7"];
+const WRCOL = ["#5BD0E6", "#E86AA6"];
 function wrWho(i, ready){ const t = $("wrWho"); $("music").classList.toggle("p1", i === 0); $("music").classList.toggle("p2", i === 1);
   document.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("playing", +b.dataset.p === i)); if (!t) return;
   t.className = "wrwho" + (i >= 0 ? " on p" + (i + 1) : "");
-  t.innerHTML = i >= 0 ? `<i aria-hidden="true">${i ? "■" : "●"}</i>PLAYER ${i + 1} ${ready ? "· GET READY" : "IS PLAYING"}` : `<span class="p1"><i aria-hidden="true">●</i>PLAYER 1</span><span class="then">then</span><span class="p2"><i aria-hidden="true">■</i>PLAYER 2</span>`; }
+  t.innerHTML = i >= 0 ? `<i class="wsh ${i ? "q" : "c"}" aria-hidden="true"></i>PLAYER ${i + 1} ${ready ? "· GET READY" : "IS PLAYING"}` : `<span class="p1"><i class="wsh c" aria-hidden="true"></i>PLAYER 1</span><span class="then">then</span><span class="p2"><i class="wsh q" aria-hidden="true"></i>PLAYER 2</span>`; }
 function wrDraw(pick){ hud(); $("music").innerHTML = `<div id="wrWho" class="wrwho" aria-live="polite"></div>` + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"w"}], {per: narrow()}); wrWho(-1);
-  const pb = i => `<button class="btn ${G.done ? (i === G.ok ? "good" : (i === pick ? "stop" : "alt")) : "alt"} big pp${i + 1}" data-p="${i}" ${G.done || !G.heard ? "disabled" : ""}><i aria-hidden="true">${i ? "■" : "●"}</i> PLAYER ${i + 1}${G.done && i === G.ok ? " ✓" : G.done && i === pick ? " ✗" : ""}</button>`;
+  const pb = i => `<button class="btn ${G.done ? (i === G.ok ? "good" : (i === pick ? "stop" : "alt")) : "alt"} big pp${i + 1}" data-p="${i}" ${G.done || !G.heard ? "disabled" : ""}><i class="wsh ${i ? "q" : "c"}" aria-hidden="true"></i>PLAYER ${i + 1}${G.done && i === G.ok ? " ✓" : G.done && i === pick ? " ✗" : ""}</button>`;
   if (G.done){ controls(pb(0) + pb(1) + `<button class="btn fixw" id="nx">${G.round >= ROUNDS ? "See score ▶" : "Next ▶"}</button>`); $("nx").onclick = () => G.round >= ROUNDS ? endGame(`${G.right || 0} of ${ROUNDS} right`) : wrNew(); if (pick === G.ok && G.round < ROUNDS) autoNext(wrNew, 1600); else focusNx(); if (G.round < ROUNDS) lvUpCheck(); return; }
   controls(pb(0) + pb(1) + `<button class="btn fixw ${G.heard ? "alt" : ""}" data-go id="pl" ${G.heard && G.diff !== "normal" ? "disabled" : ""}>${G.heard ? (G.diff !== "normal" ? "No replays" : "Again (−25)") : "Play ▶"}</button>`); $("pl").onclick = wrPlay;
   document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => wrPick(+b.dataset.p)); }
@@ -2964,7 +2964,7 @@ setTimeout(() => nickPickDraw(P.nick), 0);;
 $("toBoard").onclick = () => { boardDraw(); show("scrBoard"); }; $("bBack").onclick = menu; $("bAdd").onclick = boardAdd; $("bPer").onchange = boardDraw;
 $("bCls").onchange = () => { P.boardCls = cleanCls($("bCls").value); psave(); boardDraw(); };
 $("bCode").addEventListener("keydown", e => { if (e.key === "Enter") boardAdd(); });
-$("toSync").onclick = () => syncScreen(); $("syncGo").onclick = syncRun; $("syncBack").onclick = () => { stopAll(); SY.on = false; if (SY.after) { const f = SY.after; SY.after = null; f(); } else menu(); };
+$("toSync").onclick = () => syncScreen(); $("syncGo").onclick = syncRun; $("syncBack").onclick = () => { stopAll(); SY.on = false; clearTimeout(SY.tm); if (SY.after) { const f = SY.after; SY.after = null; f(); } else menu(); };
 $("quit").onclick = () => { if (!quitArmed()) return; stopAll(); cancelAuto(); if (G.score > 0) endGame("Quit early"); else menu(); };   /* run B: a second tap within 3 s quits */
 $("again").onclick = () => startGame(game); $("endMenu").onclick = menu;
 $("copy").onclick = () => { try { navigator.clipboard.writeText($("endCode").textContent); $("copy").textContent = "Copied ✓"; setTimeout(() => $("copy").textContent = "Copy", 1500); } catch(_){} };
@@ -2996,14 +2996,14 @@ function ctNew(){ cancelAuto(); G.line = genLine({...cfg, bars: cfg.ts === "2/4"
   gp.forEach(p => { const n = posName(cfg.ts, p); if (n && !grid.includes(n)) grid.push(n); });
   const nOpt = G.diff === "normal" ? 4 : 6, others = grid.filter(x => x !== ans).sort(() => RNG() - .5).sort((x, y) => Math.abs(grid.indexOf(x) - grid.indexOf(ans)) - Math.abs(grid.indexOf(y) - grid.indexOf(ans))).slice(0, nOpt - 1);
   G.opts = others.concat(ans).sort((x, y) => grid.indexOf(x) - grid.indexOf(y)); G.ans = ans; G.t0 = performance.now(); ctDraw();
-  say("BEAT SLEUTH!", `Round ${G.round + 1} of 10. Bar ${pickE.b + 1}: which count is the glowing note?`); }
+  say("BEAT SLEUTH!", `${G.round + 1 >= 10 ? "Last one. " : ""}Bar ${pickE.b + 1}: which count is the glowing note?`); }
 function ctDraw(pick){ hud(); const sv = cfg.counts; cfg.counts = false; $("music").innerHTML = renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow() || G.line.bars.length}); cfg.counts = sv;
   document.querySelectorAll(`[data-k="m0-${G.target.b}-${G.target.i}"]`).forEach(x => x.classList.add("hot")); $("pad").hidden = true;
   controls(`<div class="ctopts">${G.opts.map(o => `<button class="btn ${G.done ? (o === G.ans ? "good" : o === pick ? "stop" : "alt") : "alt"} big" data-ct="${esc(o)}" ${G.done ? "disabled" : ""}>${G.done && o === G.ans ? "✓ " : G.done && o === pick ? "✗ " : ""}${esc(o)}</button>`).join("")}</div>${G.done ? `<button class="btn" id="nx">${G.round >= 10 ? "See score ▶" : "Next ▶"}</button>` : `<button class="btn" aria-hidden="true" tabindex="-1" style="visibility:hidden">Next ▶</button>`}`);   /* v3.43: the Next slot is always there so nothing jumps */
   document.querySelectorAll("[data-ct]").forEach(b => b.onclick = () => ctPick(b.dataset.ct));
   if (G.done){ $("nx").onclick = () => G.round >= 10 ? endGame(`${G.right} of 10 counts right`) : ctNew(); } }
 function ctPick(o){ if (G.done) return; G.done = true; G.round++; const secs = (performance.now() - G.t0) / 1000;
-  if (G.diff === "expert" && secs > 5){ G.streak = 0; jingle("buzz"); say("TOO SLOW!", `Expert: 5 seconds. It was “${G.ans}”.`); G.ctOk = false; }
+  if (G.diff === "expert" && secs > 5){ G.streak = 0; jingle("buzz"); say("TOO SLOW!", `Memory mode: 5 seconds. It was “${G.ans}”.`); G.ctOk = false; }
   else if (o === G.ans){ G.streak++; G.right++; const sp = ctSpeed(secs), gain = 100 + sp + 15 * (G.streak - 1); G.score += gain; jingle("point");
     say(`RIGHT! +${gain}`, `${sp ? `+${sp} speed bonus (${secs.toFixed(1)} s)` : `no speed bonus (${secs.toFixed(1)} s)`}${G.streak > 1 ? ` · ${G.streak} in a row` : ""}`); G.ctOk = true; }
   else { G.streak = 0; jingle("buzz"); say(`IT WAS “${G.ans}”`, "Count every subdivision from the start of the bar."); G.ctOk = false; }
@@ -3034,7 +3034,7 @@ try { const qp = new URLSearchParams(location.search), qc = qp.get("c"), ql = qp
   if (qg && GAMES[qg]) P.assigned = {g: qg, lv: ql !== null && SUBS[+ql] ? +ql : P.lv, at: dayKey()};
   if (qc){ P.cls = cleanCls(qc); } psave(); if (P.nick) menu(); else if (qc) { $("cls").value = P.cls; } } catch(_){}
 
-if (TOUCH){ const sp = document.getElementById('syncPad'); if (sp) sp.textContent = 'TAP HERE ON EVERY CLICK'; const pd = document.getElementById('pad'); if (pd) pd.textContent = 'TAP HERE'; }
+if (TOUCH){ const sp = document.getElementById('syncPad');  const pd = document.getElementById('pad'); if (pd) pd.textContent = 'TAP HERE'; }
 
 /* ---------- v3.23 PHONE BUZZER (student side) ---------- */
 const BP = {room:null, code:"", team:null, id: Math.random().toString(36).slice(2, 10), st:null, hello:0, wait:0, sent:false};
@@ -3090,7 +3090,7 @@ function markFeedback(res){ const svg = $("music").querySelector("svg"); if (!sv
       w.appendChild(tt); svg.appendChild(w); }
     else svg.appendChild(t); }); }
 function feedbackLine(res, extra){ const c = k => res.filter(r => r.st === k).length, early = res.filter(r => r.st === "ok" && r.d < 0).length, late = res.filter(r => r.st === "ok" && r.d >= 0).length;
-  const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`◀ ${early} early`); if (late) bits.push(`${late} late ▶`); const over = res.filter(r => r.over).length, sh = c("short") - over; if (sh) bits.push(`▬ ${sh} held too short`); if (over) bits.push(`▬ ${over} held into the rest`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
+  const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`${early} early`); if (late) bits.push(`${late} late`); const over = res.filter(r => r.over).length, sh = c("short") - over; if (sh) bits.push(`▬ ${sh} held too short`); if (over) bits.push(`▬ ${over} held into the rest`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
   let tip = ""; const hitD = res.filter(r => r.st === "good" || r.st === "ok").map(r => r.d), mean = hitD.length ? hitD.reduce((a, b) => a + b, 0) / hitD.length : 0;
   if (over) tip = "Let go when the rest starts: rests are silent."; else if (c("short")) tip = "Long notes: keep your finger DOWN for the whole note.";
   else if (early >= 2 && early > late * 2) tip = "You're rushing: wait for the beat.";
@@ -3116,8 +3116,8 @@ function endSyncShow(){ const box = $("endSync"); if (!box) return; const o = (G
 /* d49 DAILY SHARE: spoiler-free (no rhythm, no nickname) */
 function dailyShareText(){ const d = new Date(), M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const D = dailyState(), dn = D.done || {}, rs = dn.res || G.bestRes || [], pts = dn.sc != null ? dn.sc : G.best;
-  const sq = rs.map(st => st === "good" ? "\u{1F7E9}" : (st === "ok" || st === "short") ? "\u{1F7E8}" : "\u{1F7E5}").join("");
-  return `BANDCADE DAILY · ${d.getDate()} ${M[d.getMonth()]}\n${pts} pts\n${sq}\ncan you beat it? tinyurl.com/bandcadepractice`; }
+  const sq = rs.map(st => st === "good" ? "\u25A0" : (st === "ok" || st === "short") ? "\u25A3" : "\u25A1").join("");   /* rule 74: full = on time, half = close, empty = missed */
+  const no = dailyNo(); return `BANDCADE DAILY ${no[0] === "#" ? no : M[d.getMonth()] + " " + d.getDate()}\nSCORE ${pts}\n${sq}\ncan you beat it? bandcade.com`; }
 function dailyShareShow(){ const box = $("endShare"); if (!box) return; box.hidden = true; if (game !== "daily" || !(G.best > 0 || (dailyState().done || {}).sc > 0)) return;
   box.innerHTML = `<button class="btn" id="dShare" type="button">SHARE MY RESULT</button><span class="note" id="dShareOk" aria-live="polite"></span>`; box.hidden = false;
   $("dShare").onclick = async () => { const t = dailyShareText(), ok = $("dShareOk");
@@ -3165,11 +3165,14 @@ function progScreen(){ stopAll(); show("scrProg"); const D = P.days || {}, C = P
     <h3>PERSONAL BESTS</h3>${pbs.length ? `<ol class="ppb">${pbs.map(r => `<li><span>${GAMES[r.g].n} · ${esc(SUBS[r.l] ? SUBS[r.l].id : "")}</span><b>${r.s}</b></li>`).join("")}</ol>` : `<p class="note">Play a game: your bests show up here.</p>`}
     <p class="note">Saved on <b>this device</b> (this browser) only, not online, so come back on the same device to keep your streak. It doesn't depend on your nickname, but keep the same nickname so your class leaderboard scores stay together. Clearing the browser's data resets it.</p>`; }
 /* ---------- DAILY: one line for everyone, tempo-fair score, first-try bonus (claude/DAILY_SCORING_30NOV.md) ---------- */
+/* the same label as the Daily page + the 9pm video: #14, #15...; a date on days whose video has no number */
+function dailyNo(k = dayKey()){ const p = k.split("-").map(Number), U = (y, m, d) => Date.UTC(y, m - 1, d), t = U(p[0], p[1], p[2]), DAY = 864e5, dt = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][p[1] - 1] + " " + p[2];
+  if (t < U(2026, 12, 7)) return dt; const w = new Date(t).getUTCDay(); if (w === 2 || w === 4) return dt; let n = 13; for (let x = U(2026, 12, 7); x < t; x += DAY){ const v = new Date(x).getUTCDay(); if (v !== 2 && v !== 4) n++; } return "#" + n; }
 function dailyState(){ const d = dayKey(); if (!P.daily || P.daily.day !== d) P.daily = {day: d, tries: 0}; return P.daily; }
 function dailyBase(){ return SUBS[dailyLv()].bpm; }
 function dailyRange(){ const b = dailyBase(); return [Math.round(b * .75), Math.round(b * 2)]; }
 function dailyTempoX(bpm){ const [lo, hi] = dailyRange(), b = Math.max(lo, Math.min(hi, bpm)); return Math.pow(b / dailyBase(), .7); }
-function dailyHow(){ flashWarn("HOW DAILY SCORING WORKS", `Score = 1000 × accuracy² × tempo bonus (× 1.2 on your FIRST try today). Accuracy = how close every note is (missed, extra or held-too-short notes cost you). Faster tempo = bigger bonus, but accuracy counts more: slow + clean beats fast + messy. Tempo ${dailyRange()[0]}–${dailyRange()[1]}.`, 9000); }
+function dailyHow(){ flashWarn("HOW DAILY SCORING WORKS", `Score = 1200 × accuracy² × tempo bonus. Accuracy = how close every note is (missed, extra or held-too-short notes cost you). Faster tempo = bigger bonus, but accuracy counts more: slow + clean beats fast + messy. Tempo ${dailyRange()[0]}–${dailyRange()[1]}.`, 9000); }
 /* class board insert with the Daily's first-try flag + score version. If the database doesn't have those columns yet (supabase_v341.sql not run), it falls back to the old insert. */
 async function sbAddScoreX(cls, nick, g, lv, score, extra){ if (extra){ try { return await sbFetch("scores", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({cls, nick, game:g, lv, score, ...extra})}); } catch(e){ if (!/HTTP 4/.test(String(e && e.message))) throw e; } } return sbAddScore(cls, nick, g, lv, score); }
 
@@ -3177,25 +3180,32 @@ async function sbAddScoreX(cls, nick, g, lv, score, extra){ if (extra){ try { re
 function onboard(again){ stopAll(); show("scrOnb"); P.onb = 1; psave();
   $("onbGo").onclick = () => syncScreen(menu); $("onbSkip").onclick = menu; $("onbSkip").textContent = again ? "Back" : "Skip: let's play ▶"; }
 
-/* ---------- TAP SYNC, easier: tap the big pad, the clicks start with your first tap; every tap shows as a dot ---------- */
-const SY = {on:false, taps:[], t0:0, beat:.6, n:16, after:null};
-function syncScreen(after){ stopAll(); SY.after = after || null; SY.on = false; show("scrSync"); $("syncDots").innerHTML = ""; $("syncPad").classList.remove("live");
-  $("syncMsg").innerHTML = P.sync ? `Now: <b>${Math.abs(P.sync)} ms ${P.sync >= 0 ? "later" : "earlier"}</b> is fixed for this device. Run it again any time.` : `Phones and laptops add a tiny delay. Fix it once (10 seconds):`;
-  $("syncHow").innerHTML = `1. Volume up &nbsp; 2. Tap the big pad: the clicks start &nbsp; 3. Tap on <b>every</b> click`;
-  $("syncPad").textContent = "TAP HERE TO START"; $("syncGo").hidden = true; $("syncBack").textContent = after ? "Skip ▶" : "Done"; $("syncBack").hidden = false; if ($("syncEnd")) $("syncEnd").hidden = true; runBWire(); visDraw(); }
-function syncRun(){ const c = ac(); if ($("syncEnd")) $("syncEnd").hidden = true; if ($("syncBack")) $("syncBack").hidden = false; SY.on = true; SY.taps = []; SY.beat = 60 / 100; SY.t0 = c.currentTime + .4; $("syncDots").innerHTML = ""; $("syncGo").hidden = true;
-  for (let i = 0; i < SY.n; i++){ clickAt(SY.t0 + i * SY.beat, i % 4 === 0); cue(SY.t0 + i * SY.beat, () => { const p = $("syncPad"); p.classList.remove("blink"); void p.offsetWidth; p.classList.add("blink"); }); }
-  AU.raf = requestAnimationFrame(loop); $("syncPad").textContent = "TAP ON EVERY CLICK"; $("syncPad").classList.add("live"); $("syncMsg").textContent = "Keep going… (16 clicks)";
-  clearTimeout(SY.tm); SY.tm = setTimeout(syncDone, (SY.n * SY.beat + .9) * 1000); }
+/* ---------- TAP SYNC (d10): tap the pad = a full count-in bar (big 1 2 3 4 on the pad, no taps needed), then tap on 12 clicks ---------- */
+const SY = {on:false, taps:[], t0:0, beat:.6, lead:4, n:12, after:null};
+const syPad = (cls, html) => { const p = $("syncPad"); p.className = "pad " + cls; p.innerHTML = html; };
+const sySq = k => `<span class="sysq" aria-hidden="true">${Array.from({length: SY.n}, (_, i) => `<i class="${i < k ? "on" : ""}"></i>`).join("")}</span>`;
+function syncScreen(after){ stopAll(); clearTimeout(SY.tm); SY.after = after || null; SY.on = false; SY.end = 0; show("scrSync"); $("syncDots").innerHTML = "";
+  $("syncMsg").innerHTML = P.sync ? `This device is set to <b>${Math.abs(P.sync)} ms ${P.sync >= 0 ? "late" : "early"}</b>. Run it again any time.` : `Phones add a tiny delay. Fix it once: 10 seconds.`;
+  $("syncHow").innerHTML = `Volume up. You hear <b>1 2 3 4</b>, then tap on every click.`;
+  syPad("start", `<b>TAP TO START</b><small>COUNT-IN FIRST: 1 2 3 4</small>`); $("syncGo").hidden = true; $("syncBack").textContent = after ? "SKIP" : "DONE"; $("syncBack").hidden = !after; if ($("syncEnd")) $("syncEnd").hidden = true; runBWire(); visDraw(); }
+function syncRun(){ const c = ac(); stopAll(); if ($("syncEnd")) $("syncEnd").hidden = true; if ($("syncBack")) $("syncBack").hidden = !SY.after; SY.on = true; SY.taps = []; SY.beat = 60 / 100; SY.t0 = c.currentTime + .5 + SY.lead * SY.beat; $("syncDots").innerHTML = ""; $("syncGo").hidden = true;
+  syPad("live lead", `<b class="syn">READY</b><small>LISTEN</small>`); $("syncMsg").textContent = "Listen to the count-in."; $("syncHow").textContent = "Then tap on every click.";
+  for (let i = -SY.lead; i < SY.n; i++){ const t = SY.t0 + i * SY.beat; clickAt(t, (i + SY.lead) % 4 === 0);
+    cue(t, () => { if (!SY.on) return; if (i < 0){ syPad("live lead", `<b class="syn">${i + SY.lead + 1}</b><small>${i === -1 ? "GET READY" : "LISTEN"}</small>`); }
+      else { syPad("live", `<b class="syn">TAP</b>${sySq(i + 1)}`); if (!i){ $("syncMsg").textContent = "Now tap on every click."; $("syncHow").textContent = "12 clicks."; } }
+      const p = $("syncPad"); void p.offsetWidth; p.classList.add("blink"); }); }
+  AU.raf = requestAnimationFrame(loop); clearTimeout(SY.tm); SY.tm = setTimeout(syncDone, ((SY.lead + SY.n) * SY.beat + .9) * 1000); }
 function syncTap(e){ if (e){ if (e.type === "keydown" && (e.repeat || ["INPUT","SELECT"].includes(e.target.tagName))) return; e.preventDefault(); }
-  const c = ac(); if (!SY.on){ syncRun(); return; } const x = c.currentTime - (c.outputLatency || c.baseLatency || 0), k = Math.round((x - SY.t0) / SY.beat); if (k < 0 || k >= SY.n) return; const off = x - (SY.t0 + k * SY.beat);
-  SY.taps.push({k, off}); const d = document.createElement("i"); d.style.left = `${50 + Math.max(-48, Math.min(48, off * 1000 / 4))}%`; d.className = k < 3 ? "warm" : ""; $("syncDots").appendChild(d); }
-function syncDone(){ SY.on = false; $("syncPad").classList.remove("live"); const offs = SY.taps.filter(t => t.k >= 3 && Math.abs(t.off) < .25).map(t => t.off).sort((a, b) => a - b);
-  $("syncPad").textContent = "TAP HERE TO TRY AGAIN";
-  if (offs.length < 6){ $("syncMsg").textContent = "Not enough taps on the clicks. Try again: tap on every click."; syncEnd(false); return; }
+  const c = ac(); if (!SY.on){ if (Date.now() - (SY.end || 0) < 700) return; syncRun(); return; }   /* a tap just after the last click never restarts it */
+  const x = c.currentTime - (c.outputLatency || c.baseLatency || 0), k = Math.round((x - SY.t0) / SY.beat); if (k < 0 || k >= SY.n) return; const off = x - (SY.t0 + k * SY.beat);
+  SY.taps.push({k, off}); const d = document.createElement("i"); d.style.left = `${50 + Math.max(-48, Math.min(48, off * 1000 / 4))}%`; d.className = k < 1 ? "warm" : ""; $("syncDots").appendChild(d); }
+function syncDone(){ if (!SY.on || $("scrSync").hidden){ SY.on = false; return; }   /* left the screen: nothing is changed */
+  SY.on = false; SY.end = Date.now(); const offs = SY.taps.filter(t => t.k >= 1 && Math.abs(t.off) < .25).map(t => t.off).sort((a, b) => a - b); $("syncHow").textContent = "";
+  if (offs.length < 6){ syPad("start", `<b>TRY AGAIN</b><small>COUNT-IN FIRST: 1 2 3 4</small>`); $("syncMsg").textContent = "Not enough taps. Listen to 1 2 3 4, then tap on every click."; return; }
   const med = offs[Math.floor(offs.length / 2)], spread = offs[Math.floor(offs.length * .8)] - offs[Math.floor(offs.length * .2)]; P.sync = Math.round(med * 1000); P.synced = 1; psave(); jingle("point");
-  $("syncMsg").innerHTML = `✓ Done. Your taps land <b>${Math.abs(P.sync)} ms ${P.sync >= 0 ? "late" : "early"}</b> on this device, so the games now move every tap by that much.${spread > .08 ? " Your taps were a bit uneven: run it once more for a better fix." : ""}`;
-  $("syncBack").textContent = SY.after ? "Let's play ▶" : "Done"; syncEnd(true); }
+  syPad("done", `<b>SYNCED</b><small>${Math.abs(P.sync)} MS ${P.sync >= 0 ? "LATE" : "EARLY"}, FIXED</small>`);
+  $("syncMsg").innerHTML = spread > .08 ? "Your taps were a bit uneven. Run it once more for a better fix." : "Every game now moves your taps by that much.";
+  $("syncBack").textContent = SY.after ? "PLAY" : "DONE"; syncEnd(true); }
 (function(){ const sp = $("syncPad"); if (!sp) return; sp.onpointerdown = syncTap; document.addEventListener("keydown", e => { if (!$("scrSync").hidden && !["Escape","Tab","Shift","Enter"].includes(e.key)) syncTap(e); }); })();
 
 /* ---------- 🎺 MIC MODE (BETA): Speed Run listens to the instrument. Audio is analysed on the phone only (loudness envelope), never recorded or uploaded. ---------- */
@@ -3333,7 +3343,7 @@ function worldEnd(S){ const row = $("endWorld"); W.posted = false; W.last = null
     const bpm = Math.round(Math.max(30, Math.min(300, SPEEDLIKE.has(game) ? G.bpm : cfg.bpm)));
     W.last = {day: dayKey(), game, lv: String(S.lv), score: S.score, acc: acc === null || !isFinite(acc) ? null : Math.round(Math.max(0, Math.min(1, acc)) * 1000) / 1000, bpm,
       first: game === "daily" && !!G.bestFirst && P.wFirstDay !== dayKey(), mode: `tap:${game === "daily" ? "normal" : G.diff === "rests" ? "hard" : (G.diff || "normal")}`, score_v: game === "daily" ? 2 : 1}; }
-  row.hidden = !worldOnline(); $("wPost").hidden = !W.last; $("wPost").disabled = false; $("wPost").textContent = "🌍 Post to the World board"; }
+  row.hidden = !worldOnline(); $("wPost").hidden = !W.last; $("wPost").disabled = false; $("wPost").textContent = "POST TO THE WORLD BOARD"; }
 function worldSheet(){ let d = $("wSheet"); if (!d){ d = document.createElement("div"); d.id = "wSheet"; d.className = "lvsheet"; document.body.appendChild(d); } d.hidden = false; return d; }
 function worldClose(){ const d = $("wSheet"); if (d) d.hidden = true; }
 const worldNote = `<p class="note wnote">World board shows only this made-up name and your score. <a href="../privacy/" target="_blank" rel="noopener">Privacy</a></p>`;
@@ -3347,10 +3357,10 @@ function worldPick(after){ const d = worldSheet(), what = W.last ? `${GAMES[W.la
   $("wCancel").onclick = worldClose; $("wOk").onclick = () => { P.wok = 1; psave(); if (after) after(); else worldClose(); }; }
 async function worldPost(){ if (!W.last || W.posted) return; if (!P.wok) return worldPick(worldPost);
   const body = {day: W.last.day, game: W.last.game, lv: W.last.lv, nick_gen: worldName(), score: W.last.score, acc: W.last.acc, bpm: W.last.bpm, first: W.last.first, mode: W.last.mode, score_v: W.last.score_v};
-  $("wPost").disabled = true; $("wPost").textContent = "🌍 Posting…"; let ok = false;
+  $("wPost").disabled = true; $("wPost").textContent = "POSTING..."; let ok = false;
   try { await sbWorldPost(body); ok = true; } catch(_){}
-  if (ok){ W.posted = true; if (body.first) { P.wFirstDay = body.day; psave(); } $("wPost").textContent = "✓ On the World board"; worldBoard(body.game, +body.lv, `✓ Posted as <b>${esc(body.nick_gen)}</b>`); }
-  else { $("wPost").disabled = false; $("wPost").textContent = "🌍 Post to the World board"; worldBoard(body.game, +body.lv, null, true); } }
+  if (ok){ W.posted = true; if (body.first) { P.wFirstDay = body.day; psave(); } $("wPost").textContent = "ON THE WORLD BOARD"; worldBoard(body.game, +body.lv, `✓ Posted as <b>${esc(body.nick_gen)}</b>`); }
+  else { $("wPost").disabled = false; $("wPost").textContent = "POST TO THE WORLD BOARD"; worldBoard(body.game, +body.lv, null, true); } }
 /* the board: top 10 for one game + level (the Daily = today's line) */
 async function worldBoard(g, lv, msg, failed){ const d = worldSheet(); g = GAMES[g] ? g : "daily"; if (g === "daily") lv = dailyLv(); if (!SUBS[lv]) lv = cfg.lv;
   const per = g === "daily" ? "day" : (W.per || "week"), me = P.wname;
@@ -3383,6 +3393,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") worldClose()
 var SESS = {tries: 0, asked: false, scrollT: 0, quitT: 0}, LVS = {st: null};
 function dS(k){ return (DIFF[k] || DIFF.normal).s; }
 function lvChipHTML(i, df){ const S = SUBS[i]; if (!S) return ""; return `<b>LEVEL ${esc(S.id)}</b><span class="cn"> · ${esc(LEVELS[S.level].n.toUpperCase())}</span><span class="cd"><i class="sep"> · </i>${esc(dS(df).toUpperCase())}</span>`; }
+/* d10 (director 8 Dec: "level should be highest level"): the highest level you have a score on in that game (or your last one if that is higher) */
+function lvHigh(g){ if (g === "daily") return dailyLv(); let b = lvDefault(g); try { Object.keys(P.best || {}).forEach(k => { const [x, v] = k.split("|"); if (x === g && SUBS[+v] && (P.best[k].allS || 0) > 0 && SUB_ORDER.indexOf(+v) > SUB_ORDER.indexOf(b)) b = +v; }); } catch(_){} return b; }
 function lvDefault(g){ if (g === "daily") return dailyLv(); const L = P.lastLv || {}; return SUBS[L[g]] ? L[g] : SUBS[P.lv] ? P.lv : 0; }
 /* d53: the preview shows what THIS tier plays (PV_SHOW); the level list row (lpf) shows the whole level; the Daily draws today's real line */
 const FIGTOK = {q:[["q"]], qr:[["qr"]], e:[["8","8"]], er:[["8r","8"]], h:[["h"]], w:[["w"]], dh:[["dh"]], dq:[["dq"],["8"]], s:[["16","16","16","16"]], sy:[["8"],["q"],["8"]],
@@ -3451,8 +3463,8 @@ function syncAsk(why){ if (!$("scrGame").classList.contains("judged") || $("scrG
     <b id="saT">HAVE YOU SYNCED?</b>
     <p class="sabig">${why.dir ? `Your taps are all about <b>${why.ms} ms ${why.dir}</b>.` : (why.tough ? `That one was tough, and this device has never been synced.` : `This device has never been synced. It takes 10 seconds and makes the judging fair.`)}</p>
     <p class="note">Phones and laptops add a tiny delay${why.dir === "early" ? " (or your headphones do)" : ""}. Tap sync fixes it in 10 seconds, then you come straight back to ${esc(GAMES[g].n)} · LEVEL ${esc(S.id)}.</p>
-    <button class="btn" id="saGo">SYNC NOW <span aria-hidden="true">▶</span></button>
-    <div class="row lvbtns"><button class="btn alt sm" id="saNo">Not now</button><button class="btn alt sm" id="saNever">Don't ask again</button></div></div>`;
+    <button class="btn" id="saGo">SYNC NOW</button>
+    <div class="row lvbtns"><button class="btn alt sm" id="saNo">NOT NOW</button><button class="btn alt sm" id="saNever">DON'T ASK AGAIN</button></div></div>`;
   d.hidden = false; G.armed = false; G.ready = false;
   $("saGo").onclick = () => { d.hidden = true; if (typeof USE !== "undefined" && USE.add) try { USE.add("sync_prompt", "go", lv); } catch(_){}
     syncScreen(() => { setLevel(lv); startGame.quiet = true; startGame(g); }); };
@@ -3467,10 +3479,11 @@ function visDraw(){ const v = Math.round((+P.vis || 0)); $("visV").textContent =
 function visSet(dv){ P.vis = Math.max(-120, Math.min(250, Math.round((+P.vis || 0) + dv))); psave(); visApply(); visDraw(); }
 function visTest(){ const c = ac(); stopAll(); SY.on = false; const beat = 60 / 100, t0 = c.currentTime + .3; $("syncPad").classList.remove("live");
   for (let i = 0; i < 8; i++){ clickAt(t0 + i * beat, i % 4 === 0); cue(t0 + i * beat, () => { const p = $("syncPad"); p.classList.remove("blink"); void p.offsetWidth; p.classList.add("blink"); }); }
+  syPad("live", `<b class="syn">WATCH</b>`); setTimeout(() => { if (!SY.on && !$("scrSync").hidden) syPad("start", `<b>TAP TO START</b><small>COUNT-IN FIRST: 1 2 3 4</small>`); }, 5400);
   AU.raf = requestAnimationFrame(loop); $("syncMsg").textContent = "Watch the pad: does it flash WITH the click? Too soon: tap Later. Too late: tap Earlier."; }
 /* after Tap sync: one big LET'S PLAY (back to where you came from) + TRY AGAIN */
 function syncEnd(ok){ const e = $("syncEnd"); if (!e) return; e.hidden = false; $("syncPlay").hidden = !ok; $("syncAgain").classList.toggle("alt", !!ok); $("syncBack").hidden = !!ok;
-  $("syncPlay").innerHTML = `LET'S PLAY <span aria-hidden="true">▶</span>`; if (!TOUCH) (ok ? $("syncPlay") : $("syncAgain")).focus(); }
+  $("syncPlay").textContent = "PLAY"; if (!TOUCH) (ok ? $("syncPlay") : $("syncAgain")).focus(); }
 /* ---------- quit warning: the first tap arms it ("Sure? Tap again"), a second tap within 3 s quits ---------- */
 function quitArmed(){ const b = $("quit"), busy = game && (G.score > 0 || G.round > 0 || G.armed); if (!busy) return true;
   if (Date.now() - SESS.quitT < 3000){ SESS.quitT = 0; return true; }
@@ -5053,7 +5066,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
 
   /* row 116: secondary end-screen info behind DETAILS (closed every time a game ends) */
   const btn = $$("endMoreBtn"), box = $$("endMore");
-  const setOpen = on => { box.hidden = !on; btn.setAttribute("aria-expanded", String(on)); btn.textContent = on ? "HIDE DETAILS" : "DETAILS"; };
+  const setOpen = on => { box.hidden = !on; btn.setAttribute("aria-expanded", String(on)); btn.textContent = "DETAILS"; };
   btn.onclick = () => setOpen(box.hidden);
   const _end = endGame; endGame = function(){ setOpen(false); const r = _end.apply(this, arguments); return r; };
   /* the tap-sync hint inside DETAILS gets a small marker on the button so it isn't missed */
@@ -5206,7 +5219,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       <div class="luav">${src ? `<img alt="Your player" src="${src}">` : ""}</div><h2>${E(String(name).toUpperCase())}</h2>
       ${nx ? `<p class="lunx">${E(nx)}</p>` : ""}
       <div class="lubt"><button type="button" class="btn" id="lu54c">CUSTOMIZE</button><button type="button" class="btn alt" id="lu54k">CONTINUE</button></div>
-      <p class="lufree">New looks use in-game points only. Nothing costs real money, ever. What you earn stays yours.</p></div>`;
+      <p class="lufree">New looks cost BEATS. What you earn stays yours.</p></div>`;
     o.hidden = false; try { jingle("win"); } catch(_){}
     $$("lu54k").onclick = () => { o.hidden = true; };
     $$("lu54c").onclick = () => { o.hidden = true; const b = $$("bcpOpen"); if (b) b.click(); };
@@ -5317,7 +5330,7 @@ addEventListener("resize", () => requestAnimationFrame(endFit56));
 const _end = window.endGame;
 window.endGame = endGame = function(){ const r = _end.apply(this, arguments);
   try { let c = $$("pf56"); const s = $$("scrEnd");
-    if (!c){ c = document.createElement("div"); c.id = "pf56"; c.innerHTML = `<p>Your score is saved on this device. Pick a nickname to put your scores on a class or World board.</p><button type="button" class="btn" id="pf56b">PICK A NICKNAME</button>`;
+    if (!c){ c = document.createElement("div"); c.id = "pf56"; c.innerHTML = `<p>Pick a nickname to put your scores on a board.</p><button type="button" class="btn alt" id="pf56b">PICK A NICKNAME</button>`;
       const main = s.querySelector(".endmain"); if (main) main.parentNode.insertBefore(c, main.nextSibling); else s.appendChild(c);
       $$("pf56b").onclick = () => { try { $$("chg").click(); } catch(_){ show("scrSetup"); } }; }
     c.hidden = !!P.nick; } catch(e){ console.warn("pf56", e); }
@@ -5452,7 +5465,7 @@ if (typeof _lvd === "function") window.lvsDraw = lvsDraw = function(){ const r =
   psave = function(){ try { if (typeof game !== "undefined" && game === "daily" && P.daily && P.daily.tries > 0 && P.daily.day === today()){
         if (mark()) setTimeout(toast, 900); } } catch(_){}
     return _ps.apply(this, arguments); };
-  function toast(){ var n = dstreak(), t = document.getElementById("dstkToast");
+  function toast(){ var se = document.getElementById("scrEnd"); if (se && !se.hidden) return;   /* the end screen already says it */ var n = dstreak(), t = document.getElementById("dstkToast");
     if (!t){ t = document.createElement("div"); t.id = "dstkToast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
     t.innerHTML = FLAME + '<b>DAILY STREAK: ' + n + ' ' + word(n) + '</b><span>' + (n === 1 ? "One round a day keeps it going." : "Kept! One round a day keeps it going.") + '</span>';
     t.hidden = false; t.classList.remove("go"); void t.offsetWidth; t.classList.add("go");
@@ -5951,7 +5964,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
 #home60 .t62 .dly .sk61{display:block;margin-top:3px;font:400 7px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.08em;color:#A4B0C6}
 #home60 .t62 .dly .sk61.on{color:#FFC42E}
 #home60 .t62 .dly .sk61[hidden]{display:none}
-#home60 .t62 .dly:has(.sk61.on:not([hidden])) .sub{display:none}
+#home60 .t62 .dly.d10done .sk61{display:none}
 @media (orientation:landscape) and (max-height:500px){#home60.lcab .t62{grid-column:2;grid-row:1}}
 #home60 .c61 .cab.z62{transition:transform .52s cubic-bezier(.65,0,.35,1),opacity .3s!important}
 #home60 .c61 .cab.z62 .fl,#home60 .c61 .cab.z62 .sh{animation:none!important}
@@ -6034,7 +6047,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
 #lv62 .start:active{transform:translateY(2px);box-shadow:0 1px 0 #8A6A12}
 #lv62 .more{background:var(--p2);border:2px solid var(--line);border-radius:12px;font:400 10px PS2,"Press Start 2P",monospace;letter-spacing:.08em;min-height:54px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
 #lv62 .more[aria-expanded="true"]{border-color:var(--cy);color:var(--cy)}
-#lv62 .more svg{width:10px;height:10px;transition:transform .15s}
+#lv62 .more svg{fill:currentColor;width:12px;height:8px;transition:transform .15s}
 #lv62 .more[aria-expanded="true"] svg{transform:rotate(180deg)}
 #lv62 .mp{display:grid;gap:8px;border:2px solid var(--line);border-radius:12px;background:var(--p1);padding:10px}
 #lv62 .mp[hidden]{display:none}
@@ -6088,7 +6101,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   const COL = {speed: "#5BD0E6", hear: "#E86AA6", sd: "#B48CFF", key: "#8F96B8", count: "#6FE0A6", daily: "#FFC42E"};
   const NAME = {speed: "SPEED RUN", hear: "SOUND CHECK", sd: "STAFF DEFENDER", key: "KEY TRAP", count: "BEAT SLEUTH", daily: "DAILY CHALLENGE", copy: "WHICH LINE?", right: "WHO PLAYED IT RIGHT?"};
   const DESC = {speed: "Tap the rhythm. Every clean line is faster. 2 lives.", hear: "Hear it first, then find it: two ways to play.", sd: "Name each note before Glitch steals it. Your staff, your range: set it up on the next screen.",
-    key: "Glitch hides traps in the key signature. Pick your instrument, read the key, tap every note that changes.", count: "One note lights up. Which count is it? 10 rounds. Faster = more points.",
+    key: "Glitch hides traps in the key signature. Pick your instrument, read the key, tap every note that changes.", count: "One note lights up. Which count is it? Faster = higher score.",
     daily: "Everyone in the world gets the same line today. One try: pick your tempo, then play it once."};
   const STEPS = [["A", "Learn"], ["B", "Intermediate"], ["C", "Hard"], ["D", "Expert"]];
   const DFK = ["normal", "hard", "rests", "expert"], DFN = {normal: "NORMAL", hard: "NO HELP", rests: "+ EXTRA RESTS", expert: "MEMORY"};
@@ -6107,7 +6120,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   const marOn = () => ls("bcMar54") === "1";
   function stars(L){ try { return window.BCP ? +BCP.stars(L) || 0 : 0; } catch(_){ return 0; } }
   function starRow(b){ return [1, 2, 4].map(x => I("star", !!(b & x))).join("") + (b & 8 ? I("crown", true) : ""); }
-  function pick(g){ try { const v = lvDefault(g); const S = SUBS[v]; if (S) return {lv: S.level, step: S.tier}; } catch(_){} return {lv: 0, step: 0}; }
+  function pick(g){ try { const v = lvHigh(g); const S = SUBS[v]; if (S) return {lv: S.level, step: S.tier}; } catch(_){} return {lv: 0, step: 0}; }
   function best(g, v){ try { const b = (P.best || {})[`${g}|${v}`]; return b ? b.allS || 0 : 0; } catch(_){ return 0; } }
   function gIcon(k){ try { const T = $$("tiles"), t = k === "sd" ? $$("sdTile") : k === "key" ? null : T && T.querySelector(`:scope > [data-g="${k === "hear" ? "copy" : k}"]`), s = t && t.querySelector("b svg"); if (s) return s.outerHTML; } catch(_){}
     return k === "key" ? '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="2" height="14"/><rect x="10" y="1" width="2" height="14"/><rect x="2" y="5" width="13" height="2"/><rect x="2" y="10" width="13" height="2"/></svg>' : ""; }
@@ -6117,12 +6130,13 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   const ST = {};
   let cur = null, moreOpen = false;
   function el(){ let o = $$("lv62"); if (o) return o; o = document.createElement("div"); o.id = "lv62"; o.hidden = true; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
-    o.innerHTML = `<div class="top"><button type="button" class="bk" id="lv62bk">${AL}GAMES</button><span class="bts" id="lv62bts"></span></div><div class="strp" id="lv62strp"></div><div class="bd" id="lv62bd"></div>`;
+    o.innerHTML = `<div class="top"><button type="button" class="bk" id="lv62bk">${AL}BACK</button><span class="bts" id="lv62bts"></span></div><div class="strp" id="lv62strp"></div><div class="bd" id="lv62bd"></div>`;
     document.body.appendChild(o); $$("lv62bk").onclick = () => close(); o.addEventListener("keydown", e => { if (e.key === "Escape") close(); }); return o; }
 
+  const d10Clr = v => { try { return !!((P.lvUp59 || {})[v] || (P.clear || {})[v]); } catch(_){ return false; } };   /* same test as MY PROGRESS */
   function picker(k, g, st){ const L = st.lv, sp = st.step, v = subOf(L, sp), Lv = LEVELS[L] || {n: ""}, b = stars(L);
     let h = `<div class="lvh"><button type="button" class="lvar" data-mv="-1" aria-label="Easier" ${L === 0 && sp === 0 ? "disabled" : ""}>${AL}</button><div class="lvcur"><small>LEVEL</small><b>${L + 1}${"ABCD"[sp]}</b><span class="nm">${H(Lv.n)}</span><span class="st" aria-label="${(b & 1) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0)} of 3 stars${b & 8 ? ", crown" : ""}">${starRow(b)}</span></div><button type="button" class="lvar" data-mv="1" aria-label="Harder" ${L === 19 && sp === 3 ? "disabled" : ""}>${AR}</button></div>`;
-    h += `<div class="steps" role="radiogroup" aria-label="Step">${STEPS.map((s, i) => `<button type="button" role="radio" aria-checked="${i === sp}" data-step="${i}"><b>${s[0]}</b><small>${s[1]}</small></button>`).join("")}</div>`;
+    h += `<div class="steps" role="radiogroup" aria-label="Step">${STEPS.map((s, i) => `<button type="button" role="radio" aria-checked="${i === sp}" data-step="${i}" class="${d10Clr(subOf(L, i)) ? "clr" : ""}"><b>${s[0]}</b><small>${s[1]}</small></button>`).join("")}</div>`;
     const strip = `<div class="lstrip" role="radiogroup" aria-label="Level 1 to 20">${LEVELS.slice(0, 20).map((x, i) => { const sb = stars(i); return `<button type="button" role="radio" aria-checked="${i === L}" data-lv="${i}" class="${i === 19 ? "boss" : ""}${sb & 1 ? " clr" : ""}" aria-label="Level ${i + 1}: ${H(x.n)}${sb & 1 ? ", cleared" : ""}"><b>${i + 1}</b><span>${[1, 2, 4].map(q => `<i class="${sb & q ? "on" : ""}"></i>`).join("")}${sb & 8 ? '<i class="cw"></i>' : ""}</span></button>`; }).join("")}</div>`;
     h = strip + h;   /* ONE LOOK (director 8 Dec): the 1-20 strip goes ABOVE the level pill */
     const goal = {speed: "GOAL: 5 GREAT LINES IN A ROW = LEVEL UP", copy: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", right: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", count: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES"}[g] || "";
@@ -6136,7 +6150,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     if (k === "hear"){ h += g === "copy" ? `<div class="pv"><small>HOW A ROUND WORKS</small><div class="flow"><div class="s"><b>1</b><span>Hear one line, once. No music on screen yet.</span></div><div class="s"><b>2</b><span>Three lines appear. Which one did you hear?</span></div></div></div>`
       : `<div class="pv"><small>PLAYER 1 OR PLAYER 2?</small><div class="flow"><div class="s"><b>1</b><span>Two players play the same line.</span></div><div class="s"><b>2</b><span>One of them messes up one note. Tap who got it right.</span></div></div></div>`; }
     if (k === "speed") h += `<div class="chips"><span>ENDLESS</span><span>2 LIVES</span><span>FASTER EVERY CLEAN LINE</span></div>`;
-    if (k === "count") h += `<div class="chips"><span>10 ROUNDS</span><span>FASTER = MORE POINTS</span></div>`;
+    if (k === "count") h += `<div class="chips"><span>3 LIVES</span><span>FASTER = HIGHER SCORE</span></div>`;
     if (["speed", "hear", "count"].includes(k)){
       h += picker(k, g, st);
       h += `<div class="go"><button type="button" class="start" id="lv62go">START${st.df !== "normal" ? `<small>${DFN[st.df]}</small>` : ""}</button><button type="button" class="more" id="lv62more" aria-expanded="${moreOpen}" aria-controls="lv62mp">MORE${DN}</button></div>`;
@@ -6149,9 +6163,8 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
       h += `<button type="button" class="row" data-lb="1">${I("trophy")}<span class="t"><b>LEADERBOARDS</b><span class="d">Your class board and the world board.</span></span>${I("chev")}</button></div>`; }
     if (k === "daily"){ let v = 0, f = "", sk = ""; try { v = dailyLv(); f = lvFig(v, null, dailyLine(v, dayKey())); } catch(_){}
       try { const t = $$("tiles"), dt = t && t.querySelector(':scope > [data-g="daily"]'), s = dt && dt.querySelector(".dstk"); sk = s ? s.textContent.replace(/\s+/g, " ").trim() : ""; } catch(_){}
-      h += `<div class="pv"><small>TODAY'S LINE · LEVEL ${H(SUBS[v] ? SUBS[v].id : "")}</small>${f}</div><div class="chips"><span>SAME LINE FOR EVERYONE</span><span>ONE TRY A DAY</span></div>${sk ? `<p class="stk">${H(sk)}</p>` : ""}<p class="goal">TODAY <span>· ${best("daily", v)}</span></p>`;
-      h += `<div class="go one"><button type="button" class="start" id="lv62go">START</button></div><button type="button" class="row" data-lb="1">${I("trophy")}<span class="t"><b>LEADERBOARDS</b><span class="d">Today's world board.</span></span>${I("chev")}</button>`; }
-    if (k === "sd") h += `<div class="pv"><small>HOW IT PLAYS</small><video muted loop playsinline autoplay preload="metadata" aria-label="Staff Defender: a few seconds of real play" src="staff-defender/preview.webm"></video></div><div class="chips"><span>YOUR STAFF</span><span>YOUR RANGE</span><span>SPEED LADDER OR KEYS</span></div><p class="note">Clef, instrument, range, mode and music are on the next screen.</p><div class="go one"><button type="button" class="start" id="lv62go">START</button></div>`;
+      h += `<div class="pv"><small>TODAY'S LINE · DAILY ${H(dailyNo())}</small>${f}</div><div class="chips"><span>SAME LINE FOR EVERYONE</span><span>ONE TRY A DAY</span></div>${sk ? `<p class="stk">${H(sk)}</p>` : ""}`;
+      h += `<div class="go one" id="d10d"><button type="button" class="start" id="lv62go">START</button></div><button type="button" class="row" data-lb="1">${I("trophy")}<span class="t"><b>LEADERBOARDS</b><span class="d">Today's world board.</span></span>${I("chev")}</button>`; }
     if (k === "key"){ const gr = st.kg || (st.kg = ktGrp()), kb = ktBest(), kl = st.kl || (st.kl = 1);
       h += `<span class="lab">YOUR INSTRUMENT</span><div class="grp" role="radiogroup" aria-label="Your instrument">${KT_G.map(x => `<button type="button" role="radio" data-kg="${x[0]}" aria-checked="${x[0] === gr}"><b>${mus(x[1])}</b><small>${H(x[2])}</small></button>`).join("")}</div>`;
       h += `<span class="lab">LEVEL</span><div class="knum" role="radiogroup" aria-label="Level">${KT_L.map((n, i) => { const sb = +kb[gr + (i + 1)] || 0; return `<button type="button" role="radio" data-kl="${i + 1}" aria-checked="${kl === i + 1}" class="${/^Boss/.test(n) ? "boss" : ""}" aria-label="Level ${i + 1}: ${H(n)}, ${sb} of 3 stars"><b>${i + 1}</b><span>${[0, 1, 2].map(q => `<i class="${q < sb ? "on" : ""}"></i>`).join("")}</span></button>`; }).join("")}</div>`;
@@ -6161,7 +6174,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     const vid = bd.querySelector("video"); if (vid){ vid.addEventListener("error", () => { const pv = vid.parentNode; if (pv) pv.remove(); }); try { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch(_){} }
     const s2 = bd.querySelector(".lstrip"); if (s2){ const on = s2.querySelector('[aria-checked="true"]'); if (on) s2.scrollLeft = Math.max(0, on.offsetLeft - s2.clientWidth / 2 + 22); }
   }
-  function redraw(k){ const bd = $$("lv62bd"), top = bd ? bd.scrollTop : 0, s = bd && bd.querySelector(".lstrip"), sl = s ? s.scrollLeft : null; body(k); if (bd) bd.scrollTop = top; const s2 = bd && bd.querySelector(".lstrip"); if (s2 && sl != null) s2.scrollLeft = sl; }
+  function redraw(k){ const bd = $$("lv62bd"), top = bd ? bd.scrollTop : 0, s = bd && bd.querySelector(".lstrip"), sl = s ? s.scrollLeft : null; body(k); if (bd) bd.scrollTop = top; const s2 = bd && bd.querySelector(".lstrip"); if (s2 && sl != null){ s2.scrollLeft = sl; const on = s2.querySelector('[aria-checked="true"]'); if (on && (on.offsetLeft < sl + 4 || on.offsetLeft + on.offsetWidth > sl + s2.clientWidth - 4)) s2.scrollLeft = Math.max(0, on.offsetLeft - s2.clientWidth / 2 + 22); } }
   function wire(k, g, st){ const bd = $$("lv62bd");
     bd.querySelectorAll("[data-hm]").forEach(b => b.onclick = () => { ls("bcHear60", b.dataset.hm); delete ST.hear; redraw(k); });
     bd.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { let i = st.lv * 4 + st.step + (+b.dataset.mv); i = Math.max(0, Math.min(79, i)); st.lv = i >> 2; st.step = i & 3; redraw(k); });
@@ -6193,7 +6206,8 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     try { if (k !== "daily" && window.__CAB61 && __CAB61.unzoom) __CAB61.unzoom(); } catch(_){}
     setTimeout(() => { hide(); try { const c = document.querySelector("#home60 .c61 .cab.ctr") || document.querySelector("#home60 .c61 .stg"); if (c) c.focus({preventScroll: true}); } catch(_){} }, RM ? 200 : 260); }
   let busy = false;
-  function open(k, nozoom){ if (busy) return; if (k === "hear" && !GAMES.copy) return;
+  function open(k, nozoom){ if (busy) return;
+    if (k === "sd"){ busy = true; let w = 0; const go = () => { if (w) return; w = 1; busy = false; start("sd"); }; if (nozoom || RM || !window.__CAB61 || !__CAB61.zoom){ go(); return; } try { __CAB61.zoom(go); } catch(_){ go(); } setTimeout(go, 900); return; } if (k === "hear" && !GAMES.copy) return;
     if (nozoom || RM || !window.__CAB61 || !__CAB61.zoom){ show(k); return; }
     busy = true; let done = false; const fin = () => { if (done) return; done = true; busy = false; show(k); };
     try { __CAB61.zoom(fin); } catch(_){ fin(); } setTimeout(fin, 900); }
@@ -6209,7 +6223,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     if (k === "key"){ location.href = "key-trap/"; return; }
     const g = k === "hear" ? hearMode() : k === "speed" && marOn() && GAMES.marathon ? "marathon" : k; if (!GAMES[g]) return; lvScreen(g); lvsPlay(); }
   function top(dailyIcon, dailyId){ return `<div class="t62"><button type="button" class="cont" id="t62c" aria-label="Continue: ${H(contSub())}"><span class="ic">${PLAYI}</span><span class="tx"><span class="lb">CONTINUE</span>${contSub().split(" · ").map(x => `<span class="sub">${H(x)}</span>`).join("")}</span></button>`
-    + `<button type="button" class="dly" id="t62d" aria-label="Daily Challenge, level ${H(dailyId)}"><span class="ic">${dailyIcon}</span><span class="tx"><span class="lb">DAILY</span><span class="sub">LEVEL ${H(dailyId)}</span><span class="sk61" hidden></span></span></button></div>`; }
+    + `<button type="button" class="dly" id="t62d" aria-label="Daily Challenge ${H(dailyNo())}"><span class="ic">${dailyIcon}</span><span class="tx"><span class="lb">DAILY</span><span class="sub">${H(dailyNo())}</span><span class="sk61" hidden></span></span></button></div>`; }
   function wireTop(root){ const q = id => root ? root.querySelector("#" + id) : $$(id), c = q("t62c"), d = q("t62d"); if (c) c.onclick = e => { e.preventDefault(); cont(); }; if (d) d.onclick = e => { e.preventDefault(); open("daily", true); }; }
   window.__T62 = {top, wireTop};
 })();
@@ -6755,7 +6769,7 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
   const ORDER = ["speed", "sd", "hear", "key", "count"];
   function tile(k){ const T = $$("tiles"); if (!T) return null; return k === "sd" ? $$("sdTile") : T.querySelector(`:scope > [data-g="${k}"]`); }
   function icon(k){ if (k === "key") return KEYSVG; const t = tile(k === "hear" ? "copy" : k), s = t && t.querySelector("b svg"); return s ? s.outerHTML : ""; }
-  function lvId(g){ try { const v = g === "daily" ? dailyLv() : lvDefault(g); return SUBS[v] ? SUBS[v].id : ""; } catch(_){ return ""; } }
+  function lvId(g){ try { const v = lvHigh(g); return SUBS[v] ? SUBS[v].id : ""; } catch(_){ return ""; } }
   function best(gs){ let m = 0; try { Object.keys(P.best || {}).forEach(k => { const g = k.split("|")[0]; if (gs.includes(g)) m = Math.max(m, +(P.best[k].allS || 0)); }); } catch(_){} return m; }
   function hearMode(){ try { return localStorage.getItem("bcHear60") === "right" ? "right" : "copy"; } catch(_){ return "copy"; } }
   function lastG(){ try { const g = localStorage.getItem("bcLast60"); return ORDER.includes(g) && g !== "key" ? g : "speed"; } catch(_){ return "speed"; } }
@@ -7188,7 +7202,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
   const css = document.createElement("style"); css.textContent = `
   #d9done{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(10,12,30,.82);padding:16px}
   #d9done[hidden]{display:none}
-  #d9done .bx{background:#10122A;border:3px solid #5BD0E6;box-shadow:0 0 0 3px #181A22,0 8px 0 #000;max-width:340px;width:100%;padding:18px 16px;text-align:center;color:#FFF6E4;font-family:Fredoka,system-ui,sans-serif}
+  #d9done .bx{background:#10122A;border:3px solid #5BD0E6;box-shadow:0 0 0 3px #181A22,0 8px 0 #000;max-width:340px;width:100%;padding:18px 16px;text-align:center;color:#FFF6E4;font-family:Fred,Fredoka,system-ui,sans-serif}
   #d9done .t{font-family:PS2,"Press Start 2P",monospace;font-size:13px;letter-spacing:.14em;color:#FFC42E;line-height:1.6}
   #d9done .pts{font-family:PS2,"Press Start 2P",monospace;font-size:26px;letter-spacing:.08em;margin:14px 0 10px}
   #d9done .sq{display:flex;gap:6px;justify-content:center;margin:0 0 12px}
@@ -7235,7 +7249,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
   const TITLE = {speed:"SPEED RUN", hear:"SOUND CHECK", count:"BEAT SLEUTH"};   /* approved names 8 Dec (ONE_LOOK_DECISIONS) */
   const END = {speed:"Tap when a note starts. Hold the long notes.<br>Next: a new line each round, a bit faster.",
     hear:"Read the line first. Then listen for the player who changes it.<br>Next: 5 right = LEVEL UP. 3 lives.",
-    count:"Every note starts on a count. Find it.<br>Next: 5 right = LEVEL UP. 3 lives. Faster = more points."};
+    count:"Every note starts on a count. Find it.<br>Next: 5 right = LEVEL UP. 3 lives. Faster = higher score."};
   const tutOf = k => { try { return (P.tut || {})[k]; } catch(_){ return null; } };
   function played(k){ try { return Object.keys(P.best || {}).some(b => PLAYED[k].some(g => b.indexOf(g + "|") === 0)); } catch(_){ return false; } }
   const shown = {};
@@ -7246,7 +7260,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
 #l0[hidden],#l0 [hidden]{display:none!important}
 #l0 *{box-sizing:border-box}
 #l0 .l0top{width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
-#l0 .l0back{background:none;border:2px solid #5BD0E6;color:#5BD0E6;font:10px PS2,"Press Start 2P",monospace;letter-spacing:.12em;padding:9px 10px;border-radius:8px}
+#l0 .l0back{background:rgba(255,196,46,.08);border:2px solid #FFC42E;color:#FFC42E;min-height:40px;font:10px PS2,"Press Start 2P",monospace;letter-spacing:.12em;padding:9px 10px;border-radius:8px}
 #l0 .l0skip{background:none;border:2px solid #FFC42E;color:#FFC42E;font:10px PS2,"Press Start 2P",monospace;letter-spacing:.12em;padding:9px 10px;border-radius:8px}
 #l0 .l0tag{font:10px PS2,"Press Start 2P",monospace;letter-spacing:.14em;color:#5BD0E6;margin-top:6px}
 #l0 h2{font:400 34px Lilita,"Lilita One",sans-serif;letter-spacing:.06em;color:#FFC42E;margin:4px 0 2px;text-align:center;line-height:1}
@@ -7256,14 +7270,15 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
 #l0 .l0dots i.ok{background:#4CC97A}
 #l0 .l0say{min-height:44px;font-size:17px;font-weight:600;text-align:center;max-width:340px;line-height:1.25}
 #l0 .l0card{position:relative;width:100%;max-width:400px;background:#FFF6E4;border-radius:12px;border:3px solid #5BD0E6;margin:8px 0 6px;padding:4px 0 0}
-#l0 .l0card.p1{border-color:#009E73}#l0 .l0card.p2{border-color:#CC79A7}
+#l0 .l0card.p1{border-color:#5BD0E6}#l0 .l0card.p2{border-color:#E86AA6}
 #l0 .l0who{position:absolute;left:10px;top:6px;font:9px PS2,"Press Start 2P",monospace;letter-spacing:.08em;color:#10122A}
 #l0 svg.l0staff{display:block;width:100%;height:auto}
 #l0 .l0sq{display:flex;gap:6px;justify-content:center;min-height:16px;margin:2px 0}
 #l0 .l0sq i{width:14px;height:14px;display:block}
 #l0 .l0res{min-height:22px;font:11px PS2,"Press Start 2P",monospace;letter-spacing:.08em;text-align:center;color:#FFC42E;margin:4px 0;line-height:1.5}
 #l0 .l0padw{position:relative;width:100%;max-width:400px;flex:1 1 auto;min-height:120px;max-height:260px;display:flex;margin-top:6px}
-#l0 .l0pad{position:relative;flex:1;border:0;border-radius:16px;background:#E86AA6;color:#10122A;font:16px PS2,"Press Start 2P",monospace;letter-spacing:.12em;box-shadow:0 6px 0 #9c3f6d;overflow:hidden;touch-action:none}
+#l0 .l0pad{position:relative;flex:1;border:0;border-radius:16px;background:#E86AA6;color:#10122A;font:16px PS2,"Press Start 2P",monospace;letter-spacing:.12em;box-shadow:0 6px 0 #9c3f6d;overflow:hidden;touch-action:none;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#l0 .l0pad .fill[style*="width:0"],#l0 .l0pad .fill[style*="width: 0"]{visibility:hidden}
 #l0 .l0pad.down{transform:translateY(5px);box-shadow:0 1px 0 #9c3f6d;background:#f08bbb}
 #l0 .l0pad .fill{position:absolute;left:0;bottom:0;height:100%;width:0;background:rgba(255,196,46,.65)}
 #l0 .l0pad span{position:relative}
@@ -7274,7 +7289,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
 #l0 .l0ans.two{grid-template-columns:1fr 1fr}#l0 .l0ans.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 #l0 .l0a{border:3px solid #5BD0E6;background:#1a1d3d;color:#FFF6E4;border-radius:12px;padding:16px 4px;font:13px PS2,"Press Start 2P",monospace;letter-spacing:.06em;min-height:64px}
 #l0 .l0a small{display:block;font:600 13px Fred,Fredoka,sans-serif;letter-spacing:0;margin-top:6px;opacity:.85}
-#l0 .l0a.p1{border-color:#009E73}#l0 .l0a.p2{border-color:#CC79A7}
+#l0 .l0a.p1{border-color:#5BD0E6}#l0 .l0a.p2{border-color:#E86AA6}
 #l0 .l0a.lit{background:#5BD0E6;color:#10122A}
 #l0 .l0a.ok{background:#4CC97A;color:#10122A;border-color:#4CC97A}#l0 .l0a.bad{background:#F06E5A;color:#10122A;border-color:#F06E5A}
 #l0 .l0a:disabled{opacity:.45}#l0 .l0a.lit:disabled,#l0 .l0a.ok:disabled{opacity:1}
@@ -7384,7 +7399,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
       playhead(rel, Q); let g = false, gp = false;
       R.st.notes.forEach((n, i) => { const tn = n.b * Q; glow(i, !R.res[i] && rel > tn - .45 && rel < tn + .05);
         if (!R.res[i] && rel > tn + WIN){ R.res[i] = "miss"; noteCol(i, "miss"); }
-        if (R.ghostOn && R.st.ghost.indexOf(i) >= 0){ const len = n.h ? n.h * Q * .95 : .16; if (rel > tn - .5 && rel < tn + len + .2) g = true; if (rel >= tn - .03 && rel < tn + len) gp = true; } });
+        if (R.ghostOn && R.st.ghost.indexOf(i) >= 0){ const len = n.h ? n.h * Q * .95 : .16; if (rel > -.12 && rel > tn - .5 && rel < tn + len + .2) g = true;   /* never during COUNT 1-4 */ if (rel >= tn - .03 && rel < tn + len) gp = true; } });
       ghost(g, gp);
       if (R.cur >= 0){ const n = R.st.notes[R.cur], tt = ac().currentTime - lat(), f = Math.min(1, (tt - R.held[R.cur]) / (.75 * n.h * Q)); $0("l0fill").style.width = (f * 100).toFixed(1) + "%"; $0("l0padt").textContent = f >= 1 ? "GOOD HOLD" : "HOLD…"; }
       if (rel > SPAN + .25){ judge(); return; }
@@ -7532,7 +7547,7 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
 /* row 396: home DAILY tile when today's try is done = SEE SCORE, tap = today's score card (no redo) */
 (() => { const done = () => { try { return !!dailyState().done; } catch(_){ return false; } };
   function upd(){ const d = document.getElementById("t62d"); if (!d) return; const sub = d.querySelector(".sub"); if (!sub) return;
-    if (done()){ if (sub.textContent !== "SEE SCORE"){ sub.dataset.d9h = sub.dataset.d9h || sub.textContent; sub.textContent = "SEE SCORE"; d.setAttribute("aria-label", "Daily Challenge done today: see your score"); } }
+    d.classList.toggle("d10done", done()); if (done()){ if (sub.textContent !== "SEE SCORE"){ sub.dataset.d9h = sub.dataset.d9h || sub.textContent; sub.textContent = "SEE SCORE"; d.setAttribute("aria-label", "Daily Challenge done today: see your score"); } }
     else if (sub.dataset.d9h && sub.textContent === "SEE SCORE"){ sub.textContent = sub.dataset.d9h; delete sub.dataset.d9h; } }
   setInterval(upd, 400); upd();
   document.addEventListener("click", e => { const d = e.target.closest && e.target.closest("#t62d"); if (!d || !done() || /[?&]daily=/.test(location.search)) return;
@@ -7628,7 +7643,7 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
 .d9beat{display:block;width:100%;min-height:56px;margin:14px 0 4px;border:0;border-radius:12px;background:#FFC42E;color:#10122A;font:400 14px/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.08em;box-shadow:0 5px 0 #8a6400;cursor:pointer;padding:10px}
 .d9beat:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6400}
 #d9w{border:2px solid #5BD0E6;border-radius:12px;background:#151837;padding:9px 10px;margin:6px 0 0;width:100%;box-sizing:border-box;text-align:center;color:#FFF6E4}
-@media (max-height:800px){#d9w.ask{position:fixed;left:10px;right:10px;bottom:10px;width:auto;z-index:60;box-shadow:0 0 0 100vmax rgba(5,6,15,.55)}}#d9w[hidden]{display:none!important}#d9w b{display:block;font:400 11px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.04em;color:#5BD0E6}
+@media (max-height:800px),(max-width:700px){#d9w.ask{position:fixed;left:10px;right:10px;bottom:10px;width:auto;z-index:60;box-shadow:0 0 0 100vmax rgba(5,6,15,.55)}}#d9w[hidden]{display:none!important}#d9w b{display:block;font:400 11px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.04em;color:#5BD0E6}
 #d9w p{margin:2px 0 6px;font-size:15px;line-height:1.3}#d9w .rw{display:flex;gap:10px}#d9w .rw button{flex:1;min-height:48px;border-radius:10px;font:400 12px PS2,"Press Start 2P",monospace;letter-spacing:.08em;cursor:pointer;border:2px solid #2E3366;background:#1F2350;color:#FFF6E4}
 #d9w .rw .y{background:#FFC42E;border-color:#FFC42E;color:#10122A}#d9w .rw button:only-child{flex:1}
 </style>
@@ -7646,7 +7661,7 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
     const body = {day: row.day, game: row.game, lv: row.lv, nick_gen: worldName(), score: row.score, acc: row.acc, bpm: row.bpm, first: row.first, mode: row.mode, score_v: row.score_v};
     let ok = false; try { await sbWorldPost(body); ok = true; } catch(_){}
     W.busy = false; if (W.last !== row) return;                       /* a new game started meanwhile */
-    if (ok){ W.posted = true; if (body.first){ P.wFirstDay = body.day; psave(); } $$("wPost").textContent = "On the World board"; $$("wPost").disabled = true; line("ON THE WORLD BOARD<br>AS " + esc(body.nick_gen).toUpperCase(), "SEE THE BOARD").onclick = () => see(row); }
+    if (ok){ W.posted = true; if (body.first){ P.wFirstDay = body.day; psave(); } $$("wPost").textContent = "ON THE WORLD BOARD"; $$("wPost").disabled = true; line("ON THE WORLD BOARD<br>AS " + esc(body.nick_gen).toUpperCase(), "SEE THE BOARD").onclick = () => see(row); }
     else line("COULDN'T REACH THE WORLD BOARD", "TRY AGAIN").onclick = post; }
   const _we = worldEnd;
   window.worldEnd = worldEnd = function(S){ _we.apply(this, arguments); W.busy = false; const c = box(); c.hidden = true;
@@ -7668,7 +7683,85 @@ function d9Tempo(){ try { const A = ac(); if (A.state === "suspended") A.resume(
   setInterval(lock, 400);
 })();
 </script>
-<style id="d9w">#lifeFx b{font:400 18px/1.3 PS2,monospace!important;letter-spacing:.08em}#lifeFx small{font:400 10px/1.4 PS2,monospace!important;letter-spacing:.1em}#lifeFx span{display:flex;justify-content:center;gap:10px;letter-spacing:0!important;margin:6px 0}#lifeFx i{display:block;width:34px;height:34px}#lifeFx i svg{width:100%;height:100%;display:block}#lifeFx i.off{filter:grayscale(1) brightness(.55)}body.playing #scrGame #dsync{display:none}#scrGame .controls:has(#dsync)>#hear,#scrGame .controls>#dsync{flex:1 1 0!important;min-width:0!important;padding-left:6px!important;padding-right:6px!important;letter-spacing:.04em!important;white-space:nowrap;font-size:10px!important}#scrGame:has(#dsync) .tapbt{display:none}@media (max-width:350px){#scrGame .controls:has(#dsync)>#hear,#scrGame .controls>#dsync{font-size:8px!important}}@media (max-height:620px){#scrGame:has(#dsync) .holdtip{display:none}}</style>
+<style id="d9wcss">#lifeFx b{font:400 18px/1.3 PS2,monospace!important;letter-spacing:.08em}#lifeFx small{font:400 10px/1.4 PS2,monospace!important;letter-spacing:.1em}#lifeFx span{display:flex;justify-content:center;gap:10px;letter-spacing:0!important;margin:6px 0}#lifeFx i{display:block;width:34px;height:34px}#lifeFx i svg{width:100%;height:100%;display:block}#lifeFx i.off{filter:grayscale(1) brightness(.55)}body.playing #scrGame #dsync{display:none}#scrGame .controls:has(#dsync)>#hear,#scrGame .controls>#dsync{flex:1 1 0!important;min-width:0!important;padding-left:6px!important;padding-right:6px!important;letter-spacing:.04em!important;white-space:nowrap;font-size:10px!important}#scrGame:has(#dsync) .tapbt{display:none}@media (max-width:350px){#scrGame .controls:has(#dsync)>#hear,#scrGame .controls>#dsync{font-size:8px!important}}@media (max-height:620px){#scrGame:has(#dsync) .holdtip{display:none}}</style>
+<style id="d10css">
+/* ---- style pack 2: one wordmark (no gap, PRACTICE pink), three button kinds (gold / cyan outline / gold link), Press Start for every button ---- */
+.logo{gap:0!important}.logo b,.logo i{letter-spacing:.06em}.logo span{color:#E86AA6!important;margin-left:10px!important}
+.btn,.lvbox .btn,#d9done .btn,.syncend #syncPlay,.syncend #syncAgain{font:400 11px/1.35 PS2,"Press Start 2P",monospace!important;letter-spacing:.08em!important;word-spacing:-.1em;text-transform:uppercase;border-radius:12px}
+.btn:not(.alt):not(.good):not(.ok):not(.stop):not(.lvb){background:#FFC42E;color:#0D1422;box-shadow:0 4px 0 #8A6A12}
+.btn.alt:not(.lvb),#scrGame .btn.alt:not(#quit):not(.lvb),#scrEnd .btn.alt{background:#1B2740!important;border:2px solid #5BD0E6!important;color:#FFF6E4!important;box-shadow:none!important}
+#lv62 .more{border-color:#5BD0E6}#lv62 .steps button.clr:not([aria-checked="true"]){border-color:#FFC42E;color:#FFC42E;background:rgba(255,196,46,.1)}#lv62 .steps button.clr[aria-checked="true"]{box-shadow:0 0 0 2px #FFC42E}
+/* ---- player marks: a true circle and a true square, centered on the text ---- */
+.wsh{display:inline-block!important;width:11px;height:11px;flex:none;margin:0 8px 0 0!important;background:currentColor;vertical-align:-1px}.wsh.c{border-radius:50%}.btn .wsh{vertical-align:-1px}
+.wrwho .p1,.wrwho .p2,.wrwho.on{display:inline-flex;align-items:center}.wrwho.on{display:flex}.btn.pp1 i.wsh{color:#5BD0E6}.btn.pp2 i.wsh{color:#E86AA6}.btn.playing i.wsh{color:inherit}
+#scrGame .controls .btn.playing{position:relative;z-index:1}#scrGame #ctl .btn.playing.pp1{background:#5BD0E6!important;color:#0D1422!important;transform:none}#scrGame #ctl .btn.playing.pp2{background:#E86AA6!important;border-color:#E86AA6!important;color:#0D1422!important;transform:none}#scrGame .controls{row-gap:12px}#scrGame #hudRnd:empty{display:none!important}
+/* ---- long-note tip: gone once the marks are on the music, so a tick or X never sits on it ---- */
+#scrGame.judged .holdtip{visibility:hidden}
+/* ---- BEATS card: readable width ---- */
+#pwarn.bxIntro{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(340px,calc(100vw - 32px))!important;max-width:none!important;box-sizing:border-box}#pwarn.bxIntro b{font-size:22px}
+/* ---- TAP SYNC: one screen ---- */
+#scrSync:not([hidden]){display:flex;flex-direction:column;gap:8px}#scrSync h2{font-size:30px!important;margin:0}#scrSync p{margin:0}#syncMsg{font-size:17px;line-height:1.3;min-height:1.3em}#syncHow{font-size:15px;min-height:1.3em}
+#syncPad{flex:none;min-height:112px!important;height:clamp(112px,calc(100dvh - 450px),330px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#1B2740;border:3px solid #5BD0E6!important;border-radius:16px;color:#FFF6E4;font:400 14px/1.4 PS2,monospace;letter-spacing:.1em;text-align:center}
+#syncPad b{font-weight:400;font-size:17px}#syncPad b.syn{font-size:44px;line-height:1.1;letter-spacing:.04em}#syncPad small{font:400 9px/1.6 PS2,monospace;letter-spacing:.08em;color:#A4B0C6}
+#syncPad.start{background:rgba(255,196,46,.14);border-color:#FFC42E!important}#syncPad.start b{color:#FFC42E}#syncPad.live:not(.lead){background:#E86AA6;border-color:#E86AA6!important;color:#0D1422}#syncPad.done{border-color:#6FE0A6!important}#syncPad.done b{color:#6FE0A6}
+.sysq{display:grid;grid-template-columns:repeat(12,12px);gap:4px}.sysq i{width:12px;height:12px;background:rgba(13,20,34,.25)}.sysq i.on{background:#0D1422}
+.sdots{margin:0!important;font:400 8px PS2,monospace!important;text-transform:uppercase;opacity:1!important;color:#A4B0C6}.syncend{gap:8px}.syncend #syncPlay,.syncend #syncAgain{min-height:52px!important;font-size:12px!important}
+.vislab summary.visbtn{margin-top:0!important;box-shadow:none!important;border-color:#5BD0E6!important;background:#1B2740!important;min-height:48px;padding:6px 12px;max-width:none}.vislab summary.visbtn span{font:400 10px PS2,monospace!important;letter-spacing:.08em;color:#FFF6E4}
+@media (max-height:700px){#scrSync{padding-top:10px!important;padding-bottom:10px!important;gap:6px!important}#scrSync h2{font-size:24px!important}#syncMsg{font-size:15px}#syncHow{font-size:14px}#syncHow:empty{display:none}.vislab summary.visbtn{min-height:44px}.vislab summary.visbtn small{display:none}.sdots>div{height:18px!important}.sdots i{top:3px!important}#syncPad b.syn{font-size:34px}#syncPad{gap:8px}}
+/* ---- end screen: one screen ---- */
+#scrEnd #endRank:not(:has(.up)){display:none}#scrEnd .endmain{margin-top:6px}#scrEnd .endmain .btn{min-height:48px}
+#scrEnd .endmain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}#scrEnd .endmain #again,#scrEnd .endmain #d10star{grid-column:1/-1}#scrEnd .endmain #endLv,#scrEnd .endmain #d10lb{padding:6px 4px;font-size:10px!important;letter-spacing:.03em!important}#scrEnd .endmain #endLv[hidden]+#d10lb{grid-column:1/-1}
+#endLv .d9cl{display:block;margin:3px 0 0;font-size:8px}#d10star svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+#scrEnd.d10dly #again{display:none}#scrEnd #dShare{min-height:52px}
+#scrEnd .b59endrow{margin-top:8px}#scrEnd #endLv.btn{background:#1B2740!important;border:2px solid #5BD0E6!important;color:#FFF6E4!important;box-shadow:none!important}body.d10hh>.wrap>header{display:none!important}body.l0on{overflow:hidden;height:100dvh}
+.b59up .b59steps button[aria-checked="true"]{background:#5BD0E6!important;border-color:#5BD0E6!important;color:#0D1422!important}.b59up .b59df button b{font-size:clamp(9px,2.7vw,12px)!important;letter-spacing:0!important;white-space:normal!important;line-height:1.1}
+@media (max-height:620px){#pf56 p{display:none}#pf56{padding:0!important;border:0!important;background:none!important}#endCls54 #endCls{font-size:11px}}
+#endMore:not([hidden]){position:fixed;inset:0;z-index:900;margin:0;background:#0D1422;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));text-align:center;box-sizing:border-box}
+#endMore>*{width:100%;max-width:480px;margin:0!important;box-sizing:border-box}#endMore>[hidden]{display:none!important}
+#d10dh{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:2px solid #2D3B57}#d10dh button svg{width:8px;height:12px;fill:currentColor;margin-right:8px;vertical-align:-2px}#d10dh button{min-height:44px;padding:0 14px;border:2px solid #FFC42E;border-radius:11px;background:rgba(255,196,46,.08);color:#FFC42E;font:400 10px/1 PS2,monospace;letter-spacing:.1em}#d10dh b{font:400 14px/1.3 PS2,monospace;color:#FFC42E;letter-spacing:.06em}
+#d10bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#d10bt div{border:2px solid #2D3B57;border-radius:12px;background:#121B2E;padding:10px 4px}#d10bt b{display:block;font:400 14px PS2,monospace;color:#FFF6E4}#d10bt small{display:block;margin-top:6px;font:400 8px PS2,monospace;letter-spacing:.06em;color:#A4B0C6}
+#endMore #endB{display:none}#d10rk{font-size:16px;line-height:1.35;color:#A4B0C6}#d10rk b{color:#FFF6E4}#endMore #endCmp{position:static}
+@media (max-height:700px){#scrEnd.end54 #endS{font-size:46px!important}#scrEnd .b59fin{margin:0}#scrEnd #endX{font-size:14px}}
+/* ---- DAILY setup fills the screen ---- */
+@media (max-width:700px){#lv62bd:has(#d10d){display:flex}#lv62bd:has(#d10d)>.in{flex:1;width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:12px}#lv62bd:has(#d10d) .pv{flex:1 1 150px;max-height:300px}#lv62bd:has(#d10d) .pv .lvsfig svg{height:clamp(92px,17dvh,150px)!important;max-height:150px!important}#lv62bd:has(#d10d) .start{min-height:64px;font-size:16px}}
+body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-left:12px!important;padding-right:12px!important}body[data-ol2g="daily"] #scrGame #hudLv .cn{flex:0 1 auto}
+#scrGame .controls .btn.pp1,#scrGame .controls .btn.pp2{flex:1 1 calc(50% - 8px)!important;min-width:0!important;max-width:calc(50% - 4px);padding-left:6px!important;padding-right:6px!important;white-space:nowrap}#musicWrap.b59hasgoal:has(#wrWho){padding-top:34px!important}
+#d9w .rw button:not(.y){border-color:#5BD0E6;background:#1B2740}
+@media (max-width:359px){#syncPad small{font-size:7px}#scrGame .controls .btn.pp1,#scrGame .controls .btn.pp2{font-size:10px!important;letter-spacing:.02em!important}}
+</style>
+<script id="d10js">
+(function(){ const $$ = id => document.getElementById(id);
+  /* DETAILS is its own page with BACK: your bests, rank, sync fix, class code, how you compare */
+  const more = $$("endMore"), btn = $$("endMoreBtn"); document.body.appendChild(more);
+  const dh = document.createElement("div"); dh.id = "d10dh"; dh.innerHTML = '<button type="button" id="d10bk"><svg viewBox="0 0 4 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h1v1H3zM2 1h1v1H2zM1 2h1v1H1zM0 3h1v1H0zM1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3z"/></svg>BACK</button><b>DETAILS</b>'; more.prepend(dh);
+  const bt = document.createElement("div"); bt.id = "d10bt"; dh.after(bt); const rk = document.createElement("p"); rk.id = "d10rk"; bt.after(rk);
+  const shut = () => { more.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  $$("d10bk").onclick = () => { shut(); try { btn.focus({preventScroll: true}); } catch(_){} };
+  addEventListener("keydown", e => { if (e.key === "Escape" && !more.hidden){ shut(); e.stopPropagation(); } }, true);
+  btn.addEventListener("click", () => { more.scrollTop = 0; });
+  const _show = show; window.show = show = function(id){ if (id !== "scrEnd") shut(); return _show.apply(this, arguments); };
+  /* #msg never ends in "...": smaller type until the whole title fits */
+  const msg = $$("msg"); function fitMsg(){ msg.style.removeProperty("font-size"); let f = parseFloat(getComputedStyle(msg).fontSize), n = 0; while (msg.scrollWidth > msg.clientWidth + 1 && f > 9 && n++ < 24){ f -= 1; msg.style.setProperty("font-size", f + "px", "important"); } }
+  new MutationObserver(fitMsg).observe(msg, {childList: true, characterData: true, subtree: true}); addEventListener("resize", fitMsg);
+  /* end screen */
+  const DN = {hard: "NO HELP", expert: "MEMORY"}, TAB = {speed: "speed", marathon: "speed", copy: "hear", right: "hear", count: "count", daily: "daily"};
+  const lb = document.createElement("button"); lb.type = "button"; lb.className = "btn alt"; lb.id = "d10lb"; lb.textContent = "LEADERBOARDS"; $$("endLv").after(lb);
+  lb.onclick = () => { const L = window.__OL3LB; if (!L) return; const t = TAB[game] || "all"; if (L.S.mode[t]) L.S.mode[t] = game; if (t !== "daily" && t !== "all") L.S.lv[game] = cfg.lv; L.open(t); };
+  const st = document.createElement("button"); st.type = "button"; st.className = "btn alt"; st.id = "d10star"; st.hidden = true; $$("again").after(st);
+  function star(){ st.hidden = true; if (game === "daily" || game === "marathon" || G.mic) return; let b = 0; try { b = BCP.stars(SUBS[cfg.lv].level) | 0; } catch(_){} if (!(b & 1)) return;
+    const d = !(b & 2) ? "hard" : !(b & 4) ? "expert" : null; if (!d) return; const n = d === "hard" ? 2 : 3, g = game, lv = cfg.lv;
+    st.innerHTML = `${window.B59I ? B59I.star(1) : ""}STAR ${n}: TRY ${DN[d]}`; st.hidden = false; st.onclick = () => { P.diff = d; psave(); setLevel(lv); startGame(g); }; }
+  function fit(){ const s = $$("scrEnd"), B = document.body.classList; B.remove("d10hh"); if (!s || s.hidden) return; s.style.zoom = ""; s.style.minHeight = ""; const r = document.scrollingElement; if (r.scrollHeight <= innerHeight){ const h0 = s.offsetHeight; let room = innerHeight - s.getBoundingClientRect().top - 12; if (room <= h0) return; s.style.minHeight = room + "px"; const ov = r.scrollHeight - innerHeight; if (ov > 0){ room -= ov; s.style.minHeight = room > h0 ? room + "px" : ""; } return; }
+    let z = 1; const sq = m => { while (z > m && r.scrollHeight > innerHeight){ z -= .02; s.style.zoom = z.toFixed(2); } }; sq(.84); if (r.scrollHeight > innerHeight){ B.add("d10hh"); sq(.66); } }
+  let raf = 0; const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => requestAnimationFrame(fit)); };
+  const _e = endGame; window.endGame = endGame = function(){ const r = _e.apply(this, arguments);
+    try { $$("scrEnd").classList.toggle("d10dly", game === "daily"); star();
+      const b = bestOf(game + (G.mic ? "~mic" : "")); bt.innerHTML = [["TODAY", b.today], ["THIS WEEK", b.week], ["ALL TIME", b.all]].map(([t, v]) => `<div><b>${(+v || 0).toLocaleString("en-US")}</b><small>${t}</small></div>`).join("");
+      const R = rankNow(); rk.innerHTML = `Rank: <b>${esc(R.name)}</b>. ${esc(rankNextLine(R))}`; } catch(e){ console.warn("d10", e); }
+    later(); return r; };
+  new MutationObserver(later).observe($$("scrEnd"), {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"]}); addEventListener("resize", later);
+})();
+</script>
 </body>
-<!-- practice ol3 (8 Dec) -->
+<!-- practice d10 -->
 </html>
