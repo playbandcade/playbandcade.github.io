@@ -3498,7 +3498,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Nothing is sent with Do Not Track / Global Privacy Control on, by test robots (navigator.webdriver), off the real site, or on a device marked "don't count" from the stats page.
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
-  const VER = "d9r", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut"]);
+  const VER = "d9r-pl", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut","player_new","player_back","visit_back"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -3545,7 +3545,13 @@ const USE = (() => {
     USE.wrap("rmPhone", () => USE.add("remote_join"));
     if (typeof RM !== "undefined" && RM && RM.phone) USE.add("remote_join");   /* the phone remote may start before this script */
   } else {
-    USE.wrap("startGame", a => { const g = a[0]; USE.add("game_start", g, lvNow()); if (g === "daily") USE.add("daily_play", "daily", lvNow()); });
+    const SEEN = "bandcade-seen-v1", dayOf = t => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    const cameBack = () => { if (USE.off) return; try { const now = dayOf(Date.now()); let v = null; try { v = JSON.parse(localStorage.getItem(SEEN) || "null"); } catch(_){}
+      const out = []; if (!v || v.d !== now || !Array.isArray(v.p)){ if (v && typeof v.d === "string" && v.d < now) out.push("visit_back"); v = {d: now, p: []}; }
+      const open = window.BCP ? BCP.name() : "", all = JSON.parse(localStorage.getItem("bandcade-player-v1") || "{}").profiles || [], pl = open && all.find(q => q.name === open);
+      if (pl && pl.made && dayOf(pl.made) < now && !v.p.includes(pl.made)){ v.p.push(pl.made); out.push("player_back"); }
+      localStorage.setItem(SEEN, JSON.stringify(v)); out.forEach(e => USE.add(e)); } catch(_){} };
+    USE.wrap("startGame", a => { cameBack(); const g = a[0]; USE.add("game_start", g, lvNow()); if (g === "daily") USE.add("daily_play", "daily", lvNow()); });
     USE.wrap("endGame", () => USE.add("game_finish", (typeof game === "string" ? game : ""), lvNow()));
     USE.wrap("bzJoin", () => { if (typeof BP !== "undefined" && BP.room) USE.add("buzzer_join"); });
   }
@@ -4481,7 +4487,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
       $("blOwn").checked = !!ctx.own; $("blOwn").onchange = e => ctx.own = e.target.checked;
       $("blDone").onclick = () => { const name = cls(nm);
         S.profiles.push({name, world: world(nm), salt: ctx.salt, hash: ctx.hash, iter: 100000, own: !!ctx.own, look: ctx.look, pts: 0, beats: 0, owned: [], stars: {}, pb: {}, pbd: {}, sessions: 0, dailies: 0, clears: [], day: today(), today: 0, made: Date.now()}); absorbGuest(S.profiles[S.profiles.length - 1]);
-        save(); setOpen(name); sync(); go("locker", {tab: "look"}); toast(canSave ? `Welcome, ${name}!` : "This browser isn't saving (private mode?). Your player lasts until you close it."); };
+        save(); try { if (canSave) USE.add("player_new"); } catch(_){} setOpen(name); sync(); go("locker", {tab: "look"}); toast(canSave ? `Welcome, ${name}!` : "This browser isn't saving (private mode?). Your player lasts until you close it."); };
     }
   }
   function swatches(box, list, cur, on, lockFn){ list.forEach(([v, col, label]) => { const b = document.createElement("button"); b.className = "bl-sw"; b.style.background = col;
