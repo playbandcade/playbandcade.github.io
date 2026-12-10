@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script id="bcBg">/* sound stops in the background: the home music used to wake its own audio up again while the app was away */
+(function(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var L=[],M=[],R=C.prototype.resume,HP=HTMLMediaElement.prototype,PL=HP.play;
+function W(o){var c=o?new C(o):new C();L.push(c);return c}W.prototype=C.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;
+C.prototype.resume=function(){if(document.hidden){this._bcW=1;return Promise.resolve()}return R.apply(this,arguments)};
+HP.play=function(){if(this.tagName==="AUDIO"){if(M.indexOf(this)<0)M.push(this);if(document.hidden){this._bcW=1;return Promise.resolve()}}return PL.apply(this,arguments)};
+function hide(){L.forEach(function(c){if(c.state!=="closed"&&c.state!=="suspended"){c._bcW=1;try{c.suspend().catch(function(){})}catch(_){}}});M.forEach(function(a){if(!a.paused){a._bcW=1;a.pause()}})}
+function show(){if(document.hidden)return;M.forEach(function(a){if(a._bcW){a._bcW=0;try{var p=PL.call(a);p&&p.catch(function(){})}catch(_){}}});L.forEach(function(c){if(c._bcW&&c.state!=="closed"){c._bcW=0;try{R.call(c).catch(function(){})}catch(_){}}})}
+document.addEventListener("visibilitychange",function(){document.hidden?hide():show()});addEventListener("pagehide",hide);addEventListener("pageshow",show);document.addEventListener("freeze",hide);})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0D1422">
 <meta name="description" content="Staff Defender: a free note-reading game for band, orchestra and piano students. Name each note before Glitch steals it.">
@@ -275,7 +282,7 @@ function lifeFx(n, mx){ let o = document.getElementById("lifeFx"); if (!o){ o = 
 const USE2 = (() => { const SB = {url:"https://nhcawhfoemijwkzepdpc.supabase.co", key:"sb_publishable_iCZwPAijhwilWLGJTK69Yg_C5d-yqDz"};
   const page = "sd", ver = "sd54b", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
-    || location.hostname !== "playbandcade.github.io" || localStorage.getItem("bandcade-nocount") === "1"; } catch(_){ off = true; }
+    || !/^((www\.)?bandcade\.com|playbandcade\.github\.io)$/.test(location.hostname) || localStorage.getItem("bandcade-nocount") === "1"; } catch(_){ off = true; }
   const q = []; let t = 0, sess = false;
   function dev(){ const w = Math.min(screen.width || innerWidth, screen.height || innerHeight), touch = matchMedia("(pointer: coarse)").matches;
     return w < 600 ? "phone" : touch && w < 1100 ? "tablet" : innerWidth >= 1800 ? "projector" : "desktop"; }
@@ -613,9 +620,9 @@ const BOARD = Q.get("board") === "1"; const TURNS = {list: [], n: 0};
 try { const t = JSON.parse(sessionStorage.getItem("sd.turns") || "null"); if (t && Array.isArray(t.list)) Object.assign(TURNS, t); } catch(_){}
 const turnsSave = () => { try { sessionStorage.setItem("sd.turns", JSON.stringify(TURNS)); } catch(_){} };
 const save = () => store.set("cfg51", cfg);   /* d51: own key (see migration note) */
-const LIVE_HOST = /github\.io$/.test(location.hostname) || location.protocol === "file:";
+const LIVE_HOST = /(github\.io|bandcade\.com)$/.test(location.hostname) || location.protocol === "file:";
 const rngTxt = () => { const r = E.rangeOf(cfg); return E.ascii(r[0]) + "-" + E.ascii(r[1]); };
-function assignURL(){ const u = new URL(LIVE_HOST ? location.href : "https://playbandcade.github.io/practice/staff-defender/"); u.search = ""; u.hash = ""; const [lo, hi] = E.rangeOf(cfg);
+function assignURL(){ const u = new URL(LIVE_HOST ? location.href : "https://bandcade.com/practice/staff-defender/"); u.search = ""; u.hash = ""; const [lo, hi] = E.rangeOf(cfg);
   const p = new URLSearchParams({clef: cfg.clef, inst: cfg.inst, t: cfg.track, lv: cfg.lv, lo: E.ascii(lo), hi: E.ascii(hi)}); if (cfg.mode === "inf") p.set("mode", "inf"); return u.toString() + "?" + p.toString(); }
 const bestKey = () => ["d51", cfg.track, cfg.inst, rngTxt(), cfg.lv].join("|") + (cfg.mode === "inf" ? "|inf" : "");
 /* bests from d50 and older stay in storage (never wiped); the start screen shows the top one for this instrument */
@@ -689,7 +696,7 @@ function drawLook(){ const box = $("lookChips"); box.innerHTML = ""; const th = 
   const t = document.createElement("button"); t.className = "sw th"; t.id = "themeBtn"; t.setAttribute("aria-label", "Staff color: " + th.name + " (tap to change)");
   t.innerHTML = `<svg viewBox="0 0 40 24" aria-hidden="true"><rect width="40" height="24" rx="6" fill="${th.bg}" stroke="${th.ink}" stroke-opacity=".4"/>${[6, 9, 12, 15, 18].map(y => `<rect x="5" y="${y - .4}" width="30" height=".8" fill="${th.ink}"/>`).join("")}</svg><span>${th.name} staff</span>`;
   t.onclick = () => { SFX.tick(); cfg.theme = cfg.theme === "paper" ? "dark" : "paper"; save(); drawLook(); }; box.appendChild(t); }
-$("assignBtn").onclick = () => { const i = E.instById(cfg.inst); document.querySelector("#linkBox b").textContent = `ASSIGN: ${i.name} · notes ${rngTxt()} · ${cfg.track === "keys" ? "Keys" : "Speed ladder"} level ${cfg.lv}. Students open the link and press START.`; $("linkTxt").value = assignURL(); if (!LIVE_HOST) document.querySelector("#linkBox b").textContent += ` (PREVIEW: this link starts working once ${GAME_NAME} is on playbandcade.github.io)`; $("linkBox").hidden = false; $("linkTxt").select(); };
+$("assignBtn").onclick = () => { const i = E.instById(cfg.inst); document.querySelector("#linkBox b").textContent = `ASSIGN: ${i.name} · notes ${rngTxt()} · ${cfg.track === "keys" ? "Keys" : "Speed ladder"} level ${cfg.lv}. Students open the link and press START.`; $("linkTxt").value = assignURL(); if (!LIVE_HOST) document.querySelector("#linkBox b").textContent += ` (PREVIEW: this link starts working once ${GAME_NAME} is on bandcade.com)`; $("linkBox").hidden = false; $("linkTxt").select(); };
 $("linkClose").onclick = () => $("linkBox").hidden = true;
 $("moreDone").onclick = () => { $("moreOpts").hidden = true; $("start").focus({preventScroll: true}); };
 $("moreBtn").onclick = $("moreBtn2").onclick = () => { SFX.tick(); $("moreOpts").hidden = false; };
