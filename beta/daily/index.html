@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script id="bcBg">/* sound stops in the background: the home music used to wake its own audio up again while the app was away */
+(function(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var L=[],M=[],R=C.prototype.resume,HP=HTMLMediaElement.prototype,PL=HP.play;
+function W(o){var c=o?new C(o):new C();L.push(c);return c}W.prototype=C.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;
+C.prototype.resume=function(){if(document.hidden){this._bcW=1;return Promise.resolve()}return R.apply(this,arguments)};
+HP.play=function(){if(this.tagName==="AUDIO"){if(M.indexOf(this)<0)M.push(this);if(document.hidden){this._bcW=1;return Promise.resolve()}}return PL.apply(this,arguments)};
+function hide(){L.forEach(function(c){if(c.state!=="closed"&&c.state!=="suspended"){c._bcW=1;try{c.suspend().catch(function(){})}catch(_){}}});M.forEach(function(a){if(!a.paused){a._bcW=1;a.pause()}})}
+function show(){if(document.hidden)return;M.forEach(function(a){if(a._bcW){a._bcW=0;try{var p=PL.call(a);p&&p.catch(function(){})}catch(_){}}});L.forEach(function(c){if(c._bcW&&c.state!=="closed"){c._bcW=0;try{R.call(c).catch(function(){})}catch(_){}}})}
+document.addEventListener("visibilitychange",function(){document.hidden?hide():show()});addEventListener("pagehide",hide);addEventListener("pageshow",show);document.addEventListener("freeze",hide);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Bandcade Daily: who played it right?</title>
 <meta name="description" content="A new band rhythm puzzle every day. Four players, one rhythm, only one plays it right. Free, made by a band director.">
