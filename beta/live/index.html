@@ -833,6 +833,21 @@ body[data-theme=dark] .btn.newr{background:#1B2740;color:#FFF6E4;border-color:#5
 body[data-theme=dark] header.hud .ibtn.more svg,body[data-theme=dark] header.hud .ibtn.more img,body[data-theme=dark] header.hud .ibtn.more i{filter:brightness(0) invert(1)}
 body[data-theme=dark] .styles button[aria-pressed=true]{border-color:#5FC6D6}
 @media(min-width:1000px){#moreDlg.side{width:min(720px,96vw)!important}#moreBody .mtiles{grid-template-columns:1fr 1fr 1fr!important;grid-auto-rows:60px!important}#moreBody .mtile span{white-space:normal!important;-webkit-line-clamp:2!important}}@media(min-width:1000px) and (max-height:820px){#moreBody .mtiles{grid-auto-rows:54px!important;gap:5px}#moreBody .mgames{grid-auto-rows:42px!important}#moreBody h3{margin:5px 0 3px!important}}
+</style><style id="d14l">
+@media(min-width:1001px){
+ #notes.nc2{position:relative;padding-left:clamp(74px,6.4vw,124px)!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:8px!important}
+ #notes.nc2::before{content:"PLAY\A ON";white-space:pre;position:absolute;left:4px;top:50%;transform:translateY(-50%);font:400 clamp(14px,1.25vw,24px)/1.5 PS2,"Press Start 2P",monospace;color:var(--ink);letter-spacing:.06em}
+ #notes.nc2 .big,#notes.nc2 .fam{gap:clamp(6px,.75vw,14px)!important;padding:5px clamp(8px,.8vw,16px)!important}
+ #notes.nc2 .big .nb,#notes.nc2 .fam .nb{font-size:clamp(38px,3.4vw,66px)!important}
+ #notes.nc2 .big .bi,#notes.nc2 .fam>span{grid-template-rows:repeat(2,auto)!important;gap:2px clamp(8px,.85vw,18px)!important}
+ #notes.nc2 .big .bi em,#notes.nc2 .fam>span em{background:none!important;padding:0!important;color:var(--ink)!important;font:600 clamp(15px,1.22vw,24px)/1.2 Fred,Fredoka,sans-serif!important;letter-spacing:0!important}
+ #notes.nc2 .big,#notes.nc2 .fam{flex:0 0 auto!important}#notes.nc2 .big .bi em,#notes.nc2 .fam>span em{white-space:nowrap}
+ #notes.nc2 .fam.perc>b{font-size:clamp(20px,1.7vw,34px)!important}#notes.nc2 .fam.perc{flex-direction:column!important;justify-content:center!important;gap:0!important}
+ #notes.nc2 .big .bl{display:grid!important;grid-template-columns:auto auto;column-gap:8px;align-items:center;justify-items:start}#notes.nc2 .big .bl>span{grid-column:1;grid-row:1;align-self:end;font-size:clamp(9px,.75vw,14px)!important}#notes.nc2 .big .bl>.nb{grid-column:2;grid-row:1/3}#notes.nc2 .big .bl>label{grid-column:1;grid-row:2;align-self:start}
+ #notes.nc2 .edit{flex:0 0 auto;font-size:0!important;min-width:40px;padding:0 10px!important}#notes.nc2 .edit svg{width:18px;height:18px}
+ #notes.nc2:has(.instrow){flex-wrap:wrap!important}
+}
+@media(min-width:701px) and (max-height:1100px){.ctlrow .count,.count{min-height:0!important;height:clamp(56px,9.2vh,96px)!important;padding-block:4px!important;box-sizing:border-box}.count .beats{flex-wrap:nowrap!important}.count .beats i{height:clamp(44px,7.2vh,78px)!important;font-size:clamp(34px,5.6vh,62px)!important}.count .beats i.now{transform:scale(1.06)}}
 </style></head>
 <body>
 <script>/* v3.41 remote join first: hide the start screen before anything else runs (30 Nov: QR landed on the home screen) */
@@ -2873,6 +2888,7 @@ function noteName(view, deg, key, pat0){
 }
 const accH = s => esc(s).replace(/[♭♯♮]/g, m => `<span class="acc">${m}</span>`);
 const SLIDE_LAST = {deg: null, name: ""};
+const INM = {FL: "Flute", OB: "Oboe", MLT: "Mallets", PNO: "Piano", GTR: "Guitar", CL: "Clarinet", BCL: "Bass clar.", "T SAX": "Tenor sax", TPT: "Trumpet", "A SAX": "Alto sax", "B SAX": "Bari sax", HN: "Horn", BSN: "Bassoon", TBN: "Trombone", EUPH: "Euph.", TUBA: "Tuba", BASS: "Bass gtr."};   /* 10 Dec: names, not codes */
 function renderNotes(key){
   const el = $("notes"); if (!el) return;
   if (!isRhythm() || !noteOn() || !cfg.showNotes){ el.hidden = true; lastDeg = null; return; }
@@ -2885,9 +2901,9 @@ function renderNotes(key){
   const cName = concertName(d, key), cGroup = byNote.get(cName) || []; byNote.delete(cName); el.classList.add("nc2");
   const slideFrom = (typeof SLIDE_LAST !== "undefined" && SLIDE_LAST.deg !== null && SLIDE_LAST.deg !== d) ? SLIDE_LAST.name : null; SLIDE_LAST.deg = d; SLIDE_LAST.name = cName;
   const NB = (nm, old) => `<b class="nb${old !== undefined ? " sl" : ""}">${old ? `<var class="o">${accH(old)}</var>` : ""}<var class="n">${accH(nm)}</var></b>`;
-  el.innerHTML = `<div class="big${changed ? " newnote" : ""}"><div class="bl">${changed ? "<em>NEW NOTE!</em>" : "<span>PLAY ON<br>CONCERT</span>"}${NB(cName, slideFrom === null ? undefined : slideFrom)}<label class="pickn${mode === "movedo" ? " nopick" : ""}" title="Choose the note"><i>${esc(degLabel(d, "solfege", cfg.scale))} · ${d}</i>${mode === "movedo" ? "" : `<select id="pickDeg" aria-label="choose the note">${lad.map(n => `<option value="${n}" ${n === d ? "selected" : ""}>${esc(concertName(n, key))} (${esc(degLabel(n, "solfege", cfg.scale))})</option>`).join("")}</select>`}</label></div>${cGroup.length ? `<span class="bi">${cGroup.map(c => `<em>${c}</em>`).join("")}</span>` : ""}</div>` +
-    [...byNote].map(([nm, cs]) => `<div class="fam">${NB(nm, slideFrom === null ? undefined : "")}<span>${cs.map(c => `<em>${c}</em>`).join("")}</span></div>`).join("") +
-    (have.has("PERC") ? `<div class="fam perc"><b>${cfg.snare ? "SNARE" : "RHYTHM"}</b><span><em>PERC</em></span></div>` : "") +
+  el.innerHTML = `<div class="big${changed ? " newnote" : ""}"><div class="bl">${changed ? "<em>NEW NOTE!</em>" : "<span>CONCERT</span>"}${NB(cName, slideFrom === null ? undefined : slideFrom)}<label class="pickn${mode === "movedo" ? " nopick" : ""}" title="Choose the note"><i>${esc(degLabel(d, "solfege", cfg.scale))} · ${d}</i>${mode === "movedo" ? "" : `<select id="pickDeg" aria-label="choose the note">${lad.map(n => `<option value="${n}" ${n === d ? "selected" : ""}>${esc(concertName(n, key))} (${esc(degLabel(n, "solfege", cfg.scale))})</option>`).join("")}</select>`}</label></div>${cGroup.length ? `<span class="bi">${cGroup.map(c => `<em>${INM[c] || c}</em>`).join("")}</span>` : ""}</div>` +
+    [...byNote].map(([nm, cs]) => `<div class="fam">${NB(nm, slideFrom === null ? undefined : "")}<span>${cs.map(c => `<em>${INM[c] || c}</em>`).join("")}</span></div>`).join("") +
+    (have.has("PERC") ? `<div class="fam perc"><b>${cfg.snare ? "SNARE" : "RHYTHM"}</b><span><em>Percussion</em></span></div>` : "") +
     `<button class="edit" id="editInst" title="Which instruments do you have?">✎ EDIT</button>` +
     (state.editInst ? `<div class="instrow" style="flex-basis:100%">${INSTR.map(([c, n]) => `<button type="button" class="ibtn sm" data-ins="${c}" aria-pressed="${have.has(c)}" title="${n}">${c}</button>`).join("")}<button class="btn sm" id="editDone">Done</button></div>` : "");
   $("editInst").onclick = () => { state.editInst = !state.editInst; renderNotes(key); };
