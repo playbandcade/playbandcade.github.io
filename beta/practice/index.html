@@ -879,6 +879,7 @@ sup.beta,#micTog sup{text-shadow:none!important}
 .fbkey .e,.fbkey .l{color:#FFC42E}.fbkey .g{color:#56B4E9}.fbkey .m{color:#FF5A4F}
 #pad.zmicpad{font-size:clamp(16px,5vw,24px)!important;line-height:1.3!important;padding:0 12px;text-align:center}
 body.zmic #tapSndRow{display:none!important}
+.zhp{display:grid;gap:6px;margin-top:6px}.zhp button{text-align:left;border:2px solid var(--line,#2E3A5C);border-radius:10px;background:transparent;color:inherit;padding:8px 10px;min-height:44px;font:400 9px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.04em}.zhp button small{display:block;font:500 13px/1.3 Fred,Fredoka,sans-serif;letter-spacing:0;color:var(--dim);margin-top:3px}.zhp button[aria-checked="true"]{border-color:var(--gold);background:rgba(255,196,46,.12);color:var(--gold)}
 </style></head>
 <body>
 <script>/* ===== RULE 74 (2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
@@ -1107,7 +1108,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <ol class="zsteps" id="micPrep">
   <li><b>Get your instrument</b> and warm up.</li>
   <li><b>Phone on your music stand</b>, about where your music sits.</li>
-  <li><b>Hear the click:</b> one earbud or headphones is best (Bluetooth is fine: the mic check sets your delay). The phone speaker works in a quiet room.</li>
+  <li><b>How will you hear the click?</b><span class="zhp" role="radiogroup" aria-label="How you hear the click"><button type="button" role="radio" data-hp="1">HEADPHONES OR ONE EARBUD<small>Best. The click plays the whole time. Bluetooth is fine.</small></button><button type="button" role="radio" data-hp="0">PHONE SPEAKER<small>Count-in only, then the click stops so the phone only hears you. Keep the beat yourself.</small></button></span></li>
   <li><b>Pick one comfortable note</b> in the middle of your range. Tongue every note.</li>
  </ol>
  <div class="zcheck" id="micViz" hidden><p class="zcl" id="micVizL">LISTEN</p><div class="zbx" id="micBoxes"></div><p class="zcs" id="micVizS"></p></div>
@@ -2884,8 +2885,8 @@ function srGo(){
   if (G.mic && !micLive()){ if (G.micOpening) return; const g0 = G; G.micOpening = true; $("pad").textContent = "OPENING THE MIC…";   /* G 12 Dec: saved mic mode, mic not open yet (new visit) */
     micStart().then(() => { g0.micOpening = false; if (G === g0 && G.ready && !G.armed) srGo(); }).catch(() => { g0.micOpening = false; if (G !== g0) return; $("pad").textContent = "MIC BLOCKED: TAP TO TRY AGAIN"; flashWarn("NO MICROPHONE", "Allow the microphone for this site in the browser settings, then tap again. Or turn mic mode off to play by tapping.", 6000); }); return; }
   if (G.mic){ const g0 = G, c0 = ac(), t0 = c0.currentTime; setTimeout(() => { if (G !== g0 || !G.armed || ac().currentTime - t0 > .3) return; try { stopAll(); } catch(_){} G.armed = false; MIC.rec = false; srDraw(); flashWarn("THE SOUND IS PAUSED", "The phone paused the sound when the mic came on. Tap the pad again.", 5000); }, 1600); }
-  G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.ups = []; G.armed = true; let clickSv = null; if (G.mic){ G.micClick = cfg.click !== false; micArm(); }   /* z15 (Tyler 11 Dec): the click keeps going in mic mode (one earbud / headphones recommended); click blips are filtered out of the mic notes */ say("READY…", G.diff === "expert" ? "Last look! The music hides after the count-in." : "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
-  perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => { if (clickSv !== null) cfg.click = clickSv; say(G.mic ? "PLAY!" : "TAP!", G.mic ? "Play with the click." : G.diff === "expert" ? "From memory!" : ""); }, onEnd: () => setTimeout(() => { if (G.mic) micCollect(); srJudge(); }, G.mic ? 450 : 250)});
+  G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.ups = []; G.armed = true; let clickSv = null; if (G.mic){ const hp = P.micHp !== false; if (!hp){ clickSv = cfg.click; cfg.click = false; } G.micClick = hp && cfg.click !== false; micArm(); }   /* z16: headphones = click all the way; speaker = count-in only */   /* z15 (Tyler 11 Dec): the click keeps going in mic mode (one earbud / headphones recommended); click blips are filtered out of the mic notes */ say("READY…", G.diff === "expert" ? "Last look! The music hides after the count-in." : "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
+  perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => { if (clickSv !== null) cfg.click = clickSv; say(G.mic ? "PLAY!" : "TAP!", G.mic ? (P.micHp === false ? "The click stops now: keep the beat." : "Play with the click.") : G.diff === "expert" ? "From memory!" : ""); }, onEnd: () => setTimeout(() => { if (G.mic) micCollect(); srJudge(); }, G.mic ? 450 : 250)});
 }
 function tapLat(){ const c = ac(); return (c.outputLatency || c.baseLatency || 0) + (P.sync || 0) / 1000; }
 function tapNow(){ if (!SPEEDLIKE.has(game) || ($("lvSheet") && !$("lvSheet").hidden)) return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed || G.mic) return; const c = ac(); G.taps.push(c.currentTime - tapLat()); G.ups = G.ups || []; G.ups[G.taps.length - 1] = null; G.down = true;
@@ -6470,7 +6471,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
       h += `<span class="lab">MODE</span><div class="df" role="radiogroup" aria-label="Mode">${DFK.map(d => `<button type="button" role="radio" data-df="${d}" aria-checked="${st.df === d}">${DFN[d]}<small>x${DIFF[d] ? DIFF[d].x : 1}</small></button>`).join("")}</div>`;
       if (st.df !== "normal") h += `<p class="dfd${st.df === "expert" ? " w" : ""}">${H(DIFF[st.df] ? DIFF[st.df].d : "")}</p>`;
       if (k === "speed"){ let mic = false; try { mic = !!P.mic; } catch(_){}
-        h += `<button type="button" class="sw zmic" role="switch" id="lv62mic" aria-checked="${mic}"><span><b>MIC MODE <em>BETA</em></b><i>${mic ? "On: play the line on your instrument." : "Off: you tap. Turn on to play your instrument."}</i></span><span class="k" aria-hidden="true"></span></button>`; } }
+        h += `<button type="button" class="sw zmic" role="switch" id="lv62mic" aria-checked="${mic}"><span><b>MIC MODE <em>BETA</em></b><i>${mic ? (P.micHp === false ? "On, phone speaker: count-in only." : "On, headphones: click all the way.") : "Off: you tap. Turn on to play your instrument."}</i></span><span class="k" aria-hidden="true"></span></button>`; } }
     if (k === "hear") h += `<div class="modes" role="radiogroup" aria-label="Way to play"><button type="button" role="radio" data-hm="copy" aria-checked="${g === "copy"}"><b>WHICH LINE?</b><i>Hear it once. Pick A, B or C.</i></button><button type="button" role="radio" data-hm="right" aria-checked="${g === "right"}"><b>WHO PLAYED IT RIGHT?</b><i>Two players, one line. Spot the mistake.</i></button></div>`;
     if (k === "speed" || k === "count"){ let f = ""; try { f = lvFig(subOf(st.lv, st.step)); } catch(_){} h += `<div class="pv"><small>${k === "count" ? "WHICH COUNT IS THE LIT NOTE?" : "WHAT YOU PLAY"}</small>${f}</div>`; }
     if (k === "hear"){ h += g === "copy" ? `<div class="pv"><small>HOW A ROUND WORKS</small><div class="flow"><div class="s"><b>1</b><span>Hear one line, once. No music on screen yet.</span></div><div class="s"><b>2</b><span>Three lines appear. Which one did you hear?</span></div></div></div>`
@@ -8193,6 +8194,10 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
     let played = false; try { played = Object.keys(P.best || {}).some(k => k.split("|")[0] === g); } catch(_){} if (seen || played) return; return _if.apply(this, arguments); }; }
   /* mic setup page always opens on the steps */
   if (typeof micIntro === "function"){ const _mi = micIntro; micIntro = function(){ const r = _mi.apply(this, arguments); try { $z("micPrep").hidden = false; $z("micViz").hidden = true; $z("micOn").hidden = false; $z("micOn").textContent = "START THE MIC CHECK"; } catch(_){} return r; }; }
+  /* z16: headphones / speaker choice on the mic setup page (remembered) */
+  function zhp(){ const v = P.micHp !== false; document.querySelectorAll("[data-hp]").forEach(b => b.setAttribute("aria-checked", String((b.dataset.hp === "1") === v))); }
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hp]"); if (!b) return; P.micHp = b.dataset.hp === "1"; try { psave(); } catch(_){} zhp(); });
+  zhp(); if (typeof micIntro === "function"){ const _m2 = micIntro; micIntro = function(){ const r = _m2.apply(this, arguments); zhp(); return r; }; }
   /* tap-sound row hidden while mic mode is on */
   if (typeof startGame === "function"){ const _sg = startGame; startGame = function(){ const r = _sg.apply(this, arguments); try { document.body.classList.toggle("zmic", !!(G && G.mic)); } catch(_){} return r; }; }
   /* the early/late key goes away when a new line is drawn */
