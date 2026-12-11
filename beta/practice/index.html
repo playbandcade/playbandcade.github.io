@@ -2848,6 +2848,9 @@ function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud();
   $("hear").onclick = () => { if (G.kind === "daily"){ d9Tempo(); $("hear").blur(); return; } cfg.bpm = G.bpm; G.hearing = true; perform([{line:G.line, tag:"m0", inst:"trumpet", sound:true}], {onEnd: () => { G.hearing = false; }}); if (G.kind !== "daily") G.score = Math.max(0, G.score - 10); hud(); $("hear").blur(); }; }
 function srGo(){
   if (G.mic && !MIC.cal){ micCalibrate(); return; }
+  if (G.mic && !micLive()){ if (G.micOpening) return; const g0 = G; G.micOpening = true; $("pad").textContent = "OPENING THE MIC…";   /* G 12 Dec: saved mic mode, mic not open yet (new visit) */
+    micStart().then(() => { g0.micOpening = false; if (G === g0 && G.ready && !G.armed) srGo(); }).catch(() => { g0.micOpening = false; if (G !== g0) return; $("pad").textContent = "MIC BLOCKED: TAP TO TRY AGAIN"; flashWarn("NO MICROPHONE", "Allow the microphone for this site in the browser settings, then tap again. Or turn mic mode off to play by tapping.", 6000); }); return; }
+  if (G.mic){ const g0 = G, c0 = ac(), t0 = c0.currentTime; setTimeout(() => { if (G !== g0 || !G.armed || ac().currentTime - t0 > .3) return; try { stopAll(); } catch(_){} G.armed = false; MIC.rec = false; srDraw(); flashWarn("THE SOUND IS PAUSED", "The phone paused the sound when the mic came on. Tap the pad again.", 5000); }, 1600); }
   G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.ups = []; G.armed = true; let clickSv = null; if (G.mic){ clickSv = cfg.click; cfg.click = false; micArm(); } say("READY…", G.diff === "expert" ? "Last look! The music hides after the count-in." : "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
   perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => { if (clickSv !== null) cfg.click = clickSv; say(G.mic ? "PLAY!" : "TAP!", G.mic ? "The click stops so the phone only hears you. Keep the beat!" : G.diff === "expert" ? "From memory!" : ""); }, onEnd: () => setTimeout(() => { if (G.mic) micCollect(); srJudge(); }, G.mic ? 450 : 250)});
 }
@@ -3255,15 +3258,18 @@ function syncDone(){ if (!SY.on || $("scrSync").hidden){ SY.on = false; return; 
 const MIC = {ok: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioWorkletNode), stream:null, node:null, src:null, env:[], rec:false, cal:null};
 try { if (P.micCal) MIC.cal = P.micCal; } catch(_){}
 const MIC_WORKLET = `class E extends AudioWorkletProcessor{constructor(){super();this.b=[];}process(i){const ch=i[0]&&i[0][0];if(ch){let s=0;for(let k=0;k<ch.length;k++)s+=ch[k]*ch[k];this.b.push(currentTime,Math.sqrt(s/ch.length));if(this.b.length>=16){this.port.postMessage(this.b);this.b=[];}}return true;}}registerProcessor("bc-env",E);`;
-async function micStart(){ if (MIC.node) return true; const c = ac();
-  MIC.stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+function micSess(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(_){} }   /* G 12 Dec: "playback" is for sound out only; "auto" while the mic is open */
+function micLive(){ try { return !!(MIC.node && MIC.stream && MIC.stream.getAudioTracks().some(t => t.readyState === "live")); } catch(_){ return false; } }
+async function micWake(c){ if (c.state === "running") return; try { await Promise.race([c.resume(), new Promise(r => setTimeout(r, 900))]); } catch(_){} }
+async function micStart(){ if (micLive()) return true; if (MIC.node) micStop(); const c = ac(); micSess("auto");
+  try { MIC.stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}}); } catch(e){ micSess("playback"); throw e; }
   MIC.src = c.createMediaStreamSource(MIC.stream); const z = c.createGain(); z.gain.value = 0;
   try { await c.audioWorklet.addModule(URL.createObjectURL(new Blob([MIC_WORKLET], {type:"application/javascript"}))); MIC.node = new AudioWorkletNode(c, "bc-env");
     MIC.node.port.onmessage = e => { if (!MIC.rec) return; const a = e.data; for (let k = 0; k < a.length; k += 2) MIC.env.push([a[k], 20 * Math.log10(a[k + 1] + 1e-9)]); }; }
   catch(_){ /* older browsers / file pages: ScriptProcessor fallback, same 128-sample loudness frames */ MIC.node = c.createScriptProcessor(1024, 1, 1);
     MIC.node.onaudioprocess = e => { if (!MIC.rec) return; const ch = e.inputBuffer.getChannelData(0), t0 = e.playbackTime - ch.length / c.sampleRate; for (let k = 0; k + 128 <= ch.length; k += 128){ let s2 = 0; for (let j = k; j < k + 128; j++) s2 += ch[j] * ch[j]; MIC.env.push([t0 + k / c.sampleRate, 20 * Math.log10(Math.sqrt(s2 / 128) + 1e-9)]); } }; }
-  MIC.src.connect(MIC.node); MIC.node.connect(z); z.connect(c.destination); return true; }
-function micStop(){ try { MIC.stream && MIC.stream.getTracks().forEach(t => t.stop()); MIC.src && MIC.src.disconnect(); MIC.node && MIC.node.disconnect(); } catch(_){} MIC.stream = MIC.src = MIC.node = null; MIC.rec = false; }
+  MIC.src.connect(MIC.node); MIC.node.connect(z); z.connect(c.destination); await micWake(c); return true; }
+function micStop(){ try { MIC.stream && MIC.stream.getTracks().forEach(t => t.stop()); MIC.src && MIC.src.disconnect(); MIC.node && MIC.node.disconnect(); } catch(_){} MIC.stream = MIC.src = MIC.node = null; MIC.rec = false; micSess("playback"); }
 /* note starts + ends from the loudness envelope [[t, dB]] (smoothed ~16 ms): start = rises above floor+12 dB, or a fresh +8 dB jump back near the note's own peak (a re-tongued note);
    end = falls 8 dB under the start threshold (or 24 dB under the note's peak, for room echo) for 40 ms. Slurred notes (no tongue) can't be split: tongue every note. */
 function micDetect(env, floor){ const on = Math.max(floor + 12, -50), out = []; let cur = null, below = 0, pk = -99, last = -9, armed = true; const win = [], sm = [];
@@ -6457,7 +6463,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     if (k === "sd"){ ls("bcLast60", "sd"); const t = $$("sdTile"); hide(); location.href = t && t.href ? t.href : "staff-defender/"; return; }
     if (k === "key"){ ls("bcLast60", "key"); try { localStorage.setItem("kt2.grp", JSON.stringify(st.kg || "c")); } catch(_){} hide(); location.href = "key-trap/?lv=" + (st.kl || 1); return; }
     if (k === "daily"){ hide(); lvScreen("daily"); lvsPlay(); return; }
-    ls("bcLast60", k); const gg = g === "speed" && marOn() && GAMES.marathon ? "marathon" : g, v = subOf(st.lv, st.step);
+    ls("bcLast60", k); const gg = g === "speed" && marOn() && GAMES.marathon && !P.mic ? "marathon" : g   /* G 12 Dec: mic mode is Speed Run only */, v = subOf(st.lv, st.step);
     if (!GAMES[gg] || !SUBS[v]) return; hide(); lvScreen(gg, v); try { LVS.st.df = st.df; } catch(_){} lvsPlay(); }
   function beats(){ try { const n = window.BCP ? BCP.beats() : null; return n == null ? "" : `${I("beat")}<span>${H(n)}</span>`; } catch(_){ return ""; } }
   function show(k){ const o = el(); cur = k; moreOpen = false;
