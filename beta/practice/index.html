@@ -7153,10 +7153,17 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
   function stopLoop(){ const c = ctx(); if (bus && c){ bus.gain.cancelScheduledValues(c.currentTime); bus.gain.setTargetAtTime(0, c.currentTime, .15); }
     clearInterval(timer); timer = null; started = false; if (c){ const e = c.currentTime + .4; HMS.splice(0).forEach(s => { try { s.stop(e); } catch(_){} }); } }
   let bi = 0; const CH = ["I", "IV", "V", "I"];
+  /* d18: home loop = beat + synth bass (no brass). Riff in semitones over the chord root, one per eighth. */
+  const RIFF = [0, 12, 0, 7, 0, 12, 10, 7];
+  function homeBar(t0, barS, seg, key){ BKG.on = true; try { const e8 = barS / 8; let r = rootMidi(seg, key); while (r > 45) r -= 12; while (r < 33) r += 12;
+      for (let k = 0; k < 4; k++){ const t = t0 + k * 2 * e8; v_kick(t, k === 0 ? .62 : k === 2 ? .48 : 0.0001); if (k % 2) v_snare(t, .16); }
+      v_kick(t0 + 5 * e8, .22);
+      for (let j = 0; j < 8; j++){ v_hat(t0 + j * e8, false, j % 2 ? .045 : .07); v_tone(t0 + j * e8, r + RIFF[j], e8 * .72, "square", j === 0 ? .11 : .085, 950); } }
+    finally { BKG.on = false; } }
   function tick(){ const c = ctx(); if (!c || !mus || !onHome()){ stopLoop(); return; }
     while (nextT < c.currentTime + .9){ const T = TS["4/4"] || TS[cfg.ts], barS = 4 * 60 / 112, ts0 = cfg.ts;
       try { cfg.ts = "4/4"; const ch = [{start:0, len:T.len, chord:CH[bi % 4], pat:chordPatFor(CH[bi % 4], "major")}];
-        const keep = AU.master, ks = AU.srcs; AU.master = bus; AU.srcs = []; try { backingBar("band_arcade", Math.max(nextT, c.currentTime + .05), barS, ch, cfg.key, bi % 4, 4); } finally { AU.master = keep; HMS.push(...AU.srcs); AU.srcs = ks; if (HMS.length > 160) HMS.splice(0, HMS.length - 160); } }
+        const keep = AU.master, ks = AU.srcs; AU.master = bus; AU.srcs = []; try { homeBar(Math.max(nextT, c.currentTime + .05), barS, ch[0], cfg.key); } finally { AU.master = keep; HMS.push(...AU.srcs); AU.srcs = ks; if (HMS.length > 160) HMS.splice(0, HMS.length - 160); } }
       catch(_){ } finally { cfg.ts = ts0; }
       nextT += barS; bi++; } }
   /* the app's stopAll() (carousel swipes, previews) also kills the queued music bar: queue the next bar straight away */
