@@ -852,6 +852,33 @@ window.B59CAS = function(b, o){ b = (+b || 0) | 0; if (o === undefined && window
 @media(min-width:640px) and (orientation:landscape){#bcpL.lv2on .bl-wrap{max-width:1080px}#bcpL .lv2:not(.sv){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto;column-gap:18px}#bcpL .lv2 .hd,#bcpL .lv2 .ttl{grid-column:1/3}#bcpL .lv2 .hd{grid-row:1}#bcpL .lv2 .ttl{grid-row:2}#bcpL .lv2 .vst{grid-column:1;grid-row:3/9;min-height:0}#bcpL .lv2 .act{grid-column:2;grid-row:3}#bcpL .lv2 .cats{grid-column:2;grid-row:4}#bcpL .lv2 .subs{grid-column:2;grid-row:5}#bcpL .lv2 .tray,#bcpL .lv2 .tray.bd{grid-column:2;grid-row:6;height:auto;min-height:0;grid-auto-flow:row;grid-template-rows:none;grid-auto-rows:97px;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));grid-auto-columns:auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3D4C78 transparent}#bcpL .lv2 .tray::-webkit-scrollbar{display:block;width:8px}#bcpL .lv2 .tray::-webkit-scrollbar-thumb{background:#3D4C78;border-radius:4px}#bcpL .lv2 .tray.bd{grid-template-columns:repeat(auto-fill,minmax(184px,1fr))}#bcpL .lv2>.rw{grid-column:2;grid-row:7}#bcpL .lv2 .play{grid-column:2;grid-row:8}#bcpL .lv2.sv{max-width:560px;margin:0 auto}}
 @media(min-width:900px) and (min-height:600px) and (orientation:landscape){#bcpL .lv2:not(.sv){padding:18px 20px;gap:10px;column-gap:24px}#bcpL .lv2 .ttl{font-size:12px}#bcpL .lv2 .hd .nm{font-size:26px}#bcpL.lv2on .bl-wrap{height:min(100dvh,820px)!important}#bcpL .lv2 .cats button,#bcpL .lv2 .subs button{font-size:16px!important}#bcpL .lv2 .tray{grid-auto-rows:104px!important}#bcpL .lv2 .it canvas{width:70px;height:70px}}
 @media(max-height:480px) and (orientation:landscape){#bcpL .lv2{gap:4px!important;column-gap:12px!important;padding-top:4px!important;padding-bottom:4px!important}#bcpL .lv2 .act{min-height:44px}#bcpL .lv2 .play{min-height:44px!important;box-shadow:none!important;margin-bottom:0!important}}
+</style><style id="z15css">/* z15 (11 Dec, Tyler's mic-mode playtest) */
+.big1{text-shadow:none!important}
+sup.beta,#micTog sup{text-shadow:none!important}
+.zbeta{display:inline-block;vertical-align:middle;margin-left:8px;padding:4px 6px 3px;border:2px solid var(--gold);border-radius:6px;font:400 9px/1 PS2,"Press Start 2P",monospace;letter-spacing:.06em;color:var(--gold);text-shadow:none}
+#scrMic .zmh{font-size:clamp(30px,8vw,40px)}
+#scrMic .zml{margin:8px 0 10px}
+.zsteps{margin:0 0 10px;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.35}
+.zsteps b{color:var(--gold)}
+.zcheck{margin:8px 0;text-align:center}
+.zcl{font:400 18px/1.2 PS2,"Press Start 2P",monospace;letter-spacing:.06em;margin:6px 0 10px;color:var(--cy,#5BD3E8)}
+.zcl.play{color:var(--gold)}.zcl.quiet{color:var(--dim)}
+.zbx{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:420px;margin:0 auto}
+.zbx i{font:400 12px/1 PS2,"Press Start 2P",monospace;font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:8px;border:2px solid rgba(91,211,232,.5);color:rgba(255,246,228,.7)}
+.zbx i.pl{border-color:rgba(255,196,46,.55)}
+.zbx i.past{opacity:.45}
+.zbx i.now.ls{background:#5BD3E8;color:#0D1422;border-color:#5BD3E8}
+.zbx i.now.pl{background:#FFC42E;color:#0D1422;border-color:#FFC42E}
+.zcs{margin:10px 0 0;font-size:15px}
+#lv62 .zmic em{font:400 7px/1 PS2,"Press Start 2P",monospace;font-style:normal;border:1.5px solid currentColor;border-radius:4px;padding:2px 3px;margin-left:4px;vertical-align:middle}
+#lv62 .zmic i{font-size:13px}
+#music svg{overflow:visible}
+#musicWrap{padding-bottom:10px}
+.fbkey{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:2px 0 0;font:400 8px/1.6 PS2,"Press Start 2P",monospace;letter-spacing:.04em}
+.fbkey[hidden]{display:none}
+.fbkey .e,.fbkey .l{color:#FFC42E}.fbkey .g{color:#56B4E9}.fbkey .m{color:#FF5A4F}
+#pad.zmicpad{font-size:clamp(16px,5vw,24px)!important;line-height:1.3!important;padding:0 12px;text-align:center}
+body.zmic #tapSndRow{display:none!important}
 </style></head>
 <body>
 <script>/* ===== RULE 74 (2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
@@ -1075,11 +1102,17 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <div class="row"><button class="btn alt" id="progBack">Back</button></div>
 </section>
 <section id="scrMic" class="panel" hidden>
- <h2 class="big1" style="font-size:36px">🎺 MIC MODE <sup class="beta">BETA</sup></h2>
- <p>Speed Run listens to you <b>play the line on your instrument</b> instead of tapping. It hears when each note starts and how long you hold it.</p>
- <ul class="micl"><li>🔒 Your sound is analyzed <b>on this device only</b>. Nothing is recorded or uploaded.</li><li>🤫 Works best in a quiet room, phone 1–2 m away. Winds, brass and percussion.</li><li>🧪 It's a beta: if it mishears you, tell your director or bandcade@gmail.com. Mic scores stay on this device.</li></ul>
+ <h2 class="big1 zmh">MIC MODE <span class="zbeta">BETA</span></h2>
+ <p class="zml">Speed Run listens to you <b>play the line on your instrument</b>. It hears when each note starts and how long you hold it. Nothing is recorded or uploaded.</p>
+ <ol class="zsteps" id="micPrep">
+  <li><b>Get your instrument</b> and warm up.</li>
+  <li><b>Phone on your music stand</b>, about where your music sits.</li>
+  <li><b>Hear the click:</b> one earbud or headphones is best (Bluetooth is fine: the mic check sets your delay). The phone speaker works in a quiet room.</li>
+  <li><b>Pick one comfortable note</b> in the middle of your range. Tongue every note.</li>
+ </ol>
+ <div class="zcheck" id="micViz" hidden><p class="zcl" id="micVizL">LISTEN</p><div class="zbx" id="micBoxes"></div><p class="zcs" id="micVizS"></p></div>
  <p id="micOut" class="note" aria-live="polite"></p>
- <div class="row"><button class="btn" id="micOn">Turn on + mic check</button><button class="btn alt" id="micBack">Back</button></div>
+ <div class="row"><button class="btn" id="micOn">START THE MIC CHECK</button><button class="btn alt" id="micBack">Back</button></div>
 </section>
 
 <section id="scrLb" class="panel" hidden>
@@ -2770,7 +2803,7 @@ function menu(){
   /* v3.41: progress strip + options (auto next, mic beta, how to play) */
   if ($("progRow")) $("progRow").remove(); if ($("optRow")) $("optRow").remove();
   $("tiles").insertAdjacentHTML("beforebegin", `<div id="progRow">${progStrip()}<p class="note psaved">Saved on <b>this device</b> (this browser), not online. Come back on the same device to keep your streak. Keep the same nickname so your class scores stay together.</p></div>`); $("toProg").onclick = progScreen;
-  $("menuTop").insertAdjacentHTML("beforeend", `<div class="row diff" id="optRow"><span>Options</span><button type="button" id="autoTog" aria-pressed="${P.auto !== false}">${P.auto !== false ? "Auto next: ON" : "Auto next: off"}</button><button type="button" id="micTog" aria-pressed="${!!P.mic}">${P.mic ? "🎺 Mic mode: ON" : "🎺 Mic mode"} <sup>BETA</sup></button><button type="button" id="howTog">How to play</button><small>${P.mic ? "Speed Run listens to your instrument. Your sound stays on this device: nothing is recorded or uploaded." : "Auto next moves on after a clean run. Mic mode (beta): play Speed Run on your instrument."}</small></div>`);
+  $("menuTop").insertAdjacentHTML("beforeend", `<div class="row diff" id="optRow"><span>Options</span><button type="button" id="autoTog" aria-pressed="${P.auto !== false}">${P.auto !== false ? "Auto next: ON" : "Auto next: off"}</button><button type="button" id="micTog" aria-pressed="${!!P.mic}">${P.mic ? "Mic mode: ON" : "Mic mode"} <sup>BETA</sup></button><button type="button" id="howTog">How to play</button><small>${P.mic ? "Speed Run listens to your instrument. Your sound stays on this device: nothing is recorded or uploaded." : "Auto next moves on after a clean run. Mic mode (beta): play Speed Run on your instrument."}</small></div>`);
   $("autoTog").onclick = () => { P.auto = P.auto === false; psave(); menu(); };
   $("micTog").onclick = () => { if (P.mic){ P.mic = false; micStop(); psave(); menu(); } else micIntro(); };
   $("howTog").onclick = () => onboard(true);
@@ -2812,7 +2845,7 @@ function endGame(extra){ if (G && G.outL){ extra = `OUT OF LIVES${extra ? " · "
   const code = S.code;
   $("endCode").textContent = code; $("codeBox").hidden = score <= 0;
   $("endCls").textContent = P.cls ? "Sending to your class board…" : "Add a class code (Change name / class) to join your class leaderboard.";
-  if (G.mic){ $("endCls").textContent = "🎺 Mic mode (beta) scores stay on this device while it's in beta."; }
+  if (G.mic){ $("endCls").textContent = "Mic mode (beta) scores stay on this device while it's in beta."; }
   else if (S.send) S.send.then(() => { $("endCls").textContent = `✓ On the CLASS ${P.cls} leaderboard. (Backup code for your teacher: ${code})`; $("codeBox").hidden = true; })
     .catch(() => { $("endCls").textContent = `Couldn't reach the class board. Give your teacher your nickname (${P.nick}) and this code for CLASS ${P.cls}.`; });
   const nx = nextSub(cfg.lv), eb = $("endLv"); if (eb){ const up = (G.goodMax || 0) >= 5 && nx !== cfg.lv && game !== "daily" && game !== "marathon"; eb.hidden = game === "daily"; eb.textContent = up ? `⬆ Try ${SUBS[nx].id} ${SUBS[nx].stage}` : `Level ${SUBS[cfg.lv].id} ▾`; eb.classList.toggle("alt", !up); eb.onclick = () => up ? (setLevel(nx), startGame(game)) : lvSheet("end"); }
@@ -2841,18 +2874,18 @@ function srNew(){ cancelAuto(); G.lineFail = 0; const same = G.kind === "speed" 
   if (G.diff === "expert"){ say("MEMORIZE IT", `Memory mode: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
 function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">MEMORIZE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">Long notes: keep your finger DOWN for the whole note${G.mic ? " (hold the sound)" : ""}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
   const dT = G.kind === "daily" ? (() => { const [lo, hi] = dailyRange(); return `<div class="dtempo" role="group" aria-label="Daily tempo"><button class="btn alt sm" id="dtm" ${G.bpm <= lo ? "disabled" : ""} aria-label="slower">−</button><span>${QN()} <b>${G.bpm}</b><small>×${dailyTempoX(G.bpm).toFixed(2)} bonus</small></span><button class="btn alt sm" id="dtp" ${G.bpm >= hi ? "disabled" : ""} aria-label="faster">+</button></div><small class="dsame"><a href="#" id="dhow0">How scoring works</a></small>`; })() : "";
-  controls(dT + (G.mic ? `<button class="btn alt" id="micCal">🎺 Mic check</button>` : "") + ((G.diff === "normal" || G.kind === "daily") ? `<button class="btn alt" data-go id="hear">${G.kind === "daily" ? "HEAR THE TEMPO" : "HEAR IT FIRST (−10)"}</button>${G.kind === "daily" && !G.mic ? `<button class="btn alt" id="dsync">${P.sync || P.synced ? "Sync again" : "Tap sync"}</button>` : ""}` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${dS(G.diff)})</button>`));
+  controls(dT + (G.mic ? `<button class="btn alt" id="micCal">MIC CHECK</button>` : "") + ((G.diff === "normal" || G.kind === "daily") ? `<button class="btn alt" data-go id="hear">${G.kind === "daily" ? "HEAR THE TEMPO" : "HEAR IT FIRST (−10)"}</button>${G.kind === "daily" && !G.mic ? `<button class="btn alt" id="dsync">${P.sync || P.synced ? "Sync again" : "Tap sync"}</button>` : ""}` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${dS(G.diff)})</button>`));
   if (G.kind === "daily"){ const [lo, hi] = dailyRange(), setT = v => { G.bpm = Math.max(lo, Math.min(hi, v)); P.dailyBpm = {day: dayKey(), v: G.bpm}; psave(); srDraw(); };
     $("dtm").onclick = () => setT(G.bpm - 4); $("dtp").onclick = () => setT(G.bpm + 4); $("dhow0").onclick = e => { e.preventDefault(); dailyHow(); }; const ds = $("dsync"); if (ds) ds.onclick = () => { try { stopAll(); } catch(_){} syncScreen(() => { startGame.quiet = true; startGame("daily"); }); }; }   /* 9 Dec: sync before your one try; the try is not used */
-  if (G.mic){ $("pad").textContent = MIC.cal ? "🎺 TAP HERE, THEN PLAY IT ON YOUR INSTRUMENT" : "🎺 DO THE MIC CHECK FIRST"; $("micCal").onclick = micCalibrate; }
+  if (G.mic){ $("pad").textContent = MIC.cal ? "TAP, THEN PLAY" : "DO THE MIC CHECK FIRST"; $("pad").classList.add("zmicpad"); $("micCal").onclick = micCalibrate; }
   $("hear").onclick = () => { if (G.kind === "daily"){ d9Tempo(); $("hear").blur(); return; } cfg.bpm = G.bpm; G.hearing = true; perform([{line:G.line, tag:"m0", inst:"trumpet", sound:true}], {onEnd: () => { G.hearing = false; }}); if (G.kind !== "daily") G.score = Math.max(0, G.score - 10); hud(); $("hear").blur(); }; }
 function srGo(){
   if (G.mic && !MIC.cal){ micCalibrate(); return; }
   if (G.mic && !micLive()){ if (G.micOpening) return; const g0 = G; G.micOpening = true; $("pad").textContent = "OPENING THE MIC…";   /* G 12 Dec: saved mic mode, mic not open yet (new visit) */
     micStart().then(() => { g0.micOpening = false; if (G === g0 && G.ready && !G.armed) srGo(); }).catch(() => { g0.micOpening = false; if (G !== g0) return; $("pad").textContent = "MIC BLOCKED: TAP TO TRY AGAIN"; flashWarn("NO MICROPHONE", "Allow the microphone for this site in the browser settings, then tap again. Or turn mic mode off to play by tapping.", 6000); }); return; }
   if (G.mic){ const g0 = G, c0 = ac(), t0 = c0.currentTime; setTimeout(() => { if (G !== g0 || !G.armed || ac().currentTime - t0 > .3) return; try { stopAll(); } catch(_){} G.armed = false; MIC.rec = false; srDraw(); flashWarn("THE SOUND IS PAUSED", "The phone paused the sound when the mic came on. Tap the pad again.", 5000); }, 1600); }
-  G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.ups = []; G.armed = true; let clickSv = null; if (G.mic){ clickSv = cfg.click; cfg.click = false; micArm(); } say("READY…", G.diff === "expert" ? "Last look! The music hides after the count-in." : "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
-  perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => { if (clickSv !== null) cfg.click = clickSv; say(G.mic ? "PLAY!" : "TAP!", G.mic ? "The click stops so the phone only hears you. Keep the beat!" : G.diff === "expert" ? "From memory!" : ""); }, onEnd: () => setTimeout(() => { if (G.mic) micCollect(); srJudge(); }, G.mic ? 450 : 250)});
+  G.ready = false; cfg.bpm = G.bpm; G.taps = []; G.ups = []; G.armed = true; let clickSv = null; if (G.mic){ G.micClick = cfg.click !== false; micArm(); }   /* z15 (Tyler 11 Dec): the click keeps going in mic mode (one earbud / headphones recommended); click blips are filtered out of the mic notes */ say("READY…", G.diff === "expert" ? "Last look! The music hides after the count-in." : "Count-in, then tap."); $("pad").textContent = "TAP"; $("pad").classList.remove("start");
+  perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => { if (clickSv !== null) cfg.click = clickSv; say(G.mic ? "PLAY!" : "TAP!", G.mic ? "Play with the click." : G.diff === "expert" ? "From memory!" : ""); }, onEnd: () => setTimeout(() => { if (G.mic) micCollect(); srJudge(); }, G.mic ? 450 : 250)});
 }
 function tapLat(){ const c = ac(); return (c.outputLatency || c.baseLatency || 0) + (P.sync || 0) / 1000; }
 function tapNow(){ if (!SPEEDLIKE.has(game) || ($("lvSheet") && !$("lvSheet").hidden)) return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed || G.mic) return; const c = ac(); G.taps.push(c.currentTime - tapLat()); G.ups = G.ups || []; G.ups[G.taps.length - 1] = null; G.down = true;
@@ -3123,18 +3156,25 @@ const focusNx = () => { if (!TOUCH){ const n = $("nx"); if (n) n.focus(); } };
 /* ---------- feedback ON the music: every note says ✓ / early / late / hold! / ✗ (shapes + words, so colour is never the only signal) ---------- */
 function markFeedback(res){ const svg = $("music").querySelector("svg"); if (!svg) return; const M = svg.getScreenCTM(); if (!M) return; const inv = M.inverse();
   const vb = (svg.getAttribute("viewBox") || "0 0 1 1").split(/[ ,]+/).map(Number), ppu = svg.getBoundingClientRect().width / (vb[2] || 1), fs = Math.round(15 / (ppu || 1));
-  svg.querySelectorAll(".fbk").forEach(x => x.remove()); const ns = "http://www.w3.org/2000/svg";
+  svg.querySelectorAll(".fbk").forEach(x => x.remove()); const ns = "http://www.w3.org/2000/svg", MK = [];
   res.forEach(r => { const g = svg.querySelector(`[data-k="${r.key}"]`); if (!g) return; const nh = g.querySelector(".nh") || g, bb = nh.getBoundingClientRect(), x = new DOMPoint((bb.left + bb.right) / 2, 0).matrixTransform(inv).x, ny = +(nh.getAttribute("y") || 0);
     const ms = Math.round(Math.abs(r.d) * 1000), lab = r.st === "miss" ? "✗" : r.st === "short" ? "▬" : r.st === "good" ? "✓" : r.d < 0 ? "◀" : "▶";   /* d59f (run X, director 8 Dec): one compact symbol per note: yellow arrow = early/late, yellow bar = held too short, red X = missed */
     const t = document.createElementNS(ns, "path"), u = fs / 7, PX = {"good": "M6 0h1v1h-1zM5 1h2v1h-2zM0 2h1v1h-1zM4 2h2v1h-2zM0 3h2v1h-2zM3 3h2v1h-2zM1 4h3v1h-3zM2 5h1v1h-1z", "miss": "M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h5v1h-5zM2 3h3v1h-3zM1 4h5v1h-5zM0 5h3v1h-3zM4 5h3v1h-3zM0 6h2v1h-2zM5 6h2v1h-2z", "short": "M0 2h7v1h-7zM0 3h7v1h-7zM0 4h7v1h-7z", "early": "M4 0h2v1h-2zM3 1h3v1h-3zM2 2h4v1h-4zM1 3h5v1h-5zM2 4h4v1h-4zM3 5h3v1h-3zM4 6h2v1h-2z", "late": "M1 0h2v1h-2zM1 1h3v1h-3zM1 2h4v1h-4zM1 3h5v1h-5zM1 4h4v1h-4zM1 5h3v1h-3zM1 6h2v1h-2z"}, kk = r.st === "miss" ? "miss" : r.st === "short" ? "short" : r.st === "good" ? "good" : r.d < 0 ? "early" : "late";   /* ONE LOOK (director 8 Dec): 8-bit symbols, never emoji-able text */
     t.setAttribute("d", PX[kk]); t.setAttribute("transform", `translate(${x - 3.5 * u} ${ny + (cfg.counts ? 96 : 70) - 6 * u}) scale(${u})`); t.setAttribute("class", `fbk ${r.st}`); t.setAttribute("shape-rendering", "crispEdges"); t.setAttribute("data-lab", lab); t.setAttribute("style", `fill:${{good:"#56B4E9", miss:"#FF5A4F", short:"#FFC42E", early:"#FFC42E", late:"#FFC42E"}[kk]};stroke:none`);
     const tt = document.createElementNS(ns, "title"); tt.textContent = r.st === "ok" ? `${ms} ms ${r.d < 0 ? "early" : "late"}` : r.st === "short" ? `held ${Math.round((r.held || 0) * 1000)} ms of ${Math.round((r.need || 0) * 1000)} ms needed` : r.st; t.appendChild(tt);
-    if (kk === "early" || kk === "late"){ /* d9j (Tyler card 9 Dec 2:45pm "Tiny pixel words"): EARLY / LATE in the 8-bit font instead of a triangle */
-      const w = document.createElementNS(ns, "text"); w.textContent = kk === "early" ? "EARLY" : "LATE"; w.setAttribute("x", x); w.setAttribute("y", ny + (cfg.counts ? 96 : 70));
-      w.setAttribute("text-anchor", "middle"); w.setAttribute("class", `fbk fbw ${r.st}`); w.setAttribute("data-lab", lab);
-      w.setAttribute("style", `fill:#FFC42E;stroke:none;font-family:PS2,"Press Start 2P",monospace;font-size:${Math.max(7, u * 3.6).toFixed(1)}px;letter-spacing:.08em`);
-      w.appendChild(tt); svg.appendChild(w); }
-    else svg.appendChild(t); }); }
+    MK.push({kk, x, ny, u, t, tt, lab, st: r.st}); });
+  /* z15 (Tyler 11 Dec screenshot): a word only where it fits between its neighbours on the same line, never over a tick/cross or the next line; otherwise the yellow arrow. One key line explains the arrows. */
+  let arrows = 0;
+  MK.forEach((m, i) => { if (m.kk !== "early" && m.kk !== "late") { svg.appendChild(m.t); return; }
+    const word = m.kk === "early" ? "EARLY" : "LATE", fsz = Math.max(7, m.u * 3.2), half = word.length * fsz * .55 + m.u;
+    const row = MK.filter(o => Math.abs(o.ny - m.ny) < 1 && o !== m), gapL = Math.min(...row.filter(o => o.x < m.x).map(o => m.x - o.x), 1e9), gapR = Math.min(...row.filter(o => o.x >= m.x).map(o => o.x - m.x), 1e9);
+    const room = o => (o.kk === "early" || o.kk === "late") ? half : 4 * m.u;   /* a neighbour word needs half of the gap too */
+    const fitsL = gapL === 1e9 || gapL - half >= (row.find(o => m.x - o.x === gapL) ? room(row.find(o => m.x - o.x === gapL)) : 0), fitsR = gapR === 1e9 || gapR - half >= (row.find(o => o.x - m.x === gapR) ? room(row.find(o => o.x - m.x === gapR)) : 0);
+    if (fitsL && fitsR){ const w = document.createElementNS(ns, "text"); w.textContent = word; w.setAttribute("x", m.x); w.setAttribute("y", m.ny + (cfg.counts ? 96 : 70)); w.setAttribute("text-anchor", "middle"); w.setAttribute("class", `fbk fbw ${m.st}`); w.setAttribute("data-lab", m.lab);
+      w.setAttribute("style", `fill:#FFC42E;stroke:none;font-family:PS2,"Press Start 2P",monospace;font-size:${fsz.toFixed(1)}px;letter-spacing:.04em`); w.appendChild(m.tt); svg.appendChild(w); }
+    else { svg.appendChild(m.t); arrows++; } });
+  let key = $("fbKey"); if (!key){ key = document.createElement("p"); key.id = "fbKey"; key.className = "fbkey"; $("musicWrap").appendChild(key); }
+  key.hidden = !arrows; key.innerHTML = arrows ? '<b class="e">&#9664; EARLY</b><b class="l">LATE &#9654;</b>' : ""; }
 function feedbackLine(res, extra){ const c = k => res.filter(r => r.st === k).length, early = res.filter(r => r.st === "ok" && r.d < 0).length, late = res.filter(r => r.st === "ok" && r.d >= 0).length;
   const bits = [`✓ ${c("good")} perfect`]; if (early) bits.push(`${early} early`); if (late) bits.push(`${late} late`); const over = res.filter(r => r.over).length, sh = c("short") - over; if (sh) bits.push(`▬ ${sh} held too short`); if (over) bits.push(`▬ ${over} held into the rest`); if (c("miss")) bits.push(`✗ ${c("miss")} missed`); if (extra) bits.push(`${extra} extra tap${extra > 1 ? "s" : ""}`);
   let tip = ""; const hitD = res.filter(r => r.st === "good" || r.st === "ok").map(r => r.d), mean = hitD.length ? hitD.reduce((a, b) => a + b, 0) / hitD.length : 0;
@@ -3280,25 +3320,27 @@ function micDetect(env, floor){ const on = Math.max(floor + 12, -50), out = []; 
     if (db < off){ if (!below) below = t; if (t - below > .04){ cur.up = below; cur = null; } }
     else { below = 0; if (db - mn > 8 && db > pk - 16 && t - last > .09){ cur.up = win.find(w => w[1] === mn)[0]; cur = {t, up:null}; out.push(cur); pk = db; last = t; } } }
   return out; }
-function micIntro(){ if (!MIC.ok){ flashWarn("🎺 MIC MODE ISN'T AVAILABLE HERE", "This browser can't use the microphone for games. Try Chrome or Safari on a phone.", 5000); return; }
-  stopAll(); show("scrMic"); $("micOut").textContent = ""; $("micOn").onclick = async () => { $("micOut").textContent = "Asking for the microphone…";
+function micIntro(){ if (!MIC.ok){ flashWarn("MIC MODE ISN'T AVAILABLE HERE", "This browser can't use the microphone for games. Try Chrome or Safari on a phone.", 5000); return; }
+  stopAll(); show("scrMic"); $("micOut").textContent = ""; $("micOn").onclick = async () => { $("micOut").textContent = "Asking for the microphone...";
     try { await micStart(); P.mic = true; psave(); micCalibrate(); } catch(e){ $("micOut").textContent = "No microphone (permission was blocked). You can turn it on in the browser's site settings."; } };
   $("micBack").onclick = menu; }
-async function micCalibrate(){ try { await micStart(); } catch(e){ flashWarn("🎺 NO MICROPHONE", "Permission was blocked. Mic mode needs it.", 4000); return; }
-  stopAll(); show("scrMic"); const c = ac(), beat = 60 / 80, t0 = c.currentTime + .6, n = 8; $("micOut").innerHTML = "Step 1: stay QUIET for a second…";
+function zViz(lab, small, k, quiet){ const v = $("micViz"); if (!v) return; v.hidden = false; $("micPrep").hidden = true; $("micVizL").textContent = lab; $("micVizL").className = "zcl " + lab.toLowerCase(); $("micVizS").textContent = small;
+  $("micBoxes").innerHTML = quiet ? "" : [0,1,2,3,4,5,6,7].map(i => `<i class="${i < 4 ? "ls" : "pl"}${i === k ? " now" : ""}${i < k ? " past" : ""}">${i < 4 ? i + 1 : i - 3}</i>`).join(""); }
+async function micCalibrate(){ try { await micStart(); } catch(e){ flashWarn("NO MICROPHONE", "Permission was blocked. Mic mode needs it.", 4000); return; }
+  stopAll(); show("scrMic"); const c = ac(), beat = 60 / 80, t0 = c.currentTime + .6, n = 8; $("micOut").innerHTML = ""; zViz("QUIET", "Stay quiet for a second. The phone is measuring the room.", -1, true);
   $("micOn").hidden = true; MIC.env = []; MIC.rec = true; await new Promise(r => setTimeout(r, 1000));
   const q = MIC.env.map(x => x[1]).sort((a, b) => a - b), floor = q.length ? q[Math.floor(q.length * .9)] : -70;
-  $("micOut").innerHTML = "Step 2: 4 clicks to listen, then play a SHORT note on each of the next 4 clicks."; MIC.env = [];
-  const t1 = c.currentTime + .5; for (let i = 0; i < n; i++) clickAt(t1 + i * beat, i % 4 === 0);
+  MIC.env = [];
+  const t1 = c.currentTime + .5; for (let i = 0; i < n; i++){ clickAt(t1 + i * beat, i % 4 === 0); setTimeout(() => zViz(i < 4 ? "LISTEN" : "PLAY", i < 4 ? "Listen to 4 clicks. Get ready to play." : "Play a short note on each click.", i), Math.max(0, (t1 + i * beat - c.currentTime) * 1000)); } zViz("LISTEN", "Listen to 4 clicks. Get ready to play.", -1);
   await new Promise(r => setTimeout(r, (n * beat + 1) * 1000)); MIC.rec = false;
   const ons = micDetect(MIC.env, floor).map(o => o.t), clicks = [4,5,6,7].map(i => t1 + i * beat), lats = clicks.map(t => { const m = ons.filter(o => o > t - .1 && o < t + .45).sort((a, b) => a - b)[0]; return m === undefined ? null : m - t; }).filter(x => x !== null).sort((a, b) => a - b);
-  if (lats.length < 3){ $("micOut").innerHTML = `Couldn't hear 4 clear notes (heard ${lats.length}). Move closer, play a bit louder, and try again.`; $("micOn").hidden = false; $("micOn").textContent = "Try the mic check again"; $("micOn").onclick = micCalibrate; return; }
+  if (lats.length < 3){ $("micViz").hidden = true; $("micPrep").hidden = false; $("micOut").innerHTML = `Heard ${lats.length} of 4 notes. Play a bit louder, tongue each note, and try again.`; $("micOn").hidden = false; $("micOn").textContent = "Try the mic check again"; $("micOn").onclick = micCalibrate; return; }
   MIC.cal = P.micCal = {lat: lats[Math.floor(lats.length / 2)], floor}; psave(); jingle("point");
-  $("micOut").innerHTML = `✓ Mic ready. Room noise ${Math.round(floor)} dB, delay ${Math.round(MIC.cal.lat * 1000)} ms (fixed for you). <br>Now open <b>Speed Run</b> and play the line on your instrument.`;
-  $("micOn").hidden = false; $("micOn").textContent = "Play Speed Run ▶"; $("micOn").onclick = () => startGame("speed"); }
+  $("micViz").hidden = true; $("micPrep").hidden = true; $("micOut").innerHTML = `<b>MIC READY.</b> Room noise ${Math.round(floor)} dB, delay ${Math.round(MIC.cal.lat * 1000)} ms (fixed for you).`;
+  $("micOn").hidden = false; $("micOn").textContent = "PLAY SPEED RUN"; $("micOn").onclick = () => startGame("speed"); }
 /* in a Speed Run, the mic replaces the taps: notes (and how long you held them) come from the envelope */
 function micArm(){ MIC.env = []; MIC.rec = true; }
-function micCollect(){ MIC.rec = false; if (!MIC.cal) return; const lat = MIC.cal.lat; const ons = micDetect(MIC.env, MIC.cal.floor).filter(o => o.t - lat >= G.t0 - .25);
+function micCollect(){ MIC.rec = false; if (!MIC.cal) return; const lat = MIC.cal.lat; const ons = micDetect(MIC.env, MIC.cal.floor).filter(o => o.t - lat >= G.t0 - .25).filter(o => !(G.micClick && o.up !== null && o.up - o.t < .075));
   G.taps = ons.map(o => o.t - lat); G.ups = ons.map(o => o.up === null ? null : o.up - lat); }
 $("progBack").onclick = menu;
 
@@ -3430,7 +3472,7 @@ async function worldBoard(g, lv, msg, failed){ const d = worldSheet(); g = GAMES
   const id = worldBoard.id = (worldBoard.id || 0) + 1; let rows;
   try { rows = await sbWorldBoard(g, lv, per, dayKey(), 10); if (!Array.isArray(rows)) throw new Error("bad"); } catch(_){ if (id === worldBoard.id && $("wList")) $("wList").innerHTML = coming; return; }
   if (id !== worldBoard.id || !$("wList")) return;
-  $("wList").innerHTML = rows.length ? `<ol class="wol">${rows.filter(r => worldNameOk(r.nick_gen)).map((r, i) => `<li class="${r.nick_gen === me ? "me" : ""}"><span><em>${i + 1}</em>${esc(r.nick_gen)}${r.first ? " ⭐" : ""}${/^mic/.test(r.mode || "") ? " 🎺" : ""}</span><b>${+r.score || 0}</b></li>`).join("")}</ol>`
+  $("wList").innerHTML = rows.length ? `<ol class="wol">${rows.filter(r => worldNameOk(r.nick_gen)).map((r, i) => `<li class="${r.nick_gen === me ? "me" : ""}"><span><em>${i + 1}</em>${esc(r.nick_gen)}${r.first ? " ⭐" : ""}${/^mic/.test(r.mode || "") ? " (MIC)" : ""}</span><b>${+r.score || 0}</b></li>`).join("")}</ol>`
     : `<p>No world scores ${g === "daily" || per === "day" ? "today" : per === "week" ? "this week" : "yet"} at ${esc(SUBS[lv].id)}. Be first!</p>`; }
 $("wPost").onclick = worldPost; $("wView").onclick = () => worldBoard(W.last ? W.last.game : game, W.last ? +W.last.lv : cfg.lv);
 $("toWorld").onclick = () => worldBoard("daily", cfg.lv);
@@ -6424,6 +6466,11 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   function body(k){ const o = el(), bd = $$("lv62bd"), g = k === "hear" ? hearMode() : k;
     const st = ST[k] || (ST[k] = Object.assign(pick(g === "speed" && marOn() ? "marathon" : g), {df: (() => { try { return diff(); } catch(_){ return "normal"; } })()}));
     let h = `<div class="in"><div class="hd"><span class="gi" style="color:${COL[k]}">${gIcon(k)}</span><div><p>${H(DESC[k])}</p></div></div>`;
+    if (["speed", "hear", "count"].includes(k)){ /* z15 (Tyler 11 Dec): MODE first, then mic, then the level (was hidden under MORE) */
+      h += `<span class="lab">MODE</span><div class="df" role="radiogroup" aria-label="Mode">${DFK.map(d => `<button type="button" role="radio" data-df="${d}" aria-checked="${st.df === d}">${DFN[d]}<small>x${DIFF[d] ? DIFF[d].x : 1}</small></button>`).join("")}</div>`;
+      if (st.df !== "normal") h += `<p class="dfd${st.df === "expert" ? " w" : ""}">${H(DIFF[st.df] ? DIFF[st.df].d : "")}</p>`;
+      if (k === "speed"){ let mic = false; try { mic = !!P.mic; } catch(_){}
+        h += `<button type="button" class="sw zmic" role="switch" id="lv62mic" aria-checked="${mic}"><span><b>MIC MODE <em>BETA</em></b><i>${mic ? "On: play the line on your instrument." : "Off: you tap. Turn on to play your instrument."}</i></span><span class="k" aria-hidden="true"></span></button>`; } }
     if (k === "hear") h += `<div class="modes" role="radiogroup" aria-label="Way to play"><button type="button" role="radio" data-hm="copy" aria-checked="${g === "copy"}"><b>WHICH LINE?</b><i>Hear it once. Pick A, B or C.</i></button><button type="button" role="radio" data-hm="right" aria-checked="${g === "right"}"><b>WHO PLAYED IT RIGHT?</b><i>Two players, one line. Spot the mistake.</i></button></div>`;
     if (k === "speed" || k === "count"){ let f = ""; try { f = lvFig(subOf(st.lv, st.step)); } catch(_){} h += `<div class="pv"><small>${k === "count" ? "WHICH COUNT IS THE LIT NOTE?" : "WHAT YOU PLAY"}</small>${f}</div>`; }
     if (k === "hear"){ h += g === "copy" ? `<div class="pv"><small>HOW A ROUND WORKS</small><div class="flow"><div class="s"><b>1</b><span>Hear one line, once. No music on screen yet.</span></div><div class="s"><b>2</b><span>Three lines appear. Which one did you hear?</span></div></div></div>`
@@ -6434,9 +6481,8 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
       h += `<div class="mp" id="lv62mp" ${moreOpen ? "" : "hidden"}>`;
       if (k === "speed"){ let mic = false; try { mic = !!P.mic; } catch(_){}
         h += `<button type="button" class="sw" role="switch" id="lv62mar" aria-checked="${marOn()}"><span><b>LEVEL MARATHON</b><i>Speed Run that climbs: clear a line, the next level comes in.</i></span><span class="k" aria-hidden="true"></span></button>`;
-        h += `<button type="button" class="row" id="lv62mic">${I("mic")}<span class="t"><b>${mic ? "MIC MODE IS ON" : "PLAY ON YOUR INSTRUMENT"}</b><span class="d">${mic ? "Speed Run listens to your rhythm. Tap to go back to tapping." : "Mic mode (beta): the phone listens to your rhythm, not your notes. Wear headphones. Nothing is recorded."}</span></span>${I("chev")}</button>`; }
-      h += `<span class="lab">DIFFICULTY</span><div class="df" role="radiogroup" aria-label="Difficulty">${DFK.map(d => `<button type="button" role="radio" data-df="${d}" aria-checked="${st.df === d}">${DFN[d]}<small>x${DIFF[d] ? DIFF[d].x : 1}</small></button>`).join("")}</div>`;
-      h += `<p class="dfd${st.df === "expert" ? " w" : ""}">${H(DIFF[st.df] ? DIFF[st.df].d : "")} Stars: clear = 1, No help = 2, Memory = 3.${window.__OL2CRT ? " " + __OL2CRT() : ""}</p>`;
+      }
+      h += `<p class="dfd">Stars: clear = 1, No help = 2, Memory = 3.${window.__OL2CRT ? " " + __OL2CRT() : ""}</p>`;
       h += `<button type="button" class="row" data-lb="1">${I("trophy")}<span class="t"><b>LEADERBOARDS</b><span class="d">Your class board and the world board.</span></span>${I("chev")}</button></div>`; }
     if (k === "daily"){ let v = 0, f = "", sk = ""; try { v = dailyLv(); f = lvFig(v, null, dailyLine(v, dayKey())); } catch(_){}
       try { const t = $$("tiles"), dt = t && t.querySelector(':scope > [data-g="daily"]'), s = dt && dt.querySelector(".dstk"); sk = s ? s.textContent.replace(/\s+/g, " ").trim() : ""; } catch(_){}
@@ -8136,6 +8182,21 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
     if (dia){ ctx.globalCompositeOperation = "lighter"; const g = ctx.createRadialGradient(24, Y0 + 5, 1, 24, Y0 + 5, 12); g.addColorStop(0, "rgba(140,230,255,.30)"); g.addColorStop(1, "rgba(140,230,255,0)"); ctx.fillStyle = g; ctx.fillRect(10, Y0 - 6, 28, 22);
       ctx.globalCompositeOperation = "source-over"; const k = (t || 0) % 3, [sx, sy] = [[13, Y0 + 1], [35, Y0 + 4], [24, Y0 - 3]][k]; ctx.fillStyle = "#FFFFFF"; ctx.fillRect(sx - 1, sy, 3, 1); ctx.fillRect(sx, sy - 1, 1, 3); }
     ctx.restore(); };
+})();
+</script>
+<script id="z15js">
+/* z15 (11 Dec): mic-mode playtest fixes */
+(function(){
+  const $z = id => document.getElementById(id);
+  /* start-of-game card: only the first time this device opens that game */
+  if (typeof introFlash === "function"){ const _if = introFlash; introFlash = function(g){ let seen = false; try { seen = localStorage.getItem("zIntro:" + g) === "1"; localStorage.setItem("zIntro:" + g, "1"); } catch(_){}
+    let played = false; try { played = Object.keys(P.best || {}).some(k => k.split("|")[0] === g); } catch(_){} if (seen || played) return; return _if.apply(this, arguments); }; }
+  /* mic setup page always opens on the steps */
+  if (typeof micIntro === "function"){ const _mi = micIntro; micIntro = function(){ const r = _mi.apply(this, arguments); try { $z("micPrep").hidden = false; $z("micViz").hidden = true; $z("micOn").hidden = false; $z("micOn").textContent = "START THE MIC CHECK"; } catch(_){} return r; }; }
+  /* tap-sound row hidden while mic mode is on */
+  if (typeof startGame === "function"){ const _sg = startGame; startGame = function(){ const r = _sg.apply(this, arguments); try { document.body.classList.toggle("zmic", !!(G && G.mic)); } catch(_){} return r; }; }
+  /* the early/late key goes away when a new line is drawn */
+  try { const m = $z("music"); if (m) new MutationObserver(() => { const k = $z("fbKey"); if (k && !m.querySelector(".fbk")) k.hidden = true; }).observe(m, {childList: true}); } catch(_){}
 })();
 </script>
 </body>
