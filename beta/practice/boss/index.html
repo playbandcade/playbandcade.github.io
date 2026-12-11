@@ -3188,7 +3188,7 @@ function pracReady(b){ bossStop(); lineSet(); G.Pfull = G.P; G.pm = Math.max(0, 
 function reReady(f){ if (G.pm != null) pracReady(G.pm); else lineReady(f); }
 function strip(){ $b("bvBars").innerHTML = G.P.bars.map((B, i) => { const p = G.barPct && G.barPct[i], c = p == null ? "" : p >= .9 ? "g" : p >= .7 ? "o" : "r"; return `<button type="button" data-bar="${i}" class="${c}${i === (G.res ? G.focus : G.from) ? " on" : ""}" aria-label="bar ${i + 1}${p == null ? "" : `, ${Math.round(p * 100)} percent`}">${i + 1}</button>`; }).join("");
   document.querySelectorAll("[data-bar]").forEach(b => b.onclick = e => { e.stopPropagation(); if (G.run) return; const i = +b.dataset.bar; b.blur(); lineReady(i); }); }
-const box = () => { const w = $b("musicWrap"), s = getComputedStyle(w); return {W: w.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), H: w.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom)}; };
+const box = () => { const w = $b("musicWrap"), s = getComputedStyle(w); return {W: Math.min(innerWidth > 700 ? Math.max(920, Math.round(innerHeight * 1.25)) : 1e9, w.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)), H: w.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom)}; };
 function drawStatic(){ const m = $b("music"); m.innerHTML = ""; if (!G.res){ const {W, H} = box(), F = flowMusic(G.P, G.from, W, H, false), op = $b("bvPg"); if (op) op.remove(); G.S = F.S; m.innerHTML = flowHTML(F.S); m.querySelectorAll(".bvrow").forEach((g, i) => g.classList.toggle("cur", i === 0)); return; }
   const {W, H} = box(), counts = false, S = staticMusic(G.P, W, H - 4, counts, G.focus, {marks: !!G.res}); G.S = S; m.innerHTML = S.html;
   const op = $b("bvPg"); if (op) op.remove(); if (S.pages > 1){ $b("bvBars").insertAdjacentHTML("beforeend", `<button type="button" class="bvpg" id="bvPg" aria-label="Show page ${(S.page + 1) % S.pages + 1} of ${S.pages}">${S.page + 1}/${S.pages}&gt;</button>`); $b("bvPg").onclick = e => { e.stopPropagation(); const last = S.rows[S.rows.length - 1]; G.focus = S.page + 1 < S.pages ? last[last.length - 1] + 1 : 0; drawStatic(); $b("bvPg").blur(); }; }
@@ -3398,4 +3398,4 @@ body.ingame,body.ingame *{-webkit-user-select:none!important;user-select:none!im
  #scrGame .controls{grid-column:2!important;grid-row:3!important;flex-wrap:wrap!important}#scrGame .controls .btn{flex:1 1 40%!important;min-height:38px!important;font-size:9px!important}
  #scrGame .pad{grid-column:2!important;grid-row:4!important;height:auto!important;min-height:80px}
  #scrGame #tapSndRow{display:none!important}}
-</style></body></html>
+</style><style id="bv9css">/* boss v9: laptop music not spread out */@media (min-width:701px){#music{max-width:max(920px,125vh);margin-left:auto!important;margin-right:auto!important}}</style></body></html>
