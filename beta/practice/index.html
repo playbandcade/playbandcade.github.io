@@ -880,7 +880,29 @@ sup.beta,#micTog sup{text-shadow:none!important}
 #pad.zmicpad{font-size:clamp(16px,5vw,24px)!important;line-height:1.3!important;padding:0 12px;text-align:center}
 body.zmic #tapSndRow{display:none!important}
 .zhp{display:grid;gap:6px;margin-top:6px}.zhp button{text-align:left;border:2px solid var(--line,#2E3A5C);border-radius:10px;background:transparent;color:inherit;padding:8px 10px;min-height:44px;font:400 9px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.04em}.zhp button small{display:block;font:500 13px/1.3 Fred,Fredoka,sans-serif;letter-spacing:0;color:var(--dim);margin-top:3px}.zhp button[aria-checked="true"]{border-color:var(--gold);background:rgba(255,196,46,.12);color:var(--gold)}
-</style></head>
+</style>
+<style id="z17css">/* z17 (Tyler's mic test 11 Dec) */
+#hudLv .cn,#hudLv .cd{display:none!important}
+.music .ev.rest.miss .mg,#music .ev.rest.miss .mg{fill:#FF5A4F!important}
+#scrMic>.row:last-child{position:sticky;bottom:0;z-index:5;margin:0 -16px -16px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--panel2);border-top:2px solid rgba(255,255,255,.08);border-radius:0 0 18px 18px}
+#scrMic .zsteps{gap:6px}
+#pad.zgone{visibility:hidden!important;pointer-events:none}
+#pad.zwait{opacity:.85}
+#lv62 .z8 i{font-size:13px}
+#zCele{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(255,196,46,.28),rgba(13,20,34,0) 60%)}
+#zCele[hidden]{display:none}
+#zCele .zr{position:absolute;left:50%;top:45%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:repeating-conic-gradient(rgba(255,196,46,.16) 0 9deg,transparent 9deg 22.5deg);animation:zspin 1.6s linear}
+#zCele .zb{position:relative;text-align:center;padding:16px 22px;border:4px solid #000;border-radius:14px;background:#FFC42E;color:#0D1422;box-shadow:0 6px 0 #8A6A12,0 0 0 6px rgba(255,196,46,.35);animation:zpop .5s cubic-bezier(.2,1.6,.4,1)}
+#zCele .zb b{display:block;font:400 clamp(20px,6.4vw,40px)/1.1 PS2,"Press Start 2P",monospace;letter-spacing:.04em}
+#zCele .zb small{display:block;margin-top:8px;font:400 clamp(9px,2.6vw,13px)/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.06em}
+#music .zfl .nh,#music .zfl path,#music .zfl ellipse{animation:zgold .45s steps(2) 3}
+@keyframes zspin{from{transform:rotate(0) scale(.6);opacity:1}to{transform:rotate(40deg) scale(1);opacity:0}}
+@keyframes zpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes zgold{50%{fill:#FFC42E}}
+@media (prefers-reduced-motion:reduce){#zCele .zr{display:none}#zCele .zb{animation:none}#music .zfl *{animation:none!important}}
+#zTryNx{margin-left:6px}
+</style>
+</head>
 <body>
 <script>/* ===== RULE 74 (2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live (d43) and Practice (d44) UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
@@ -1108,7 +1130,7 @@ if (window.DPREV){ try { const k = "bandcade-practice"; /* keep the real save un
  <ol class="zsteps" id="micPrep">
   <li><b>Get your instrument</b> and warm up.</li>
   <li><b>Phone on your music stand</b>, about where your music sits.</li>
-  <li><b>How will you hear the click?</b><span class="zhp" role="radiogroup" aria-label="How you hear the click"><button type="button" role="radio" data-hp="1">HEADPHONES OR ONE EARBUD<small>Best. The click plays the whole time. Bluetooth is fine.</small></button><button type="button" role="radio" data-hp="0">PHONE SPEAKER<small>Count-in only, then the click stops so the phone only hears you. Keep the beat yourself.</small></button></span></li>
+  <li><b>How will you hear the click?</b><span class="zhp" role="radiogroup" aria-label="How you hear the click"><button type="button" role="radio" data-hp="1">HEADPHONES, ONE EAR ONLY<small>Recommended: one earbud in, so you hear yourself and the click the whole time. Bluetooth is fine.</small></button><button type="button" role="radio" data-hp="0">PHONE SPEAKER<small>Count-in only, then the click stops so the phone only hears you. Keep the beat yourself.</small></button></span></li>
   <li><b>Pick one comfortable note</b> in the middle of your range. Tongue every note.</li>
  </ol>
  <div class="zcheck" id="micViz" hidden><p class="zcl" id="micVizL">LISTEN</p><div class="zbx" id="micBoxes"></div><p class="zcs" id="micVizS"></p></div>
@@ -1898,16 +1920,16 @@ const v_stomp = (t, v = .5) => { v_kick(t, v, 115, 62, .24); v_noise(t, .07, v *
 const MET_SOUNDS = {wood:"Woodblock", claves:"Claves (real recording)", beep:"Beep", cow:"Cowbell", hat:"Hi-hat", clap:"Clap", stick:"Drum sticks"};
 const SUBDIV = {beat:"Beats only", "8":"Eighths", trip:"Triplets", "16":"Sixteenths"};
 function metClick(t, level){ /* level: 2 = bar, 1 = beat, 0 = subdivision */
-  const v = (level === 2 ? .55 : level === 1 ? .38 : .16) * (cfg.volClick ?? 80) / 80, s = cfg.metSound || "wood", c = ac(); if (v <= 0) return;
+  const v = (level === 2 ? .80 : level === 1 ? .34 : .085) * (cfg.volClick ?? 80) / 80,   /* z17: loud high beat 1, medium beats/groups, small soft subdivisions (as boss v14) */ s = cfg.metSound || "wood", c = ac(); if (v <= 0) return;
   if (s === "hat"){ v_noise(t, level ? .06 : .03, v * .6, "highpass", 8000); return; }
   if (s === "clap"){ if (level) v_clap(t, v * .8); else v_noise(t, .02, v * .4, "highpass", 6000); return; }
   if (s === "stick"){ v_noise(t, .03, v, "bandpass", level === 2 ? 3500 : 2800); return; }
   if (s === "claves" && AU.buf && AU.buf.claves){ playSample("claves", t, 0, .25, Math.min(1, v * (level === 2 ? 2 : level ? 1.6 : 1.1))); return; }
   if (s === "wood" || s === "claves"){ /* woodblock: a hollow wooden "tok" = two inharmonic partials that die in ~60 ms + a tiny knock of noise on the attack; high block on the downbeat */
-    const f0 = level === 2 ? 1250 : level ? 950 : 950;
+    const f0 = level === 2 ? 1700 : level ? 1050 : 1250;
     [[f0, 1, .065], [f0 * 2.43, .32, .03], [f0 * 3.9, .12, .015]].forEach(([f, a, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f * 1.02, t); o.frequency.exponentialRampToValueAtTime(f, t + .01);
       g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * a, t + .0015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(AU.master); o.start(t); o.stop(t + d + .02); track(o); });
-    v_noise(t, .006, v * .35, "bandpass", f0 * 2.2); return; }
+    v_noise(t, .006, v * .35, "bandpass", f0 * 2.2); if (level === 2){ const o2 = c.createOscillator(), g2 = c.createGain(); o2.type = "triangle"; o2.frequency.setValueAtTime(f0 / 2, t); g2.gain.setValueAtTime(.0001, t); g2.gain.exponentialRampToValueAtTime(v * .5, t + .002); g2.gain.exponentialRampToValueAtTime(.0001, t + .09); o2.connect(g2).connect(AU.master); o2.start(t); o2.stop(t + .11); track(o2); } return; }
   const o = c.createOscillator(), g = c.createGain();
   o.type = s === "beep" ? "sine" : s === "cow" ? "square" : "triangle";
   o.frequency.value = s === "cow" ? (level === 2 ? 800 : 560) : s === "beep" ? (level === 2 ? 1760 : level ? 1320 : 990) : (level === 2 ? 1760 : level ? 1180 : 880);
@@ -2522,7 +2544,7 @@ function lineCalm(L){ const bt = TS[cfg.ts].beat; return !!L && L.bars.every(b =
 async function perform(parts, o = {}){
   stopAll(); await loadSamples(); busy(true);
   const c = ac(), T = TS[cfg.ts], qs = cfg.ts === "6/8" ? 60 / (cfg.bpm * 1.5) : 60 / cfg.bpm, barS = T.len * qs;
-  const ciBars = o.countIn === false ? 0 : cfg.countIn, t0 = c.currentTime + .35;
+  const ciBars = o.countIn === false ? 0 : Math.max(cfg.countIn, cfg.ts === "2/4" ? 2 : 0), t0 = c.currentTime + .35;   /* z17 (Tyler 11 Dec): 2/4 lines get 2 bars of count-in */
   for (let b = 0; b < ciBars; b++){
     const {beats, beatS} = metroBar(t0 + b*barS, barS, true);
     for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, ciBars > 1 ? `COUNT-IN` : `1-BAR COUNT-IN`, k, typeof beats === "number" ? beats : nb, b === ciBars - 1);  });
@@ -2871,9 +2893,9 @@ function srLevel(i){ const keep = {counts: cfg.counts}; cfg = {...cfg, ...SUBS[i
 const SR_SAME = 1;   /* d59c: the director: same rhythm getting faster? "I don't think it should be" -> a new line every round */
 function srNextBpm(b, r){ const f = r <= 3 ? 1.12 : r <= 6 ? 1.08 : 1.05; return Math.min(240, Math.max(b + 6, Math.round(b * f))); }
 function srNew(){ cancelAuto(); G.lineFail = 0; const same = G.kind === "speed" && G.keepLine && G.line; G.keepLine = false; if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
-  else if (!same) G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? (G.kind === "speed" && G.prevBpm ? `FASTER! ${QN()} ${G.prevBpm} → ${G.bpm}` : `${QN()} ${G.bpm}`) : GAMES[game].n, G.round ? (G.kind === "speed" ? (same ? "Same line, faster. Tap every note, not the rests." : "New line, faster. Tap every note, not the rests.") : "Faster! Same idea: tap every note, not the rests.") : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`);
+  else if (!same) G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? (G.kind === "speed" && G.prevBpm ? `FASTER! ${QN()} ${G.prevBpm} → ${G.bpm}` : `${QN()} ${G.bpm}`) : GAMES[game].n, G.round ? (G.kind === "speed" ? (same ? (G.mic ? "Same line, faster. Play every note, not the rests." : "Same line, faster. Tap every note, not the rests.") : (G.mic ? "New line, faster. Play every note, not the rests." : "New line, faster. Tap every note, not the rests.")) : "Faster! Same idea: tap every note, not the rests.") : (G.mic ? "Play every note on your instrument after the count-in. Rests = silence." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`));
   if (G.diff === "expert"){ say("MEMORIZE IT", `Memory mode: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
-function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">MEMORIZE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">Long notes: keep your finger DOWN for the whole note${G.mic ? " (hold the sound)" : ""}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
+function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">MEMORIZE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">${G.mic ? "Long notes: keep playing for the whole note" : "Long notes: keep your finger DOWN for the whole note"}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
   const dT = G.kind === "daily" ? (() => { const [lo, hi] = dailyRange(); return `<div class="dtempo" role="group" aria-label="Daily tempo"><button class="btn alt sm" id="dtm" ${G.bpm <= lo ? "disabled" : ""} aria-label="slower">−</button><span>${QN()} <b>${G.bpm}</b><small>×${dailyTempoX(G.bpm).toFixed(2)} bonus</small></span><button class="btn alt sm" id="dtp" ${G.bpm >= hi ? "disabled" : ""} aria-label="faster">+</button></div><small class="dsame"><a href="#" id="dhow0">How scoring works</a></small>`; })() : "";
   controls(dT + (G.mic ? `<button class="btn alt" id="micCal">MIC CHECK</button>` : "") + ((G.diff === "normal" || G.kind === "daily") ? `<button class="btn alt" data-go id="hear">${G.kind === "daily" ? "HEAR THE TEMPO" : "HEAR IT FIRST (−10)"}</button>${G.kind === "daily" && !G.mic ? `<button class="btn alt" id="dsync">${P.sync || P.synced ? "Sync again" : "Tap sync"}</button>` : ""}` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${dS(G.diff)})</button>`));
   if (G.kind === "daily"){ const [lo, hi] = dailyRange(), setT = v => { G.bpm = Math.max(lo, Math.min(hi, v)); P.dailyBpm = {day: dayKey(), v: G.bpm}; psave(); srDraw(); };
@@ -2895,25 +2917,25 @@ function tapUp(){ const p = $("pad"); if (p) p.classList.remove("held"); if (!G.
 function srJudge(){
   G.armed = false; tapUp(); $("scrGame").classList.add("judged"); const tEnd = ac().currentTime - tapLat(); const keep = G.taps.map((x, i) => [x, (G.ups || [])[i]]).filter(([x]) => x >= G.t0 - .2); G.taps = keep.map(k => k[0]); G.ups = keep.map(k => k[1]);
   const exp = onsetsOf(G.line), used = new Set(); let pts = 0, hits = 0, perfect = 0, credit = 0; const res = [];
-  const beatS = G.qs * TS[cfg.ts].beat, tight = Math.min(.07, Math.max(.04, .09 * beatS)), win = Math.min(.17, Math.max(.11, .22 * beatS));   /* Daily accuracy windows (ms scaled by the beat) */
+  const beatS = G.qs * TS[cfg.ts].beat, MX = G.mic ? 1.35 : 1, tight = MX * Math.min(.07, Math.max(.04, .09 * beatS)), win = MX * Math.min(.17, Math.max(.11, .22 * beatS));   /* z17: mic mode a bit more lenient */   /* Daily accuracy windows (ms scaled by the beat) */
   exp.forEach((o, n) => { const t = G.t0 + o.pos * G.qs; let bi = -1, bd = 9; G.taps.forEach((x, i) => { const d = Math.abs(x - t); if (!used.has(i) && d < bd){ bd = d; bi = i; } });
     const el = [o.key].concat(o.ties).flatMap(k => [...document.querySelectorAll(`[data-k="${k}"]`)]);   /* a tied note lights up with its first note (30 Nov) */
     const r = {key:o.key, ties:o.ties, st:"miss", d:0};
-    if (bi >= 0 && bd <= .15){ used.add(bi); r.d = G.taps[bi] - t;
+    if (bi >= 0 && bd <= .15 * MX){ used.add(bi); r.d = G.taps[bi] - t;
       if (o.hold){ const up = G.ups[bi], nextT = G.taps.filter(x => x > G.taps[bi] + .03).sort((a, b) => a - b)[0], end = up != null ? up : Math.min(nextT ?? tEnd, tEnd), held = end - G.taps[bi], need = o.hold * o.dur * G.qs;
         r.held = held; r.need = need; if (held < need - .02){ r.st = "short"; el.forEach(x => x.classList.add("short")); res.push(r); pts += 20; return; } }
       if (o.restAfter != null){ const up = G.ups[bi], nEnd = t + o.dur * G.qs, lim = nEnd + Math.max(.12, .5 * o.restAfter * G.qs);   /* 9 Dec (voice batch): holding into the rest costs you */
         if (up != null && up > lim){ r.st = "short"; r.over = true; r.held = up - G.taps[bi]; el.forEach(x => x.classList.add("short")); res.push(r); pts += 20; return; } }
-      hits++; if (bd <= .06){ perfect++; pts += 100; r.st = "good"; el.forEach(x => x.classList.add("good")); } else { pts += 50; r.st = "ok"; el.forEach(x => x.classList.add("ok")); }
+      hits++; if (bd <= .06 * MX){ perfect++; pts += 100; r.st = "good"; el.forEach(x => x.classList.add("good")); } else { pts += 50; r.st = "ok"; el.forEach(x => x.classList.add("ok")); }
       credit += bd <= tight ? 1 : Math.max(0, 1 - (bd - tight) / (win - tight)); }
     else el.forEach(x => x.classList.add("miss"));
     res.push(r); });
   document.querySelectorAll("[data-bk]").forEach(bm => { const ks = bm.dataset.bk.split(" "), els = ks.map(k => document.querySelector(`[data-k="${k}"]`)).filter(Boolean);
     bm.classList.add(els.some(e => e.classList.contains("miss") || e.classList.contains("short")) ? "miss" : els.every(e => e.classList.contains("good")) ? "good" : "ok"); });
-  const extra = G.taps.length - used.size; pts = Math.max(0, pts - extra * 25);
+  const extra = G.taps.length - used.size; pts = Math.max(0, pts - extra * 25); const restBad = typeof zRestCheck === "function" ? zRestCheck(used, res) : 0;   /* z17 #8 */
   G.acc = Math.max(0, Math.min(1, (credit - .5 * extra) / exp.length)); G.accT = (G.accT || 0) + G.acc; G.accN = (G.accN || 0) + 1; G.res = res; G.extra = extra;
   const shorts = res.filter(r => r.st === "short").length;
-  const pass = hits / exp.length >= .8 && extra <= 2;
+  const pass = hits / exp.length >= .8 && extra <= 2 && !restBad;
   markFeedback(res); const fbTxt = feedbackLine(res, extra); G.fbTxt = fbTxt; dayMark(); if (pass){ const ci = G.kind === "marathon" ? G.lvCur : cfg.lv; clearMark(ci); if (G.kind !== "daily"){ P.clearSR = P.clearSR || {}; if (!P.clearSR[ci]){ P.clearSR[ci] = dayKey(); psave(); } } }
   syncHint(res); syncAskCheck(res, hits, exp.length);
   if (G.kind === "daily"){ const D = dailyState(), first = !D.tries; D.tries++; psave(); G.tries++;
@@ -3156,12 +3178,12 @@ try { const qb = new URLSearchParams(location.search).get("buzz"); if (qb && P.n
 const focusNx = () => { if (!TOUCH){ const n = $("nx"); if (n) n.focus(); } };
 /* ---------- feedback ON the music: every note says ✓ / early / late / hold! / ✗ (shapes + words, so colour is never the only signal) ---------- */
 function markFeedback(res){ const svg = $("music").querySelector("svg"); if (!svg) return; const M = svg.getScreenCTM(); if (!M) return; const inv = M.inverse();
-  const vb = (svg.getAttribute("viewBox") || "0 0 1 1").split(/[ ,]+/).map(Number), ppu = svg.getBoundingClientRect().width / (vb[2] || 1), fs = Math.round(15 / (ppu || 1));
+  const vb = (svg.getAttribute("viewBox") || "0 0 1 1").split(/[ ,]+/).map(Number), ppu = svg.getBoundingClientRect().width / (vb[2] || 1), fs = Math.round(12 / (ppu || 1));   /* z17: smaller marks */
   svg.querySelectorAll(".fbk").forEach(x => x.remove()); const ns = "http://www.w3.org/2000/svg", MK = [];
   res.forEach(r => { const g = svg.querySelector(`[data-k="${r.key}"]`); if (!g) return; const nh = g.querySelector(".nh") || g, bb = nh.getBoundingClientRect(), x = new DOMPoint((bb.left + bb.right) / 2, 0).matrixTransform(inv).x, ny = +(nh.getAttribute("y") || 0);
     const ms = Math.round(Math.abs(r.d) * 1000), lab = r.st === "miss" ? "✗" : r.st === "short" ? "▬" : r.st === "good" ? "✓" : r.d < 0 ? "◀" : "▶";   /* d59f (run X, director 8 Dec): one compact symbol per note: yellow arrow = early/late, yellow bar = held too short, red X = missed */
-    const t = document.createElementNS(ns, "path"), u = fs / 7, PX = {"good": "M6 0h1v1h-1zM5 1h2v1h-2zM0 2h1v1h-1zM4 2h2v1h-2zM0 3h2v1h-2zM3 3h2v1h-2zM1 4h3v1h-3zM2 5h1v1h-1z", "miss": "M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h5v1h-5zM2 3h3v1h-3zM1 4h5v1h-5zM0 5h3v1h-3zM4 5h3v1h-3zM0 6h2v1h-2zM5 6h2v1h-2z", "short": "M0 2h7v1h-7zM0 3h7v1h-7zM0 4h7v1h-7z", "early": "M4 0h2v1h-2zM3 1h3v1h-3zM2 2h4v1h-4zM1 3h5v1h-5zM2 4h4v1h-4zM3 5h3v1h-3zM4 6h2v1h-2z", "late": "M1 0h2v1h-2zM1 1h3v1h-3zM1 2h4v1h-4zM1 3h5v1h-5zM1 4h4v1h-4zM1 5h3v1h-3zM1 6h2v1h-2z"}, kk = r.st === "miss" ? "miss" : r.st === "short" ? "short" : r.st === "good" ? "good" : r.d < 0 ? "early" : "late";   /* ONE LOOK (director 8 Dec): 8-bit symbols, never emoji-able text */
-    t.setAttribute("d", PX[kk]); t.setAttribute("transform", `translate(${x - 3.5 * u} ${ny + (cfg.counts ? 96 : 70) - 6 * u}) scale(${u})`); t.setAttribute("class", `fbk ${r.st}`); t.setAttribute("shape-rendering", "crispEdges"); t.setAttribute("data-lab", lab); t.setAttribute("style", `fill:${{good:"#56B4E9", miss:"#FF5A4F", short:"#FFC42E", early:"#FFC42E", late:"#FFC42E"}[kk]};stroke:none`);
+    const t = document.createElementNS(ns, "path"), u = fs / 7, PX = {"good": "M6 0h1v1h-1zM5 1h2v1h-2zM0 2h1v1h-1zM4 2h2v1h-2zM0 3h2v1h-2zM3 3h2v1h-2zM1 4h3v1h-3zM2 5h1v1h-1z", "miss": "M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h5v1h-5zM2 3h3v1h-3zM1 4h5v1h-5zM0 5h3v1h-3zM4 5h3v1h-3zM0 6h2v1h-2zM5 6h2v1h-2z", "short": "M0 2h7v1h-7zM0 3h7v1h-7zM0 4h7v1h-7z", "long": "M0 2h4v1h-4zM0 3h6v1h-6zM0 4h4v1h-4zM4 1h1v1h-1zM4 5h1v1h-1zM5 2h1v1h-1zM5 4h1v1h-1zM6 3h1v1h-1z", "early": "M4 0h2v1h-2zM3 1h3v1h-3zM2 2h4v1h-4zM1 3h5v1h-5zM2 4h4v1h-4zM3 5h3v1h-3zM4 6h2v1h-2z", "late": "M1 0h2v1h-2zM1 1h3v1h-3zM1 2h4v1h-4zM1 3h5v1h-5zM1 4h4v1h-4zM1 5h3v1h-3zM1 6h2v1h-2z"}, kk = r.st === "miss" ? "miss" : r.st === "short" ? (r.over ? "long" : "short") : r.st === "good" ? "good" : r.d < 0 ? "early" : "late";   /* ONE LOOK (director 8 Dec): 8-bit symbols, never emoji-able text */
+    t.setAttribute("d", PX[kk]); t.setAttribute("transform", `translate(${x - 3.5 * u} ${ny + (cfg.counts ? 96 : 70) - 6 * u}) scale(${u})`); t.setAttribute("class", `fbk ${r.st}`); t.setAttribute("shape-rendering", "crispEdges"); t.setAttribute("data-lab", lab); t.setAttribute("style", `fill:${{good:"#56B4E9", miss:"#FF5A4F", short:"#FFC42E", long:"#F06E5A", early:"#FFC42E", late:"#FFC42E"}[kk]};stroke:none`);
     const tt = document.createElementNS(ns, "title"); tt.textContent = r.st === "ok" ? `${ms} ms ${r.d < 0 ? "early" : "late"}` : r.st === "short" ? `held ${Math.round((r.held || 0) * 1000)} ms of ${Math.round((r.need || 0) * 1000)} ms needed` : r.st; t.appendChild(tt);
     MK.push({kk, x, ny, u, t, tt, lab, st: r.st}); });
   /* z15 (Tyler 11 Dec screenshot): a word only where it fits between its neighbours on the same line, never over a tick/cross or the next line; otherwise the yellow arrow. One key line explains the arrows. */
@@ -3325,14 +3347,14 @@ function micIntro(){ if (!MIC.ok){ flashWarn("MIC MODE ISN'T AVAILABLE HERE", "T
   stopAll(); show("scrMic"); $("micOut").textContent = ""; $("micOn").onclick = async () => { $("micOut").textContent = "Asking for the microphone...";
     try { await micStart(); P.mic = true; psave(); micCalibrate(); } catch(e){ $("micOut").textContent = "No microphone (permission was blocked). You can turn it on in the browser's site settings."; } };
   $("micBack").onclick = menu; }
-function zViz(lab, small, k, quiet){ const v = $("micViz"); if (!v) return; v.hidden = false; $("micPrep").hidden = true; $("micVizL").textContent = lab; $("micVizL").className = "zcl " + lab.toLowerCase(); $("micVizS").textContent = small;
+function zViz(lab, small, k, quiet){ const v = $("micViz"); if (!v) return; v.hidden = false; $("micPrep").hidden = true; $("micVizL").textContent = lab; $("micVizL").className = "zcl " + lab.toLowerCase().replace(/ /g, ""); $("micVizS").textContent = small;
   $("micBoxes").innerHTML = quiet ? "" : [0,1,2,3,4,5,6,7].map(i => `<i class="${i < 4 ? "ls" : "pl"}${i === k ? " now" : ""}${i < k ? " past" : ""}">${i < 4 ? i + 1 : i - 3}</i>`).join(""); }
 async function micCalibrate(){ try { await micStart(); } catch(e){ flashWarn("NO MICROPHONE", "Permission was blocked. Mic mode needs it.", 4000); return; }
   stopAll(); show("scrMic"); const c = ac(), beat = 60 / 80, t0 = c.currentTime + .6, n = 8; $("micOut").innerHTML = ""; zViz("QUIET", "Stay quiet for a second. The phone is measuring the room.", -1, true);
   $("micOn").hidden = true; MIC.env = []; MIC.rec = true; await new Promise(r => setTimeout(r, 1000));
   const q = MIC.env.map(x => x[1]).sort((a, b) => a - b), floor = q.length ? q[Math.floor(q.length * .9)] : -70;
   MIC.env = [];
-  const t1 = c.currentTime + .5; for (let i = 0; i < n; i++){ clickAt(t1 + i * beat, i % 4 === 0); setTimeout(() => zViz(i < 4 ? "LISTEN" : "PLAY", i < 4 ? "Listen to 4 clicks. Get ready to play." : "Play a short note on each click.", i), Math.max(0, (t1 + i * beat - c.currentTime) * 1000)); } zViz("LISTEN", "Listen to 4 clicks. Get ready to play.", -1);
+  const t1 = c.currentTime + .5; for (let i = 0; i < n; i++){ clickAt(t1 + i * beat, i % 4 === 0); setTimeout(() => zViz(i < 3 ? "LISTEN" : i === 3 ? "GET READY" : "PLAY", i < 3 ? "Just listen to the clicks." : i === 3 ? "Play on the next click." : "Play a short note on each click.", i), Math.max(0, (t1 + i * beat - c.currentTime) * 1000)); } zViz("LISTEN", "Listen to 4 clicks. Get ready to play.", -1);
   await new Promise(r => setTimeout(r, (n * beat + 1) * 1000)); MIC.rec = false;
   const ons = micDetect(MIC.env, floor).map(o => o.t), clicks = [4,5,6,7].map(i => t1 + i * beat), lats = clicks.map(t => { const m = ons.filter(o => o > t - .1 && o < t + .45).sort((a, b) => a - b)[0]; return m === undefined ? null : m - t; }).filter(x => x !== null).sort((a, b) => a - b);
   if (lats.length < 3){ $("micViz").hidden = true; $("micPrep").hidden = false; $("micOut").innerHTML = `Heard ${lats.length} of 4 notes. Play a bit louder, tongue each note, and try again.`; $("micOn").hidden = false; $("micOn").textContent = "Try the mic check again"; $("micOn").onclick = micCalibrate; return; }
@@ -6471,7 +6493,9 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
       h += `<span class="lab">MODE</span><div class="df" role="radiogroup" aria-label="Mode">${DFK.map(d => `<button type="button" role="radio" data-df="${d}" aria-checked="${st.df === d}">${DFN[d]}<small>x${DIFF[d] ? DIFF[d].x : 1}</small></button>`).join("")}</div>`;
       if (st.df !== "normal") h += `<p class="dfd${st.df === "expert" ? " w" : ""}">${H(DIFF[st.df] ? DIFF[st.df].d : "")}</p>`;
       if (k === "speed"){ let mic = false; try { mic = !!P.mic; } catch(_){}
-        h += `<button type="button" class="sw zmic" role="switch" id="lv62mic" aria-checked="${mic}"><span><b>MIC MODE <em>BETA</em></b><i>${mic ? (P.micHp === false ? "On, phone speaker: count-in only." : "On, headphones: click all the way.") : "Off: you tap. Turn on to play your instrument."}</i></span><span class="k" aria-hidden="true"></span></button>`; } }
+        h += `<button type="button" class="sw zmic" role="switch" id="lv62mic" aria-checked="${mic}"><span><b>MIC MODE <em>BETA</em></b><i>${mic ? (P.micHp === false ? "ON: you play your instrument. Phone speaker: count-in only." : "ON: you play your instrument. One earbud in.") : "OFF: you tap the screen. Turn ON to play your instrument."}</i></span><span class="k" aria-hidden="true"></span></button>`;
+        let c8 = false; try { c8 = !!P.click8; } catch(_){}
+        h += `<button type="button" class="sw z8" role="switch" id="lv62c8" aria-checked="${c8}"><span><b>EIGHTH-NOTE CLICK</b><i>${c8 ? "ON: at tempo 90 or slower the click plays every eighth note." : "OFF: the click plays the beats."}</i></span><span class="k" aria-hidden="true"></span></button>`; } }
     if (k === "hear") h += `<div class="modes" role="radiogroup" aria-label="Way to play"><button type="button" role="radio" data-hm="copy" aria-checked="${g === "copy"}"><b>WHICH LINE?</b><i>Hear it once. Pick A, B or C.</i></button><button type="button" role="radio" data-hm="right" aria-checked="${g === "right"}"><b>WHO PLAYED IT RIGHT?</b><i>Two players, one line. Spot the mistake.</i></button></div>`;
     if (k === "speed" || k === "count"){ let f = ""; try { f = lvFig(subOf(st.lv, st.step)); } catch(_){} h += `<div class="pv"><small>${k === "count" ? "WHICH COUNT IS THE LIT NOTE?" : "WHAT YOU PLAY"}</small>${f}</div>`; }
     if (k === "hear"){ h += g === "copy" ? `<div class="pv"><small>HOW A ROUND WORKS</small><div class="flow"><div class="s"><b>1</b><span>Hear one line, once. No music on screen yet.</span></div><div class="s"><b>2</b><span>Three lines appear. Which one did you hear?</span></div></div></div>`
@@ -6512,6 +6536,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     const mr = $$("lv62mar"); if (mr) mr.onclick = () => { ls("bcMar54", marOn() ? "0" : "1"); redraw(k); };
     const mc = $$("lv62mic"); if (mc) mc.onclick = () => { let on = false; try { on = !!P.mic; } catch(_){}
       if (on){ try { P.mic = false; micStop(); } catch(_){} try { psave(); } catch(_){} redraw(k); } else { hide(); try { micIntro(); } catch(_){} } };
+    const c8 = $$("lv62c8"); if (c8) c8.onclick = () => { try { P.click8 = !P.click8; psave(); } catch(_){} redraw(k); };   /* z17 #11 */
     const go = $$("lv62go"); if (go) go.onclick = () => start(k, g, st);
   }
   function start(k, g, st){   /* no tapOk() here: redrawing the level strip scrolls it, which would block a quick START */
@@ -8202,6 +8227,159 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
   if (typeof startGame === "function"){ const _sg = startGame; startGame = function(){ const r = _sg.apply(this, arguments); try { document.body.classList.toggle("zmic", !!(G && G.mic)); } catch(_){} return r; }; }
   /* the early/late key goes away when a new line is drawn */
   try { const m = $z("music"); if (m) new MutationObserver(() => { const k = $z("fbKey"); if (k && !m.querySelector(".fbk")) k.hidden = true; }).observe(m, {childList: true}); } catch(_){}
+})();
+</script>
+
+<script id="z17js">
+/* z17 (Tyler's mic test 11 Dec, claude/TYLER_NOTES_11DEC_MIC.md): the rest of the build list */
+(function(){
+  const $z = id => document.getElementById(id), N = typeof LVUP_N === "number" ? LVUP_N : 5;
+  /* #1: mic mode starts OFF on every visit (the mic check result and the headphones choice are kept) */
+  try { if (P.mic){ P.mic = false; psave(); } } catch(_){}
+
+  /* #8 + #9: a sound in a rest. Taps: any tap well inside a rest. Mic: only a real note (held 90 ms+, about as loud as your other notes), so a knock on the stand is ignored. */
+  window.zRestCheck = function(used, res){ G.zRestKeys = []; G.zRestN = 0;
+    try { const T = TS[cfg.ts], qs = G.qs, MX = G.mic ? 1.35 : 1, rests = []; let prev = null;
+      G.line.bars.forEach((bar, b) => bar.ev.forEach((e, i) => { const key = `m0-${b}-${i}`; if (e.tc) return;
+        if (e.rest){ const pos = b * T.len + e.start, R = rests.length && rests[rests.length - 1].end === pos && rests[rests.length - 1].after === prev ? rests[rests.length - 1] : null;
+          if (R){ R.end = pos + e.dur; R.keys.push(key); } else rests.push({pos, end: pos + e.dur, keys: [key], after: prev}); }
+        else prev = key; }));
+      const pkOf = i => { const q = (G.zPk || []).find(q => Math.abs(q[0] - G.taps[i]) < 1e-6); return q ? q[1] : null; };
+      const ref = G.mic ? (() => { const a = [...used].map(pkOf).filter(x => x != null).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; })() : null;
+      const loud = i => { if (!G.mic) return true; const up = (G.ups || [])[i], d = up == null ? 1 : up - G.taps[i]; if (d < .09) return false; const p = pkOf(i); if (p == null || ref == null) return true; return p >= ref - 9; };
+      const bad = new Set();
+      rests.forEach(R => { const a = G.t0 + R.pos * qs + Math.max(.12, .25 * Math.min(1, R.end - R.pos) * qs * TS[cfg.ts].beat), z = G.t0 + R.end * qs - Math.max(.15 * MX, .12);
+        if (z - a < .08) return; if (G.taps.some((x, i) => !used.has(i) && x > a && x < z && loud(i))) R.keys.forEach(k => bad.add(k)); });
+      /* held into the rest (#9): the rest after it is wrong too */
+      (res || []).filter(r => r.over).forEach(r => { const R = rests.find(q => q.after === r.key || (r.ties || []).includes(q.after)); if (R) R.keys.forEach(k => bad.add(k)); });
+      const soundIn = rests.filter(R => R.keys.some(k => bad.has(k)) && !(res || []).some(r => r.over && (R.after === r.key || (r.ties || []).includes(R.after)))).length;
+      G.zRestKeys = [...bad]; G.zRestN = soundIn;
+      G.zRestKeys.forEach(k => document.querySelectorAll(`[data-k="${k}"]`).forEach(x => x.classList.add("miss")));
+      return soundIn; } catch(_){ return 0; } };
+
+  /* mic: how loud each detected note was (for #8) */
+  if (typeof micCollect === "function"){ const _mc = micCollect; micCollect = function(){ const env = MIC.env ? MIC.env.slice() : [], r = _mc.apply(this, arguments);
+    try { const lat = MIC.cal ? MIC.cal.lat : 0; G.zPk = (G.taps || []).map(t => { const t0 = t + lat; let m = null; for (const [x, db] of env) if (x >= t0 - .01 && x <= t0 + .12) m = m == null ? db : Math.max(m, db); return [t, m]; }); } catch(_){ G.zPk = []; }
+    return r; }; }
+
+  /* #6: play wording in mic mode + the rest message */
+  if (typeof feedbackLine === "function"){ const _fl = feedbackLine; feedbackLine = function(res, extra){ let t = _fl.apply(this, arguments);
+    try { const n = G.zRestN || 0; if (n) t = t + ` · ✗ ${G.mic ? "sound" : "tap"} in ${n === 1 ? "a rest" : n + " rests"}. Rests are silent: that costs a life.`;
+      if (G.mic) t = t.replace(/extra taps?/g, m => m.endsWith("s") ? "extra notes" : "extra note").replace("Long notes: keep your finger DOWN for the whole note.", "Long notes: keep playing for the whole note.").replace("Let go when the rest starts: rests are silent.", "Stop the note when the rest starts: rests are silent.").replace("Rests are silent: no taps there.", "Rests are silent: no sound there.").replace("Always a bit late? Try Tap sync.", "Always a bit late? Do the MIC CHECK again."); } catch(_){}
+    return t; }; }
+
+  /* marks: the rest X (#8/#9), clean line = no ticks (#15), never on the music or the next line (#16) */
+  function restMarks(svg){ const keys = G.zRestKeys || []; if (!keys.length) return; const M = svg.getScreenCTM(); if (!M) return; const inv = M.inverse(), ns = "http://www.w3.org/2000/svg";
+    const vb = (svg.getAttribute("viewBox") || "0 0 1 1").split(/[ ,]+/).map(Number), ppu = svg.getBoundingClientRect().width / (vb[2] || 1), u = Math.round(12 / (ppu || 1)) / 7;
+    const heads = [...svg.querySelectorAll(".ev:not(.rest) .nh")];
+    keys.forEach(k => { const g = svg.querySelector(`[data-k="${k}"]`); if (!g) return; const bb = g.getBoundingClientRect(), cy = (bb.top + bb.bottom) / 2;
+      let best = null, bd = 1e9; heads.forEach(h => { const r = h.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - cy); if (d < bd){ bd = d; best = h; } });
+      const own = g.querySelector("text[y]"), sameRow = best && bd < Math.max(24, bb.height); if (!sameRow && !own) return;
+      const x = new DOMPoint((bb.left + bb.right) / 2, 0).matrixTransform(inv).x, ny = +((sameRow ? best : own).getAttribute("y") || 0), t = document.createElementNS(ns, "path");
+      t.setAttribute("d", "M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h5v1h-5zM2 3h3v1h-3zM1 4h5v1h-5zM0 5h3v1h-3zM4 5h3v1h-3zM0 6h2v1h-2zM5 6h2v1h-2z");
+      t.setAttribute("transform", `translate(${x - 3.5 * u} ${ny + (cfg.counts ? 96 : 70) - 6 * u}) scale(${u})`); t.setAttribute("class", "fbk miss zrest"); t.setAttribute("shape-rendering", "crispEdges"); t.setAttribute("style", "fill:#FF5A4F;stroke:none");
+      const tt = document.createElementNS(ns, "title"); tt.textContent = "sound in the rest"; t.appendChild(tt); svg.appendChild(t); }); }
+  function clean(res){ return res && res.length && res.every(r => r.st === "good" || r.st === "ok") && !G.extra && !(G.zRestN || (G.zRestKeys || []).length); }
+  /* where a glyph really has ink (a text box is the whole font height: a notehead's box reaches far above and below the head) */
+  function ink(e){ const r = e.getBoundingClientRect(); if (e.tagName !== "text") return r; const M = e.getScreenCTM(); if (!M) return r;
+    const cs = getComputedStyle(e), fs = parseFloat(e.getAttribute("font-size")) || parseFloat(cs.fontSize) || 0, fsp = fs * Math.hypot(M.a, M.b), by = new DOMPoint(+(e.getAttribute("x") || 0), +(e.getAttribute("y") || 0)).matrixTransform(M).y;
+    if (!fsp) return r; const pua = /[\ue000-\uf8ff]/.test(e.textContent || "");
+    if (pua && e.classList.contains("nh")) return {left: r.left, right: r.right, top: by - .28 * fsp, bottom: by + .28 * fsp};
+    if (pua){ const h = r.bottom - r.top; return {left: r.left, right: r.right, top: r.top + .22 * h, bottom: r.bottom - .22 * h}; }
+    return {left: r.left, right: r.right, top: by - .74 * fsp, bottom: by + .06 * fsp}; }
+  window.zInk = ink;
+  function unclash(svg){ const marks = [...svg.querySelectorAll(".fbk.zrest"), ...svg.querySelectorAll(".fbk:not(.zrest)")]; if (!marks.length) return; const W = svg.getBoundingClientRect().width;
+    const others = [...svg.querySelectorAll("*")].filter(e => !e.closest(".fbk") && !(e instanceof SVGGElement) && !(e instanceof SVGTitleElement) && !(e instanceof SVGDefsElement) && e.tagName !== "svg" && e.tagName !== "title" && !(e.getAttribute("fill") === "none" && e.tagName === "rect"))
+      .map(e => { const r = e.getBoundingClientRect(); return r.width * r.height > 0 && r.width < W * .4 ? ink(e) : null; }).filter(Boolean);   /* staff lines + bar-long beams are fine to sit near; notes, counts, tuplet numbers are not */
+    const placed = [], hit = (a, b) => a.left < b.right - .5 && a.right > b.left + .5 && a.top < b.bottom - .5 && a.bottom > b.top + .5, ns = "http://www.w3.org/2000/svg";
+    const ARW = {early: "M4 0h2v1h-2zM3 1h3v1h-3zM2 2h4v1h-4zM1 3h5v1h-5zM2 4h4v1h-4zM3 5h3v1h-3zM4 6h2v1h-2z", late: "M1 0h2v1h-2zM1 1h3v1h-3zM1 2h4v1h-4zM1 3h5v1h-5zM1 4h4v1h-4zM1 5h3v1h-3zM1 6h2v1h-2z"};
+    const free = r => !others.some(o => hit(r, o)) && !placed.some(p => hit(r, p));
+    function tryPath(m){ const mm = /translate\(([-\d.e]+) ([-\d.e]+)\) scale\(([-\d.e]+)\)/.exec(m.dataset.zt || (m.dataset.zt = m.getAttribute("transform") || "")); if (!mm) return false; const u = +mm[3];
+      for (const sc of [1, .8, .65, .5]) for (const dy of [0, -1, 1, -2, 2, -3]){ const u2 = u * sc;
+        m.setAttribute("transform", `translate(${+mm[1] + 3.5 * (u - u2)} ${+mm[2] + 6 * (u - u2) + dy * 1.5 * u}) scale(${u2})`); const r = m.getBoundingClientRect(); if (free(r)){ placed.push(r); return true; } }
+      m.remove(); return false; }   /* no room without touching the music: the note's own colour still shows it */
+    let arrows = 0;
+    marks.forEach(m => { if (m.tagName !== "text"){ tryPath(m); return; }
+      for (const dy of [0, -2, 2]){ m.setAttribute("transform", `translate(0 ${dy})`); const r = m.getBoundingClientRect(); if (free(r)){ placed.push(r); return; } }
+      /* the word doesn't fit: the yellow arrow instead */
+      const early = /EARLY/.test(m.textContent), u = Math.max(7, parseFloat(m.style.fontSize) || 7) / 3.2, x = +m.getAttribute("x"), y = +m.getAttribute("y"), t = document.createElementNS(ns, "path");
+      t.setAttribute("d", ARW[early ? "early" : "late"]); t.setAttribute("transform", `translate(${x - 3.5 * u} ${y - 6 * u}) scale(${u})`); t.setAttribute("class", m.getAttribute("class").replace("fbw", "").trim()); t.setAttribute("shape-rendering", "crispEdges"); t.setAttribute("style", "fill:#FFC42E;stroke:none");
+      const tt = m.querySelector("title"); if (tt) t.appendChild(tt); m.replaceWith(t); arrows++; tryPath(t); });
+    if (arrows){ const key = $z("fbKey"); if (key){ key.hidden = false; key.innerHTML = '<b class="e">&#9664; EARLY</b><b class="l">LATE &#9654;</b>'; } } }
+  if (typeof markFeedback === "function"){ const _mf = markFeedback; markFeedback = function(res){ const r = _mf.apply(this, arguments);
+    try { const svg = $z("music").querySelector("svg"); if (svg){ restMarks(svg);
+      if (clean(res)){ svg.querySelectorAll(".fbk.good").forEach(x => x.remove()); }
+      unclash(svg); } } catch(_){}
+    return r; }; }
+
+  /* #15: one big arcade celebration for a clean line */
+  function cele(perfect){ let o = $z("zCele"); if (!o){ o = document.createElement("div"); o.id = "zCele"; o.setAttribute("aria-hidden", "true"); document.body.appendChild(o); }
+    const msg = ($z("msg") && $z("msg").textContent || "").match(/\+\d+/);
+    o.innerHTML = `<i class="zr"></i><div class="zb"><b>${perfect ? "PERFECT LINE!" : "CLEAN LINE!"}</b><small>${msg ? msg[0] + " POINTS" : ""}${perfect ? " · PERFECT BONUS" : ""}</small></div>`; o.hidden = false;
+    const m = $z("music"); if (m){ m.classList.remove("zfl"); void m.offsetWidth; m.classList.add("zfl"); }
+    clearTimeout(cele.t); cele.t = setTimeout(() => { o.hidden = true; if (m) m.classList.remove("zfl"); }, 1500); }
+  if (typeof srJudge === "function"){ const _sj = srJudge; srJudge = function(){ const r = _sj.apply(this, arguments);
+    try { if (G.kind !== "daily" && clean(G.res || []) && SPEEDLIKE.has(game)){ const perfect = G.res.every(x => x.st === "good"); cele(perfect); } } catch(_){}
+    return r; }; }
+
+  /* #14: STOP in the middle of a line = the line stops and the game is ready again (it used to freeze on TAP, the click kept going on some phones) */
+  function zStopLine(){ try { stopAll(); } catch(_){} try { MIC.rec = false; } catch(_){} if (G.zClick !== undefined){ cfg.click = G.zClick; G.zClick = undefined; } if (G.zSub !== undefined){ cfg.subdiv = G.zSub; G.zSub = undefined; }
+    G.armed = false; G.zManual = true; G.taps = []; G.ups = []; srDraw(); say("STOPPED", G.mic ? "Tap START when you're ready. Nothing was scored." : "Tap the pad when you're ready. Nothing was scored."); }
+  window.zStopLine = zStopLine;
+  if (typeof controls === "function"){ const _ct = controls; controls = function(){ const r = _ct.apply(this, arguments);
+    try { const st = $z("stop"); if (st) st.onclick = () => { if (SPEEDLIKE.has(game) && G && G.armed) zStopLine(); else stopAll(); }; } catch(_){}
+    return r; }; }
+  /* the quit button while a line is playing: same clean stop first */
+  try { const q = $z("quit"); if (q) q.addEventListener("click", () => { try { if (SPEEDLIKE.has(game) && G && G.armed){ stopAll(); G.armed = false; MIC.rec = false; if (G.zClick !== undefined){ cfg.click = G.zClick; G.zClick = undefined; } if (G.zSub !== undefined){ cfg.subdiv = G.zSub; G.zSub = undefined; } } } catch(_){} }, true); } catch(_){}
+
+  /* #4 + #11 + wording: starting a line */
+  if (typeof srGo === "function"){ const _sg = srGo; srGo = function(){ clearTimeout(G.zAutoT);
+    const c8 = (() => { try { return !!P.click8 && cfg.ts !== "6/8" && G.bpm <= 90; } catch(_){ return false; } })(), sub0 = cfg.subdiv, click0 = cfg.click;
+    if (c8 && SPEEDLIKE.has(game)) cfg.subdiv = "8";
+    const r = _sg.apply(this, arguments);
+    try { if (G.armed){ G.zManual = false; if (c8) G.zSub = sub0; else cfg.subdiv = sub0; if (G.mic) G.zClick = click0;
+        if (G.mic){ const p = $z("pad"); if (p) p.classList.add("zgone"); const mc = $z("micCal"); if (mc) mc.hidden = true; say("READY…", "Count-in, then play."); } }
+      else cfg.subdiv = sub0; } catch(_){}
+    return r; }; }
+  /* subdivision + click are put back when the line ends */
+  if (typeof srJudge === "function"){ const _sj2 = srJudge; srJudge = function(){ if (G.zSub !== undefined){ cfg.subdiv = G.zSub; G.zSub = undefined; } G.zClick = undefined; return _sj2.apply(this, arguments); }; }
+  if (typeof srDraw === "function"){ const _sd = srDraw; srDraw = function(){ const r = _sd.apply(this, arguments);
+    try { const p = $z("pad"); if (p) p.classList.remove("zgone", "zwait"); clearTimeout(G.zAutoT);
+      if (G.mic && MIC.cal && P.auto !== false && !G.zManual && ((G.round || 0) > 0 || G.lineFail) && G.kind !== "daily"){ const g0 = G, id = G.autoId;
+        if (p){ p.textContent = "NEXT LINE IN A MOMENT · TAP TO START NOW"; p.classList.add("zwait"); }
+        G.zAutoT = setTimeout(() => { const sh = $z("lvSheet"); if (G !== g0 || G.autoId !== id || !G.ready || G.armed || G.hearing || $z("scrGame").hidden || (sh && !sh.hidden)) return; srGo(); }, 1600); } } catch(_){}
+    return r; }; }
+  try { if (typeof cancelAuto === "function"){ const _ca = cancelAuto; cancelAuto = function(){ try { clearTimeout(G && G.zAutoT); } catch(_){} return _ca.apply(this, arguments); }; } } catch(_){}
+
+  /* #7: the mic check from inside a game comes back to the same game (same level, same score, same lives) */
+  if (typeof micCalibrate === "function"){ const _mcal = micCalibrate; micCalibrate = async function(){
+    const sg = $z("scrGame"), fromG = (sg && !sg.hidden && typeof game !== "undefined" && game === "speed" && G && G.kind) ? G : (window.zMicFrom || null); window.zMicFrom = fromG;
+    if (fromG && G === fromG){ try { if (G.armed){ stopAll(); G.armed = false; } } catch(_){} }
+    const back = () => { window.zMicFrom = null; show("scrGame"); G.armed = false; G.zManual = true; srDraw(); say("MIC READY", `Same level (${SUBS[cfg.lv].id}), same score. Tap to start.`); };
+    const b0 = $z("micBack"); if (b0) b0.hidden = false; if (fromG && b0){ b0.textContent = `Back to ${SUBS[cfg.lv].id}`; b0.onclick = () => { if (G === fromG) back(); else { window.zMicFrom = null; menu(); } }; }
+    const r = await _mcal.apply(this, arguments);
+    try { const on = $z("micOn"); if (fromG && G === fromG && on && on.textContent === "PLAY SPEED RUN"){ on.textContent = `BACK TO LEVEL ${SUBS[cfg.lv].id}`; on.onclick = back; if (b0) b0.hidden = true;
+        const o = $z("micOut"); if (o) o.insertAdjacentHTML("beforeend", " Your game is waiting: same level, same score."); } } catch(_){}
+    return r; }; }
+  if (typeof micIntro === "function"){ const _mi = micIntro; micIntro = function(){ window.zMicFrom = null; const r = _mi.apply(this, arguments); try { const b = $z("micBack"); if (b){ b.hidden = false; b.textContent = "Back"; b.onclick = menu; } } catch(_){} return r; }; }
+
+  /* #13: a "new line" is really new (simple levels could repeat the same rhythm), and a clear explanation on the first line */
+  const sig = L => { try { return JSON.stringify(L.bars.map(b => b.ev.map(e => [e.dur, e.rest ? 1 : 0, e.tc ? 1 : 0, e.tup || 0]))); } catch(_){ return ""; } };
+  let avoid = null;
+  if (typeof genLine === "function"){ const _gl = genLine; genLine = function(){ let L = _gl.apply(this, arguments); if (avoid){ for (let k = 0; k < 8 && sig(L) === avoid; k++) L = _gl.apply(this, arguments); } return L; }; }
+  if (typeof srNew === "function"){ const _sn = srNew; srNew = function(){ avoid = G && G.kind === "speed" && G.line && !G.keepLine ? sig(G.line) : null; let r; try { r = _sn.apply(this, arguments); } finally { avoid = null; }
+    try { if (G.kind === "speed" && !G.round && G.diff !== "expert") say("SPEED RUN", G.mic ? "Play every note after the count-in. Every clean line: a NEW line, a bit faster. 5 great lines in a row = LEVEL UP." : `Tap to start. Every clean line: a NEW line, a bit faster. 5 great lines in a row = LEVEL UP.`); } catch(_){}
+    return r; }; }
+
+  /* #13: LEVEL UP meter full on a level you already cleared = a real moment (bonus + TRY NEXT), then the meter starts again */
+  if (typeof lvUpCheck === "function"){ const _lu = lvUpCheck; lvUpCheck = window.lvUpCheck = function(){
+    try { const had = window.__B59E && __B59E.had; if (SPEEDLIKE.has(game) && game !== "daily" && game !== "marathon" && (G.good || 0) >= N && had && had(cfg.lv)){
+        const nx = nextSub(cfg.lv); G.score += 250; G.good = 0; hud(); cancelAuto(); jingle("win");
+        flashWarn(`${N} IN A ROW! +250`, nx !== cfg.lv ? `${SUBS[cfg.lv].id} is already cleared. Try ${SUBS[nx].id}, or keep going for another bonus.` : "Top level! Keep going for another bonus.", 3600);
+        const ctl = $z("ctl"); if (ctl && nx !== cfg.lv && !$z("zTryNx")){ ctl.querySelector("#nx") && ctl.querySelector("#nx").insertAdjacentHTML("afterend", `<button class="btn alt" id="zTryNx">TRY ${SUBS[nx].id} ▶</button>`);
+          $z("zTryNx").onclick = () => { try { if (typeof switchLevel === "function") switchLevel(nx, G.diff); else { setLevel(nx); startGame(game); } } catch(_){ setLevel(nx); startGame(game); } }; }
+        return false; } } catch(_){}
+    return _lu.apply(this, arguments); }; }
 })();
 </script>
 </body>
