@@ -6531,23 +6531,26 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     o.innerHTML = `<div class="top"><button type="button" class="bk" id="lv62bk">${AL}BACK</button><span class="bts" id="lv62bts"></span></div><div class="strp" id="lv62strp"></div><div class="bd" id="lv62bd"></div>`;
     document.body.appendChild(o); $$("lv62bk").onclick = () => close(); o.addEventListener("keydown", e => { if (e.key === "Escape") close(); }); return o; }
 
+  const DFI = {normal: "Hear it first (−10)", hard: "No hearing it first", rests: "No help + more rests", expert: "The music hides"};
+  const zCr = on => { try { return B59I.crown(!!on); } catch(_){ return ""; } };   /* (I() drops its extra arguments) */   /* z19: the info lives on the buttons */
+  function zDf(st, b){ return `<div class="df z19" role="radiogroup" aria-label="Mode">${DFK.map(d => `<button type="button" role="radio" data-df="${d}" aria-checked="${st.df === d}"><b>${DFN[d]}</b><i>${DFI[d]}</i><small>x${DIFF[d] ? DIFF[d].x : 1}${d === "expert" ? zCr(!!(b & 8)) : ""}</small></button>`).join("")}</div>`; }
   const d10Clr = v => { try { return !!((P.lvUp59 || {})[v] || (P.clear || {})[v]); } catch(_){ return false; } };   /* same test as MY PROGRESS */
   function picker(k, g, st){ const L = st.lv, sp = st.step, Lv = LEVELS[L] || {n: ""}, b = stars(L);   /* z18 #11 (Tyler 11 Dec): arrows pick the level 1-20, boxes show what's cleared, A-D below */
-    let h = `<div class="lvh z18"><button type="button" class="lvar" data-mv="-1" aria-label="Level before" ${L === 0 ? "disabled" : ""}>${AL}</button><div class="lvcur"><small>LEVEL</small><b>${L + 1}</b><span class="nm">${H(Lv.n)}</span><span class="zcm" aria-label="Cleared steps">${STEPS.map((x, i) => `<i class="${d10Clr(subOf(L, i)) ? "on" : ""}${i === sp ? " cur" : ""}">${x[0]}</i>`).join("")}</span><span class="st" aria-label="${(b & 1) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0)} of 3 stars${b & 8 ? ", crown" : ""}">${starRow(b)}</span></div><button type="button" class="lvar" data-mv="1" aria-label="Next level" ${L === 19 ? "disabled" : ""}>${AR}</button></div>`;
+    let h = `<div class="lvh z18"><button type="button" class="lvar" data-mv="-1" aria-label="Level before" ${L === 0 ? "disabled" : ""}>${AL}</button><div class="lvcur z19"><span class="ln"><small>LEVEL</small><b>${L + 1}</b></span><span class="mid"><span class="nm">${H(Lv.n)}</span><span class="zcm" aria-label="Cleared: ${STEPS.filter((x, i) => d10Clr(subOf(L, i))).map(x => x[0]).join(", ") || "none yet"}">${STEPS.map((x, i) => `<i class="${d10Clr(subOf(L, i)) ? "on" : ""}${i === sp ? " cur" : ""}" title="${x[0]}"></i>`).join("")}</span></span><span class="st" aria-label="${(b & 1) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0)} of 3 stars, ${b & 8 ? "crown" : "no crown yet"}">${[1, 2, 4].map(x => I("star", !!(b & x))).join("")}${zCr(!!(b & 8))}</span></div><button type="button" class="lvar" data-mv="1" aria-label="Next level" ${L === 19 ? "disabled" : ""}>${AR}</button></div>`;
     h += `<div class="steps" role="radiogroup" aria-label="Step">${STEPS.map((s, i) => `<button type="button" role="radio" aria-checked="${i === sp}" data-step="${i}" class="${d10Clr(subOf(L, i)) ? "clr" : ""}"><b>${s[0]}</b><small>${s[1]}</small></button>`).join("")}</div>`;
+    if (["speed", "hear", "count"].includes(k)) h += zDf(st, b);   /* z19: MODE under A-D */
     if (g !== "speed"){ const goal = {copy: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", right: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", count: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES"}[g] || ""; const v = subOf(L, sp), bb = best(g, v); h += `<p class="goal">${goal}${bb && String(bb) !== "0" ? ` <span>· BEST ${bb}</span>` : ""}</p>`; }
     return `<div class="zpk">${h}</div>`; }
   function body(k){ const o = el(), bd = $$("lv62bd"), g = k === "hear" ? hearMode() : k;
     const st = ST[k] || (ST[k] = Object.assign(pick(g === "speed" && marOn() ? "marathon" : g), {df: (() => { try { return diff(); } catch(_){ return "normal"; } })()}));
     let h = `<div class="in"><div class="hd"><span class="gi" style="color:${COL[k]}">${gIcon(k)}</span><div><p>${H(DESC[k])}</p></div></div>`;
     if (["speed", "hear", "count"].includes(k)){ /* z15 (Tyler 11 Dec): MODE first, then mic, then the level (was hidden under MORE) */
-      h += `<span class="lab">MODE</span><div class="df" role="radiogroup" aria-label="Mode">${DFK.map(d => `<button type="button" role="radio" data-df="${d}" aria-checked="${st.df === d}">${DFN[d]}<small>x${DIFF[d] ? DIFF[d].x : 1}</small></button>`).join("")}</div>`;
-      h += `<p class="dfd z18${st.df === "expert" ? " w" : ""}">${{normal: "Hear it first if you want (−10).", hard: "No hearing it first, no help.", rests: "No help, and extra rests.", expert: "Memory: the music hides after the count-in."}[st.df] || ""}</p>`;   /* z18 #8: one line */
+      /* z19 (Tyler 11 Dec 6:34pm): MODE moved under A-D (picker), its info sits ON the buttons, no line under it */
       if (k === "speed"){ let mic = false; try { mic = !!P.mic; } catch(_){}
         h += `<button type="button" class="sw zmic" role="switch" id="lv62mic" aria-checked="${mic}"><span><b>MIC MODE <em>BETA</em></b><i>${mic ? (P.micHp === false ? "ON: you play. Phone speaker." : "ON: you play. One earbud in.") : "OFF: you tap. ON: you play your instrument."}</i></span><span class="k" aria-hidden="true"></span></button>`;
       } }
     if (k === "hear") h += `<div class="modes" role="radiogroup" aria-label="Way to play"><button type="button" role="radio" data-hm="copy" aria-checked="${g === "copy"}"><b>WHICH LINE?</b><i>Hear it once. Pick A, B or C.</i></button><button type="button" role="radio" data-hm="right" aria-checked="${g === "right"}"><b>WHO PLAYED IT RIGHT?</b><i>Two players, one line. Spot the mistake.</i></button></div>`;
-    if (k === "speed" || k === "count"){ let f = ""; try { f = lvFig(subOf(st.lv, st.step)); } catch(_){} h += `<div class="pv"><small>${k === "count" ? "WHICH COUNT IS THE LIT NOTE?" : `WHAT YOU PLAY<span>5 GREAT LINES = LEVEL UP${(() => { const bb = best(g === "speed" && marOn() ? "marathon" : g, subOf(st.lv, st.step)); return bb && String(bb) !== "0" ? " · BEST " + bb : ""; })()}</span>`}</small>${f}</div>`; }
+    if (k === "speed" || k === "count"){ let f = ""; try { f = lvFig(subOf(st.lv, st.step)); } catch(_){} h += `<div class="pv"><small>${k === "count" ? "WHICH COUNT IS THE LIT NOTE?" : `<em class="z19l">WHAT YOU PLAY</em><span>5 GREAT LINES = LEVEL UP${(() => { const bb = best(g === "speed" && marOn() ? "marathon" : g, subOf(st.lv, st.step)); return bb && String(bb) !== "0" ? " · BEST " + bb : ""; })()}</span>`}</small>${f}</div>`; }
     if (k === "hear"){ h += g === "copy" ? `<div class="pv"><small>HOW A ROUND WORKS</small><div class="flow"><div class="s"><b>1</b><span>Hear one line, once. No music on screen yet.</span></div><div class="s"><b>2</b><span>Three lines appear. Which one did you hear?</span></div></div></div>`
       : `<div class="pv"><small>PLAYER 1 OR PLAYER 2?</small><div class="flow"><div class="s"><b>1</b><span>Two players play the same line.</span></div><div class="s"><b>2</b><span>One of them messes up one note. Tap who got it right.</span></div></div></div>`; }
     if (["speed", "hear", "count"].includes(k)){
@@ -6569,10 +6572,13 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
       h += `<span class="lab">LEVEL</span><div class="knum" role="radiogroup" aria-label="Level">${KT_L.map((n, i) => { const sb = +kb[gr + (i + 1)] || 0; return `<button type="button" role="radio" data-kl="${i + 1}" aria-checked="${kl === i + 1}" class="${/^Boss/.test(n) ? "boss" : ""}" aria-label="Level ${i + 1}: ${H(n)}, ${sb} of 3 stars"><b>${i + 1}</b><span>${[0, 1, 2].map(q => `<i class="${q < sb ? "on" : ""}"></i>`).join("")}</span></button>`; }).join("")}</div>`;
       h += `<p class="goal">${H(KT_L[kl - 1].toUpperCase())}</p><div class="go one"><button type="button" class="start" id="lv62go">START</button></div>`; }
     bd.innerHTML = h + `</div>`;
+    zFitFig(bd);
     wire(k, g, st);
     const vid = bd.querySelector("video"); if (vid){ vid.addEventListener("error", () => { const pv = vid.parentNode; if (pv) pv.remove(); }); try { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch(_){} }
     const s2 = bd.querySelector(".lstrip"); if (s2){ const on = s2.querySelector('[aria-checked="true"]'); if (on) s2.scrollLeft = Math.max(0, on.offsetLeft - s2.clientWidth / 2 + 22); }
   }
+  function zFitFig(root){ try { root.querySelectorAll(".pv .lvsfig svg").forEach(sv => { if (sv.dataset.z19) return; const v = (sv.getAttribute("viewBox") || "").split(/\s+/).map(Number); if (v.length !== 4) return;
+      const tup = /\uE883/.test(sv.textContent) || /[\uE880-\uE88F]/.test(sv.textContent), top = tup ? 24 : 8; sv.setAttribute("viewBox", `${v[0] - 2} ${v[1] - top} ${v[2] + 4} ${v[3] + top + 6}`); sv.dataset.z19 = "1"; sv.removeAttribute("width"); sv.removeAttribute("height"); }); } catch(_){} }   /* z19 */
   function redraw(k){ const bd = $$("lv62bd"), top = bd ? bd.scrollTop : 0, old = bd && bd.querySelector(".in");
     if (old){ const keep = old, foc = document.activeElement && document.activeElement.closest && document.activeElement.closest("#lv62bd") ? [...bd.querySelectorAll("button")].indexOf(document.activeElement) : -1; body(k); const nu = bd.querySelector(".in");   /* z18 #14: swap only what changed (no flash, no jump) */
       const a = [...keep.children], b = [...nu.children]; if (a.length === b.length && a.every((x, i) => x.tagName === b[i].tagName)){ a.forEach((x, i) => { if (x.outerHTML !== b[i].outerHTML) x.replaceWith(b[i]); }); nu.replaceWith(keep); wire(k, k === "hear" ? hearMode() : k, ST[k]); }
@@ -8568,6 +8574,43 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
 })();
 
 </script>
+<style id="z19css">/* z19 (Tyler 11 Dec 6:34pm): setup page = nothing touching, everything centred in its box */
+#lv62 .in{gap:12px!important}
+#lv62 .zpk{display:grid;gap:10px}
+#lv62 .lvh.z18{align-items:stretch}
+#lv62 .lvh.z18 .lvar{min-height:72px}
+#lv62 .lvcur.z19{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;align-content:center;gap:0 12px;padding:10px 14px;border-radius:16px;min-height:72px}
+#lv62 .lvcur.z19 .ln{display:grid;justify-items:start;gap:5px;grid-column:1;grid-row:1}
+#lv62 .lvcur.z19 .ln small,#lv62 .lvcur.z19 .ln b{grid-column:auto;grid-row:auto;margin:0;line-height:1}
+#lv62 .lvcur.z19 .ln b{font-size:20px}
+#lv62 .lvcur.z19 .mid{grid-column:2;grid-row:1;display:grid;gap:8px;align-content:center;min-width:0}
+#lv62 .lvcur.z19 .nm{grid-column:auto;grid-row:auto;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lv62 .lvcur.z19 .zcm{display:flex;gap:6px;margin:0;grid-column:auto;grid-row:auto}
+#lv62 .lvcur.z19 .zcm i{width:12px;height:12px;border:2px solid var(--line);border-radius:3px;background:transparent;font-size:0;padding:0;box-sizing:border-box}
+#lv62 .lvcur.z19 .zcm i.on{background:#FFC42E;border-color:#FFC42E}
+#lv62 .lvcur.z19 .zcm i.cur{outline:2px solid #5FC6D6;outline-offset:2px;box-shadow:none}
+#lv62 .lvcur.z19 .st{grid-column:3;grid-row:1;display:flex;gap:2px;align-items:center;align-self:center}
+#lv62 .df.z19{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#lv62 .df.z19 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:7px 3px;text-align:center;font:inherit}
+#lv62 .df.z19 button b{font:400 8px/1.35 PS2,"Press Start 2P",monospace;letter-spacing:.04em;font-weight:400}
+#lv62 .df.z19 button i{font:500 11px/1.15 Fred,Fredoka,sans-serif;font-style:normal;color:var(--dim)}
+#lv62 .df.z19 button small{font:600 12px/1 Fred,Fredoka,sans-serif;color:var(--dim);display:flex;align-items:center;gap:3px}
+#lv62 .df.z19 button small svg,#lv62 .df.z19 button small .b59px{height:11px;width:auto}
+#lv62 .df.z19 button[aria-checked="true"]{background:var(--cy);border-color:var(--cy);color:#0D1422}
+#lv62 .df.z19 button[aria-checked="true"] i,#lv62 .df.z19 button[aria-checked="true"] small{color:#0D1422}
+#lv62 .df.z19 button[data-df="expert"][aria-checked="true"]{background:#F06E5A;border-color:#F06E5A}
+#lv62 .steps button{align-content:center}
+#lv62 .pv{display:flex!important;flex-direction:column;align-items:stretch;justify-content:center}
+#lv62 .pv .lvsfig{flex:1 1 0;min-height:0;display:flex!important;align-items:center;justify-content:center;padding-top:0!important;overflow:hidden!important}
+#lv62 .pv .lvsfig svg[data-z19]{height:100%!important;max-height:118px!important;width:auto!important;max-width:100%;overflow:hidden!important}
+#lv62 .pv>small{white-space:nowrap;align-items:center}
+#lv62 .pv>small em.z19l{font-style:normal}
+@media (max-width:430px){#lv62 .pv>small em.z19l{display:none}#lv62 .pv>small{justify-content:center}}
+#lv62 .st .b59px.cr{margin-left:3px}
+@media (max-height:760px){#lv62 .in{gap:10px!important}#lv62 .zpk{gap:9px}#lv62 .df.z19 button{min-height:56px;padding:5px 2px;gap:3px}#lv62 .lvh.z18 .lvar,#lv62 .lvcur.z19{min-height:64px}#lv62 .lvcur.z19{padding:8px 12px}}
+@media (max-height:620px){#lv62 .in{gap:10px!important}#lv62 .zpk{gap:10px}#lv62 .bd{padding-top:6px!important}#lv62 .df.z19 button{min-height:52px}#lv62 .lvh.z18 .lvar,#lv62 .lvcur.z19{min-height:58px}#lv62 .sw{padding:7px 12px}}
+@media (max-width:360px){#lv62 .df.z19 button i{font-size:10px}#lv62 .lvcur.z19{gap:0 8px;padding:8px 10px}#lv62 .lvcur.z19 .nm{font-size:14px}}
+</style>
 <script id="z18js">
 /* z18 (Tyler's z17 trumpet test, Fri 11 Dec 3:10-3:48pm ET; claude/TYLER_NOTES_11DEC_Z17_TEST.md). Runs after z17. */
 (function(){
