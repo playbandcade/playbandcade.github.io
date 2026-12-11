@@ -3174,7 +3174,7 @@ function readyDraw(){ hud(); const f = G.from, pm = G.pm != null;
   if (pm) say(`BAR ${G.pm + 1} OF ${G.Pfull.bars.length}`, "Practice: one bar at a time. No lives, no points.");
   else say(f ? "PRACTICE" : G.line === 2 && G.boss === 6 ? "LAST LEVEL" : `LEVEL ${G.line + 1} OF 3`, `Pass: ${PASSPCT}% of notes in time. Read it, then tap the pad${KEYS}.`);
   $b("pad").hidden = false; $b("pad").textContent = pm ? `TAP TO PLAY BAR ${G.pm + 1}` : `TAP HERE TO START${KEYS}`; $b("pad").classList.add("start");
-  if (pm) controls(`<button class="btn alt" id="pmP" aria-label="Bar before"${G.pm ? "" : " disabled"}>◀</button><button class="btn alt" id="hear">Hear it ▶</button><button class="btn alt" id="pmN" aria-label="Next bar"${G.pm < G.Pfull.bars.length - 1 ? "" : " disabled"}>▶</button><button class="btn alt" id="pmX">Back</button>`);
+  if (pm) controls(`<button class="btn alt" id="pmP" aria-label="Bar before"${G.pm ? "" : " disabled"}>◀</button><button class="btn alt" id="hear">Hear ▶</button><button class="btn alt" id="pmN" aria-label="Next bar"${G.pm < G.Pfull.bars.length - 1 ? "" : " disabled"}>▶</button><button class="btn alt" id="pmX">Back</button>`);
   else controls(`<button class="btn alt" id="hear">Hear it ▶</button><button class="btn alt" id="bvPr">Practice</button>${TS0().synced || TS0().sync ? "" : `<button class="btn alt" id="bvSy">Tap sync</button>`}`);
   $b("hear").onclick = () => { $b("hear").blur(); run("hear"); };
   if (pm){ $b("pmP").onclick = () => pracReady(G.pm - 1); $b("pmN").onclick = () => pracReady(G.pm + 1); $b("pmX").onclick = () => lineReady(0); }
@@ -3256,11 +3256,11 @@ function lineJudge(){ const R = G.run, on = R.on, f = R.f; R.down.forEach(o => h
   bossStop(); G.res = res; G.last = {hits, n, extra, acc, pass, prac, pts}; G.barPct = G.P.bars.map((B, b) => { if (b < f) return null; const x = res.filter(r => r.bar === b); return x.length ? Math.max(0, (x.filter(r => r.st === "good" || r.st === "ok").length - .5 * R.extra[b]) / x.length) : R.extra[b] ? .5 : 1; });
   const bad = G.barPct.findIndex(p => p != null && p < .7); G.focus = bad >= 0 ? bad : f; G.offs = G.offs.concat(on.filter(o => o.st === "good" || o.st === "ok").map(o => o.d)); const fb = feedbackLine(res, extra), pc = Math.round(acc * 100);
   $b("scrGame").classList.add("judged"); $b("pad").hidden = true;
-  if (prac){ jingle(pass ? "point" : "buzz"); say(`${hp}% IN TIME`, G.pm != null ? `Bar ${G.pm + 1}. ${pass ? "Got it." : `Aim for ${PASSPCT}%.`} ${fb}` : `${fb}`); controls(G.pm != null ? `<button class="btn" id="nx">Again ▶</button>${G.pm < G.Pfull.bars.length - 1 ? `<button class="btn alt" id="nx2">Bar ${G.pm + 2} ▶</button>` : ""}<button class="btn alt" id="nx3">Back</button>` : `<button class="btn" id="nx">Again ▶</button>`); $b("nx").onclick = () => reReady(f); if ($b("nx2")) $b("nx2").onclick = () => pracReady(G.pm + 1); if ($b("nx3")) $b("nx3").onclick = () => lineReady(0); }
+  if (prac){ jingle(pass ? "point" : "buzz"); say(`${hp}% IN TIME`, G.pm != null ? `Bar ${G.pm + 1}. ${pass ? "Got it." : `Aim for ${PASSPCT}%.`} ${fb}` : `${fb}`); controls(G.pm != null ? `<button class="btn" id="nx">Again ▶</button>${G.pm < G.Pfull.bars.length - 1 ? `<button class="btn alt" id="nx2">Bar ${G.pm + 2}</button>` : ""}<button class="btn alt" id="nx3">Back</button>` : `<button class="btn" id="nx">Again ▶</button>`); $b("nx").onclick = () => reReady(f); if ($b("nx2")) $b("nx2").onclick = () => pracReady(G.pm + 1); if ($b("nx3")) $b("nx3").onclick = () => lineReady(0); }
   else if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.accs.push(acc); jingle("point"); say(`${good === n && !extra ? "PERFECT!" : "CLEAN!"} +${gain}`, `${hp}% in time. Pass ${PASSPCT}%. ${fb}`); const last = G.line === 2;
     controls(`<button class="btn" id="nx">${last ? "See score ▶" : `Level ${G.line + 2} ▶`}</button>`); $b("nx").onclick = () => { if (last) bossEnd(true); else { G.line++; lineReady(); } }; }
   else { G.lives--; jingle("buzz"); hud(); livesHit(); say(G.lives ? "OOPS! −1 LIFE" : "OUT OF LIVES", extra > lim ? `Too many taps in the rests (${extra}). Max ${lim}.` : `${hp}% in time. You need ${PASSPCT}%. ${fb}`);
-    controls(G.lives ? `<button class="btn" id="nx">Try again ▶</button>${bad >= 0 ? `<button class="btn alt" id="nx2">Practice bar ${bad + 1}</button>` : ""}` : `<button class="btn" id="nx">See score ▶</button>`); $b("nx").onclick = () => G.lives ? lineReady() : bossEnd(false); if ($b("nx2")) $b("nx2").onclick = () => pracReady(bad); }
+    controls(G.lives ? `<button class="btn" id="nx">Try again ▶</button>${bad >= 0 ? `<button class="btn alt" id="nx2">Practice ${bad + 1}</button>` : ""}` : `<button class="btn" id="nx">See score ▶</button>`); $b("nx").onclick = () => G.lives ? lineReady() : bossEnd(false); if ($b("nx2")) $b("nx2").onclick = () => pracReady(bad); }
   hud(); strip(); drawStatic(); if (!TOUCH) $b("nx").focus(); }
 function bossEnd(won){ const B = BOSSES[G.boss], full = G.spd === 100, beat = won && full && G.from0, b = SV.best[G.boss] || {}, nw = full && G.score > (b.sc || 0); if (full){ SV.best[G.boss] = {sc: Math.max(b.sc || 0, G.score), win: !!(b.win || beat)}; svSave(); }
   const acc = G.accs.length ? Math.round(100 * G.accs.reduce((a, x) => a + x, 0) / G.accs.length) : 0;
@@ -3369,10 +3369,10 @@ function restTap(){ const R = G.run; if (!R || R.mode === "hear") return; const 
   const _rt = rowTo; rowTo = function(k, now){ const R = G.run; if (R && R.FL && R.FL.rows.length <= 2){ if (R.row === k) return; R.row = k; R.mv.style.transform = "none"; R.mv.querySelectorAll(".bvrow").forEach((g, i) => { g.classList.toggle("cur", i === k); g.classList.remove("past"); }); return; } return _rt.apply(this, arguments); };
   const _st = bossStop; bossStop = function(){ _st.apply(this, arguments); const el = $b("bvRest"); if (el) el.hidden = true; };
   /* count-in: big boxes on the tap pad (the music above stays free to read) */
-  const _cs = countShow; countShow = function(el){ _cs.apply(this, arguments); if (el && el.id === "count" && !$b("scrGame").hidden){ const r = $b("pad").getBoundingClientRect(); el.classList.add("bvci"); if (el.parentNode !== document.body) document.body.appendChild(el); [["position","fixed"],["left",r.left + "px"],["top",r.top + "px"],["width",r.width + "px"],["height",r.height + "px"],["right","auto"],["bottom","auto"],["inset","auto"],["margin","0"]].forEach(([k, v]) => el.style.setProperty(k, v, "important")); el.style.setProperty("left", r.left + "px", "important"); el.style.setProperty("top", r.top + "px", "important"); } };
+  const _cs = countShow; countShow = function(el){ _cs.apply(this, arguments); if (el && el.id === "count" && !$b("scrGame").hidden){ const pr = $b("pad").getBoundingClientRect(), cr = $b("ctl").getBoundingClientRect(), hh = Math.max(78, Math.min(110, pr.top - cr.top - 4)), r = {left: pr.left, width: pr.width, top: pr.top - hh - 4, height: hh}; el.classList.add("bvci"); const nb = el.querySelectorAll(".beats > *").length || 5; el.style.setProperty("--bx", Math.max(22, Math.min(54, Math.floor((r.width - 24 - (nb - 1) * 8) / nb))) + "px"); if (el.parentNode !== document.body) document.body.appendChild(el); [["position","fixed"],["left",r.left + "px"],["top",r.top + "px"],["width",r.width + "px"],["height",r.height + "px"],["right","auto"],["bottom","auto"],["inset","auto"],["margin","0"]].forEach(([k, v]) => el.style.setProperty(k, v, "important")); el.style.setProperty("left", r.left + "px", "important"); el.style.setProperty("top", r.top + "px", "important"); } };
   /* light music card */
-  const hd = document.querySelector("header"), hb = $b("home"); if (hd && hb && !$b("bvLook")){ hb.insertAdjacentHTML("beforebegin", '<button type="button" id="bvLook" class="bvlook"></button>'); }
-  const look = () => { document.body.classList.toggle("bvlight", !!SV.light); const b = $b("bvLook"); if (b){ b.textContent = SV.light ? "DARK" : "LIGHT"; b.setAttribute("aria-label", SV.light ? "Dark music" : "Light music"); } };
+  const hd = document.querySelector("header"), hb = $b("home"); 
+  SV.light = false; const look = () => { document.body.classList.toggle("bvlight", false); const b = $b("bvLook"); if (b){ b.textContent = SV.light ? "DARK" : "LIGHT"; b.setAttribute("aria-label", SV.light ? "Dark music" : "Light music"); } };
   const lb = $b("bvLook"); if (lb) lb.onclick = () => { SV.light = !SV.light; svSave(); look(); }; look(); })();
 </script><script id="bv7js">/* boss v7: preview mode */
 (function(){ if (new URLSearchParams(location.search).get("preview") !== "1") return; window.BVPREV = true; document.body.classList.add("bvprev");
@@ -3381,4 +3381,21 @@ function restTap(){ const R = G.run; if (!R || R.mode === "hear") return; const 
     $b("hear").onclick = () => { $b("hear").blur(); run("hear"); }; $b("pvN").onclick = () => { G.line = (G.line + 1) % 3; lineReady(); }; $b("pvX").onclick = menu; strip(); drawStatic(); };
   const _menu = menu; menu = function(){ _menu.apply(this, arguments); $b("bvGo").textContent = "PREVIEW"; const i = $b("bvInfo"); if (i && !/door/.test(i.textContent)) i.insertAdjacentHTML("beforeend", "<br><small>Preview only: the door is still locked.</small>"); };
   $b("bvGo").onclick = bossStart; $b("quit").onclick = menu; $b("hudLv").onclick = menu; $b("endMenu").onclick = menu; menu(); })();
-</script><style id="bv7css">body.bvprev #hudLives,body.bvprev #hudR,body.bvprev #tapSndRow,body.bvprev #bvRest{display:none!important}body.bvprev #bvInfo small{color:#FFC42E}</style></body></html>
+</script><style id="bv7css">body.bvprev #hudLives,body.bvprev #hudR,body.bvprev #tapSndRow,body.bvprev #bvRest{display:none!important}body.bvprev #bvInfo small{color:#FFC42E}</style><style id="bv8css">/* boss v8 */
+.bvlook{display:none!important}
+body .count.bvci .beats>b.go{font-size:0!important;border-radius:50%!important}body .count.bvci .beats>b.go svg{font-size:14px!important}
+.count.bvci{gap:6px!important;padding:6px!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}.count.bvci small{font-size:9px!important}
+.count.bvci .beats{gap:8px!important;flex-wrap:nowrap!important}body .count.bvci .beats>i,body .count.bvci .beats>b{width:var(--bx,48px)!important;height:var(--bx,48px)!important;min-width:0!important;font-size:calc(var(--bx,48px) * .45)!important;margin:0!important;padding:0!important}
+#scrGame .controls .btn{white-space:normal!important;line-height:1.15!important;overflow:hidden;text-overflow:clip;overflow-wrap:anywhere}
+@media (max-width:480px){#scrGame .controls .btn{font-size:9px!important;letter-spacing:.02em!important;padding:4px 6px!important}#scrGame .controls{gap:6px!important}}
+.bvrow:not(.cur){opacity:1!important}.bvrow.past{opacity:0!important}
+body.ingame,body.ingame *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}body.ingame #scrGame{touch-action:manipulation}body.ingame #pad{touch-action:none}
+@media (max-height:480px) and (orientation:landscape){
+ #scrGame.game:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) clamp(190px,30vw,260px)!important;grid-template-rows:auto auto auto minmax(0,1fr)!important;column-gap:10px}
+ #scrGame .hudbar{grid-column:1/3!important;grid-row:1!important}
+ #scrGame #musicWrap{grid-column:1!important;grid-row:2/5!important}
+ #scrGame .banner{grid-column:2!important;grid-row:2!important;height:auto!important;min-height:44px}
+ #scrGame .controls{grid-column:2!important;grid-row:3!important;flex-wrap:wrap!important}#scrGame .controls .btn{flex:1 1 40%!important;min-height:38px!important;font-size:9px!important}
+ #scrGame .pad{grid-column:2!important;grid-row:4!important;height:auto!important;min-height:80px}
+ #scrGame #tapSndRow{display:none!important}}
+</style></body></html>
