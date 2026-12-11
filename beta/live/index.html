@@ -859,6 +859,12 @@ body[data-theme=dark] .styles button[aria-pressed=true]{border-color:#5FC6D6}
 @media(prefers-reduced-motion:reduce){#notes.nc2 .nb.sl .n{animation:nflashc .55s ease-out 2}}
 @keyframes nflashc{0%{color:#fff;text-shadow:0 0 14px var(--gold)}100%{text-shadow:none}}
 </style>
+<style id="l17">/* d17 game order */
+nav[aria-label=games]>[data-m=play],.mgames>[data-mg="0"]{order:1}nav[aria-label=games]>[data-m=movedo],.mgames>[data-mg="2"]{order:2}
+nav[aria-label=games]>[data-m=copycat],.mgames>[data-mg="1"]{order:3}nav[aria-label=games]>#doTab,.mgames>[data-mg="4"]{order:4}
+nav[aria-label=games]>[data-m=bossraid],.mgames>[data-mg="5"]{order:5}nav[aria-label=games]>[data-m=sdboard],.mgames>[data-mg="6"]{order:6}
+nav[aria-label=games]>[data-m=tune],.mgames>[data-mg="3"]{order:7}nav[aria-label=games]>[data-m=koth]{order:8}
+</style>
 </head>
 <body>
 <script>/* v3.41 remote join first: hide the start screen before anything else runs (30 Nov: QR landed on the home screen) */
