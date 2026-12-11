@@ -2877,7 +2877,7 @@ function srJudge(){
   G.acc = Math.max(0, Math.min(1, (credit - .5 * extra) / exp.length)); G.accT = (G.accT || 0) + G.acc; G.accN = (G.accN || 0) + 1; G.res = res; G.extra = extra;
   const shorts = res.filter(r => r.st === "short").length;
   const pass = hits / exp.length >= .8 && extra <= 2;
-  markFeedback(res); const fbTxt = feedbackLine(res, extra); G.fbTxt = fbTxt; dayMark(); if (pass) clearMark(G.kind === "marathon" ? G.lvCur : cfg.lv);
+  markFeedback(res); const fbTxt = feedbackLine(res, extra); G.fbTxt = fbTxt; dayMark(); if (pass){ const ci = G.kind === "marathon" ? G.lvCur : cfg.lv; clearMark(ci); if (G.kind !== "daily"){ P.clearSR = P.clearSR || {}; if (!P.clearSR[ci]){ P.clearSR[ci] = dayKey(); psave(); } } }
   syncHint(res); syncAskCheck(res, hits, exp.length);
   if (G.kind === "daily"){ const D = dailyState(), first = !D.tries; D.tries++; psave(); G.tries++;
     const T = dailyTempoX(G.bpm), sc = Math.round(1000 * G.acc * G.acc * T * (first ? 1.2 : 1));
@@ -4626,10 +4626,12 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   const BADGES = [["first","First Note","Finish your first session",s => s.sessions >= 1],["hat","Hat Trick","3 sessions",s => s.sessions >= 3],
     ["rest","Rest Detective","Clear a game with extra rests",s => s.clears.includes("rests")],["expert","Memory Master","Clear a game in Memory mode",s => s.clears.includes("expert")],
     ["daily","Daily Regular","Play 3 Bandcade Dailies",s => s.dailies >= 3],["ten","Ten Sessions","10 sessions",s => s.sessions >= 10]];
-  const unlocked = (pr, kind, val) => { if (kind === "skin" || kind === "style" || (kind === "inst" && val !== "eguitar")) return true; if (FREE[kind] && FREE[kind].includes(val)) return true;
+  const BOSSP = {"back|jet":0, "head|jester":1, "face|odd":2, "head|wizard":3, "back|wings":4, "face|threed":5, "head|flame":6}, BOSSN = ["Sixteenths","Triplets","5/8 + 7/8","Time changes","Quintuplets","Fours in 6/8","Final boss"];
+  const bossWon = i => { try { const s = JSON.parse(localStorage.getItem("bandcade-boss-v2") || "{}"); return !!(s.best && s.best[i] && s.best[i].win); } catch(_){ return false; } };
+  const unlocked = (pr, kind, val) => { if (BOSSP[kind + "|" + val] !== undefined) return bossWon(BOSSP[kind + "|" + val]); if (kind === "skin" || kind === "style" || (kind === "inst" && val !== "eguitar")) return true; if (FREE[kind] && FREE[kind].includes(val)) return true;
     if (kind === "tier" && val === 0) return true; if ((kind === "head" || kind === "face" || kind === "back" || kind === "design" || kind === "outfit") && !val) return true; if (kind === "jacket" && !val) return true;
     if ((pr.owned || []).includes(kind + "|" + val)) return true; return false; };
-  const costOf = (kind, val) => (TRACK.find(r => r[1] === kind && r[2] === val) || [0])[0];
+  const costOf = (kind, val) => BOSSP[kind + "|" + val] !== undefined ? 1e9 : (TRACK.find(r => r[1] === kind && r[2] === val) || [0])[0];
   const labelOf = (kind, val) => { const t = TRACK.find(r => r[1] === kind && r[2] === val); return t ? t[3] : "This"; };
   const nextUnlock = pr => TRACK.find(r => !(pr.owned || []).includes(r[1] + "|" + r[2]) && r[0] > BAL(pr)) || null;
   const prevStep = pr => 0;
@@ -4763,7 +4765,7 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   const ON = [["","T-shirt"],["hoodie","Hoodie"],["varsity","Varsity"],["suit","Black suit"],["blouse","Black top"],["dress","Black dress"],["tux","Tuxedo"],["@jacket","Band jacket"],["marchblue","Classic blue"],["marchred","Red + white"],["marchmod","Modern"]];
   const CATS = () => ({ Look: {Hair: ["hairStyle", "style", Object.entries(HN)], "Hair color": ["hairCol", "hair", Object.entries(BCSP.HAIRS).map(([k, c]) => [k, k === "darkbrown" ? "Dark brown" : k[0].toUpperCase() + k.slice(1), c])], Skin: ["skin", "skin", BCSP.SKINS.map((c, i) => [i, "Tone " + (i + 1), c])]},
     Outfit: {Outfit: ["outfit", "outfit", ON], "T-shirt color": ["top", "top", Object.entries(BCSP.TOPS).map(([k, c]) => [k, k[0].toUpperCase() + k.slice(1), c])], Design: ["design", "design", [["", "Plain"], ["stripes", "Stripes"], ["star", "Star"], ["note", "Note"], ["bolt", "Lightning"], ["check", "Checker"], ["chevron", "Chevron"], ["glitch", "Glitch"]]]},
-    Gear: {Head: ["head", "head", [["", "None"], ["headphones", "Headphones"], ["pencil", "Pencil"], ["cap", "Note cap"], ["beanie", "Beanie"], ["bow", "Bow"], ["tophat", "Top hat"], ["shako", "Marching hat"]]], Face: ["face", "face", [["", "None"], ["glasses", "Glasses"], ["shades", "Shades"], ["round", "Round"], ["star", "Star"], ["pixel", "Pixel"], ["neon", "Neon"], ["monocle", "Monocle"]]], Back: ["back", "back", [["", "None"], ["pack", "Backpack"], ["case", "Case"], ["cape", "Cape"], ["capegold", "Royal cape"]]]},
+    Gear: {Head: ["head", "head", [["", "None"], ["headphones", "Headphones"], ["pencil", "Pencil"], ["cap", "Note cap"], ["beanie", "Beanie"], ["bow", "Bow"], ["tophat", "Top hat"], ["shako", "Marching hat"], ["jester", "Jester hat"], ["wizard", "Clock wizard hat"], ["flame", "Burning crown"]]], Face: ["face", "face", [["", "None"], ["glasses", "Glasses"], ["shades", "Shades"], ["round", "Round"], ["star", "Star"], ["pixel", "Pixel"], ["neon", "Neon"], ["monocle", "Monocle"], ["odd", "Odd goggles"], ["threed", "3D glasses"]]], Back: ["back", "back", [["", "None"], ["pack", "Backpack"], ["case", "Case"], ["cape", "Cape"], ["capegold", "Royal cape"], ["jet", "Jetpack"], ["wings", "Dragon wings"]]]},
     Instrument: {Upgrade: ["tier", "tier", TIERS.map((n, i) => [i, n])], Choose: ["inst", "inst", INSTL.concat([["eguitar", "Electric guitar"]])]},
     Stage: {Stage: ["bg", "bg", [["bandroom", "Band room"], ["practice", "Practice"], ["gym", "School gym"], ["stage", "Concert hall"], ["parade", "Parade"], ["stadium", "Stadium"], ["neon", "Neon club"], ["opera", "Opera house"], ["festival", "Festival"], ["arcade", "Arcade"], ["space", "Space"]]]}, Badges: {} });
   const titleOf = look => `${((window.BCRANK && BCRANK().name) || "Beginner")} ${(INSTS.find(i => i[0] === look.inst) || INSTS[9])[1]}`.toUpperCase();
@@ -4799,11 +4801,11 @@ if (typeof module !== 'undefined') module.exports = BCSP;
     if (cat === "Badges"){ const n = BADGES.filter(b => b[3](pr)).length; act.innerHTML = `<div class="w"><b>${n} of ${BADGES.length} badges</b><small>You earn these by playing. BEATS can't buy them.</small></div>`;
       BADGES.forEach(([k, nm, how, test]) => { const d = document.createElement("div"); d.className = "it" + (test(pr) ? "" : " no"); d.style.cssText = "border:2px solid #2E3A5C;border-radius:10px"; const c = document.createElement("canvas"); c.width = c.height = 12; BCSP.BADGE[k](c.getContext("2d")); d.appendChild(c); d.insertAdjacentHTML("beforeend", `<i><b>${esc(nm)}</b><br>${esc(how)}</i>`); tray.appendChild(d); }); return; }
     const [key, kind, items] = C[cat][sub], sel = pk && pk[0] === key ? pk[2] : cur(key), it = items.find(x => x[0] === sel) || items[0], own = ok(kind, it[0]), price = own ? 0 : cost(kind, it[0]), have = BAL(pr), worn = cur(key) === it[0];
-    act.innerHTML = `<div class="w"><b>${esc(it[1])}</b><small>${worn ? "You're using this" : own ? "Yours" : have >= price ? `${fmtB(price)} BEATS` : `${fmtB(price)} BEATS. ${fmtB(price - have)} to go`}</small></div><button id="v2go" class="${worn ? "on" : own || have >= price ? "buy" : "no"}" ${worn || (!own && have < price) ? "disabled" : ""}>${worn ? "USING" : own ? "USE" : have >= price ? "BUY" : "KEEP PLAYING"}</button>`;
-    $("v2go").onclick = () => { if (!own){ if (BAL(pr) < price) return; pr.spent = (pr.spent || 0) + price; pr.owned = pr.owned || []; pr.owned.push(idOf(kind, it[0]).join("|")); toast(`BOUGHT: ${it[1]}`); } Object.assign(pr.look, wear(key, it[0])); ctx.pick = null; save(); sync(); render(); };
+    const bpi = BOSSP[idOf(kind, it[0]).join("|")]; if (bpi !== undefined && !own) act.innerHTML = `<div class="w"><b>${esc(it[1])}</b><small>Win it: beat boss ${bpi + 1}, ${BOSSN[bpi]}</small></div><button id="v2go" class="no" disabled>BOSS PRIZE</button>`; else act.innerHTML = `<div class="w"><b>${esc(it[1])}</b><small>${worn ? "You're using this" : own ? "Yours" : have >= price ? `${fmtB(price)} BEATS` : `${fmtB(price)} BEATS. ${fmtB(price - have)} to go`}</small></div><button id="v2go" class="${worn ? "on" : own || have >= price ? "buy" : "no"}" ${worn || (!own && have < price) ? "disabled" : ""}>${worn ? "USING" : own ? "USE" : have >= price ? "BUY" : "KEEP PLAYING"}</button>`;
+    $("v2go").onclick = () => { if (!own){ if (bpi !== undefined || BAL(pr) < price) return; pr.spent = (pr.spent || 0) + price; pr.owned = pr.owned || []; pr.owned.push(idOf(kind, it[0]).join("|")); toast(`BOUGHT: ${it[1]}`); } Object.assign(pr.look, wear(key, it[0])); ctx.pick = null; save(); sync(); render(); };
     items.forEach(x => { const b = document.createElement("button"), lk = !ok(kind, x[0]); b.className = "it"; b.setAttribute("aria-pressed", x[0] === sel);
       if (key === "skin"){ const s = document.createElement("span"); s.className = "sw"; s.style.background = x[2]; b.appendChild(s); } else { const big = {...real, ...wear(key, x[0]), ...(key === "inst" || key === "tier" || key === "bg" ? {} : {inst: "none", bg: "practice"})}; const z = key === "inst" || key === "tier" || key === "bg" ? null : key === "outfit" || key === "top" || key === "design" || key === "back" ? [7, 14] : [7, 0], f = cv(big); if (z){ const q = document.createElement("canvas"), k = f.width / 48; q.width = q.height = 34 * k; q.getContext("2d").drawImage(f, -z[0] * k, -z[1] * k); b.appendChild(q); } else b.appendChild(f); }
-      b.insertAdjacentHTML("beforeend", `<i>${esc(x[1])}</i>${lk ? `<u>${fmtB(cost(kind, x[0]))}</u>` : ""}`);
+      b.insertAdjacentHTML("beforeend", `<i>${esc(x[1])}</i>${lk ? `<u>${BOSSP[idOf(kind, x[0]).join("|")] !== undefined ? "BOSS " + (BOSSP[idOf(kind, x[0]).join("|")] + 1) : fmtB(cost(kind, x[0]))}</u>` : ""}`);
       b.onclick = () => { const sc = tray.scrollLeft; if (!lk){ Object.assign(pr.look, wear(key, x[0])); ctx = {cat, sub}; save(); sync(); } else ctx = {cat, sub, pick: [key, kind, x[0]]}; render(); $("v2t").scrollLeft = sc; }; tray.appendChild(b); }); }
 
   function lockerView(app){
@@ -7141,7 +7143,7 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
   const ICON_OFF = '<svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 4h2V3h1V2h1V1h1v9H4V9H3V8H2V7H0zM7 3h1v1h1v1h1V4h1v1h-1v1h1v1h-1V6H9v1H8v1H7V7h1V6H7V5h1V4H7z"/></svg>';
   function paintSb(){ sb.innerHTML = mus ? ICON_ON : ICON_OFF; sb.classList.toggle("off", !mus); sb.setAttribute("aria-label", mus ? "Home music on (tap to mute)" : "Home music off (tap to play)"); }
   paintSb(); if (hd) hd.appendChild(sb);
-  let bus = null, nextT = 0, started = false, timer = null, greeted = false;
+  let bus = null, nextT = 0, started = false, timer = null, greeted = false; const HMS = [];
   function ctx(){ try { return ac(); } catch(_){ return null; } }
   function startLoop(){ const c = ctx(); if (!c || !mus) return; try { c.resume(); } catch(_){}
     if (!bus){ bus = c.createGain(); bus.gain.value = 0; bus.connect(AU.master); }
@@ -7149,16 +7151,16 @@ window.__CAB61={mount:function(r,o){window.__OL1M=[r,o];return mount(r,o)}};
     if (!started){ started = true; nextT = c.currentTime + (greeted ? .1 : 2.0); }
     if (!timer) timer = setInterval(tick, 400); }
   function stopLoop(){ const c = ctx(); if (bus && c){ bus.gain.cancelScheduledValues(c.currentTime); bus.gain.setTargetAtTime(0, c.currentTime, .15); }
-    clearInterval(timer); timer = null; started = false; }
+    clearInterval(timer); timer = null; started = false; if (c){ const e = c.currentTime + .4; HMS.splice(0).forEach(s => { try { s.stop(e); } catch(_){} }); } }
   let bi = 0; const CH = ["I", "IV", "V", "I"];
   function tick(){ const c = ctx(); if (!c || !mus || !onHome()){ stopLoop(); return; }
     while (nextT < c.currentTime + .9){ const T = TS["4/4"] || TS[cfg.ts], barS = 4 * 60 / 112, ts0 = cfg.ts;
       try { cfg.ts = "4/4"; const ch = [{start:0, len:T.len, chord:CH[bi % 4], pat:chordPatFor(CH[bi % 4], "major")}];
-        const keep = AU.master; AU.master = bus; try { backingBar("band_arcade", Math.max(nextT, c.currentTime + .05), barS, ch, cfg.key, bi % 4, 4); } finally { AU.master = keep; } }
+        const keep = AU.master, ks = AU.srcs; AU.master = bus; AU.srcs = []; try { backingBar("band_arcade", Math.max(nextT, c.currentTime + .05), barS, ch, cfg.key, bi % 4, 4); } finally { AU.master = keep; HMS.push(...AU.srcs); AU.srcs = ks; if (HMS.length > 160) HMS.splice(0, HMS.length - 160); } }
       catch(_){ } finally { cfg.ts = ts0; }
       nextT += barS; bi++; } }
   /* the app's stopAll() (carousel swipes, previews) also kills the queued music bar: queue the next bar straight away */
-  try { const _sa = stopAll; stopAll = function(){ const r = _sa.apply(this, arguments); try { const c = ctx(); if (started && mus && c){ nextT = c.currentTime + .06; setTimeout(tick, 0); } } catch(_){} return r; }; } catch(_){}
+  try { const _sa = stopAll; stopAll = function(){ const r = _sa.apply(this, arguments); try { const c = ctx(); if (false && started && mus && c){ nextT = c.currentTime + .06; setTimeout(tick, 0); } } catch(_){} return r; }; } catch(_){}
   window.__ol1go = () => { mus = true; greeted = true; paintSb(); if (onHome()) startLoop(); };
   window.__ol1off = () => { mus = false; paintSb(); stopLoop(); };
   window.__ol1mus = () => { const c = ctx(); return {started, timer: !!timer, greeted, bi, nextT: +nextT.toFixed(2), now: c ? +c.currentTime.toFixed(2) : 0, g: bus ? +bus.gain.value.toFixed(3) : null, home: onHome()}; };
@@ -8071,18 +8073,18 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
 #bl1 li b{font:400 10px PS2,"Press Start 2P",monospace;color:#A4B0C6;min-width:28px}#bl1 li span{flex:1}#bl1 li i{font:400 8px PS2,"Press Start 2P",monospace;letter-spacing:.06em;font-style:normal;color:#A4B0C6;white-space:nowrap}#bl1 li.ok{border-color:#6FE0A6}#bl1 li.ok i{color:#6FE0A6}
 #bl1 .n{font:400 11px PS2,"Press Start 2P",monospace;letter-spacing:.08em;color:#FFC42E;text-align:center;margin:0 0 12px}#bl1 button{display:block;width:100%;min-height:50px;border:0;border-radius:12px;background:#FFC42E;color:#10122A;font:400 12px PS2,"Press Start 2P",monospace;letter-spacing:.08em;box-shadow:0 4px 0 #8a6400;cursor:pointer}</style><script id="bl1js">(function(){ const LV = [15, 16, 17, 18, 19], $$ = id => document.getElementById(id);
   const me = () => { try { return JSON.parse(localStorage.getItem("bandcade-practice-me") || "{}") || {}; } catch(_){ return {}; } };
-  const done = L => { const C = me().clear || {}; return [L * 3, L * 3 + 1, L * 3 + 2, 60 + L].some(k => C[k]); };
+  const done = L => { const C = me().clearSR || {}; return [L * 3 + 2, 60 + L].some(k => C[k]); };
   window.BCBOSS = {open: () => LV.every(done), n: () => LV.filter(done).length};
   const E = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function mark(){ const t = $$("bl1tab"); if (t){ const o = BCBOSS.open(); t.classList.toggle("open", o); t.setAttribute("aria-label", o ? "Bosses" : `Bosses, locked: ${BCBOSS.n()} of 5 levels cleared`); } }
   function sheet(){ let s = $$("bl1"); if (!s){ s = document.createElement("div"); s.id = "bl1"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-label", "Boss Raid"); document.body.appendChild(s); s.addEventListener("click", e => { if (e.target === s || e.target.closest("button")) s.hidden = true; }); }
     const names = typeof LEVELS !== "undefined" ? LEVELS : [];
-    s.innerHTML = `<div class="bx"><h2>BOSS RAID IS LOCKED</h2><p>Seven bosses, each with a prize you can only win. Clear these five Speed Run levels to open the door. Any letter, A to D, counts.</p><ul>${LV.map(L => `<li class="${done(L) ? "ok" : ""}"><b>${L + 1}</b><span>${E((names[L] || {}).n || "Level " + (L + 1))}</span><i>${done(L) ? "CLEARED" : "NOT YET"}</i></li>`).join("")}</ul><div class="n">${BCBOSS.n()} OF 5 CLEARED</div><button type="button">OK</button></div>`;
+    s.innerHTML = `<div class="bx"><h2>BOSS RAID IS LOCKED</h2><p>The door opens when you clear these five Speed Run levels on C (Hard). Beat a boss, win its prize.</p><ul>${LV.map(L => `<li class="${done(L) ? "ok" : ""}"><b>${L + 1}</b><span>${E((names[L] || {}).n || "Level " + (L + 1))}</span><i>${done(L) ? "C CLEARED" : "NOT YET"}</i></li>`).join("")}</ul><div class="n">${BCBOSS.n()} OF 5 CLEARED</div><div class="bl1b"><a class="bl1pv" href="boss/?preview=1">PREVIEW</a><button type="button">OK</button></div></div>`;
     s.hidden = false; const b = s.querySelector("button"); b && b.focus(); }
   function go(){ if (BCBOSS.open()) location.href = "boss/?src=prac"; else sheet(); }
   const bar = $$("ol1bar"); if (bar) bar.addEventListener("click", e => { const b = e.target.closest('button[data-o="boss"]'); if (!b) return; e.stopImmediatePropagation(); try { if (typeof snd === "function") snd(); } catch(_){} go(); }, true);
   mark(); if (bar) new MutationObserver(mark).observe(bar, {attributes: true, attributeFilter: ["hidden"]}); addEventListener("pageshow", mark); addEventListener("storage", mark);
   addEventListener("keydown", e => { const s = $$("bl1"); if (e.key === "Escape" && s && !s.hidden) s.hidden = true; });
-})();</script></body>
+})();</script><style id="p17css">#bl1 .bl1b{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bl1 .bl1pv{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;border:2px solid #5BD0E6;color:#5BD0E6;text-decoration:none;font:400 12px "Press Start 2P",PS2,monospace;letter-spacing:.08em}</style></body>
 <!-- practice d10 -->
 </html>
