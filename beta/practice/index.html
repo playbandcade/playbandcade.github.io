@@ -902,8 +902,61 @@ body.zmic #tapSndRow{display:none!important}
 @media (prefers-reduced-motion:reduce){#zCele .zr{display:none}#zCele .zb{animation:none}#music .zfl *{animation:none!important}}
 #zTryNx{margin-left:6px}
 </style>
+
+<style id="z18css">/* z18 (Tyler's z17 trumpet test, 11 Dec) */
+#zBoot{position:fixed;inset:0;z-index:2147483000;background:#10122A;display:grid;place-items:center;transition:opacity .2s}
+#zBoot b{font:400 18px/1 "Press Start 2P",PS2,monospace;letter-spacing:.12em;color:#FFC42E}
+#zBoot.out{opacity:0;pointer-events:none}
+#lv62 .hd p{font-size:17px}
+#lv62 .lab{font-size:9px}
+#lv62 .df button{font-size:8px;min-height:46px}
+#lv62 .df button small{font-size:13px}
+#lv62 .dfd.z18{font-size:15px;min-height:1.3em;text-align:center;color:#C9D2E3}
+#lv62 .dfd.z18.w{color:#F06E5A}
+#lv62 .sw b{font-size:10px}
+#lv62 .sw i,#lv62 .zmic i,#lv62 .z8 i{font-size:15px}
+#lv62 .pv{min-height:0;height:clamp(120px,19vh,170px)}
+#lv62 .pv>small{display:flex;justify-content:space-between;gap:8px}
+#lv62 .pv>small span{color:#FFC42E}
+#lv62 .lvh.z18 .lvar{min-height:64px}
+#lv62 .lvh.z18 .lvcur{grid-template-columns:auto minmax(0,1fr) auto;border-radius:16px}
+#lv62 .lvh.z18 .lvcur b{font-size:20px;margin-top:3px}
+#lv62 .lvh.z18 .lvcur .nm{font-size:16px}
+#lv62 .lvh.z18 .zcm{grid-column:2/4;grid-row:3;display:flex;gap:4px;margin-top:4px}
+#lv62 .lvh.z18 .zcm i{font:400 8px/1 PS2,"Press Start 2P",monospace;font-style:normal;width:22px;height:18px;display:grid;place-items:center;border:2px solid var(--line);border-radius:5px;color:var(--dim)}
+#lv62 .lvh.z18 .zcm i.on{background:#FFC42E;border-color:#FFC42E;color:#0D1422}
+#lv62 .lvh.z18 .zcm i.cur{box-shadow:0 0 0 2px #5FC6D6}
+#lv62 .lvh.z18 .lvcur .st{grid-row:1/3}
+#lv62 .steps button small{font-size:13px}
+#lv62 .goal{font-size:9px}
+#lv62 .start{font-size:15px;min-height:58px}
+#lv62 .more{min-height:58px}
+@media (max-height:760px){#lv62 .bd{padding-top:8px}#lv62 .in{gap:8px}#lv62 .hd .gi{width:32px;height:32px}#lv62 .hd .gi svg{width:32px;height:32px}#lv62 .hd p{font-size:15px}#lv62 .pv{height:112px}}
+/* game screen, mic mode */
+#scrGame.zarm #micCal{display:none!important}
+body.zmic #scrGame.zarm #pad{visibility:hidden!important}
+body.zmic #tapSndRow{display:none!important}
+#micCal.zhpc{display:inline-grid;gap:3px;line-height:1.2}
+#micCal.zhpc small{font-size:.72em;opacity:.8;letter-spacing:.06em}
+#pad .zpl{position:relative;z-index:1;display:block;font-size:clamp(22px,7vw,34px);letter-spacing:.14em}
+#pad .zps{position:relative;z-index:1;display:block;font:400 clamp(8px,2.4vw,11px)/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.06em;margin-top:6px;opacity:.85}
+#pad{position:relative;overflow:hidden}
+body.zmic #pad:not([hidden]){display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#pad .zfill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,196,46,.35);animation:zfill 1.6s linear forwards;pointer-events:none}
+@keyframes zfill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){#pad .zfill{animation-duration:.01s}}
+/* #9 clean line: covers the whole screen */
+#zCele{background:rgba(10,12,26,.94)!important}
+#zCele .zr{animation-duration:1.1s!important}
+#zFs{position:fixed;right:14px;bottom:14px;z-index:900;font:400 9px/1 "Press Start 2P",PS2,monospace;letter-spacing:.08em;color:#5FC6D6;background:#121B2E;border:2px solid #2D3B57;border-radius:10px;padding:10px 12px;cursor:pointer;opacity:.8}
+#zFs:hover{opacity:1}
+#zLvUp{animation:zlvp .9s steps(2) infinite}
+@keyframes zlvp{50%{box-shadow:0 0 0 4px rgba(255,196,46,.45)}}
+</style>
 </head>
 <body>
+<div id="zBoot" aria-hidden="true"><b>BANDCADE</b></div><script>(function(){ var d = false; function off(){ if (d) return; d = true; var b = document.getElementById("zBoot"); if (!b) return; b.classList.add("out"); setTimeout(function(){ if (b.parentNode) b.parentNode.removeChild(b); }, 260); }
+  addEventListener("load", function(){ requestAnimationFrame(function(){ requestAnimationFrame(off); }); }); setTimeout(off, 4000); })();</script>
 <script>/* ===== RULE 74 (2 Dec): NO EMOJIS. Bandcade pixel icons (d43, overnight run A) =====
    Every emoji in the Live (d43) and Practice (d44) UI is swapped for our own 8-bit icon (inline SVG, brand palette) as soon as it reaches the page,
    whatever code wrote it (static HTML, innerHTML, textContent). Where an icon can't go (option text, title, aria-label,
@@ -1920,16 +1973,16 @@ const v_stomp = (t, v = .5) => { v_kick(t, v, 115, 62, .24); v_noise(t, .07, v *
 const MET_SOUNDS = {wood:"Woodblock", claves:"Claves (real recording)", beep:"Beep", cow:"Cowbell", hat:"Hi-hat", clap:"Clap", stick:"Drum sticks"};
 const SUBDIV = {beat:"Beats only", "8":"Eighths", trip:"Triplets", "16":"Sixteenths"};
 function metClick(t, level){ /* level: 2 = bar, 1 = beat, 0 = subdivision */
-  const v = (level === 2 ? .80 : level === 1 ? .34 : .085) * (cfg.volClick ?? 80) / 80,   /* z17: loud high beat 1, medium beats/groups, small soft subdivisions (as boss v14) */ s = cfg.metSound || "wood", c = ac(); if (v <= 0) return;
+  const v = (level === 2 ? 1 : level === 1 ? .28 : .07) * (cfg.volClick ?? 80) / 80,   /* z18 (Tyler 11 Dec): beat 1 HIGHER + LOUDER, the rest softer */   /* z17: loud high beat 1, medium beats/groups, small soft subdivisions (as boss v14) */ s = cfg.metSound || "wood", c = ac(); if (v <= 0) return;
   if (s === "hat"){ v_noise(t, level ? .06 : .03, v * .6, "highpass", 8000); return; }
   if (s === "clap"){ if (level) v_clap(t, v * .8); else v_noise(t, .02, v * .4, "highpass", 6000); return; }
   if (s === "stick"){ v_noise(t, .03, v, "bandpass", level === 2 ? 3500 : 2800); return; }
   if (s === "claves" && AU.buf && AU.buf.claves){ playSample("claves", t, 0, .25, Math.min(1, v * (level === 2 ? 2 : level ? 1.6 : 1.1))); return; }
   if (s === "wood" || s === "claves"){ /* woodblock: a hollow wooden "tok" = two inharmonic partials that die in ~60 ms + a tiny knock of noise on the attack; high block on the downbeat */
-    const f0 = level === 2 ? 1700 : level ? 1050 : 1250;
+    const f0 = level === 2 ? 2100 : level ? 1050 : 1250;
     [[f0, 1, .065], [f0 * 2.43, .32, .03], [f0 * 3.9, .12, .015]].forEach(([f, a, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f * 1.02, t); o.frequency.exponentialRampToValueAtTime(f, t + .01);
       g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * a, t + .0015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(AU.master); o.start(t); o.stop(t + d + .02); track(o); });
-    v_noise(t, .006, v * .35, "bandpass", f0 * 2.2); if (level === 2){ const o2 = c.createOscillator(), g2 = c.createGain(); o2.type = "triangle"; o2.frequency.setValueAtTime(f0 / 2, t); g2.gain.setValueAtTime(.0001, t); g2.gain.exponentialRampToValueAtTime(v * .5, t + .002); g2.gain.exponentialRampToValueAtTime(.0001, t + .09); o2.connect(g2).connect(AU.master); o2.start(t); o2.stop(t + .11); track(o2); } return; }
+    v_noise(t, .006, v * .35, "bandpass", f0 * 2.2); if (level === 2){ const o2 = c.createOscillator(), g2 = c.createGain(); o2.type = "triangle"; o2.frequency.setValueAtTime(f0, t); g2.gain.setValueAtTime(.0001, t); g2.gain.exponentialRampToValueAtTime(v * .5, t + .002); g2.gain.exponentialRampToValueAtTime(.0001, t + .09); o2.connect(g2).connect(AU.master); o2.start(t); o2.stop(t + .11); track(o2); } return; }
   const o = c.createOscillator(), g = c.createGain();
   o.type = s === "beep" ? "sine" : s === "cow" ? "square" : "triangle";
   o.frequency.value = s === "cow" ? (level === 2 ? 800 : 560) : s === "beep" ? (level === 2 ? 1760 : level ? 1320 : 990) : (level === 2 ? 1760 : level ? 1180 : 880);
@@ -1942,9 +1995,9 @@ function metClick(t, level){ /* level: 2 = bar, 1 = beat, 0 = subdivision */
 function metroBar(t0, barS, countIn){
   const T = TS[cfg.ts], compound = cfg.ts === "6/8";
   const six = compound && (countIn || cfg.c68 !== "two"), beats = compound ? (six ? 6 : 2) : T.n, beatS = barS / beats;   /* d55 M5: count-ins always all 6 (accent 1 + 4) */
-  const sub = countIn ? "beat" : (cfg.subdiv || "beat");
+  const sub = countIn ? (cfg.ciSub || "beat") : (cfg.subdiv || "beat");
   const per = six ? (sub === "16" ? 2 : 1) : compound ? (sub === "beat" ? 1 : sub === "16" ? 6 : 3) : sub === "8" ? 2 : sub === "trip" ? 3 : sub === "16" ? 4 : 1;
-  for (let k = 0; k < beats; k++) for (let j = 0; j < (countIn ? 1 : per); j++) metClick(t0 + k*beatS + j*beatS/per, j ? 0 : (k === 0 ? 2 : six ? (k === 3 ? 1 : 0) : 1));
+  for (let k = 0; k < beats; k++) for (let j = 0; j < (countIn && !cfg.ciSub ? 1 : per); j++) metClick(t0 + k*beatS + j*beatS/per, j ? 0 : (k === 0 ? 2 : six ? (k === 3 ? 1 : 0) : 1));
   return {beats, beatS};
 }
 
@@ -2535,7 +2588,7 @@ function loop(){ const now = AU.ctx.currentTime - (window.VIS_OFF || 0); AU.cues
 let isBusy = false;
 function busy(b){ isBusy = b; document.body.classList.toggle("playing", b); document.querySelectorAll("[data-go]").forEach(x => x.disabled = b); const st = $("stop"); if (st) st.hidden = !b; rmPing(); }
 
-function countShow(el, label, k, n, last, down){ el.hidden = false; el.classList.remove("bars"); el.innerHTML = `<small>${label}</small><span class="beats" style="--n:${n + (last ? 1.4 : 0)}">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">${innerWidth < 520 ? "▶" : "PLAY ▶"}</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+function countShow(el, label, k, n, last, down, lab){ el.hidden = false; el.classList.remove("bars"); el.innerHTML = `<small>${label}</small><span class="beats" style="--n:${n + (last ? 1.4 : 0)}">${Array.from({length:n}, (_, i) => `<i class="${i < k ? "past" : i === k ? "now" : ""}">${lab ? lab[i] : i + 1}</i>`).join("")}${last ? `<b class="go${k === n - 1 ? " next" : ""}">${innerWidth < 520 ? "▶" : "PLAY ▶"}</b>` : ""}</span>`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 /* parts: [{line, tag, inst, key, sound:true|false|fn(pass), vol}] */
 const DYNV = {p:.5, mf:.78, f:1.08};
 function bump(){ const p = $("player"); if (!p) return; p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); }
@@ -2547,7 +2600,7 @@ async function perform(parts, o = {}){
   const ciBars = o.countIn === false ? 0 : Math.max(cfg.countIn, cfg.ts === "2/4" ? 2 : 0), t0 = c.currentTime + .35;   /* z17 (Tyler 11 Dec): 2/4 lines get 2 bars of count-in */
   for (let b = 0; b < ciBars; b++){
     const {beats, beatS} = metroBar(t0 + b*barS, barS, true);
-    for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, ciBars > 1 ? `COUNT-IN` : `1-BAR COUNT-IN`, k, typeof beats === "number" ? beats : nb, b === ciBars - 1);  });
+    for (let k = 0; k < beats; k++) cue(t0 + b*barS + k*beatS, () => { const el = $("count"); el.hidden = false; if (cfg.ts === "2/4" && ciBars === 2 && beats === 2) countShow(el, "2-BAR COUNT-IN", b * 2 + k, 4, true, undefined, [1, 2, 1, 2]); else countShow(el, ciBars > 1 ? `COUNT-IN` : `1-BAR COUNT-IN`, k, typeof beats === "number" ? beats : nb, b === ciBars - 1);   /* z18 #12 */  });
   }
   { const bk0 = o.backing || cfg.backing; if (ciBars && !o.noBacking && bk0 && bk0 !== "none") leadIn(bk0, t0 + (ciBars - 1) * barS, barS, true); }
   const start = t0 + ciBars * barS, nb = parts[0].line.bars.length, passes = o.passes || 1, sp = o.speed ? (cfg.speedUp || 0) : 0;
@@ -2565,7 +2618,7 @@ async function perform(parts, o = {}){
     if (PS[p].gapT){ const gb = PS[p].gapBar; for (let g = 0; g < gap; g++){ const {beats, beatS} = metroBar(PS[p].gapT + g*gb, gb, true);
       for (let k = 0; k < beats; k++) cue(PS[p].gapT + g*gb + k*beatS, () => { const el = $("count"); el.hidden = false; countShow(el, `GET READY`, k, typeof beats === "number" ? beats : nb);  }); }
       cue(PS[p].gapT, () => o.onGap && o.onGap(p + 1)); cue(PS[p + 1].t - .02, () => { $("count").hidden = true; }); }
-    if (cfg.click || o.click) for (let b = 0; b < nb; b++) metroBar(ps + b*barS, barS, false);
+    if ((cfg.click && !(typeof G !== "undefined" && G && G.zSpk && G.armed)) || o.click) for (let b = 0; b < nb; b++) metroBar(ps + b*barS, barS, false);   /* z18 P0: phone speaker = count-in only */
     if (chords){ BKG.calm = lineCalm(lineOf(lead)); BKG.vol = 1; for (let b = 0; b < nb; b++) backingBar(bk, ps + b*barS, barS, chords.filter(x => x.bar === b), lead.key || cfg.key, b, nb); BKG.calm = false; }
     if (useBack && PS[p].gapT && p + 1 < passes){ /* GET READY bar(s): a dominant turnaround into the next downbeat (or the next note's home chord while everyone holds it in Scale Climb) */
       const nl = parts.filter(pt => pt.tag !== "sn" && pt.inst !== "snare" && pt.inst !== "claves").map(pt => o.passLine ? o.passLine(pt, p + 1) : pt.line), nc = harmonize(nl.length ? nl : [lead.line]), first = nc[0];
@@ -2894,7 +2947,7 @@ const SR_SAME = 1;   /* d59c: the director: same rhythm getting faster? "I don't
 function srNextBpm(b, r){ const f = r <= 3 ? 1.12 : r <= 6 ? 1.08 : 1.05; return Math.min(240, Math.max(b + 6, Math.round(b * f))); }
 function srNew(){ cancelAuto(); G.lineFail = 0; const same = G.kind === "speed" && G.keepLine && G.line; G.keepLine = false; if (G.kind === "daily"){ G.line = dailyLine(cfg.lv, dayKey()); }
   else if (!same) G.line = genLine({...cfg, bpm:G.bpm}, RNG); G.taps = []; G.armed = false; srDraw(); say(G.round ? (G.kind === "speed" && G.prevBpm ? `FASTER! ${QN()} ${G.prevBpm} → ${G.bpm}` : `${QN()} ${G.bpm}`) : GAMES[game].n, G.round ? (G.kind === "speed" ? (same ? (G.mic ? "Same line, faster. Play every note, not the rests." : "Same line, faster. Tap every note, not the rests.") : (G.mic ? "New line, faster. Play every note, not the rests." : "New line, faster. Tap every note, not the rests.")) : "Faster! Same idea: tap every note, not the rests.") : (G.mic ? "Play every note on your instrument after the count-in. Rests = silence." : `Tap the pad${KEYS} to start. After the count-in, tap every note in time.`));
-  if (G.diff === "expert"){ say("MEMORIZE IT", `Memory mode: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); if (!G.round) flashWarn("MEMORY MODE", "The music disappears after the count-in. Read it first!"); } }
+  if (G.diff === "expert"){ say("MEMORIZE IT", `Memory mode: the music DISAPPEARS after the count-in. Read it now, then tap the pad${KEYS}.`); /* z18 #8: no pop-over */ } }
 function srDraw(){ cancelAuto(); $("scrGame").classList.remove("judged"); hud(); const holds = onsetsOf(G.line).some(o => o.hold); $("music").innerHTML = (G.diff === "expert" ? `<div class="memtag">MEMORIZE: this disappears after the count-in</div>` : "") + renderMusic([{line:G.line, view:"perc", key:cfg.key, label:"", tag:"m0"}], {per: narrow()}) + (holds ? `<div class="holdtip">${G.mic ? "Long notes: keep playing for the whole note" : "Long notes: keep your finger DOWN for the whole note"}</div>` : ""); $("pad").hidden = false; G.ready = true; G.hearing = false; $("pad").textContent = `TAP HERE TO START${KEYS}`; $("pad").classList.add("start");
   const dT = G.kind === "daily" ? (() => { const [lo, hi] = dailyRange(); return `<div class="dtempo" role="group" aria-label="Daily tempo"><button class="btn alt sm" id="dtm" ${G.bpm <= lo ? "disabled" : ""} aria-label="slower">−</button><span>${QN()} <b>${G.bpm}</b><small>×${dailyTempoX(G.bpm).toFixed(2)} bonus</small></span><button class="btn alt sm" id="dtp" ${G.bpm >= hi ? "disabled" : ""} aria-label="faster">+</button></div><small class="dsame"><a href="#" id="dhow0">How scoring works</a></small>`; })() : "";
   controls(dT + (G.mic ? `<button class="btn alt" id="micCal">MIC CHECK</button>` : "") + ((G.diff === "normal" || G.kind === "daily") ? `<button class="btn alt" data-go id="hear">${G.kind === "daily" ? "HEAR THE TEMPO" : "HEAR IT FIRST (−10)"}</button>${G.kind === "daily" && !G.mic ? `<button class="btn alt" id="dsync">${P.sync || P.synced ? "Sync again" : "Tap sync"}</button>` : ""}` : `<button class="btn alt" data-go id="hear" disabled title="Not in ${DIFF[G.diff].n}">No hearing it first (${dS(G.diff)})</button>`));
@@ -2958,7 +3011,8 @@ function srJudge(){
   else { G.lineFail = 1; G.pstreak = 0; G.lives--; jingle("buzz"); hud(); livesHit();
     say(G.lives ? "OOPS! −1 LIFE" : "OUT OF LIVES", `${hits} of ${exp.length} notes in time. ${fbTxt}`);
     if (G.lives) { controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; }
-    else { controls(`<button class="btn" id="nx">See score ▶</button>`); $("nx").onclick = () => endGame(G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ${QN()} ${G.round && G.topBpm ? G.topBpm : G.bpm} · ${G.round} clean lines`); } }
+    else { const ex = () => G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ${QN()} ${G.round && G.topBpm ? G.topBpm : G.bpm} · ${G.round} clean lines`;
+      controls(`<button class="btn" id="zRetryB">RETRY ▶</button><button class="btn alt" id="nx">See score</button>`); $("nx").onclick = () => endGame(ex()); $("zRetryB").onclick = () => zRetry(ex()); } }   /* z18 #15 */
 }
 
 /* ---------- COPYCAT: which line? ---------- */
@@ -6478,26 +6532,22 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     document.body.appendChild(o); $$("lv62bk").onclick = () => close(); o.addEventListener("keydown", e => { if (e.key === "Escape") close(); }); return o; }
 
   const d10Clr = v => { try { return !!((P.lvUp59 || {})[v] || (P.clear || {})[v]); } catch(_){ return false; } };   /* same test as MY PROGRESS */
-  function picker(k, g, st){ const L = st.lv, sp = st.step, v = subOf(L, sp), Lv = LEVELS[L] || {n: ""}, b = stars(L);
-    let h = `<div class="lvh"><button type="button" class="lvar" data-mv="-1" aria-label="Easier" ${L === 0 && sp === 0 ? "disabled" : ""}>${AL}</button><div class="lvcur"><small>LEVEL</small><b>${L + 1}${"ABCD"[sp]}</b><span class="nm">${H(Lv.n)}</span><span class="st" aria-label="${(b & 1) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0)} of 3 stars${b & 8 ? ", crown" : ""}">${starRow(b)}</span></div><button type="button" class="lvar" data-mv="1" aria-label="Harder" ${L === 19 && sp === 3 ? "disabled" : ""}>${AR}</button></div>`;
+  function picker(k, g, st){ const L = st.lv, sp = st.step, Lv = LEVELS[L] || {n: ""}, b = stars(L);   /* z18 #11 (Tyler 11 Dec): arrows pick the level 1-20, boxes show what's cleared, A-D below */
+    let h = `<div class="lvh z18"><button type="button" class="lvar" data-mv="-1" aria-label="Level before" ${L === 0 ? "disabled" : ""}>${AL}</button><div class="lvcur"><small>LEVEL</small><b>${L + 1}</b><span class="nm">${H(Lv.n)}</span><span class="zcm" aria-label="Cleared steps">${STEPS.map((x, i) => `<i class="${d10Clr(subOf(L, i)) ? "on" : ""}${i === sp ? " cur" : ""}">${x[0]}</i>`).join("")}</span><span class="st" aria-label="${(b & 1) + (b & 2 ? 1 : 0) + (b & 4 ? 1 : 0)} of 3 stars${b & 8 ? ", crown" : ""}">${starRow(b)}</span></div><button type="button" class="lvar" data-mv="1" aria-label="Next level" ${L === 19 ? "disabled" : ""}>${AR}</button></div>`;
     h += `<div class="steps" role="radiogroup" aria-label="Step">${STEPS.map((s, i) => `<button type="button" role="radio" aria-checked="${i === sp}" data-step="${i}" class="${d10Clr(subOf(L, i)) ? "clr" : ""}"><b>${s[0]}</b><small>${s[1]}</small></button>`).join("")}</div>`;
-    const strip = `<div class="lstrip" role="radiogroup" aria-label="Level 1 to 20">${LEVELS.slice(0, 20).map((x, i) => { const sb = stars(i); return `<button type="button" role="radio" aria-checked="${i === L}" data-lv="${i}" class="${i === 19 ? "boss" : ""}${sb & 1 ? " clr" : ""}" aria-label="Level ${i + 1}: ${H(x.n)}${sb & 1 ? ", cleared" : ""}"><b>${i + 1}</b><span>${[1, 2, 4].map(q => `<i class="${sb & q ? "on" : ""}"></i>`).join("")}${sb & 8 ? '<i class="cw"></i>' : ""}</span></button>`; }).join("")}</div>`;
-    h = strip + h;   /* ONE LOOK (director 8 Dec): the 1-20 strip goes ABOVE the level pill */
-    const goal = {speed: "GOAL: 5 GREAT LINES IN A ROW = LEVEL UP", copy: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", right: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", count: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES"}[g] || "";
-    { const bb = best(g === "speed" && marOn() ? "marathon" : g, v); h += `<p class="goal">${goal}${bb && String(bb) !== "0" ? ` <span>· BEST ${bb}</span>` : ""}</p>`; } return h; }
-
+    if (g !== "speed"){ const goal = {copy: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", right: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES", count: "GOAL: 5 RIGHT = LEVEL UP · 3 LIVES"}[g] || ""; const v = subOf(L, sp), bb = best(g, v); h += `<p class="goal">${goal}${bb && String(bb) !== "0" ? ` <span>· BEST ${bb}</span>` : ""}</p>`; }
+    return `<div class="zpk">${h}</div>`; }
   function body(k){ const o = el(), bd = $$("lv62bd"), g = k === "hear" ? hearMode() : k;
     const st = ST[k] || (ST[k] = Object.assign(pick(g === "speed" && marOn() ? "marathon" : g), {df: (() => { try { return diff(); } catch(_){ return "normal"; } })()}));
     let h = `<div class="in"><div class="hd"><span class="gi" style="color:${COL[k]}">${gIcon(k)}</span><div><p>${H(DESC[k])}</p></div></div>`;
     if (["speed", "hear", "count"].includes(k)){ /* z15 (Tyler 11 Dec): MODE first, then mic, then the level (was hidden under MORE) */
       h += `<span class="lab">MODE</span><div class="df" role="radiogroup" aria-label="Mode">${DFK.map(d => `<button type="button" role="radio" data-df="${d}" aria-checked="${st.df === d}">${DFN[d]}<small>x${DIFF[d] ? DIFF[d].x : 1}</small></button>`).join("")}</div>`;
-      if (st.df !== "normal") h += `<p class="dfd${st.df === "expert" ? " w" : ""}">${H(DIFF[st.df] ? DIFF[st.df].d : "")}</p>`;
+      h += `<p class="dfd z18${st.df === "expert" ? " w" : ""}">${{normal: "Hear it first if you want (−10).", hard: "No hearing it first, no help.", rests: "No help, and extra rests.", expert: "Memory: the music hides after the count-in."}[st.df] || ""}</p>`;   /* z18 #8: one line */
       if (k === "speed"){ let mic = false; try { mic = !!P.mic; } catch(_){}
-        h += `<button type="button" class="sw zmic" role="switch" id="lv62mic" aria-checked="${mic}"><span><b>MIC MODE <em>BETA</em></b><i>${mic ? (P.micHp === false ? "ON: you play your instrument. Phone speaker: count-in only." : "ON: you play your instrument. One earbud in.") : "OFF: you tap the screen. Turn ON to play your instrument."}</i></span><span class="k" aria-hidden="true"></span></button>`;
-        let c8 = false; try { c8 = !!P.click8; } catch(_){}
-        h += `<button type="button" class="sw z8" role="switch" id="lv62c8" aria-checked="${c8}"><span><b>EIGHTH-NOTE CLICK</b><i>${c8 ? "ON: at tempo 90 or slower the click plays every eighth note." : "OFF: the click plays the beats."}</i></span><span class="k" aria-hidden="true"></span></button>`; } }
+        h += `<button type="button" class="sw zmic" role="switch" id="lv62mic" aria-checked="${mic}"><span><b>MIC MODE <em>BETA</em></b><i>${mic ? (P.micHp === false ? "ON: you play. Phone speaker." : "ON: you play. One earbud in.") : "OFF: you tap. ON: you play your instrument."}</i></span><span class="k" aria-hidden="true"></span></button>`;
+      } }
     if (k === "hear") h += `<div class="modes" role="radiogroup" aria-label="Way to play"><button type="button" role="radio" data-hm="copy" aria-checked="${g === "copy"}"><b>WHICH LINE?</b><i>Hear it once. Pick A, B or C.</i></button><button type="button" role="radio" data-hm="right" aria-checked="${g === "right"}"><b>WHO PLAYED IT RIGHT?</b><i>Two players, one line. Spot the mistake.</i></button></div>`;
-    if (k === "speed" || k === "count"){ let f = ""; try { f = lvFig(subOf(st.lv, st.step)); } catch(_){} h += `<div class="pv"><small>${k === "count" ? "WHICH COUNT IS THE LIT NOTE?" : "WHAT YOU PLAY"}</small>${f}</div>`; }
+    if (k === "speed" || k === "count"){ let f = ""; try { f = lvFig(subOf(st.lv, st.step)); } catch(_){} h += `<div class="pv"><small>${k === "count" ? "WHICH COUNT IS THE LIT NOTE?" : `WHAT YOU PLAY<span>5 GREAT LINES = LEVEL UP${(() => { const bb = best(g === "speed" && marOn() ? "marathon" : g, subOf(st.lv, st.step)); return bb && String(bb) !== "0" ? " · BEST " + bb : ""; })()}</span>`}</small>${f}</div>`; }
     if (k === "hear"){ h += g === "copy" ? `<div class="pv"><small>HOW A ROUND WORKS</small><div class="flow"><div class="s"><b>1</b><span>Hear one line, once. No music on screen yet.</span></div><div class="s"><b>2</b><span>Three lines appear. Which one did you hear?</span></div></div></div>`
       : `<div class="pv"><small>PLAYER 1 OR PLAYER 2?</small><div class="flow"><div class="s"><b>1</b><span>Two players play the same line.</span></div><div class="s"><b>2</b><span>One of them messes up one note. Tap who got it right.</span></div></div></div>`; }
     if (["speed", "hear", "count"].includes(k)){
@@ -6506,6 +6556,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
       h += `<div class="mp" id="lv62mp" ${moreOpen ? "" : "hidden"}>`;
       if (k === "speed"){ let mic = false; try { mic = !!P.mic; } catch(_){}
         h += `<button type="button" class="sw" role="switch" id="lv62mar" aria-checked="${marOn()}"><span><b>LEVEL MARATHON</b><i>Speed Run that climbs: clear a line, the next level comes in.</i></span><span class="k" aria-hidden="true"></span></button>`;
+        { let c8 = true; try { c8 = P.c8auto !== false; } catch(_){} h += `<button type="button" class="sw z8" role="switch" id="lv62c8" aria-checked="${c8}"><span><b>SLOW TEMPOS: EIGHTH CLICK</b><i>At 80 or slower the click (and count-in) plays eighth notes.</i></span><span class="k" aria-hidden="true"></span></button>`; }
       }
       h += `<p class="dfd">Stars: clear = 1, No help = 2, Memory = 3.${window.__OL2CRT ? " " + __OL2CRT() : ""}</p>`;
       h += `<button type="button" class="row" data-lb="1">${I("trophy")}<span class="t"><b>LEADERBOARDS</b><span class="d">Your class board and the world board.</span></span>${I("chev")}</button></div>`; }
@@ -6522,13 +6573,17 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     const vid = bd.querySelector("video"); if (vid){ vid.addEventListener("error", () => { const pv = vid.parentNode; if (pv) pv.remove(); }); try { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch(_){} }
     const s2 = bd.querySelector(".lstrip"); if (s2){ const on = s2.querySelector('[aria-checked="true"]'); if (on) s2.scrollLeft = Math.max(0, on.offsetLeft - s2.clientWidth / 2 + 22); }
   }
-  function redraw(k){ const bd = $$("lv62bd"), top = bd ? bd.scrollTop : 0, s = bd && bd.querySelector(".lstrip"), sl = s ? s.scrollLeft : null; body(k); if (bd) bd.scrollTop = top; const s2 = bd && bd.querySelector(".lstrip"); if (s2 && sl != null){ s2.scrollLeft = sl; const on = s2.querySelector('[aria-checked="true"]'); if (on && (on.offsetLeft < sl + 4 || on.offsetLeft + on.offsetWidth > sl + s2.clientWidth - 4)) s2.scrollLeft = Math.max(0, on.offsetLeft - s2.clientWidth / 2 + 22); } }
+  function redraw(k){ const bd = $$("lv62bd"), top = bd ? bd.scrollTop : 0, old = bd && bd.querySelector(".in");
+    if (old){ const keep = old, foc = document.activeElement && document.activeElement.closest && document.activeElement.closest("#lv62bd") ? [...bd.querySelectorAll("button")].indexOf(document.activeElement) : -1; body(k); const nu = bd.querySelector(".in");   /* z18 #14: swap only what changed (no flash, no jump) */
+      const a = [...keep.children], b = [...nu.children]; if (a.length === b.length && a.every((x, i) => x.tagName === b[i].tagName)){ a.forEach((x, i) => { if (x.outerHTML !== b[i].outerHTML) x.replaceWith(b[i]); }); nu.replaceWith(keep); wire(k, k === "hear" ? hearMode() : k, ST[k]); }
+      bd.scrollTop = top; if (foc >= 0){ const bt = bd.querySelectorAll("button")[foc]; if (bt) try { bt.focus({preventScroll: true}); } catch(_){} } return; }
+    const s = bd && bd.querySelector(".lstrip"), sl = s ? s.scrollLeft : null; body(k); if (bd) bd.scrollTop = top; const s2 = bd && bd.querySelector(".lstrip"); if (s2 && sl != null){ s2.scrollLeft = sl; const on = s2.querySelector('[aria-checked="true"]'); if (on && (on.offsetLeft < sl + 4 || on.offsetLeft + on.offsetWidth > sl + s2.clientWidth - 4)) s2.scrollLeft = Math.max(0, on.offsetLeft - s2.clientWidth / 2 + 22); } }
   function wire(k, g, st){ const bd = $$("lv62bd");
     bd.querySelectorAll("[data-hm]").forEach(b => b.onclick = () => { ls("bcHear60", b.dataset.hm); delete ST.hear; redraw(k); });
-    bd.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { let i = st.lv * 4 + st.step + (+b.dataset.mv); i = Math.max(0, Math.min(79, i)); st.lv = i >> 2; st.step = i & 3; redraw(k); });
+    bd.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { st.lv = Math.max(0, Math.min(19, st.lv + (+b.dataset.mv))); redraw(k); });   /* z18 #11 */
     bd.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { st.step = +b.dataset.step; redraw(k); });
     bd.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { st.lv = +b.dataset.lv; redraw(k); });
-    bd.querySelectorAll("[data-df]").forEach(b => b.onclick = () => { st.df = b.dataset.df; redraw(k); if (st.df === "expert") try { flashWarn("MEMORY MODE", "Read the line before you start: the music disappears after the count-in."); } catch(_){} });
+    bd.querySelectorAll("[data-df]").forEach(b => b.onclick = () => { st.df = b.dataset.df; redraw(k); });
     bd.querySelectorAll("[data-kg]").forEach(b => b.onclick = () => { st.kg = b.dataset.kg; try { localStorage.setItem("kt2.grp", JSON.stringify(st.kg)); } catch(_){} redraw(k); });
     bd.querySelectorAll("[data-kl]").forEach(b => b.onclick = () => { st.kl = +b.dataset.kl; redraw(k); });
     bd.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => { hide(); const w = $$("toWorld"); if (w) w.click(); });
@@ -6536,7 +6591,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
     const mr = $$("lv62mar"); if (mr) mr.onclick = () => { ls("bcMar54", marOn() ? "0" : "1"); redraw(k); };
     const mc = $$("lv62mic"); if (mc) mc.onclick = () => { let on = false; try { on = !!P.mic; } catch(_){}
       if (on){ try { P.mic = false; micStop(); } catch(_){} try { psave(); } catch(_){} redraw(k); } else { hide(); try { micIntro(); } catch(_){} } };
-    const c8 = $$("lv62c8"); if (c8) c8.onclick = () => { try { P.click8 = !P.click8; psave(); } catch(_){} redraw(k); };   /* z17 #11 */
+    const c8 = $$("lv62c8"); if (c8) c8.onclick = () => { try { P.c8auto = P.c8auto === false; psave(); } catch(_){} redraw(k); };   /* z18 #7 */
     const go = $$("lv62go"); if (go) go.onclick = () => start(k, g, st);
   }
   function start(k, g, st){   /* no tapOk() here: redrawing the level strip scrolls it, which would block a quick START */
@@ -7638,7 +7693,7 @@ html.bcHomeLock,html.bcHomeLock body{overflow:hidden!important;overscroll-behavi
 #l0 .l0sq i{width:14px;height:14px;display:block}
 #l0 .l0res{min-height:22px;font:11px PS2,"Press Start 2P",monospace;letter-spacing:.08em;text-align:center;color:#FFC42E;margin:4px 0;line-height:1.5}
 #l0 .l0padw{position:relative;width:100%;max-width:400px;flex:1 1 auto;min-height:120px;max-height:260px;display:flex;margin-top:6px}
-#l0 .l0pad{position:relative;flex:1;border:0;border-radius:16px;background:#E86AA6;color:#10122A;font:16px PS2,"Press Start 2P",monospace;letter-spacing:.12em;box-shadow:0 6px 0 #9c3f6d;overflow:hidden;touch-action:none;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#l0 .l0pad{position:relative;flex:1;border:0;border-radius:16px;background:#E86AA6;color:#10122A;font:16px PS2,"Press Start 2P",monospace;letter-spacing:.12em;box-shadow:0 6px 0 #9c3f6d;overflow:hidden;touch-action:none}
 #l0 .l0pad .fill[style*="width:0"],#l0 .l0pad .fill[style*="width: 0"]{visibility:hidden}
 #l0 .l0pad.down{transform:translateY(5px);box-shadow:0 1px 0 #9c3f6d;background:#f08bbb}
 #l0 .l0pad .fill{position:absolute;left:0;bottom:0;height:100%;width:0;background:rgba(255,196,46,.65)}
@@ -8246,10 +8301,10 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
         else prev = key; }));
       const pkOf = i => { const q = (G.zPk || []).find(q => Math.abs(q[0] - G.taps[i]) < 1e-6); return q ? q[1] : null; };
       const ref = G.mic ? (() => { const a = [...used].map(pkOf).filter(x => x != null).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; })() : null;
-      const loud = i => { if (!G.mic) return true; const up = (G.ups || [])[i], d = up == null ? 1 : up - G.taps[i]; if (d < .09) return false; const p = pkOf(i); if (p == null || ref == null) return true; return p >= ref - 9; };
+      const loud = (i, len) => { if (!G.mic) return true; const up = (G.ups || [])[i], d = up == null ? 1 : up - G.taps[i]; if (d < Math.min(.09, .4 * (len || 1))) return false; const p = pkOf(i); if (p == null || ref == null) return true; return p >= ref - 9; };
       const bad = new Set();
-      rests.forEach(R => { const a = G.t0 + R.pos * qs + Math.max(.12, .25 * Math.min(1, R.end - R.pos) * qs * TS[cfg.ts].beat), z = G.t0 + R.end * qs - Math.max(.15 * MX, .12);
-        if (z - a < .08) return; if (G.taps.some((x, i) => !used.has(i) && x > a && x < z && loud(i))) R.keys.forEach(k => bad.add(k)); });
+      rests.forEach(R => { const len = (R.end - R.pos) * qs, m = Math.min(Math.max(.05, .22 * len), .15 * MX), a = G.t0 + R.pos * qs + Math.min(.06, .25 * len), z = G.t0 + R.end * qs - m;   /* z18 #1: short lead-in margin (an unmatched note right after the rest starts is not the note before), tail margin scales with the rest */
+        if (z - a < .04) return; if (G.taps.some((x, i) => !used.has(i) && x > a && x < z && loud(i, len))) R.keys.forEach(k => bad.add(k)); });
       /* held into the rest (#9): the rest after it is wrong too */
       (res || []).filter(r => r.over).forEach(r => { const R = rests.find(q => q.after === r.key || (r.ties || []).includes(q.after)); if (R) R.keys.forEach(k => bad.add(k)); });
       const soundIn = rests.filter(R => R.keys.some(k => bad.has(k)) && !(res || []).some(r => r.over && (R.after === r.key || (r.ties || []).includes(R.after)))).length;
@@ -8334,7 +8389,7 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
 
   /* #4 + #11 + wording: starting a line */
   if (typeof srGo === "function"){ const _sg = srGo; srGo = function(){ clearTimeout(G.zAutoT);
-    const c8 = (() => { try { return !!P.click8 && cfg.ts !== "6/8" && G.bpm <= 90; } catch(_){ return false; } })(), sub0 = cfg.subdiv, click0 = cfg.click;
+    const c8 = (() => { try { return false;   /* z18: replaced by the automatic slow-tempo eighth click */ } catch(_){ return false; } })(), sub0 = cfg.subdiv, click0 = cfg.click;
     if (c8 && SPEEDLIKE.has(game)) cfg.subdiv = "8";
     const r = _sg.apply(this, arguments);
     try { if (G.armed){ G.zManual = false; if (c8) G.zSub = sub0; else cfg.subdiv = sub0; if (G.mic) G.zClick = click0;
@@ -8381,6 +8436,225 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
         return false; } } catch(_){}
     return _lu.apply(this, arguments); }; }
 })();
+</script>
+<script id="zmcjs">
+/* ===== z18 shared MIC CHECK (Practice + Boss Raid). Tyler's z17 trumpet test 11 Dec:
+   steps first, then a START button; sound-led (no flashing); counts 1 2 3 4 shown, LISTEN then PLAY;
+   phone speaker = 4 count-in clicks only; headphones = clicks the whole time; a new check always starts from NO delay setting;
+   BACK stops every click at once. Also: "sound changed" watcher (headphones in/out). Device only, nothing recorded. No emoji (rule 74). ===== */
+(function(){
+  const $z = id => document.getElementById(id);
+  const css = `#zmc{position:fixed;inset:0;z-index:9500;background:#0D1422;color:#FFF6E4;display:flex;justify-content:center;overflow:hidden;font-family:Fred,Fredoka,Arial,sans-serif}
+#zmc[hidden]{display:none}
+#zmc .zb{width:100%;max-width:520px;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,14px);padding:max(12px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));box-sizing:border-box;min-height:0}
+#zmc h2{margin:0;font:400 clamp(26px,8vw,38px)/1 "Lilita One",Lilita,sans-serif;letter-spacing:.04em;color:#FFC42E}
+#zmc h2 em{font:400 8px/1 PS2,"Press Start 2P",monospace;font-style:normal;border:1.5px solid currentColor;border-radius:4px;padding:3px 4px;margin-left:8px;vertical-align:middle}
+#zmc .zi{margin:0;font-size:clamp(15px,4.2vw,17px);line-height:1.35;color:#C9D2E3}
+#zmc ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.2vh,10px)}
+#zmc ol li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center}
+#zmc ol li>b{width:34px;height:34px;border-radius:9px;background:#5FC6D6;color:#0D1422;display:grid;place-items:center;font:400 13px PS2,"Press Start 2P",monospace}
+#zmc ol li span{font-size:clamp(15px,4.2vw,17px);line-height:1.3}
+#zmc ol li em{display:block;font:400 clamp(10px,2.9vw,12px)/1.4 PS2,"Press Start 2P",monospace;font-style:normal;letter-spacing:.06em;color:#FFC42E}
+#zmc .zq{margin:0;font:400 clamp(10px,2.9vw,12px)/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.06em;color:#5FC6D6}
+#zmc .zh{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#zmc .zh button{font:inherit;color:inherit;text-align:left;border:2px solid #2D3B57;border-radius:12px;background:#121B2E;padding:10px;display:grid;gap:4px;cursor:pointer;min-height:64px}
+#zmc .zh button b{font:400 clamp(9px,2.6vw,11px)/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.04em}
+#zmc .zh button small{font-size:clamp(13px,3.6vw,15px);line-height:1.25;color:#A4B0C6}
+#zmc .zh button[aria-checked="true"]{border-color:#FFC42E;background:rgba(255,196,46,.14)}
+#zmc .zh button[aria-checked="true"] b{color:#FFC42E}
+#zmc .zp{margin:0;font-size:13px;color:#8D99B0}
+#zmc .zr{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;min-height:0}
+#zmc .zr[hidden],#zmc .zpre[hidden]{display:none}
+#zmc .zpre{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,14px);flex:1;min-height:0}
+#zmc .zl{margin:0;font:400 clamp(26px,9vw,44px)/1 PS2,"Press Start 2P",monospace;letter-spacing:.06em;color:#5FC6D6}
+#zmc .zl.p{color:#FFC42E}
+#zmc .zn{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:360px;margin:0 auto;width:100%}
+#zmc .zn i{font:400 clamp(22px,8vw,34px)/1 PS2,"Press Start 2P",monospace;font-style:normal;border:3px solid #2D3B57;border-radius:12px;padding:16px 0;color:#56627A}
+#zmc .zn i.now{border-color:currentColor;color:#0D1422;background:#5FC6D6}
+#zmc .zn.p i.now{background:#FFC42E}
+#zmc .zn i.past{color:#A4B0C6}
+#zmc .zs{margin:0;font-size:clamp(16px,4.6vw,19px);line-height:1.35;color:#E8E2D4}
+#zmc .zo{margin:0;font-size:16px;line-height:1.4;min-height:0}
+#zmc .zo b{color:#7BD88F}
+#zmc .zbt{display:grid;gap:8px;margin-top:auto}
+#zmc .zbt button{font:400 clamp(12px,3.4vw,14px)/1 PS2,"Press Start 2P",monospace;letter-spacing:.08em;border-radius:12px;min-height:54px;cursor:pointer}
+#zmc .zgo{background:#FFC42E;color:#0D1422;border:3px solid #000;box-shadow:0 3px 0 #8A6A12}
+#zmc .zgo:active{transform:translateY(2px);box-shadow:0 1px 0 #8A6A12}
+#zmc .zsk{background:#1B2740;color:#5FC6D6;border:2px solid #5FC6D6}
+#zmc .zbk{background:transparent;color:#FFF6E4;border:2px solid #2D3B57}
+#zmc .zbt button[hidden]{display:none}
+#zask{position:fixed;inset:0;z-index:9600;background:rgba(8,10,20,.78);display:grid;place-items:center;padding:16px;font-family:Fred,Fredoka,Arial,sans-serif}
+#zask[hidden]{display:none}
+#zask .zab{width:100%;max-width:420px;background:#121B2E;border:3px solid #FFC42E;border-radius:16px;padding:18px 16px;display:grid;gap:12px;color:#FFF6E4;box-shadow:0 8px 0 rgba(0,0,0,.4)}
+#zask b.t{font:400 clamp(13px,3.8vw,16px)/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.06em;color:#FFC42E}
+#zask p{margin:0;font-size:16px;line-height:1.35;color:#C9D2E3}
+#zask .zaa{display:grid;gap:8px}
+#zask .zaa button{font:400 clamp(11px,3.2vw,13px)/1.3 PS2,"Press Start 2P",monospace;letter-spacing:.06em;min-height:52px;border-radius:12px;border:2px solid #5FC6D6;background:#1B2740;color:#FFF6E4;cursor:pointer;padding:8px}
+#zask .zaa button:first-child{background:#FFC42E;color:#0D1422;border:3px solid #000}
+#zask .zaa button small{display:block;font:500 13px Fred,Fredoka,sans-serif;letter-spacing:0;margin-top:4px;opacity:.85}
+@media (max-height:620px){#zmc .zi{display:none}#zmc .zh button{min-height:54px;padding:8px}#zmc .zh button small{font-size:13px}#zmc .zbt button{min-height:48px}}`;
+  function addCss(){ if ($z("zmccss")) return; const st = document.createElement("style"); st.id = "zmccss"; st.textContent = css; document.head.appendChild(st); }
+
+  /* the yes/no card (also used for "How will you hear it?" and "Sound changed") */
+  function ask(title, text, btns){ addCss(); let o = $z("zask"); if (!o){ o = document.createElement("div"); o.id = "zask"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); document.body.appendChild(o); }
+    o.innerHTML = `<div class="zab"><b class="t">${title}</b>${text ? `<p>${text}</p>` : ""}<div class="zaa">${btns.map((b, i) => `<button type="button" data-i="${i}">${b[0]}${b[2] ? `<small>${b[2]}</small>` : ""}</button>`).join("")}</div></div>`;
+    o.hidden = false; o.querySelectorAll("[data-i]").forEach(x => x.onclick = () => { o.hidden = true; const f = btns[+x.dataset.i][1]; if (f) f(); });
+    setTimeout(() => { try { o.querySelector("button").focus({preventScroll: true}); } catch(_){} }, 50); }
+
+  let tok = 0, clicks = [];
+  function click(t, strong){ const c = ac(), o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = strong ? 2093 : 1319;   /* beat 1 higher + louder */
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(strong ? .7 : .32, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + .06); o.connect(g).connect(AU.master || c.destination); o.start(t); o.stop(t + .07); clicks.push(o); }
+  function hush(){ clicks.forEach(o => { try { o.stop(); } catch(_){} }); clicks = []; try { MIC.rec = false; } catch(_){} }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const outLat = c => { try { return c.outputLatency || c.baseLatency || 0; } catch(_){ return 0; } };
+
+  /* o: {title, intro, hp (true = one earbud, false = speaker), lastCal, doneLabel, onDone(cal, hp), onBack(), save(cal, hp)} */
+  function open(o){ addCss(); hush(); tok++; let el = $z("zmc"); if (!el){ el = document.createElement("div"); el.id = "zmc"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); document.body.appendChild(el); }
+    let hp = o.hp === false ? false : o.hp === true ? true : null;
+    el.innerHTML = `<div class="zb"><h2>${o.title || "MIC CHECK"}${o.intro ? "<em>BETA</em>" : ""}</h2>
+      <div class="zpre">${o.intro ? `<p class="zi">${o.introText || "Speed Run listens to you <b>play the line on your instrument</b>."} Nothing is recorded or uploaded.</p>` : ""}
+      <ol><li><b>1</b><span><em>INSTRUMENT READY</em>Phone on your stand. Pick one easy note.</span></li><li><b>2</b><span><em>WAIT FOR THE COUNT-IN</em>4 clicks. Just listen.</span></li><li><b>3</b><span><em>PLAY 4 NOTES</em>Short notes, one on each beat. Tongue each one.</span></li></ol>
+      <p class="zq">HOW WILL YOU HEAR THE CLICK?</p>
+      <div class="zh" role="radiogroup" aria-label="How you hear the click"><button type="button" role="radio" data-h="1"><b>ONE EARBUD IN</b><small>Click the whole time. Best.</small></button><button type="button" role="radio" data-h="0"><b>PHONE SPEAKER</b><small>Count-in only. Then you keep the beat.</small></button></div>
+      ${o.intro ? "" : `<p class="zp">A new check starts from zero: the old delay setting is cleared.</p>`}</div>
+      <div class="zr" hidden><p class="zl" id="zmcL">QUIET</p><div class="zn" id="zmcN">${[1, 2, 3, 4].map(n => `<i>${n}</i>`).join("")}</div><p class="zs" id="zmcS"></p></div>
+      <p class="zo" id="zmcO" aria-live="polite"></p>
+      <div class="zbt"><button type="button" class="zgo" id="zmcGo">START THE MIC CHECK</button><button type="button" class="zsk" id="zmcSk" hidden>USE MY LAST CHECK</button><button type="button" class="zbk" id="zmcBk">BACK</button></div></div>`;
+    el.hidden = false;
+    const go = $z("zmcGo"), sk = $z("zmcSk"), bk = $z("zmcBk");
+    const pick = v => { hp = v; el.querySelectorAll("[data-h]").forEach(b => b.setAttribute("aria-checked", String((b.dataset.h === "1") === v))); go.disabled = false; go.style.opacity = ""; $z("zmcO").textContent = "";
+      sk.hidden = !(o.intro && o.lastCal && o.lastCal.hp === v); };
+    el.querySelectorAll("[data-h]").forEach(b => b.onclick = () => pick(b.dataset.h === "1"));
+    if (hp !== null) pick(hp); else { go.style.opacity = ".55"; }
+    sk.onclick = () => { el.hidden = true; if (o.onDone) o.onDone(o.lastCal, hp); };
+    bk.onclick = () => { tok++; hush(); el.hidden = true; if (o.onBack) o.onBack(); };
+    go.onclick = () => { if (hp === null){ $z("zmcO").textContent = "Pick one: earbud or phone speaker."; return; } run(o, hp); };
+    setTimeout(() => { try { go.focus({preventScroll: true}); } catch(_){} }, 60); }
+
+  async function run(o, hp){ const my = ++tok, el = $z("zmc"), pre = el.querySelector(".zpre"), rr = el.querySelector(".zr"), go = $z("zmcGo"), sk = $z("zmcSk"), out = $z("zmcO"), L = $z("zmcL"), N = $z("zmcN"), S = $z("zmcS");
+    hush(); try { stopAll(); } catch(_){}
+    /* a new check starts from NO delay setting (Tyler 3:48pm) */
+    try { MIC.cal = null; } catch(_){} if (o.save) o.save(null, hp);
+    go.hidden = true; sk.hidden = true; out.textContent = ""; pre.hidden = true; rr.hidden = false; N.className = "zn"; N.querySelectorAll("i").forEach(i => i.className = "");
+    L.textContent = "QUIET"; L.className = "zl"; S.textContent = "Stay quiet for a second.";
+    try { await micStart(); } catch(e){ if (my !== tok) return; rr.hidden = true; pre.hidden = false; out.textContent = "No microphone: permission was blocked. Allow the mic for this site in the browser settings, then try again."; go.hidden = false; go.textContent = "TRY AGAIN"; return; }
+    if (my !== tok) return; const c = ac();
+    MIC.env = []; MIC.rec = true; await wait(1000); if (my !== tok) return;
+    const q = MIC.env.map(x => x[1]).sort((a, b) => a - b), floor = q.length ? q[Math.floor(q.length * .9)] : -70;
+    MIC.env = []; const beat = 60 / 80, t1 = c.currentTime + .6, ol = outLat(c);
+    for (let i = 0; i < 8; i++){ const t = t1 + i * beat; if (hp || i < 4) click(t, i % 4 === 0);
+      setTimeout(() => { if (my !== tok) return; const k = i % 4; if (k === 0){ L.textContent = i < 4 ? "LISTEN" : "PLAY"; L.className = i < 4 ? "zl" : "zl p"; N.className = i < 4 ? "zn" : "zn p"; S.textContent = i < 4 ? "Count-in. Get ready." : (hp ? "One note on each click." : "One note on each beat. Keep counting."); N.querySelectorAll("i").forEach(x => x.className = ""); }
+        N.querySelectorAll("i").forEach((x, j) => x.className = j < k ? "past" : j === k ? "now" : ""); }, Math.max(0, (t - c.currentTime + ol) * 1000)); }
+    L.textContent = "LISTEN"; S.textContent = "Count-in. Get ready.";
+    await wait((8 * beat + 1.1) * 1000 + ol * 1000); if (my !== tok) return; MIC.rec = false;
+    const ons = micDetect(MIC.env, floor).map(x => x.t), bt = [4, 5, 6, 7].map(i => t1 + i * beat);
+    const lats = bt.map(t => { const m = ons.filter(x => x > t - .12 && x < t + .45).sort((a, b) => a - b)[0]; return m === undefined ? null : m - t; }).filter(x => x !== null).sort((a, b) => a - b);
+    rr.hidden = true;
+    if (lats.length < 3){ pre.hidden = false; out.textContent = `Heard ${lats.length} of 4 notes. Play a little louder, tongue each note, and try again.`; go.hidden = false; go.textContent = "TRY AGAIN"; return; }
+    const cal = {lat: lats[Math.floor(lats.length / 2)], floor, hp, at: Date.now()};
+    try { MIC.cal = cal; } catch(_){} if (o.save) o.save(cal, hp); try { jingle("point"); } catch(_){}
+    out.innerHTML = `<b>MIC READY.</b> ${hp ? "One earbud" : "Phone speaker"} · room ${Math.round(floor)} dB · delay ${Math.round(cal.lat * 1000)} ms (fixed for you).`;
+    go.hidden = false; go.textContent = o.doneLabel || "DONE"; go.onclick = () => { el.hidden = true; if (o.onDone) o.onDone(cal, hp); };
+    $z("zmcBk").hidden = true; }
+
+  /* headphones in or out, Bluetooth on or off: the delay changes. Fires cb() (not during a line; it waits) */
+  function watch(cb, busy){ let last = null, t = 0, pend = false;
+    const fire = () => { const now = Date.now(); if (now - t < 4000) return; if (busy && busy()){ pend = true; return; } t = now; pend = false; cb(); };
+    try { if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener("devicechange", () => setTimeout(fire, 400)); } catch(_){}
+    setInterval(() => { try { if (document.hidden) return; if (pend && !(busy && busy())){ fire(); return; } const c = AU && AU.ctx; if (!c || c.state !== "running") return; const ol = c.outputLatency || 0;
+      if (last !== null && Math.abs(ol - last) > .03){ last = ol; fire(); return; } last = ol; } catch(_){} }, 2500); }
+
+  window.ZMC = {open, ask, watch, hush, cancel: () => { tok++; hush(); const el = $z("zmc"); if (el) el.hidden = true; }};
+})();
+
+</script>
+<script id="z18js">
+/* z18 (Tyler's z17 trumpet test, Fri 11 Dec 3:10-3:48pm ET; claude/TYLER_NOTES_11DEC_Z17_TEST.md). Runs after z17. */
+(function(){
+  const $z = id => document.getElementById(id);
+  const PG = () => !$z("scrGame").hidden && typeof game !== "undefined" && SPEEDLIKE.has(game);
+  const speedG = () => PG() && G && G.kind && game === "speed";
+
+  /* ---------- P0 SPEAKER MODE + #3 the new mic check ---------- */
+  const saveCal = (cal, hp) => { try { P.micCal = cal; P.micHp = hp; MIC.cal = cal; psave(); } catch(_){} };
+  /* turning mic mode ON (setup switch): always asks earbud or speaker (last choice pre-selected), then the check */
+  micIntro = function(){ if (!MIC.ok){ flashWarn("MIC MODE ISN'T AVAILABLE HERE", "This browser can't use the microphone for games. Try Chrome or Safari on a phone.", 5000); return; }
+    try { stopAll(); } catch(_){} window.zMicFrom = null;
+    ZMC.open({title: "MIC MODE", intro: true, hp: P.micHp === false ? false : P.micHp === true ? true : (P.hearOut === "speaker" ? false : P.hearOut ? true : null), lastCal: P.micCal, doneLabel: "BACK TO SPEED RUN", save: saveCal,
+      onDone: (cal, hp) => { P.mic = true; saveCal(cal, hp); try { menu(); } catch(_){} try { __LV62.open("speed", true); } catch(_){} },
+      onBack: () => { try { menu(); } catch(_){} try { __LV62.open("speed", true); } catch(_){} }}); };
+  /* the mic check from a game (or when there is no check yet): comes back to the SAME game (level, score, lives) */
+  micCalibrate = async function(){ const fromG = speedG() ? G : null; try { stopAll(); } catch(_){} try { MIC.rec = false; } catch(_){}
+    if (fromG){ G.armed = false; if (G.zSub !== undefined){ cfg.subdiv = G.zSub; G.zSub = undefined; } cfg.ciSub = undefined; if (G.zClick !== undefined){ cfg.click = G.zClick; G.zClick = undefined; } }
+    const back = ok => { if (fromG && G === fromG){ show("scrGame"); G.armed = false; G.zManual = true; srDraw(); say(ok ? "MIC READY" : "SPEED RUN", ok ? `${P.micHp === false ? "Phone speaker" : "One earbud"}. Same level (${SUBS[cfg.lv].id}), same score. Tap PLAY.` : (MIC.cal ? "Tap PLAY when you're ready." : "Do the mic check first.")); } else { try { menu(); } catch(_){} } };
+    ZMC.open({title: "MIC CHECK", hp: P.micHp === false ? false : true, doneLabel: fromG ? `BACK TO LEVEL ${SUBS[cfg.lv].id}` : "PLAY SPEED RUN", save: saveCal,
+      onDone: () => { if (fromG) back(true); else startGame("speed"); }, onBack: () => back(false)}); };
+
+  /* speaker mode: NO click after the count-in, whatever else changed cfg.click (counted by the cloud test) */
+  /* (perform() checks G.zSpk; srGo sets it) */
+  if (typeof srGo === "function"){ const _g = srGo; srGo = function(){
+    try { G.zSpk = !!(G.mic && P.micHp === false); } catch(_){}
+    /* #7 eighth-note click: automatic at slow tempos (80 or slower, not 6/8), count-in too; switch in MORE to turn it off */
+    const c8 = (() => { try { return SPEEDLIKE.has(game) && P.c8auto !== false && cfg.ts !== "6/8" && G.bpm <= 80; } catch(_){ return false; } })();
+    if (c8){ cfg.ciSub = "8"; }
+    const r = _g.apply(this, arguments);
+    try { if (c8 && G.armed && G.zSub === undefined){ G.zSub = cfg.subdiv; cfg.subdiv = "8"; } if (!G.armed) cfg.ciSub = undefined; if (G.armed) $z("scrGame").classList.add("zarm"); } catch(_){}
+    return r; }; }
+  const unArm = () => { try { $z("scrGame").classList.remove("zarm"); cfg.ciSub = undefined; } catch(_){} };
+  if (typeof srJudge === "function"){ const _j = srJudge; srJudge = function(){ unArm(); return _j.apply(this, arguments); }; }
+  if (typeof zStopLine === "function"){ const _s = zStopLine; zStopLine = window.zStopLine = function(){ unArm(); return _s.apply(this, arguments); }; }
+
+  /* game screen: earbud/speaker shown; MIC CHECK + pad gone while a line plays; PLAY button with a filling bar for the auto start (#4 #5) */
+  if (typeof srDraw === "function"){ const _d = srDraw; srDraw = function(){ unArm(); const r = _d.apply(this, arguments);
+    try { document.body.classList.toggle("zmic", !!G.mic); const tr = $z("tapSndRow"); if (tr && G.mic) tr.hidden = true;
+      if (G.mic){ const mc = $z("micCal"); if (mc){ mc.innerHTML = `${P.micHp === false ? "PHONE SPEAKER" : "ONE EARBUD"}<small>MIC CHECK</small>`; mc.classList.add("zhpc"); mc.hidden = false; }
+        const p = $z("pad"); if (p){ const auto = p.classList.contains("zwait"); p.innerHTML = MIC.cal ? `<span class="zpl">PLAY</span>${auto ? '<i class="zfill"></i>' : ""}<small class="zps">${auto ? "STARTS BY ITSELF · TAP TO GO NOW" : "TAP, THEN PLAY AFTER THE COUNT-IN"}</small>` : `<span class="zpl">MIC CHECK FIRST</span>`; } } } catch(_){}
+    return r; }; }
+
+  /* ---------- #2 LEVEL UP waits for you: the marks stay on screen until you tap ---------- */
+  if (typeof lvUpCheck === "function"){ const _lu = lvUpCheck; lvUpCheck = window.lvUpCheck = function(){ let pend = false; const ls0 = lvSheet;
+    if (SPEEDLIKE.has(game)) lvSheet = function(m){ if (m === "up"){ pend = true; return; } return ls0.apply(this, arguments); };
+    let r; try { r = _lu.apply(this, arguments); } finally { lvSheet = ls0; }
+    if (pend){ try { cancelAuto(); clearTimeout(G.zAutoT); const ctl = $z("ctl"); if (ctl){ ctl.insertAdjacentHTML("afterbegin", `<button class="btn good" id="zLvUp">LEVEL UP! ▶</button>`); $z("zLvUp").onclick = () => lvSheet("up"); const nx = $z("nx"); if (nx){ nx.classList.remove("auto"); nx.classList.add("alt"); } }
+        const g0 = G; setTimeout(() => { if (G === g0 && $z("zLvUp")) say("LEVEL UP!", "Check your marks, then tap LEVEL UP."); }, 1600); jingle("win"); } catch(_){ lvSheet("up"); } }
+    return r; }; }
+
+  /* ---------- #8 MEMORY mode: say it on screen, no pop-over ---------- */
+  /* (srNew's flashWarn removed in the patch) */
+
+  /* ---------- #9 clean line: covers the whole screen, a short soft fanfare ---------- */
+  if (typeof srJudge === "function"){ const _j2 = srJudge; srJudge = function(){ const r = _j2.apply(this, arguments);
+    try { const o = $z("zCele"); if (o && !o.hidden && !G.zFan){ G.zFan = 1; const c = ac(), t = c.currentTime + .03, T0 = typeof concertTonic === "function" ? mf(concertTonic() + 12) : 523; const pf = /PERFECT/.test(o.textContent);
+        [[0, 1], [.09, 1.26], [.18, 1.5]].concat(pf ? [[.27, 2]] : []).forEach(([d, x], i, a) => tone(t + d, T0 * x, i === a.length - 1 ? .26 : .09, "square", .035)); setTimeout(() => { G.zFan = 0; }, 400); } } catch(_){}
+    return r; }; }
+
+  /* ---------- #15 out of lives: RETRY ---------- */
+  window.zRetry = function(extra){ const g = game, lv = cfg.lv; try { endGame(extra); } catch(_){} setTimeout(() => { try { setLevel(lv); startGame(g); } catch(_){} }, 30); };
+
+  /* ---------- #18 how will you hear it? once, before the first tutorial / game; headphones -> tap sync ---------- */
+  function hearAsk(then){ ZMC.ask("HOW WILL YOU HEAR IT?", "Headphones add a small delay. A 10-second tap sync fixes it.", [
+      ["PHONE SPEAKER", () => { P.hearOut = "speaker"; psave(); latCheck(then); }],
+      ["WIRED HEADPHONES", () => { P.hearOut = "wired"; psave(); if (P.synced) then(); else ZMC.ask("TAP SYNC FIRST?", "10 seconds: tap along with the clicks. Wired headphones are usually close already.", [["TAP SYNC (10 SEC)", () => syncScreen(then)], ["SKIP", then]]); }],
+      ["BLUETOOTH", () => { P.hearOut = "bt"; psave(); if (P.synced) then(); else { syncScreen(then); try { const b = $z("syncBack"); if (b) b.hidden = true; } catch(_){} } }, "Needs the 10-second tap sync first"]]); }
+  let latAsked = false;
+  function latCheck(then){ let ol = 0; try { const c = ac(); ol = c.outputLatency || 0; } catch(_){}
+    if (!latAsked && ol > .06 && !P.synced){ latAsked = true; ZMC.ask("YOUR SOUND HAS A DELAY", `About ${Math.round(ol * 1000)} ms (Bluetooth?). A 10-second tap sync fixes it.`, [["TAP SYNC (10 SEC)", () => syncScreen(then)], ["CARRY ON", then]]); return; }
+    then(); }
+  if (typeof lvsPlay === "function"){ const _lp = lvsPlay; lvsPlay = function(){ const self = this, a = arguments, go = () => _lp.apply(self, a);
+    try { const g = LVS.st && LVS.st.g; if (g && g !== "daily" && !P.hearOut){ hearAsk(go); return; } if (g && g !== "daily" && P.hearOut !== "speaker"){ latCheck(go); return; } } catch(_){}
+    return go(); }; }
+
+  /* ---------- P0: the sound output changed (headphones in/out, Bluetooth): mic check or carry on ---------- */
+  ZMC.watch(() => { try { if (!$z("zmc") || $z("zmc").hidden){ if (P.mic && MIC.cal){ ZMC.ask("SOUND CHANGED", "Headphones in or out? The delay is different now.", [["MIC CHECK", () => micCalibrate()], ["CARRY ON", null]]); }
+      else if (P.synced && !P.mic){ ZMC.ask("SOUND CHANGED", "Headphones in or out? Taps may feel early or late now.", [["TAP SYNC (10 SEC)", () => { const sg = PG(); syncScreen(sg ? () => { show("scrGame"); try { srDraw(); } catch(_){} } : null); }], ["CARRY ON", null]]); } } } catch(_){} },
+    () => { try { return !!(G && G.armed) || !$z("scrSync").hidden; } catch(_){ return false; } });
+
+  /* ---------- #20 full screen: computers only ---------- */
+  try { if (matchMedia("(pointer:fine)").matches && innerWidth >= 900 && document.fullscreenEnabled){ const b = document.createElement("button"); b.id = "zFs"; b.type = "button"; b.textContent = "FULL SCREEN";
+      b.onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch(_){} };
+      document.addEventListener("fullscreenchange", () => { b.textContent = document.fullscreenElement ? "EXIT FULL SCREEN" : "FULL SCREEN"; }); document.body.appendChild(b); } } catch(_){}
+})();
+
 </script>
 </body>
 <!-- practice d10 -->
