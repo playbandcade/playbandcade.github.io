@@ -8677,10 +8677,9 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
   window.zRetry = function(extra){ const g = game, lv = cfg.lv; try { endGame(extra); } catch(_){} setTimeout(() => { try { setLevel(lv); startGame(g); } catch(_){} }, 30); };
 
   /* ---------- #18 how will you hear it? once, before the first tutorial / game; headphones -> tap sync ---------- */
-  function hearAsk(then){ ZMC.ask("HOW WILL YOU HEAR IT?", "Headphones add a small delay. A 10-second tap sync fixes it.", [
+  function hearAsk(then){ ZMC.ask("HOW WILL YOU HEAR IT?", "Pick one. You can change it later in Options.", [
       ["PHONE SPEAKER", () => { P.hearOut = "speaker"; psave(); latCheck(then); }],
-      ["WIRED HEADPHONES", () => { P.hearOut = "wired"; psave(); if (P.synced) then(); else ZMC.ask("TAP SYNC FIRST?", "10 seconds: tap along with the clicks. Wired headphones are usually close already.", [["TAP SYNC (10 SEC)", () => syncScreen(then)], ["SKIP", then]]); }],
-      ["BLUETOOTH", () => { P.hearOut = "bt"; psave(); if (P.synced) then(); else { syncScreen(then); try { const b = $z("syncBack"); if (b) b.hidden = true; } catch(_){} } }, "Needs the 10-second tap sync first"]]); }
+      ["HEADPHONES", () => { P.hearOut = "wired"; psave(); latCheck(then); }, "Bluetooth? We'll offer a quick sync if needed"]]); }
   let latAsked = false;
   function latCheck(then){ let ol = 0; try { const c = ac(); ol = c.outputLatency || 0; } catch(_){}
     if (!latAsked && ol > .06 && !P.synced){ latAsked = true; ZMC.ask("YOUR SOUND HAS A DELAY", `About ${Math.round(ol * 1000)} ms (Bluetooth?). A 10-second tap sync fixes it.`, [["TAP SYNC (10 SEC)", () => syncScreen(then)], ["CARRY ON", then]]); return; }
@@ -8746,6 +8745,69 @@ body.zhm-up #lvSheet>.lvbox{margin-block:auto}
   setInterval(sync, 200); document.addEventListener("DOMContentLoaded", sync); sync();
 })();
 </script>
-</body>
+<style id="z22css">
+/* P6: HEAR IT FIRST hides while a line plays, every size (was phone only) */
+body.playing #hear{display:none!important}
+/* P6 sideways: count-in banner corners all rounded */
+#scrGame .banner{border-radius:14px}#scrGame .banner #count{border-radius:14px}
+/* P5/P7: bluetooth note sits beside TAP SOUND, same height, max 3 lines */
+#tapSndRow{flex-direction:row!important;justify-content:center;align-items:center;gap:10px}#tapSndRow #tapSndBtn{width:auto!important;flex:0 0 auto!important;padding-left:18px;padding-right:18px}
+#tapSndRow .tapbt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;align-self:center;margin:0;max-width:240px;font-size:12px;line-height:1.25;text-align:left}
+@media (orientation:landscape) and (max-height:500px){#tapSndRow .tapbt{display:none}}
+/* P12: player picker centred */
+#blPls{display:flex!important;flex-wrap:wrap;justify-content:center}#blPls>*{width:calc(50% - 6px);max-width:170px}
+.bl-card:has(#blPls){text-align:center}
+.bl-card:has(#blPls) .bl-pl{text-align:center}
+@media (orientation:landscape) and (max-height:500px){
+ .bl-card:has(#blPls){padding-top:10px;padding-bottom:10px}
+ .bl-card:has(#blPls) h1,.bl-card:has(#blPls) h2{margin:2px 0 6px}
+ #blPls .bl-pl{min-height:0;height:84px}
+ .bl-card:has(#blPls) h1{font-size:24px;margin:0 0 6px}
+ .bl-card:has(#blPls) .bl-how{font-size:13px;padding:6px 12px;margin:0 0 4px}
+ .bl-card:has(#blPls) .bl-dim.bl-small{font-size:12px;margin:2px 0}
+ #blPls{margin-top:6px}
+ .bl-top{margin-bottom:6px}
+}
+/* P13: boss lock sheet fits a sideways phone + PLAY TO UNLOCK */
+#bl1 .bx{max-height:calc(100dvh - 16px);overflow:auto}
+#bl1 .z22go{grid-column:1/-1}
+@media (orientation:landscape) and (max-height:500px){
+ #bl1 .bx{width:min(760px,96vw);max-width:none;padding:12px 16px}
+ #bl1 h2{margin:0 0 4px}#bl1 .bx>p{margin:0 0 8px;font-size:13px;line-height:1.3}
+ #bl1 ul{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
+ #bl1 li{margin:0!important;padding:6px 10px!important;min-height:0}
+ #bl1 .n{margin:0 0 8px}
+ #bl1 .bl1b{grid-template-columns:1fr 1fr 1fr}#bl1 .z22go{grid-column:auto}
+ #bl1 button,#bl1 .bl1pv{min-height:44px}#bl1 .z22go{font-size:10px}
+}
+/* P4/P18/P20 sideways: tutorial = staff left, tap pad right, everything on one screen */
+@media (orientation:landscape) and (max-height:500px){
+ #l0{justify-content:flex-start!important;padding-top:6px!important}
+ #l0 .l0tag{display:none}#l0 #l0title{margin:2px 0}#l0 .l0dots{margin:2px auto}
+ #l0play{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"say say" "card pad" "card btns" "sq res";gap:4px 16px;align-items:center;justify-items:center;width:min(820px,96vw)!important;margin:0 auto}
+ #l0say{grid-area:say;margin:0!important}#l0card{grid-area:card;width:100%!important;max-width:440px;margin:0!important}#l0sq{grid-area:sq}#l0res{grid-area:res}
+ #l0padw{grid-area:pad;width:100%!important;height:100%;min-height:140px;margin:0!important}#l0pad{width:100%!important;height:100%!important;min-height:140px}
+ #l0play .l0btns{grid-area:btns;width:100%!important;margin:0!important}#l0play .l0btns>*{width:100%;max-width:none}
+}
+</style><script id="z22js">(function(){
+  /* P5: no "ENDLESS · 2 LIVES" card before the game (Tyler card 12 Dec) */
+  try { introFlash = function(){}; } catch(_){}
+  /* P5/P7: shorter bluetooth note */
+  const tb = document.querySelector("#tapSndRow .tapbt"); if (tb) tb.textContent = "Bluetooth adds a delay. Use the speaker or wired headphones.";
+  /* P16: Daily opens straight into today's line (Tyler card 12 Dec) */
+  new MutationObserver(() => { if (document.body.classList.contains("playing")) return; const d = document.getElementById("d10d"); if (!d || d.dataset.z22) return; d.dataset.z22 = "1";
+    const b = document.getElementById("lv62go"); if (b && b.getClientRects().length) setTimeout(() => b.click(), 60); }).observe(document.body, {childList: true, subtree: true});
+  /* P13: PLAY TO UNLOCK = straight to the first boss-gate level not yet cleared on C */
+  const LV = [15, 16, 17, 18, 19];
+  const me = () => { try { return JSON.parse(localStorage.getItem("bandcade-practice-me") || "{}") || {}; } catch(_){ return {}; } };
+  const done = l => { const C = me().clearSR || {}; return [l * 3 + 2, 60 + l].some(k => C[k]); };
+  function addGo(s){ const row = s.querySelector(".bl1b"); if (!row || row.querySelector(".z22go")) return; const l = LV.find(x => !done(x)); if (l == null) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "z22go"; b.textContent = `PLAY TO UNLOCK: ${l + 1}C`;
+    b.addEventListener("click", e => { e.stopPropagation(); s.hidden = true; try { setLevel(l * 3 + 2); } catch(_){} try { window.__LV62.open("speed"); } catch(_){} });
+    row.appendChild(b); }
+  new MutationObserver(() => { if (document.body.classList.contains("playing")) return; const s = document.getElementById("bl1"); if (s && !s.hidden) addGo(s); }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"]});
+  /* P12: clearer empty tile */
+  new MutationObserver(() => { if (document.body.classList.contains("playing")) return; document.querySelectorAll(".bl-new .bl-small").forEach(x => { if (x.textContent !== "empty slot") x.textContent = "empty slot"; }); }).observe(document.body, {childList: true, subtree: true});
+})();</script></body>
 <!-- practice d10 -->
 </html>
