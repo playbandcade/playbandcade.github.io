@@ -8699,6 +8699,51 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
 })();
 
 </script>
+<style id="z20css">/* z20 (Tyler 11 Dec 7:06pm): HOME, top-left, cyan, on Level Up / Out of lives / Score */
+#zHome{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));z-index:1200;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 11px;border:2px solid #5BD0E6;border-radius:11px;color:#5BD0E6;background:#121B2E;font:400 10px/1 PS2,"Press Start 2P",monospace;letter-spacing:.1em;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+#zHome[hidden]{display:none!important}
+#zHome svg{width:16px;height:13px;fill:currentColor;flex:none}
+#zHome:active{transform:translateY(1px)}
+#zHome:focus-visible{outline:3px solid #FFF6E4;outline-offset:2px}
+body.zhm-end .wrap>header .logo{visibility:hidden}
+:is(body.zhm-out,body.zhm-up) #scrGame .hudbar>:is(#hudIco,#hudL,#hudRnd,#hudLives,#quit){visibility:hidden}
+body.zhm-end #endMenu{display:none!important}
+body.zhm-end #b59endrow{grid-template-columns:1fr}
+body.zhm-up #lvSheet{padding-top:max(66px,calc(env(safe-area-inset-top) + 60px));align-items:start;overflow-y:auto}
+body.zhm-up #lvSheet>.lvbox{margin-block:auto}
+</style>
+<script id="z20js">
+/* z20: one HOME button, same place on every end screen. Scores are saved the same way as the X / See score (endGame) before going home. */
+(() => {
+  const HOUSE = '<svg viewBox="0 0 11 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/></svg>';
+  const $z = id => document.getElementById(id);
+  const shown = e => !!(e && !e.hidden && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden");
+  function state(){
+    try {
+      const sh = $z("lvSheet"), go = $z("lvGo");
+      if (shown(sh) && go && /LEVEL UP/i.test(go.textContent) && shown($z("scrGame"))) return "up";
+      if (shown($z("scrGame")) && (shown($z("zRetryB")) || (window.G && G.outL))) return "out";
+      if (shown($z("scrEnd"))) return "end";
+    } catch(_){}
+    return "";
+  }
+  let btn = null, last = null;
+  function sync(){
+    if (!btn){ btn = document.createElement("button"); btn.type = "button"; btn.id = "zHome"; btn.hidden = true; btn.setAttribute("aria-label", "Home"); btn.innerHTML = HOUSE + "HOME"; document.body.appendChild(btn); btn.onclick = home; }
+    const s = state(); if (s === last) return; last = s;
+    btn.hidden = !s; ["up", "out", "end"].forEach(k => document.body.classList.toggle("zhm-" + k, s === k));
+  }
+  function home(){
+    const s = state();
+    try { if (s === "up" || s === "out"){ if (typeof endGame === "function") endGame(s === "up" ? "Went home" : undefined); } } catch(_){}
+    try { if (typeof lvSheetHide === "function") lvSheetHide(); } catch(_){}
+    try { menu(); } catch(_){}
+    last = null; sync();
+  }
+  window.__zHome = {state, home};
+  setInterval(sync, 200); document.addEventListener("DOMContentLoaded", sync); sync();
+})();
+</script>
 </body>
 <!-- practice d10 -->
 </html>
