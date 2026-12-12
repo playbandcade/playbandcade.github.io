@@ -3680,4 +3680,19 @@ body.zbmic.playing #pad{visibility:hidden!important}body.zbmic #scrGame #tapSndR
 })();
 
 </script>
+<style id="bv16css">/* boss v16 (Tyler 12 Dec): sideways boss select = 3 on top, 4 below, settings row at the bottom, centred */
+@media (orientation:landscape) and (max-height:500px){
+ #scrBoss{grid-template-columns:auto auto!important;grid-template-rows:auto auto auto!important;justify-content:center!important;align-content:center!important;column-gap:16px!important;row-gap:8px!important}
+ #bvList{grid-column:1/-1!important;grid-row:1!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;width:min(816px,calc(100vw - 28px));gap:8px!important;margin:0 auto;align-content:start;grid-template-rows:none!important;grid-auto-rows:52px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ #bvList .bvb strong{letter-spacing:.02em!important;white-space:nowrap}
+ #bvList>.bvb{column-gap:8px!important;padding-left:12px!important;padding-right:8px!important}
+ #bvList>.bvb{grid-column:span 3!important;min-height:0!important;height:52px!important;padding-top:0!important;padding-bottom:0!important}
+ #bvList>.bvb:nth-child(-n+3){grid-column:span 4!important}
+ #bvList .bvb small{display:none!important}
+ #bvInfo{grid-column:1/-1!important;grid-row:2!important;text-align:center!important;margin:0!important}
+ #scrBoss .bvopt{grid-column:1!important;grid-row:3!important;grid-template-columns:auto auto!important;gap:12px!important;align-self:end}
+ #scrBoss .bvopt .bvseg{min-width:190px}
+ #scrBoss .bvgo{grid-column:2!important;grid-row:3!important;align-self:end;min-width:300px}
+}
+</style>
 </body></html>
