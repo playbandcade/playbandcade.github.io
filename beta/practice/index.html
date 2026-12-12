@@ -2422,7 +2422,9 @@ function dailyChal(L, ts){ const T = {"4/4":[4, 1], "3/4":[3, 1], "2/4":[2, 1], 
     ev.forEach(e => { if (e.rest) rst++; else att++; if (e.dur < T[1] - 1e-6) sub++; }); });
   const need = (T[0] + 2) * (L.bars.length === 4 ? 2 : 1), ok = att + rst >= need && att >= T[0] * (L.bars.length === 4 ? 2 : 1) && sub > 0 && held < L.bars.length;
   return {att, rst, need, sub, held, ok, score: att + rst + Math.min(sub, 4) - 3 * held}; }
-function dailyRule(day, lv, gen){ const L0 = gen(""); if (day <= "2026-12-07" || DCH_FROZEN.includes(day)) return L0;
+/* 12 Dec (Tyler card): per-date salt overrides for Dailies that came out too easy. Dec 16 = "8 8 rest 8 8 | dotted half" (Daily 19 video uses the same line) */
+const DCH_SALT = {"2026-12-16": "|r3"};
+function dailyRule(day, lv, gen){ if (DCH_SALT[day]) return gen(DCH_SALT[day]); const L0 = gen(""); if (day <= "2026-12-07" || DCH_FROZEN.includes(day)) return L0;
   const ts = (SUBS[lv] || SUBS[0]).ts || "4/4"; let best = L0, bs = dailyChal(L0, ts); if (bs.ok) return L0;
   for (let k = 1; k <= 40; k++){ const L = gen("|r" + k), c = dailyChal(L, ts); if (c.ok) return L; if (c.score > bs.score){ best = L; bs = c; } }
   return best; }
