@@ -7052,7 +7052,7 @@ function mount(root,o){
   const tight=H<620;/* d61b: iPhone SE + phones sideways: tighter stage, dots inside it */
   stg.style.height=(tight?CH2*s+2*s+12:CH2*s+8*s+16)+"px";if(window.__OL1SH){const hh=__OL1SH(stg);if(hh>parseFloat(stg.style.height))stg.style.height=hh+"px"}
   if(tight){const dt=root.querySelector(".dots");dt.classList.add("in");stg.appendChild(dt)}
-  const gap=Math.round(((stg.clientWidth||W)/2-46+0.36*CW2*s)/0.9);/* d62: side machines peek ~46 px in at each edge (0.9 = perspective at translateZ -100) */
+  const gap=Math.round(Math.min(((stg.clientWidth||W)/2-46+0.36*CW2*s)/0.9,1.24*CW2*s));const VIS=((stg.clientWidth||W)/2>gap*0.9*1.75)?2:1;/* z23: same gap as phone at every size (Tyler 12 Dec); wide stages show 2 each side *//* d62: side machines peek ~46 px in at each edge (0.9 = perspective at translateZ -100) */
   const live=CABS.map((g,k)=>{const el=document.createElement("button");el.type="button";el.className="cab";el.setAttribute("aria-label",o.name(g.k));
     const fl=document.createElement("div");fl.className="fl";const cv=document.createElement("canvas");cv.className="px";cv.width=CW2*2;cv.height=CH2*2;cv.style.width=CW2*s+"px";cv.style.height=CH2*s+"px";
     const pv=document.createElement("canvas");sizePV(pv,SCR.w*s,SCR.h*s);const sh=document.createElement("div");sh.className="sh";sh.style.width=44*s+"px";const ov=document.createElement("canvas");ov.className="px";ov.width=CW2*2;ov.height=CH2*2;ov.style.cssText=`position:absolute;left:0;top:0;width:${CW2*s}px;height:${CH2*s}px`;fl.append(cv,pv,ov);el.append(fl,sh);stg.appendChild(el);
@@ -7064,11 +7064,11 @@ function mount(root,o){
   function place(){
     live.forEach((ob,k)=>{const d=rel(k),a=Math.abs(d),side=d>0?"l":"r";
       if(side!==ob.side||!ob.drawn){ob.side=side;placePV2(ob);ob.drawn=1}
-      const key=a>1?"h":(a?"s"+side:"c");if(a<=1&&(ob.key!==key||!a))paint(ob,a?0:tick);ob.key=key;/* side machines: one still frame, never animated; d61d: repaint only when a machine changes state, hidden ones not at all */
+      const key=a>VIS?"h":(a?"s"+side+a:"c");if(a<=VIS&&(ob.key!==key||!a))paint(ob,a?0:tick);ob.key=key;/* side machines: one still frame, never animated; d61d: repaint only when a machine changes state, hidden ones not at all */
       const fs=(side==="l"?-1:1)*((CW2-CW)/2)*s;
-      ob.el.style.transform=`translate(-50%,calc(-52% + var(--cabdrop,0px))) translateX(${d*gap+fs}px) translateZ(${-a*100}px) rotateY(${d*-12}deg) scale(${a?0.8:1})`;
-      ob.el.style.opacity=a<=1?(a?0.75:1):0;ob.el.style.filter=a?"brightness(.6) saturate(.8)":"none";ob.el.style.zIndex=10-a;
-      ob.el.style.pointerEvents=a<=1?"auto":"none";ob.el.tabIndex=a?-1:0;ob.el.classList.toggle("ctr",!a&&!reduce);ob.el.setAttribute("aria-hidden",a?"true":"false")});
+      ob.el.style.transform=`translate(-50%,calc(-52% + var(--cabdrop,0px))) translateX(${d*gap+fs}px) translateZ(${-a*100}px) rotateY(${d*-12}deg) scale(${a?(a>1?0.7:0.8):1})`;
+      ob.el.style.opacity=a<=VIS?(a?(a>1?0.6:0.75):1):0;ob.el.style.filter=a?(a>1?"brightness(.45) saturate(.7)":"brightness(.6) saturate(.8)"):"none";ob.el.style.zIndex=10-a;
+      ob.el.style.pointerEvents=a<=VIS?"auto":"none";ob.el.tabIndex=a?-1:0;ob.el.classList.toggle("ctr",!a&&!reduce);ob.el.setAttribute("aria-hidden",a?"true":"false")});
     root.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===cur));
     const g=CABS[cur],p=GAMEPAL[artK(g)];
     root.querySelector(".sk").textContent=g.skill;root.querySelector(".sk").style.color=p.a;
@@ -8678,7 +8678,7 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
 
   /* ---------- #18 how will you hear it? once, before the first tutorial / game; headphones -> tap sync ---------- */
   function hearAsk(then){ ZMC.ask("HOW WILL YOU HEAR IT?", "Pick one. You can change it later in Options.", [
-      ["PHONE SPEAKER", () => { P.hearOut = "speaker"; psave(); latCheck(then); }],
+      ["SPEAKER", () => { P.hearOut = "speaker"; psave(); latCheck(then); }],
       ["HEADPHONES", () => { P.hearOut = "wired"; psave(); latCheck(then); }, "Bluetooth? We'll offer a quick sync if needed"]]); }
   let latAsked = false;
   function latCheck(then){ let ol = 0; try { const c = ac(); ol = c.outputLatency || 0; } catch(_){}
@@ -8808,6 +8808,18 @@ body.playing #hear{display:none!important}
   new MutationObserver(() => { if (document.body.classList.contains("playing")) return; const s = document.getElementById("bl1"); if (s && !s.hidden) addGo(s); }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"]});
   /* P12: clearer empty tile */
   new MutationObserver(() => { if (document.body.classList.contains("playing")) return; document.querySelectorAll(".bl-new .bl-small").forEach(x => { if (x.textContent !== "empty slot") x.textContent = "empty slot"; }); }).observe(document.body, {childList: true, subtree: true});
-})();</script></body>
+})();</script><style id="z23css">/* z23 layout batch 2a (Tyler 12 Dec) */
+@media (min-width:1600px) and (min-height:950px){#bcBoot .in{zoom:1.5}}
+@media (min-width:900px){#home60 .t62{padding-left:10px;padding-right:10px;box-sizing:border-box}
+ #home60 .c61 .inf{padding-left:max(18px,calc((100% - 952px)/2))!important;padding-right:max(18px,calc((100% - 952px)/2))!important;box-sizing:border-box}}
+@media (orientation:landscape) and (max-height:500px){#home60 .c61 .inf{align-items:center!important}#home60 .c61 .inf .tx{display:flex;flex-direction:column;justify-content:center;align-self:stretch}}
+#zFs.zhdr{position:static;margin-left:8px;height:36px;padding:0 10px;opacity:1;border-radius:10px;font-size:8px;flex:none}
+</style>
+<script id="z23js">
+(function(){ function mv(){ try { const b = document.getElementById("zFs"), snd = document.getElementById("ol1snd");
+  if (b && snd && b.previousElementSibling !== snd){ snd.after(b); b.classList.add("zhdr"); } } catch(_){} }
+  mv(); addEventListener("load", () => { mv(); setTimeout(mv, 800); }); })();
+</script>
+</body>
 <!-- practice d10 -->
 </html>
