@@ -3000,7 +3000,7 @@ function srJudge(){
   const shorts = res.filter(r => r.st === "short").length;
   const pass = hits / exp.length >= .8 && extra <= 2 && !restBad;
   markFeedback(res); const fbTxt = feedbackLine(res, extra); G.fbTxt = fbTxt; dayMark(); if (pass){ const ci = G.kind === "marathon" ? G.lvCur : cfg.lv; clearMark(ci); if (G.kind !== "daily"){ P.clearSR = P.clearSR || {}; if (!P.clearSR[ci]){ P.clearSR[ci] = dayKey(); psave(); } } }
-  syncHint(res); syncAskCheck(res, hits, exp.length);
+  syncHint(res); syncAskCheck(res, hits, exp.length, pass);
   if (G.kind === "daily"){ const D = dailyState(), first = !D.tries; D.tries++; psave(); G.tries++;
     const T = dailyTempoX(G.bpm), sc = Math.round(1000 * G.acc * G.acc * T * (first ? 1.2 : 1));
     if (sc >= G.best){ G.best = sc; G.bestFirst = first; G.bestBits = {acc: G.acc, T, first}; G.bestRes = (res || []).map(r => r.st); } G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
@@ -3018,7 +3018,11 @@ function srJudge(){
   if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point"); const pf = typeof srPerf === "function" && srPerf(res, extra);
     say(`${pf ? "PERFECT!" : "CLEAN!"} +${gain}`, fbTxt);
     G.prevBpm = G.bpm; G.topBpm = G.bpm; G.bpm = srNextBpm(G.bpm, G.round); G.keepLine = SR_SAME > 1 && G.round % SR_SAME !== 0; hud(); controls(`<button class="btn" id="nx">Faster: ${QN()} ${G.bpm} ▶</button>`); $("nx").onclick = srNew; autoNext(srNew); lvUpCheck(); }
-  else { G.lineFail = 1; G.pstreak = 0; G.lives--; jingle("buzz"); hud(); livesHit();
+  else { G.lineFail = 1; G.pstreak = 0;
+    if (!G.zFreeUsed && !G.round && G.kind === "speed" && G.lives != null){ G.zFreeUsed = 1; jingle("buzz"); hud();   /* z28: first missed line = free try */
+      say("FREE TRY: NO LIFE LOST", `${hits} of ${exp.length} notes in time. ${fbTxt}`);
+      controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; return; }
+    G.zFreeUsed = 1; G.lives--; jingle("buzz"); hud(); livesHit();
     say(G.lives ? "OOPS! −1 LIFE" : "OUT OF LIVES", `${hits} of ${exp.length} notes in time. ${fbTxt}`);
     if (G.lives) { controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; }
     else { const ex = () => G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ${QN()} ${G.round && G.topBpm ? G.topBpm : G.bpm} · ${G.round} clean lines`;
@@ -3632,11 +3636,14 @@ function contTile(){ return ""; /* OL3: old tile retired */ const g = P.lastG; i
 /* ---------- "HAVE YOU SYNCED?" (2 Dec ~10pm): in the first 1-2 tap attempts of a session, 60%+ of the hits early (or late) by more than 60 ms
    on average = the phone's delay, not the player -> one prompt with SYNC NOW (straight to Tap sync, then back to the same game + level).
    Also on a first attempt under 50% when this device has never synced. Once per session; "Don't ask again" is kept on this device. ---------- */
-function syncAskCheck(res, hits, total){ if (G.kind === "daily" || G.mic || SESS.asked || P.noSyncAsk) return; SESS.tries++; if (SESS.tries > 2) return;
+function syncAskCheck(res, hits, total, pass){ if (G.kind === "daily" || G.mic || SESS.asked || P.noSyncAsk) return;
+  /* z28 first-run: only on headphones or Bluetooth (a real output delay), and only after 2 missed lines this session */
+  let ol = 0; try { ol = ac().outputLatency || 0; } catch(_){} const hp = (P.hearOut && P.hearOut !== "speaker") || ol > .06; if (!hp) return;
+  if (pass === false) SESS.zMiss = (SESS.zMiss || 0) + 1; if ((SESS.zMiss || 0) < 2 || pass) return; SESS.tries = 1;
   const d = (res || []).filter(r => r.st === "good" || r.st === "ok" || r.st === "short").map(r => r.d); let why = null;
   if (d.length >= 4){ const mean = d.reduce((a, b) => a + b, 0) / d.length, late = d.filter(x => x > .035).length / d.length, early = d.filter(x => x < -.035).length / d.length;
     if (late >= .5 && mean > .04) why = {dir: "late", ms: Math.round(mean * 1000)}; else if (early >= .5 && mean < -.04) why = {dir: "early", ms: Math.round(-mean * 1000)}; }
-  if (!why && SESS.tries === 1 && total > 0 && !P.sync && !P.synced && hits / total < .5) why = {dir: null, tough: hits / total < .5};
+  if (!why && SESS.tries === 1 && total > 0 && !P.sync && !P.synced) why = {dir: null, tough: true};   /* z28: 2 missed lines on headphones + never synced */
   if (why){ SESS.asked = true; SESS.why = why; setTimeout(() => syncAsk(why), 0); } }
 function syncAsk(why){ if (!$("scrGame").classList.contains("judged") || $("scrGame").hidden || ($("lvSheet") && !$("lvSheet").hidden)){ SESS.asked = false; return; }   /* d9p: the player has already moved on */ { const wt = 1450 - (Date.now() - (window.__lifeT || 0)); if (wt > 0 && !why._lw){ why._lw = 1; setTimeout(() => syncAsk(why), wt); return; } }  /* d59g: wait for the -1 LIFE flash */ cancelAuto(); let d = $("syncAsk"); if (!d){ d = document.createElement("div"); d.id = "syncAsk"; d.className = "lvsheet"; document.body.appendChild(d); }
   const g = game, lv = cfg.lv, S = SUBS[lv];
@@ -8694,7 +8701,7 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
     if (!latAsked && ol > .06 && !P.synced){ latAsked = true; ZMC.ask("YOUR SOUND HAS A DELAY", `About ${Math.round(ol * 1000)} ms (Bluetooth?). A 10-second tap sync fixes it.`, [["TAP SYNC (10 SEC)", () => syncScreen(then)], ["CARRY ON", then]]); return; }
     then(); }
   if (typeof lvsPlay === "function"){ const _lp = lvsPlay; lvsPlay = function(){ const self = this, a = arguments, go = () => _lp.apply(self, a);
-    try { const g = LVS.st && LVS.st.g; if (g && g !== "daily" && !P.hearOut){ hearAsk(go); return; } if (g && g !== "daily" && P.hearOut !== "speaker"){ latCheck(go); return; } } catch(_){}
+    try { const g = LVS.st && LVS.st.g; if (g && g !== "daily" && !P.hearOut){ P.hearOut = "speaker"; psave(); }   /* z28: SPEAKER pre-picked, no question; sync is offered after 2 missed lines on headphones */ } catch(_){}
     return go(); }; }
 
   /* ---------- P0: the sound output changed (headphones in/out, Bluetooth): mic check or carry on ---------- */
