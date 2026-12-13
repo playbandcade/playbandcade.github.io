@@ -3010,7 +3010,7 @@ function srJudge(){
     $("dhow").onclick = dailyHow;
     $("dsub").onclick = () => endGame(`Daily ${dailyNo()} · one try a day`); return; }
   /* v3.45 LEVEL-UP: a "good" round = clean AND 90%+ of the notes in time, no extra taps, no long note let go early */
-  goodRound(pass && hits / exp.length >= .9 && !extra && !shorts);
+  G.zRedo = pass && !(hits / exp.length >= .9 && !extra && !shorts) && G.kind !== "daily" && G.kind !== "marathon"; if (!G.zRedo) goodRound(pass && hits / exp.length >= .9 && !extra && !shorts);
   if (pass && G.kind === "marathon"){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point"); const pf = typeof srPerf === "function" && srPerf(res, extra);
     const nxt = nextSub(G.lvCur), top = nxt === G.lvCur;
     say(`${pf ? "PERFECT!" : "CLEAN!"} +${gain}`, top ? "TOP LEVEL! Same level, faster." : `Next: ${SUBS[nxt].id} ${SUBS[nxt].stage} · ${SUBS[nxt].n}`);
@@ -8890,6 +8890,13 @@ if (typeof BCFAN === "function"){ const _bf = BCFAN; BCFAN = window.BCFAN = func
   window.zLow = function(c, s, id, m){ try { if ((id === "tuba" || id === "trombone") && m && SBASE[id] !== undefined && m < SBASE[id]){
         const f = 440 * Math.pow(2, (m - 69) / 12), lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = .5; lp.frequency.value = Math.min(1500, Math.max(380, f * 8)); s.connect(lp); return lp; } } catch(_){} return s; };
 
+  if (typeof srJudge === "function"){ const _sj = srJudge; srJudge = function(){ const r = _sj.apply(this, arguments);
+      try { if (G.zRedo){ G.zRedo = false; G.zRedoNext = true; if (G.prevBpm) G.bpm = G.prevBpm; G.keepLine = true; hud();
+          say("GOOD, NOT GREAT", "Same line again. LEVEL UP needs 90% in time, no extra taps, long notes held.");
+          const nx = document.getElementById("nx"); if (nx) nx.textContent = "AGAIN: SAME LINE ▶"; } } catch(_){}
+      return r; }; }
+  if (typeof srNew === "function"){ const _sn = srNew; srNew = window.srNew = function(){ const r = _sn.apply(this, arguments);
+      try { if (G.zRedoNext){ G.zRedoNext = false; say("SAME LINE AGAIN", "Same tempo. Get 90% in time, no extra taps, long notes held."); } } catch(_){} return r; }; }
   /* tap on PERFECT/CLEAN = skip to the next line; a quick 2nd tap does not start it */
   let skipAt = -1e9;
   const vis = () => { const o = document.getElementById("zCele"); return o && !o.hidden ? o : null; };
