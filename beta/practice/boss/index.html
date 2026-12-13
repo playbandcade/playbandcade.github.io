@@ -3326,7 +3326,7 @@ if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("80p
   btn.addEventListener("pointerdown", e => e.stopPropagation()); label();
   new MutationObserver(() => { row.hidden = pad.hidden; document.body.classList.toggle("speedon", !pad.hidden); }).observe(pad, {attributes: true, attributeFilter: ["hidden"]});
   const sg = document.getElementById("scrGame");
-  sg.addEventListener("pointerdown", e => { if (pad.hidden || e.target.closest("button,a,select,input,#ctl,#pad,.tapsnd,dialog")) return; e.preventDefault(); tapNow(); }, {passive: false});
+  sg.addEventListener("pointerdown", e => { if (pad.hidden || e.target.closest("button,a,select,input,#ctl,#pad,.tapsnd,dialog")) return; if (!G.run && e.target.closest("#musicWrap,#music,.bvflow")) return; e.preventDefault(); tapNow(); }, {passive: false});
   sg.addEventListener("pointerup", e => { if (!pad.hidden && !e.target.closest("button,a,select,input,#ctl,#pad,.tapsnd")) tapUp(); });
   ["selectstart", "contextmenu", "dblclick"].forEach(ev => sg.addEventListener(ev, e => { if (!pad.hidden) e.preventDefault(); }));
 })();
@@ -3695,4 +3695,68 @@ body.zbmic.playing #pad{visibility:hidden!important}body.zbmic #scrGame #tapSndR
  #scrBoss .bvgo{grid-column:2!important;grid-row:3!important;align-self:end;min-width:300px}
 }
 </style>
+
+<style id="bv17css">
+/* v17 (Tyler 12 Dec) */
+/* 578: no iPhone magnifier / text selection / callout anywhere in the game */
+#scrGame,#scrGame *,#scrEnd,#scrEnd *,#pad,.hudbar,.hudbar *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+#pad{touch-action:none!important}
+body.playing #scrGame{touch-action:none!important}
+/* 578: PREVIEW and the end view scroll the music only (two rows, the same layout as play) */
+body:not(.playing) #scrGame .bvflow{overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+body:not(.playing) #scrGame .bvflow .bvmove{transform:none!important}
+body:not(.playing) #scrGame .bvflow .bvrow{opacity:1!important}
+#scrGame .bvmore17{position:absolute;right:14px;bottom:8px;z-index:3;font:400 9px/1 PS2,"Press Start 2P",monospace;letter-spacing:.08em;color:#5BD0E6;background:#0D1422;border:2px solid #2D3B57;border-radius:8px;padding:5px 7px;pointer-events:none}
+body.playing #scrGame .bvmore17{display:none}
+/* 582: laptop STOP the size of a real button; header text never left behind */
+@media (min-width:900px){#scrGame .controls .btn.stop,#scrGame #stop{min-height:60px!important;height:auto!important;max-width:420px!important;width:420px;font-size:14px!important;letter-spacing:.1em}}
+#scrGame .banner{isolation:isolate;contain:paint}
+#scrGame .banner .t{padding-top:2px;box-sizing:border-box}
+#scrGame .banner #msg{line-height:1.2!important}
+#hudLives{overflow:hidden!important;box-sizing:border-box}#hudLives svg{display:inline-block;vertical-align:middle}
+</style>
+<script id="bv17js">
+(function(){
+  /* 578: long-press on the pad: no magnifier, no menu (pointer events still fire) */
+  const pad = document.getElementById("pad");
+  if (pad){ pad.addEventListener("touchstart", e => { if (e.cancelable) e.preventDefault(); }, {passive: false});
+    ["contextmenu", "selectstart", "dragstart"].forEach(ev => pad.addEventListener(ev, e => e.preventDefault())); }
+  ["selectstart", "contextmenu"].forEach(ev => document.addEventListener(ev, e => { const g = document.getElementById("scrGame"); if (g && !g.hidden && !e.target.closest("input,textarea,select")) e.preventDefault(); }));
+  document.addEventListener("dblclick", e => { const g = document.getElementById("scrGame"); if (g && !g.hidden) e.preventDefault(); }, {passive: false});
+
+  /* 582: the header line is repainted cleanly every time its words change (Mac Chrome left old glyph tops) */
+  if (typeof say === "function"){ const _say = say; say = window.say = function(){ const r = _say.apply(this, arguments);
+      try { const b = document.querySelector("#scrGame .banner"); if (b){ b.style.transform = "translateZ(0)"; requestAnimationFrame(() => { b.style.transform = ""; }); } } catch(_){} return r; }; }
+
+  /* 578: back at the start of the line, the music sits at the top */
+  new MutationObserver(() => { if (document.body.classList.contains("playing")) document.querySelectorAll("#scrGame .bvflow").forEach(f => { f.scrollTop = 0; }); }).observe(document.body, {attributes: true, attributeFilter: ["class"]});
+  function moreTag(){ try { const m = document.getElementById("music"), f = m && m.querySelector(".bvflow"), w = document.getElementById("musicWrap") || m; let t = document.getElementById("bvMore17");
+      const need = f && f.scrollHeight > f.clientHeight + 4; if (!need){ if (t) t.remove(); return; }
+      if (!t){ t = document.createElement("span"); t.id = "bvMore17"; t.className = "bvmore17"; t.setAttribute("aria-hidden", "true"); w.appendChild(t); }
+      const at = () => { t.textContent = f.scrollTop + f.clientHeight >= f.scrollHeight - 4 ? "▲ SCROLL UP" : "▼ SCROLL FOR MORE"; }; at(); f.addEventListener("scroll", at, {passive: true}); } catch(_){} }
+
+  /* 578: the end view uses the play layout (same rows, same size), with the marks; scroll to see every bar */
+  if (typeof drawStatic === "function"){ const _ds = drawStatic; drawStatic = window.drawStatic = function(){
+      if (!G.res){ const r = _ds.apply(this, arguments); requestAnimationFrame(moreTag); return r; }
+      try { const m = $b("music"), {W, H} = box(), f = G.from || 0, F = flowMusic(G.P, f, W, H, false); const op = $b("bvPg"); if (op) op.remove();
+        G.S = F.S; m.innerHTML = flowHTML(F.S); const root = m.querySelector(".bvmove"); root.querySelectorAll(".bvrow").forEach(g => g.classList.add("cur"));
+        G.res.forEach(r => { if (r.st) paintNote(root, r, r.st); }); try { paintBeams(root); } catch(_){}
+        G.res.forEach(r => { if (!r.st) return; const g = root.querySelector(`[data-k="${r.key}"]`); if (g) marks(g.closest(".bvrow") || g.ownerSVGElement, [r], F.c); });
+        const fb = G.focus != null ? F.S.rows.findIndex(row => row.includes(G.focus)) : -1; const fl = m.querySelector(".bvflow");
+        if (fl && fb > 0) fl.scrollTop = Math.max(0, (fb - 0) * F.S.rowPx);
+        unclash(root); requestAnimationFrame(moreTag); return; } catch(e){ return _ds.apply(this, arguments); } }; }
+
+  /* 583: EARLY / LATE words never touch each other: a word that overlaps another mark becomes the small arrow */
+  function unclash(root){ try { const ns = "http://www.w3.org/2000/svg", all = [...root.querySelectorAll(".fbk")];
+      const box = e => { try { const b = e.getBBox(), M = e.getCTM && e.getCTM(); return {x: b.x + (M ? M.e : 0), y: b.y + (M ? M.f : 0), w: b.width * (M ? M.a : 1), h: b.height * (M ? M.d : 1)}; } catch(_){ return null; } };
+      const hit = (a, b) => a && b && a.x < b.x + b.w + 8 && b.x < a.x + a.w + 8 && a.y < b.y + b.h && b.y < a.y + a.h;
+      const words = all.filter(e => e.tagName === "text"); const kept = all.filter(e => e.tagName !== "text").map(box);
+      words.forEach(w => { const bw = box(w); if (kept.some(k => hit(bw, k))){ const early = /EARLY/.test(w.textContent), u = 3, x = +w.getAttribute("x"), y = +w.getAttribute("y"), t = document.createElementNS(ns, "path");
+          t.setAttribute("d", MPX[early ? "early" : "late"]); t.setAttribute("transform", `translate(${x - 3.5 * u} ${y - 6 * u}) scale(${u})`); t.setAttribute("shape-rendering", "crispEdges"); t.setAttribute("style", "fill:#FFC42E");
+          t.setAttribute("class", w.getAttribute("class") || "fbk"); t.setAttribute("data-for", w.getAttribute("data-for") || ""); const tt = w.querySelector("title"); if (tt) t.appendChild(tt); w.replaceWith(t); kept.push(box(t)); }
+        else kept.push(bw); }); } catch(_){} }
+  window.__bvUnclash = unclash;
+  if (typeof markOn === "function"){ const _mo = markOn; markOn = window.markOn = function(o){ const r = _mo.apply(this, arguments); try { const R = G.run, g = R && R.svg && R.svg.querySelector(`[data-k="${o.key}"]`); const row = g && (g.closest(".bvrow") || g.ownerSVGElement); if (row) unclash(row); } catch(_){} return r; }; }
+})();
+</script>
 </body></html>
