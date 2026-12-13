@@ -865,6 +865,31 @@ nav[aria-label=games]>[data-m=copycat],.mgames>[data-mg="1"]{order:3}nav[aria-la
 nav[aria-label=games]>[data-m=bossraid],.mgames>[data-mg="5"]{order:5}nav[aria-label=games]>[data-m=sdboard],.mgames>[data-mg="6"]{order:6}
 nav[aria-label=games]>[data-m=tune],.mgames>[data-mg="3"]{order:7}nav[aria-label=games]>[data-m=koth]{order:8}
 </style>
+<style id="l1side">
+/* L1 sideways (13 Dec): start screen on one sideways-phone screen: logo + LIVE on one line, modes + checkboxes in one row */
+@media (orientation:landscape) and (max-height:500px){
+ #start{justify-content:flex-start!important;align-items:center}
+ #start .box{grid-template-columns:auto auto!important;justify-content:center;align-content:center;column-gap:14px!important;row-gap:8px!important;padding-top:8px!important;padding-bottom:8px!important;margin:auto!important;max-width:820px!important;min-height:min(100%,100dvh)}
+ #start .box>*{grid-column:1/-1}
+ #start .box>h1{display:flex!important;align-items:center;justify-content:center;gap:14px;margin:0!important}
+ #start .box>h1 .biglogo{height:42px!important;width:auto!important}
+ #start .box>h1 small{margin:0!important;font-size:30px!important;line-height:1!important}
+ #start .box>.row{grid-column:1;justify-self:end;margin:0!important}
+ #start .box>.fsrow{grid-column:2;justify-self:start;flex-direction:column;align-items:flex-start;gap:4px!important;margin:0!important}
+ #start .box>.row .btn{min-height:46px;padding-top:6px!important;padding-bottom:6px!important}
+ #start .box>.press{margin:0!important}
+ #start .box>.phonenote{margin:0 auto!important;max-width:700px!important;width:100%;padding:6px 12px!important;font-size:14px!important;line-height:1.35!important}
+ #start .box>.phonenote b{display:inline!important;margin-right:8px}
+ #start .box>.srow,#start .box>.sline{margin:0!important}
+ #start .box>.sline{gap:8px!important;font-size:13px!important;flex-wrap:wrap;justify-content:center}
+ #start .box>.sline .btn{min-height:40px}
+}
+@media (orientation:landscape) and (max-height:380px){ #start .box{row-gap:5px!important;padding-top:4px!important;padding-bottom:4px!important} }
+@media (orientation:landscape) and (max-height:340px){
+ #start .box>.press{display:none}
+ #start .box>.sline .sltxt{display:none}
+}
+</style>
 </head>
 <body>
 <script>/* v3.41 remote join first: hide the start screen before anything else runs (30 Nov: QR landed on the home screen) */
