@@ -4356,7 +4356,7 @@ const BCSP = (() => {
       for (let y = 25; y < 46; y++) { const s = capeW(y); R(14 - s, y, 20 + 2 * s, 1, DK); R(15 - s, y, 18 + 2 * s, 1, cc); for (const k of [-.92, -.62, .62, .92]) { const x = Math.round(24 + k * (9 + s)); P(x, y, cd); P(x + 1, y, cl); } }
       for (let i = -18; i <= 18; i++) { const y = 45 + ((Math.floor((i + 40 + sw) / 4)) % 2); if (Math.abs(i) < 14) { P(24 + i, y, cd); P(24 + i, y + 1, DK); } }
       if (L.back === 'capegold') for (let y = 26; y < 46; y++) { const s = capeW(y); P(15 - s, y, GOLD); P(32 + s, y, GOLD); } }
-    if (L.back === 'jet') { for (const [x, s] of [[6.5, -1], [33.5, 1]]) { const f = (t >> 1) % 2; mass([[x + 1.5, 40], [x + 6.5, 40], [x + 5.4, 43.5 + f], [x + 4, 46 + f], [x + 2.6, 43.5 + f]], { s: .5, ol: null, c: '#FF8A2E', l: '#FFC42E', d: '#E5464B' }); R(x + 3, 40, 2, 3 + f, '#FFF1B8');
+    if (L.back === 'jet') { for (const [x, s] of [[9, -1], [31, 1]]) {   /* lk4: tanks closer in */ const f = (t >> 1) % 2; mass([[x + 1.5, 40], [x + 6.5, 40], [x + 5.4, 43.5 + f], [x + 4, 46 + f], [x + 2.6, 43.5 + f]], { s: .5, ol: null, c: '#FF8A2E', l: '#FFC42E', d: '#E5464B' }); R(x + 3, 40, 2, 3 + f, '#FFF1B8');
         shp(x, 20, 8, 18, 4, DK); shp(x + 1, 21, 6, 16, 3, '#AEB9D6'); R(x + 2, 23, 1, 11, '#F2F6FF'); R(x + 6, 24, 1, 11, '#6F7BA0'); R(x + 1, 27, 6, 2, '#E5464B'); R(x + 1, 27, 6, .5, '#FF9A8F'); rbox(x + 1, 37, 6, 3, '#4A5272', 1); } }
     if (L.back === 'wings') { const fl = (t >> 2) % 2; for (const s of [-1, 1]) { const X = v => 24 + s * v, pt = a => a.map(([x, y]) => [X(x), y - (x > 12 ? fl : 0)]);
         mass(pt([[7, 26], [13, 18], [19, 12.5], [20.6, 16], [22.6, 21], [21.6, 27], [22, 33], [18.6, 30.6], [17, 36.5], [13.6, 33.4], [11, 38], [8, 34]]), { s: .5, c: '#8A55D8', l: '#B98BFF', d: '#5B2FA6' });
@@ -4390,8 +4390,8 @@ const BCSP = (() => {
     if (L.back === 'cape' || L.back === 'capegold') { const cc = L.back === 'cape' ? '#C8343C' : '#4B2E9E'; for (const [x, s] of [[14, 1], [30, -1]]) { R(x, 24, 4, 5, DK); R(x + (s > 0 ? 0 : 1), 25, 3, 3, cc); } R(18, 27, 12, 1, GOLD); box(22, 26, 4, 4, GOLD); P(23, 27, GOLDL); }
     if (L.back === 'jet') { for (const x of [17, 28.5]) { R(x - .5, 25, 3.5, 11, DK); R(x, 25, 2.5, 10.5, '#4A5272'); R(x, 25, .5, 10.5, '#AEB9D6'); } R(17, 31, 14, 2.5, DK); R(17, 31.5, 14, 1.5, '#4A5272'); R(22.5, 31, 3, 2.5, '#E5464B'); }
     if (L.back === 'pack' || L.back === 'case') { const c = L.back === 'pack' ? '#A94D20' : '#5B4433'; if (L.back === 'pack') { for (const x of [17, 28.5]) { R(x - .5, 25, 3.5, 11, DK); R(x, 25, 2.5, 10.5, '#8A4520'); R(x, 25, .5, 10.5, '#C9783F'); R(x - .5, 31, 3.5, 2, DK); R(x, 31, 2.5, 1.5, GOLD); R(x, 31, 2.5, .5, GOLDL); } } else for (let i = 0; i < 11; i++) { R(29 - i, 26 + i, 4, 1, DK); R(30 - i, 26 + i, 2, 1, '#5B6A9E'); } }
-    if (L.head === 'pencil') { const ax = 38.4, ay = 6.6, bx = 32.2, by = 20.4, n = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / n, uy = (by - ay) / n, w = u => u < 3.6 ? Math.max(.12, u / 3.6 * 1.5) : 1.5, pc = (u, v) => u < 1.3 ? '#2B2D3A' : u < 3.6 ? '#F3D9AE' : v < -.45 ? GOLDD : v > .5 ? GOLDL : GOLD;
-      for (const pass of [0, 1]) for (let y = 3; y < 20; y += .5) for (let x = 29; x < 43; x += .5) { const dx = x + .25 - ax, dy = y + .25 - ay, u = dx * ux + dy * uy, v = -dx * uy + dy * ux; if (pass ? u >= 0 && u <= n && Math.abs(v) <= w(u) : u >= -.7 && u <= n && Math.abs(v) <= w(Math.max(0, u)) + .8) R(x, y, .5, .5, pass ? pc(u, v) : DK); } }   // drawn behind the head: the ear and the hair cover the rest
+    const PEN = cut => { const ax = 36.9, ay = 9.1, bx = 30.7, by = 22.9, n = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / n, uy = (by - ay) / n, w = u => u < 3.6 ? Math.max(.12, u / 3.6 * 1.5) : 1.5, pc = (u, v) => u < 1.3 ? '#2B2D3A' : u < 3.6 ? '#F3D9AE' : v < -.45 ? GOLDD : v > .5 ? GOLDL : GOLD;
+      for (const pass of [0, 1]) for (let y = 5; y < 24; y += .5) for (let x = 27; x < 42; x += .5) { const dx = x + .25 - ax, dy = y + .25 - ay, u = dx * ux + dy * uy, v = -dx * uy + dy * ux; const thr = cut ? cut + 1.1 * Math.sin(v * 3.1 + 1) + ((((x * 2) | 0) * 5 + ((y * 2) | 0) * 3) % 3 - 1) * .5 : 0; if (cut && u > thr){ if (pass && u < thr + 1 && Math.abs(v) <= w(Math.min(u, n)) + .3 && (((x * 2) | 0) + ((y * 2) | 0)) % 2 === 0) R(x, y, .5, .5, shade(HAIRS[L.hairCol] || HAIRS.brown, .72)); continue; }   /* z27: hair edge, not a flat cut */ if (pass ? u >= 0 && u <= n && Math.abs(v) <= w(u) : u >= -.7 && u <= n && Math.abs(v) <= w(Math.max(0, u)) + .8) R(x, y, .5, .5, pass ? pc(u, v) : DK); } }; if (L.head === 'pencil') PEN(0);   /* lk4: lower + left */   // drawn behind the head: the ear and the hair cover the rest
     // neck + head
     R(21, 24, 6, 2, sk2);
     rbox(13, 15, 4, 5, skin, 2); rbox(31, 15, 4, 5, skin, 2);                     // ears
@@ -4413,6 +4413,7 @@ const BCSP = (() => {
     HSK = skin;
     if (!HATY[L.head]) hair(L.hairStyle || 'short', hc);
     else { const hy = HATY[L.head]; if (hy > 13) R(16, 13, 16, 2, hc); C.save(); C.beginPath(); C.rect(0, hy, 48, 48); C.clip(); hair(L.hairStyle || 'short', hc); C.restore(); }
+    if (L.head === 'pencil' && !['short', 'swoop', 'fade', 'shaved', 'spiky'].includes(L.hairStyle || 'short')) PEN(7.5);   /* lk4: big hair: the pencil is tucked into it, not hidden behind it */
     if (L.face === 'shades') { box(18, 16, 6, 4, DK, DK); box(25, 16, 6, 4, DK, DK); R(23, 17, 3, 1, DK); P(19, 17, '#7FA7E8'); P(26, 17, '#7FA7E8'); R(15, 17, 3, 1, DK); R(30, 17, 3, 1, DK); }
     if (L.head === 'headphones') { R(15, 6, 18, 2, DK); R(16, 7, 16, 1, CORAL); R(13, 8, 3, 6, DK); R(32, 8, 3, 6, DK); box(11, 13, 6, 8, CORAL); box(31, 13, 6, 8, CORAL); R(12, 15, 1, 4, '#FFB0A2'); R(32, 15, 1, 4, '#FFB0A2'); }
     if (L.head === 'beanie') { const bc = '#3E7BD6', bd = '#2A559E', bl = '#7FB0F2'; shp(21, 0, 7, 6, 2, DK); shp(22, 1, 5, 4, 1, CREAM); P(23, 2, WHITE); P(25, 3, '#CFC6B2'); shp(13, 3, 22, 11, 7, DK); shp(14, 4, 20, 9, 6, bc); for (let x = 16; x < 33; x += 3) { for (let y = 5 + (Math.abs(x - 24) > 6 ? 3 : 0); y < 10; y++) P(x, y, bd); } R(17, 6, 5, 1, bl); rbox(12, 10, 24, 5, bd, 2); for (let x = 14; x < 34; x += 2) R(x, 11, 1, 3, bc); R(14, 11, 20, 1, bl); }
@@ -4431,7 +4432,7 @@ const BCSP = (() => {
       const f = (t >> 1) % 2; mass([[14, 9], [13.4, 4 + f], [16, 6], [17, 1 - f], [20, 5], [24, -2 + f], [28, 5], [31, 1 - f], [32, 6], [34.6, 4 + f], [34, 9]], { s: .5, c: '#FF7A2E', l: '#FFB84A', d: '#E5464B' }); mass([[16.5, 9], [17.5, 5 + f], [20.5, 7], [24, 2 + f], [27.5, 7], [30.5, 5 + f], [31.5, 9]], { s: .5, ol: null, c: '#FFE36A', l: '#FFF6C8', d: '#FFC42E' });
       rbox(13.5, 8, 21, 5, '#2B2E3C', 1); R(14.5, 9, 19, .5, '#7A83A8'); for (const x of [16, 23, 30]) { R(x - .5, 9.5, 3, 2.5, DK); R(x, 10, 2, 1.5, '#FF4D6A'); R(x, 10, 1, .5, '#FFC4CF'); } C.restore(); }
     if (L.face === 'odd') { // one big lens, one small: 5/8 and 7/8
-      R(15, 17, 18, 1.5, '#6B3F1E'); shp(15, 12.5, 10, 10, 4, DK); shp(15.5, 13, 9, 9, 4, '#D9963A'); shp(16.5, 14, 7, 7, 3, DK); shp(17, 14.5, 6, 6, 2, '#5FD8C8'); R(18, 15.5, 2, 1, WHITE); R(18, 16.5, 1, 1, WHITE); shp(25.5, 14.5, 6, 6, 2, DK); shp(26, 15, 5, 5, 2, '#D9963A'); R(27, 16, 3, 3, '#FFC42E'); R(27, 16, 1, 1, WHITE); }
+      R(15, 17, 18, 1.5, '#6B3F1E'); shp(15.5, 13.75, 8, 8, 3, DK); shp(16, 14.25, 7, 7, 3, '#D9963A'); shp(17, 15.25, 5, 5, 2, DK); shp(17.5, 15.75, 4, 4, 2, '#5FD8C8'); R(18.5, 16.25, 1.5, 1, WHITE); shp(24.5, 13.75, 8, 8, 3, DK); shp(25, 14.25, 7, 7, 3, '#D9963A'); shp(26, 15.25, 5, 5, 2, DK); shp(26.5, 15.75, 4, 4, 2, '#FFC42E'); R(27.5, 16.25, 1.5, 1, WHITE); }
     if (L.face === 'threed') { // two colors at once: four against three
       R(14.5, 15, 19, .5, DK); R(14.5, 15, 1, 2, DK); R(32.5, 15, 1, 2, DK); rbox(15.5, 14, 17, 6.5, '#F7F3E8', 1); R(17, 15.5, 6, 3.5, '#E5303C'); R(25, 15.5, 6, 3.5, '#1F8FE0'); R(17.5, 16, 2, 1, '#FF9AA2'); R(25.5, 16, 2, 1, '#A5DCFF'); R(23.5, 19, 1, 1.5, DK); }
     if (L.head === 'cap') { // smaller: the crown is as wide as the head, the brim barely wider
@@ -8968,6 +8969,47 @@ if (typeof BCFAN === "function"){ const _bf = BCFAN; BCFAN = window.BCFAN = func
   addEventListener("resize", () => { setVh(); sync(); });
   try { if (window.visualViewport) visualViewport.addEventListener("resize", onVV); } catch(_){}
   addEventListener("orientationchange", () => setTimeout(() => { setVh(); sync(); kick(); }, 250));
+})();
+</script>
+
+<style id="z27css">
+/* z27 (row 615) sideways home: right-hand column centred vertically beside the machines; CONTINUE arrow never crosses its word */
+@media (orientation:landscape) and (max-height:500px){
+ html.z26rail #home60.lcab{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr)!important;row-gap:8px}
+ html.z26rail #home60.lcab .c61 .stg{grid-row:1/5!important}
+ html.z26rail #home60.lcab .t62,html.z26rail #home60.lcab .d60{grid-row:2!important;align-self:end}
+ html.z26rail #home60.lcab .c61 .inf{grid-row:3!important;align-self:start}
+ html.z26rail #home60 #t62c{position:relative;container-type:inline-size}
+ html.z26rail #home60 #t62c .tx{flex:1 1 auto!important;min-width:0}
+ html.z26rail #home60 #t62c .lb{font-size:clamp(7px,8.6cqi,10px)!important;letter-spacing:.08em}
+ html.z26rail #home60 #t62c .ic{position:absolute!important;right:7px;bottom:7px;width:14px!important;height:14px!important}
+ html.z26rail #home60 #t62c .ic svg{width:8px;height:14px}
+}
+/* z27 (row 615-4): tempo glyphs in the game title drawn as pixel shapes on the font's grid (same size + baseline as the text) */
+#msg .z27g{display:inline-block;height:.875em;width:auto;vertical-align:baseline;fill:currentColor;shape-rendering:crispEdges;margin:0 .02em}
+#msg .z27g.ar{height:.875em}
+</style>
+<script id="z27js">
+(function(){
+  const NOTE = '<svg class="z27g" viewBox="0 0 5 7" role="img" aria-label="quarter note"><rect x="4" y="0" width="1" height="6"/><rect x="1" y="4" width="3" height="1"/><rect x="0" y="5" width="4" height="1"/><rect x="0" y="6" width="3" height="1"/><rect x="1" y="4" width="0" height="0"/></svg>';
+  const DOT = '<svg class="z27g" viewBox="0 0 2 7" role="img" aria-label="dotted"><rect x="1" y="5" width="1" height="1"/></svg>';
+  const ARR = '<svg class="z27g ar" viewBox="0 0 8 7" role="img" aria-label="to"><rect x="0" y="3" width="7" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="6" y="2" width="1" height="3"/></svg>';
+  const E = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const msg = document.getElementById("msg"); if (!msg) return;
+  function fit(){ if (!msg.clientWidth) return; msg.style.removeProperty("font-size"); let f = parseFloat(getComputedStyle(msg).fontSize), k = 0;
+    while (msg.scrollWidth > msg.clientWidth && f > 9 && k++ < 40){ f -= .5; msg.style.setProperty("font-size", f + "px", "important"); } }
+  const _say = say;
+  window.say = say = function(big, small){ const r = _say.apply(this, arguments);
+    try { const t = String(big == null ? "" : big);
+      if (/[♩→]/.test(t)){ msg.innerHTML = E(t).replace(/♩\./g, NOTE + DOT).replace(/♩/g, NOTE).replace(/ ?→ ?/g, " " + ARR + " "); msg.setAttribute("aria-label", t); }
+      else msg.removeAttribute("aria-label");
+      fit(); } catch(_){}
+    return r; };
+  /* the title is often set while the game screen is still hidden (width 0): fit again once it has a size */
+  try { new ResizeObserver(() => fit()).observe(msg); } catch(_){}
+  /* runs after the older fitMsg observer (registered first), which allowed a 1 px overflow = "..." */
+  try { new MutationObserver(fit).observe(msg, {childList: true, characterData: true, subtree: true}); } catch(_){}
+  try { document.fonts && document.fonts.ready.then(fit); } catch(_){}
 })();
 </script>
 </body>
