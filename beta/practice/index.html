@@ -2467,10 +2467,14 @@ function sndPillCheck(){ const p = document.getElementById("sndPill"); if (!p ||
   window.BC_IN_GAME = inGame;
   function banner(){ let b = document.getElementById("sndBack");
     if (!b){ b = document.createElement("div"); b.id = "sndBack"; b.setAttribute("role", "status"); b.setAttribute("aria-live", "polite");
-      b.style.cssText = "position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483000;max-width:calc(100vw - 32px);box-sizing:border-box;background:#0D1422;color:#FFF6E4;border:3px solid #FFC42E;border-radius:16px;padding:12px 18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5);cursor:pointer";
-      b.innerHTML = '<b style="display:block;font:400 22px/1.1 Lilita,\'Lilita One\',sans-serif;letter-spacing:.08em;word-spacing:.14em;color:#FFC42E">SOUND RECONNECTED</b><span style="display:block;margin-top:4px;font:16px/1.3 Fred,Fredoka,sans-serif">Press START to play again.</span>';
+      b.style.cssText = "position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));z-index:2147483000;max-width:min(240px,calc(100vw - 20px));box-sizing:border-box;background:#0D1422;color:#FFF6E4;border:2px solid #5BD0E6;border-radius:10px;padding:7px 10px;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none";
+      b.innerHTML = '<b style="display:block;font:400 9px/1.3 PS2,\'Press Start 2P\',monospace;letter-spacing:.08em;color:#5BD0E6">SOUND BACK ON</b><span style="display:block;margin-top:3px;font:12px/1.25 Fred,Fredoka,sans-serif">Tap to play again.</span>';
       b.onclick = () => { b.hidden = true; }; document.body.appendChild(b); }
-    b.hidden = false; clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; }, 4500); }
+    b.hidden = true; banner.want = performance.now(); }   /* z24 (row 590): shown by the watcher below only when the sound is running again */
+  setInterval(() => { try { if (!banner.want) return; const c = AU.ctx, now = performance.now(); if (now - banner.want > 30000){ banner.want = 0; return; }
+      if (!c || c.state !== "running" || document.visibilityState !== "visible") { banner.ct = -1; return; }
+      if (banner.ct == null || banner.ct < 0){ banner.ct = c.currentTime; return; } if (c.currentTime <= banner.ct) return;
+      banner.want = 0; banner.ct = -1; const b = document.getElementById("sndBack"); if (!b) return; b.hidden = false; clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; }, 1600); } catch(_){} }, 200);
   function stopRound(why){ needRb = true; window.BC_AU_STOPS = (window.BC_AU_STOPS || 0) + 1; window.BC_AU_LAST = why;
     try { if (window.__SC && __SC.R && __SC.R.run){ const R = __SC.R; R.run = false; (R.timers || []).forEach(clearTimeout); R.timers = []; cancelAnimationFrame(R.raf); } } catch(_){}
     try { stopAll(); } catch(_){}
@@ -2966,9 +2970,13 @@ function srGo(){
   perform([{line:G.line, tag:"m0", inst:"trumpet", sound:false}], {memory: G.diff === "expert", onTimes: (PS, start) => { G.t0 = start; G.qs = PS[0].qs; }, onStart: () => { if (clickSv !== null) cfg.click = clickSv; say(G.mic ? "PLAY!" : "TAP!", G.mic ? (P.micHp === false ? "The click stops now: keep the beat." : "Play with the click.") : G.diff === "expert" ? "From memory!" : ""); }, onEnd: () => setTimeout(() => { if (G.mic) micCollect(); srJudge(); }, G.mic ? 450 : 250)});
 }
 function tapLat(){ const c = ac(); return (c.outputLatency || c.baseLatency || 0) + (P.sync || 0) / 1000; }
-function tapNow(){ if (!SPEEDLIKE.has(game) || ($("lvSheet") && !$("lvSheet").hidden)) return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed || G.mic) return; const c = ac(); G.taps.push(c.currentTime - tapLat()); G.ups = G.ups || []; G.ups[G.taps.length - 1] = null; G.down = true;
+function tapNow(pid){ if (!SPEEDLIKE.has(game) || ($("lvSheet") && !$("lvSheet").hidden)) return; if (G.ready && !G.armed){ if (!G.hearing) srGo(); return; } if (!G.armed || G.mic) return; const c = ac(); G.taps.push(c.currentTime - tapLat()); G.ups = G.ups || []; G.ups[G.taps.length - 1] = null; G.down = true;
+  /* z24 (row 587): each finger keeps its own note; a 2nd finger while the 1st is still down is a new tap */ G.ptr = G.ptr || new Map(); G.ptr.set(pid == null ? "k" : pid, {i: G.taps.length - 1, a: G.taps});
   const p = $("pad"); p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit"); p.classList.add("held"); }
-function tapUp(){ const p = $("pad"); if (p) p.classList.remove("held"); if (!G.down) return; G.down = false; if (!G.armed || !G.taps || !G.taps.length || G.mic) return; G.ups = G.ups || []; G.ups[G.taps.length - 1] = ac().currentTime - tapLat(); }
+function tapUp(pid){ const p = $("pad"); G.ptr = G.ptr || new Map(); const all = pid == null, ends = all ? [...G.ptr.values()] : (G.ptr.has(pid) ? [G.ptr.get(pid)] : []); if (all) G.ptr.clear(); else G.ptr.delete(pid);
+  if (!G.ptr.size){ if (p) p.classList.remove("held"); G.down = false; }
+  if (!G.armed || !G.taps || !G.taps.length || G.mic) return; G.ups = G.ups || []; const t = ac().currentTime - tapLat();
+  ends.forEach(e => { if (e.a === G.taps && e.i < G.taps.length && G.ups[e.i] == null) G.ups[e.i] = t; }); }
 function srJudge(){
   G.armed = false; tapUp(); $("scrGame").classList.add("judged"); const tEnd = ac().currentTime - tapLat(); const keep = G.taps.map((x, i) => [x, (G.ups || [])[i]]).filter(([x]) => x >= G.t0 - .2); G.taps = keep.map(k => k[0]); G.ups = keep.map(k => k[1]);
   const exp = onsetsOf(G.line), used = new Set(); let pts = 0, hits = 0, perfect = 0, credit = 0; const res = [];
@@ -3126,12 +3134,12 @@ $("toSync").onclick = () => syncScreen(); $("syncGo").onclick = syncRun; $("sync
 $("quit").onclick = () => { if (!quitArmed()) return; stopAll(); cancelAuto(); if (G.score > 0) endGame("Quit early"); else menu(); };   /* run B: a second tap within 3 s quits */
 $("again").onclick = () => startGame(game); $("endMenu").onclick = menu;
 $("copy").onclick = () => { try { navigator.clipboard.writeText($("endCode").textContent); $("copy").textContent = "Copied ✓"; setTimeout(() => $("copy").textContent = "Copy", 1500); } catch(_){} };
-$("pad").addEventListener("pointerdown", e => { e.preventDefault(); try { $("pad").setPointerCapture(e.pointerId); } catch(_){} tapNow(); });
-["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => $("pad").addEventListener(ev, () => tapUp()));
+$("pad").addEventListener("pointerdown", e => { e.preventDefault(); try { $("pad").setPointerCapture(e.pointerId); } catch(_){} tapNow(e.pointerId); });
+["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => $("pad").addEventListener(ev, e => tapUp(e.pointerId)));
 $("pad").addEventListener("contextmenu", e => e.preventDefault());   /* long press on a phone must not open a menu (hold notes) */
-document.addEventListener("keyup", e => { if (SPEEDLIKE.has(game) && !["Escape","Tab","Shift","Enter"].includes(e.key)) tapUp(); });
+document.addEventListener("keyup", e => { if (SPEEDLIKE.has(game) && !["Escape","Tab","Shift","Enter"].includes(e.key)) tapUp("k"); });
 document.addEventListener("keydown", e => { if (["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)) return;
-  if (SPEEDLIKE.has(game) && !$("scrGame").hidden && (G.armed || G.ready) && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !["Escape","Tab","Shift","Enter"].includes(e.key)){ e.preventDefault(); tapNow(); return; }
+  if (SPEEDLIKE.has(game) && !$("scrGame").hidden && (G.armed || G.ready) && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !["Escape","Tab","Shift","Enter"].includes(e.key)){ e.preventDefault(); tapNow("k"); return; }
   if (e.key === "Escape") stopAll(); });
 if (SUBS[P.lv]) setLevel(P.lv); else setLevel(0);
 /* privacy (2 Dec): a nickname saved before the one-word rule must be changed before any score is sent */
@@ -5169,8 +5177,8 @@ if (typeof module !== 'undefined') module.exports = BCSP;
   btn.addEventListener("pointerdown", e => e.stopPropagation()); label();
   new MutationObserver(() => { row.hidden = pad.hidden; document.body.classList.toggle("speedon", !pad.hidden); }).observe(pad, {attributes: true, attributeFilter: ["hidden"]});
   const sg = document.getElementById("scrGame");
-  sg.addEventListener("pointerdown", e => { if (pad.hidden || e.target.closest("button,a,select,input,#ctl,#pad,.tapsnd,dialog")) return; e.preventDefault(); tapNow(); }, {passive: false});
-  sg.addEventListener("pointerup", e => { if (!pad.hidden && !e.target.closest("button,a,select,input,#ctl,#pad,.tapsnd")) tapUp(); });
+  sg.addEventListener("pointerdown", e => { if (pad.hidden || e.target.closest("button,a,select,input,#ctl,#pad,.tapsnd,dialog")) return; e.preventDefault(); tapNow(e.pointerId); }, {passive: false});
+  ["pointerup", "pointercancel"].forEach(ev => sg.addEventListener(ev, e => { if (!pad.hidden && !e.target.closest("button,a,select,input,#ctl,#pad,.tapsnd")) tapUp(e.pointerId); }));
   ["selectstart", "contextmenu", "dblclick"].forEach(ev => sg.addEventListener(ev, e => { if (!pad.hidden) e.preventDefault(); }));
 })();
 </script>
@@ -6206,7 +6214,7 @@ table.pb tr:nth-child(even) td{background:rgba(255,255,255,.035)}
   function accNow(){ try { const n = G.round || 0; const a = SPEEDLIKE.has(game) ? (G.accN ? G.accT / G.accN : null) : n ? (G.right || 0) / n : null; return a == null || !isFinite(a) ? null : Math.max(0, Math.min(1, a)); } catch(_){ return null; } }
   function bankNow(){ if (!window.BCP || typeof G !== "object" || !game || game === "daily") return 0;
     const lv = game === "marathon" && SUBS[G.lvCur] ? G.lvCur : cfg.lv, mult = (DIFF[G.diff] || DIFF.normal).x;
-    const line = BCP.award({game, diff: G.diff || "normal", score: Math.round((G.score || 0) * mult), acc: accNow(), daily: false, lv, secs: window.__B59 ? __B59.secs() : 0, bonus: bonus()}) || "";
+    const line = BCP.award({game, diff: G.diff || "normal", score: Math.round((G.score || 0) * mult), acc: accNow(), daily: false, lv, secs: window.__B59 ? __B59.secs() : 0, bonus: bonus(), fin: SPEEDLIKE.has(game) ? (G.goodMax || 0) >= 5 : true}) || "";   /* z24 row 588: a mid-game LEVEL UP is a finished clear */
     const m = /\+(\d+) BEATS/.exec(line); return m ? +m[1] : 0; }
   if (typeof switchLevel === "function"){ const _sw = switchLevel; switchLevel = window.switchLevel = function(i, df, fromEnd){ let got = 0, was = SUBS[cfg.lv] ? SUBS[cfg.lv].id : "";
       if (!fromEnd && typeof G === "object" && G && (G.score || 0) > 0 && game !== "daily") try { got = bankNow(); } catch(_){}
@@ -8380,7 +8388,7 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
     const msg = ($z("msg") && $z("msg").textContent || "").match(/\+\d+/);
     o.innerHTML = `<i class="zr"></i><div class="zb"><b>${perfect ? "PERFECT LINE!" : "CLEAN LINE!"}</b><small>${msg ? msg[0] + " POINTS" : ""}${perfect ? " · PERFECT BONUS" : ""}</small></div>`; o.hidden = false;
     const m = $z("music"); if (m){ m.classList.remove("zfl"); void m.offsetWidth; m.classList.add("zfl"); }
-    clearTimeout(cele.t); cele.t = setTimeout(() => { o.hidden = true; if (m) m.classList.remove("zfl"); }, 1500); }
+    clearTimeout(cele.t); cele.t = setTimeout(() => { o.hidden = true; if (m) m.classList.remove("zfl"); try { window.zCeleDone && zCeleDone(); } catch(_){} }, 1500); }
   if (typeof srJudge === "function"){ const _sj = srJudge; srJudge = function(){ const r = _sj.apply(this, arguments);
     try { if (G.kind !== "daily" && clean(G.res || []) && SPEEDLIKE.has(game)){ const perfect = G.res.every(x => x.st === "good"); cele(perfect); } } catch(_){}
     return r; }; }
@@ -8669,7 +8677,7 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
 
   /* ---------- #9 clean line: covers the whole screen, a short soft fanfare ---------- */
   if (typeof srJudge === "function"){ const _j2 = srJudge; srJudge = function(){ const r = _j2.apply(this, arguments);
-    try { const o = $z("zCele"); if (o && !o.hidden && !G.zFan){ G.zFan = 1; const c = ac(), t = c.currentTime + .03, T0 = typeof concertTonic === "function" ? mf(concertTonic() + 12) : 523; const pf = /PERFECT/.test(o.textContent);
+    try { const o = $z("zCele"); if (o && !o.hidden && !G.zFan && !(window.__zWinAge && __zWinAge() < 600)){ G.zFan = 1; const c = ac(), t = c.currentTime + .03, T0 = typeof concertTonic === "function" ? mf(concertTonic() + 12) : 523; const pf = /PERFECT/.test(o.textContent);
         [[0, 1], [.09, 1.26], [.18, 1.5]].concat(pf ? [[.27, 2]] : []).forEach(([d, x], i, a) => tone(t + d, T0 * x, i === a.length - 1 ? .26 : .09, "square", .035)); setTimeout(() => { G.zFan = 0; }, 400); } } catch(_){}
     return r; }; }
 
@@ -8819,6 +8827,56 @@ body.playing #hear{display:none!important}
 (function(){ function mv(){ try { const b = document.getElementById("zFs"), snd = document.getElementById("ol1snd");
   if (b && snd && b.previousElementSibling !== snd){ snd.after(b); b.classList.add("zhdr"); } } catch(_){} }
   mv(); addEventListener("load", () => { mv(); setTimeout(mv, 800); }); })();
+</script>
+
+<style id="z24css">
+/* z24 (Tyler's beta test 12 Dec 8pm) */
+/* #2 multi-touch: a 2nd finger must never start a pinch/zoom gesture (that cancelled the 1st finger) */
+#pad,body.ingame #scrGame,#scrGame #musicWrap{touch-action:none!important}
+/* #6 words above the music sat under the banner's rounded corners (cut off top-left/bottom-left) */
+#scrGame .banner .t{padding-left:14px!important;padding-right:10px!important;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:520px){#scrGame .banner .t{padding-top:1px!important}#scrGame .banner #sub{line-height:1.15!important}#scrGame .banner{overflow:visible!important}}
+#musicWrap #fbKey{padding-left:14px;padding-right:14px;box-sizing:border-box}
+/* #7 LEVEL UP sheet fits one screen on short phones */
+@media (max-height:720px) and (orientation:portrait){#lvSheet .b59up{padding:10px 12px!important}#lvSheet .b59up .b59fine{display:none!important}#lvSheet .b59up .b59nx{padding:5px!important}#lvSheet .b59up .b59lu{font-size:26px!important}}
+@media (max-height:600px) and (orientation:portrait){#lvSheet .b59up .b59tag{display:none!important}#lvSheet .b59up .b59nx .lvsfig{display:none!important}}
+</style>
+<script id="z24js">
+/* #10 sounds pick (row 579, Tyler round 2): start-up = Fanfare A after the TV switch-on; home tag = Bell tag */
+window.BC_START = "a"; window.BC_TAG = "t_bell";
+if (typeof BCFAN === "function"){ const _bf = BCFAN; BCFAN = window.BCFAN = function(c, out, f0, k){
+    if (k === "t_bell"){ const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+      const osc = (f, t, d, v) => { const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.setValueAtTime(v, t + d * .6); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .03); };
+      const bell = (m, t, d, v) => { osc(hz(m), f0 + t, d, v); osc(hz(m) * 2.01, f0 + t, d * .6, v * .35); osc(hz(m) * 3.02, f0 + t, d * .3, v * .12); };
+      bell(77, 0, .9, .1); bell(82, .12, .9, .07); return 1; }
+    return _bf.apply(this, arguments); }; }
+(function(){
+  /* ---------- #2 DOUBLE FANFARE (row 591): one fanfare per event ---------- */
+  let lastWin = -1e9;
+  if (typeof jingle === "function"){ const _jg = jingle; jingle = window.jingle = function(kind){
+      if (kind === "win" || kind === "finale"){ const now = performance.now();
+        if (now - lastWin < 1500 || window.__zNoWin) return; lastWin = now; }
+      return _jg.apply(this, arguments); }; }
+  window.__zWinAge = () => performance.now() - lastWin;
+  /* LEVEL UP screen opened by the player's tap: no 2nd fanfare when the line already played one */
+  if (typeof lvSheet === "function"){ const _ls = lvSheet; lvSheet = window.lvSheet = function(m){
+      if (m === "up" && performance.now() - lastWin < 20000){ window.__zNoWin = true; try { return _ls.apply(this, arguments); } finally { window.__zNoWin = false; } }
+      return _ls.apply(this, arguments); }; }
+
+  /* ---------- #3 after PERFECT/CLEAN: straight to the next line when the celebration clears (row 589) ---------- */
+  if (typeof autoNext === "function"){ const _an = autoNext; autoNext = window.autoNext = function(fn){ const r = _an.apply(this, arguments); try { G.zNext = {fn, id: G.autoId}; } catch(_){} return r; }; }
+  window.zCeleDone = function(){ try { const n = G.zNext; if (!n || n.id !== G.autoId || $("scrGame").hidden || !$("nx") || $("zLvUp") || ($("lvSheet") && !$("lvSheet").hidden)) return;
+      G.zNext = null; cancelAuto(); n.fn(); } catch(_){} };
+
+  /* ---------- #7 LEVEL UP sheet: shrink to fit when the phone is short (Chrome's toolbar) ---------- */
+  function fitUp(){ const d = $("lvSheet"); if (!d || d.hidden) return; const b = d.querySelector(".b59up"); if (!b) return;
+    b.style.zoom = ""; const cs = getComputedStyle(d), avail = d.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), need = b.scrollHeight;
+    if (need > avail + 1){ b.style.zoom = Math.max(.6, (avail - 2) / need).toFixed(3); } }
+  const watch = () => { const d = $("lvSheet"); if (!d || d.__z24) return; d.__z24 = 1; new MutationObserver(() => requestAnimationFrame(fitUp)).observe(d, {childList: true, attributes: true, attributeFilter: ["hidden"]}); };
+  if (typeof lvSheet === "function"){ const _l2 = lvSheet; lvSheet = window.lvSheet = function(){ const r = _l2.apply(this, arguments); try { watch(); requestAnimationFrame(fitUp); } catch(_){} return r; }; }
+  addEventListener("resize", () => requestAnimationFrame(fitUp));
+  try { if (window.visualViewport) visualViewport.addEventListener("resize", () => requestAnimationFrame(fitUp)); } catch(_){}
+})();
 </script>
 </body>
 <!-- practice d10 -->
