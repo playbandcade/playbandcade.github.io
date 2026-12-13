@@ -237,7 +237,7 @@ function lifeFx(n, mx){ let o = document.getElementById("lifeFx"); if (!o){ o = 
 #l0 .l0padw{flex:0 1 34vh!important;min-height:200px;max-height:320px!important;margin-top:clamp(10px,2vh,22px)!important}
 #l0 .l0ans{margin-top:clamp(10px,2vh,22px)!important}#l0 .l0ans.two .l0a,#l0 .l0ans.four .l0a{min-height:88px;font-size:15px}#l0 .l0a{min-height:70px}
 #l0 .l0btns{margin:clamp(14px,2.4vh,24px) 0 auto!important}#l0 .l0btn{min-height:58px}}
-</style><style>.keys.k17.stack.six{grid-template-columns:repeat(15,minmax(0,1fr))}#setup .sumb b{text-align:right;line-height:1.5;flex:0 0 auto;white-space:nowrap}</style><style>.sdpriv{margin-left:14px;font-size:13px;color:#A4B0C6;text-decoration:underline}</style></head>
+</style><style>.keys.k17.stack.six{grid-template-columns:repeat(15,minmax(0,1fr))}#setup .sumb b{text-align:right;line-height:1.5;flex:0 0 auto;white-space:nowrap}</style><style>.sdpriv{margin-left:14px;font-size:13px;color:#A4B0C6;text-decoration:underline}</style><style id="f1sd">/* run F 11 Dec: overlay small text had line-height normal (PS2 lines overlapped) */.overlay small{line-height:1.7;max-width:min(560px,92vw);display:block}</style></head>
 <body>
 <!-- SETUP -->
 <section id="setup" class="scr">
@@ -783,7 +783,7 @@ function startLevel(n, first){ G.lv = n; const L = E.lvObj(G.track, n), len = E.
   G.notes.forEach(x => x.el && x.el.remove()); G.notes = []; G.mod = null; G.keyHold = 0; clearTimeout(G.kbT); $("kb").hidden = true;
   show("game"); buildScene(G.pool.key); drawKeys(); hud();
   const keys = isK(G.track), head = G.ot ? "OVERTIME" : keys ? L.name : `${fmtT(L.T)} SECONDS`;
-  overlay(`<small>${G.inf ? "INFINITE &nbsp;· &nbsp;" : ""}${TN[G.track]} &nbsp;· &nbsp;LEVEL ${n} OF ${len}</small><h2>${accHTML(head)}</h2><p>${G.ot ? "Ladder cleared. Every 10 notes: 5% faster. How long can you last?" : keys ? accHTML(L.sub) : "per note. Plain notes: tap the letter."}${G.pool.key ? `<br>Key: <b>${accHTML(E.keyName(G.pool.key))}</b>` : ""}${keys ? `<br>Tap the full name: ${accHTML("F♯")}, not F.` : ""}</p>${G.inf ? "<p><b>3 lives. How many notes can you name? Every 10, it gets faster.</b></p>" : ""}<div class="ready" id="rd">3</div><small>Name the note before it reaches the GOLD line</small>`);
+  overlay(`<small>${G.inf ? "INFINITE &nbsp;· &nbsp;" : ""}${TN[G.track]} &nbsp;· &nbsp;<span style="white-space:nowrap">LEVEL ${n} OF ${len}</span></small><h2>${accHTML(head)}</h2><p>${G.ot ? "Ladder cleared. Every 10 notes: 5% faster. How long can you last?" : keys ? accHTML(L.sub) : "per note. Plain notes: tap the letter."}${G.pool.key ? `<br>Key: <b>${accHTML(E.keyName(G.pool.key))}</b>` : ""}${keys ? `<br>Tap the full name: ${accHTML("F♯")}, not F.` : ""}</p>${G.inf ? "<p><b>3 lives. How many notes can you name? Every 10, it gets faster.</b></p>" : ""}<div class="ready" id="rd">3</div><small>Name the note before it reaches the GOLD line</small>`);
   let c = 3; SFX.start(); const iv = setInterval(() => { c--; if (c > 0){ $("rd").textContent = c; SFX.tick(); } else { clearInterval(iv); $("ov").hidden = true; G.trans = false; G.running = true; G.lastT = performance.now(); requestAnimationFrame(frame); } }, first ? 650 : 550); }
 function show(id){ ["setup", "game", "results"].forEach(s => $(s).hidden = s !== id); }
 function overlay(html){ $("ovBox").innerHTML = html; $("ov").hidden = false; }
