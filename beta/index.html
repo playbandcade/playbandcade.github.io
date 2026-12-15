@@ -88,7 +88,7 @@ body.phone main>.links{margin-bottom:10px!important}
 <main>
  <div class="top"><div class="logo" aria-label="Bandcade">BAND<i>CADE</i></div>
   <button class="snd" id="snd" aria-pressed="false" aria-label="Music on or off"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor"><path d="M0 3h2V2h1V1h1v6H3V6H2V5H0z"/><path id="sndw" d="M5 3h1v2H5zM6 2h1v1H6zM6 5h1v1H6z"/></svg><span id="sndt">MUSIC</span></button></div>
- <div class="hero"><h1>Rhythm and ear games for band.</h1><p>Free. No logins. Made by a band director.</p><div class="press" aria-hidden="true">PICK YOUR SCREEN</div></div>
+ <div class="hero"><h1>Rhythm and listening games for band.</h1><p>Free. No logins. Made by a band director.</p><div class="press" aria-hidden="true">PICK YOUR SCREEN</div></div>
 
  <div class="order">
   <a class="card pk big" id="cPrac" href="practice/">
@@ -134,6 +134,16 @@ body.phone main>.links{margin-bottom:10px!important}
  /* Practice from here always opens on its own start screen */
  document.getElementById("cPrac").addEventListener("click",function(){try{sessionStorage.removeItem("bc-boot")}catch(_){}});
  document.addEventListener("visibilitychange",function(){if(document.hidden&&on){on=false;clearInterval(tm);sb.setAttribute("aria-pressed",false)}});
+})();
+</script>
+<style id="f29">@media(min-width:1700px) and (min-height:1000px){main{zoom:1.22}}</style>
+<script id="f29js">
+(function(){ /* the machine strip fills only the space under the page, so text never crosses the machines (laptop + projector) */
+  var bg = document.getElementById("bg"), m = document.querySelector("main"); if (!bg || !m) return;
+  function fit(){ if (innerWidth < 900){ bg.style.removeProperty("height"); var s0 = bg.querySelector("svg"); if (s0) s0.setAttribute("preserveAspectRatio", "xMidYMax meet"); return; }
+    var z = parseFloat(getComputedStyle(m).zoom) || 1, bottom = m.getBoundingClientRect().bottom * (CSS && CSS.supports && CSS.supports("zoom","1") && navigator.userAgent.indexOf("Firefox") < 0 ? 1 : 1);
+    var room = innerHeight - bottom - 8, sv = bg.querySelector("svg"); bg.style.height = Math.max(90, Math.min(300, room)) + "px"; if (sv) sv.setAttribute("preserveAspectRatio", room < 300 ? "xMidYMin slice" : "xMidYMax meet"); }
+  addEventListener("resize", fit); addEventListener("load", fit); try { document.fonts && document.fonts.ready.then(fit); } catch(e){} fit(); setTimeout(fit, 600);
 })();
 </script>
 </body></html>
