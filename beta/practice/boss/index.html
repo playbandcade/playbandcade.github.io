@@ -7,7 +7,7 @@ HP.play=function(){if(this.tagName==="AUDIO"){if(M.indexOf(this)<0)M.push(this);
 function hide(){L.forEach(function(c){if(c.state!=="closed"&&c.state!=="suspended"){c._bcW=1;try{c.suspend().catch(function(){})}catch(_){}}});M.forEach(function(a){if(!a.paused){a._bcW=1;a.pause()}})}
 function show(){if(document.hidden)return;M.forEach(function(a){if(a._bcW){a._bcW=0;try{var p=PL.call(a);p&&p.catch(function(){})}catch(_){}}});L.forEach(function(c){if(c._bcW&&c.state!=="closed"){c._bcW=0;try{R.call(c).catch(function(){})}catch(_){}}})}
 document.addEventListener("visibilitychange",function(){document.hidden?hide():show()});addEventListener("pagehide",hide);addEventListener("pageshow",show);document.addEventListener("freeze",hide);})();</script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Bandcade Boss Levels (beta)</title><meta name="theme-color" content="#0D1422">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Bandcade Boss Levels</title><meta name="theme-color" content="#0D1422">
 <style>
 /* VOICE: the Bandcade arcade in your pocket: one player, one score to beat.
    IDEA: the Shorts games, solo: Speed Run, Copycat, Who Played It Right, with daily/weekly bests and a class code.
