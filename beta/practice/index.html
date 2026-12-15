@@ -3701,7 +3701,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
   const SRC=(()=>{try{const t=new URLSearchParams(location.search).get("src");return ["fb","kit","dm","em","tf","tt","yt","tch"].includes(t)?"."+t:""}catch(_){return ""}})();
-  const VER = "d9w", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut","player_new","player_back","visit_back"]);
+  const VER = "z29", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut","player_new","player_back","visit_back"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -8056,7 +8056,7 @@ function BCFAN(c, out, f0, k){ const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   function go(){
     if (document.getElementById("bcBoot")) return;
     const o = document.createElement("div"); o.id = "bcBoot"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Start Bandcade Practice");
-    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
+    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><p class="z29v">Read a rhythm. Tap it in time.<br>Free, no login.</p><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
     document.body.appendChild(o);
     try { document.getElementById("bcBootGo").focus({focusVisible: false}); } catch(_){}
     let run = false;
@@ -9017,6 +9017,34 @@ if (typeof BCFAN === "function"){ const _bf = BCFAN; BCFAN = window.BCFAN = func
   /* runs after the older fitMsg observer (registered first), which allowed a 1 px overflow = "..." */
   try { new MutationObserver(fit).observe(msg, {childList: true, characterData: true, subtree: true}); } catch(_){}
   try { document.fonts && document.fonts.ready.then(fit); } catch(_){}
+})();
+</script>
+<style id="z29css">
+/* z29 (1): boot value line */
+#bcBoot .z29v{margin:2px 0 14px;font:500 16px/1.35 Fred,Fredoka,sans-serif;color:#FFF6E4;text-align:center;opacity:.92}
+@media(max-height:420px){#bcBoot .z29v{margin:0 0 6px;font-size:12px}#bcBoot .z29v br{display:none}}
+@media(max-height:365px){#bcBoot .z29v{display:none}}
+/* z29 (2): small sideways home, DAILY tile text fits */
+@media(orientation:landscape) and (max-width:700px){
+ html.z26rail #home60 #t62d{position:relative;container-type:inline-size}
+ html.z26rail #home60 #t62d .ic{position:absolute!important;right:6px;bottom:6px;width:16px!important;height:16px!important}
+ html.z26rail #home60 #t62d .tx{flex:1 1 auto!important;min-width:0}
+ html.z26rail #home60 #t62d .lb{font-size:clamp(9px,13cqi,15px)!important;white-space:nowrap;letter-spacing:.06em}
+ html.z26rail #home60 #t62d .sub{font-size:clamp(6px,7.4cqi,9px)!important;white-space:nowrap}}
+/* z29 (3): small sideways game HUD: drop the game-name word (icon stays) so the level pill shows */
+@media(orientation:landscape) and (max-width:700px){#hudL,#hudLives>small,#hudR>small{display:none!important}}
+/* z29 (4): 320 px portrait: player card title fits */
+@media(max-width:340px){#bcpCard .bcp-t b{font-size:clamp(14px,5.2vw,19px)!important}}
+/* z29 (5): pixel quarter note in the HUD tempo */
+#hudM .z27g{display:inline-block;height:.875em;width:auto;vertical-align:baseline;fill:currentColor;shape-rendering:crispEdges;margin:0 .15em 0 0}
+</style>
+<script id="z29js">
+(function(){
+  const NOTE = '<svg class="z27g" viewBox="0 0 5 7" role="img" aria-label="quarter note"><rect x="4" y="0" width="1" height="6"/><rect x="1" y="4" width="3" height="1"/><rect x="0" y="5" width="4" height="1"/><rect x="0" y="6" width="3" height="1"/></svg>';
+  const m = document.getElementById("hudM"); if (!m) return;
+  const fix = () => { if (m.textContent.indexOf("\u2669") < 0) return; const t = m.textContent; m.innerHTML = t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/\u2669 ?/g, NOTE); m.setAttribute("aria-label", t.replace("\u2669", "quarter note =")); };
+  try { new MutationObserver(fix).observe(m, {childList: true, characterData: true, subtree: true}); } catch(_){}
+  fix();
 })();
 </script>
 </body>
