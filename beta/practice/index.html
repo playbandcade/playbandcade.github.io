@@ -8056,7 +8056,7 @@ function BCFAN(c, out, f0, k){ const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   function go(){
     if (document.getElementById("bcBoot")) return;
     const o = document.createElement("div"); o.id = "bcBoot"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Start Bandcade Practice");
-    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><p class="z29v">Read a rhythm. Tap it in time.<br>Free, no login.</p><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
+    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><p class="z29v">' + (/[?&]go=daily/.test(location.search) ? "Today's Daily: one line, one try." : "Read a rhythm. Tap it in time.") + '<br>Free, no login.</p><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
     document.body.appendChild(o);
     try { document.getElementById("bcBootGo").focus({focusVisible: false}); } catch(_){}
     let run = false;
