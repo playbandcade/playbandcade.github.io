@@ -9047,6 +9047,56 @@ if (typeof BCFAN === "function"){ const _bf = BCFAN; BCFAN = window.BCFAN = func
   fix();
 })();
 </script>
+<script id="z29lm">
+/* z29b LOCKER MUSIC: Tyler's pick = this one line ("lounge" | "shop" | "elevator" | null) */
+const LOCKER_DEFAULT = null;
+(function(){
+  const L = {
+   lounge:{bpm:88,sw:.62,lead:"ep",ch:[[46,[58,62,65,69]],[43,[58,62,65,67]],[48,[58,60,63,67]],[41,[57,60,63,65]],[46,[58,62,65,69]],[43,[58,62,65,67]],[48,[58,60,63,67]],[41,[57,60,63,65]]],
+    mel:[[74,0,1.5],[72,1.5,.5],[70,2,2],[74,4,1],[77,5,1],[74,6,2],[72,8,1.5],[70,9.5,.5],[67,10,2],[69,12,1],[72,13,1],[69,14,2],[74,16,1.5],[72,17.5,.5],[70,18,2],[67,20,1],[70,21,1],[74,22,2],[75,24,1],[74,25,1],[72,26,2],[69,28,2],[65,30,2]]},
+   shop:{bpm:96,sw:.5,lead:"chip",ch:[[51,[58,62,65,67]],[48,[58,60,63,67]],[53,[56,60,63,65]],[46,[56,58,62,65]],[51,[58,62,65,67]],[48,[58,60,63,67]],[53,[56,60,63,65]],[46,[56,58,62,63]]],
+    mel:[[70,0,.5],[72,.5,.5],[74,1,1],[70,2.5,1.5],[72,4,.5],[74,4.5,.5],[75,5,1],[72,6.5,1.5],[68,8,.5],[70,8.5,.5],[72,9,1],[68,10.5,1.5],[74,12,1],[72,13,1],[70,14,2],[70,16,.5],[72,16.5,.5],[74,17,1],[77,18.5,1.5],[75,20,1],[74,21,.5],[72,21.5,1.5],[68,24,1],[70,25,1],[72,26,1],[74,27,1],[75,28,4]]},
+   elevator:{bpm:80,sw:.5,lead:"vib",ch:[[41,[57,60,64,67]],[38,[57,60,62,65]],[43,[58,62,65,67]],[48,[58,60,64,67]],[45,[55,60,64,67]],[50,[57,60,62,66]],[43,[58,62,65,67]],[48,[58,60,64,70]]],
+    mel:[[72,0,2],[76,2,2],[74,4,3],[69,7,1],[70,8,2],[74,10,2],[72,12,4],[76,16,1],[74,17,1],[72,18,2],[69,20,1],[66,21,1],[69,22,2],[67,24,2],[70,26,2],[72,28,4]]}};
+  let pick = LOCKER_DEFAULT;
+  try { const q = new URLSearchParams(location.search).get("lockmus");
+    if (q && location.pathname.indexOf("/beta/") >= 0) localStorage.setItem("bcLockMus", q);
+    const v = localStorage.getItem("bcLockMus"); if (v && location.pathname.indexOf("/beta/") >= 0) pick = v === "off" ? null : v; } catch(_){}
+  if (!pick || !L[pick]) return;
+  const S = Object.assign({k: pick}, L[pick]);
+  let C = null, bus = null, iv = 0, n = 0, next = 0, on = false; const SRC = [];
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  function env(g, t, a, d, v){ g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + d); }
+  function tone(type, f, t, d, v, out, a){ const o = C.createOscillator(), g = C.createGain(); o.type = type; o.frequency.value = f; env(g, t, a || .01, d, v); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .05); SRC.push(o); if (SRC.length > 300) SRC.splice(0, 100); }
+  const ep = (m, t, d, v, out) => { tone("sine", hz(m), t, d, v, out, .008); tone("triangle", hz(m) * 2, t, d * .5, v * .25, out, .005); };
+  const vib = (m, t, d, v, out) => { tone("sine", hz(m), t, d + .6, v, out, .004); tone("sine", hz(m) * 4, t, d * .4, v * .18, out, .003); };
+  const chip = (m, t, d, v, out) => { const f = C.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 2200; f.connect(out); tone("square", hz(m), t, d * .9, v * .45, f, .01); };
+  const pad = (ms, t, d, v, out) => { const f = C.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900; f.connect(out); ms.forEach(m => tone("sawtooth", hz(m), t, d, v * .35, f, .35)); };
+  function noise(t, d, v, out, hp){ const nn = C.createBufferSource(), Ln = Math.ceil(C.sampleRate * d), b = C.createBuffer(1, Ln, C.sampleRate), x = b.getChannelData(0); for (let i = 0; i < Ln; i++) x[i] = Math.random() * 2 - 1; nn.buffer = b; const f = C.createBiquadFilter(); f.type = "highpass"; f.frequency.value = hp || 6000; const g = C.createGain(); env(g, t, .003, d, v); nn.connect(f); f.connect(g); g.connect(out); nn.start(t); SRC.push(nn); }
+  function bar(i, t0, out){ const b = 60 / S.bpm, [root, ch] = S.ch[i % 8], sw = S.sw, beat = k => t0 + k * b, off = k => t0 + (k + sw) * b;
+    if (S.k === "elevator") pad(ch, beat(0), 4 * b, .05, out);
+    else if (S.k === "lounge") [0, 2.5].forEach(k => ch.forEach(m => ep(m, k % 1 ? off(Math.floor(k)) : beat(k), b * 1.2, .035, out)));
+    else [0, 1.5, 3].forEach(k => ch.forEach(m => ep(m, k % 1 ? beat(Math.floor(k)) + .5 * b : beat(k), b * .7, .03, out)));
+    if (S.k === "lounge"){ const w = [root, root + 4, root + 7, root + (i % 2 ? 6 : 9)]; w.forEach((m, k) => tone("triangle", hz(m), beat(k), b * .9, .16, out, .01)); }
+    else if (S.k === "shop") [[root, 0, 1.5], [root + 7, 1.5, .5], [root + 7, 2, 1.5], [root, 3.5, .5]].forEach(([m, k, d]) => tone("sine", hz(m), beat(k), d * b, .2, out, .01));
+    else { tone("sine", hz(root), beat(0), 2 * b, .16, out, .05); tone("sine", hz(root + 7), beat(2), 2 * b, .12, out, .05); }
+    if (S.k === "lounge") for (let k = 0; k < 4; k++){ noise(beat(k), .09, .05, out, 5000); noise(off(k), .06, .03, out, 5000); }
+    if (S.k === "shop"){ for (let k = 0; k < 8; k++) noise(t0 + k * b / 2, .05, k % 2 ? .025 : .04, out, 7000); noise(beat(1), .08, .05, out, 1500); noise(beat(3), .08, .05, out, 1500); }
+    const fn = {ep, vib, chip}[S.lead];
+    S.mel.forEach(([m, st, d]) => { if (st >= (i % 8) * 4 && st < (i % 8) * 4 + 4){ const k = st - (i % 8) * 4, t = k % 1 ? (Math.abs(k % 1 - .5) < .01 ? beat(Math.floor(k)) + sw * b : beat(k)) : beat(k); fn(m, t, d * b * .95, S.lead === "chip" ? .09 : .07, out); } }); }
+  const shown = () => { const e = document.getElementById("bcpL"); return !!(e && !e.hidden && e.getClientRects().length && getComputedStyle(e).display !== "none"); };
+  const soundOn = () => { try { return localStorage.getItem("bcHomeMus") !== "0"; } catch(_){ return true; } };
+  function start(){ try { C = ac(); } catch(_){ return; } if (!C || C.state !== "running") return;
+    if (!bus){ bus = C.createGain(); bus.gain.value = 0; const lp = C.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5000; bus.connect(lp); lp.connect(AU.master); }
+    bus.gain.cancelScheduledValues(C.currentTime); bus.gain.setTargetAtTime(.8, C.currentTime, .6); n = 0; next = C.currentTime + .15; on = true; }
+  function stop(){ on = false; if (!bus || !C) return; bus.gain.cancelScheduledValues(C.currentTime); bus.gain.setTargetAtTime(0, C.currentTime, .1); const e = C.currentTime + .5; SRC.splice(0).forEach(o => { try { o.stop(e); } catch(_){} }); }
+  function tick(){ const want = shown() && soundOn() && !(window.BC_IN_GAME && BC_IN_GAME());
+    if (want && !on) start(); else if (!want && on) stop();
+    if (on && C){ const len = 4 * 60 / S.bpm; if (next < C.currentTime) next = C.currentTime + .05; while (next < C.currentTime + .8){ bar(n, next, bus); n++; next += len; } } }
+  iv = setInterval(tick, 200);
+  window.__lockMus = () => ({pick, on, bars: n, g: bus ? +bus.gain.value.toFixed(3) : null});
+})();
+</script>
 </body>
 <!-- practice d10 -->
 </html>
