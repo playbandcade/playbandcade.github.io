@@ -898,6 +898,24 @@ nav[aria-label=games]>[data-m=tune],.mgames>[data-mg="3"]{order:7}nav[aria-label
 #start .sline .smore{flex-basis:100%;text-align:center;margin:0!important}
 @media(min-width:900px) and (min-height:600px){#start .beston{display:none!important}}
 </style>
+<style>/* l3 (15 Dec, beta): phone + sideways-phone Menu = one centred full-screen sheet, not a right drawer */
+@media (max-width:700px),(max-height:500px){
+#moreDlg.side{position:fixed;inset:0;margin:auto!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border:2px solid var(--gold)!important;border-radius:18px;box-sizing:border-box}
+#moreDlg.side::backdrop{background:rgba(5,8,14,.82)}
+.phgames .btn{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding-left:8px;padding-right:8px}
+.phgames .btn .sdi{flex:0 0 auto}.phgames .btn .sdi svg{display:block}
+#moreBody .mtiles{grid-auto-rows:auto!important;align-items:stretch}#moreBody .mtile{min-height:56px}
+}
+@media (max-height:500px) and (min-width:520px){
+#moreDlg .dlg-head{padding:6px 12px}#moreDlg .dlg-head h2{font-size:22px}#moreDlg .dlg-head .btn{padding:6px 14px;min-height:0}
+#moreBody{padding:0 12px 10px}.phnote{margin:6px 0 4px;font-size:13px}#moreBody h3{margin:8px 0 4px!important}
+.phgames{grid-template-columns:repeat(4,minmax(0,1fr))}.phgames .btn{min-height:40px}
+.phlt{flex-direction:row;align-items:center;gap:12px}.phlt .lvlpick{flex:1 1 auto;min-width:0}.phlt .htempo{flex:0 0 auto}
+#moreBody .mtiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}#moreBody .mtile{min-height:48px;padding:6px 10px}
+}
+@media (max-height:500px) and (max-width:700px){.phgames .btn{font-size:10px;gap:5px;letter-spacing:max(.6px,.05em);padding-left:4px;padding-right:4px}}
+@media (max-height:500px) and (min-width:800px){#moreBody .mtiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+</style>
 </head>
 <body>
 <script>/* v3.41 remote join first: hide the start screen before anything else runs (30 Nov: QR landed on the home screen) */
