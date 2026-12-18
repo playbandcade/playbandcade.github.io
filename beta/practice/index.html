@@ -3296,7 +3296,7 @@ function endSyncShow(){ const box = $("endSync"); if (!box) return; const o = (G
 function dailyShareText(){ const d = new Date(), M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const D = dailyState(), dn = D.done || {}, rs = dn.res || G.bestRes || [], pts = dn.sc != null ? dn.sc : G.best;
   const sq = rs.map(st => st === "good" ? "\u{1F7E9}" : (st === "ok" || st === "short") ? "\u{1F7E8}" : "\u{1F7E5}").join("");   /* colored squares: the one exception to rule 74 */
-  const no = dailyNo(); return `BANDCADE DAILY ${no[0] === "#" ? no : M[d.getMonth()] + " " + d.getDate()}\nSCORE ${pts}\n${sq}\ncan you beat it? bandcade.com`; }
+  const no = dailyNo(); return `BANDCADE DAILY ${no[0] === "#" ? no : M[d.getMonth()] + " " + d.getDate()}\nSCORE ${pts}\n${sq}\n${window.__z30L ? __z30L(pts) : "can you beat it? bandcade.com"}`; }
 function dailyShareShow(){ const box = $("endShare"); if (!box) return; box.hidden = true; if (game !== "daily" || !(G.best > 0 || (dailyState().done || {}).sc > 0)) return;
   box.innerHTML = `<button class="btn" id="dShare" type="button">SHARE MY RESULT</button><span class="note" id="dShareOk" aria-live="polite"></span>`; box.hidden = false;
   $("dShare").onclick = async () => { const t = dailyShareText(), ok = $("dShareOk");
@@ -3703,7 +3703,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
   const SRC=(()=>{try{const t=new URLSearchParams(location.search).get("src");return ["fb","kit","dm","em","tf","tt","yt","tch"].includes(t)?"."+t:""}catch(_){return ""}})();
-  const VER = "z29f", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut","player_new","player_back","visit_back"]);
+  const VER = "z30", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut","player_new","player_back","visit_back"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -8032,6 +8032,33 @@ function BCFAN(c, out, f0, k){ const hz = m => 440 * Math.pow(2, (m - 69) / 12);
     [51, 58, 63, 67, 75].forEach(m => b2(m, .31, .23, .12)); osc("square", hz(75), f0 + .31, .2, .05, out);
     [46, 53, 58, 65, 70, 74, 77].forEach(m => b2(m, .5, 1.15, .1)); [70, 74, 77, 82].forEach((m, i) => osc("square", hz(m + 12), f0 + .5 + i * .06, .5, .035, out)); return 1.7; } }
 </script>
+<script id="z30h">/* z30 helpers (R4, 18 Dec): challenge links. ?beat=<score>&on=<MMDD> = a friend's Daily score. Device only, nothing sent. */
+(function(){
+  var q = {}; try { q = Object.fromEntries(new URLSearchParams(location.search)); } catch(_){}
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function md(d){ d = d || new Date(); return String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"); }
+  var C = null, b = parseInt(q.beat, 10);
+  if (b > 0 && b < 100000){ C = {sc: b, on: /^\d{4}$/.test(q.on || "") ? q.on : md()}; try { sessionStorage.setItem("bc-z30chal", JSON.stringify(C)); } catch(_){} }
+  else { try { C = JSON.parse(sessionStorage.getItem("bc-z30chal") || "null"); } catch(_){} }
+  function today(c){ return !!c && c.on === md(); }
+  function onTxt(c){ return M[+c.on.slice(0, 2) - 1] + " " + (+c.on.slice(2)); }
+  window.__z30C = function(){ return C; };
+  window.__z30T = function(){ return today(C); };
+  window.__z30B = function(){ if (!C) return ""; return today(C) ? "A friend scored " + C.sc + " on today's Daily.<br>One try to beat it." : "That challenge was for " + onTxt(C) + ".<br>Today's Daily is a new line: set the score to beat."; };
+  /* the share text's last line: a link that opens today's Daily with your score to beat */
+  window.__z30L = function(pts){ var beta = /^\/beta\//.test(location.pathname), n = parseInt(pts, 10) || 0;
+    var u = "bandcade.com/" + (beta ? "beta/" : "") + "practice/?go=daily" + (n > 0 ? "&beat=" + n + "&on=" + md() : "");
+    return (n > 0 ? "beat my score: " : "can you beat it? ") + u; };
+  /* first visit (nothing saved on this device, plain link): the start button goes straight into Speed Run level 1A */
+  window.__z30new = function(){ try {
+      if (q.go || q.c || q.g || q.lv || q.beat || q.daily || q.tut) return false;
+      if (localStorage.getItem("bcLast60")) return false;
+      var me = JSON.parse(localStorage.getItem("bandcade-practice-me") || "{}"); if (me.best && Object.keys(me.best).length) return false; if (me.dstk || me.daily) return false;
+      var g = JSON.parse(localStorage.getItem("bandcade-guest-v1") || "{}"); if (g.beats || (g.stars && Object.keys(g.stars).length)) return false;
+      var pl = JSON.parse(localStorage.getItem("bandcade-player-v1") || "{}"); if (pl.profiles && pl.profiles.length) return false;
+      return true; } catch(_){ return false; } };
+})();
+</script>
 <script id="d9lbootjs">
 /* d9o (Tyler 9 Dec 9:33pm): black start screen -> START WITH SOUND ON -> low synth rises + crackle -> fanfare -> old-TV static clears onto the cabinets.
    Once per tab session; bandcade.com's Practice card clears the flag, so coming from the front page always plays it. A tap skips it.
@@ -8058,7 +8085,7 @@ function BCFAN(c, out, f0, k){ const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   function go(){
     if (document.getElementById("bcBoot")) return;
     const o = document.createElement("div"); o.id = "bcBoot"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Start Bandcade Practice");
-    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><p class="z29v">' + (/[?&]go=daily/.test(location.search) ? "Today's Daily: one line, one try." : "Read a rhythm. Tap it in time.") + '<br>Free, no login.</p><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
+    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><p class="z29v">' + (window.__z30B && __z30B() || (/[?&]go=daily/.test(location.search) ? "Today's Daily: one line, one try." : "Read a rhythm. Tap it in time.")) + '<br>Free, no login.</p><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
     document.body.appendChild(o);
     try { document.getElementById("bcBootGo").focus({focusVisible: false}); } catch(_){}
     let run = false;
@@ -9101,6 +9128,98 @@ const LOCKER_DEFAULT = null;
 </script>
 <style id="z29c">@media(min-width:1600px) and (min-height:1000px){#ol1bd{zoom:1.14}}</style>
 <style id="z29e">@media(min-width:1100px) and (max-height:999px){#ol3o{display:block;column-count:2;column-gap:28px;max-width:1120px;padding-top:6px}#ol3o>*{break-inside:avoid;-webkit-column-break-inside:avoid}#ol3o>.lab{break-after:avoid;-webkit-column-break-after:avoid;margin:0 0 6px}#ol3o>.grp{margin:0 0 16px}#ol3o>:last-child{column-span:all;text-align:center;margin-top:10px}}</style>
+<style id="z30css">
+/* z30 (R4, 18 Dec): Daily streak + weekly freeze + BEATS on the home DAILY button */
+#home60 .t62 .dly .sk61{display:none!important}
+#home60 .t62 .dly .z30b{display:inline;font:inherit;letter-spacing:inherit;color:inherit}
+#home60 .t62 .dly .z30s{display:flex;align-items:center;gap:4px;margin-top:3px;font:400 7px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.08em;white-space:nowrap;overflow:hidden;color:#4A3A10}
+#home60 .t62 .dly .z30s b{font-weight:400;color:#10122A}
+#home60 .t62 .dly .z30fz{width:9px;height:9px;flex:none}
+#home60 .t62 .dly .z30fz.off{opacity:.35}
+#lv62 .z30i{margin:6px 0 2px;padding:8px 10px;border:2px solid #FFC42E;border-radius:10px;background:#151837;color:#FFF6E4;font:500 13px/1.4 Fredoka,system-ui,sans-serif;text-align:left}
+#lv62 .z30i b{color:#FFC42E;font:400 9px/1.6 PS2,"Press Start 2P",monospace;letter-spacing:.08em;display:block}
+#lv62 .z30i .fz{display:inline-flex;align-items:center;gap:5px}
+#lv62 .z30i svg{width:11px;height:11px;flex:none}
+#z30end{margin:6px auto 0;max-width:34em;text-align:center;font:500 14px/1.4 Fredoka,system-ui,sans-serif;color:#FFF6E4}
+#z30end b{color:#FFC42E;font:400 10px/1.6 PS2,"Press Start 2P",monospace;letter-spacing:.08em}
+@media (max-height:500px){#lv62 .z30i{font-size:12px;padding:5px 8px;margin:4px 0 0}}
+</style>
+<script id="z30">
+/* z30 (R4, 18 Dec 2026): reasons to come back. Device only, nothing sent. Never touches the Daily line generator.
+   1. Weekly streak freeze (decision 6 Dec "streak freeze one missed day/week"): miss ONE day and the streak stays; then 7 days before the next one.
+   2. Home DAILY button: streak days + freeze icon + "+50 BEATS" (the FIRST DAILY TODAY bonus that already exists) or DONE TODAY.
+   3. Daily setup: what the Daily pays (50 BEATS; streak bonus at 3, 7, 14, 30 days) + a friend's score to beat.
+   4. Daily end: friend's score vs yours.  5. First visit: the start button goes straight into Speed Run 1A. */
+(function(){
+  if (typeof P !== "object" || typeof dayKey !== "function") return;
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var SNOW = function(on){ var c = on ? "#5BD0E6" : "#8F96B8"; return '<svg class="z30fz' + (on ? "" : " off") + '" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="' + c + '" d="M3 0h1v7H3zM0 3h7v1H0zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5zM2 2h3v3H2z"/><path fill="#10122A" d="M3 3h1v1H3z"/></svg>'; };
+  function addDays(k, n){ var d = new Date(k + "T12:00:00"); d.setDate(d.getDate() + n); return dayKey(d); }
+  function S(){ P.dstk = P.dstk || {days: {}}; P.dstk.days = P.dstk.days || {}; return P.dstk; }
+  function gap(a, b){ return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); }
+  function ready(){ var s = S(); return !s.fz || gap(s.fz, dayKey()) >= 7; }
+  function back(){ var k = addDays(S().fz, 7), d = new Date(k + "T12:00:00"); return M[d.getMonth()] + " " + d.getDate(); }
+  function streak(){ try { return window.BCDSTREAK ? BCDSTREAK.now() : 0; } catch(_){ return 0; } }
+  function doneToday(){ try { return !!(window.BCDSTREAK && BCDSTREAK.today()) || !!(typeof dailyState === "function" && dailyState().done); } catch(_){ return false; } }
+  window.BCZ30 = {ready: ready, streak: streak};
+  /* 1. freeze: yesterday missed, the day before played, freeze ready -> yesterday counts (stored as 2; the live page reads any true value) */
+  var froze = false;
+  try { var s = S(), t = dayKey(), y = addDays(t, -1), y2 = addDays(t, -2);
+    if (!s.days[t] && !s.days[y] && s.days[y2] && ready()){ s.days[y] = 2; s.fz = y; froze = true; psave(); } } catch(_){}
+  /* 2. home DAILY button */
+  function home(){ var b = document.querySelector("#home60 #t62d .tx"); if (!b) return; var n = streak(), dn = doneToday(), fr = ready();
+    var a = (n ? '<b>STREAK ' + n + '</b>' : 'START A STREAK') + (n ? SNOW(fr) : "");
+    var c = dn ? " · DONE" : " · +50 BEATS", sub = b.querySelector(".sub");
+    var x = b.querySelector(".z30s"), z = b.querySelector(".z30b");
+    if (!x){ x = document.createElement("span"); x.className = "z30s"; b.appendChild(x); }
+    if (sub && (!z || z.parentNode !== sub)){ z = document.createElement("span"); z.className = "z30b"; sub.appendChild(z); }
+    if (!z) return;
+    if (x.dataset.h !== a){ x.dataset.h = a; x.innerHTML = a; }
+    if (z.textContent !== c) z.textContent = c;
+    /* small buttons (sideways phones): drop what doesn't fit rather than cut it */
+    z.style.display = ""; if (sub.scrollWidth > sub.clientWidth + 1) z.style.display = "none";
+    var sv = x.querySelector("svg"), ic = document.querySelector("#t62d .ic"); if (sv){ sv.style.display = ""; var r1 = sv.getBoundingClientRect(), r2 = ic ? ic.getBoundingClientRect() : null;
+      if (x.scrollWidth > x.clientWidth + 1 || (r2 && r2.width && r1.right > r2.left - 2 && r1.left < r2.right && r1.bottom > r2.top && r1.top < r2.bottom)) sv.style.display = "none"; }
+    var d = document.getElementById("t62d"); if (d){ var l = "Daily Challenge. " + (n ? "Streak " + n + (n === 1 ? " day" : " days") + ". " + (fr ? "Freeze ready." : "Freeze used, back " + back() + ".") : "Start a streak.") + (dn ? " Done today." : " Plus 50 BEATS today.");
+      if (d.getAttribute("aria-label") !== l) d.setAttribute("aria-label", l); } }
+  /* 3. Daily setup sheet */
+  function sheet(){ var g = document.getElementById("d10d"); if (!g || g.previousElementSibling && g.previousElementSibling.classList.contains("z30i")) return;
+    var n = streak(), fr = ready(), C = window.__z30C && __z30C(), ct = window.__z30T && __z30T(), p = document.createElement("div"); p.className = "z30i";
+    var h = (C && ct ? '<b>FRIEND\'S SCORE TO BEAT: ' + C.sc + '</b>' : "") + '<b>' + (doneToday() ? "TODAY'S DAILY IS DONE" : "+50 BEATS FOR TODAY'S ROUND") + '</b>'
+      + 'Streak bonus at 3, 7, 14 and 30 days. <span class="fz">' + SNOW(fr).replace('class="z30fz', 'class="') + (fr ? "Freeze ready: miss one day this week and your streak stays." : "Freeze used: back " + back() + ".") + '</span>';
+    p.innerHTML = h; g.parentNode.insertBefore(p, g);
+    var st = g.parentNode.querySelector("p.stk"); if (st) st.hidden = true; }
+  /* 4. Daily end: friend's score */
+  var _end = window.endGame; if (typeof _end === "function"){ endGame = function(){ var r = _end.apply(this, arguments);
+    try { var C = window.__z30C && __z30C(), x = document.getElementById("z30end");
+      if (typeof game !== "undefined" && game === "daily" && C && __z30T()){ var D = dailyState(), me = D.done && D.done.sc != null ? D.done.sc : (G.best || 0), at = document.getElementById("dstkEnd") || document.getElementById("endRank");
+        if (at){ if (!x){ x = document.createElement("p"); x.id = "z30end"; } at.insertAdjacentElement("afterend", x); x.hidden = false;
+          x.innerHTML = me > C.sc ? '<b>YOU BEAT YOUR FRIEND</b><br>' + me + ' vs ' + C.sc + '. Share yours back.' : me === C.sc ? '<b>A TIE</b><br>' + me + ' vs ' + C.sc + '. Share yours back.' : '<b>' + C.sc + ' TO BEAT</b><br>You scored ' + me + '. Tomorrow\'s line is a new chance.'; } }
+      else if (x) x.hidden = true; } catch(_){} return r; }; }
+  function toast(){ var t = document.getElementById("dstkToast"); if (!t){ t = document.createElement("div"); t.id = "dstkToast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.innerHTML = SNOW(true) + '<b>STREAK SAVED</b><span>Your weekly freeze covered yesterday. Play today to keep it going.</span>';
+    t.hidden = false; t.classList.remove("go"); void t.offsetWidth; t.classList.add("go"); setTimeout(function(){ t.hidden = true; }, 4200); }
+  /* 3b. Daily game screen: the DAILY #n pill says what this round is worth (or the friend's score), no new row (one-screen grid) */
+  function pill(){ var b = document.querySelector("#hudLv b"); if (!b || typeof game === "undefined" || game !== "daily") return; var t = b.textContent;
+    if (!/^DAILY\b/.test(t) || / · /.test(t)) return; var C = window.__z30C && __z30C(), ct = window.__z30T && __z30T();
+    var add = C && ct ? "BEAT " + C.sc : (doneToday() ? "" : "+50 BEATS"); if (add) b.textContent = t + " · " + add; }
+  try { new MutationObserver(pill).observe(document.getElementById("scrGame") || document.body, {childList: true, subtree: true, characterData: true}); } catch(_){}
+  /* 4b. Daily end screen: the freeze, in the streak line */
+  var _end2 = window.endGame; if (typeof _end2 === "function"){ endGame = function(){ var r = _end2.apply(this, arguments);
+    try { var x = document.getElementById("dstkEnd"); if (typeof game !== "undefined" && game === "daily" && x && !x.hidden && !x.querySelector(".z30x")){ var sp = document.createElement("span"); sp.className = "z30x";
+      sp.textContent = ready() ? " Freeze ready: miss one day this week and your streak stays." : " Freeze used: back " + back() + "."; var c = x.querySelector(".dsc"); c ? x.insertBefore(sp, c) : x.appendChild(sp); } } catch(_){} return r; }; }
+  var tick = 0, toasted = !froze;
+  setInterval(function(){ try { var h = document.getElementById("home60"); if (h && h.getClientRects().length){ home(); if (!toasted && !document.getElementById("bcBoot")){ toasted = true; setTimeout(toast, 600); } }
+    var l = document.getElementById("lv62"); if (l && !l.hidden) sheet(); } catch(_){} }, 400);
+  /* 5. first visit: one tap from the start screen into Speed Run 1A (the tutorial runs inside it as before) */
+  var want = false;
+  document.addEventListener("click", function(e){ var t = e.target && e.target.closest && e.target.closest("#bcBootGo,#bcBootNo"); if (!t || want) return; if (!(window.__z30new && __z30new())) return; want = true;
+    var t0 = Date.now(), iv = setInterval(function(){ var c = document.getElementById("t62c");
+      if (Date.now() - t0 > 15000){ clearInterval(iv); return; }
+      if (!document.getElementById("bcBoot") && c && c.getClientRects().length){ clearInterval(iv); setTimeout(function(){ try { c.click(); } catch(_){} }, 350); } }, 150); }, true);
+})();
+</script>
+
 </body>
 <!-- practice d10 -->
 </html>
