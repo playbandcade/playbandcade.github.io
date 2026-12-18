@@ -2413,7 +2413,8 @@ const QN = () => cfg.ts === "6/8" ? "♩." : "♩";
 function dayKeyLocal(d = __dnow()){ return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
 function hashStr(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
 /* v3.41: ONE Daily line for everyone (7:11pm 30 Nov): the day picks the level. Weekdays cycle levels 1-10 Intermediate; weekends = that level's Hard ("weekend boss"). Live's 📅 Today's Daily shows the same line. */
-function dailyLv(day){ const d = day || dayKeyLocal(), ms = Date.parse(d + "T12:00:00Z"), n = Math.floor(ms / 864e5), dow = new Date(ms).getUTCDay(); return subIdx(((n % 10) + 10) % 10, dow === 0 || dow === 6 ? 2 : 1); }
+const HDON = d => d >= "2026-12-18" && !(d >= "2026-12-23" && d <= "2027-01-03");   /* hard Daily on (winter break Dec 23 - Jan 3 kept easy: kit sheet) */
+function dailyLv(day){ const d = day || dayKeyLocal(), ms = Date.parse(d + "T12:00:00Z"), n = Math.floor(ms / 864e5), dow = new Date(ms).getUTCDay(); if (HDON(d)){ /* HARD DAILY (Tyler 15 Dec): Mon-Thu levels 6-10 + 13-15 step B (11-12 skipped: easy review levels), Fri-Sun levels 13-20 step C = HARD MODE */ const WDL = [5,6,7,8,9,12,13,14]; return (dow === 5 || dow === 6 || dow === 0) ? subIdx(12 + ((n % 8) + 8) % 8, 2) : subIdx(WDL[((n % WDL.length) + WDL.length) % WDL.length], 1); } return subIdx(((n % 10) + 10) % 10, dow === 0 || dow === 6 ? 2 : 1); }
 /* RULE 82 (run P, 7 Dec): every Daily line has some challenge (attacks + rests to count, something shorter than the beat, never all held notes).
    Frozen (lines never change): every date up to 2026-12-07 + the play-along video dates 8, 10, 15, 17 Dec. */
 const DCH_FROZEN = ["2026-12-08", "2026-12-10", "2026-12-15", "2026-12-17"];
@@ -2424,7 +2425,8 @@ function dailyChal(L, ts){ const T = {"4/4":[4, 1], "3/4":[3, 1], "2/4":[2, 1], 
   return {att, rst, need, sub, held, ok, score: att + rst + Math.min(sub, 4) - 3 * held}; }
 /* 12 Dec (Tyler card): per-date salt overrides for Dailies that came out too easy. Dec 16 = "8 8 rest 8 8 | dotted half" (Daily 19 video uses the same line) */
 const DCH_SALT = {"2026-12-16": "|r3"};
-function dailyRule(day, lv, gen){ if (DCH_SALT[day]) return gen(DCH_SALT[day]); const L0 = gen(""); if (day <= "2026-12-07" || DCH_FROZEN.includes(day)) return L0;
+function dailyChalH(L, ts, day){ const c = dailyChal(L, ts), T = {"4/4":4, "3/4":3, "2/4":2, "6/8":2}[ts] || 4, dw = new Date(Date.parse(day + "T12:00:00Z")).getUTCDay(), hard = dw === 5 || dw === 6 || dw === 0, nb = L.bars.length; const TH = {"4/4":4, "3/4":3, "2/4":2, "6/8":3}[ts] || 4, thin = L.bars.filter(b => b.ev.filter(e => !e.tc).length < TH).length; const ok = c.ok && c.held === 0 && thin <= (nb === 4 ? 1 : 0) && c.sub >= (hard ? 4 : 2) && c.att >= (hard ? (T + 2) * nb : T * nb); return {...c, thin, ok, score: c.score - 9 * c.held - 5 * thin}; }
+function dailyRule(day, lv, gen){ if (DCH_SALT[day]) return gen(DCH_SALT[day]); const L0 = gen(""); if (day <= "2026-12-07" || DCH_FROZEN.includes(day)) return L0; if (HDON(day)){ const ts = (SUBS[lv] || SUBS[0]).ts || "4/4"; let best = L0, bs = dailyChalH(L0, ts, day); if (bs.ok) return L0; for (let k = 1; k <= 60; k++){ const L = gen("|r" + k), c = dailyChalH(L, ts, day); if (c.ok) return L; if (c.score > bs.score){ best = L; bs = c; } } return best; }
   const ts = (SUBS[lv] || SUBS[0]).ts || "4/4"; let best = L0, bs = dailyChal(L0, ts); if (bs.ok) return L0;
   for (let k = 1; k <= 40; k++){ const L = gen("|r" + k), c = dailyChal(L, ts); if (c.ok) return L; if (c.score > bs.score){ best = L; bs = c; } }
   return best; }
@@ -3000,7 +3002,7 @@ function srJudge(){
   const shorts = res.filter(r => r.st === "short").length;
   const pass = hits / exp.length >= .8 && extra <= 2 && !restBad;
   markFeedback(res); const fbTxt = feedbackLine(res, extra); G.fbTxt = fbTxt; dayMark(); if (pass){ const ci = G.kind === "marathon" ? G.lvCur : cfg.lv; clearMark(ci); if (G.kind !== "daily"){ P.clearSR = P.clearSR || {}; if (!P.clearSR[ci]){ P.clearSR[ci] = dayKey(); psave(); } } }
-  syncHint(res); syncAskCheck(res, hits, exp.length);
+  syncHint(res); syncAskCheck(res, hits, exp.length, pass);
   if (G.kind === "daily"){ const D = dailyState(), first = !D.tries; D.tries++; psave(); G.tries++;
     const T = dailyTempoX(G.bpm), sc = Math.round(1000 * G.acc * G.acc * T * (first ? 1.2 : 1));
     if (sc >= G.best){ G.best = sc; G.bestFirst = first; G.bestBits = {acc: G.acc, T, first}; G.bestRes = (res || []).map(r => r.st); } G.score = G.best; hud(); jingle(pass ? "point" : "buzz");
@@ -3018,7 +3020,11 @@ function srJudge(){
   if (pass){ const gain = Math.round(pts * G.bpm / 80); G.score += gain; G.round++; jingle("point"); const pf = typeof srPerf === "function" && srPerf(res, extra);
     say(`${pf ? "PERFECT!" : "CLEAN!"} +${gain}`, fbTxt);
     G.prevBpm = G.bpm; G.topBpm = G.bpm; G.bpm = srNextBpm(G.bpm, G.round); G.keepLine = SR_SAME > 1 && G.round % SR_SAME !== 0; hud(); controls(`<button class="btn" id="nx">Faster: ${QN()} ${G.bpm} ▶</button>`); $("nx").onclick = srNew; autoNext(srNew); lvUpCheck(); }
-  else { G.lineFail = 1; G.pstreak = 0; G.lives--; jingle("buzz"); hud(); livesHit();
+  else { G.lineFail = 1; G.pstreak = 0;
+    if (!G.zFreeUsed && !G.round && G.kind === "speed" && G.lives != null){ G.zFreeUsed = 1; jingle("buzz"); hud();   /* z28: first missed line = free try */
+      say("FREE TRY: NO LIFE LOST", `${hits} of ${exp.length} notes in time. ${fbTxt}`);
+      controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; return; }
+    G.zFreeUsed = 1; G.lives--; jingle("buzz"); hud(); livesHit();
     say(G.lives ? "OOPS! −1 LIFE" : "OUT OF LIVES", `${hits} of ${exp.length} notes in time. ${fbTxt}`);
     if (G.lives) { controls(`<button class="btn" id="nx">Try again ▶</button>`); $("nx").onclick = () => { G.taps = []; srDraw(); }; }
     else { const ex = () => G.kind === "marathon" ? `Reached ${SUBS[G.lvCur].id} ${SUBS[G.lvCur].n} · ${G.round} clean lines` : `Top speed ${QN()} ${G.round && G.topBpm ? G.topBpm : G.bpm} · ${G.round} clean lines`;
@@ -3632,11 +3638,14 @@ function contTile(){ return ""; /* OL3: old tile retired */ const g = P.lastG; i
 /* ---------- "HAVE YOU SYNCED?" (2 Dec ~10pm): in the first 1-2 tap attempts of a session, 60%+ of the hits early (or late) by more than 60 ms
    on average = the phone's delay, not the player -> one prompt with SYNC NOW (straight to Tap sync, then back to the same game + level).
    Also on a first attempt under 50% when this device has never synced. Once per session; "Don't ask again" is kept on this device. ---------- */
-function syncAskCheck(res, hits, total){ if (G.kind === "daily" || G.mic || SESS.asked || P.noSyncAsk) return; SESS.tries++; if (SESS.tries > 2) return;
+function syncAskCheck(res, hits, total, pass){ if (G.kind === "daily" || G.mic || SESS.asked || P.noSyncAsk) return;
+  /* z28 first-run: only on headphones or Bluetooth (a real output delay), and only after 2 missed lines this session */
+  let ol = 0; try { ol = ac().outputLatency || 0; } catch(_){} const hp = (P.hearOut && P.hearOut !== "speaker") || ol > .06; if (!hp) return;
+  if (pass === false) SESS.zMiss = (SESS.zMiss || 0) + 1; if ((SESS.zMiss || 0) < 2 || pass) return; SESS.tries = 1;
   const d = (res || []).filter(r => r.st === "good" || r.st === "ok" || r.st === "short").map(r => r.d); let why = null;
   if (d.length >= 4){ const mean = d.reduce((a, b) => a + b, 0) / d.length, late = d.filter(x => x > .035).length / d.length, early = d.filter(x => x < -.035).length / d.length;
     if (late >= .5 && mean > .04) why = {dir: "late", ms: Math.round(mean * 1000)}; else if (early >= .5 && mean < -.04) why = {dir: "early", ms: Math.round(-mean * 1000)}; }
-  if (!why && SESS.tries === 1 && total > 0 && !P.sync && !P.synced && hits / total < .5) why = {dir: null, tough: hits / total < .5};
+  if (!why && SESS.tries === 1 && total > 0 && !P.sync && !P.synced) why = {dir: null, tough: true};   /* z28: 2 missed lines on headphones + never synced */
   if (why){ SESS.asked = true; SESS.why = why; setTimeout(() => syncAsk(why), 0); } }
 function syncAsk(why){ if (!$("scrGame").classList.contains("judged") || $("scrGame").hidden || ($("lvSheet") && !$("lvSheet").hidden)){ SESS.asked = false; return; }   /* d9p: the player has already moved on */ { const wt = 1450 - (Date.now() - (window.__lifeT || 0)); if (wt > 0 && !why._lw){ why._lw = 1; setTimeout(() => syncAsk(why), wt); return; } }  /* d59g: wait for the -1 LIFE flash */ cancelAuto(); let d = $("syncAsk"); if (!d){ d = document.createElement("div"); d.id = "syncAsk"; d.className = "lvsheet"; document.body.appendChild(d); }
   const g = game, lv = cfg.lv, S = SUBS[lv];
@@ -3694,7 +3703,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
   const SRC=(()=>{try{const t=new URLSearchParams(location.search).get("src");return ["fb","kit","dm","em","tf","tt","yt","tch"].includes(t)?"."+t:""}catch(_){return ""}})();
-  const VER = "d9w", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut","player_new","player_back","visit_back"]);
+  const VER = "z29f", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut","player_new","player_back","visit_back"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -4356,7 +4365,7 @@ const BCSP = (() => {
       for (let y = 25; y < 46; y++) { const s = capeW(y); R(14 - s, y, 20 + 2 * s, 1, DK); R(15 - s, y, 18 + 2 * s, 1, cc); for (const k of [-.92, -.62, .62, .92]) { const x = Math.round(24 + k * (9 + s)); P(x, y, cd); P(x + 1, y, cl); } }
       for (let i = -18; i <= 18; i++) { const y = 45 + ((Math.floor((i + 40 + sw) / 4)) % 2); if (Math.abs(i) < 14) { P(24 + i, y, cd); P(24 + i, y + 1, DK); } }
       if (L.back === 'capegold') for (let y = 26; y < 46; y++) { const s = capeW(y); P(15 - s, y, GOLD); P(32 + s, y, GOLD); } }
-    if (L.back === 'jet') { for (const [x, s] of [[6.5, -1], [33.5, 1]]) { const f = (t >> 1) % 2; mass([[x + 1.5, 40], [x + 6.5, 40], [x + 5.4, 43.5 + f], [x + 4, 46 + f], [x + 2.6, 43.5 + f]], { s: .5, ol: null, c: '#FF8A2E', l: '#FFC42E', d: '#E5464B' }); R(x + 3, 40, 2, 3 + f, '#FFF1B8');
+    if (L.back === 'jet') { for (const [x, s] of [[9, -1], [31, 1]]) {   /* lk4: tanks closer in */ const f = (t >> 1) % 2; mass([[x + 1.5, 40], [x + 6.5, 40], [x + 5.4, 43.5 + f], [x + 4, 46 + f], [x + 2.6, 43.5 + f]], { s: .5, ol: null, c: '#FF8A2E', l: '#FFC42E', d: '#E5464B' }); R(x + 3, 40, 2, 3 + f, '#FFF1B8');
         shp(x, 20, 8, 18, 4, DK); shp(x + 1, 21, 6, 16, 3, '#AEB9D6'); R(x + 2, 23, 1, 11, '#F2F6FF'); R(x + 6, 24, 1, 11, '#6F7BA0'); R(x + 1, 27, 6, 2, '#E5464B'); R(x + 1, 27, 6, .5, '#FF9A8F'); rbox(x + 1, 37, 6, 3, '#4A5272', 1); } }
     if (L.back === 'wings') { const fl = (t >> 2) % 2; for (const s of [-1, 1]) { const X = v => 24 + s * v, pt = a => a.map(([x, y]) => [X(x), y - (x > 12 ? fl : 0)]);
         mass(pt([[7, 26], [13, 18], [19, 12.5], [20.6, 16], [22.6, 21], [21.6, 27], [22, 33], [18.6, 30.6], [17, 36.5], [13.6, 33.4], [11, 38], [8, 34]]), { s: .5, c: '#8A55D8', l: '#B98BFF', d: '#5B2FA6' });
@@ -4390,8 +4399,8 @@ const BCSP = (() => {
     if (L.back === 'cape' || L.back === 'capegold') { const cc = L.back === 'cape' ? '#C8343C' : '#4B2E9E'; for (const [x, s] of [[14, 1], [30, -1]]) { R(x, 24, 4, 5, DK); R(x + (s > 0 ? 0 : 1), 25, 3, 3, cc); } R(18, 27, 12, 1, GOLD); box(22, 26, 4, 4, GOLD); P(23, 27, GOLDL); }
     if (L.back === 'jet') { for (const x of [17, 28.5]) { R(x - .5, 25, 3.5, 11, DK); R(x, 25, 2.5, 10.5, '#4A5272'); R(x, 25, .5, 10.5, '#AEB9D6'); } R(17, 31, 14, 2.5, DK); R(17, 31.5, 14, 1.5, '#4A5272'); R(22.5, 31, 3, 2.5, '#E5464B'); }
     if (L.back === 'pack' || L.back === 'case') { const c = L.back === 'pack' ? '#A94D20' : '#5B4433'; if (L.back === 'pack') { for (const x of [17, 28.5]) { R(x - .5, 25, 3.5, 11, DK); R(x, 25, 2.5, 10.5, '#8A4520'); R(x, 25, .5, 10.5, '#C9783F'); R(x - .5, 31, 3.5, 2, DK); R(x, 31, 2.5, 1.5, GOLD); R(x, 31, 2.5, .5, GOLDL); } } else for (let i = 0; i < 11; i++) { R(29 - i, 26 + i, 4, 1, DK); R(30 - i, 26 + i, 2, 1, '#5B6A9E'); } }
-    if (L.head === 'pencil') { const ax = 38.4, ay = 6.6, bx = 32.2, by = 20.4, n = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / n, uy = (by - ay) / n, w = u => u < 3.6 ? Math.max(.12, u / 3.6 * 1.5) : 1.5, pc = (u, v) => u < 1.3 ? '#2B2D3A' : u < 3.6 ? '#F3D9AE' : v < -.45 ? GOLDD : v > .5 ? GOLDL : GOLD;
-      for (const pass of [0, 1]) for (let y = 3; y < 20; y += .5) for (let x = 29; x < 43; x += .5) { const dx = x + .25 - ax, dy = y + .25 - ay, u = dx * ux + dy * uy, v = -dx * uy + dy * ux; if (pass ? u >= 0 && u <= n && Math.abs(v) <= w(u) : u >= -.7 && u <= n && Math.abs(v) <= w(Math.max(0, u)) + .8) R(x, y, .5, .5, pass ? pc(u, v) : DK); } }   // drawn behind the head: the ear and the hair cover the rest
+    const PEN = cut => { const ax = 36.9, ay = 9.1, bx = 30.7, by = 22.9, n = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / n, uy = (by - ay) / n, w = u => u < 3.6 ? Math.max(.12, u / 3.6 * 1.5) : 1.5, pc = (u, v) => u < 1.3 ? '#2B2D3A' : u < 3.6 ? '#F3D9AE' : v < -.45 ? GOLDD : v > .5 ? GOLDL : GOLD;
+      for (const pass of [0, 1]) for (let y = 5; y < 24; y += .5) for (let x = 27; x < 42; x += .5) { const dx = x + .25 - ax, dy = y + .25 - ay, u = dx * ux + dy * uy, v = -dx * uy + dy * ux; const thr = cut ? cut + 1.1 * Math.sin(v * 3.1 + 1) + ((((x * 2) | 0) * 5 + ((y * 2) | 0) * 3) % 3 - 1) * .5 : 0; if (cut && u > thr){ if (pass && u < thr + 1 && Math.abs(v) <= w(Math.min(u, n)) + .3 && (((x * 2) | 0) + ((y * 2) | 0)) % 2 === 0) R(x, y, .5, .5, shade(HAIRS[L.hairCol] || HAIRS.brown, .72)); continue; }   /* z27: hair edge, not a flat cut */ if (pass ? u >= 0 && u <= n && Math.abs(v) <= w(u) : u >= -.7 && u <= n && Math.abs(v) <= w(Math.max(0, u)) + .8) R(x, y, .5, .5, pass ? pc(u, v) : DK); } }; if (L.head === 'pencil') PEN(0);   /* lk4: lower + left */   // drawn behind the head: the ear and the hair cover the rest
     // neck + head
     R(21, 24, 6, 2, sk2);
     rbox(13, 15, 4, 5, skin, 2); rbox(31, 15, 4, 5, skin, 2);                     // ears
@@ -4413,6 +4422,7 @@ const BCSP = (() => {
     HSK = skin;
     if (!HATY[L.head]) hair(L.hairStyle || 'short', hc);
     else { const hy = HATY[L.head]; if (hy > 13) R(16, 13, 16, 2, hc); C.save(); C.beginPath(); C.rect(0, hy, 48, 48); C.clip(); hair(L.hairStyle || 'short', hc); C.restore(); }
+    if (L.head === 'pencil' && !['short', 'swoop', 'fade', 'shaved', 'spiky'].includes(L.hairStyle || 'short')) PEN(7.5);   /* lk4: big hair: the pencil is tucked into it, not hidden behind it */
     if (L.face === 'shades') { box(18, 16, 6, 4, DK, DK); box(25, 16, 6, 4, DK, DK); R(23, 17, 3, 1, DK); P(19, 17, '#7FA7E8'); P(26, 17, '#7FA7E8'); R(15, 17, 3, 1, DK); R(30, 17, 3, 1, DK); }
     if (L.head === 'headphones') { R(15, 6, 18, 2, DK); R(16, 7, 16, 1, CORAL); R(13, 8, 3, 6, DK); R(32, 8, 3, 6, DK); box(11, 13, 6, 8, CORAL); box(31, 13, 6, 8, CORAL); R(12, 15, 1, 4, '#FFB0A2'); R(32, 15, 1, 4, '#FFB0A2'); }
     if (L.head === 'beanie') { const bc = '#3E7BD6', bd = '#2A559E', bl = '#7FB0F2'; shp(21, 0, 7, 6, 2, DK); shp(22, 1, 5, 4, 1, CREAM); P(23, 2, WHITE); P(25, 3, '#CFC6B2'); shp(13, 3, 22, 11, 7, DK); shp(14, 4, 20, 9, 6, bc); for (let x = 16; x < 33; x += 3) { for (let y = 5 + (Math.abs(x - 24) > 6 ? 3 : 0); y < 10; y++) P(x, y, bd); } R(17, 6, 5, 1, bl); rbox(12, 10, 24, 5, bd, 2); for (let x = 14; x < 34; x += 2) R(x, 11, 1, 3, bc); R(14, 11, 20, 1, bl); }
@@ -4431,7 +4441,7 @@ const BCSP = (() => {
       const f = (t >> 1) % 2; mass([[14, 9], [13.4, 4 + f], [16, 6], [17, 1 - f], [20, 5], [24, -2 + f], [28, 5], [31, 1 - f], [32, 6], [34.6, 4 + f], [34, 9]], { s: .5, c: '#FF7A2E', l: '#FFB84A', d: '#E5464B' }); mass([[16.5, 9], [17.5, 5 + f], [20.5, 7], [24, 2 + f], [27.5, 7], [30.5, 5 + f], [31.5, 9]], { s: .5, ol: null, c: '#FFE36A', l: '#FFF6C8', d: '#FFC42E' });
       rbox(13.5, 8, 21, 5, '#2B2E3C', 1); R(14.5, 9, 19, .5, '#7A83A8'); for (const x of [16, 23, 30]) { R(x - .5, 9.5, 3, 2.5, DK); R(x, 10, 2, 1.5, '#FF4D6A'); R(x, 10, 1, .5, '#FFC4CF'); } C.restore(); }
     if (L.face === 'odd') { // one big lens, one small: 5/8 and 7/8
-      R(15, 17, 18, 1.5, '#6B3F1E'); shp(15, 12.5, 10, 10, 4, DK); shp(15.5, 13, 9, 9, 4, '#D9963A'); shp(16.5, 14, 7, 7, 3, DK); shp(17, 14.5, 6, 6, 2, '#5FD8C8'); R(18, 15.5, 2, 1, WHITE); R(18, 16.5, 1, 1, WHITE); shp(25.5, 14.5, 6, 6, 2, DK); shp(26, 15, 5, 5, 2, '#D9963A'); R(27, 16, 3, 3, '#FFC42E'); R(27, 16, 1, 1, WHITE); }
+      R(15, 17, 18, 1.5, '#6B3F1E'); shp(15.5, 13.75, 8, 8, 3, DK); shp(16, 14.25, 7, 7, 3, '#D9963A'); shp(17, 15.25, 5, 5, 2, DK); shp(17.5, 15.75, 4, 4, 2, '#5FD8C8'); R(18.5, 16.25, 1.5, 1, WHITE); shp(24.5, 13.75, 8, 8, 3, DK); shp(25, 14.25, 7, 7, 3, '#D9963A'); shp(26, 15.25, 5, 5, 2, DK); shp(26.5, 15.75, 4, 4, 2, '#FFC42E'); R(27.5, 16.25, 1.5, 1, WHITE); }
     if (L.face === 'threed') { // two colors at once: four against three
       R(14.5, 15, 19, .5, DK); R(14.5, 15, 1, 2, DK); R(32.5, 15, 1, 2, DK); rbox(15.5, 14, 17, 6.5, '#F7F3E8', 1); R(17, 15.5, 6, 3.5, '#E5303C'); R(25, 15.5, 6, 3.5, '#1F8FE0'); R(17.5, 16, 2, 1, '#FF9AA2'); R(25.5, 16, 2, 1, '#A5DCFF'); R(23.5, 19, 1, 1.5, DK); }
     if (L.head === 'cap') { // smaller: the crown is as wide as the head, the brim barely wider
@@ -8048,7 +8058,7 @@ function BCFAN(c, out, f0, k){ const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   function go(){
     if (document.getElementById("bcBoot")) return;
     const o = document.createElement("div"); o.id = "bcBoot"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Start Bandcade Practice");
-    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
+    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><p class="z29v">' + (/[?&]go=daily/.test(location.search) ? "Today's Daily: one line, one try." : "Read a rhythm. Tap it in time.") + '<br>Free, no login.</p><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
     document.body.appendChild(o);
     try { document.getElementById("bcBootGo").focus({focusVisible: false}); } catch(_){}
     let run = false;
@@ -8693,7 +8703,7 @@ body[data-ol2g="daily"] #scrGame #hudLv{justify-content:center;gap:14px;padding-
     if (!latAsked && ol > .06 && !P.synced){ latAsked = true; ZMC.ask("YOUR SOUND HAS A DELAY", `About ${Math.round(ol * 1000)} ms (Bluetooth?). A 10-second tap sync fixes it.`, [["TAP SYNC (10 SEC)", () => syncScreen(then)], ["CARRY ON", then]]); return; }
     then(); }
   if (typeof lvsPlay === "function"){ const _lp = lvsPlay; lvsPlay = function(){ const self = this, a = arguments, go = () => _lp.apply(self, a);
-    try { const g = LVS.st && LVS.st.g; if (g && g !== "daily" && !P.hearOut){ hearAsk(go); return; } if (g && g !== "daily" && P.hearOut !== "speaker"){ latCheck(go); return; } } catch(_){}
+    try { const g = LVS.st && LVS.st.g; if (g && g !== "daily" && !P.hearOut){ P.hearOut = "speaker"; psave(); }   /* z28: SPEAKER pre-picked, no question; sync is offered after 2 missed lines on headphones */ } catch(_){}
     return go(); }; }
 
   /* ---------- P0: the sound output changed (headphones in/out, Bluetooth): mic check or carry on ---------- */
@@ -8970,6 +8980,127 @@ if (typeof BCFAN === "function"){ const _bf = BCFAN; BCFAN = window.BCFAN = func
   addEventListener("orientationchange", () => setTimeout(() => { setVh(); sync(); kick(); }, 250));
 })();
 </script>
+
+<style id="z27css">
+/* z27 (row 615) sideways home: right-hand column centred vertically beside the machines; CONTINUE arrow never crosses its word */
+@media (orientation:landscape) and (max-height:500px){
+ html.z26rail #home60.lcab{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr)!important;row-gap:8px}
+ html.z26rail #home60.lcab .c61 .stg{grid-row:1/5!important}
+ html.z26rail #home60.lcab .t62,html.z26rail #home60.lcab .d60{grid-row:2!important;align-self:end}
+ html.z26rail #home60.lcab .c61 .inf{grid-row:3!important;align-self:start}
+ html.z26rail #home60 #t62c{position:relative;container-type:inline-size}
+ html.z26rail #home60 #t62c .tx{flex:1 1 auto!important;min-width:0}
+ html.z26rail #home60 #t62c .lb{font-size:clamp(7px,8.6cqi,10px)!important;letter-spacing:.08em}
+ html.z26rail #home60 #t62c .ic{position:absolute!important;right:7px;bottom:7px;width:14px!important;height:14px!important}
+ html.z26rail #home60 #t62c .ic svg{width:8px;height:14px}
+}
+/* z27 (row 615-4): tempo glyphs in the game title drawn as pixel shapes on the font's grid (same size + baseline as the text) */
+#msg .z27g{display:inline-block;height:.875em;width:auto;vertical-align:baseline;fill:currentColor;shape-rendering:crispEdges;margin:0 .02em}
+#msg .z27g.ar{height:.875em}
+</style>
+<script id="z27js">
+(function(){
+  const NOTE = '<svg class="z27g" viewBox="0 0 5 7" role="img" aria-label="quarter note"><rect x="4" y="0" width="1" height="6"/><rect x="1" y="4" width="3" height="1"/><rect x="0" y="5" width="4" height="1"/><rect x="0" y="6" width="3" height="1"/><rect x="1" y="4" width="0" height="0"/></svg>';
+  const DOT = '<svg class="z27g" viewBox="0 0 2 7" role="img" aria-label="dotted"><rect x="1" y="5" width="1" height="1"/></svg>';
+  const ARR = '<svg class="z27g ar" viewBox="0 0 8 7" role="img" aria-label="to"><rect x="0" y="3" width="7" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="6" y="2" width="1" height="3"/></svg>';
+  const E = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const msg = document.getElementById("msg"); if (!msg) return;
+  function fit(){ if (!msg.clientWidth) return; msg.style.removeProperty("font-size"); let f = parseFloat(getComputedStyle(msg).fontSize), k = 0;
+    while (msg.scrollWidth > msg.clientWidth && f > 9 && k++ < 40){ f -= .5; msg.style.setProperty("font-size", f + "px", "important"); } }
+  const _say = say;
+  window.say = say = function(big, small){ const r = _say.apply(this, arguments);
+    try { const t = String(big == null ? "" : big);
+      if (/[♩→]/.test(t)){ msg.innerHTML = E(t).replace(/♩\./g, NOTE + DOT).replace(/♩/g, NOTE).replace(/ ?→ ?/g, " " + ARR + " "); msg.setAttribute("aria-label", t); }
+      else msg.removeAttribute("aria-label");
+      fit(); } catch(_){}
+    return r; };
+  /* the title is often set while the game screen is still hidden (width 0): fit again once it has a size */
+  try { new ResizeObserver(() => fit()).observe(msg); } catch(_){}
+  /* runs after the older fitMsg observer (registered first), which allowed a 1 px overflow = "..." */
+  try { new MutationObserver(fit).observe(msg, {childList: true, characterData: true, subtree: true}); } catch(_){}
+  try { document.fonts && document.fonts.ready.then(fit); } catch(_){}
+})();
+</script>
+<style id="z29css">
+/* z29 (1): boot value line */
+#bcBoot .z29v{margin:2px 0 14px;font:500 16px/1.35 Fred,Fredoka,sans-serif;color:#FFF6E4;text-align:center;opacity:.92}
+@media(max-height:420px){#bcBoot .z29v{margin:0 0 6px;font-size:12px}#bcBoot .z29v br{display:none}}
+@media(max-height:365px){#bcBoot .z29v{display:none}}
+/* z29 (2): small sideways home, DAILY tile text fits */
+@media(orientation:landscape) and (max-width:700px){
+ html.z26rail #home60 #t62d{position:relative;container-type:inline-size}
+ html.z26rail #home60 #t62d .ic{position:absolute!important;right:6px;bottom:6px;width:16px!important;height:16px!important}
+ html.z26rail #home60 #t62d .tx{flex:1 1 auto!important;min-width:0}
+ html.z26rail #home60 #t62d .lb{font-size:clamp(9px,13cqi,15px)!important;white-space:nowrap;letter-spacing:.06em}
+ html.z26rail #home60 #t62d .sub{font-size:clamp(6px,7.4cqi,9px)!important;white-space:nowrap}}
+/* z29 (3): small sideways game HUD: drop the game-name word (icon stays) so the level pill shows */
+@media(orientation:landscape) and (max-width:700px){#hudL,#hudLives>small,#hudR>small{display:none!important}}
+/* z29 (4): 320 px portrait: player card title fits */
+@media(max-width:340px){#bcpCard .bcp-t b{font-size:clamp(14px,5.2vw,19px)!important}}
+/* z29 (5): pixel quarter note in the HUD tempo */
+#hudM .z27g{display:inline-block;height:.875em;width:auto;vertical-align:baseline;fill:currentColor;shape-rendering:crispEdges;margin:0 .15em 0 0}
+</style>
+<script id="z29js">
+(function(){
+  const NOTE = '<svg class="z27g" viewBox="0 0 5 7" role="img" aria-label="quarter note"><rect x="4" y="0" width="1" height="6"/><rect x="1" y="4" width="3" height="1"/><rect x="0" y="5" width="4" height="1"/><rect x="0" y="6" width="3" height="1"/></svg>';
+  const m = document.getElementById("hudM"); if (!m) return;
+  const fix = () => { if (m.textContent.indexOf("\u2669") < 0) return; const t = m.textContent; m.innerHTML = t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/\u2669 ?/g, NOTE); m.setAttribute("aria-label", t.replace("\u2669", "quarter note =")); };
+  try { new MutationObserver(fix).observe(m, {childList: true, characterData: true, subtree: true}); } catch(_){}
+  fix();
+})();
+</script>
+<script id="z29lm">
+/* z29b LOCKER MUSIC: Tyler's pick = this one line ("lounge" | "shop" | "elevator" | null) */
+const LOCKER_DEFAULT = null;
+(function(){
+  const L = {
+   lounge:{bpm:88,sw:.62,lead:"ep",ch:[[46,[58,62,65,69]],[43,[58,62,65,67]],[48,[58,60,63,67]],[41,[57,60,63,65]],[46,[58,62,65,69]],[43,[58,62,65,67]],[48,[58,60,63,67]],[41,[57,60,63,65]]],
+    mel:[[74,0,1.5],[72,1.5,.5],[70,2,2],[74,4,1],[77,5,1],[74,6,2],[72,8,1.5],[70,9.5,.5],[67,10,2],[69,12,1],[72,13,1],[69,14,2],[74,16,1.5],[72,17.5,.5],[70,18,2],[67,20,1],[70,21,1],[74,22,2],[75,24,1],[74,25,1],[72,26,2],[69,28,2],[65,30,2]]},
+   shop:{bpm:96,sw:.5,lead:"chip",ch:[[51,[58,62,65,67]],[48,[58,60,63,67]],[53,[56,60,63,65]],[46,[56,58,62,65]],[51,[58,62,65,67]],[48,[58,60,63,67]],[53,[56,60,63,65]],[46,[56,58,62,63]]],
+    mel:[[70,0,.5],[72,.5,.5],[74,1,1],[70,2.5,1.5],[72,4,.5],[74,4.5,.5],[75,5,1],[72,6.5,1.5],[68,8,.5],[70,8.5,.5],[72,9,1],[68,10.5,1.5],[74,12,1],[72,13,1],[70,14,2],[70,16,.5],[72,16.5,.5],[74,17,1],[77,18.5,1.5],[75,20,1],[74,21,.5],[72,21.5,1.5],[68,24,1],[70,25,1],[72,26,1],[74,27,1],[75,28,4]]},
+   elevator:{bpm:80,sw:.5,lead:"vib",ch:[[41,[57,60,64,67]],[38,[57,60,62,65]],[43,[58,62,65,67]],[48,[58,60,64,67]],[45,[55,60,64,67]],[50,[57,60,62,66]],[43,[58,62,65,67]],[48,[58,60,64,70]]],
+    mel:[[72,0,2],[76,2,2],[74,4,3],[69,7,1],[70,8,2],[74,10,2],[72,12,4],[76,16,1],[74,17,1],[72,18,2],[69,20,1],[66,21,1],[69,22,2],[67,24,2],[70,26,2],[72,28,4]]}};
+  let pick = LOCKER_DEFAULT;
+  try { const q = new URLSearchParams(location.search).get("lockmus");
+    if (q && location.pathname.indexOf("/beta/") >= 0) localStorage.setItem("bcLockMus", q);
+    const v = localStorage.getItem("bcLockMus"); if (v && location.pathname.indexOf("/beta/") >= 0) pick = v === "off" ? null : v; } catch(_){}
+  if (!pick || !L[pick]) return;
+  const S = Object.assign({k: pick}, L[pick]);
+  let C = null, bus = null, iv = 0, n = 0, next = 0, on = false; const SRC = [];
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  function env(g, t, a, d, v){ g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + d); }
+  function tone(type, f, t, d, v, out, a){ const o = C.createOscillator(), g = C.createGain(); o.type = type; o.frequency.value = f; env(g, t, a || .01, d, v); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .05); SRC.push(o); if (SRC.length > 300) SRC.splice(0, 100); }
+  const ep = (m, t, d, v, out) => { tone("sine", hz(m), t, d, v, out, .008); tone("triangle", hz(m) * 2, t, d * .5, v * .25, out, .005); };
+  const vib = (m, t, d, v, out) => { tone("sine", hz(m), t, d + .6, v, out, .004); tone("sine", hz(m) * 4, t, d * .4, v * .18, out, .003); };
+  const chip = (m, t, d, v, out) => { const f = C.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 2200; f.connect(out); tone("square", hz(m), t, d * .9, v * .45, f, .01); };
+  const pad = (ms, t, d, v, out) => { const f = C.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900; f.connect(out); ms.forEach(m => tone("sawtooth", hz(m), t, d, v * .35, f, .35)); };
+  function noise(t, d, v, out, hp){ const nn = C.createBufferSource(), Ln = Math.ceil(C.sampleRate * d), b = C.createBuffer(1, Ln, C.sampleRate), x = b.getChannelData(0); for (let i = 0; i < Ln; i++) x[i] = Math.random() * 2 - 1; nn.buffer = b; const f = C.createBiquadFilter(); f.type = "highpass"; f.frequency.value = hp || 6000; const g = C.createGain(); env(g, t, .003, d, v); nn.connect(f); f.connect(g); g.connect(out); nn.start(t); SRC.push(nn); }
+  function bar(i, t0, out){ const b = 60 / S.bpm, [root, ch] = S.ch[i % 8], sw = S.sw, beat = k => t0 + k * b, off = k => t0 + (k + sw) * b;
+    if (S.k === "elevator") pad(ch, beat(0), 4 * b, .05, out);
+    else if (S.k === "lounge") [0, 2.5].forEach(k => ch.forEach(m => ep(m, k % 1 ? off(Math.floor(k)) : beat(k), b * 1.2, .035, out)));
+    else [0, 1.5, 3].forEach(k => ch.forEach(m => ep(m, k % 1 ? beat(Math.floor(k)) + .5 * b : beat(k), b * .7, .03, out)));
+    if (S.k === "lounge"){ const w = [root, root + 4, root + 7, root + (i % 2 ? 6 : 9)]; w.forEach((m, k) => tone("triangle", hz(m), beat(k), b * .9, .16, out, .01)); }
+    else if (S.k === "shop") [[root, 0, 1.5], [root + 7, 1.5, .5], [root + 7, 2, 1.5], [root, 3.5, .5]].forEach(([m, k, d]) => tone("sine", hz(m), beat(k), d * b, .2, out, .01));
+    else { tone("sine", hz(root), beat(0), 2 * b, .16, out, .05); tone("sine", hz(root + 7), beat(2), 2 * b, .12, out, .05); }
+    if (S.k === "lounge") for (let k = 0; k < 4; k++){ noise(beat(k), .09, .05, out, 5000); noise(off(k), .06, .03, out, 5000); }
+    if (S.k === "shop"){ for (let k = 0; k < 8; k++) noise(t0 + k * b / 2, .05, k % 2 ? .025 : .04, out, 7000); noise(beat(1), .08, .05, out, 1500); noise(beat(3), .08, .05, out, 1500); }
+    const fn = {ep, vib, chip}[S.lead];
+    S.mel.forEach(([m, st, d]) => { if (st >= (i % 8) * 4 && st < (i % 8) * 4 + 4){ const k = st - (i % 8) * 4, t = k % 1 ? (Math.abs(k % 1 - .5) < .01 ? beat(Math.floor(k)) + sw * b : beat(k)) : beat(k); fn(m, t, d * b * .95, S.lead === "chip" ? .09 : .07, out); } }); }
+  const shown = () => { const e = document.getElementById("bcpL"); return !!(e && !e.hidden && e.getClientRects().length && getComputedStyle(e).display !== "none"); };
+  const soundOn = () => { try { return localStorage.getItem("bcHomeMus") !== "0"; } catch(_){ return true; } };
+  function start(){ try { C = ac(); } catch(_){ return; } if (!C || C.state !== "running") return;
+    if (!bus){ bus = C.createGain(); bus.gain.value = 0; const lp = C.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5000; bus.connect(lp); lp.connect(AU.master); }
+    bus.gain.cancelScheduledValues(C.currentTime); bus.gain.setTargetAtTime(.8, C.currentTime, .6); n = 0; next = C.currentTime + .15; on = true; }
+  function stop(){ on = false; if (!bus || !C) return; bus.gain.cancelScheduledValues(C.currentTime); bus.gain.setTargetAtTime(0, C.currentTime, .1); const e = C.currentTime + .5; SRC.splice(0).forEach(o => { try { o.stop(e); } catch(_){} }); }
+  function tick(){ const want = shown() && soundOn() && !(window.BC_IN_GAME && BC_IN_GAME());
+    if (want && !on) start(); else if (!want && on) stop();
+    if (on && C){ const len = 4 * 60 / S.bpm; if (next < C.currentTime) next = C.currentTime + .05; while (next < C.currentTime + .8){ bar(n, next, bus); n++; next += len; } } }
+  iv = setInterval(tick, 200);
+  window.__lockMus = () => ({pick, on, bars: n, g: bus ? +bus.gain.value.toFixed(3) : null});
+})();
+</script>
+<style id="z29c">@media(min-width:1600px) and (min-height:1000px){#ol1bd{zoom:1.14}}</style>
+<style id="z29e">@media(min-width:1100px) and (max-height:999px){#ol3o{display:block;column-count:2;column-gap:28px;max-width:1120px;padding-top:6px}#ol3o>*{break-inside:avoid;-webkit-column-break-inside:avoid}#ol3o>.lab{break-after:avoid;-webkit-column-break-after:avoid;margin:0 0 6px}#ol3o>.grp{margin:0 0 16px}#ol3o>:last-child{column-span:all;text-align:center;margin-top:10px}}</style>
 </body>
 <!-- practice d10 -->
 </html>
