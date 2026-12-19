@@ -3682,7 +3682,7 @@ function quitArmed(){ const b = $("quit"), busy = game && (G.score > 0 || G.roun
 function quitBubble(on){ let q = document.getElementById("qsure"); const b = $("quit");
   if (!on || !b || !b.getClientRects().length){ if (q) q.hidden = true; if (b) b.setAttribute("aria-label", "Quit"); return; }
   if (!q){ q = document.createElement("div"); q.id = "qsure"; q.className = "qsure"; q.setAttribute("role", "status"); document.body.appendChild(q); }
-  const r = b.getBoundingClientRect(); q.textContent = "Sure? Tap again"; q.style.top = Math.round(r.bottom + 8) + "px"; q.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px"; q.hidden = false;
+  const r = b.getBoundingClientRect(); q.textContent = "TAP AGAIN TO QUIT"; q.style.top = Math.round(r.bottom + 8) + "px"; q.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px"; q.hidden = false;
   b.setAttribute("aria-label", "Sure? Tap again to quit"); }
 function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
   window.addEventListener("scroll", () => { SESS.scrollT = Date.now(); }, {passive: true, capture: true});
@@ -3703,7 +3703,7 @@ function runBWire(){ if (runBWire.done) return; runBWire.done = 1;
    Batched: one request per ~30 s or when the page is hidden. Fails silently; never blocks the app. */
 const USE = (() => {
   const SRC=(()=>{try{const t=new URLSearchParams(location.search).get("src");return ["fb","kit","dm","em","tf","tt","yt","tch"].includes(t)?"."+t:""}catch(_){return ""}})();
-  const VER = "z30", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut","player_new","player_back","visit_back"]);
+  const VER = "z31", EVENTS = new Set(["page_open","session_start","game_start","game_finish","print_pdf","assign_link","remote_join","buzzer_join","daily_play","teacher_pack_click","install_app","tut","player_new","player_back","visit_back"]);
   const GAMESOK = new Set(["","together","battle","copycat","duet","movedo","warmup","speed","copy","right","count","marathon","daily"]);
   const page = /\/practice/.test(location.pathname) ? "practice" : "live", path = /\/beta\//.test(location.pathname) ? "beta" : "live";
   let off = false; try { off = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver === true
@@ -8085,7 +8085,7 @@ function BCFAN(c, out, f0, k){ const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   function go(){
     if (document.getElementById("bcBoot")) return;
     const o = document.createElement("div"); o.id = "bcBoot"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Start Bandcade Practice");
-    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><p class="z29v">' + (window.__z30B && __z30B() || (/[?&]go=daily/.test(location.search) ? "Today's Daily: one line, one try." : "Read a rhythm. Tap it in time.")) + '<br>Free, no login.</p><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
+    o.innerHTML = '<div class="in"><div class="lg">BAND<i>CADE</i></div><div class="pr">PRACTICE</div><p class="z29v">' + (window.__z30B && __z30B() || (/[?&]go=daily/.test(location.search) ? "Today's Daily: one line, one try." : "Rhythm, note and listening games for band.")) + ' <br>Free, no login.</p><button type="button" class="go" id="bcBootGo">START WITH<br>SOUND ON</button><button type="button" class="no" id="bcBootNo">START WITH NO SOUND</button></div>';
     document.body.appendChild(o);
     try { document.getElementById("bcBootGo").focus({focusVisible: false}); } catch(_){}
     let run = false;
@@ -8848,7 +8848,7 @@ body.playing #hear{display:none!important}
   const done = l => { const C = me().clearSR || {}; return [l * 3 + 2, 60 + l].some(k => C[k]); };
   function addGo(s){ const row = s.querySelector(".bl1b"); if (!row || row.querySelector(".z22go")) return; const l = LV.find(x => !done(x)); if (l == null) return;
     const b = document.createElement("button"); b.type = "button"; b.className = "z22go"; b.textContent = `PLAY TO UNLOCK: ${l + 1}C`;
-    b.addEventListener("click", e => { e.stopPropagation(); s.hidden = true; try { setLevel(l * 3 + 2); } catch(_){} try { window.__LV62.open("speed"); } catch(_){} });
+    b.addEventListener("click", e => { e.stopPropagation(); s.hidden = true; try { setLevel(l * 3 + 2); P.lastLv = Object.assign({}, P.lastLv || {}, {speed: l * 3 + 2}); psave(); } catch(_){} try { window.__LV62.open("speed"); } catch(_){} });
     row.appendChild(b); }
   new MutationObserver(() => { if (document.body.classList.contains("playing")) return; const s = document.getElementById("bl1"); if (s && !s.hidden) addGo(s); }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"]});
   /* P12: clearer empty tile */
@@ -9042,7 +9042,7 @@ if (typeof BCFAN === "function"){ const _bf = BCFAN; BCFAN = window.BCFAN = func
       fit(); } catch(_){}
     return r; };
   /* the title is often set while the game screen is still hidden (width 0): fit again once it has a size */
-  try { new ResizeObserver(() => fit()).observe(msg); } catch(_){}
+  try { new ResizeObserver(() => requestAnimationFrame(fit)).observe(msg); } catch(_){}
   /* runs after the older fitMsg observer (registered first), which allowed a 1 px overflow = "..." */
   try { new MutationObserver(fit).observe(msg, {childList: true, characterData: true, subtree: true}); } catch(_){}
   try { document.fonts && document.fonts.ready.then(fit); } catch(_){}
@@ -9211,12 +9211,69 @@ const LOCKER_DEFAULT = null;
   var tick = 0, toasted = !froze;
   setInterval(function(){ try { var h = document.getElementById("home60"); if (h && h.getClientRects().length){ home(); if (!toasted && !document.getElementById("bcBoot")){ toasted = true; setTimeout(toast, 600); } }
     var l = document.getElementById("lv62"); if (l && !l.hidden) sheet(); } catch(_){} }, 400);
-  /* 5. first visit: one tap from the start screen into Speed Run 1A (the tutorial runs inside it as before) */
-  var want = false;
-  document.addEventListener("click", function(e){ var t = e.target && e.target.closest && e.target.closest("#bcBootGo,#bcBootNo"); if (!t || want) return; if (!(window.__z30new && __z30new())) return; want = true;
-    var t0 = Date.now(), iv = setInterval(function(){ var c = document.getElementById("t62c");
-      if (Date.now() - t0 > 15000){ clearInterval(iv); return; }
-      if (!document.getElementById("bcBoot") && c && c.getClientRects().length){ clearInterval(iv); setTimeout(function(){ try { c.click(); } catch(_){} }, 350); } }, 150); }, true);
+  /* 5. (z31) one-tap removed: first visit lands on HOME, tutorial choice in z31 */
+
+})();
+</script>
+
+<style id="z31css">
+/* z31 (Sat 19 Dec, Tyler beta check Fri 18): quit bubble in the arcade look, HOME clear of the end screen, bigger cabinets on laptops, first-visit tutorial choice */
+.qsure{font:400 10px/1.5 PS2,"Press Start 2P",monospace!important;letter-spacing:.14em;text-transform:uppercase;background:#10122A!important;color:#F06E5A!important;border:2px solid #F06E5A;border-radius:6px!important;padding:9px 11px!important;box-shadow:4px 4px 0 rgba(0,0,0,.55)!important}
+/* Daily/any end screen: HOME scrolls with the page instead of floating over NEW HIGH SCORE, and the card starts below it */
+body:has(#scrEnd:not([hidden])) #zHome{position:absolute}
+#scrEnd:not([hidden]){margin-top:env(safe-area-inset-top,0px)}
+/* laptops + desktops: the game info + PLAY sit beside the machines, so the machines get the height (whole-pixel scale kept) */
+@media (min-width:1000px) and (min-aspect-ratio:7/5) and (min-height:600px){
+  html:not(.z26rail) #home60 .c61{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);grid-template-rows:1fr auto auto 1fr;column-gap:20px;align-items:start;padding-right:24px;box-sizing:border-box}
+  html:not(.z26rail) #home60 .c61 .stg{grid-column:1;grid-row:1/5}
+  html:not(.z26rail) #home60 .c61 .dots{grid-column:2;grid-row:2;justify-content:center;margin:0 0 10px;padding:0}
+  html:not(.z26rail) #home60 .c61 .inf{grid-column:2;grid-row:3;flex-direction:column;align-items:stretch;gap:14px;padding:16px;border:3px solid #2D3B57;border-radius:14px;background:#0D1422}
+  html:not(.z26rail) #home60 .c61 .inf .play{align-self:stretch}
+}
+/* first visit: tutorial or straight in */
+#z31tut{position:fixed;inset:0;z-index:1500;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,7,20,.6);padding:16px 14px max(18px,env(safe-area-inset-bottom))}
+#z31tut[hidden]{display:none}
+#z31tut .bx{width:min(420px,100%);background:#10122A;border:3px solid #5BD0E6;border-radius:14px;padding:18px 18px 16px;color:#FFF6E4;font-family:Fred,Fredoka,Arial,sans-serif;text-align:center;box-shadow:6px 6px 0 rgba(0,0,0,.5)}
+#z31tut .tg{font:400 10px/1.5 PS2,"Press Start 2P",monospace;letter-spacing:.14em;color:#5BD0E6}
+#z31tut h2{font:400 30px/1.05 Lilita,"Lilita One",sans-serif;letter-spacing:.04em;color:#FFC42E;margin:6px 0 6px}
+#z31tut p{margin:0 0 14px;font-size:16px;line-height:1.35}
+#z31tut button{display:block;width:100%;min-height:50px;border-radius:10px;font:400 12px/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.12em;cursor:pointer}
+#z31tut .y{background:#FFC42E;color:#10122A;border:0;box-shadow:0 4px 0 #C98F00;margin-bottom:12px}
+#z31tut .n{background:none;color:#5BD0E6;border:2px solid #5BD0E6}
+@media (min-width:700px){#z31tut{align-items:center}}
+</style>
+<script id="z31">
+/* z31 (Sat 19 Dec 2026): Tyler beta check Fri 18 (OPEN LOOPS 683 + 685). Device only, nothing sent.
+   1. First visit lands on HOME (z30 one-tap removed) and asks once: PLAY TUTORIAL or SKIP, PICK A GAME (skip = no Level 0 popups on this device).
+   2. Laptop/desktop home: game info beside the machines -> bigger machines. */
+(function(){
+  var fresh = false; try { fresh = !!(window.__z30new && __z30new()); } catch(_){}
+  var KEY = "bcTutAsk31";
+  function asked(){ try { return !!localStorage.getItem(KEY); } catch(_){ return true; } }
+  function done(how){ try { localStorage.setItem(KEY, how); } catch(_){} }
+  function ask(){ if (document.getElementById("z31tut")) return;
+    var o = document.createElement("div"); o.id = "z31tut"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Tutorial");
+    o.innerHTML = '<div class="bx"><div class="tg">NEW HERE?</div><h2>Quick tutorial first?</h2><p>One minute: how to read the line and tap it in time.</p><button type="button" class="y" id="z31y">PLAY TUTORIAL</button><button type="button" class="n" id="z31n">SKIP, PICK A GAME</button></div>';
+    document.body.appendChild(o);
+    document.getElementById("z31y").onclick = function(){ done("tut"); o.remove(); var c = document.getElementById("t62c"); if (c) setTimeout(function(){ try { c.click(); } catch(_){} }, 120); };
+    document.getElementById("z31n").onclick = function(){ done("skip"); o.remove();
+      try { P.tut = Object.assign({}, P.tut || {}, {speed: "skip", hear: "skip", count: "skip"}); psave(); } catch(_){} };
+    setTimeout(function(){ try { document.getElementById("z31y").focus({preventScroll: true}); } catch(_){} }, 60); }
+  if (fresh && !asked()){
+    var t0 = Date.now(), iv = setInterval(function(){ if (Date.now() - t0 > 60000){ clearInterval(iv); return; }
+      var h = document.getElementById("home60"), lv = document.getElementById("lv62");
+      if (document.getElementById("bcBoot") || !h || !h.getClientRects().length || document.body.classList.contains("playing") || (lv && !lv.hidden)) return;
+      clearInterval(iv); setTimeout(ask, 500); }, 250);
+  }
+  window.__z31ask = ask;
+  /* 2. bigger machines: the info panel no longer takes height under the stage */
+  var mq = matchMedia("(min-width:1000px) and (min-aspect-ratio:7/5) and (min-height:600px)");
+  var o = window.__OL1AVAIL;
+  if (typeof o === "function"){
+    window.__OL1AVAIL = function(stg){ var v = o.apply(this, arguments); try { if (mq.matches && !document.documentElement.classList.contains("z26rail")){ var r = stg.closest(".c61"), inf = r && r.querySelector(".inf"), dt = r && r.querySelector(".dots");
+        v += (inf ? inf.offsetHeight : 0) + (dt && !dt.classList.contains("in") ? dt.offsetHeight : 0) + 6; } } catch(_){} return v; };
+    try { mq.addEventListener("change", function(){ dispatchEvent(new Event("resize")); }); } catch(_){}
+  }
 })();
 </script>
 
