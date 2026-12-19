@@ -3185,7 +3185,7 @@ function holdFlow(o){ stopAll(); busy(true); const c = ac(), q = 60 / cfg.bpm, T
   drone(o.midis, t0, lb * barS + barS + dur, o.vol || .13);
   for (let b = 0; b < lb; b++){ const n = TS[cfg.ts].n || 4, bs = barS / n; for (let k = 0; k < n; k++) cue(t0 + b * barS + k * bs, () => countShow(el, `🎧 LISTEN · ${esc(nm)} · instruments ready`, k, n)); }
   if (lb) cue(t0, () => splash("LISTEN", `${nm}: hear it first. Instruments up when the click starts.`, Math.min(lb * barS * 1000, 2400)));
-  const {beats: nb, beatS} = metroBar(tc, barS, true); for (let k = 0; k < nb; k++) cue(tc + k * beatS + visLagS(), () => countShow(el, o.ciLabel || `COUNT-IN · THEN EVERYONE PLAYS ${esc(nm)}`, k, nb, true));
+  const {beats: nb, beatS} = metroBar(tc, barS, true); for (let k = 0; k < nb; k++) cue(tc + k * beatS + visLagS(), () => countShow(el, o.ciLabel || `COUNT-IN, THEN PLAY`, k, nb, true));
   const drums = o.drums !== undefined ? o.drums : (cfg.snare || (cfg.insts || []).includes("PERC"));
   for (let k = 0; k < beats; k++){ const tb = st + k * q, left = beats - k; metClick(tb, k % 4 === 0 ? 2 : 1); cue(tb + visLagS(), () => countShow(el, `HOLD ${esc(nm)} · BEAT ${k + 1} OF ${beats}${drums ? " · DRUMS: EIGHTHS" : ""}`, k, beats, false, true));
     if (drums){ if (k < beats - 1){ v_snare(tb, k % 2 ? .22 : .34); v_snare(tb + q / 2, .13); } else v_snare(tb, .4); } }
@@ -3751,7 +3751,7 @@ async function runWarmup(len, blocks){
       if (k === "rhythm"){ mode = "together"; cfg.noteMode = saved.noteMode; cfg.hi = saved.hi; newGame();
         for (let i = 0; i < L.rhythm && WU.on; i++){ if (i){ state.round++; state.line = genLine(cfg, RNG); draw(); }
           setMsg(`LINE ${i + 1} OF ${L.rhythm}: LISTEN`, "Count along in your head."); await playP(mainParts(state.line, null, true), {noBacking:true});
-          setMsg(`LINE ${i + 1}: BAND, GO!`, pick(remList())); await playP(mainParts(state.line, null, cfg.guideTurns), {passes:2, passMsg: p => setMsg(p ? "AGAIN!" : `LINE ${i + 1}: BAND, GO!`, pick(remList()))}); await wsleep(500); } }
+          setMsg(`LINE ${i + 1}: BAND, GO! · 2 TIMES`, "It repeats straight away. Keep going."); await playP(mainParts(state.line, null, cfg.guideTurns), {passes:2, passMsg: p => { setMsg(p ? "SECOND TIME: SAME LINE!" : `LINE ${i + 1}: BAND, GO! · 2 TIMES`, p ? pick(remList()) : "It repeats straight away. Keep going."); if (!p && window.__l6rep) __l6rep(); }}); await wsleep(500); } }
       if (k === "which"){ mode = "copycat"; newGame();
         for (let i = 0; i < L.which && WU.on; i++){ if (i){ state = {set: copycatSet(ccCfg(), RNG), revealed:false, round:i + 1}; draw(); }
           const S = state.set, line = isRhythm() ? withDeg(S.cards[S.answer], roundDeg()) : S.cards[S.answer];
@@ -5748,6 +5748,55 @@ if (typeof cs0 === "function"){ window.countShow = countShow = function(el, labe
   window.__l5sheet = sheet;
   document.getElementById("l5wu").onclick = warm;
   document.getElementById("l5cl").onclick = () => { quiet = true; startApp(theme()); setTimeout(() => { sheet(); setTimeout(() => quiet = false, 3000); }, 300); };
+})();
+</script>
+
+<style id="l6css">
+/* l6 (Sat 19 Dec, Tyler beta check Fri 18): calmer start screen, calmer warm-up screen, count-in label fits its box */
+#start .l6open{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 6px}
+#start .l6open .row{margin:0}
+#start .l6open .l5or{font:400 10px/1.4 PS2,"Press Start 2P",monospace;letter-spacing:.12em;opacity:.7}
+#start .l6util{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 6px}
+#start .l6util .btn{font-size:13px;padding:8px 14px;min-height:40px}
+#start .l5go{margin:4px 0 12px}
+#start .l5go .l5wu small{font-size:14px}
+#start .press{display:none!important}
+#start #startLinks{display:none!important}
+#start .sline .sltxt{display:block;margin-top:6px}
+/* count-in label: never spills out of the yellow bar */
+.count small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:clamp(11px,1.05vw,16px)!important;max-width:9.5em}
+/* warm-up running: only what the band needs */
+body.l6wu .banner>.qbbar,body.l6wu #styles{display:none!important}
+</style>
+<script id="l6">
+/* l6 (Sat 19 Dec 2026): Tyler's beta check Fri 18 (OPEN LOOPS 683d). Nothing new is sent anywhere.
+   1. Start screen: one gold choice (warm-up), then OR OPEN LIVE (dark / light), then one row of small tools (class link, phone remote, Band Room Pack).
+   2. One fanfare when Live opens (startApp + runWarmup both played "start").
+   3. Warm-up: hides "Tell it what to practice" + the play-style tabs while it runs. */
+(function(){
+  /* 2. one start fanfare */
+  if (typeof jingle === "function"){ var j0 = jingle, lastS = 0;
+    jingle = function(kind){ if (kind === "start"){ var t = Date.now(); if (t - lastS < 1800) return; lastS = t; } return j0.apply(this, arguments); }; }
+  /* 1. start screen */
+  try {
+    var st = document.getElementById("start"), l5 = st && st.querySelector(".l5go"), row = st && document.getElementById("startBtn") && document.getElementById("startBtn").closest(".row");
+    if (l5 && row){
+      var sm = l5.querySelector(".l5wu small"); if (sm) sm.textContent = "Hands-free: tuning, scale climb, rhythms. You conduct.";
+      var or = l5.querySelector(".l5or"); var open = document.createElement("div"); open.className = "l6open";
+      if (or){ or.textContent = "OR OPEN LIVE"; open.appendChild(or); }
+      l5.parentNode.insertBefore(open, l5.nextSibling); open.appendChild(row);
+      var fs = st.querySelector(".fsrow"); if (fs) open.parentNode.insertBefore(fs, open.nextSibling);
+      var util = document.createElement("div"); util.className = "l6util";
+      var cl = document.getElementById("l5cl"), rm = document.getElementById("rmJoinBtn"), em = document.getElementById("emailBtn");
+      [cl, rm, em].forEach(function(b){ if (b){ b.classList.add("alt", "sm"); util.appendChild(b); } });
+      (fs || open).parentNode.insertBefore(util, (fs || open).nextSibling);
+    }
+  } catch(e){ console.warn("l6 start", e); }
+  /* 3. warm-up running */
+  setInterval(function(){ try { document.body.classList.toggle("l6wu", !!(window.WU && WU.on) || (typeof WU !== "undefined" && WU.on)); } catch(_){} }, 300);
+  /* repeat warning: one bar before the line plays again */
+  window.__l6rep = function(){ try { var T = TS[cfg.ts], qs = cfg.ts === "6/8" ? 60 / (cfg.bpm * 1.5) : 60 / cfg.bpm, barS = T.len * qs, n = (state.line && state.line.bars || []).length || 2;
+      var ms = Math.max(800, (n - 1) * barS * 1000); setTimeout(function(){ if (WU.on) splash("REPEAT COMING", "Same line again. Keep going!", Math.min(2400, barS * 1000)); }, ms); } catch(_){} };
 })();
 </script>
 
