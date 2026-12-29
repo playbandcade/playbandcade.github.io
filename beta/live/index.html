@@ -2304,7 +2304,7 @@ function uaShort(ua = navigator.userAgent || ""){
   const name = m ? ({Edg:"Edge", OPR:"Opera", SamsungBrowser:"Samsung", FxiOS:"Firefox", CriOS:"Chrome"}[m[1]] || m[1]) + " " + m[2] : "browser";
   return name + " · " + os; }
 /* v3.41: automatic error report (one per page load, no personal data: the error text, page and browser family only) so phone-only bugs can be seen */
-function reportErr(){ try { if (reportErr.sent || !window.ERRS || !ERRS.length || !/^https?:/.test(location.protocol)) return; reportErr.sent = true;
+function reportErr(){ try { if (reportErr.sent || !window.ERRS || !ERRS.length || !/^https?:/.test(location.protocol) || navigator.webdriver === true || !/^((www\.)?bandcade\.com|playbandcade\.github\.io)$/.test(location.hostname)) return; reportErr.sent = true;
   setTimeout(() => { sbFetch("feedback", {method:"POST", headers:{Prefer:"return=minimal"}, body: JSON.stringify({app: /practice/.test(location.pathname) ? "practice" : "live", message: "[auto error report] " + ERRS.slice(0, 5).join(" | ").replace(/\?[^\s:)]*/g, "").slice(0, 1500), contact: null, page: location.pathname.slice(0, 80) + " · " + uaShort()})}).catch(() => {}); }, 1500); } catch(_){} }
 if (window.ERRS && ERRS.length) reportErr();
 </script>
@@ -3183,11 +3183,11 @@ function concertName(deg, key){ return noteName("C", deg, key || cfg.key); }
 function holdFlow(o){ stopAll(); busy(true); const c = ac(), q = 60 / cfg.bpm, T = TS[cfg.ts], barS = T.len * (cfg.ts === "6/8" ? 60 / (cfg.bpm * 1.5) : q), el = $("count");
   const beats = o.beats || 8, lb = o.listen || 0, t0 = c.currentTime + .3, tc = t0 + lb * barS, st = tc + barS, dur = beats * q, nm = o.name;
   drone(o.midis, t0, lb * barS + barS + dur, o.vol || .13);
-  for (let b = 0; b < lb; b++){ const n = TS[cfg.ts].n || 4, bs = barS / n; for (let k = 0; k < n; k++) cue(t0 + b * barS + k * bs, () => countShow(el, `🎧 LISTEN · ${esc(nm)} · instruments ready`, k, n)); }
+  for (let b = 0; b < lb; b++){ const n = TS[cfg.ts].n || 4, bs = barS / n; for (let k = 0; k < n; k++) cue(t0 + b * barS + k * bs, () => countShow(el, `🎧 LISTEN · <span class="nb">${esc(nm)}</span> · instruments ready`, k, n)); }
   if (lb) cue(t0, () => splash("LISTEN", `${nm}: hear it first. Instruments up when the click starts.`, Math.min(lb * barS * 1000, 2400)));
   const {beats: nb, beatS} = metroBar(tc, barS, true); for (let k = 0; k < nb; k++) cue(tc + k * beatS + visLagS(), () => countShow(el, o.ciLabel || `COUNT-IN, THEN PLAY`, k, nb, true));
   const drums = o.drums !== undefined ? o.drums : (cfg.snare || (cfg.insts || []).includes("PERC"));
-  for (let k = 0; k < beats; k++){ const tb = st + k * q, left = beats - k; metClick(tb, k % 4 === 0 ? 2 : 1); cue(tb + visLagS(), () => countShow(el, `HOLD ${esc(nm)} · BEAT ${k + 1} OF ${beats}${drums ? " · DRUMS: EIGHTHS" : ""}`, k, beats, false, true));
+  for (let k = 0; k < beats; k++){ const tb = st + k * q, left = beats - k; metClick(tb, k % 4 === 0 ? 2 : 1); cue(tb + visLagS(), () => countShow(el, `HOLD <span class="nb">${esc(nm)}</span> · BEAT ${k + 1} OF ${beats}${drums ? " · DRUMS: EIGHTHS" : ""}`, k, beats, false, true));
     if (drums){ if (k < beats - 1){ v_snare(tb, k % 2 ? .22 : .34); v_snare(tb + q / 2, .13); } else v_snare(tb, .4); } }
   if (o.splash) cue(st, () => splash(o.splash[0], o.splash[1], Math.min(dur * 1000, 2500)));
   cue(st + dur, () => { el.hidden = true; busy(false); splash("INSTRUMENTS DOWN", o.downSub || "Rest position. Nice sound!", 2200); if (o.onEnd) o.onEnd(); }); AU.raf = requestAnimationFrame(loop); }
@@ -5800,5 +5800,8 @@ body.l6wu .banner>.qbbar,body.l6wu #styles{display:none!important}
 })();
 </script>
 
+<style id="l7b">/* l7b: warm-up bar label in full on laptop + projector */
+@media(min-width:1200px){.count small{max-width:20em!important;flex:0 0 auto}.count small .nb{white-space:nowrap}}
+</style>
 </body>
 </html>
