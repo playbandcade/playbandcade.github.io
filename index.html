@@ -146,4 +146,8 @@ body.phone main>.links{margin-bottom:10px!important}
   addEventListener("resize", fit); addEventListener("load", fit); try { document.fonts && document.fonts.ready.then(fit); } catch(e){} fit(); setTimeout(fit, 600);
 })();
 </script>
+<style id="f30">/* f30: footer links get a taller tap area on phones, nothing moves */
+@media(pointer:coarse){.links a,.sw button,footer a{position:relative}.links a::after,.sw button::after,footer a::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:32px;transform:translateY(-50%)}}
+@media(pointer:coarse) and (max-width:340px){.links a::after{height:22px}}
+</style>
 </body></html>
